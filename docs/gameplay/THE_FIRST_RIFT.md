@@ -33,3 +33,7 @@ Attacks take 25% longer than the prior preview; Guard, Aura Step, Aura regenerat
 The visual target for this game is vibrant 2D/2.5D, with battles leaning 2D. Use Seedance 2 at 480p for future playable-character locomotion tests; upscale only the approved clip before extracting cels. Keep the current image-based attack workflow unless a specific move needs video. Further Monari follower animation work and a decision on default overworld companions are deferred. Flarepaw is a physical/special hybrid whose core fighting style is close-range flaming palm combinations, with mouth-fired attacks at mid/long range.
 
 Run `npm ci`, `npm run test:rift`, and `npm run build`. The root opens 2.1, and `/classic.html` opens the earlier game. The Vercel production build also enables the existing admin frontend.
+
+## Separate progression and artwork intake — November 28, 2026
+
+The active First Rift build now separates Monari level, permanent Bond and live Sync. Both battle headers show them; partner records persist independently and battle rewards grant separate XP. See [the implemented mechanics](FIRST_RIFT_PROGRESSION.md). Shared abilities and anatomy-aware learnsets power both starter kits and the intake helper. See [artwork to game](../admin/ARTWORK_TO_GAME.md) for verified Drive sources, the 41-entry production queue and current automation limits.

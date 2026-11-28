@@ -1,4 +1,6 @@
-# Monari Intake Review — V1 Data Flow
+# Monari Intake Review — Current Data Flow
+
+For the artwork-first processing workflow and production queue, see [Artwork to game](ARTWORK_TO_GAME.md).
 
 The private intake panel is an isolated frontend route at `/admin/monari-intake`. The HTML bootstrap selects the admin entry only for that exact pathname; all other paths continue to load the existing game entry. No admin link is added to game UI.
 
@@ -38,9 +40,7 @@ Edits are deliberately not written to the repository by the browser in V1. **Sav
 
 ## Current source availability
 
-The checked-in file is explicitly marked with `"data_status": "sample"` because the authoritative Monarium Master Database spreadsheet and Batch 001 incoming image folders are not present in this repository or development workspace. It contains three UI fixtures, not the approximately 41 real intake rows.
-
-Do not invent or extrapolate the missing Monari. Once the authoritative CSV is available, run the converter and replace `data/monari-intake/batches/batch_001.json`. The converter marks generated data as complete and records the converted row count. The admin loader supplies safe defaults for omitted optional cells, so spreadsheet-derived exports remain editable and re-exportable.
+The checked-in Batch 001 contains 41 real entries from the master database and 20 source images under `public/assets/monari/_incoming/batch_001/`. The former three-fixture note is obsolete. The source CSV is also checked in. The production scanner confirms zero missing source images. Source completeness does not mean animation readiness.
 
 ## CSV import
 
@@ -62,6 +62,8 @@ Store browser-visible paths such as:
 
 Existing standalone/reference paths also work. A failed image request switches to the built-in placeholder and displays **Image missing** without interrupting review.
 
-## Phase 2 boundaries
+## Backend and synchronization boundaries
 
-Google Drive access available to a development agent does not grant runtime access to the app. A later `/admin/data-sources` area can add published CSV URLs, manual uploads, or authenticated Google APIs. V1 has no OAuth, private Drive synchronization, live spreadsheet writes, image editing, or game Codex import.
+With `VITE_MONARIUM_ADMIN_API_URL`, the existing authenticated Express/PostgreSQL service stores intake edits, supports R2 image uploads and promotes reviewed entries to the Codex database. Without that URL, the browser-local/export behavior above applies. The build flag alone is not authentication; backend operations require the admin credential.
+
+Google Drive access available to a development agent does not grant runtime access to the app. Private Drive synchronization and automatic image interpretation are agent-managed, not built-in browser capabilities. Codex database promotion is separate from playable game registration.
