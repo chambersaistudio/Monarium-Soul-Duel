@@ -1,6 +1,6 @@
 {
   "name": "monarium-soul-duel",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "fflate": "0.8.2",
     "phaser": "^3.80.1"
   },
   "devDependencies": {

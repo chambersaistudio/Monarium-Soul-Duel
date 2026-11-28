@@ -16,9 +16,10 @@ import {
   unlockAudio,
   warmCreature,
   warmWalker,
-  creature,
+  warmDuel,
 } from "./media.js";
-import { Field } from "./field.js";
+import { LANDMARKS, prepareArena, prepareWorld } from "./world-art.js";
+import { Field, savedPosition } from "./field.js";
 import { Duel } from "./duel.js";
 
 const canvas = document.querySelector("#scene"),
@@ -94,13 +95,13 @@ function read(k) {
 function fresh() {
   return {
     version: 2,
+    worldRevision: 2,
     avatar: "player",
     stage: 0,
     starter: null,
     active: null,
     team: [],
-    x: 146,
-    y: 352,
+    ...LANDMARKS.spawn,
     wins: 0,
   };
 }
@@ -118,8 +119,7 @@ function load() {
     starter,
     active: team.includes(s.active) ? s.active : starter,
     team,
-    x: Number.isFinite(s.x) ? s.x : base.x,
-    y: Number.isFinite(s.y) ? s.y : base.y,
+    ...savedPosition(s),
     wins: Math.max(0, Number(s.wins) | 0),
   };
 }
@@ -191,6 +191,7 @@ function modal(name, html, callback) {
 }
 function useMode(next) {
   mode = next;
+  delete app.dataset.loading;
   app.dataset.mode = next;
   lastHud = "";
   closePanel();
@@ -221,7 +222,7 @@ function title() {
     button("practice", "Practice duel", "ghost", "swords") +
     button("guide", "Field guide", "ghost", "book") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.0</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.1</span></footer>';
 }
 function chooseAvatar() {
   const choices = [
@@ -271,7 +272,7 @@ function chooseAvatar() {
         "Dr. Warren Ellis",
         save.stage
           ? "Your partner remembers you. A Soul Sprite is calling from the old shrine."
-          : "Quiet. See those three by the fire? Hold out your hand. Let one of them come to you.",
+          : "Quiet. See those three in the plaza? Hold out your hand. Let one of them come to you.",
         () => {
           if (!save.stage) pick("bond");
         },
@@ -415,21 +416,32 @@ function guide() {
 function beginField() {
   duel = null;
   useMode("field");
-  warmWalker(save.avatar);
-  if (save.active) warmCreature(save.active);
   field = new Field(save, {
     save: persist,
     wild: () => rivalPick(rivalPick(save.starter)),
     interact,
   });
+  const scene = field;
+  app.dataset.loading = "Entering the field…";
   renderFieldHUD();
+  const partners = save.active ? [save.active] : ids;
+  Promise.all([
+    prepareWorld(),
+    warmWalker(save.avatar),
+    ...partners.map(warmCreature),
+  ]).then(() => {
+    if (mode === "field" && field === scene) delete app.dataset.loading;
+  });
 }
 function renderFieldHUD() {
   const o = objectives[save.stage];
   screen.innerHTML =
     '<header class="field-head"><div class="location">' +
-    icon("compass") +
-    "<div><small>RIFT TRAIL</small><strong>" +
+    '<img class="field-avatar" src="' +
+    avatar(save.avatar) +
+    '" alt=""><div><small>' +
+    (save.avatar === "amari" ? "Amari" : "Field Bonder") +
+    "</small><strong>" +
     o[0] +
     "</strong></div></div><div>" +
     soundButton() +
@@ -488,7 +500,7 @@ function interact(location) {
     return;
   }
   if (!save.active) {
-    hint("Meet Dr. Ellis at camp to form a Soul Bond");
+    hint("Meet Dr. Ellis in Starter Town to form a Soul Bond");
     return;
   }
   if (location === "shrine") {
@@ -560,8 +572,6 @@ function team() {
 }
 function startBattle(id, enemy, kind) {
   useMode("battle");
-  warmCreature(id);
-  warmCreature(enemy);
   duel = new Duel(
     id,
     enemy,
@@ -569,7 +579,27 @@ function startBattle(id, enemy, kind) {
     { hint, finish: finishBattle },
     kind === "practice" ? [] : save.team,
   );
+  const encounter = duel;
+  encounter.bonder = save?.avatar || "amari";
+  encounter.loading = true;
+  app.dataset.loading = "Entering the arena…";
   renderBattleHUD();
+  const deck = screen.querySelector(".battle-deck");
+  const viewHeight = Math.min(
+    height,
+    (deck?.getBoundingClientRect().top || height) + 12,
+  );
+  Promise.all([
+    warmDuel(id),
+    warmDuel(enemy),
+    prepareArena(width < viewHeight),
+  ]).then(() => {
+    if (duel !== encounter) return;
+    encounter.loading = false;
+    delete app.dataset.loading;
+    lastHud = "";
+    screen.querySelector(".battle-deck")?.removeAttribute("inert");
+  });
 }
 function statusBar(f, name, side) {
   return (
@@ -577,7 +607,9 @@ function statusBar(f, name, side) {
     side +
     '" style="--element:' +
     monari[f.id].color +
-    '"><span class="owner">' +
+    '"><img class="fighter-portrait" src="' +
+    portrait(f.id) +
+    '" alt=""><div class="fighter-readout"><span class="owner">' +
     name +
     "</span><strong>" +
     monari[f.id].name +
@@ -585,7 +617,7 @@ function statusBar(f, name, side) {
     side +
     '"></i></div><small id="health-' +
     side +
-    '">HP</small></div>'
+    '">HP</small></div></div>'
   );
 }
 function renderBattleHUD() {
@@ -604,7 +636,11 @@ function renderBattleHUD() {
       "foe",
     ) +
     '</div><div id="callout" aria-live="polite"></div>' +
-    '<div class="battle-deck"><div class="energy"><div>AURA <i><b id="aura"></b></i></div><div>SOUL SYNC <i><b id="sync"></b></i></div></div>' +
+    '<div class="battle-deck"' +
+    (duel.loading ? " inert" : "") +
+    ' style="--fighter-color:' +
+    m.color +
+    '"><div class="energy"><div>AURA <i><b id="aura"></b></i></div><div>SOUL SYNC <i><b id="sync"></b></i></div></div>' +
     '<div class="techs"><button class="attack-key" data-attack="strike">' +
     icon("paw") +
     "<strong>" +
@@ -666,17 +702,19 @@ function updateBattleHUD() {
     .classList.toggle("charged", d.sync >= 100);
   const c = document.getElementById("callout");
   c.className = d.tell ? "warning" : "";
-  c.textContent = d.tell
-    ? "Incoming " +
-      monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2 }[d.tell]] +
-      " · Guard!"
-    : d.charging && d.charge >= 0.43
-      ? "Charged · release!"
-      : d.labelLeft > 0
-        ? d.label
-        : !d.started
-          ? "Tap an attack to engage"
-          : "";
+  c.textContent = d.loading
+    ? "Entering the arena…"
+    : d.tell
+      ? "Incoming " +
+        monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2 }[d.tell]] +
+        " · Guard!"
+      : d.charging && d.charge >= 0.43
+        ? "Charged · release!"
+        : d.labelLeft > 0
+          ? d.label
+          : !d.started
+            ? "Tap an attack to engage"
+            : "";
 }
 function finishBattle(outcome) {
   const { kind, p, e } = duel,
@@ -714,7 +752,7 @@ function finishBattle(outcome) {
       (chapter
         ? "Chapter I complete"
         : kind === "wild"
-          ? "Rift shrine"
+          ? "Echo Ridge"
           : "Soul Duel") +
       "</div><h2>" +
       titleText +
@@ -816,7 +854,7 @@ function doAction(act) {
   }
   if (act === "relay" && duel) {
     if (duel.relay()) {
-      warmCreature(duel.p.id);
+      warmDuel(duel.p.id);
       lastHud = "";
       renderBattleHUD();
     } else hint("Finish the current action before relaying");
@@ -956,10 +994,18 @@ window.addEventListener("contextmenu", (e) => {
 function resize() {
   width = app.clientWidth;
   height = app.clientHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Match a phone's native pixel density, with a budget for large tablets.
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    3,
+    2880 / Math.max(width, height),
+    Math.sqrt(4_000_000 / (width * height)),
+  );
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
 }
 new ResizeObserver(resize).observe(app);
 function tick(t) {
@@ -982,9 +1028,9 @@ function tick(t) {
       const where = screen.querySelector(".location strong");
       const area =
         near === "camp"
-          ? "Field camp"
+          ? "Starter Town"
           : near === "shrine"
-            ? "Rift shrine"
+            ? "Echo Ridge"
             : near === "arena"
               ? "Training field"
               : field.pos.x < 325

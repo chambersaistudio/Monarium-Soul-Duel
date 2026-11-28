@@ -93,3 +93,113 @@ test("an incoming telegraph can be guarded, a borrowed partner retains its own H
   assert.equal(d.bench[0].hp, originalHP);
   assert.equal(d.relay(), false);
 });
+
+test("every HD animation ships complete, distinct cels on its registered transparent canvas", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { createHash } = await import("node:crypto");
+  const { default: sharp } = await import("sharp");
+  const {
+    starters,
+    playableBonders,
+    combatClips,
+    followerClips,
+    directions,
+    MONARI_FRAME,
+    BONDER_FRAME,
+    celNumber,
+  } = await import("../v2/cel-format.mjs");
+  for (const id of [...starters, ...playableBonders]) {
+    const human = playableBonders.includes(id);
+    const { width, height } = human ? BONDER_FRAME : MONARI_FRAME;
+    const root = "v2/assets/hd/" + (human ? "bonders/" : "") + id;
+    for (const action of human
+      ? directions
+      : [...combatClips, ...followerClips]) {
+      const hashes = new Set();
+      for (let i = human ? 0 : 1; i <= 8; i++) {
+        const bytes = await readFile(
+          root + "/" + action + "/" + celNumber(i) + ".webp",
+        );
+        const metadata = await sharp(bytes).metadata();
+        assert.deepEqual(
+          [metadata.width, metadata.height, metadata.hasAlpha],
+          [width, height, true],
+          id + "/" + action,
+        );
+        hashes.add(createHash("sha256").update(bytes).digest("hex"));
+      }
+      assert.ok(
+        hashes.size >= 4,
+        id + "/" + action + " should contain a full motion",
+      );
+    }
+  }
+});
+
+test("attack and walk drawing share the same ground and scale, including when facing left", async () => {
+  const { drawCel, MONARI_FRAME } = await import("../v2/cel-format.mjs");
+  const calls: unknown[][] = [];
+  const ctx = {
+    save() {},
+    restore() {},
+    translate(...a: number[]) {
+      calls.push(a);
+    },
+    scale(...a: number[]) {
+      calls.push(a);
+    },
+    drawImage(_: unknown, ...a: number[]) {
+      calls.push(a);
+    },
+  };
+  for (const facing of [-1, 1]) {
+    calls.length = 0;
+    for (const pose of ["idle", "strike", "signature", "walk"])
+      drawCel(ctx, pose, MONARI_FRAME, 75, 120, 256, facing);
+    for (let i = 0; i < 4; i++)
+      assert.deepEqual(calls.slice(i * 3, i * 3 + 3), [
+        [75, 120],
+        [facing, 1],
+        [-128, -225, 256, 256],
+      ]);
+  }
+});
+
+test("the starter and Bonder selection portraits are available at full resolution", async () => {
+  const { default: sharp } = await import("sharp");
+  const { starters, playableBonders, npcs } = await import(
+    "../v2/cel-format.mjs"
+  );
+  for (const root of [
+    ...starters,
+    ...[...playableBonders, ...npcs].map((id) => "bonders/" + id),
+  ]) {
+    const meta = await sharp(
+      "v2/assets/hd/" + root + "/portrait.webp",
+    ).metadata();
+    assert.deepEqual(
+      [meta.width, meta.height, meta.hasAlpha],
+      [512, 512, true],
+      root,
+    );
+  }
+});
+
+test("old saves resume on walkable ground near their previous landmark", async () => {
+  const { savedPosition } = await import("../v2/field.js");
+  const { LANDMARKS, canWalk } = await import("../v2/world-art.js");
+  assert.deepEqual(savedPosition({ x: 146, y: 352 }), LANDMARKS.spawn);
+  for (const [x, y, point] of [
+    [363, 316, LANDMARKS.crossing],
+    [534, 172, LANDMARKS.shrine],
+    [641, 338, LANDMARKS.arena],
+  ] as const) {
+    const position = savedPosition({ x, y });
+    assert.ok(canWalk(position.x, position.y));
+    assert.ok(Math.hypot(position.x - point.x, position.y - point.y) < 15);
+    assert.deepEqual(
+      savedPosition({ ...position, worldRevision: 2 }),
+      position,
+    );
+  }
+});

@@ -1,30 +1,11 @@
-import { actions, rootArt } from "./data.js";
-const cache = new Map();
-export function sprite(url) {
-  if (!cache.has(url)) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = url;
-    cache.set(url, img);
-  }
-  const img = cache.get(url);
-  return img.complete && img.naturalWidth ? img : null;
-}
-const pad = (n) => String(n).padStart(2, "0");
-export const creature = (id, act = "idle", f = 0) =>
-  sprite(
-    rootArt + "monari/" + id + "/" + act + "/" + pad(1 + (f % 8)) + ".png",
-  );
-export const person = (id, dir = "down", f = 0) =>
-  sprite(rootArt + "bonders/" + id + "/" + dir + "/" + pad(f) + ".png");
-export function warmCreature(id) {
-  for (const action of actions)
-    for (let i = 0; i < 8; i++) creature(id, action, i);
-}
-export function warmWalker(id) {
-  for (const dir of ["up", "down", "left", "right"])
-    for (let i = 0; i <= 8; i++) person(id, dir, i);
-}
+import { rootArt } from "./data.js";
+export {
+  warmCreature,
+  warmDuel,
+  warmWalker,
+  creature,
+  person,
+} from "./frame-cache.js";
 let enabled = true,
   track = null,
   trackMode = "",

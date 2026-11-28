@@ -1,5 +1,6 @@
+import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
-import { creature, tone, signatureSound } from "./media.js";
+import { creature, person, tone, signatureSound } from "./media.js";
 import { drawMoveFX, IMPACT_TIME } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
 
@@ -52,7 +53,13 @@ export class Duel {
     this.stepLock = 0;
   }
   relay() {
-    if (!this.bench.length || this.over || this.p.act || this.swapLock > 0)
+    if (
+      this.loading ||
+      !this.bench.length ||
+      this.over ||
+      this.p.act ||
+      this.swapLock > 0
+    )
       return false;
     this.cancelCharge();
     this.guardHeld = false;
@@ -68,7 +75,7 @@ export class Duel {
     return true;
   }
   beginCharge() {
-    if (this.over || this.p.act || this.p.lock > 0) return;
+    if (this.loading || this.over || this.p.act || this.p.lock > 0) return;
     this.charging = true;
     this.charge = 0;
   }
@@ -83,7 +90,8 @@ export class Duel {
     this.charge = 0;
   }
   move(move) {
-    if (this.over || this.p.act || this.p.lock > 0) return false;
+    if (this.loading || this.over || this.p.act || this.p.lock > 0)
+      return false;
     this.cancelCharge();
     if (move === "cast" && this.aura < 28) {
       this.events.hint("Technique needs 28 Aura");
@@ -259,7 +267,7 @@ export class Duel {
   draw(ctx, w, h) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
     const horizon = h * (w < h ? 0.66 : 0.75),
-      size = Math.min(w * 0.35, h * 0.49, 265);
+      size = Math.min(w * (w < h ? 0.53 : 0.4), h * 0.74, 580);
     const x1 = w * this.p.x,
       x2 = w * this.e.x;
     ctx.save();
@@ -268,6 +276,32 @@ export class Duel {
         Math.sin(this.clock * 142) * this.shake,
         Math.cos(this.clock * 106) * this.shake * 0.44,
       );
+    // Bonders stand behind the battle line. The combatants always share one scale.
+    if (w / h > 1.13 && this.bonder) {
+      const coachH = Math.min(size * 0.82, h * 0.54);
+      const behind = horizon - coachH * 0.23;
+      for (const [id, px] of [
+        [this.bonder, 0.088],
+        [this.kind === "wild" || this.kind === "echo" ? null : "renzo", 0.912],
+      ]) {
+        if (!id) continue;
+        const img = person(id);
+        if (!img) continue;
+        ctx.fillStyle = "rgba(38,32,61,.22)";
+        ctx.beginPath();
+        ctx.ellipse(
+          w * px,
+          behind,
+          coachH * 0.13,
+          coachH * 0.024,
+          0,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
+        drawCel(ctx, img, BONDER_FRAME, w * px, behind, coachH);
+      }
+    }
     for (const [actor, enemy, dir] of [
       [this.p, this.e, 1],
       [this.e, this.p, -1],
@@ -310,17 +344,20 @@ export class Duel {
         x -= dir * size * 0.07;
       }
       const img = creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
-      ctx.fillStyle = "#101c256d";
-      ctx.beginPath();
-      ctx.ellipse(x, horizon + 2, size * 0.29, size * 0.065, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.save();
+      ctx.translate(x, horizon + size * 0.009);
+      ctx.scale(size * 0.28, size * 0.045);
+      const shade = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1);
+      shade.addColorStop(0, "rgba(31,21,54,.52)");
+      shade.addColorStop(0.55, "rgba(39,31,56,.28)");
+      shade.addColorStop(1, "rgba(38,23,52,0)");
+      ctx.fillStyle = shade;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
       if (img) {
         ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(dir, 1);
-        ctx.imageSmoothingEnabled = true;
         ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
-        ctx.drawImage(img, -size * 0.5, (-size * 170) / 192, size, size);
+        drawCel(ctx, img, MONARI_FRAME, x, y, size, dir);
         ctx.restore();
       }
       if (this.charging && actor === this.p) {

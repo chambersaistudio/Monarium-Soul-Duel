@@ -2,6 +2,8 @@ import { readFileSync, cpSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
+import { distributeArt, packGroup } from "./tools/hd-art/distribute.mjs";
+
 const intakeBatchPath = resolve(
   __dirname,
   "data/monari-intake/batches/batch_001.json",
@@ -33,11 +35,28 @@ export default defineConfig({
     localIntakeData(),
     {
       name: "monarium-field-assets",
-      closeBundle() {
-        cpSync("v2/assets", "dist/v2/assets", { recursive: true });
+      async closeBundle() {
+        for (const directory of ["title", "audio", "hd"]) {
+          cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
+            recursive: true,
+          });
+        }
+        await distributeArt("dist");
         cpSync("v2/emblem.svg", "dist/v2/emblem.svg");
       },
       configureServer(server) {
+        server.middlewares.use("/v2/art", async (request, response, next) => {
+          const match = /^\/([a-z-]+)\.zip$/.exec(request.url ?? "");
+          if (!match) return next();
+          try {
+            const archive = await packGroup(match[1]);
+            if (!archive) return next();
+            response.setHeader("Content-Type", "application/zip");
+            response.end(Buffer.from(archive));
+          } catch (error) {
+            next(error);
+          }
+        });
         server.middlewares.use((request, _response, next) => {
           if (/^\/admin\/monari-intake\/?(?:\?|$)/.test(request.url ?? ""))
             request.url = "/classic.html";

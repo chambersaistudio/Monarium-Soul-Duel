@@ -12,22 +12,22 @@ const ink = {
   flarepaw: {
     deep: "#a12536",
     dark: "#e44729",
-    mid: "#ff8a36",
-    light: "#ffcf65",
+    mid: "#ff762b",
+    light: "#ffd852",
     white: "#fff5bf",
   },
   droplet: {
     deep: "#18559e",
     dark: "#238cd9",
-    mid: "#44c9ef",
-    light: "#8aeefd",
+    mid: "#28c9ff",
+    light: "#99f8ff",
     white: "#e1ffff",
   },
   sproutodon: {
     deep: "#244b3d",
     dark: "#34885b",
-    mid: "#73bd51",
-    light: "#c0e86d",
+    mid: "#61cf55",
+    light: "#d0ff71",
     white: "#f1ffb7",
   },
 };
@@ -755,6 +755,30 @@ function guard(c, id, p, t, time) {
   c.restore();
 }
 
+// Soft reflected light around the launch and impact keeps a readable silhouette.
+function reflectedLight(c, p, t, d, hit, move) {
+  const strength = move === "signature" ? 1 : move === "cast" ? 0.78 : 0.46;
+  const flight = phase(t, 0.13, hit);
+  const wound = Math.sin(Math.PI * phase(t, 0, hit));
+  const contact = Math.sin(Math.PI * phase(t, hit - 0.06, hit + 0.19));
+  c.save();
+  c.globalCompositeOperation = "screen";
+  for (const [x, y, power] of [
+    [mix(0.12, d, flight), -0.36, wound * 0.34],
+    [d, -0.25, contact * 0.68],
+  ]) {
+    if (power < 0.01) continue;
+    const radius = (0.24 + 0.48 * strength) * Math.sqrt(power + 0.25);
+    const gradient = c.createRadialGradient(x, y, 0, x, y, radius);
+    gradient.addColorStop(0, p.light);
+    gradient.addColorStop(0.4, p.mid);
+    gradient.addColorStop(1, p.mid + "00");
+    c.globalAlpha = power * strength;
+    c.fillStyle = gradient;
+    c.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+  }
+  c.restore();
+}
 export function drawMoveFX(
   ctx,
   { id, move, t, fromX, toX, groundY, size, dir = 1, time = 0 },
@@ -770,6 +794,7 @@ export function drawMoveFX(
   else if (Object.hasOwn(IMPACT_TIME, move)) {
     const hit = IMPACT_TIME[move];
     t = clamp(t);
+    reflectedLight(ctx, p, t, d, hit, move);
     charge(ctx, id, p, t, move);
     if (id === "flarepaw") {
       if (move === "cast") fireVortex(ctx, p, t, d, hit);

@@ -24,7 +24,7 @@ const kits = {
     className: "Tidal bruiser",
     moves: ["Aqua Swipe", "Breaker Ram", "Bubble Dance", "Water Wheel Smash"],
     notes:
-      "Droplet throws its whole shell into a hit. Its water wheel builds from a tight spin into a crushing wave.",
+      "Droplet plants its feet and drives its weight through each punch. Its water wheel builds from a tight spin into a crushing wave.",
     affinity: "Heavy impact",
     recovery: 0.99,
   },
@@ -48,20 +48,11 @@ export const monari = Object.fromEntries(
   ids.map((id) => [id, { ...STORY_MONARI[id], ...kits[id] }]),
 );
 export const objectives = [
-  ["Field camp", "Meet Dr. Ellis at camp", "camp"],
-  ["Rift shrine", "Follow the Soul Sprite to the shrine", "shrine"],
+  ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
+  ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],
   ["Training field", "Meet Renzo at the eastern arena", "arena"],
-  ["Trail cleared", "Revisit camp or challenge Renzo again", "arena"],
-];
-export const actions = [
-  "idle",
-  "strike",
-  "heavy",
-  "cast",
-  "hurt",
-  "guard",
-  "signature",
+  ["Trail cleared", "Return to town or challenge Renzo again", "arena"],
 ];
 export const rootArt = "/v2/assets/";
-export const avatar = (id) => rootArt + "bonders/" + id + "/portrait.webp";
-export const portrait = (id) => rootArt + "monari/" + id + "/portrait.webp";
+export const avatar = (id) => rootArt + "hd/bonders/" + id + "/portrait.webp";
+export const portrait = (id) => rootArt + "hd/" + id + "/portrait.webp";

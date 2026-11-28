@@ -5,11 +5,42 @@ import {
   drawWorld,
   drawWorldFront,
 } from "./world-art.js";
-import { objectives, monari } from "./data.js";
+import { objectives } from "./data.js";
 import { person, creature } from "./media.js";
+
+import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+// The painted region moved the town and shrine. Preserve the nearest landmark
+// when loading a save made on the original map.
+const oldLandmarks = [
+  ["spawn", 146, 352],
+  ["camp", 135, 322],
+  ["crossing", 363, 316],
+  ["shrine", 534, 172],
+  ["arena", 641, 338],
+];
+export function savedPosition(save) {
+  if (!Number.isFinite(save.x) || !Number.isFinite(save.y))
+    return LANDMARKS.spawn;
+  if (save.worldRevision === 2)
+    return canWalk(save.x, save.y) ? { x: save.x, y: save.y } : LANDMARKS.spawn;
+  let nearest = "spawn",
+    best = Infinity;
+  for (const [name, x, y] of oldLandmarks) {
+    const gap = Math.hypot(save.x - x, save.y - y);
+    if (gap < best) {
+      best = gap;
+      nearest = name;
+    }
+  }
+  if (nearest === "camp" || nearest === "spawn") return LANDMARKS.spawn;
+  const p = LANDMARKS[nearest],
+    x = p.x - 9,
+    y = p.y + 7;
+  return canWalk(x, y) ? { x, y } : p;
+}
 const step = 4;
 const dirs = [
   [1, 0],
@@ -69,10 +100,16 @@ export function trail(from, to) {
   return path.reverse();
 }
 function shadow(ctx, x, y, r) {
-  ctx.fillStyle = "#142a2b67";
-  ctx.beginPath();
-  ctx.ellipse(x, y, r, r * 0.34, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(r, r * 0.3);
+  const shade = ctx.createRadialGradient(0, 0, 0.12, 0, 0, 1);
+  shade.addColorStop(0, "rgba(30,17,48,.48)");
+  shade.addColorStop(0.48, "rgba(38,27,47,.30)");
+  shade.addColorStop(1, "rgba(41,29,49,0)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
 }
 function diamond(ctx, x, y, scale, color) {
   ctx.save();
@@ -102,6 +139,15 @@ export class Field {
       ? { x: save.x, y: save.y }
       : { ...LANDMARKS.spawn };
     this.buddy = { x: this.pos.x - 13, y: this.pos.y + 4 };
+    this.buddyDir = "right";
+    this.buddyStride = 0;
+    this.walked = 0;
+    this.pathBehind = [
+      { ...this.buddy, s: -22 },
+      { ...this.pos, s: 0 },
+    ];
+    this.lastStep = -1;
+    this.lastBuddyStep = -1;
     this.dir = "down";
     this.time = 0;
     this.stride = 0;
@@ -166,8 +212,8 @@ export class Field {
     if (canWalk(x, this.pos.y)) this.pos.x = x;
     if (canWalk(this.pos.x, y)) this.pos.y = y;
     const traveled = distance(this.pos, old);
-    this.moving = traveled > 0.01;
-    if (this.moving) {
+    if (traveled > 0.01) {
+      this.lastStep = this.time;
       this.stride += traveled / 4.9;
       this.dir =
         Math.abs(dx) > Math.abs(dy)
@@ -177,12 +223,30 @@ export class Field {
           : dy > 0
             ? "down"
             : "up";
-      const gap = distance(this.pos, this.buddy);
-      if (gap > 19) {
-        const k = Math.min(1, (gap - 19) / gap);
-        this.buddy.x += (this.pos.x - this.buddy.x) * k;
-        this.buddy.y += (this.pos.y - this.buddy.y) * k;
+      this.walked += traveled;
+      this.pathBehind.push({ ...this.pos, s: this.walked });
+      const follow = this.walked - 22;
+      while (this.pathBehind.length > 2 && this.pathBehind[1].s <= follow)
+        this.pathBehind.shift();
+      const [a, b] = this.pathBehind;
+      const mix = clamp((follow - a.s) / (b.s - a.s), 0, 1);
+      const next = { x: a.x + (b.x - a.x) * mix, y: a.y + (b.y - a.y) * mix };
+      const bx = next.x - this.buddy.x,
+        by = next.y - this.buddy.y,
+        travel = Math.hypot(bx, by);
+      if (travel > 0.01) {
+        this.buddyDir =
+          Math.abs(bx) > Math.abs(by)
+            ? bx > 0
+              ? "right"
+              : "left"
+            : by > 0
+              ? "down"
+              : "up";
+        this.buddyStride += travel / 3.8;
+        this.lastBuddyStep = this.time;
       }
+      this.buddy = next;
       this.save.x = Math.round(this.pos.x);
       this.save.y = Math.round(this.pos.y);
       this.footTime += dt;
@@ -191,6 +255,7 @@ export class Field {
         this.events.save();
       }
     }
+    this.moving = this.time - this.lastStep < 0.08;
     this.near =
       ["camp", "shrine", "arena"].find(
         (k) => distance(this.pos, LANDMARKS[k]) < 42,
@@ -215,7 +280,8 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    ctx.imageSmoothingEnabled = false;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     drawWorld(ctx, x, y, vw, vh, this.time);
     const chars = [
       { id: this.avatar, ...this.pos, player: true },
@@ -224,13 +290,33 @@ export class Field {
     ];
     if (!this.save.starter) {
       chars.push(
-        { id: "flarepaw", x: 119, y: 330, mon: true },
-        { id: "droplet", x: 152, y: 327, mon: true },
-        { id: "sproutodon", x: 164, y: 337, mon: true },
+        {
+          id: "flarepaw",
+          x: LANDMARKS.camp.x - 19,
+          y: LANDMARKS.camp.y + 15,
+          mon: true,
+        },
+        {
+          id: "droplet",
+          x: LANDMARKS.camp.x + 5,
+          y: LANDMARKS.camp.y + 19,
+          mon: true,
+        },
+        {
+          id: "sproutodon",
+          x: LANDMARKS.camp.x + 27,
+          y: LANDMARKS.camp.y + 11,
+          mon: true,
+        },
       );
     }
     if (this.save.active)
-      chars.push({ id: this.save.active, ...this.buddy, mon: true });
+      chars.push({
+        id: this.save.active,
+        ...this.buddy,
+        mon: true,
+        follower: true,
+      });
     if (this.save.stage === 1)
       chars.push({
         id: this.events.wild(),
@@ -240,29 +326,43 @@ export class Field {
       });
     chars.sort((a, b) => a.y - b.y);
     for (const c of chars) {
-      const sx = Math.round(c.x - x),
-        sy = Math.round(c.y - y);
+      const sx = c.x - x,
+        sy = c.y - y;
       if (c.mon) {
-        const img =
-          creature(c.id, "idle", Math.floor(this.time * 6) % 8) ||
-          creature(c.id);
-        const sz = c.wild ? 31 : 25;
-        shadow(ctx, sx, sy, 7);
-        if (img) {
-          ctx.save();
-          ctx.translate(sx, sy);
-          if ((this.dir === "left" && !c.wild) || c.wild) ctx.scale(-1, 1);
-          ctx.drawImage(img, -sz / 2, -sz * 0.86, sz, sz);
-          ctx.restore();
-        }
+        const direction = c.follower ? this.buddyDir : "right";
+        const walking = c.follower && this.time - this.lastBuddyStep < 0.09;
+        const vertical = direction === "up" || direction === "down";
+        const clip =
+          c.follower && (walking || vertical)
+            ? vertical
+              ? "walk-" + direction
+              : "walk"
+            : "idle";
+        const frame = walking
+          ? Math.floor(this.buddyStride) % 8
+          : clip === "idle"
+            ? Math.floor(this.time * 6) % 8
+            : 0;
+        const img = creature(c.id, clip, frame) || creature(c.id);
+        const height = c.wild ? 37 : 32;
+        shadow(ctx, sx, sy, height * 0.23);
+        drawCel(
+          ctx,
+          img,
+          MONARI_FRAME,
+          sx,
+          sy,
+          height,
+          direction === "left" || c.wild ? -1 : 1,
+        );
       } else {
-        const dir = c.player ? this.dir : "down",
-          frame =
-            c.player && this.moving ? 1 + (Math.floor(this.stride) % 8) : 0;
-        const img =
-          person(c.id, dir, frame) || person(c.id, dir, 0) || person(c.id);
-        shadow(ctx, sx, sy, 6);
-        if (img) ctx.drawImage(img, sx - 12, sy - 25.5, 24, 28);
+        const dir = c.player ? this.dir : "down";
+        const frame =
+          c.player && this.moving ? 1 + (Math.floor(this.stride) % 8) : 0;
+        const img = person(c.id, dir, frame) || person(c.id, dir, 0);
+        const height = c.id === "warren_ellis" ? 52 : 49;
+        shadow(ctx, sx, sy, height * 0.16);
+        drawCel(ctx, img, BONDER_FRAME, sx, sy, height);
       }
     }
     drawWorldFront(ctx, x, y, vw, vh, this.time, this.pos.y);
@@ -270,7 +370,10 @@ export class Field {
     diamond(
       ctx,
       dest.x - x,
-      dest.y - y - 34 + Math.sin(this.time * 3) * 2,
+      dest.y -
+        y -
+        (this.target() === "shrine" ? 39 : 55) +
+        Math.sin(this.time * 3) * 2,
       1.1,
       "#ffe5a3",
     );

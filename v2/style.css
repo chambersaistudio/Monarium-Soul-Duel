@@ -1193,7 +1193,7 @@ button:active,
   border-radius: 7px;
   background:
     linear-gradient(0deg, #142b33ba, transparent 50%),
-    url("/v2/assets/world/rift-vista.webp") center 56% / cover;
+    url("/v2/assets/title/wide.webp") center 56% / cover;
 }
 .result-art.chapter-vista img {
   filter: drop-shadow(0 3px 4px #0e1d28);
@@ -1218,5 +1218,194 @@ button:active,
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 16/10) {
   .keyart {
     background-position: 76% center;
+  }
+}
+
+/* The same violet rift energy appears in the town, the arena and their HUDs. */
+#app[data-mode="field"],
+#app[data-mode="battle"] {
+  --line: #c6a1ed78;
+  --mint: #c7a0ff;
+}
+.field-avatar {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 72%, #593c74, #221633);
+  border: 1px solid #dfbf82;
+  border-radius: 50%;
+}
+.location {
+  gap: 9px;
+  padding: 4px 14px 4px 5px;
+  background: linear-gradient(105deg, #211a32f2, #211f34dd);
+  border: 1px solid #ccb887b8;
+  box-shadow:
+    inset 0 0 0 2px #e6cc9a21,
+    0 3px 9px #150e2461;
+}
+.location small {
+  color: #dfa9ff;
+}
+.field-head .round,
+.battle-head .round,
+.team-chip,
+.pad button {
+  background: linear-gradient(140deg, #20172de6, #25263bce);
+  border-color: #e5cb93a8;
+}
+.pad {
+  background: radial-gradient(
+    circle,
+    #391f52bb,
+    #2318329e 57%,
+    #e5bb796b 61%,
+    #1f163877 62%,
+    #1d172778 68%
+  );
+  border-color: #dfbd7b96;
+}
+.action-circle {
+  background: radial-gradient(circle at 38% 24%, #633e9b, #302346 56%, #151327);
+  color: #f2d8ff;
+  border-color: #e7c788;
+  box-shadow:
+    inset 0 0 0 3px #41304d,
+    0 3px 11px #18112077;
+}
+.objective {
+  background: linear-gradient(100deg, #181322ed, #29213edd);
+  border-color: #d5ae6d93;
+}
+.battle-deck {
+  background: linear-gradient(118deg, #171625, #201c31 48%, #171726);
+  border-top-color: #d8b279ab;
+}
+.fighter-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(110deg, #15121ff2, #262335df);
+  border: 1px solid #ad84d18c;
+  border-top: 2px solid var(--element);
+  color: #fff;
+}
+.fighter-status.foe {
+  flex-direction: row-reverse;
+}
+.fighter-portrait {
+  width: clamp(37px, 4vw, 60px);
+  height: clamp(39px, 4vw, 60px);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px #0a0814aa);
+}
+.fighter-readout {
+  flex: 1;
+  min-width: 0;
+}
+.hp {
+  background: #120e1c;
+  box-shadow: 0 0 0 1px #a59bb847;
+}
+.hp i {
+  background: linear-gradient(90deg, #45b846, #abf265);
+}
+.energy b {
+  background: linear-gradient(90deg, #536df0, #69e8ff);
+}
+.energy #sync {
+  background: linear-gradient(90deg, #7e37e0, #e190ff);
+}
+.attack-key {
+  background: linear-gradient(135deg, #372b43, #222131);
+  border-color: #bd9dc980;
+  text-shadow: 0 1px 3px #0b0819;
+}
+.attack-key[data-attack="strike"],
+.attack-key[data-attack="cast"] {
+  border-color: color-mix(in srgb, var(--fighter-color) 70%, #726278);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--fighter-color) 23%, #211a2c),
+    #211e2c 88%
+  );
+}
+.attack-key[data-attack="strike"] svg,
+.attack-key[data-attack="cast"] svg {
+  color: var(--fighter-color);
+}
+.attack-key[data-attack="guard"] svg {
+  color: #a3dbff;
+}
+.attack-key.burst {
+  background: linear-gradient(135deg, #513763, #2c243c);
+  border-color: #b18ace;
+}
+.attack-key.burst svg {
+  color: #e9b3ff;
+}
+.attack-key.charged {
+  border-color: #f7c7ff;
+  background: linear-gradient(120deg, #853bbb, #3e2457);
+  box-shadow: 0 0 16px #bc67eb66;
+}
+@media (max-width: 520px) {
+  .fighter-status {
+    gap: 4px;
+    padding: 5px 6px;
+  }
+  .fighter-portrait {
+    width: 30px;
+    height: 39px;
+  }
+  .fighter-status .owner {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .fighter-status strong {
+    font-size: 15px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .field-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .fighter-portrait {
+    width: 34px;
+    height: 39px;
+  }
+  .fighter-status {
+    padding: 3px 9px;
+  }
+  .location {
+    padding: 4px 9px 4px 5px;
+  }
+}
+
+#app[data-loading] #screen {
+  visibility: hidden;
+}
+#app[data-loading]::after {
+  content: attr(data-loading);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: #ffedca;
+  font:
+    600 clamp(1.45rem, 4vw, 2rem) Georgia,
+    serif;
+  text-shadow: 0 2px 8px #181028;
+  background:
+    linear-gradient(120deg, #16102ed9, #301a45bc),
+    url("/v2/assets/title/wide.webp") center/cover;
+}
+@media (orientation: portrait) {
+  #app[data-loading]::after {
+    background-image:
+      linear-gradient(120deg, #16102ed9, #301a45bc),
+      url("/v2/assets/title/tall.webp");
   }
 }

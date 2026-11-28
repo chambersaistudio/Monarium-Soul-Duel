@@ -1,0 +1,108 @@
+import { unzipSync } from "fflate";
+import { celNumber, playableBonders } from "./cel-format.mjs";
+
+const archives = new Map();
+const clips = new Map();
+const stills = new Map();
+// At most eight ongoing or decoded animations. GPU textures are disposable,
+// compressed WebP bytes are kept for quick re-entry and repeated moves.
+const maxClips = 8;
+function archive(name) {
+  if (!archives.has(name)) {
+    const read = fetch("/v2/art/" + name + ".zip")
+      .then((response) => {
+        if (!response.ok) throw Error(String(response.status));
+        return response.arrayBuffer();
+      })
+      .then((buffer) => unzipSync(new Uint8Array(buffer)))
+      .catch(() => null);
+    archives.set(name, read);
+  }
+  return archives.get(name);
+}
+function decode(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("Unable to load character art"));
+    image.src = url;
+  });
+}
+async function loadImage(bytes, fallback) {
+  if (bytes) {
+    const url = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+    try {
+      return await decode(url);
+    } catch {
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  return decode(fallback);
+}
+function animation(root, clip, group, count, first) {
+  const key = root + "/" + clip;
+  let state = clips.get(key);
+  if (state && !(state.failed && performance.now() > state.retryAfter)) {
+    clips.delete(key);
+    clips.set(key, state);
+    return state;
+  }
+  state = { images: [], failed: false };
+  clips.set(key, state);
+  if (clips.size > maxClips) clips.delete(clips.keys().next().value);
+  state.ready = archive(group)
+    .then(async (entries) => {
+      if (clips.get(key) !== state) return;
+      await Promise.all(
+        Array.from({ length: count }, async (_, i) => {
+          const file = clip + "/" + celNumber(i + first) + ".webp";
+          const image = await loadImage(
+            entries?.[file],
+            "/v2/assets/hd/" + root + "/" + file,
+          );
+          state.images[i] = image;
+        }),
+      );
+    })
+    .catch(() => {
+      state.failed = true;
+      state.retryAfter = performance.now() + 2200;
+      archives.delete(group);
+    });
+  return state;
+}
+const creatureGroup = (id, clip) =>
+  id +
+  (clip === "idle" ? "-idle" : clip.startsWith("walk") ? "-walk" : "-battle");
+function creatureClip(id, clip) {
+  return animation(id, clip, creatureGroup(id, clip), 8, 1);
+}
+export function creature(id, clip = "idle", frame = 0) {
+  const { images } = creatureClip(id, clip);
+  return images[frame % 8] || images[0] || null;
+}
+export function warmCreature(id) {
+  return creatureClip(id, "idle").ready;
+}
+export async function warmDuel(id) {
+  await Promise.all([warmCreature(id), archive(id + "-battle")]);
+  return creatureClip(id, "strike").ready;
+}
+export function warmWalker(id) {
+  return animation("bonders/" + id, "down", id + "-bonder", 9, 0).ready;
+}
+export function person(id, dir = "down", frame = 0) {
+  if (playableBonders.includes(id)) {
+    const { images } = animation("bonders/" + id, dir, id + "-bonder", 9, 0);
+    return images[frame] || images[0] || null;
+  }
+  if (!stills.has(id)) {
+    const image = new Image();
+    image.src = "/v2/assets/hd/bonders/" + id + "/down/00.webp";
+    stills.set(id, image);
+  }
+  const img = stills.get(id);
+  return img.complete && img.naturalWidth ? img : null;
+}
