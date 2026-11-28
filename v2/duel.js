@@ -16,7 +16,7 @@ const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const arc = (t) => Math.sin(Math.PI * clamp(t, 0, 1));
 function fighter(id, hp, x) {
-  return { id, hp, max: hp, x, act: null, hurt: 0, lock: 0, flash: 0 };
+  return { id, hp, max: hp, x, act: null, hurt: 0, lock: 0, flash: 0, cooldowns: [0, 0, 0, 0] };
 }
 export class Duel {
   constructor(player, enemy, kind, events, team = []) {
@@ -93,6 +93,23 @@ export class Duel {
     if (this.loading || this.over || this.p.act || this.p.lock > 0)
       return false;
     this.cancelCharge();
+    const slot = /^tech[0-3]$/.test(move) ? Number(move.slice(4)) : -1;
+    const technique = slot >= 0 ? monari[this.p.id].techniques[slot] : null;
+    if (technique) {
+      if (this.p.cooldowns[slot] > 0) return false;
+      if (this.aura < technique.cost) {
+        this.events.hint(technique.name + " needs " + technique.cost + " Aura");
+        return false;
+      }
+      this.aura -= technique.cost;
+      this.p.cooldowns[slot] = technique.cooldown;
+      this.started = true;
+      this.attack(this.p, technique.clip);
+      this.p.act.technique = technique;
+      this.label = technique.name;
+      return true;
+    }
+    if (!Object.hasOwn(DURATION, move)) return false;
     if (move === "cast" && this.aura < 28) {
       this.events.hint("Technique needs 28 Aura");
       return false;
@@ -137,7 +154,7 @@ export class Duel {
       if (!mine) this.sync = clamp(this.sync + 12, 0, 100);
       return;
     }
-    let value = { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
+    let value = actor.act?.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
     value +=
       actor.id === "droplet" && ["heavy", "strike"].includes(move) ? 3 : 0;
     if (!mine) value = Math.round(value * (this.kind === "wild" ? 0.72 : 0.92));
@@ -206,7 +223,9 @@ export class Duel {
     if (this.charging) this.charge = Math.min(1.3, this.charge + dt);
     this.swapLock = Math.max(0, this.swapLock - dt);
     this.stepLock = Math.max(0, this.stepLock - dt);
-    this.aura = Math.min(100, this.aura + dt * 6.2);
+    this.aura = Math.min(100, this.aura + dt * 4);
+    for (const f of [this.p, ...this.bench])
+      f.cooldowns = f.cooldowns.map(left => Math.max(0, left - dt));
     for (const [a, b] of [
       [this.p, this.e],
       [this.e, this.p],
@@ -264,10 +283,10 @@ export class Duel {
       }
     }
   }
-  draw(ctx, w, h) {
+  draw(ctx, w, h, arenaHeight = h) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
-    const horizon = h * (w < h ? 0.66 : 0.75),
-      size = Math.min(w * (w < h ? 0.53 : 0.4), h * 0.74, 580);
+    const horizon = arenaHeight * (w < h ? 0.86 : 0.96),
+      size = Math.min(w * (w < h ? 0.53 : 0.4), arenaHeight * 0.74, 580);
     const x1 = w * this.p.x,
       x2 = w * this.e.x;
     ctx.save();

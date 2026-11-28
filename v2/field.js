@@ -8,7 +8,7 @@ import {
 import { objectives } from "./data.js";
 import { person, creature } from "./media.js";
 
-import { drawCel, MONARI_FRAME, BONDER_FRAME, bonderWalkSequence } from "./cel-format.mjs";
+import { drawCel, MONARI_FRAME, BONDER_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -359,7 +359,7 @@ export class Field {
         const dir = c.player ? this.dir : "down";
         const walk = bonderWalkSequence(c.id, dir);
         const frame = c.player && this.moving
-          ? walk[Math.floor(this.stride * walk.length) % walk.length]
+          ? walk[Math.floor(this.stride * 39.2 / bonderWalkDistance(c.id, dir) * walk.length) % walk.length]
           : 0;
         const img = person(c.id, dir, frame) || person(c.id, dir, 0);
         const height = c.id === "warren_ellis" ? 52 : 49;

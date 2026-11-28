@@ -13,6 +13,12 @@ const kits = {
       "Flame Vortex",
       "Flame Paw Barrage",
     ],
+    techniques: [
+      { name: "Ember Claws", clip: "strike", icon: "paw", cost: 18, power: 18, cooldown: 3 },
+      { name: "Ember Shot", clip: "cast", icon: "bolt", cost: 22, power: 22, cooldown: 4 },
+      { name: "Flame Vortex", clip: "cast", icon: "fire", cost: 28, power: 26, cooldown: 5 },
+      { name: "Blaze Charge", clip: "heavy", icon: "swords", cost: 32, power: 30, cooldown: 6 },
+    ],
     notes:
       "Flarepaw closes the gap with burning palms. Its spiral of flame can reach across the arena.",
     affinity: "Fast recovery",
@@ -23,6 +29,12 @@ const kits = {
     code: "Tide",
     className: "Tidal bruiser",
     moves: ["Aqua Swipe", "Breaker Ram", "Bubble Dance", "Water Wheel Smash"],
+    techniques: [
+      { name: "Aqua Splash", clip: "cast", icon: "water", cost: 18, power: 18, cooldown: 3 },
+      { name: "Breaker Ram", clip: "heavy", icon: "bolt", cost: 22, power: 22, cooldown: 4 },
+      { name: "Bubble Dance", clip: "cast", icon: "water", cost: 28, power: 26, cooldown: 5 },
+      { name: "Frost Pounce", clip: "heavy", icon: "paw", cost: 32, power: 30, cooldown: 6 },
+    ],
     notes:
       "Droplet plants its feet and drives its weight through each punch. Its water wheel builds from a tight spin into a crushing wave.",
     affinity: "Heavy impact",
@@ -37,6 +49,12 @@ const kits = {
       "Rootbreaker Stomp",
       "Vine Snare",
       "Wildwood Eruption",
+    ],
+    techniques: [
+      { name: "Vine Lash", clip: "strike", icon: "leaf", cost: 18, power: 18, cooldown: 3 },
+      { name: "Seed Shot", clip: "cast", icon: "bolt", cost: 22, power: 22, cooldown: 4 },
+      { name: "Vine Snare", clip: "cast", icon: "leaf", cost: 28, power: 26, cooldown: 5 },
+      { name: "Root Pulse", clip: "heavy", icon: "swords", cost: 32, power: 30, cooldown: 6 },
     ],
     notes:
       "Sproutodon plants its feet to direct roots under the field. Read an incoming attack and let its guard do the work.",

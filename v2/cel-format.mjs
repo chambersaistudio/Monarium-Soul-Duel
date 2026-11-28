@@ -27,11 +27,14 @@ export const followerClips = ["walk", "walk-up", "walk-down"];
 export const bonderWalkCount = 6;
 const fullBonderWalk = Object.freeze([1, 2, 3, 4, 5, 6]);
 const amariWalks = Object.freeze({
-  right: Object.freeze([1, 2, 3, 4, 5, 6, 8]),
-  left: Object.freeze([1, 4, 5, 6]),
+  right: Object.freeze(Array.from({ length: 30 }, (_, i) => i + 1)),
+  left: Object.freeze(Array.from({ length: 30 }, (_, i) => i + 1)),
 });
 export function bonderWalkSequence(id, direction) {
   return (id === "amari" && amariWalks[direction]) || fullBonderWalk;
+}
+export function bonderWalkDistance(id, direction) {
+  return id === "amari" && ["left", "right"].includes(direction) ? 74 : 39.2;
 }
 export function bonderFrameCount(id, direction) {
   return Math.max(bonderWalkCount, ...bonderWalkSequence(id, direction)) + 1;

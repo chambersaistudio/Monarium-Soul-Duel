@@ -1,4 +1,4 @@
-import { bonderWalkSequence, celNumber, combatClips, directions, followerClips, playableBonders, starters } from "./cel-format.mjs";
+import { bonderWalkSequence, bonderWalkDistance, celNumber, combatClips, directions, followerClips, playableBonders, starters } from "./cel-format.mjs";
 import { monari } from "./data.js";
 
 const byId = id => document.getElementById(id);
@@ -8,7 +8,7 @@ const labels = { idle: "Idle", hurt: "Hit reaction", guard: "Guard", walk: "Walk
 const attacks = ["strike", "heavy", "cast", "signature"];
 const duration = { idle: 8 / 6, strike: .58, heavy: .94, cast: 1.18, signature: 2.05, guard: .92, hurt: .25 };
 const path = () => actor.value + "/" + clip.value;
-const key = () => path() + (path() === "amari/right" ? "@continuous-v1" : "");
+const key = () => path() + (actor.value === "amari" && ["left", "right"].includes(clip.value) ? "@video-clean-v2" : "");
 const human = () => playableBonders.includes(actor.value);
 const storageKey = "monarium-frame-review-v1";
 let cuts = {};
@@ -52,7 +52,7 @@ function advance(direction, available) {
   frame = direction > 0 ? (options[0] ?? available[0]) : (options.at(-1) ?? available.at(-1));
 }
 function delay() {
-  const seconds = human() ? (39.2 / 74) : clip.value.startsWith("walk") ? (8 * 3.8 / 74) : duration[clip.value];
+  const seconds = human() ? (bonderWalkDistance(actor.value, clip.value) / 74) : clip.value.startsWith("walk") ? (8 * 3.8 / 74) : duration[clip.value];
   const modifier = clip.value === "strike" ? monari[actor.value].recovery : 1;
   return 1000 * seconds * modifier / sequence.length / Number(byId("speed").value);
 }

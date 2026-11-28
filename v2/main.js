@@ -384,15 +384,8 @@ function guide() {
       "</h3><p>" +
       m.notes +
       '</p></div></div><div class="move-list">' +
-      m.moves
-        .map(
-          (x, i) =>
-            "<div><small>" +
-            ["Basic", "Charged", "Technique", "Soul Burst"][i] +
-            "</small><b>" +
-            x +
-            "</b></div>",
-        )
+      [["Basic", m.moves[0]], ...m.techniques.map(t => [t.cost + " Aura", t.name]), ["Soul Burst", m.moves[3]]]
+        .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
       '</div><div class="page-nav">' +
       round("prev", "Previous Monari", "left") +
@@ -613,6 +606,7 @@ function statusBar(f, name, side) {
     name +
     "</span><strong>" +
     monari[f.id].name +
+    '<span class="element-mark" role="img" aria-label="' + monari[f.id].element + '">' + icon(elIcon(f.id)) + '</span>' +
     '</strong><div class="hp"><i id="hp-' +
     side +
     '"></i></div><small id="health-' +
@@ -638,36 +632,17 @@ function renderBattleHUD() {
     '</div><div id="callout" aria-live="polite"></div>' +
     '<div class="battle-deck"' +
     (duel.loading ? " inert" : "") +
-    ' style="--fighter-color:' +
-    m.color +
-    '"><div class="energy"><div>AURA <i><b id="aura"></b></i></div><div>SOUL SYNC <i><b id="sync"></b></i></div></div>' +
-    '<div class="techs"><button class="attack-key" data-attack="strike">' +
-    icon("paw") +
-    "<strong>" +
-    m.moves[0] +
-    "</strong><small>Tap / hold to charge</small></button>" +
-    '<button class="attack-key" data-attack="cast">' +
-    icon(elIcon(m.id)) +
-    "<strong>" +
-    m.moves[2] +
-    "</strong><small>28 Aura</small></button>" +
-    '<button class="attack-key" data-attack="guard">' +
-    icon("shield") +
-    "<strong>Guard</strong><small>Build Sync</small></button>" +
-    '<button class="attack-key burst" data-attack="signature">' +
-    icon("burst") +
-    '<strong>Soul Burst</strong><small id="sync-number">38 / 100</small></button></div>' +
-    '<div class="duel-tools"><button class="evade" data-attack="step">' +
-    icon("step") +
-    " Aura step</button>" +
-    (duel.bench.length
-      ? '<button class="evade relay" data-do="relay">' +
-        icon("crest") +
-        " Relay · " +
-        monari[duel.bench[0].id].name +
-        "</button>"
-      : "") +
-    "</div></div>";
+    ' style="--fighter-color:' + m.color + '">' +
+    '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong></button>' +
+    '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong></button>' +
+    '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong></button></div>' +
+    '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i></div>' +
+    '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
+    '<div class="techs">' + m.techniques.map((t, i) =>
+      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + icon(t.icon) + '<strong>' + t.name + '</strong><small data-cost="' + i + '">' + t.cost + ' Aura</small></button>'
+    ).join("") + '</div></div>' +
+    '<div class="relay-controls"><button class="battle-circle relay" data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
+
 }
 function updateBattleHUD() {
   const d = duel,
@@ -680,6 +655,8 @@ function updateBattleHUD() {
       d.labelLeft > 0 ? d.label : "",
       d.started,
       d.charging && d.charge >= 0.43,
+      d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
+      !!d.p.act, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
     ];
   const sig = values.join("|");
   if (sig === lastHud) return;
@@ -700,6 +677,17 @@ function updateBattleHUD() {
   screen
     .querySelector('[data-attack="signature"]')
     .classList.toggle("charged", d.sync >= 100);
+  const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0;
+  const burst = screen.querySelector('[data-attack="signature"]');
+  burst.setAttribute("aria-disabled", String(busy || d.sync < 100));
+  document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
+  monari[d.p.id].techniques.forEach((t, i) => {
+    const el = screen.querySelector('[data-attack="tech' + i + '"]');
+    const left = d.p.cooldowns[i];
+    el.disabled = busy || left > 0 || d.aura < t.cost;
+    el.querySelector("small").textContent = left > 0 ? left.toFixed(1) + "s" : t.cost + " Aura";
+  });
+  screen.querySelector('[data-do="relay"]').disabled = busy || !d.bench.length || d.swapLock > 0;
   const c = document.getElementById("callout");
   c.className = d.tell ? "warning" : "";
   c.textContent = d.loading
@@ -953,8 +941,9 @@ window.addEventListener("keydown", (e) => {
   }
   if (mode === "battle") {
     const move = {
+      "1": "tech0", "2": "tech1", "3": "tech2", "4": "tech3",
       j: "strike",
-      k: "cast",
+      k: "tech2",
       l: "guard",
       u: "signature",
       i: "step",
@@ -1056,7 +1045,7 @@ function tick(t) {
     const cap =
       screen.querySelector(".battle-deck")?.getBoundingClientRect().top ||
       height;
-    duel.draw(ctx, width, Math.min(height, cap + 12));
+    duel.draw(ctx, width, height, Math.min(height, cap + 12));
     updateBattleHUD();
   }
   requestAnimationFrame(tick);

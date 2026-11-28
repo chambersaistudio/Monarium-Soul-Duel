@@ -3,6 +3,7 @@ import test from "node:test";
 
 Object.assign(globalThis, {
   Image: class {},
+  Audio: class { play() { return Promise.resolve(); } pause() {} },
   document: { addEventListener() {} },
 });
 
@@ -202,5 +203,31 @@ test("old saves resume on walkable ground near their previous landmark", async (
       savedPosition({ ...position, worldRevision: 2 }),
       position,
     );
+  }
+});
+
+test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst separate", async () => {
+  const { Duel } = await import("../v2/duel.js");
+  const { monari } = await import("../v2/data.js");
+  for (const id of ["flarepaw", "droplet", "sproutodon"]) {
+    assert.equal(monari[id].techniques.length, 4);
+    for (let slot = 0; slot < 4; slot++) {
+      const d = new Duel(id, "droplet", "practice", { hint() {}, finish() {} });
+      const t = monari[id].techniques[slot];
+      d.aura = t.cost - 1;
+      assert.equal(d.move("tech" + slot), false);
+      d.aura = 100;
+      assert.equal(d.move("tech" + slot), true);
+      assert.equal(d.aura, 100 - t.cost);
+      assert.equal(d.p.act.technique.name, t.name);
+      assert.equal(d.move("tech" + slot), false);
+      for (let i = 0; i < 100; i++) d.update(1 / 60);
+      assert.ok(d.e.hp < d.e.max);
+      assert.equal(d.move("tech" + slot), false, "cooldown survives the animation");
+      assert.equal(d.move("signature"), false);
+      d.sync = 100;
+      assert.equal(d.move("signature"), true);
+      assert.equal(d.sync, 0);
+    }
   }
 });
