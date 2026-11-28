@@ -1,5 +1,11 @@
 # Agent Collaboration Rules
 
+## Monarium 2.0
+
+The creator assigned the First Rift mobile game, its gameplay, visuals, and sprite production to Codex. The live 2.0 entry is `index.html` and `v2/`. Build from the current production branch, keep the individual frame folders, and verify the mobile story and duel routes. See [the checkpoint](docs/gameplay/THE_FIRST_RIFT.md). The older ownership guidance below describes the Classic engine and tools.
+
+## Classic collaboration
+
 This repository uses two AI coding agents with intentionally separate areas of ownership.
 Keep changes small, focused, and easy to merge.
 

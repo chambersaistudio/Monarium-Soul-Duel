@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 export const MAX_RENDER_DPR = 2;
+export const MAX_MOBILE_RENDER_DPR = 1;
 
 let lastAppliedKey = '';
 let lastLoggedKey = '';
@@ -9,7 +10,11 @@ const DEBUG_ENABLED = typeof window !== 'undefined' && new URLSearchParams(windo
 export function getRenderDpr(): number {
   if (typeof window === 'undefined') return 1;
   const dpr = Number(window.devicePixelRatio) || 1;
-  return Math.max(1, Math.min(MAX_RENDER_DPR, dpr));
+  const params = new URLSearchParams(window.location.search);
+  const forceHighRes = params.has('hires');
+  const isMobileTouch = !forceHighRes && (navigator.maxTouchPoints ?? 0) > 0;
+  const maxDpr = isMobileTouch ? MAX_MOBILE_RENDER_DPR : MAX_RENDER_DPR;
+  return Math.max(1, Math.min(maxDpr, dpr));
 }
 
 export function viewportCssSize(): { width: number; height: number } {
@@ -128,9 +133,18 @@ export function applyHighDpiCanvas(game: Phaser.Game, reason = 'sync'): void {
     game.renderer.resize(renderW, renderH);
   }
 
+  // Pointer page coordinates must be scaled into drawing-buffer pixels so
+  // camera.getWorldPoint / hit-tests resolve correctly for both camera kinds
+  // below (buffer-space zoom=1 cameras and CSS-space zoom=dpr cameras).
+  game.scale.displayScale.set(dpr, dpr);
+
   game.scene.scenes.forEach(scene => {
     scene.cameras?.cameras.forEach(camera => {
       camera.setViewport(0, 0, renderW, renderH);
+      // Zoom must scale from the top-left, not the viewport centre, so the
+      // CSS-pixel world (0..cssW) maps exactly onto the DPR-sized buffer.
+      // With the default centre origin a zoom of dpr pushes content off-canvas.
+      camera.setOrigin(0, 0);
       // StoryOverworldScene and ClassicSoulDuelScene lay out their Phaser
       // worlds directly in renderer pixels so the map/battlefield fill the
       // DPR-sized drawing buffer. Other legacy scenes keep CSS-pixel

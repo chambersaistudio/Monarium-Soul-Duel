@@ -1,19 +1,87 @@
-import { defineConfig } from 'vite';
+import { readFileSync, cpSync } from "node:fs";
+import { resolve } from "node:path";
+import { defineConfig, type Plugin } from "vite";
+
+import { distributeArt, packGroup } from "./tools/hd-art/distribute.mjs";
+
+const intakeBatchPath = resolve(
+  __dirname,
+  "data/monari-intake/batches/batch_001.json",
+);
+const intakePublicPath = "/data/monari-intake/batches/batch_001.json";
+
+function localIntakeData(): Plugin {
+  return {
+    name: "monarium-local-intake-data",
+    configureServer(server) {
+      server.middlewares.use(intakePublicPath, (_request, response) => {
+        response.setHeader("Content-Type", "application/json");
+        response.end(readFileSync(intakeBatchPath, "utf8"));
+      });
+    },
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "data/monari-intake/batches/batch_001.json",
+        source: readFileSync(intakeBatchPath, "utf8"),
+      });
+    },
+  };
+}
 
 export default defineConfig({
-  base: './',
+  base: "/",
+  plugins: [
+    localIntakeData(),
+    {
+      name: "monarium-field-assets",
+      async closeBundle() {
+        for (const directory of ["title", "audio", "hd"]) {
+          cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
+            recursive: true,
+          });
+        }
+        await distributeArt("dist");
+        cpSync("v2/emblem.svg", "dist/v2/emblem.svg");
+      },
+      configureServer(server) {
+        server.middlewares.use("/v2/art", async (request, response, next) => {
+          const match = /^\/([a-z-]+)\.zip$/.exec(request.url ?? "");
+          if (!match) return next();
+          try {
+            const archive = await packGroup(match[1]);
+            if (!archive) return next();
+            response.setHeader("Content-Type", "application/zip");
+            response.end(Buffer.from(archive));
+          } catch (error) {
+            next(error);
+          }
+        });
+        server.middlewares.use((request, _response, next) => {
+          if (/^\/admin\/monari-intake\/?(?:\?|$)/.test(request.url ?? ""))
+            request.url = "/classic.html";
+          next();
+        });
+      },
+    },
+  ],
   build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
+    outDir: "dist",
+    assetsDir: "assets",
     rollupOptions: {
+      input: {
+        game: resolve(__dirname, "index.html"),
+        spriteReview: resolve(__dirname, "sprite-review.html"),
+        classic: resolve(__dirname, "classic.html"),
+      },
       output: {
         manualChunks: {
-          phaser: ['phaser']
-        }
-      }
-    }
+          phaser: ["phaser"],
+        },
+      },
+    },
   },
   server: {
-    port: 3000
-  }
+    port: 3000,
+  },
 });

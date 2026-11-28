@@ -4,9 +4,11 @@ import { ClassicActor } from '../entities/ClassicActor';
 import { ClassicBattleEngine } from '../systems/ClassicBattleEngine';
 import { SoulSyncSystem } from '../systems/SoulSyncSystem';
 import { AudioManager } from '../systems/AudioManager';
-import { CLASSIC_MOVES, CLASSIC_COMMAND_SETS, BACK_COMMAND } from '../data/classicMoveData';
+import { CLASSIC_MOVES, BACK_COMMAND } from '../data/classicMoveData';
+import { getSpecialMoveForMonari, type SpecialMoveConfig } from '../data/specialMoveRegistry';
 import { MINARI_ROSTER } from '../data/minariData';
 import { PLAYER_PROFILE } from '../data/playerProfile';
+import { PlayerSaveManager } from '../systems/PlayerSaveManager';
 import { CLASSIC_BATTLE_CONFIG } from '../config/classicBattleConfig';
 import { DAMAGE_FORMULA } from '../config/combatFormulaConfig';
 import { UI_THEME, elementColor } from '../config/uiTheme';
@@ -118,13 +120,14 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
   private mainCursor     = 0;
   private mainBtnImgs:   Phaser.GameObjects.Image[]    = [];
   private mainBtnGfxs:   Phaser.GameObjects.Graphics[] = [];
-  private mainBtnTexts:  Phaser.GameObjects.Text[]     = [];
+  private mainBtnTexts:  Array<Phaser.GameObjects.Text | null> = [];
   private mainBtnW       = 0;
   private mainBtnH       = 0;
   private readonly MAIN_BTNS = [
     { key: 'fight',   label: 'FIGHT' },
     { key: 'bag',     label: 'BAG'   },
     { key: 'capture', label: 'BOND'  },
+    { key: 'special', label: 'SPECIAL' },
     { key: 'run',     label: 'RUN'   },
   ] as const;
 
@@ -185,10 +188,20 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
   private playerLevel = 1;
   private enemyLevel  = 1;
   private resizeTimer?: Phaser.Time.TimerEvent;
+  private battleStartTimer?: Phaser.Time.TimerEvent;
+  private isShuttingDown = false;
+  private playerSpecialCharge = 0;
+  private enemySpecialCharge = 0;
+  private specialInProgress = false;
+  private lastMoveByRole: Partial<Record<ClassicActorRole, string>> = {};
 
   constructor() { super({ key: 'ClassicSoulDuelScene' }); }
 
   shutdown(): void {
+    this.isShuttingDown = true;
+    this.resizeTimer?.remove(false);
+    this.battleStartTimer?.remove(false);
+    this.audio?.stopBgm();
     this.domHud?.destroy();
   }
 
@@ -197,14 +210,21 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
   preload(): void {
     const { background } = CLASSIC_BATTLE_CONFIG;
     this.load.image(`bg_${background}`, `assets/backgrounds/classic/${background}.png`);
-    ['flarepaw', 'droplet', 'sproutodon', 'umbravine', 'umbrelette', 'uvee'].forEach(id => {
+
+    const ctx = this.registry.get('classic_battle_context') as ClassicBattleContext | null;
+    const playerMinId = ctx?.playerMinariId ?? 'flarepaw';
+    const enemyMinId = ctx?.enemyMinariId ?? 'droplet';
+    const battleMonariIds = new Set([playerMinId, enemyMinId]);
+
+    // Mobile was running out of memory as battle preload queued every roster image
+    // on top of the normalized animation frames already prepared by PreloadScene.
+    // The battle HUD only needs the two combatants plus the player's trainer plate.
+    battleMonariIds.forEach(id => {
       preloadVisualCandidates(this, 'monari', id, visualCandidates(getMonariVisualPaths(id)));
     });
-    ['player', 'renzo', 'warren_ellis'].forEach(id => {
-      preloadVisualCandidates(this, 'character', id, visualCandidates(getCharacterVisualPaths(id)));
-    });
+    preloadVisualCandidates(this, 'character', 'player', visualCandidates(getCharacterVisualPaths('player')));
 
-    // UI panel frames, buttons, icons
+    // UI panel frames and command buttons
     this.load.image('ui_panel_left',   'assets/ui/battle/frames/panel_monari_left_empty.png');
     this.load.image('ui_panel_right',  'assets/ui/battle/frames/panel_monari_right_empty.png');
     this.load.image('ui_soulsync_bar', 'assets/ui/battle/frames/soulsync_bar_empty.png');
@@ -213,12 +233,22 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
     this.load.image('ui_btn_bag',      'assets/ui/battle/buttons/btn_bag.png');
     this.load.image('ui_btn_bond',     'assets/ui/battle/buttons/btn_bond.png');
     this.load.image('ui_btn_run',      'assets/ui/battle/buttons/btn_run.png');
-    (['fire','water','flora','wind','thunder','stone','steel','light','dark','aether','ice','neutral'] as const).forEach(el =>
-      this.load.image(`ui_elem_${el}`, `assets/ui/elements/${el}.png`)
+
+    const elementIds = new Set(
+      [...battleMonariIds].map(id => MINARI_ROSTER[id]?.element ?? 'neutral'),
     );
-    (['male','female','unknown'] as const).forEach(g =>
-      this.load.image(`ui_gender_${g}`, `assets/ui/icons/gender_${g}.png`)
+    elementIds.add('neutral');
+    elementIds.forEach(el => {
+      this.load.image(`ui_elem_${el}`, `assets/ui/elements/${el}.png`);
+    });
+
+    const genderIds = new Set(
+      [...battleMonariIds].map(id => MINARI_ROSTER[id]?.gender ?? 'unknown'),
     );
+    genderIds.add('unknown');
+    genderIds.forEach(g => {
+      this.load.image(`ui_gender_${g}`, `assets/ui/icons/gender_${g}.png`);
+    });
   }
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
@@ -237,10 +267,18 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
   }
 
   private relayoutBattle = (): void => {
+    if (this.isShuttingDown) return;
     this.resizeTimer?.remove(false);
     this.resizeTimer = this.time.delayedCall(220, () => {
-      this.registry.set('classic_battle_context', this.battleCtx);
-      this.scene.restart();
+      if (this.isShuttingDown || !this.scene.isActive()) return;
+      // Mobile browser chrome can emit RESIZE while the player is tapping battle
+      // controls or while attack tweens/timers are running. Restarting the scene
+      // here resets the duel mid-turn and can leave animation callbacks racing
+      // against teardown, so keep the active battle alive and only resync the
+      // renderer/camera to the current canvas dimensions.
+      applyHighDpiCanvas(this.game, 'battle:resize');
+      this.syncBattleCamera();
+      this.debugBattleLayout('resize');
     });
   };
 
@@ -268,7 +306,9 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.isShuttingDown = false;
     this.turnNumber = 0;
+    this.sound.stopAll();
     this.domHud?.destroy();
     applyHighDpiCanvas(this.game, 'battle:create');
     this.syncBattleCamera();
@@ -335,7 +375,8 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
         const sys = role === 'player' ? this.playerSyncSys : this.enemySyncSys;
         return sys.getTier();
       },
-      onMoveAnnounce: (role, _moveId, moveName) => {
+      onMoveAnnounce: (role, moveId, moveName) => {
+        this.lastMoveByRole[role] = moveId;
         const actor = role === 'player' ? this.playerActor : this.enemyActor;
         const name  = MINARI_ROSTER[actor.actorId]?.name ?? actor.actorId;
         this.showBattleCallout(`${name} used ${moveName}!`);
@@ -361,35 +402,43 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
     this.audio = new AudioManager(this);
     this.audio.playBgm(AUDIO_KEYS.bgm.battle);
 
-    // Populate move list before building callbacks
-    const moveset       = CLASSIC_COMMAND_SETS[playerMinId] ?? ['basic_attack'];
+    // Populate move list before building callbacks — reads from save for custom slots
+    const _bSave        = PlayerSaveManager.load();
+    const moveset       = PlayerSaveManager.getMonariMoveset(_bSave, playerMinId);
     this.menuCommandIds = [...moveset, BACK_COMMAND];
 
     this.domHud = new BattleHudOverlay({
       onMainCommand: (key) => {
+        if (this.isShuttingDown || !this.scene.isActive()) return;
         switch (key) {
           case 'fight':
             this.audio.playUi(AUDIO_KEYS.ui.confirm);
             this.domHud.showMovesPanel(this.menuCommandIds, this.playerActor.aura, this.playerActor.usedGuardLastTurn);
             break;
+          case 'bag':
+            this.audio.playUi(AUDIO_KEYS.ui.confirm);
+            this.handleBag();
+            break;
           case 'capture':
             this.audio.playUi(AUDIO_KEYS.ui.confirm);
             this.handleCaptureAttempt();
+            break;
+          case 'special':
+            this.handleSpecialAttempt();
             break;
           case 'run':
             this.audio.playUi(AUDIO_KEYS.ui.confirm);
             this.handleRun();
             break;
-          default:
-            this.audio.playUi(AUDIO_KEYS.ui.move);
-            this.showPlaceholderOverlay(key.toUpperCase(), 'Coming soon!');
         }
       },
       onMoveSelect: (id) => {
+        if (this.isShuttingDown || !this.scene.isActive()) return;
         this.audio.playUi(AUDIO_KEYS.ui.confirm);
         this.engine.submitPlayerMove(id);
       },
       onBack: () => {
+        if (this.isShuttingDown || !this.scene.isActive()) return;
         this.audio.playUi(AUDIO_KEYS.ui.move);
         this.domHud.showMainPanel();
       },
@@ -409,20 +458,27 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.relayoutBattle, this);
       this.resizeTimer?.remove(false);
+      this.battleStartTimer?.remove(false);
     });
 
     this.debugBattleLayout('create');
     this.updateLabDebugRegistry();
     this.cameras.main.fadeIn(500);
-    this.time.delayedCall(800, () => this.engine.startBattle());
+    this.battleStartTimer = this.time.delayedCall(800, () => {
+      if (this.isShuttingDown || !this.scene.isActive()) return;
+      this.engine.startBattle();
+    });
   }
 
   update(): void {
+    if (this.isShuttingDown || !this.playerActor || !this.enemyActor || !this.domHud) return;
     this.playerActor.updateShadow();
     this.enemyActor.updateShadow();
+    this.applyLabSpecialTestMode();
     this.domHud.update(this.getHUDData(), this.playerLevel, this.enemyLevel);
     this.updateGuardLabel();
 
+    if (this.specialInProgress) return;
     if (!this.menuVisible) return;
 
     const jUp    = Phaser.Input.Keyboard.JustDown(this.upKey);
@@ -874,7 +930,8 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
     this.mainBtnW = btnW;
     this.mainBtnH = btnH;
 
-    const moveset       = CLASSIC_COMMAND_SETS[playerId] ?? ['basic_attack'];
+    const _hSave        = PlayerSaveManager.load();
+    const moveset       = PlayerSaveManager.getMonariMoveset(_hSave, playerId);
     this.menuCommandIds = [...moveset, BACK_COMMAND];
     const nMoves        = this.menuCommandIds.length;
     const rows          = Math.ceil(nMoves / this.MOVE_COLS);
@@ -926,7 +983,7 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
         hitArea.on('pointerdown',  () => { this.mainCursor = i; this.refreshMainCursor(); this.activateMainBtn(i); });
         this.mainPanel.add(hitArea);
         // Push null placeholder so mainBtnTexts index stays aligned
-        this.mainBtnTexts.push(null as unknown as Phaser.GameObjects.Text);
+        this.mainBtnTexts.push(null);
       } else {
         // Graphics fallback — label is necessary
         const gfx = this.add.graphics();
@@ -1048,6 +1105,7 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
       });
     }
     this.mainBtnTexts.forEach((t, i) => {
+      if (!t) return;  // null placeholder used when PNG button images are loaded
       const locked = this.MAIN_BTNS[i].key === 'capture' && (!this.battleCtx?.bondable || this.battleCtx?.battleType !== 'wild');
       t.setColor(locked ? '#6f6a90' : i === this.mainCursor ? '#ffffff' : '#b8b2dc');
     });
@@ -1095,17 +1153,20 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
         this.audio.playUi(AUDIO_KEYS.ui.confirm);
         this.showMovesPanel();
         break;
+      case 'bag':
+        this.audio.playUi(AUDIO_KEYS.ui.confirm);
+        this.handleBag();
+        break;
       case 'capture':
         this.audio.playUi(AUDIO_KEYS.ui.confirm);
         this.handleCaptureAttempt();
         break;
+      case 'special':
+        this.handleSpecialAttempt();
+        break;
       case 'run':
         this.audio.playUi(AUDIO_KEYS.ui.confirm);
         this.handleRun();
-        break;
-      default:
-        this.audio.playUi(AUDIO_KEYS.ui.move);
-        this.showPlaceholderOverlay(key.toUpperCase(), 'Coming soon!');
         break;
     }
   }
@@ -1122,25 +1183,357 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
     this.engine.submitPlayerMove(id);
   }
 
-  // ── Capture ────────────────────────────────────────────────────────────────
+
+  // ── Burst / cinematic special ─────────────────────────────────────────────
+
+  private clampSpecialCharge(value: number): number {
+    return Math.max(0, Math.min(100, Math.round(value)));
+  }
+
+  private addSpecialCharge(role: ClassicActorRole, amount: number): void {
+    if (role === 'player') this.playerSpecialCharge = this.clampSpecialCharge(this.playerSpecialCharge + amount);
+    else                   this.enemySpecialCharge  = this.clampSpecialCharge(this.enemySpecialCharge  + amount);
+  }
+
+  private isPlayerSpecialReady(): boolean {
+    const special = getSpecialMoveForMonari(this.playerActor?.actorId ?? '');
+    return !!special
+      && this.playerSpecialCharge >= special.burstCost
+      && this.playerActor.aura >= special.auraCost
+      && this.playerActor.hp > 0;
+  }
+
+  private handleSpecialAttempt(): void {
+    if (this.isShuttingDown || !this.scene.isActive()) return;
+    if (this.engine.currentPhase !== 'player_command') return;
+    const special = getSpecialMoveForMonari(this.playerActor.actorId);
+    if (!special) {
+      this.showInfoOverlay('SPECIAL', 'No Burst special assigned.');
+      return;
+    }
+    if (this.playerSpecialCharge < special.burstCost) {
+      this.showBattleCallout('Burst is not ready.', '#ffe39a');
+      return;
+    }
+    if (this.playerActor.aura < special.auraCost) {
+      this.showBattleCallout('Not enough Aura!', '#88aaff');
+      return;
+    }
+    this.audio.playUi(AUDIO_KEYS.ui.confirm);
+    this.hideMenu();
+    this.specialInProgress = true;
+    console.log(`[battle-special] selected ${special.id} (${special.name})`);
+    console.log(`[battle-special] cinematicPath ${special.cinematicPath}`);
+    this.showBattleCallout(`${MINARI_ROSTER[this.playerActor.actorId]?.name ?? this.playerActor.actorId} used ${special.name}!`, '#ffe39a');
+    this.playSpecialOpener(special);
+  }
+
+  private playSpecialOpener(special: SpecialMoveConfig): void {
+    console.log('[battle-special] opener started');
+    const openerMove = CLASSIC_MOVES.basic_attack;
+    const anchorX = this.pAnchorX;
+    const contactX = this.enemyActor.x - 100;
+
+    this.playerActor.setFacing(1);
+    this.playerActor.playAnim(openerMove.approachAnim);
+    const travelMs = Math.max(150, Math.abs(this.playerActor.x - contactX) / 380 * 1000);
+
+    this.tweens.add({
+      targets: this.playerActor,
+      x: contactX,
+      duration: travelMs,
+      ease: 'Linear',
+      onComplete: () => {
+        if (this.isShuttingDown || !this.scene.isActive()) return;
+        this.playerActor.playAnim(openerMove.animFolder, true);
+      },
+    });
+
+    this.time.delayedCall(travelMs + this.getMoveHitDelayMs(openerMove, this.playerActor.actorId), () => {
+      if (this.isShuttingDown || !this.scene.isActive()) return;
+      console.log('[battle-special] opener impact confirmed');
+      const missed = Math.random() * 100 >= special.accuracy;
+      const guarded = this.enemyActor.isGuarding;
+      if (missed) {
+        this.spendSpecialResources(special);
+        this.showBattleCallout('Missed!', '#888899');
+        this.finishSpecialAttempt();
+        return;
+      }
+      if (guarded) {
+        this.spendSpecialResources(special);
+        const damage = Math.max(1, Math.round(this.calcSpecialDamage(special) * 0.45));
+        this.enemyActor.hp = Math.max(0, this.enemyActor.hp - damage);
+        this.spawnBlockedDisplay(this.enemyActor.x, this.enemyActor.y - 40, damage);
+        this.audio.playSfx(AUDIO_KEYS.sfx.guardBlock);
+        this.addSpecialCharge('enemy', 12);
+        this.finishSpecialAttempt();
+        return;
+      }
+
+      this.enemyActor.playAnim('hurt', true);
+      this.cameras.main.flash(120, 0, 0, 0);
+      this.time.delayedCall(220, () => {
+        if (this.isShuttingDown || !this.scene.isActive()) return;
+        this.cameras.main.fadeOut(140, 0, 0, 0);
+        this.playSpecialCinematic(special, () => {
+          this.spendSpecialResources(special);
+          const damage = this.calcSpecialDamage(special);
+          this.playPostCinematicDamageSequence(damage, anchorX);
+        });
+      });
+    });
+  }
+
+  private getMoveHitDelayMs(move: { animFolder: string; hitFrameIndex: number }, actorId: string): number {
+    const animKey = `${actorId}_${move.animFolder}`;
+    const animData = this.anims.get(animKey);
+    return animData
+      ? (1000 / (animData.frameRate || 12)) * (move.hitFrameIndex + 1)
+      : 200;
+  }
+
+  private spendSpecialResources(special: SpecialMoveConfig): void {
+    if (this.battleCtx?.labMode && this.battleCtx.labSpecialTest) return;
+    this.playerSpecialCharge = Math.max(0, this.playerSpecialCharge - special.burstCost);
+    this.playerActor.aura = Math.max(0, this.playerActor.aura - special.auraCost);
+  }
+
+  private applyLabSpecialTestMode(): void {
+    if (!this.battleCtx?.labMode || !this.battleCtx.labSpecialTest || !this.playerActor) return;
+    const special = getSpecialMoveForMonari(this.playerActor.actorId);
+    this.playerSpecialCharge = 100;
+    if (special) this.playerActor.aura = Math.max(this.playerActor.aura, Math.min(this.playerActor.maxAura, special.auraCost));
+  }
+
+  private playPostCinematicDamageSequence(damage: number, anchorX: number): void {
+    console.log('[battle-special] damage visual sequence started');
+    this.cameras.main.fadeIn(120, 0, 0, 0);
+    const startHp = this.enemyActor.hp;
+    const endHp = Math.max(0, startHp - damage);
+    this.enemyActor.playAnim('hurt', true);
+    this.enemyActor.flashDamage();
+    this.spawnDamageNumber(this.enemyActor.x, this.enemyActor.y - 40, damage, false, false);
+    this.audio.playSfx(AUDIO_KEYS.sfx.attackHit);
+    this.audio.playCreatureHurt(this.enemyActor.actorId);
+
+    this.playerActor.setFacing(-1);
+    this.playerActor.playAnim('run');
+    let returnDone = false;
+    let damageDone = false;
+    const maybeDone = (): void => {
+      if (!returnDone || !damageDone) return;
+      if (this.enemyActor.hp > 0 && !this.enemyActor.isGuarding) this.enemyActor.playAnim('idle');
+      console.log('[battle-special] damage visual sequence completed');
+      this.finishSpecialAttempt(false);
+    };
+
+    this.tweens.add({
+      targets: this.playerActor,
+      x: anchorX,
+      duration: Math.max(150, Math.abs(this.playerActor.x - anchorX) / 380 * 1000),
+      ease: 'Linear',
+      onComplete: () => {
+        this.playerActor.setFacing(1);
+        this.playerActor.playAnim('idle');
+        returnDone = true;
+        maybeDone();
+      },
+    });
+
+    const hpTween = { value: startHp };
+    this.tweens.add({
+      targets: hpTween,
+      value: endHp,
+      duration: 700,
+      ease: 'Cubic.Out',
+      onUpdate: () => { this.enemyActor.hp = Math.max(0, Math.round(hpTween.value)); },
+      onComplete: () => {
+        this.enemyActor.hp = endHp;
+        damageDone = true;
+        maybeDone();
+      },
+    });
+  }
+
+  private calcSpecialDamage(special: SpecialMoveConfig): number {
+    const atk = special.category === 'Special'
+      ? this.playerActor.computedStats.specialAttack
+      : this.playerActor.computedStats.attack;
+    const def = special.category === 'Special'
+      ? this.enemyActor.computedStats.specialDefense
+      : this.enemyActor.computedStats.defense;
+    return Math.max(1, Math.round(special.power * Math.max(0.5, atk / Math.max(1, def)) * 0.62));
+  }
+
+  private async playSpecialCinematic(special: SpecialMoveConfig, onDone: () => void): Promise<void> {
+    console.log('[battle-special] cinematic start');
+    await this.audio.fadePauseBgm(320);
+    const overlay = document.createElement('div');
+    overlay.className = 'battle-cinematic';
+    overlay.setAttribute('role', 'presentation');
+    overlay.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;pointer-events:auto;';
+
+    const video = document.createElement('video');
+    video.src = special.cinematicPath;
+    video.preload = 'auto';
+    video.playsInline = true;
+    video.muted = false;
+    video.setAttribute('playsinline', '');
+    video.style.cssText = 'display:block;width:100vw;height:100vh;max-width:none;max-height:none;object-fit:cover;background:#000;';
+    overlay.appendChild(video);
+    document.body.appendChild(overlay);
+
+    let completed = false;
+    let started = false;
+    const cleanup = (shouldApplyDamage: boolean): void => {
+      if (completed) return;
+      completed = true;
+      video.pause();
+      overlay.remove();
+      this.audio.resumeBgmFade(520);
+      if (shouldApplyDamage) onDone();
+      else {
+        this.showBattleCallout('Special video failed to load', '#ff7777');
+        this.finishSpecialAttempt();
+      }
+    };
+    const warn = (label: string, err?: unknown): void => {
+      console.warn(`[battle-special] ${label}: ${special.cinematicPath}`, err ?? video.error ?? 'unknown error');
+    };
+    const tryPlay = (): void => {
+      if (started || completed) return;
+      started = true;
+      const promise = video.play();
+      if (promise !== undefined) promise.catch((err) => {
+        warn('play() promise rejected', err);
+        video.muted = true;
+        const retry = video.play();
+        if (retry !== undefined) retry.catch((retryErr) => { warn('muted play() retry rejected', retryErr); cleanup(false); });
+      });
+    };
+
+    video.addEventListener('loadstart', () => console.log(`[battle-special] video loadstart ${special.cinematicPath}`));
+    video.addEventListener('loadeddata', () => console.log(`[battle-special] video loadeddata ${special.cinematicPath}`));
+    video.addEventListener('canplay', () => {
+      console.log(`[battle-special] video canplay ${special.cinematicPath}`);
+      tryPlay();
+    }, { once: true });
+    video.addEventListener('playing', () => console.log(`[battle-special] video playing ${special.cinematicPath}`));
+    video.addEventListener('ended', () => {
+      console.log(`[battle-special] video ended ${special.cinematicPath}`);
+      cleanup(true);
+    }, { once: true });
+    video.addEventListener('error', () => {
+      warn('video error');
+      cleanup(false);
+    }, { once: true });
+
+    video.load();
+    this.time.delayedCall(1200, () => {
+      if (!completed && !started && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) tryPlay();
+    });
+    this.time.delayedCall(7000, () => {
+      if (!completed && !started) {
+        warn('video timed out before playback');
+        cleanup(false);
+      }
+    });
+  }
+
+  private finishSpecialAttempt(returnToAnchor = true): void {
+    this.specialInProgress = false;
+    if (this.battleCtx?.labMode && this.battleCtx.labSpecialTest) this.applyLabSpecialTestMode();
+    if (returnToAnchor) {
+      this.playerActor.setFacing(-1);
+      this.playerActor.playAnim('run');
+      this.tweens.add({ targets: this.playerActor, x: this.pAnchorX, duration: Math.max(150, Math.abs(this.playerActor.x - this.pAnchorX) / 380 * 1000), ease: 'Linear', onComplete: () => { this.playerActor.setFacing(1); this.playerActor.playAnim('idle'); } });
+    }
+    console.log('[battle-special] turn resumed');
+    if (this.enemyActor.hp <= 0) {
+      this.addSpecialCharge('player', 20);
+      this.engine.forfeit();
+      return;
+    }
+    this.engine.submitCaptureFailed();
+  }
+
+  // ── Bag ────────────────────────────────────────────────────────────────────
+
+  private handleBag(): void {
+    const save = PlayerSaveManager.load();
+    const potionCount = save.potionCount ?? 0;
+    this.domHud.showBagPanel(
+      potionCount,
+      () => {
+        // Use Potion: heal 15 HP, deduct from save, end player turn
+        const s = PlayerSaveManager.load();
+        if ((s.potionCount ?? 0) <= 0) return;
+        const healed = Math.min(this.playerActor.maxHp - this.playerActor.hp, 15);
+        this.playerActor.hp = Math.min(this.playerActor.maxHp, this.playerActor.hp + 15);
+        PlayerSaveManager.persist({ ...s, potionCount: Math.max(0, (s.potionCount ?? 0) - 1) });
+        this.domHud.hideBagPanel();
+        this.showBattleCallout(`+${healed} HP`, '#44dd88');
+        this.engine.submitCaptureFailed();
+      },
+      () => {
+        this.domHud.hideBagPanel();
+        this.domHud.showMainPanel();
+      },
+    );
+  }
+
+  // ── Capture / Bond ─────────────────────────────────────────────────────────
 
   private handleCaptureAttempt(): void {
     if (!this.battleCtx?.bondable || this.battleCtx?.battleType !== 'wild') {
-      this.showInfoOverlay('CAPTURE', "Can't capture a rival's Monari!");
+      this.showInfoOverlay('BOND', "You can only bond wild Monari!");
       return;
     }
+
+    const enemyId   = this.battleCtx.enemyMinariId ?? 'droplet';
+    const enemyData = MINARI_ROSTER[enemyId];
+    const save      = PlayerSaveManager.load();
+    const alreadyOwned = PlayerSaveManager.isOwned(save, enemyId);
+
     const hpRatio     = this.enemyActor.hp / this.enemyActor.maxHp;
-    const catchChance = Math.max(0.05, 0.85 - 0.7 * hpRatio);
-    if (Math.random() < catchChance) {
-      this.captureSuccess();
-    } else {
-      this.captureFail();
-    }
+    const playerLevel = this.playerLevel;
+    const enemyLevel  = this.enemyLevel;
+    const rarity      = enemyData?.rarity ?? 'rare';
+    const chance      = PlayerSaveManager.calcBondChance(hpRatio, enemyLevel, playerLevel, rarity);
+
+    this.domHud.showBondPanel(
+      enemyData?.name ?? enemyId,
+      chance,
+      alreadyOwned,
+      () => {
+        this.domHud.hideBondPanel();
+        if (alreadyOwned) {
+          this.domHud.showMainPanel();
+          return;
+        }
+        if (Math.random() < chance) {
+          this.captureSuccess();
+        } else {
+          this.captureFail();
+        }
+      },
+      () => {
+        this.domHud.hideBondPanel();
+        this.domHud.showMainPanel();
+      },
+    );
   }
 
   private captureSuccess(): void {
     const minariId   = this.battleCtx?.enemyMinariId ?? 'droplet';
     const minariName = MINARI_ROSTER[minariId]?.name ?? minariId;
+
+    // Persist bonded status to save
+    const save    = PlayerSaveManager.load();
+    const newSave = PlayerSaveManager.bondMonari(save, minariId);
+    PlayerSaveManager.persist(newSave);
+
     const party = (this.registry.get('classic_party') as string[] | null) ?? [];
     if (!party.includes(minariId)) {
       party.push(minariId);
@@ -1258,6 +1651,7 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
 
     if (blocked) {
       defenderSys.onGuardSuccess();
+      this.addSpecialCharge(target, 12);
       this.spawnBlockedDisplay(wx, wy, amount);
       this.audio.playSfx(AUDIO_KEYS.sfx.guardBlock);
     } else {
@@ -1269,6 +1663,12 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
       this.audio.playSfx(AUDIO_KEYS.sfx.attackHit);
       this.audio.playSfx(AUDIO_KEYS.sfx.hurtImpact, 0.6);
       this.audio.playCreatureHurt(actor.actorId);
+      if (target === 'player') {
+        this.addSpecialCharge('player', 10);
+      } else {
+        const playerMove = this.lastMoveByRole.player;
+        this.addSpecialCharge('player', playerMove === 'basic_attack' ? 10 : 15);
+      }
     }
 
     void attackerSys; // referenced by onHitMeta callback; declared here for symmetry
@@ -1295,6 +1695,9 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
       playerMaxAura:       this.playerActor.maxAura,
       playerSync:          playerSync.sync,
       playerSyncTier:      playerSync.tier,
+      playerSpecialCharge: this.playerSpecialCharge,
+      playerSpecialReady:  this.isPlayerSpecialReady(),
+      playerSpecialName:   getSpecialMoveForMonari(playerMinId)?.name,
       playerBondLevel:     playerBondLv,
       bonderSoulRankLevel: soulRank?.level ?? 1,
       bonderSoulRankTier:  (soulRank?.tier ?? 'novice') as SoulRankTier,
@@ -1349,6 +1752,7 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
   // ── Battle end ─────────────────────────────────────────────────────────────
 
   private onBattleEnd(winner: ClassicActorRole): void {
+    if (winner === 'player') this.addSpecialCharge('player', 20);
     this.domHud.hide();
     this.menuVisible = false;
 
@@ -1394,7 +1798,19 @@ export class ClassicSoulDuelScene extends Phaser.Scene {
           this.cameras.main.fade(400, 0, 0, 0, false, (_: unknown, p: number) => {
             if (p === 1) this.scene.start('BattleLabSetupScene');
           });
+        } else if (ctx?.returnMap === 'OverworldScene') {
+          if (isWin) {
+            this.registry.set('arena_battle_result', { won: true, enemyLevel: ctx.enemyLevel ?? 5 });
+          }
+          this.registry.remove('classic_battle_context');
+          this.cameras.main.fade(400, 0, 0, 0, false, (_: unknown, p: number) => {
+            if (p === 1) this.scene.start('OverworldScene');
+          });
         } else if (ctx?.returnMap) {
+          // Award XP for player wins — picked up by the returning scene
+          if (isWin) {
+            this.registry.set('arena_battle_result', { won: true, enemyLevel: ctx.enemyLevel ?? 5 });
+          }
           this.registry.set('classic_current_map', ctx.returnMap);
           this.registry.set('classic_spawn_name',  ctx.returnSpawn ?? 'default');
           this.registry.remove('classic_battle_context');

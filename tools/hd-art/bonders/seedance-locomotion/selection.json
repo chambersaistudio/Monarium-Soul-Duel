@@ -1,0 +1,42 @@
+{
+  "reference_frame": 0,
+  "target_height": 382,
+  "crop": [
+    1100,
+    1300,
+    704,
+    100
+  ],
+  "clips": {
+    "down": {
+      "start": 6,
+      "end": 30,
+      "idle": 0
+    },
+    "up": {
+      "start": 74,
+      "end": 98,
+      "idle": 100
+    },
+    "right": {
+      "start": 138,
+      "end": 164,
+      "idle": 164
+    },
+    "run-right": {
+      "start": 208,
+      "end": 226,
+      "idle": 164
+    },
+    "run-up": {
+      "start": 260,
+      "end": 278,
+      "idle": 100
+    },
+    "run-down": {
+      "start": 304,
+      "end": 322,
+      "idle": 0
+    }
+  }
+}

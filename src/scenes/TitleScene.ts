@@ -1,196 +1,172 @@
 import Phaser from 'phaser';
-import { AudioManager } from '../systems/AudioManager';
-import { AUDIO_KEYS } from '../config/audioConfig';
 import { hideBootOverlay, layoutDomOverlays, showStartOverlay } from '../ui/bootOverlay';
+import { stopGameplayScenes } from '../utils/sceneHygiene';
 
-// TitleScene layout strategy:
-// • Phaser canvas = animated particle background only.  The particle update loop
-//   reads this.scale.width/height every frame, so it always fills the viewport.
-//   drawBackground() is called again on any Phaser resize event.
-// • Title text, subtitle, and "tap to start" prompt live in a #title-overlay DOM
-//   div that is position:fixed + CSS flexbox.  It recentres automatically on any
-//   orientation change — no Phaser coordinate dependency.
-// • ENTER key and a DOM pointerdown listener both trigger the scene transition.
-// • The DOM overlay is removed on scene shutdown so it cannot leak into other scenes.
-
-interface Particle {
-  x: number; y: number; vx: number; vy: number;
-  r: number; color: number; alpha: number;
-}
-
+/**
+ * Title scene — the user's first tap gesture unlocks audio for all subsequent
+ * video playback (iOS / Android block unmuted autoplay before interaction).
+ *
+ * Flow after user taps "Start":
+ *   1. hideBootOverlay() — dismiss loading/start screen
+ *   2. Play monarium_opening.MP4 full-screen (unmuted — audio works now)
+ *      └ tap anywhere or press Enter to skip
+ *   3. Play title_screen_loop.mp4 full-screen (unmuted, looping)
+ *      └ tap anywhere or press Enter → ModeSelectScene
+ */
 export class TitleScene extends Phaser.Scene {
-  private particles:   Particle[] = [];
-  private bgGfx!:      Phaser.GameObjects.Graphics;
-  private particleGfx!: Phaser.GameObjects.Graphics;
+  private videoEl:  HTMLVideoElement | null = null;
   private enterKey!: Phaser.Input.Keyboard.Key;
-  private audio!: AudioManager;
-  private titleText!: Phaser.GameObjects.Text;
-  private subtitleText!: Phaser.GameObjects.Text;
-  private protoText!: Phaser.GameObjects.Text;
-  private promptText!: Phaser.GameObjects.Text;
-  private controlsText!: Phaser.GameObjects.Text;
-  private lineGfx!: Phaser.GameObjects.Graphics;
-  private debugText: Phaser.GameObjects.Text | null = null;
-  private starting = false;
+  private phase: 'start' | 'opening' | 'title' = 'start';
 
-  private titleOverlay: HTMLDivElement | null = null;
-  private blinkTimer:   ReturnType<typeof setInterval> | null = null;
-  private started = false;
+  constructor() { super({ key: 'TitleScene' }); }
 
   create(): void {
-    this.particles = [];
-    this.starting = false;
-    const w = this.scale.width;
-    const h = this.scale.height;
-
-    this.bgGfx = this.add.graphics().setDepth(0);
-    this.particleGfx = this.add.graphics().setDepth(1);
-    this.drawBackground();
-
-    for (let i = 0; i < 30; i++) {
-      this.particles.push({
-        x:     Math.random() * w,
-        y:     Math.random() * h,
-        vx:    (Math.random() - 0.5) * 20,
-        vy:   -(Math.random() * 15 + 5),
-        r:     Math.random() * 2 + 1,
-        color: [0xff6600, 0xff4400, 0xffaa00, 0xcc88ff][Math.floor(Math.random() * 4)],
-        alpha: Math.random() * 0.6 + 0.2,
-      });
-    }
-
-    this.titleText = this.add.text(0, 0, 'MONARIUM', {
-      fontSize: '72px', color: '#ff6600', fontStyle: 'bold', fontFamily: 'monospace',
-      stroke: '#000000', strokeThickness: 6,
-      shadow: { offsetX: 0, offsetY: 0, color: '#ff3300', blur: 30, fill: true },
-    }).setOrigin(0.5).setDepth(2);
-
-    this.subtitleText = this.add.text(0, 0, 'SOUL DUEL', {
-      fontSize: '28px', color: '#ffaa44', fontStyle: 'bold', fontFamily: 'monospace',
-      letterSpacing: 12, stroke: '#000000', strokeThickness: 3,
-    }).setOrigin(0.5).setDepth(2);
-
-    this.protoText = this.add.text(0, 0, 'PROTOTYPE', {
-      fontSize: '14px', color: '#888888', fontFamily: 'monospace', letterSpacing: 8,
-    }).setOrigin(0.5).setDepth(2);
-
-    this.lineGfx = this.add.graphics().setDepth(2);
-
-    this.promptText = this.add.text(0, 0, 'Tap or Press ENTER to Start', {
-      fontSize: '20px', color: '#ffffff', fontFamily: 'monospace',
-      stroke: '#000000', strokeThickness: 2,
-    }).setOrigin(0.5).setDepth(2);
-
-    this.tweens.add({ targets: this.promptText, alpha: 0.2, duration: 600, yoyo: true, repeat: -1 });
-
-    this.controlsText = this.add.text(0, 0,
-      'Controls: Arrows=Move  J=Attack  K=Special  L=Dodge  I=Ability  U=Ultimate  1-4=Slots',
-      { fontSize: '10px', color: '#555555', fontFamily: 'monospace', align: 'center' },
-    ).setOrigin(0.5).setDepth(2);
-
-    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug')) {
-      this.debugText = this.add.text(0, 0, '', {
-        fontSize: '9px', color: '#777777', fontFamily: 'monospace', align: 'center',
-      }).setOrigin(0.5, 1).setDepth(3);
-    }
-
-    layoutDomOverlays();
-    this.layoutStartScreen();
-    this.scale.on(Phaser.Scale.Events.RESIZE, this.layoutStartScreen, this);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.scale.off(Phaser.Scale.Events.RESIZE, this.layoutStartScreen, this);
-    });
+    stopGameplayScenes(this);
+    this.sound.stopAll();
+    this.phase = 'start';
+    this.videoEl = null;
 
     this.enterKey = this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
 
-  private onResize(): void {
-    this.drawBackground();
+    layoutDomOverlays();
+
+    // Show the boot-overlay "Start" button — this tap IS the user gesture that
+    // unlocks audio on mobile browsers.
+    showStartOverlay(() => this.onUserStart());
+
+    // Canvas tap is an additional fallback (triggers same path).
+    this.input.once('pointerup', () => this.onUserStart());
+
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.cleanupVideo());
   }
 
-    showStartOverlay(() => this.startGame());
-    this.children.list.forEach(child => { if ('setVisible' in child) (child as unknown as { setVisible: (visible: boolean) => void }).setVisible(false); });
+  // ── Stage 1: user taps "Start" ───────────────────────────────────────────────
 
-    // Canvas tap / click is a fallback for desktop or if the DOM overlay is hidden.
+  private onUserStart(): void {
+    if (this.phase !== 'start') return;
+    this.phase = 'opening';
+    hideBootOverlay();
+    this.playOpening();
+  }
+
+  // ── Stage 2: opening cinematic ────────────────────────────────────────────────
+
+  private playOpening(): void {
+    this.cleanupVideo();
+    const video = document.createElement('video');
+    video.src = 'assets/startup/opening/monarium_opening.MP4';
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.muted = false;   // audio is now allowed — user just tapped
+    video.style.cssText =
+      'position:fixed;inset:0;width:100%;height:100%;object-fit:cover;' +
+      'background:#000;z-index:10000;';
+
+    const done = () => {
+      this.cleanupVideo();
+      this.playTitle();
+    };
+
+    video.addEventListener('ended', done, { once: true });
+    // Codec/network error → skip to title
+    video.addEventListener('error', done, { once: true });
+    // Tap anywhere to skip opening
+    video.addEventListener('pointerdown', done, { once: true });
+
+    document.body.appendChild(video);
+    this.videoEl = video;
+
+    const promise = video.play();
+    if (promise !== undefined) {
+      promise.catch(() => {
+        // play() rejected — try muted as last resort, then move on
+        video.muted = true;
+        const retry = video.play();
+        if (retry !== undefined) retry.catch(done);
+      });
+    }
+  }
+
+  // ── Stage 3: title video (loop until tap) ────────────────────────────────────
+
+  private playTitle(): void {
+    if (this.phase === 'start') return;  // scene already shutting down
+    this.phase = 'title';
+    this.cleanupVideo();
+
+    const video = document.createElement('video');
+    video.src = 'assets/startup/title/title_screen_loop.mp4';
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.muted = false;
+    video.style.cssText =
+      'position:fixed;inset:0;width:100%;height:100%;object-fit:cover;' +
+      'background:#000;z-index:10000;';
+
+    video.addEventListener('error', () => {
+      // File missing — show Phaser fallback so screen isn't blank
+      video.remove();
+      if (this.videoEl === video) this.videoEl = null;
+      this.showPhaserFallback();
+    }, { once: true });
+
+    video.addEventListener('pointerdown', () => this.startGame(), { once: true });
+
+    document.body.appendChild(video);
+    this.videoEl = video;
+
+    const promise = video.play();
+    if (promise !== undefined) {
+      promise.catch(() => {
+        video.muted = true;
+        const retry = video.play();
+        if (retry !== undefined) retry.catch(() => {});
+      });
+    }
+  }
+
+  // ── Phaser fallback (when title video file is missing) ──────────────────────
+
+  private showPhaserFallback(): void {
+    const cx = this.scale.width  / 2;
+    const cy = this.scale.height / 2;
+    const titleSize = Math.floor(Math.min(64, this.scale.width / 9));
+    this.add.text(cx, cy - 50, 'MONARIUM', {
+      fontSize: `${titleSize}px`, color: '#ff6600', fontStyle: 'bold',
+      fontFamily: 'Orbitron, monospace', stroke: '#000', strokeThickness: 4,
+    }).setOrigin(0.5).setDepth(2);
+    this.add.text(cx, cy + 4, 'SOUL DUEL', {
+      fontSize: '22px', color: '#ffaa44',
+      fontFamily: 'Orbitron, monospace', letterSpacing: 10,
+    }).setOrigin(0.5).setDepth(2);
+    const prompt = this.add.text(cx, cy + 68, 'Tap to Start', {
+      fontSize: '18px', color: '#ffffff', fontFamily: 'monospace',
+    }).setOrigin(0.5).setDepth(2);
+    this.tweens.add({ targets: prompt, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });
     this.input.once('pointerup', () => this.startGame());
   }
 
-  private layoutStartScreen(): void {
-    const w = Math.max(1, this.scale.width || this.scale.gameSize.width);
-    const h = Math.max(1, this.scale.height || this.scale.gameSize.height);
-    const cx = w / 2;
-    const cy = h / 2;
-    const compact = h < 420 || w < 520;
-    const titleOffset = compact ? Math.min(76, h * 0.24) : 120;
-    const titleSize = Math.floor(Math.min(compact ? 46 : 72, Math.max(30, w / 9)));
-    const subtitleSize = Math.floor(Math.min(compact ? 20 : 28, Math.max(16, w / 22)));
-    const promptY = Math.min(h - 72, cy + (compact ? 64 : 80));
-    const lineW = Math.min(300, Math.max(170, w - 64));
-
-    this.drawBackground();
-    this.titleText.setPosition(cx, cy - titleOffset).setFontSize(titleSize);
-    this.subtitleText.setPosition(cx, cy - (compact ? 22 : 40)).setFontSize(subtitleSize);
-    this.protoText.setPosition(cx, cy + (compact ? 10 : 0)).setFontSize(compact ? 11 : 14);
-    this.promptText.setPosition(cx, promptY).setFontSize(compact ? 15 : 20);
-    this.controlsText
-      .setPosition(cx, h - 30)
-      .setFontSize(compact ? 8 : 10)
-      .setWordWrapWidth(Math.max(220, w - 36));
-
-    this.lineGfx.clear();
-    this.lineGfx.lineStyle(1, 0xff6600, 0.4);
-    this.lineGfx.lineBetween(cx - lineW / 2, cy + (compact ? 28 : 25), cx + lineW / 2, cy + (compact ? 28 : 25));
-
-    if (this.debugText) {
-      const canvas = this.game.canvas;
-      const rect = canvas.getBoundingClientRect();
-      const orientation = w >= h ? 'landscape' : 'portrait';
-      this.debugText
-        .setPosition(cx, h - 6)
-        .setText([
-          `viewport ${Math.round(window.visualViewport?.width ?? window.innerWidth)}x${Math.round(window.visualViewport?.height ?? window.innerHeight)} ${orientation}`,
-          `scale ${Math.round(w)}x${Math.round(h)} css ${Math.round(rect.width)}x${Math.round(rect.height)} internal ${canvas.width}x${canvas.height}`,
-          `camera zoom ${this.cameras.main.zoom.toFixed(2)} ui center ${Math.round(cx)},${Math.round(cy)}`,
-        ]);
-    }
-  }
+  // ── Navigation ───────────────────────────────────────────────────────────────
 
   private startGame(): void {
-    if (this.starting) return;
-    this.starting = true;
-    hideBootOverlay();
-    this.cameras.main.fade(400, 0, 0, 0, false, (_cam: unknown, progress: number) => {
-      if (progress === 1) this.scene.start('ModeSelectScene');
-    });
+    if (this.phase !== 'title') return;
+    this.cleanupVideo();
+    this.scene.start('ModeSelectScene');
   }
 
-  private drawBackground(): void {
-    const { width: w, height: h } = this.scale;
-    const g = this.bgGfx;
-    g.clear();
-    for (let i = 0; i < h; i += 4) {
-      const t  = i / h;
-      const r  = Math.floor(Phaser.Math.Linear(8,  20, t));
-      const gv = Math.floor(Phaser.Math.Linear(4,  8,  t));
-      const b  = Math.floor(Phaser.Math.Linear(18, 6,  t));
-      g.fillStyle(Phaser.Display.Color.GetColor(r, gv, b), 1);
-      g.fillRect(0, i, w, 4);
+  private cleanupVideo(): void {
+    this.videoEl?.remove();
+    this.videoEl = null;
+  }
+
+  update(): void {
+    if (this.phase === 'opening' && Phaser.Input.Keyboard.JustDown(this.enterKey)) {
+      this.cleanupVideo();
+      this.playTitle();
     }
-    g.fillStyle(0xff4400, 0.05);
-    g.fillCircle(w / 2, h / 2 - 80, 200);
-  }
-
-  update(_time: number, delta: number): void {
-    const { width: w, height: h } = this.scale;
-
-    if (Phaser.Input.Keyboard.JustDown(this.enterKey)) this.startGame();
-
-    this.particleGfx.clear();
-    for (const p of this.particles) {
-      p.x += p.vx * delta / 1000;
-      p.y += p.vy * delta / 1000;
-      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-      this.particleGfx.fillStyle(p.color, p.alpha);
-      this.particleGfx.fillCircle(p.x, p.y, p.r);
+    if (this.phase === 'title' && Phaser.Input.Keyboard.JustDown(this.enterKey)) {
+      this.startGame();
     }
   }
 }

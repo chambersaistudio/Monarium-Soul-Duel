@@ -1,0 +1,70 @@
+// All numbers describe source pixels. Foot anchors are shared by every pose.
+export const MONARI_FRAME = Object.freeze({
+  width: 512,
+  height: 512,
+  footX: 256,
+  footY: 450,
+});
+export const BONDER_FRAME = Object.freeze({
+  width: 320,
+  height: 480,
+  footX: 160,
+  footY: 456,
+});
+export const starters = ["flarepaw", "droplet", "sproutodon"];
+export const playableBonders = ["amari", "player"];
+export const npcs = ["warren_ellis", "renzo", "erix"];
+export const combatClips = [
+  "idle",
+  "strike",
+  "heavy",
+  "cast",
+  "hurt",
+  "guard",
+  "signature",
+];
+export const followerClips = ["walk", "walk-up", "walk-down"];
+export const bonderWalkCount = 6;
+const fullBonderWalk = Object.freeze([1, 2, 3, 4, 5, 6]);
+export const directions = ["down", "left", "right", "up"];
+const amariCounts = Object.freeze({
+  down: 24, up: 24, right: 26, left: 26,
+  "run-down": 18, "run-up": 18, "run-right": 18, "run-left": 18,
+});
+const amariSequences = Object.fromEntries(Object.entries(amariCounts).map(
+  ([clip, count]) => [clip, Object.freeze(Array.from({ length: count }, (_, i) => i + 1))],
+));
+export function bonderClips(id) {
+  return id === "amari" ? Object.keys(amariCounts) : directions;
+}
+export function bonderClip(id, direction, gait = "walk") {
+  return id === "amari" && gait === "run" ? "run-" + direction : direction;
+}
+export function bonderWalkSequence(id, direction, gait = "walk") {
+  return id === "amari" ? amariSequences[bonderClip(id, direction, gait)] : fullBonderWalk;
+}
+export function bonderWalkDistance(id, direction, gait = "walk") {
+  if (id === "amari") return gait === "run" ? 128 * .75 : 74 * (direction === "left" || direction === "right" ? 26 / 24 : 1);
+  return gait === "run" ? 48 : 39.2;
+}
+export function bonderFrameCount(id, clip) {
+  return (id === "amari" ? amariCounts[clip] : bonderWalkCount) + 1;
+}
+export const celNumber = (n) => String(n).padStart(2, "0");
+export function drawCel(ctx, image, frame, x, y, displayHeight, facing = 1) {
+  if (!image) return;
+  const scale = displayHeight / frame.height;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(facing, 1);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(
+    image,
+    -frame.footX * scale,
+    -frame.footY * scale,
+    frame.width * scale,
+    displayHeight,
+  );
+  ctx.restore();
+}

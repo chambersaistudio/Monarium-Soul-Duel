@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    MONARIUM Overworld Menu Overlay
-   Full-screen overlay: Bonder Menu | Monari Team | Monari Detail
+   Full-screen overlay: Bonder Menu | Monari Team | Monari Detail (modal)
    Orbitron = titles/names/labels   Rajdhani = stats/sub-text
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -21,7 +21,7 @@
 
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: 9999;
   display: none;
   pointer-events: none;
   box-sizing: border-box;
@@ -35,7 +35,6 @@
   align-items: flex-start;
   justify-content: center;
 
-  /* semi-transparent dark veil */
   background: var(--owmenu-c-bg);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
@@ -48,7 +47,7 @@
   background: var(--owmenu-c-panel);
   border: 1px solid var(--owmenu-c-border);
   border-radius: 0 0 var(--owmenu-radius) var(--owmenu-radius);
-  padding: 16px 14px 20px;
+  padding: max(16px, calc(10px + env(safe-area-inset-top))) 14px 20px;
   width: 100%;
   max-width: 340px;
   max-height: 90vh;
@@ -61,7 +60,6 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-sizing: border-box;
-  /* Scrollbar styling for dark theme */
   scrollbar-width: thin;
   scrollbar-color: rgba(100, 90, 180, 0.35) transparent;
 }
@@ -170,6 +168,19 @@
   line-height: 1.5;
 }
 
+/* ── Empty team state ─────────────────────────────────────────────────────── */
+
+.owmenu__empty-state {
+  padding: 28px 14px;
+  font-family: var(--owmenu-font-stat);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--owmenu-c-muted);
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
 /* ── Monari Team grid ─────────────────────────────────────────────────────── */
 
 .owmenu__team-grid {
@@ -207,11 +218,12 @@
   background: rgba(28, 22, 68, 0.98);
 }
 
-/* Avatar image on the card */
+/* Avatar image on the card — fullbody centered */
 .owmenu__card-avatar {
   width: 60px;
   height: 60px;
   object-fit: contain;
+  object-position: center center;
   border-radius: 6px;
   flex-shrink: 0;
   background: rgba(20, 16, 48, 0.55);
@@ -301,127 +313,88 @@
   border-radius: 3px;
 }
 
-/* ── Monari Detail screen ─────────────────────────────────────────────────── */
+/* ── Detail modal — name row (name + gender icon) ─────────────────────────── */
 
-.owmenu__detail-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(68, 78, 168, 0.30);
-}
-
-.owmenu__detail-avatar {
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  border-radius: 10px;
-  flex-shrink: 0;
-  background: rgba(20, 16, 48, 0.60);
-  border: 1px solid rgba(68, 78, 168, 0.35);
-}
-
-.owmenu__detail-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-top: 4px;
-}
-
-.owmenu__detail-name {
-  font-family: var(--owmenu-font-hud);
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.owmenu__detail-level {
-  font-family: var(--owmenu-font-stat);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--owmenu-c-gold);
-  opacity: 0.85;
-}
-
-.owmenu__detail-rarity {
-  font-family: var(--owmenu-font-stat);
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--owmenu-c-muted);
-  letter-spacing: 0.04em;
-}
-
-/* ── Stat section heading ─────────────────────────────────────────────────── */
-
-.owmenu__stats-heading {
-  font-family: var(--owmenu-font-hud);
-  font-size: 9px;
-  font-weight: 700;
-  color: var(--owmenu-c-muted);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-/* ── Stat rows — SINGLE COLUMN ONLY, no two-column layout ────────────────── */
-
-.owmenu__stat-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 16px;
-}
-
-.owmenu__stat-row {
+.owmenu-dmodal__name-row {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-bottom: 4px;
 }
 
-.owmenu__stat-label {
-  font-family: var(--owmenu-font-stat);
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--owmenu-c-muted);
-  width: 80px;
+.owmenu-dmodal__gender {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
   flex-shrink: 0;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  opacity: 0.85;
 }
 
-.owmenu__stat-bar-wrap {
-  flex: 1;
-  height: 7px;
-  background: rgba(14, 14, 30, 0.95);
-  border-radius: 4px;
-  overflow: hidden;
-  min-width: 0;
+/* ── Bond level + bar ─────────────────────────────────────────────────────── */
+
+.owmenu-dmodal__bond-wrap {
+  margin-bottom: 10px;
 }
 
-.owmenu__stat-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.22s ease;
-}
-
-.owmenu__stat-val {
-  font-family: var(--owmenu-font-stat);
+.owmenu-dmodal__bond-label {
+  font-family: "Rajdhani", monospace;
   font-size: 11px;
   font-weight: 700;
-  color: var(--owmenu-c-text);
-  width: 48px;
-  flex-shrink: 0;
-  text-align: right;
-  white-space: nowrap;
+  color: #a855f7;
+  margin-bottom: 3px;
+  letter-spacing: 0.03em;
+}
+
+.owmenu-dmodal__bond-track {
+  height: 5px;
+  background: rgba(14, 14, 30, 0.95);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+
+.owmenu-dmodal__bond-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6b21a8, #a855f7);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.owmenu-dmodal__bond-text {
+  font-family: "Rajdhani", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: #8b5cf6;
+  letter-spacing: 0.03em;
+}
+
+/* ── Techniques button in detail modal ────────────────────────────────────── */
+
+.owmenu-dmodal__tech-btn {
+  display: block;
+  margin-top: 14px;
+  width: 100%;
+  background: rgba(68, 78, 168, 0.20);
+  border: 1px solid rgba(68, 78, 168, 0.50);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-family: "Orbitron", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #f0ecff;
+  letter-spacing: 0.08em;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.10s, border-color 0.10s;
+  user-select: none;
+}
+
+.owmenu-dmodal__tech-btn:hover,
+.owmenu-dmodal__tech-btn:focus-visible {
+  background: rgba(139, 92, 255, 0.28);
+  border-color: rgba(139, 92, 255, 0.65);
 }
 
 /* ── Detail action buttons ────────────────────────────────────────────────── */
@@ -473,6 +446,842 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   Monari Detail — centered widescreen modal
+   Appended to document.body → all colours are HARDCODED (no CSS vars)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.owmenu-dmodal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 10, 0.68);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.owmenu-dmodal {
+  position: relative;
+  background: rgba(8, 9, 24, 0.97);
+  border: 1px solid rgba(68, 78, 168, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 20px 70px rgba(0, 0, 16, 0.88), inset 0 1px 0 rgba(200, 190, 255, 0.06);
+  display: flex;
+  flex-direction: row;
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Close button — top-right corner */
+.owmenu-dmodal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: rgba(10, 12, 30, 0.85);
+  border: 1px solid rgba(68, 78, 168, 0.40);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #7a7498;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.10s, color 0.10s;
+  user-select: none;
+}
+.owmenu-dmodal__close:hover,
+.owmenu-dmodal__close:focus-visible {
+  background: rgba(139, 92, 255, 0.30);
+  color: #ffffff;
+}
+
+/* Image column — left side */
+.owmenu-dmodal__img-col {
+  flex-shrink: 0;
+  width: 38%;
+  max-width: 260px;
+  min-width: 110px;
+  background: rgba(5, 6, 18, 0.98);
+  border-right: 1px solid rgba(68, 78, 168, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  box-sizing: border-box;
+}
+
+.owmenu-dmodal__img {
+  width: 100%;
+  height: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* Info column — right side, scrollable */
+.owmenu-dmodal__info-col {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 46px 18px 20px; /* right padding leaves room for close btn */
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 90, 180, 0.35) transparent;
+}
+.owmenu-dmodal__info-col::-webkit-scrollbar { width: 4px; }
+.owmenu-dmodal__info-col::-webkit-scrollbar-track { background: transparent; }
+.owmenu-dmodal__info-col::-webkit-scrollbar-thumb { background: rgba(100, 90, 180, 0.40); border-radius: 4px; }
+
+.owmenu-dmodal__name {
+  font-family: "Orbitron", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.owmenu-dmodal__level {
+  font-family: "Rajdhani", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffe39a;
+  margin-bottom: 6px;
+}
+
+/* XP bar */
+.owmenu-dmodal__xp-wrap {
+  margin-bottom: 10px;
+}
+.owmenu-dmodal__xp-track {
+  height: 5px;
+  background: rgba(14, 14, 30, 0.95);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+.owmenu-dmodal__xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4466dd, #88aaff);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+.owmenu-dmodal__xp-text {
+  font-family: "Rajdhani", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: #7a7498;
+}
+
+/* Element + rarity badges */
+.owmenu-dmodal__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.owmenu-dmodal__elem-badge,
+.owmenu-dmodal__rar-badge {
+  font-family: "Rajdhani", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.owmenu-dmodal__rar-badge { color: #7a7498; }
+
+/* Section heading */
+.owmenu-dmodal__section-heading {
+  font-family: "Orbitron", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #7a7498;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Stat rows */
+.owmenu-dmodal__stat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.owmenu-dmodal__stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.owmenu-dmodal__stat-label {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a7498;
+  width: 72px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.owmenu-dmodal__stat-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: rgba(14, 14, 30, 0.95);
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 0;
+}
+.owmenu-dmodal__stat-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.22s ease;
+}
+.owmenu-dmodal__stat-val {
+  font-family: "Rajdhani", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f0ecff;
+  width: 42px;
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Moves list */
+.owmenu-dmodal__moves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.owmenu-dmodal__move-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 12, 30, 0.80);
+  border: 1px solid rgba(68, 78, 168, 0.28);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+.owmenu-dmodal__move-name {
+  font-family: "Orbitron", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #f0ecff;
+  letter-spacing: 0.03em;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.owmenu-dmodal__move-meta {
+  font-family: "Rajdhani", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: #7a7498;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.owmenu-dmodal__move-info-btn {
+  flex-shrink: 0;
+  background: rgba(68, 78, 168, 0.25);
+  border: 1px solid rgba(68, 78, 168, 0.45);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #7a7498;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.10s, color 0.10s;
+  user-select: none;
+}
+.owmenu-dmodal__move-info-btn:hover,
+.owmenu-dmodal__move-info-btn:focus-visible {
+  background: rgba(139, 92, 255, 0.35);
+  color: #ffffff;
+}
+
+/* Portrait orientation — stack vertically */
+@media (max-width: 500px) {
+  .owmenu-dmodal {
+    flex-direction: column;
+    max-height: calc(100vh - 24px);
+  }
+  .owmenu-dmodal__img-col {
+    width: 100%;
+    max-width: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(68, 78, 168, 0.25);
+    height: 140px;
+    padding: 10px;
+  }
+  .owmenu-dmodal__img {
+    max-height: 120px;
+  }
+  .owmenu-dmodal__info-col {
+    padding: 14px 44px 14px 16px;
+  }
+}
+
+/* Short landscape (mobile) */
+@media (max-height: 480px) {
+  .owmenu-dmodal {
+    max-height: calc(100vh - 12px);
+  }
+  .owmenu-dmodal__img-col {
+    padding: 12px 10px;
+    width: 32%;
+    min-width: 90px;
+  }
+  .owmenu-dmodal__img { max-height: 220px; }
+  .owmenu-dmodal__info-col { padding: 12px 44px 12px 14px; }
+  .owmenu-dmodal__name { font-size: 15px; }
+  .owmenu-dmodal__level { font-size: 11px; }
+  .owmenu-dmodal__stat-rows { gap: 4px; margin-bottom: 10px; }
+  .owmenu-dmodal__moves-list { gap: 4px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Move detail popup
+   Appended to document.body → all colours are HARDCODED (no CSS vars)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.owmenu-mpop-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 10, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.owmenu-mpop {
+  background: rgba(8, 9, 28, 0.97);
+  border: 1px solid rgba(68, 78, 168, 0.55);
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  width: min(320px, calc(100vw - 32px));
+  box-shadow: 0 12px 48px rgba(0, 0, 16, 0.80);
+}
+
+.owmenu-mpop__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.owmenu-mpop__name {
+  font-family: "Orbitron", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.owmenu-mpop__close {
+  background: none;
+  border: none;
+  color: #7a7498;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+.owmenu-mpop__close:hover { color: #ffffff; }
+
+.owmenu-mpop__badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.owmenu-mpop__cat,
+.owmenu-mpop__type {
+  font-family: "Rajdhani", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.owmenu-mpop__cat { color: #f0ecff; }
+
+.owmenu-mpop__stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.owmenu-mpop__stat {
+  flex: 1;
+  background: rgba(14, 14, 40, 0.90);
+  border: 1px solid rgba(68, 78, 168, 0.28);
+  border-radius: 8px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.owmenu-mpop__stat-label {
+  font-family: "Rajdhani", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  color: #7a7498;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.owmenu-mpop__stat-val {
+  font-family: "Orbitron", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f0ecff;
+}
+
+.owmenu-mpop__desc {
+  font-family: "Rajdhani", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(200, 190, 255, 0.70);
+  line-height: 1.5;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(68, 78, 168, 0.25);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Techniques Modal
+   Appended to document.body → all colours HARDCODED (no CSS vars)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.owmenu-tech-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 10, 0.68);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.owmenu-tech {
+  position: relative;
+  background: rgba(8, 9, 24, 0.97);
+  border: 1px solid rgba(68, 78, 168, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 20px 70px rgba(0, 0, 16, 0.88);
+  display: flex;
+  flex-direction: column;
+  width: min(740px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.owmenu-tech__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: rgba(10, 12, 30, 0.85);
+  border: 1px solid rgba(68, 78, 168, 0.40);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #7a7498;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.10s, color 0.10s;
+  user-select: none;
+}
+.owmenu-tech__close:hover,
+.owmenu-tech__close:focus-visible { background: rgba(139, 92, 255, 0.30); color: #ffffff; }
+
+.owmenu-tech__title {
+  font-family: "Orbitron", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffe39a;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 48px 12px 20px;
+  border-bottom: 1px solid rgba(255, 200, 80, 0.18);
+  flex-shrink: 0;
+}
+
+.owmenu-tech__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.owmenu-tech__col {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 90, 180, 0.35) transparent;
+}
+
+.owmenu-tech__col--library {
+  border-left: 1px solid rgba(68, 78, 168, 0.25);
+}
+
+.owmenu-tech__col-heading {
+  font-family: "Orbitron", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #7a7498;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.owmenu-tech__move-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 12, 30, 0.80);
+  border: 1px solid rgba(68, 78, 168, 0.28);
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 5px;
+}
+
+.owmenu-tech__slot-num {
+  font-family: "Orbitron", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffe39a;
+  width: 14px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.owmenu-tech__move-name {
+  font-family: "Orbitron", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #f0ecff;
+  letter-spacing: 0.03em;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.owmenu-tech__move-meta {
+  font-family: "Rajdhani", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: #7a7498;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.owmenu-tech__info-btn {
+  flex-shrink: 0;
+  background: rgba(68, 78, 168, 0.25);
+  border: 1px solid rgba(68, 78, 168, 0.45);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #7a7498;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.10s, color 0.10s;
+  user-select: none;
+}
+.owmenu-tech__info-btn:hover,
+.owmenu-tech__info-btn:focus-visible { background: rgba(139, 92, 255, 0.35); color: #ffffff; }
+
+.owmenu-tech__lib-footer {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  color: #443c6a;
+  margin-top: 10px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Short landscape */
+@media (max-height: 480px) {
+  .owmenu-tech { max-height: calc(100vh - 12px); }
+  .owmenu-tech__title { padding: 10px 44px 8px 14px; font-size: 9px; }
+  .owmenu-tech__col { padding: 10px 12px; }
+}
+
+/* Portrait: stack columns */
+@media (max-width: 500px) {
+  .owmenu-tech__body { flex-direction: column; }
+  .owmenu-tech__col--library { border-left: none; border-top: 1px solid rgba(68, 78, 168, 0.25); }
+}
+
+/* ── Ability banner ───────────────────────────────────────────────────────── */
+
+.owmenu-tech__ability {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 48px 8px 20px;
+  background: rgba(139, 92, 255, 0.08);
+  border-bottom: 1px solid rgba(139, 92, 255, 0.20);
+  flex-shrink: 0;
+}
+
+.owmenu-tech__ability-label {
+  font-family: "Orbitron", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  color: #6b21a8;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.owmenu-tech__ability-name {
+  font-family: "Orbitron", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #a855f7;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.owmenu-tech__ability-desc {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(200, 180, 255, 0.65);
+  line-height: 1.45;
+  flex: 1;
+  min-width: 160px;
+}
+
+/* ── Swap hint ────────────────────────────────────────────────────────────── */
+
+.owmenu-tech__swap-hint {
+  padding: 7px 20px;
+  background: rgba(255, 200, 80, 0.08);
+  border-bottom: 1px solid rgba(255, 200, 80, 0.20);
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffe39a;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* ── Permanent actions heading ────────────────────────────────────────────── */
+
+.owmenu-tech__col-heading--perm {
+  margin-top: 14px;
+  color: #443c6a;
+  border-top: 1px solid rgba(68, 78, 168, 0.15);
+  padding-top: 10px;
+}
+
+/* Permanent (non-swappable) move rows */
+.owmenu-tech__move-row--perm {
+  opacity: 0.45;
+  cursor: default !important;
+}
+
+/* ── Swap source highlight ────────────────────────────────────────────────── */
+
+.owmenu-tech__move-row--swap-source {
+  border-color: rgba(255, 200, 80, 0.70) !important;
+  background: rgba(40, 30, 0, 0.88) !important;
+  box-shadow: 0 0 0 2px rgba(255, 200, 80, 0.18);
+}
+
+/* ── Library rows active in swap mode ────────────────────────────────────── */
+
+.owmenu-tech__move-row--lib-active {
+  border-color: rgba(139, 92, 255, 0.45) !important;
+  background: rgba(20, 14, 48, 0.90) !important;
+}
+.owmenu-tech__move-row--lib-active:hover {
+  background: rgba(60, 30, 120, 0.70) !important;
+  border-color: rgba(139, 92, 255, 0.80) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Player Page
+   Rendered inside .owmenu__panel → CSS vars resolve here
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.owmenu__player-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.owmenu__player-portrait {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.owmenu__player-portrait-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 50%;
+  border: 2px solid rgba(68, 78, 168, 0.45);
+  background: rgba(10, 12, 30, 0.90);
+}
+
+.owmenu__player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.owmenu__player-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.owmenu__player-name {
+  font-family: var(--owmenu-font-hud);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.owmenu__player-rank {
+  font-family: var(--owmenu-font-stat);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--owmenu-c-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.owmenu__player-starter {
+  font-family: var(--owmenu-font-stat);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--owmenu-c-muted);
+  letter-spacing: 0.02em;
+}
+
+.owmenu__player-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.owmenu__player-bar-track {
+  height: 5px;
+  background: rgba(14, 14, 30, 0.95);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.owmenu__player-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.owmenu__player-bar-label {
+  font-family: var(--owmenu-font-stat);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--owmenu-c-muted);
+  letter-spacing: 0.02em;
+}
+
+.owmenu__player-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.owmenu__pstat {
+  font-family: var(--owmenu-font-stat);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--owmenu-c-muted);
+  background: rgba(10, 12, 30, 0.88);
+  border: 1px solid rgba(68, 78, 168, 0.30);
+  border-radius: 6px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+
+.owmenu__pstat b {
+  color: #f0ecff;
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    Mobile landscape — short screens (max-height ≤ 480px)
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -520,48 +1329,138 @@
     font-size: 8px;
   }
 
-  .owmenu__detail-header {
-    gap: 10px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-  }
-
-  .owmenu__detail-avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 7px;
-  }
-
-  .owmenu__detail-name {
-    font-size: 13px;
-  }
-
-  .owmenu__detail-level {
-    font-size: 10px;
-  }
-
-  .owmenu__stat-rows {
-    gap: 5px;
-    margin-bottom: 12px;
-  }
-
-  .owmenu__stat-label {
-    font-size: 9px;
-    width: 68px;
-  }
-
-  .owmenu__stat-bar-wrap {
-    height: 5px;
-  }
-
-  .owmenu__stat-val {
-    font-size: 10px;
-    width: 40px;
-  }
-
   .owmenu__back-btn,
   .owmenu__close-btn {
     padding: 6px 12px;
     font-size: 9px;
   }
+}
+
+/* ── Swap button (added dynamically to library rows in swap mode) ─────────── */
+
+.owmenu-tech__swap-btn {
+  flex-shrink: 0;
+  background: rgba(60, 30, 120, 0.85);
+  border: 1px solid rgba(139, 92, 255, 0.65);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #a855f7;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.10s;
+  user-select: none;
+  white-space: nowrap;
+}
+.owmenu-tech__swap-btn:hover,
+.owmenu-tech__swap-btn:focus-visible {
+  background: rgba(100, 40, 200, 0.90);
+  color: #ffffff;
+}
+
+/* ── Bag page ─────────────────────────────────────────────────────────────── */
+
+.owmenu__bag-content { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.owmenu__bag-item-row {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(10, 12, 30, 0.90);
+  border: 1px solid rgba(68, 78, 168, 0.38);
+  border-radius: 8px; padding: 10px 12px;
+}
+.owmenu__bag-item-icon { font-size: 22px; flex-shrink: 0; }
+.owmenu__bag-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.owmenu__bag-item-name {
+  font-family: var(--owmenu-font-hud); font-size: 11px; font-weight: 700; color: #f0ecff;
+}
+.owmenu__bag-item-desc {
+  font-family: var(--owmenu-font-stat); font-size: 10px; color: var(--owmenu-c-muted);
+}
+.owmenu__bag-item-qty {
+  font-family: var(--owmenu-font-hud); font-size: 14px; font-weight: 700; color: var(--owmenu-c-gold);
+  flex-shrink: 0;
+}
+
+/* ── Codex V1 two-screen widescreen modal ─────────────────────────────── */
+.owmenu--codex-modal {
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: rgba(2, 2, 10, 0.76);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.owmenu--codex-modal .owmenu__codex-modal {
+  width: min(94vw, 1180px);
+  max-width: none;
+  height: min(88vh, 760px);
+  max-height: none;
+  border-radius: 22px;
+  margin: 0;
+  padding: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(8, 9, 24, 0.98), rgba(13, 10, 32, 0.96));
+  border: 1px solid rgba(255, 224, 138, 0.24);
+  box-shadow: 0 20px 80px rgba(0, 0, 4, 0.86), inset 0 1px 0 rgba(255, 240, 184, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+.owmenu__codex-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 224, 138, 0.18); flex-shrink: 0; }
+.owmenu__codex-modal-title { font-family: var(--owmenu-font-hud); font-size: clamp(18px, 2vw, 26px); font-weight: 900; color: #fff0b8; letter-spacing: 0.14em; text-transform: uppercase; }
+.owmenu__codex-header-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+.owmenu__codex-nav-btn { background: rgba(24, 18, 42, 0.92); border: 1px solid rgba(255, 224, 138, 0.32); border-radius: 8px; padding: 7px 10px; font-family: var(--owmenu-font-hud); font-size: 10px; font-weight: 800; color: #fff0b8; cursor: pointer; }
+.owmenu__codex-list-view, .owmenu__codex-entry-view { flex: 1; min-height: 0; overflow: auto; padding: 14px 2px 2px; }
+.owmenu__codex-list-intro { font-family: var(--owmenu-font-stat); font-size: 13px; color: #d8d3ff; margin: 0 0 14px; }
+.owmenu__codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; padding-bottom: 8px; }
+.owmenu__codex-entry-card { display: flex; align-items: center; gap: 12px; min-height: 84px; text-align: left; background: rgba(10, 12, 30, 0.86); border: 1px solid rgba(68, 78, 168, 0.42); border-radius: 14px; padding: 12px; color: #f0ecff; cursor: pointer; }
+.owmenu__codex-entry-card:hover, .owmenu__codex-entry-card:focus-visible { border-color: rgba(255, 224, 138, 0.80); background: rgba(31, 24, 54, 0.94); }
+.owmenu__codex-thumb { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; background: rgba(0, 0, 0, 0.22); border-radius: 12px; }
+.owmenu__codex-row-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.owmenu__codex-row-name { font-family: var(--owmenu-font-hud); font-size: 13px; font-weight: 800; color: #fff0b8; }
+.owmenu__codex-row-meta { font-family: var(--owmenu-font-stat); font-size: 11px; color: var(--owmenu-c-muted); line-height: 1.25; }
+.owmenu__codex-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.owmenu__codex-badges span { font-family: var(--owmenu-font-stat); font-size: 11px; font-weight: 700; color: #f0ecff; background: rgba(102, 200, 109, 0.15); border: 1px solid rgba(102, 200, 109, 0.36); border-radius: 999px; padding: 3px 8px; }
+.owmenu__codex-entry-top { display: grid; grid-template-columns: minmax(240px, 36%) 1fr; gap: 16px; align-items: stretch; margin-bottom: 14px; }
+.owmenu__codex-image-card { min-height: 320px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, rgba(102, 200, 109, 0.14), rgba(5, 6, 18, 0.82) 62%); border: 1px solid rgba(68, 78, 168, 0.36); border-radius: 16px; padding: 16px; }
+.owmenu__codex-full-img { width: 100%; max-height: 360px; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45)); }
+.owmenu__codex-section { background: rgba(8, 9, 24, 0.76); border: 1px solid rgba(68, 78, 168, 0.32); border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; }
+.owmenu__codex-profile-section { margin-bottom: 0; }
+.owmenu__codex-section h3 { margin: 0 0 10px; font-family: var(--owmenu-font-hud); font-size: 13px; color: #fff0b8; text-transform: uppercase; letter-spacing: 0.08em; display: flex; justify-content: space-between; gap: 10px; }
+.owmenu__codex-section h3 span { color: #66c86d; font-family: var(--owmenu-font-stat); letter-spacing: 0; }
+.owmenu__codex-section p { margin: 0; font-family: var(--owmenu-font-stat); font-size: 13px; line-height: 1.45; color: #d8d3ff; }
+.owmenu__codex-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.owmenu__codex-meta { background: rgba(5, 6, 18, 0.58); border: 1px solid rgba(68, 78, 168, 0.24); border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.owmenu__codex-meta span { font-family: var(--owmenu-font-stat); font-size: 9px; color: var(--owmenu-c-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.owmenu__codex-meta b { font-family: var(--owmenu-font-hud); font-size: 12px; color: #f0ecff; }
+.owmenu__codex-stats { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 9px 18px; }
+.owmenu__codex-stat { display: grid; grid-template-columns: 82px minmax(120px, 1fr) 36px; align-items: center; gap: 9px; font-family: var(--owmenu-font-stat); font-size: 12px; color: #d8d3ff; }
+.owmenu__codex-stat-track { height: 9px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.10); }
+.owmenu__codex-stat-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #66c86d, #fff0b8); }
+.owmenu__codex-ability-card, .owmenu__codex-tech { background: rgba(5, 6, 18, 0.62); border: 1px solid rgba(102, 200, 109, 0.30); border-radius: 10px; padding: 10px 11px; }
+.owmenu__codex-ability-card b, .owmenu__codex-tech b { display: block; font-family: var(--owmenu-font-hud); font-size: 12px; color: #fff0b8; margin-bottom: 3px; }
+.owmenu__codex-techs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.owmenu__codex-tech span { font-family: var(--owmenu-font-stat); font-size: 10px; color: #66c86d; }
+.owmenu__codex-tech p, .owmenu__codex-ability-card p { margin: 5px 0 0; font-family: var(--owmenu-font-stat); font-size: 11px; line-height: 1.35; color: #d8d3ff; }
+.owmenu__codex-muted { font-family: var(--owmenu-font-stat); font-size: 12px; color: var(--owmenu-c-muted); font-style: italic; }
+@media (max-width: 820px) {
+  .owmenu--codex-modal .owmenu__codex-modal { width: 94vw; height: 85vh; padding: 12px; }
+  .owmenu__codex-entry-top { grid-template-columns: 1fr; }
+  .owmenu__codex-image-card { min-height: 190px; }
+  .owmenu__codex-full-img { max-height: 220px; }
+  .owmenu__codex-stats { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .owmenu--codex-modal .owmenu__codex-modal { width: 94vw; height: 85vh; padding: 10px; }
+  .owmenu__codex-modal-header { align-items: flex-start; flex-direction: column; }
+  .owmenu__codex-modal-title { font-size: 16px; letter-spacing: 0.10em; }
+  .owmenu__codex-header-actions { width: 100%; justify-content: stretch; }
+  .owmenu__codex-header-actions > button { flex: 1; }
+  .owmenu__codex-grid { grid-template-columns: 1fr; }
+  .owmenu__codex-entry-card { min-height: 72px; padding: 9px; }
+  .owmenu__codex-thumb { width: 48px; height: 48px; }
+  .owmenu__codex-profile-grid { grid-template-columns: 1fr; }
+  .owmenu__codex-stat { grid-template-columns: 74px minmax(90px, 1fr) 32px; }
+  .owmenu__codex-section p { font-size: 12px; }
 }

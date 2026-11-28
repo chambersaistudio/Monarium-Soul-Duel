@@ -1,6 +1,6 @@
 {
   "name": "monarium-soul-duel",
-  "version": "0.1.0",
+  "version": "2.1.0",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -11,9 +11,12 @@
     "preview": "vite preview",
     "process:sprites": "node tools/process-sprites.js",
     "gen:manifest": "node tools/gen-manifest.js",
-    "balance": "tsx tools/balance_calculator.ts"
+    "balance": "tsx tools/balance_calculator.ts",
+    "test:rift": "node --import tsx --test tools/first-rift.test.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "fflate": "0.8.2",
     "phaser": "^3.80.1"
   },
   "devDependencies": {
