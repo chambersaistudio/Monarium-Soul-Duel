@@ -95,20 +95,10 @@ def build(action):
         write_frame(action, index, pose, scale)
 
 
-def build_portrait():
-    model = Image.open(HERE/'keys'/'model.webp').convert('RGBA')
-    # Tight face-and-ruff portrait, centered on the eyes in the master drawing.
-    portrait = model.crop((108, 0, 567, 459)).resize((512, 512), Image.Resampling.LANCZOS)
-    DEST.mkdir(parents=True, exist_ok=True)
-    portrait.save(DEST/'portrait.webp', quality=85, method=6, alpha_quality=91)
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('clips', nargs='*')
     args = parser.parse_args()
-    if not args.clips:
-        build_portrait()
     for action in args.clips or ACTIONS:
         if action not in ACTIONS:
             parser.error(f'unknown clip: {action}')

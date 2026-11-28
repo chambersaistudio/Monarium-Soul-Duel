@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#161422">
+    <title>Animation review · Monarium</title>
+    <link rel="icon" href="/v2/emblem.svg">
+    <link rel="stylesheet" href="/v2/sprite-review.css">
+  </head>
+  <body>
+    <main>
+      <header><h1>Animation review</h1><a href="/">Play Monarium</a></header>
+      <div class="choices">
+        <label>Character<select id="actor"></select></label>
+        <label>Animation<select id="clip"></select></label>
+        <label>Playback<select id="speed"><option value="1">Full speed</option><option value="0.5">Half speed</option></select></label>
+      </div>
+      <section class="stage" aria-label="Animation preview"><img id="cel" alt=""><output id="counter"></output></section>
+      <div class="transport"><button id="back" aria-label="Previous frame">Previous</button><button id="toggle">Pause</button><button id="next" aria-label="Next frame">Next</button></div>
+      <h2>Frames</h2>
+      <div id="frames"></div>
+      <p>Select a frame to pause on it. Tap <strong>Cut</strong> to try the loop without that frame.</p>
+      <div class="actions"><button id="copy">Copy frame notes</button><button id="reset">Restore this animation</button></div>
+      <output id="notice" aria-live="polite"></output>
+      <textarea id="notes" aria-label="Frame notes" readonly hidden></textarea>
+    </main>
+    <script type="module" src="/v2/sprite-review.js"></script>
+  </body>
+</html>

@@ -71,6 +71,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         game: resolve(__dirname, "index.html"),
+        spriteReview: resolve(__dirname, "sprite-review.html"),
         classic: resolve(__dirname, "classic.html"),
       },
       output: {

@@ -98,6 +98,26 @@ def warp(art,old,new):
     return art.transform((512,512),Image.Transform.MESH,mesh,resample=Image.Resampling.BICUBIC)
 
 
+def render_idle(i):
+    """Breathe through the intact master so the hip cannot cover the belly patch."""
+    art = drawing('side')
+    pins = landmarks()['side']
+    phase = 2 * math.pi * i / 8
+    breath = math.sin(phase)
+    old = np.array(list(pins.values()))
+    target = dict((name, np.array(point, dtype=float)) for name, point in pins.items())
+    # The whole face travels together, and the feet retain their ground contact.
+    for name in HEAD:
+        target[name] += (1.6 + 0.7 * breath, -1.2 - 3.4 * breath)
+    for name in ('rearShoulder', 'leadShoulder'):
+        target[name] += (1.2, -2.4 * breath)
+    target['hip'] += (-0.5, 0.8 - breath)
+    target['leadHand'] += (6.0 + 1.7 * breath, -9.0 - 2.2 * breath)
+    target['rearHand'] += (-1.5, -4.0 - breath)
+    target['tail'] += (-3.0 * math.cos(phase), -3.8 * breath)
+    return warp(art, old, np.array(list(target.values())))
+
+
 def render_action(clip,i,flame):
     a,b,t=TAKES[clip][i]
     if t>.5: a,b,t=b,a,1-t

@@ -9,16 +9,16 @@ Run `python tools/hd-art/bonders/bake.py` from the project with Pillow, NumPy an
 | File or field | Contract |
 | --- | --- |
 | `00.webp` | Idle in the chosen direction |
-| `01.webp` through `08.webp` | Eight ordered, independently drawn walk poses |
+| `01.webp` through `06.webp` | Six ordered, independently drawn walk poses |
 | Runtime frame | 320 × 480 pixels, (160, 456) ground anchor |
-| Production sheet | 2880 × 1920 WebP, nine columns and four rows |
+| Production sheet | 2240 × 1920 WebP, seven columns and four rows |
 | Production sheet rows | Down, left, right, up |
 | `portrait.webp` | 512 × 512 transparent dialogue/HUD portrait |
 | NPC world art | `down/00.webp` |
 
 ## Draw a new character
 
-Use the approved front reference as an identity lock. Prepare a separate 3 × 3 cel plate for each view. In the first cell draw the standing pose. In the other eight draw a full walking cycle. Give the passing knee and leading heel a distinct silhouette. Draw the profile facing the other direction separately to show asymmetric clothing or equipment on the correct side. Maintain the hairline, body proportions, jacket hem, footwear and wrist details between views.
+Use the approved front reference as an identity lock. Prepare a separate 3 × 3 cel plate for each view. In the first cell draw the standing pose. In the other eight draw a full walking cycle. Keep the passing knee low and the lifted shoe close to the ground. The exporter skips the original high-knee poses at plate positions 3 and 7. Draw the profile facing the other direction separately to show asymmetric clothing or equipment on the correct side. Maintain the hairline, body proportions, jacket hem, footwear and wrist details between views.
 
 The production brief used for these plates calls for crisp anime ink contours, simple tinted cel shadows, the exact reference costume, a fixed camera, neutral illumination, clear margins and a transparent backdrop. For the front view, draw feet traveling toward the viewer. The rear view shows the back of the head and the hood. Profile poses maintain the same facing throughout. Keep ground shadows in the world renderer.
 

@@ -1,0 +1,32 @@
+:root{color-scheme:dark;background:#161422;color:#f6f0fa;font:16px/1.4 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:840px;margin:auto;padding:clamp(14px,3vw,32px)}
+header,.choices,.actions,.transport{display:flex;gap:12px;align-items:center}
+header{justify-content:space-between;margin-bottom:20px}
+h1{font:600 clamp(1.55rem,4vw,2.1rem) Georgia,serif;margin:0}
+h2{font-size:1rem;margin:20px 0 6px}
+a{color:#f8d79e}
+.choices{flex-wrap:wrap}
+label{font-size:.88rem;color:#cec1d9;flex:1;min-width:100px}
+button,select{font:inherit;cursor:pointer;border-radius:7px;border:1px solid #574d65;background:#2b2638;color:#fff;padding:8px 11px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd581;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+select{display:block;width:100%;margin-top:3px}
+.stage{position:relative;display:grid;place-items:center;margin:16px 0 10px;height:clamp(220px,40vh,380px);overflow:hidden;border-radius:12px;border:1px solid #584965;background:radial-gradient(ellipse at 50% 68%,#6b5b76,#322e43 70%)}
+.stage:before{content:"";position:absolute;left:8%;right:8%;bottom:10.5%;height:1px;background:linear-gradient(90deg,transparent,#ba9bc1,transparent)}
+.stage img{position:relative;height:100%;width:100%;object-fit:contain;min-height:0}
+#counter{position:absolute;bottom:9px;right:12px;font-size:.83rem;background:#201b2ad9;padding:4px 9px;border-radius:6px;font-variant-numeric:tabular-nums}
+.transport{justify-content:center}.transport button{min-width:80px}
+#toggle,#copy{background:#f1cf89;border-color:#f1cf89;color:#221b19;font-weight:650}
+#frames{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.frame{background:#262232;border:1px solid #493f58;border-radius:7px;padding:3px}
+.frame.current{border-color:#f1cf89}.frame.cut img{opacity:.35}
+.frame button{width:100%;padding:3px;border:0;background:transparent;font-size:.88rem}
+.frame .select{display:grid;place-items:center;color:#f3e3c6;font-variant-numeric:tabular-nums}
+.select img{width:100%;height:clamp(39px,7vw,67px);object-fit:contain}
+.frame .cut-toggle{border-top:1px solid #554960;border-radius:0;color:#cabbdb}
+p,#notice{font-size:.9rem;color:#cfbedb}
+.actions{flex-wrap:wrap}#notice{display:block;margin-top:8px}
+textarea{width:100%;min-height:56px;margin-top:8px}
+@media(max-width:560px){#frames{grid-template-columns:repeat(4,minmax(0,1fr))}.choices{gap:8px}.stage{height:clamp(210px,33vh,330px)}}

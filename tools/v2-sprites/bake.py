@@ -20,7 +20,6 @@ SOURCE = ROOT / "public/assets/monari"
 DEST = ROOT / "v2/assets/monari"
 SIDE = 192
 AX, AY = 96, 170
-Y, X = np.mgrid[:SIDE, :SIDE].astype(float)
 
 
 def timed(x=0, y=0, tall=1, wide=1, lean=0, twist=0, hand=0, head=0, tail=0):
@@ -125,10 +124,19 @@ def gaussian(x, y, cx, cy, w, h):
     return np.exp(-.5 * (((x-cx) / w) ** 2 + ((y-cy) / h) ** 2))
 
 
-def articulate(image, accent):
+@lru_cache(maxsize=2)
+def sampling_grid(side):
+    y, x = np.mgrid[:side, :side].astype(float)
+    return x, y
+
+
+def articulate(image, accent, anchor=(AX, AY)):
     dx, dy, sy, sx, lean, twist, hand, head, tail = accent
     # Inverse mapping holds the root and feet stationary during windups.
-    rx, ry = X-AX-dx, Y-AY-dy
+    scale = image.width / SIDE
+    x, y = sampling_grid(image.width)
+    rx = (x - anchor[0]) / scale - dx
+    ry = (y - anchor[1]) / scale - dy
     radians = np.radians(twist)
     u = (rx*np.cos(radians) + ry*np.sin(radians)) / sx
     v = (-rx*np.sin(radians) + ry*np.cos(radians)) / sy
@@ -140,6 +148,8 @@ def articulate(image, accent):
     xx = xx - hand*hand_pin - .28*tail*tail_pin
     yy = yy - head*head_pin + .40*hand*hand_pin - tail*tail_pin
     # Interpolate in premultiplied alpha space to keep cutout edges clean.
+    xx = (xx - AX) * scale + anchor[0]
+    yy = (yy - AY) * scale + anchor[1]
     rgba = np.asarray(image, dtype=float)
     rgba[:, :, :3] *= rgba[:, :, 3:] / 255
     warped = np.stack([map_coordinates(rgba[:, :, channel], [yy, xx], order=1, mode="constant") for channel in range(4)], axis=-1)

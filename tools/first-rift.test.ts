@@ -101,6 +101,7 @@ test("every HD animation ships complete, distinct cels on its registered transpa
   const {
     starters,
     playableBonders,
+    bonderWalkCount,
     combatClips,
     followerClips,
     directions,
@@ -116,7 +117,7 @@ test("every HD animation ships complete, distinct cels on its registered transpa
       ? directions
       : [...combatClips, ...followerClips]) {
       const hashes = new Set();
-      for (let i = human ? 0 : 1; i <= 8; i++) {
+      for (let i = human ? 0 : 1; i <= (human ? bonderWalkCount : 8); i++) {
         const bytes = await readFile(
           root + "/" + action + "/" + celNumber(i) + ".webp",
         );

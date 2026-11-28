@@ -24,6 +24,7 @@ export const combatClips = [
   "signature",
 ];
 export const followerClips = ["walk", "walk-up", "walk-down"];
+export const bonderWalkCount = 6;
 export const directions = ["down", "left", "right", "up"];
 export const celNumber = (n) => String(n).padStart(2, "0");
 export function drawCel(ctx, image, frame, x, y, displayHeight, facing = 1) {

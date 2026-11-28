@@ -17,12 +17,6 @@ class Key:
     mood: str = "ready"
 
 
-def idle(i):
-    t=i*2*pi/8; w=sin(t)
-    return Key((0,-1.9*w,.6*w),-.6*w,(-8-3*w,-8-2*w,-10+2*w,-10+w),
-               (0,0,0,0),5*sin(t-.35),0,'blink' if i==6 else 'ready')
-
-
 def walk(i):
     # Key contacts alternate, followed by a passing knee and a lifted swing
     # foot. A small vertical bob occurs twice per stride.

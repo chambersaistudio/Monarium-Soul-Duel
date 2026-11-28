@@ -8,8 +8,8 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 
 from model import ROOT,V,AXIS,NECK,TAIL,ARMS,LEGS,parts,blank,rot,rigid,rigid_layer,skin,elbow_pose,leg_pose
-from performance import idle,walk
-from action import TAKES, render_action
+from performance import walk
+from action import TAKES, render_action, render_idle
 
 OUT=ROOT.parents[2]/"v2/assets/hd/flarepaw"
 
@@ -114,10 +114,12 @@ def render(save_sheet=None):
         for i in range(8):
             if clip in ('walk-down','walk-up'):
                 frame=field_walk('front' if clip=='walk-down' else 'back',i)
+            elif clip=='idle':
+                frame=render_idle(i)
             elif clip in TAKES:
                 frame=render_action(clip,i,flame)
             else:
-                frame=fighter(idle(i) if clip=='idle' else walk(i),i,clip)
+                frame=fighter(walk(i),i,clip)
             box=frame.getchannel('A').point(lambda a:255 if a>32 else 0).getbbox()
             if box is None or min(box[:2])<2 or max(box[2:])>510:
                 raise ValueError(f'{clip}/{i+1:02d}: cropped silhouette {box}')

@@ -5,6 +5,7 @@ import sharp from "sharp";
 import {
   MONARI_FRAME,
   BONDER_FRAME,
+  bonderWalkCount,
   starters,
   playableBonders,
   directions,
@@ -46,7 +47,7 @@ for (const id of playableBonders) {
     id,
     root: "bonders/" + id,
     clips: directions,
-    count: 9,
+    count: bonderWalkCount + 1,
     first: 0,
     frame: BONDER_FRAME,
   });
@@ -104,7 +105,7 @@ export async function distributeArt(out) {
     const human = playableBonders.includes(id),
       frame = human ? BONDER_FRAME : MONARI_FRAME;
     const clips = human ? directions : [...combatClips, ...followerClips],
-      count = human ? 9 : 8;
+      count = human ? bonderWalkCount + 1 : 8;
     const name = id + ".webp";
     sheets[name] = await makeSheet(
       human ? "bonders/" + id : id,

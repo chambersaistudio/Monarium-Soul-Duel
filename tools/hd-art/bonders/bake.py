@@ -17,6 +17,8 @@ SHEETS = WORKSHOP / "sheets"
 DEST = ROOT / "v2/assets/hd/bonders"
 SIZE = (320, 480)
 PIVOT = (160, 456)
+# Plate indices 3 and 7 lift the knee to hip height. Leave those drawings out.
+GROUND_WALK = (0, 1, 2, 4, 5, 6, 8)
 BONDERS = ("amari", "player")
 NPCS = ("renzo", "erix", "warren_ellis")
 
@@ -104,6 +106,22 @@ def register(cel, target_height, foot_x=None):
     return canvas
 
 
+def relax_stride(frame):
+    """Bring extended profile feet closer to the hips, keeping the soles level."""
+    step = 8
+    mesh = []
+    def source(x, y):
+        # The shift saturates at the shoes, preserving their drawn width.
+        lower = np.clip((y - 260) / 140, 0, 1)
+        shift = 15 * lower * lower * (3 - 2 * lower) * np.tanh((x - PIVOT[0]) / 44)
+        return (float(x + shift), y)
+    for y in range(0, SIZE[1], step):
+        for x in range(0, SIZE[0], step):
+            r, b = x + step, y + step
+            mesh.append(((x, y, r, b), (*source(x,y), *source(x,b), *source(r,b), *source(r,y))))
+    return frame.transform(SIZE, Image.Transform.MESH, mesh, resample=Image.Resampling.BICUBIC)
+
+
 def save_frame(who, direction, index, frame):
     folder = DEST / who / direction
     folder.mkdir(exist_ok=True, parents=True)
@@ -112,7 +130,7 @@ def save_frame(who, direction, index, frame):
 
 def package_sheet(who, poses):
     """Production sheet is a second representation for game-art tools and review."""
-    sheet = Image.new("RGBA", (SIZE[0] * 9, SIZE[1] * 4))
+    sheet = Image.new("RGBA", (SIZE[0] * len(GROUND_WALK), SIZE[1] * 4))
     for row, direction in enumerate(("down", "left", "right", "up")):
         for column, frame in enumerate(poses[direction]):
             sheet.alpha_composite(frame, (column * SIZE[0], row * SIZE[1]))
@@ -152,10 +170,12 @@ def main():
         for direction in ("down", "up", "right", "left"):
             cels = cut_sheet(MASTERS / f"{who}-{direction}.webp", 3, 3)
             walk_height = (382, 380, 377, 381, 384, 380, 377, 381, 384)
-            frames = [register(cel, h) for cel,h in zip(cels, walk_height)]
+            frames = [register(cels[i], walk_height[i]) for i in GROUND_WALK]
+            if direction in ("left", "right"):
+                frames[1:] = [relax_stride(frame) for frame in frames[1:]]
             poses[direction] = frames
         for direction, frames in poses.items():
-            if len({im.tobytes() for im in frames}) != 9:
+            if len({im.tobytes() for im in frames}) != len(GROUND_WALK):
                 raise ValueError(f"Duplicate poses in {who}/{direction}")
             for i, im in enumerate(frames):
                 save_frame(who, direction, i, im)

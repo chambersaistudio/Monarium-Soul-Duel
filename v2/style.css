@@ -1193,7 +1193,7 @@ button:active,
   border-radius: 7px;
   background:
     linear-gradient(0deg, #142b33ba, transparent 50%),
-    url("/v2/assets/title/wide.webp") center 56% / cover;
+    url("/v2/assets/hd/world/cascade-court.webp") center 54% / cover;
 }
 .result-art.chapter-vista img {
   filter: drop-shadow(0 3px 4px #0e1d28);

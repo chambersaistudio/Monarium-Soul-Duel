@@ -1,7 +1,7 @@
-# Sproutodon HD cels
+# Sproutodon animation
 
-Run `node tools/hd-art/sproutodon/export.mjs` from the Monarium repository after installing its dependencies. The exporter writes 80 transparent 512 × 512 WebP frames and the portrait to `v2/assets/hd/sproutodon/`.
+The six painted action drawings from the First Rift 2.0 release are the combat masters. The exporter samples their original resolution, registers stance and skull width in a 512 × 512 cell and uses the original anticipation, contact and recovery choreography. The standing ground anchor is (256, 450).
 
-`node tools/hd-art/sproutodon/export.mjs --sheet /tmp/sproutodon.webp` also exports the full transparent 4096 × 5120 sheet and matching JSON row map. The game plays the individual cels. Rows follow the order of `CLIPS` in `model.mjs`.
+The three sets under `walk-keys/` contain four registered follower drawings each. The eight-exposure cycle alternates contact and passing with a short weight transfer. Right-facing side cels also supply the mirrored left-facing cycle.
 
-The model is an original drawing of the two-leaf, amber-eyed Flora starter. The source creates articulated limbs and a two-joint tail from curves, with separate face and rear-view art. Each head and torso is drawn at the same bind-pose dimensions in every action. Pose entries control joint rotation and translation. The world-space pivot for all cels is (256, 450). Airborne poses intentionally lift both feet. The walk cycle uses alternating ground contact with a neutral return on the eighth-to-first transition.
+Run `node tools/hd-art/sproutodon/export.mjs` with Python 3, Pillow, NumPy and SciPy installed. Pass `--sheet /tmp/sproutodon.webp` for the ten-row sheet and its layout JSON. The separately illustrated front-view portrait lives alongside the runtime clips in `v2/assets/hd/sproutodon/portrait.webp`.
