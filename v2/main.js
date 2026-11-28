@@ -1,3 +1,5 @@
+import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
+import { partnerRecord, migratePartners, awardExperience, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
 import "./style.css";
 import {
   ids,
@@ -106,6 +108,7 @@ function fresh() {
     starter: null,
     active: null,
     team: [],
+    partners: {},
     ...LANDMARKS.spawn,
     wins: 0,
   };
@@ -124,6 +127,7 @@ function load() {
     starter,
     active: team.includes(s.active) ? s.active : starter,
     team,
+    partners: migratePartners(team, starter, s.partners),
     ...savedPosition(s),
     wins: Math.max(0, Number(s.wins) | 0),
   };
@@ -284,6 +288,7 @@ function chooseAvatar(changing = false) {
       if (act === "legacy") {
         save.starter = save.active = oldChoice;
         save.team = [oldChoice];
+        save.partners = migratePartners(save.team, oldChoice);
         save.stage = 1;
       }
       persist();
@@ -369,6 +374,7 @@ function pick(kind) {
       }
       save.active = save.starter = id;
       save.team = [id];
+      save.partners = migratePartners(save.team, id);
       save.stage = 1;
       persist();
       closePanel();
@@ -404,11 +410,11 @@ function guide() {
       m.name +
       "</h3><p>" +
       m.notes +
-      '</p></div></div><div class="move-list">' +
+      '</p><p><b>' + m.ability.name + '</b> · ' + m.ability.description + '</p></div></div><div class="move-list">' +
       [["Basic", m.moves[0]], ...m.techniques.map(t => [t.cost + " Aura", t.name]), ["Soul Burst", m.moves[3]]]
         .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
-      '</div><div class="page-nav">' +
+      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves accuracy and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + learnsetFor(m.profile).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>The four battle techniques above are equipped in this chapter. Later moves are Codex learnset plans.</small></details><div class="page-nav">' +
       round("prev", "Previous Monari", "left") +
       "<span>" +
       (guideIndex + 1) +
@@ -539,6 +545,12 @@ function interact(location) {
     );
   }
 }
+function partnerSummary(id) {
+  const p = partnerRecord(id, save.partners?.[id], { bondLevel: id === save.starter ? 3 : 1 });
+  return "Lv. " + p.level + " · Bond " + p.bondLevel + "/10<br>" +
+    (p.level < 100 ? p.xp + "/" + levelXPNeeded(p.level) + " XP" : "Max level") + " · " +
+    (p.bondLevel < 10 ? p.bondXP + "/" + bondXPNeeded(p.bondLevel) + " Bond XP" : "Max bond");
+}
 function team() {
   modal(
     "team",
@@ -557,7 +569,7 @@ function team() {
             '" alt=""><div><strong>' +
             monari[id].name +
             "</strong><small>" +
-            (id === save.active ? "Leading the way" : "Set as lead partner") +
+            partnerSummary(id) +
             "</small></div></button>",
         )
         .join("") +
@@ -581,6 +593,7 @@ function startBattle(id, enemy, kind) {
     kind,
     { hint, finish: finishBattle },
     kind === "practice" ? [] : save.team,
+    { partners: kind === "practice" ? {} : (save.partners = migratePartners(save.team, save.starter, save.partners)) },
   );
   const encounter = duel;
   encounter.bonder = save?.avatar || "amari";
@@ -617,11 +630,13 @@ function statusBar(f, name, side) {
     "</span><strong>" +
     monari[f.id].name +
     '<span class="element-mark" role="img" aria-label="' + monari[f.id].element + '">' + icon(elIcon(f.id)) + '</span>' +
-    '</strong><div class="hp"><i id="hp-' +
+    '</strong><div class="partner-levels">Lv. ' + f.level + ' · ' +
+    (["wild", "echo"].includes(duel.kind) && side === "foe" ? 'Unbonded' : 'Bond ' + f.bondLevel + '/10') +
+    '</div><div class="hp"><i id="hp-' +
     side +
     '"></i></div><small id="health-' +
     side +
-    '">HP</small></div></div>'
+    '">HP</small><div class="live-sync" id="rhythm-' + side + '">Sync</div></div></div>'
   );
 }
 function renderBattleHUD() {
@@ -660,7 +675,7 @@ function updateBattleHUD() {
       d.p.hp,
       d.e.hp,
       Math.floor(d.aura),
-      Math.floor(d.sync),
+      Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
       d.tell,
       d.labelLeft > 0 ? d.label : "",
       d.started,
@@ -679,6 +694,9 @@ function updateBattleHUD() {
       (100 * f.hp) / f.max + "%";
     document.getElementById("health-" + side).textContent =
       f.hp + " / " + f.max + " HP";
+    const rhythm = document.getElementById("rhythm-" + side);
+    rhythm.textContent = "Sync " + Math.round(f.rhythm) + "% · " + syncTier(f.rhythm);
+    rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura + "%";
   document.getElementById("sync").style.width = d.sync + "%";
@@ -694,8 +712,8 @@ function updateBattleHUD() {
   monari[d.p.id].techniques.forEach((t, i) => {
     const el = screen.querySelector('[data-attack="tech' + i + '"]');
     const left = d.p.cooldowns[i];
-    el.disabled = busy || left > 0 || d.aura < t.cost;
-    el.querySelector("small").textContent = left > 0 ? left.toFixed(1) + "s" : t.cost + " Aura";
+    el.disabled = busy || left > 0 || d.aura < t.cost || d.p.level < t.level;
+    el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : left > 0 ? left.toFixed(1) + "s" : t.cost + " Aura";
   });
   screen.querySelector('[data-do="relay"]').disabled = busy || !d.bench.length || d.swapLock > 0;
   const c = document.getElementById("callout");
@@ -718,6 +736,17 @@ function finishBattle(outcome) {
   const { kind, p, e } = duel,
     won = outcome === "win";
   if (won) chime();
+  const rewards = [];
+  if (kind !== "practice") {
+    for (const f of [p, ...duel.bench]) {
+      const prior = save.partners[f.id];
+      const reward = awardExperience(prior, { won, enemyLevel: e.level, contribution: f.contribution, kind });
+      save.partners[f.id] = reward.record;
+      if (reward.xp || reward.bondXP) rewards.push(monari[f.id].name + ": +" + reward.xp + " XP · +" + reward.bondXP + " Bond XP" +
+        (reward.record.level > prior.level ? " · Level up!" : "") + (reward.record.bondLevel > prior.bondLevel ? " · Bond deepened!" : ""));
+    }
+    persist();
+  }
   const chapter = won && kind === "rival" && save?.stage === 2;
   if (won && kind !== "practice" && kind !== "wild") {
     save.wins++;
@@ -756,7 +785,7 @@ function finishBattle(outcome) {
       titleText +
       "</h2><p>" +
       copy +
-      '</p><div class="result-actions">' +
+      '</p><p class="growth-reward">' + rewards.join('<br>') + '</p><div class="result-actions">' +
       (won && kind === "wild"
         ? button("bond", "Form Soul Bond", "gold", "crest") +
           button("return", "Let it go")
@@ -785,6 +814,7 @@ function finishBattle(outcome) {
       }
       if (act === "bond" && !save.team.includes(e.id)) {
         save.team.push(e.id);
+        save.partners[e.id] = partnerRecord(e.id, {}, { level: e.level, bondLevel: 1 });
         persist();
         chime();
       }

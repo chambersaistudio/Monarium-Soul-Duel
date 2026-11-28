@@ -1,3 +1,4 @@
+import { planIntake } from '../../data/codex/intakePlanner';
 import './styles.css';
 import {
   MONARI_ASSET_STATUSES, MONARI_ELEMENTS, MONARI_RARITIES, MONARI_STATUSES, MONARI_TAXONOMIES,
@@ -177,7 +178,7 @@ function renderEditor(entry: MonariEntry): string {
         </div>
         <div class="image-controls"><div class="image-actions"><button class="button primary" data-action="change-image">${BACKEND_MODE ? 'Replace Profile Image' : 'Change Image Path'}</button><a class="button secondary" href="${escapeAttr(resolvedImage)}" target="_blank" rel="noreferrer" ${resolvedImage ? '' : 'aria-disabled="true"'}>Open Image</a></div><input id="image-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>${BACKEND_MODE ? '' : `<label class="image-path-field" hidden><span>Browser-visible image path</span><input id="image-path-input" value="${escapeAttr(entry.image_path)}" placeholder="/assets/monari/_incoming/batch_001/..."><small>Local preview only; export JSON and publish the image asset separately.</small></label>`}<p class="image-failure">Image failed to load.</p></div>
         <div class="visual-meta"><span><small>ELEMENT</small><b>${escapeHtml(entry.element_1 || '—')}${entry.element_2 ? ` / ${escapeHtml(entry.element_2)}` : ''}</b></span><span><small>RARITY</small><b>${escapeHtml(entry.rarity || '—')}</b></span><span><small>ROLE</small><b>${escapeHtml(entry.role || '—')}</b></span></div>
-        <div class="ai-panel"><span>✦</span><div><p class="eyebrow">AI HELPER</p><b>AI Helper Coming Soon</b><small>Name, lore, taxonomy, and stat suggestions.</small></div><button class="button secondary" data-action="copy-prompt">Copy AI Rename Prompt</button></div>
+        <div class="ai-panel"><span>✦</span><div><p class="eyebrow">AI HELPER</p><b>Artwork → game design</b><small>Shared ability and learnset suggestions use the current profile. Artwork still needs visual review.</small></div><button class="button secondary" data-action="copy-prompt">Copy artwork review brief</button></div>
       </article>
       <article class="editor-card">
         ${section('Identity', `<div class="field-grid identity-grid">${input('approved_name','Approved name',entry.approved_name)}${numberInput('codex_no','Codex No.',entry.codex_no)}${selectField('status','Review status',MONARI_STATUSES,entry.status)}${selectField('rarity','Rarity',MONARI_RARITIES,entry.rarity)}</div>`)}
@@ -185,7 +186,7 @@ function renderEditor(entry: MonariEntry): string {
         ${section('Classification', `<div class="field-grid three">${selectField('element_1','Element 1',MONARI_ELEMENTS,entry.element_1)}${selectField('element_2','Element 2',['', ...MONARI_ELEMENTS],entry.element_2)}${inputWithHint('role','Role',entry.role,'Admin guidance for stat direction; not a hard player restriction.')}${selectField('taxonomy_primary','Primary taxonomy',MONARI_TAXONOMIES,entry.taxonomy_primary)}${selectField('taxonomy_secondary','Secondary taxonomy',['', ...MONARI_TAXONOMIES],entry.taxonomy_secondary)}</div>`)}
         ${section('Stats', `<div class="stat-head"><span>7 Monarium attributes</span><b>Total <strong id="stat-total">${total}</strong></b></div><div class="stats-grid">${stats.map(([key,name]) => statInput(key,name,entry[key])).join('')}</div>`)}
         ${section('Lore & optional ability', `${textarea('description','Description / lore',entry.description)}<p class="section-note">Abilities are optional. Shared abilities suit most Monari; reserve signature abilities for select iconic or story-important designs.</p><div class="field-grid">${input('ability_name','Ability name (optional)',entry.ability_name)}${input('signature_moves','Signature moves (optional)',entry.signature_moves)}</div>${textarea('ability_description','Ability flavor description (optional)',entry.ability_description)}${textarea('ability_effect','In-game effect (optional)',entry.ability_effect)}<div class="field-grid">${textarea('ability_effect_tags','Ability effect tags (comma separated)',entry.ability_effect_tags)}${textarea('status_condition_suggestions','Status condition suggestions',entry.status_condition_suggestions)}</div><div class="field-grid">${textarea('tags','Tags (comma separated)',entry.tags)}${textarea('review_notes','Review notes',entry.review_notes)}</div><label class="confidence"><span>Confidence score</span><div><input data-field="confidence_score" type="range" min="0" max="1" step="0.01" value="${entry.confidence_score}"><output id="confidence-output">${Math.round(entry.confidence_score * 100)}%</output></div></label>`)}
-        <details class="moveset-section"><summary>Learnable Moves / Moveset <span>Coming Soon</span></summary><div class="field-grid">${textarea('suggested_signature_moves','Suggested signature moves',entry.suggested_signature_moves)}${textarea('suggested_learnable_moves','Suggested learnable moves',entry.suggested_learnable_moves)}</div><p>Future recommendations will use element, taxonomy, tags, role, and evolution stage.</p></details>
+        <details class="moveset-section"><summary>Learnable Moves / Moveset <span>Shared catalog</span></summary><div class="field-grid">${textarea('suggested_signature_moves','Suggested signature moves',entry.suggested_signature_moves)}${textarea('suggested_learnable_moves','Suggested learnable moves',entry.suggested_learnable_moves)}</div>${renderGameplayPlan(entry)}</details>
         <div class="decision-bar"><div><p class="eyebrow">REVIEW DECISION</p><span>${BACKEND_MODE ? 'Save changes, or promote this reviewed entry to the official Codex.' : 'Update status, then save your local review.'}</span></div><div>${BACKEND_MODE ? '<button class="button approve" data-action="promote">Approve to Live Codex</button>' : ''}<button class="button needs-edit" data-status="needs_review">Needs Edit</button><button class="button reject" data-status="rejected">Reject</button><button class="button primary" data-action="save">${BACKEND_MODE ? 'Save to Backend' : 'Save Locally'}</button></div></div>
         <details class="backup-tools"><summary>Advanced / Debug</summary><p>${BACKEND_MODE ? 'Technical identifiers, slug controls, source metadata, and portable backup tools.' : 'Local metadata and export tools. Export is required to keep a permanent copy outside this browser.'}</p><div class="advanced-grid">${input('slug','Slug',entry.slug)}${checkbox('slug_locked','Lock manual slug',entry.slug_locked)}${input('habitat','Habitat / search metadata',entry.habitat)}${input('personality','Personality notes (optional)',entry.personality)}</div><div class="advanced-metadata">${readField('Import Entry ID',entry.id)}${readField('Source filename',entry.source_filename || '—')}${readField('Parent sheet',entry.parent_sheet_filename || '—')}${readField('Image URL',entry.image_url || '—')}${readField('Image path / object key',entry.image_path || '—')}</div><div class="advanced-actions"><button class="button secondary" data-action="export">${BACKEND_MODE ? 'Export JSON Backup' : 'Export Updated JSON'}</button><button class="button secondary" data-action="copy-image-url" ${resolvedImage ? '' : 'disabled'}>Copy Image URL</button></div>${resolvedImage ? `<details><summary>Resolved Preview URL</summary><code>${escapeHtml(resolvedImage)}</code></details>` : ''}</details>
       </article>
@@ -332,11 +333,47 @@ function updateField(control: HTMLInputElement | HTMLTextAreaElement | HTMLSelec
     const title = document.querySelector('.review-toolbar h2'); if (title) title.textContent = control.value || 'Unnamed Monari';
     if (!entry.slug_locked) entry.slug = slugify(control.value);
   }
+  if (['element_1', 'element_2', 'taxonomy_primary', 'taxonomy_secondary', 'tags', 'description', 'role', 'personality', 'ability_name'].includes(field)) {
+    const planNode = document.querySelector('.gameplay-plan');
+    if (planNode) planNode.outerHTML = renderGameplayPlan(entry);
+  }
   setSaveState('Unsaved changes');
+}
+
+function renderGameplayPlan(entry: MonariEntry): string {
+  const plan = planIntake(entry);
+  return `<div class="gameplay-plan"><h3>Compatible shared choices</h3><p><b>${escapeHtml(plan.ability.name)}</b> — ${escapeHtml(plan.ability.description)}</p>
+    <p>Alternatives: ${plan.compatibleAbilities.map(a => escapeHtml(a.name)).join(', ')}</p>
+    <ul>${plan.learnset.map(m => `<li>Lv. ${m.level} · ${escapeHtml(m.name)} · ${m.category} · ${m.auraCost} Aura</li>`).join('')}</ul>
+    <p>${plan.warnings.map(escapeHtml).join('<br>')}</p>
+    <button class="button secondary" data-action="apply-gameplay">Use suggested ability and learnset</button>
+    <button class="button secondary" data-action="export-gameplay">Export production brief</button></div>`;
+}
+function applyGameplayPlan(): void {
+  const entry = batch.entries.find(e => e.id === selectedId);
+  if (!entry) return;
+  const plan = planIntake(entry);
+  entry.ability_name = plan.ability.name;
+  entry.ability_description = plan.ability.description;
+  entry.ability_effect = plan.ability.description;
+  entry.ability_effect_tags = plan.ability.id;
+  entry.suggested_learnable_moves = plan.learnset.map(m => `Lv. ${m.level}: ${m.name} [${m.id}]`).join('\n');
+  dirty = true;
+  render();
+  setSaveState('Shared gameplay draft applied — save to keep it');
+}
+function exportGameplayPlan(): void {
+  const entry = batch.entries.find(e => e.id === selectedId);
+  if (!entry) return;
+  const blob = new Blob([JSON.stringify(planIntake(entry), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a'); link.href = url; link.download = `${slugify(entry.slug || entry.approved_name) || 'monari'}-production-brief.json`; link.click(); URL.revokeObjectURL(url);
 }
 
 function handleAction(action: string): void {
   if (action === 'save') void saveChanges();
+  if (action === 'apply-gameplay') applyGameplayPlan();
+  if (action === 'export-gameplay') exportGameplayPlan();
   if (action === 'export') exportJson();
   if (action === 'speak') speakName();
   if (action === 'copy-prompt') void copyPrompt();
@@ -561,8 +598,8 @@ function speakName(): void {
 
 async function copyPrompt(): Promise<void> {
   const entry = getSelected(); if (!entry) return;
-  const prompt = `Suggest 10 original Monarium creature names for this intake entry. Elements: ${entry.element_1}${entry.element_2 ? ` / ${entry.element_2}` : ''}. Taxonomy: ${entry.taxonomy_primary} / ${entry.taxonomy_secondary}. Role: ${entry.role}. Personality: ${entry.personality}. Description: ${entry.description}. Avoid names already implied by: ${entry.approved_name}. Explain pronunciation and naming rationale.`;
-  try { await navigator.clipboard.writeText(prompt); showToast('AI rename prompt copied'); } catch { showToast('Clipboard unavailable'); }
+  const prompt = `Review the actual artwork for this Monarium intake entry: ${resolveEntryImage(entry)}. Preserve established name (${entry.approved_name}), evolution, colors and anatomy; name only an unnamed design. Do not claim visual review from metadata alone. Infer role and fighting style from visible anatomy; explain evidence and uncertainty. Use the shared compatibility plan below. Choose one shared ability, no hidden or unique ability by default. Require a concrete anatomy/lore reason for exclusivity. Suggest seven stats with a stage budget, four equipped compatible moves and a level learnset. Separate multiple evolution forms on a sheet into linked records. Give individual transparent 512×512 battle-cel briefs with a common foot anchor (256,450), approach/contact/recovery and consistent scale. Prefer the existing image/cel animation workflow; Seedance 2 at 480p, then upscale only a selected take to 1440p when needed. Do not call concept art playable or submit paid jobs from this text alone. Current profile and plan: ${JSON.stringify({ entry, plan: planIntake(entry) })}`;
+  try { await navigator.clipboard.writeText(prompt); showToast('Artwork review brief copied'); } catch { showToast('Clipboard unavailable'); }
 }
 async function copyImageUrl(): Promise<void> {
   const entry = getSelected();

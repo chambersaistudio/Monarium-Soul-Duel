@@ -1,3 +1,4 @@
+import { STARTER_PROFILES, MOVE_BY_ID, ABILITY_BY_ID } from "../src/data/codex/sharedBattleCatalog.ts";
 import { STORY_MONARI, renzoCounterPick } from "../src/data/storyMonari.ts";
 
 export const ids = Object.keys(STORY_MONARI);
@@ -63,7 +64,15 @@ const kits = {
   },
 };
 export const monari = Object.fromEntries(
-  ids.map((id) => [id, { ...STORY_MONARI[id], ...kits[id] }]),
+  ids.map((id) => [id, {
+    ...STORY_MONARI[id], ...kits[id],
+    profile: STARTER_PROFILES[id], ability: ABILITY_BY_ID[STARTER_PROFILES[id].ability],
+    techniques: kits[id].techniques.map((visual, slot) => {
+      const move = MOVE_BY_ID[STARTER_PROFILES[id].techniques[slot]];
+      return { ...visual, id: move.id, name: move.name, category: move.category, accuracy: move.accuracy, power: move.power, level: move.level,
+        cost: Math.ceil(move.auraCost * (ABILITY_BY_ID[STARTER_PROFILES[id].ability].modifiers.auraCost ?? 1)) };
+    }),
+  }]),
 );
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],

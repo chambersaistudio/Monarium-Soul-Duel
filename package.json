@@ -12,7 +12,10 @@
     "process:sprites": "node tools/process-sprites.js",
     "gen:manifest": "node tools/gen-manifest.js",
     "balance": "tsx tools/balance_calculator.ts",
-    "test:rift": "node --import tsx --test tools/first-rift.test.ts"
+    "test:rift": "node --import tsx --test tools/first-rift.test.ts",
+    "test:progression": "node --import tsx --test tools/progression-codex.test.ts",
+    "codex:scan": "node --import tsx tools/codex/scan-artwork.ts",
+    "codex:verify-assets": "node --import tsx tools/codex/verify-assets.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -1,0 +1,32 @@
+{
+  "miko": {
+    "sha256": "9019d78376af91d833ce82bb4b6b96b8af44491206356653b6a53d9a78cc9422",
+    "reviewedOn": "2026-11-28",
+    "capabilities": [
+      "Paws",
+      "Hands",
+      "Mouth",
+      "Agile",
+      "Precision",
+      "Aura"
+    ],
+    "observations": "Character sheet visibly names Miko \u2192 Mirox. Mouse-like ears, long tail, bipedal stance and open paws. Miko is compact; Mirox taller with pronounced white neck ruff. Light blades form from the palm, not a manufactured weapon. Sheet establishes Neutral/Light, Lumen Focus and precision duelist role. Preserve names and evolution relationship. Lumen Focus is a shared Light/precision ability, not exclusive to this line.",
+    "role": "Fast physical duelist with secondary Aura reach",
+    "uniqueAbility": null
+  },
+  "mirox": {
+    "sha256": "9019d78376af91d833ce82bb4b6b96b8af44491206356653b6a53d9a78cc9422",
+    "reviewedOn": "2026-11-28",
+    "capabilities": [
+      "Paws",
+      "Hands",
+      "Mouth",
+      "Agile",
+      "Precision",
+      "Aura"
+    ],
+    "observations": "Character sheet visibly names Miko \u2192 Mirox. Mouse-like ears, long tail, bipedal stance and open paws. Miko is compact; Mirox taller with pronounced white neck ruff. Light blades form from the palm, not a manufactured weapon. Sheet establishes Neutral/Light, Lumen Focus and precision duelist role. Preserve names and evolution relationship. Lumen Focus is a shared Light/precision ability, not exclusive to this line.",
+    "role": "Fast physical duelist with secondary Aura reach",
+    "uniqueAbility": null
+  }
+}

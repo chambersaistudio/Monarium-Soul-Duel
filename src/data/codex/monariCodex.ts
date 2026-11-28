@@ -1,3 +1,4 @@
+import { STARTER_PROFILES, learnsetFor } from './sharedBattleCatalog';
 import type { MonariCodexEntry } from './codexTypes';
 
 export const MONARI_CODEX: Record<string, MonariCodexEntry> = {
@@ -11,7 +12,7 @@ export const MONARI_CODEX: Record<string, MonariCodexEntry> = {
     evolvesTo: null,
     rarity: 'Rare',
     elements: ['Fire'],
-    role: 'Fast Fire Striker',
+    role: 'Fire Palm Hybrid',
     primaryTaxonomy: 'Feral',
     description: 'A fiery starter Monari with quick movement, sharp instincts, and a bold fighting spirit.',
     height: '0.8 m',
@@ -25,13 +26,13 @@ export const MONARI_CODEX: Record<string, MonariCodexEntry> = {
       specialDefense: 36,
       speed: 56,
     },
-    abilityIds: [],
+    abilityIds: [STARTER_PROFILES.flarepaw.ability],
     signatureTechniqueIds: [],
-    learnableTechniqueIds: [],
+    learnableTechniqueIds: learnsetFor(STARTER_PROFILES.flarepaw).map(m => m.id),
     tags: {
       elements: ['Fire'],
-      speciesTraits: ['Cat', 'Cub'],
-      bodyTraits: ['Quadruped', 'Claws', 'Tail', 'Small'],
+      speciesTraits: ['Fox', 'Cub'],
+      bodyTraits: ['Paws', 'Hands', 'Mouth', 'Claws', 'Tail', 'Small'],
       roles: ['Fast Striker', 'Fire Striker'],
       habitats: ['Training Field', 'Volcanic Path', 'Grassland'],
       moveCompatibility: ['Fire', 'Physical', 'Special', 'Speed', 'Claw'],
@@ -83,9 +84,9 @@ export const MONARI_CODEX: Record<string, MonariCodexEntry> = {
       specialDefense: 34,
       speed: 50,
     },
-    abilityIds: [],
+    abilityIds: [STARTER_PROFILES.droplet.ability],
     signatureTechniqueIds: [],
-    learnableTechniqueIds: [],
+    learnableTechniqueIds: learnsetFor(STARTER_PROFILES.droplet).map(m => m.id),
     tags: {
       elements: ['Water'],
       speciesTraits: ['Aquatic Mammal'],
@@ -128,7 +129,7 @@ export const MONARI_CODEX: Record<string, MonariCodexEntry> = {
     rarity: 'Rare',
     elements: ['Flora'],
     role: 'Defensive Flora Guardian',
-    primaryTaxonomy: 'Feral',
+    primaryTaxonomy: 'Chitin',
     description: 'A sturdy Flora Monari with protective instincts and a deep connection to natural energy.',
     height: '1.0 m',
     weight: '32 kg',
@@ -141,12 +142,12 @@ export const MONARI_CODEX: Record<string, MonariCodexEntry> = {
       specialDefense: 78,
       speed: 28,
     },
-    abilityIds: [],
+    abilityIds: [STARTER_PROFILES.sproutodon.ability],
     signatureTechniqueIds: [],
-    learnableTechniqueIds: [],
+    learnableTechniqueIds: learnsetFor(STARTER_PROFILES.sproutodon).map(m => m.id),
     tags: {
       elements: ['Flora'],
-      speciesTraits: ['Dinosaur', 'Plant Beast'],
+      speciesTraits: ['Spider', 'Plant Beast'],
       bodyTraits: ['Quadruped', 'Sturdy Body', 'Leaf Growth'],
       roles: ['Defensive Guardian', 'Tank'],
       habitats: ['Forest', 'Grassland', 'Ancient Grove'],

@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
 
+// Stable non-critical hits for animation regressions; odds are tested separately.
+Math.random = () => .5;
+
 Object.assign(globalThis, {
   Image: class {},
   Audio: class { play() { return Promise.resolve(); } pause() {} },
@@ -348,9 +351,10 @@ test("slower attacks retain one damage award, Aura cost and cooldown through a p
     d.update(duration * (IMPACT_TIME[act.move] - .01));
     assert.equal(d.e.hp, hp, "damage waits for the visible finishing contact");
     d.update(duration * .02);
-    assert.equal(d.e.hp, hp - power);
+    const landedHP = d.e.hp;
+    assert.ok(hp - landedHP >= power * .8 && hp - landedHP <= power * 1.3);
     for (let n = 0; n < 60; n++) d.update(1 / 60);
-    assert.equal(d.e.hp, hp - power, "visual combination must not multiply damage");
+    assert.equal(d.e.hp, landedHP, "visual combination must not multiply damage");
   }
   for (const move of ["strike", "heavy", "signature"]) {
     const contacts = palmContacts(move, move === "signature" ? null : { palms: 3 });

@@ -1,6 +1,9 @@
+import { SHARED_MOVES } from './sharedBattleCatalog';
+import type { CodexElement } from './codexTypes';
 import type { TechniqueEntry } from './codexTypes';
 
 export const TECHNIQUE_REGISTRY: Record<string, TechniqueEntry> = {
+  ...Object.fromEntries(SHARED_MOVES.map(m => [m.id, { id: m.id, name: m.name, element: m.element as CodexElement, category: m.category, power: m.power, accuracy: m.accuracy * 100, auraCost: m.auraCost, priority: 0, description: m.choreography, visual: m.choreography, battleRole: [m.category], effectTags: ["Damage"], compatibleTags: (m.compatibility.requires ?? []).flat() }])),
   'leaf-guard': {
     id: 'leaf-guard',
     name: 'Leaf Guard',

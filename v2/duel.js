@@ -1,3 +1,4 @@
+import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
 import { creature, person, tone, signatureSound } from "./media.js";
@@ -15,22 +16,26 @@ const DURATION = {
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const arc = (t) => Math.sin(Math.PI * clamp(t, 0, 1));
-function fighter(id, hp, x) {
-  return { id, hp, max: hp, x, act: null, hurt: 0, lock: 0, flash: 0, cooldowns: [0, 0, 0, 0] };
+function fighter(id, hp, x, record) {
+  hp = levelHealth(hp, record.level);
+  return { ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers, misses: 0, contribution: 0, id, hp, max: hp, x, act: null, hurt: 0, lock: 0, flash: 0, cooldowns: [0, 0, 0, 0] };
 }
 export class Duel {
-  constructor(player, enemy, kind, events, team = []) {
+  constructor(player, enemy, kind, events, team = [], options = {}) {
     this.kind = kind;
     this.events = events;
-    this.p = fighter(player, monari[player].stats.hp, 0.23);
+    this.random = options.random ?? Math.random;
+    const records = options.partners ?? {};
+    this.p = fighter(player, monari[player].stats.hp, 0.23, partnerRecord(player, records[player]));
     this.e = fighter(
       enemy,
       kind === "wild" ? 78 : monari[enemy].stats.hp,
       0.77,
+      options.enemy ?? encounterRecord(kind, this.p.level),
     );
     this.bench = team
       .filter((id) => id !== player)
-      .map((id) => fighter(id, monari[id].stats.hp, 0.23));
+      .map((id) => fighter(id, monari[id].stats.hp, 0.23, partnerRecord(id, records[id])));
     this.swapLock = 0;
     this.guardHeld = false;
     this.aura = 85;
@@ -96,13 +101,14 @@ export class Duel {
     const slot = /^tech[0-3]$/.test(move) ? Number(move.slice(4)) : -1;
     const technique = slot >= 0 ? monari[this.p.id].techniques[slot] : null;
     if (technique) {
+      if (this.p.level < technique.level) { this.events.hint(technique.name + " unlocks at Lv. " + technique.level); return false; }
       if (this.p.cooldowns[slot] > 0) return false;
       if (this.aura < technique.cost) {
         this.events.hint(technique.name + " needs " + technique.cost + " Aura");
         return false;
       }
       this.aura -= technique.cost;
-      this.p.cooldowns[slot] = technique.cooldown;
+      this.p.cooldowns[slot] = technique.cooldown * speedRecovery(monari[this.p.id].stats.speed) * cooldownScale(this.p.bondLevel) * (this.p.ability.cooldown ?? 1);
       this.started = true;
       this.attack(this.p, technique.clip);
       this.p.act.technique = technique;
@@ -117,7 +123,7 @@ export class Duel {
       return false;
     }
     if (move === "signature" && this.sync < 100) {
-      this.events.hint("Build Soul Sync with hits and guards");
+      this.events.hint("Build Soul charge with hits and guards");
       return false;
     }
     if (move === "step" && this.stepLock > 0) return false;
@@ -126,7 +132,7 @@ export class Duel {
       this.sync = 0;
       signatureSound(this.p.id);
     }
-    if (move === "step") this.stepLock = 1.4;
+    if (move === "step") this.stepLock = 1.4 * speedRecovery(monari[this.p.id].stats.speed);
     this.started = true;
     this.attack(this.p, move);
     if (move === "guard") tone(210, 295, 0.16, "triangle");
@@ -153,17 +159,36 @@ export class Duel {
         life: 0.72,
         color: "#bcf1ff",
       });
+      shiftSync(target, 5);
+      shiftSync(actor, -5);
+      target.contribution++;
       if (!mine) this.sync = clamp(this.sync + 12, 0, 100);
       return;
     }
+    const counter = mine && this.tellLeft > 0 && ["heavy", "cast", "signature"].includes(move);
+    const odds = combatOdds(actor, target, actor.act?.technique?.accuracy ?? (move === "strike" ? .96 : .92));
+    // A visible dodge always wins. Guard, earned counters and a full Soul Burst
+    // never fail a hidden accuracy roll. Two misses guarantee the next contact.
+    if (!blocked && !counter && move !== "signature" && actor.misses < 2 && this.random() >= odds.accuracy) {
+      actor.misses++;
+      actor.contribution++;
+      shiftSync(actor, -5);
+      this.pop.push({ x: target.x, text: "OUT OF SYNC", life: .9, color: "#d2c6f8" });
+      return;
+    }
+    actor.misses = 0;
+    actor.contribution++;
+    const critical = !blocked && this.random() < Math.min(.20, odds.critical + (actor.ability.critical ?? 0));
     let value = actor.act?.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
     value +=
       actor.id === "droplet" && ["heavy", "strike"].includes(move) ? 3 : 0;
     if (!mine) value = Math.round(value * (this.kind === "wild" ? 0.72 : 0.92));
-    const counter =
-      mine &&
-      this.tellLeft > 0 &&
-      ["heavy", "cast", "signature"].includes(move);
+    const special = actor.act?.technique?.category === "Special" || (!actor.act?.technique && ["cast", "signature"].includes(move));
+    const attackStat = monari[actor.id].stats[special ? "specialAttack" : "attack"];
+    const defenseStat = monari[target.id].stats[special ? "specialDefense" : "defense"];
+    value = Math.max(1, Math.round(value * damageScale(actor, target, attackStat, defenseStat) * (critical ? 1.4 : 1)));
+    shiftSync(actor, blocked ? 1 : 4);
+    if (!blocked) shiftSync(target, critical ? -9 : move === "heavy" || move === "signature" ? -5 : -2);
     if (counter) {
       value += 5;
       this.tellLeft = 0;
@@ -171,9 +196,11 @@ export class Duel {
       this.ai = 2.2;
     }
     if (blocked) {
+      target.contribution++;
+      shiftSync(target, 5);
       value = Math.max(
         1,
-        Math.round(value * (target.id === "sproutodon" ? 0.1 : 0.2)),
+        Math.round(value * (target.id === "sproutodon" ? 0.1 : 0.2) * (target.ability.guardDamage ?? 1)),
       );
       if (!mine) {
         this.sync = Math.min(100, this.sync + 28);
@@ -185,7 +212,7 @@ export class Duel {
     target.flash = 0.12;
     this.pop.push({
       x: target.x,
-      text: (blocked ? "GUARD  " : counter ? "BREAK  " : "") + "−" + value,
+      text: (blocked ? "GUARD  " : counter ? "BREAK  " : critical ? "CRITICAL  " : "") + "−" + value,
       life: 0.76,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d",
     });
@@ -232,6 +259,8 @@ export class Duel {
       [this.p, this.e],
       [this.e, this.p],
     ]) {
+      if (this.started && !this.over && a.rhythm < startingSync(a.bondLevel))
+        a.rhythm = Math.min(startingSync(a.bondLevel), a.rhythm + dt * (.3 + a.bondLevel * .12) * (a.ability.syncRecovery ?? 1));
       a.hurt = Math.max(0, a.hurt - dt);
       a.flash = Math.max(0, a.flash - dt);
       a.lock = Math.max(0, a.lock - dt);

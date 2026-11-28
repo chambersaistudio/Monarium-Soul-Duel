@@ -1589,3 +1589,19 @@ button:active,
   .battle-head .fighter-status strong {font-size: 15px;}
   #callout {top: 49px;}
 }
+
+/* Progression is readable on both mobile status cards, separate from Soul charge. */
+.battle-head .partner-levels {font-size: 10px; font-weight: 750; color: #ffdd93; white-space: nowrap; margin-bottom: 3px;}
+.battle-head .live-sync {font-size: 9px; color: #d1e2e8; white-space: nowrap; margin-top: 2px;}
+.battle-head .live-sync[data-tier="high"] {color: #a4f2c4;}
+.battle-head .live-sync[data-tier="low"] {color: #ffb2ad;}
+.growth-reward {color: #b8ebc5; font-size: 13px;}
+.progression-help, .learnset {font-size: 13px; line-height: 1.6; color: #cbd7e4;}
+@media (orientation: landscape) {
+  .battle-head .fighter-readout {grid-template-areas: "name health" "levels sync" "bar bar"; gap: 2px 8px;}
+  .battle-head .partner-levels {grid-area: levels; margin: 0;}
+  .battle-head .live-sync {grid-area: sync; margin: 0;}
+  #callout {top: 82px;}
+}
+@media (orientation: portrait) {#callout {top: 132px;}}
+@media (orientation: landscape) and (max-height: 520px) {#callout {top: 70px;}}
