@@ -7,7 +7,8 @@ const names = { amari: "Amari", player: "Field Bonder", ...Object.fromEntries(st
 const labels = { idle: "Idle", hurt: "Hit reaction", guard: "Guard", walk: "Walk · side", "walk-up": "Walk · back", "walk-down": "Walk · front" };
 const attacks = ["strike", "heavy", "cast", "signature"];
 const duration = { idle: 8 / 6, strike: .58, heavy: .94, cast: 1.18, signature: 2.05, guard: .92, hurt: .25 };
-const key = () => actor.value + "/" + clip.value;
+const path = () => actor.value + "/" + clip.value;
+const key = () => path() + (path() === "amari/right" ? "@continuous-v1" : "");
 const human = () => playableBonders.includes(actor.value);
 const storageKey = "monarium-frame-review-v1";
 let cuts = {};
@@ -17,7 +18,7 @@ const rejected = () => Array.isArray(cuts[key()]) ? cuts[key()] : [];
 const kept = () => sequence.filter(i => !rejected().includes(i));
 
 function url(number) {
-  return "/v2/assets/hd/" + (human() ? "bonders/" : "") + key() + "/" + celNumber(number) + ".webp";
+  return "/v2/assets/hd/" + (human() ? "bonders/" : "") + path() + "/" + celNumber(number) + ".webp";
 }
 function title(id) {
   const move = attacks.indexOf(id);

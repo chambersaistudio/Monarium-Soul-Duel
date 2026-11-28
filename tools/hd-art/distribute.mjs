@@ -5,7 +5,7 @@ import sharp from "sharp";
 import {
   MONARI_FRAME,
   BONDER_FRAME,
-  bonderWalkCount,
+  bonderFrameCount,
   starters,
   playableBonders,
   directions,
@@ -47,7 +47,7 @@ for (const id of playableBonders) {
     id,
     root: "bonders/" + id,
     clips: directions,
-    count: bonderWalkCount + 1,
+    counts: Object.fromEntries(directions.map(dir => [dir, bonderFrameCount(id, dir)])),
     first: 0,
     frame: BONDER_FRAME,
   });
@@ -58,7 +58,7 @@ function cellName(clip, n) {
 async function readGroup(group) {
   const entries = {};
   for (const clip of group.clips) {
-    for (let n = group.first; n < group.first + group.count; n++) {
+    for (let n = group.first; n < group.first + (group.counts?.[clip] ?? group.count); n++) {
       const name = cellName(clip, n);
       entries[name] = await readFile(join(hd, group.root, name));
     }
@@ -71,10 +71,10 @@ export async function packGroup(name) {
   if (!group) return null;
   return zipSync(await readGroup(group), { level: 0 });
 }
-async function makeSheet(root, clips, count, first, frame) {
+async function makeSheet(root, clips, count, first, frame, counts) {
   const layers = [];
   for (const [row, clip] of clips.entries()) {
-    for (let column = 0; column < count; column++) {
+    for (let column = 0; column < (counts?.[clip] ?? count); column++) {
       layers.push({
         input: join(hd, root, cellName(clip, first + column)),
         left: column * frame.width,
@@ -105,7 +105,8 @@ export async function distributeArt(out) {
     const human = playableBonders.includes(id),
       frame = human ? BONDER_FRAME : MONARI_FRAME;
     const clips = human ? directions : [...combatClips, ...followerClips],
-      count = human ? bonderWalkCount + 1 : 8;
+      count = human ? Math.max(...directions.map(dir => bonderFrameCount(id, dir))) : 8;
+    const counts = human ? Object.fromEntries(directions.map(dir => [dir, bonderFrameCount(id, dir)])) : undefined;
     const name = id + ".webp";
     sheets[name] = await makeSheet(
       human ? "bonders/" + id : id,
@@ -113,11 +114,13 @@ export async function distributeArt(out) {
       count,
       human ? 0 : 1,
       frame,
+      counts,
     );
     manifest.sheets[name] = {
       ...frame,
       columns: count,
       rows: clips,
+      counts,
       idleColumn: human ? 0 : null,
     };
   }

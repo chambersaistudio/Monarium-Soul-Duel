@@ -1,5 +1,5 @@
 import { unzipSync } from "fflate";
-import { celNumber, playableBonders, bonderWalkCount } from "./cel-format.mjs";
+import { celNumber, playableBonders, bonderFrameCount } from "./cel-format.mjs";
 
 const archives = new Map();
 const clips = new Map();
@@ -91,11 +91,11 @@ export async function warmDuel(id) {
   return creatureClip(id, "strike").ready;
 }
 export function warmWalker(id) {
-  return animation("bonders/" + id, "down", id + "-bonder", bonderWalkCount + 1, 0).ready;
+  return animation("bonders/" + id, "down", id + "-bonder", bonderFrameCount(id, "down"), 0).ready;
 }
 export function person(id, dir = "down", frame = 0) {
   if (playableBonders.includes(id)) {
-    const { images } = animation("bonders/" + id, dir, id + "-bonder", bonderWalkCount + 1, 0);
+    const { images } = animation("bonders/" + id, dir, id + "-bonder", bonderFrameCount(id, dir), 0);
     return images[frame] || images[0] || null;
   }
   if (!stills.has(id)) {
