@@ -1,4 +1,4 @@
-import { bonderWalkCount, celNumber, combatClips, directions, followerClips, playableBonders, starters } from "./cel-format.mjs";
+import { bonderWalkSequence, celNumber, combatClips, directions, followerClips, playableBonders, starters } from "./cel-format.mjs";
 import { monari } from "./data.js";
 
 const byId = id => document.getElementById(id);
@@ -76,7 +76,7 @@ function toggleCut(n) {
   reschedule();
 }
 function selectClip() {
-  sequence = Array.from({ length: human() ? bonderWalkCount : 8 }, (_, i) => i + 1);
+  sequence = human() ? [...bonderWalkSequence(actor.value, clip.value)] : Array.from({ length: 8 }, (_, i) => i + 1);
   if (!kept().length) delete cuts[key()];
   frame = kept()[0];
   strip.replaceChildren();

@@ -25,6 +25,14 @@ export const combatClips = [
 ];
 export const followerClips = ["walk", "walk-up", "walk-down"];
 export const bonderWalkCount = 6;
+const fullBonderWalk = Object.freeze([1, 2, 3, 4, 5, 6]);
+const amariWalks = Object.freeze({
+  right: Object.freeze([1, 3, 5, 6]),
+  left: Object.freeze([1, 4, 5, 6]),
+});
+export function bonderWalkSequence(id, direction) {
+  return (id === "amari" && amariWalks[direction]) || fullBonderWalk;
+}
 export const directions = ["down", "left", "right", "up"];
 export const celNumber = (n) => String(n).padStart(2, "0");
 export function drawCel(ctx, image, frame, x, y, displayHeight, facing = 1) {
