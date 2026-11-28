@@ -5,11 +5,11 @@
   "rewrites": [
     {
       "source": "/admin/monari-intake",
-      "destination": "/index.html"
+      "destination": "/classic.html"
     },
     {
       "source": "/admin/monari-intake/",
-      "destination": "/index.html"
+      "destination": "/classic.html"
     }
   ]
 }
