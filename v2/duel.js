@@ -285,8 +285,8 @@ export class Duel {
   }
   draw(ctx, w, h, arenaHeight = h) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
-    const horizon = arenaHeight * (w < h ? 0.86 : 0.96),
-      size = Math.min(w * (w < h ? 0.53 : 0.4), arenaHeight * 0.74, 580);
+    const horizon = arenaHeight * (w < h ? 0.86 : 0.90),
+      size = Math.min(w * (w < h ? 0.53 : 0.4), arenaHeight * 0.74, h * (w < h ? 0.74 : 0.54), 580);
     const x1 = w * this.p.x,
       x2 = w * this.e.x;
     ctx.save();

@@ -96,7 +96,8 @@ function fresh() {
   return {
     version: 2,
     worldRevision: 2,
-    avatar: "player",
+    avatar: "amari",
+    bonderRevision: 3,
     stage: 0,
     starter: null,
     active: null,
@@ -114,7 +115,7 @@ function load() {
   if (starter && !team.includes(starter)) team.unshift(starter);
   return {
     ...base,
-    avatar: s.avatar === "amari" ? "amari" : "player",
+    avatar: s.bonderRevision === 3 && s.avatar === "player" ? "player" : "amari",
     stage: starter ? Math.max(1, Math.min(3, Number(s.stage) | 0)) : 0,
     starter,
     active: team.includes(s.active) ? s.active : starter,
@@ -224,10 +225,10 @@ function title() {
     "</div></div></main>" +
     '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.1</span></footer>';
 }
-function chooseAvatar() {
+function chooseAvatar(changing = false) {
   const choices = [
-    ["player", "Field Bonder"],
     ["amari", "Amari"],
+    ["player", "Field Bonder"],
   ];
   modal(
     "avatar",
@@ -247,7 +248,7 @@ function chooseAvatar() {
         )
         .join("") +
       "</div>" +
-      (single(oldChoice)
+      (!changing && single(oldChoice)
         ? button(
             "legacy",
             "Bring my " + monari[oldChoice].name + " from Classic",
@@ -258,8 +259,15 @@ function chooseAvatar() {
     (act) => {
       if (act === "close") return closePanel();
       if (!act.startsWith("avatar-") && act !== "legacy") return;
+      if (changing) {
+        save.avatar = act === "avatar-player" ? "player" : "amari";
+        save.bonderRevision = 3;
+        persist();
+        beginField();
+        return;
+      }
       save = fresh();
-      if (act === "avatar-amari") save.avatar = "amari";
+      save.avatar = act === "avatar-player" ? "player" : "amari";
       if (act === "legacy") {
         save.starter = save.active = oldChoice;
         save.team = [oldChoice];
@@ -795,6 +803,7 @@ function pause() {
       (inField && save.active
         ? button("team", "Your partners", "secondary", "paw")
         : "") +
+      (inField ? button("bonder", "Change Bonder", "secondary", "crest") : "") +
       button(
         "sound",
         soundEnabled() ? "Turn sound off" : "Turn sound on",
@@ -808,6 +817,10 @@ function pause() {
         setSound(!soundEnabled());
         closePanel();
         pause();
+        return;
+      }
+      if (act === "bonder") {
+        chooseAvatar(true);
         return;
       }
       if (act === "team") {

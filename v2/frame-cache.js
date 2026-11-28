@@ -90,8 +90,11 @@ export async function warmDuel(id) {
   await Promise.all([warmCreature(id), archive(id + "-battle")]);
   return creatureClip(id, "strike").ready;
 }
-export function warmWalker(id) {
-  return animation("bonders/" + id, "down", id + "-bonder", bonderFrameCount(id, "down"), 0).ready;
+export async function warmWalker(id) {
+  // Decode the approved side walks before the field becomes interactive.
+  await Promise.all(["down", "right", "left", "up"].map(dir =>
+    animation("bonders/" + id, dir, id + "-bonder", bonderFrameCount(id, dir), 0).ready,
+  ));
 }
 export function person(id, dir = "down", frame = 0) {
   if (playableBonders.includes(id)) {

@@ -1412,7 +1412,7 @@ button:active,
 
 /* Compact dock: four techniques, separate utility controls, tappable Soul meter. */
 .battle-head {
-  grid-template-columns: minmax(0, 420px) 44px minmax(0, 420px);
+  grid-template-columns: minmax(0, 340px) 36px minmax(0, 340px);
   align-items: center;
   top: max(10px, env(safe-area-inset-top));
 }
@@ -1425,22 +1425,22 @@ button:active,
   background: linear-gradient(110deg, #0b1d2bf5, #20233bf0);
 }
 .battle-head .fighter-status.foe {border-radius: 15px 38px 38px 25px;padding: 5px 5px 5px 14px;}
-.battle-head .fighter-portrait {width: 54px;height: 54px;flex: 0 0 54px;border-radius: 50%;background: radial-gradient(circle, #52675d, #142b35);}
+.battle-head .fighter-portrait {width: 40px;height: 40px;flex: 0 0 40px;border-radius: 50%;background: radial-gradient(circle, #52675d, #142b35);}
 .battle-head .owner {display: none;}
-.battle-head .fighter-status strong {display: flex;align-items: center;gap: 7px;font-size: clamp(17px, 2.3vw, 27px);margin: 0 0 5px;}
+.battle-head .fighter-status strong {display: flex;align-items: center;gap: 7px;font-size: clamp(16px, 1.8vw, 22px);margin: 0 0 5px;}
 .battle-head .fighter-status.foe strong {justify-content: flex-end;}
 .element-mark {display: inline-flex;color: var(--element);}
 .element-mark svg {width: 22px;height: 22px;filter: drop-shadow(0 0 4px color-mix(in srgb, var(--element) 40%, transparent));}
-.battle-head .hp {height: 6px;}
+.battle-head .hp {height: 4px;}
 .battle-head .fighter-status small {font-size: 11px;letter-spacing: .3px;}
-#callout {top: 92px;font-size: clamp(14px, 2vw, 22px);}
+#callout {top: 76px;font-size: clamp(14px, 2vw, 22px);}
 .battle-deck {
   display: grid;
-  grid-template-columns: minmax(120px, 190px) minmax(0, 700px) minmax(70px, 130px);
+  grid-template-columns: minmax(110px, 132px) minmax(0, 560px) minmax(60px, 90px);
   justify-content: space-between;
   align-items: end;
   gap: clamp(10px, 2vw, 30px);
-  padding: 20px max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: 8px max(16px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   border: 0;
   background: linear-gradient(0deg, #101726b8, #17233735 80%, transparent);
   box-shadow: none;
@@ -1452,22 +1452,22 @@ button:active,
   background: radial-gradient(circle at 35% 20%, #304a63, #101c32 75%);
   box-shadow: inset 0 0 0 3px #101c2b, inset 0 0 0 4px #76818a, 0 3px 7px #0a152d99;
   display: flex;flex-direction: column;align-items: center;justify-content: center;
-  color: #fff4d6;aspect-ratio: 1;width: 100%;max-width: 76px;
+  color: #fff4d6;aspect-ratio: 1;width: 100%;max-width: 50px;
   gap: 2px;padding: 8px;touch-action: none;
 }
-.battle-circle svg {width: 25px;height: 25px;}
+.battle-circle svg {width: 20px;height: 20px;}
 .battle-circle strong {font-size: 12px;line-height: 1.1;font-weight: 600;}
 .battle-circle small {font-size: 10px;}
-.battle-circle.basic {grid-row: span 2;max-width: 105px;}
-.battle-circle.basic svg {width: 38px;height: 38px;color: #ffe2a0;}
+.battle-circle.basic {grid-row: span 2;max-width: 76px;}
+.battle-circle.basic svg {width: 29px;height: 29px;color: #ffe2a0;}
 .battle-circle.guard {color: #b8efff;}
 .battle-circle.step {color: #b2ffca;}
 .relay-controls {display: flex;justify-content: flex-end;}
-.battle-circle.relay {max-width: 100px;}
+.battle-circle.relay {max-width: 52px;}
 .battle-deck .energy {grid-template-columns: 1fr 1fr;gap: 10px;margin: 0 0 8px;}
 .battle-deck .aura-meter, .soul-meter {
   display: flex;align-items: center;gap: 6px;
-  min-width: 0;min-height: 34px;padding: 5px 10px;
+  min-width: 0;min-height: 28px;padding: 3px 8px;
   border: 1px solid #c3ad75;border-radius: 22px;
   background: linear-gradient(100deg, #182c29ed, #142b31ed);
   color: #f8efcf;letter-spacing: .6px;font-size: 11px;
@@ -1483,42 +1483,42 @@ button:active,
 .battle-deck .techs {gap: 8px;grid-template-columns: repeat(4, minmax(0, 1fr));}
 .battle-deck .technique {
   position: relative;display: flex;flex-direction: column;justify-content: center;align-items: center;
-  min-height: 98px;padding: 7px 4px;gap: 4px;text-align: center;border-radius: 15px;
+  min-height: 68px;padding: 5px 4px;gap: 2px;text-align: center;border-radius: 15px;
   border: 2px solid #dcc389;
   background: radial-gradient(ellipse at 50% 25%, color-mix(in srgb, var(--fighter-color) 25%, #142b35), #0c1d2b 85%);
   box-shadow: inset 0 0 0 2px #3b5052, 0 3px 7px #07162988;
 }
-.battle-deck .technique > svg {width: 34px;height: 34px;color: var(--fighter-color);filter: drop-shadow(0 0 6px color-mix(in srgb, var(--fighter-color) 50%, transparent));}
-.battle-deck .technique strong {font-size: clamp(12px, 1.4vw, 17px);line-height: 1.12;}
+.battle-deck .technique > svg {width: 27px;height: 27px;color: var(--fighter-color);filter: drop-shadow(0 0 6px color-mix(in srgb, var(--fighter-color) 50%, transparent));}
+.battle-deck .technique strong {font-size: clamp(12px, 1.2vw, 14px);line-height: 1.12;}
 .battle-deck .technique small {font-size: 11px;color: #e2e9db;}
 .slot-number {position: absolute;top: 5px;left: 6px;font-size: 11px;color: #f5d59d;}
 .battle-deck button:disabled {opacity: .52;filter: saturate(.55);}
 .battle-deck button:focus-visible {outline: 3px solid #e5b2ff;outline-offset: 3px;}
 .battle-deck button.held {transform: translateY(2px);}
 @media (orientation: landscape) and (max-height: 520px) {
-  .battle-head {top: 6px;grid-template-columns: minmax(0, 320px) 36px minmax(0, 320px);}
-  .battle-head .fighter-portrait {height: 36px;width: 36px;flex-basis: 36px;}
+  .battle-head {top: 6px;grid-template-columns: minmax(0, 260px) 32px minmax(0, 260px);}
+  .battle-head .fighter-portrait {height: 29px;width: 29px;flex-basis: 29px;}
   .battle-head .fighter-status {padding: 3px 10px 3px 3px;gap: 6px;}
   .battle-head .fighter-status.foe {padding: 3px 3px 3px 10px;}
-  .battle-head .fighter-status strong {font-size: 17px;margin-bottom: 3px;}
+  .battle-head .fighter-status strong {font-size: 15px;margin-bottom: 2px;}
   .battle-head .fighter-status small {font-size: 10px;}
   .battle-head .hp {height: 4px;}
   .element-mark svg {height: 17px;width: 17px;}
-  #callout {top: 66px;font-size: 15px;padding: 3px 12px;}
-  .battle-deck {grid-template-columns: 132px minmax(0, 560px) 68px;gap: 12px;padding-top: 8px;padding-bottom: max(6px, env(safe-area-inset-bottom));}
+  #callout {top: 56px;font-size: 15px;padding: 3px 12px;}
+  .battle-deck {grid-template-columns: 112px minmax(0, 480px) 60px;gap: 12px;padding-top: 4px;padding-bottom: max(6px, env(safe-area-inset-bottom));}
   .utility-controls {gap: 4px;}
-  .battle-circle {max-width: 49px;padding: 4px;}
+  .battle-circle {max-width: 44px;padding: 3px;}
   .battle-circle strong {font-size: 10px;}
   .battle-circle svg {height: 18px;width: 18px;}
-  .battle-circle.basic {max-width: 70px;}
+  .battle-circle.basic {max-width: 52px;}
   .battle-circle.basic svg {height: 28px;width: 28px;}
-  .battle-circle.relay {max-width: 66px;}
+  .battle-circle.relay {max-width: 58px;}
   .battle-circle small {font-size: 9px;}
   .battle-deck .energy {margin-bottom: 5px;gap: 7px;}
-  .battle-deck .aura-meter,.battle-deck .soul-meter {min-height: 32px;padding: 4px 7px;font-size: 10px;gap: 5px;}
+  .battle-deck .aura-meter,.battle-deck .soul-meter {min-height: 26px;padding: 3px 7px;font-size: 10px;gap: 5px;}
   .battle-deck .energy svg {height: 16px;width: 16px;flex-basis: 16px;}
-  .battle-deck .technique {min-height: 74px;gap: 2px;padding: 4px;}
-  .battle-deck .technique > svg {width: 25px;height: 25px;}
+  .battle-deck .technique {min-height: 56px;gap: 1px;padding: 3px;}
+  .battle-deck .technique > svg {width: 20px;height: 20px;}
   .battle-deck .technique strong {font-size: 12px;}
   .battle-deck .technique small {font-size: 10px;}
 }
@@ -1526,11 +1526,11 @@ button:active,
   .battle-deck {grid-template-columns: 1fr 1fr;gap: 9px;padding-top: 10px;}
   .dock-center {grid-column: 1 / -1;grid-row: 1;}
   .utility-controls {display: flex;justify-content: flex-start;grid-column: 1;gap: 7px;}
-  .battle-circle,.battle-circle.basic {width: 52px;max-width: 52px;padding: 5px;}
+  .battle-circle,.battle-circle.basic {width: 46px;max-width: 46px;padding: 5px;}
   .battle-circle svg,.battle-circle.basic svg {width: 20px;height: 20px;}
   .battle-circle strong {font-size: 10px;}
-  .battle-circle.relay {width: 60px;}
-  .battle-deck .technique {min-height: 85px;}
+  .battle-circle.relay {width: 52px;}
+  .battle-deck .technique {min-height: 66px;}
   .battle-deck .technique > svg {height: 27px;width: 27px;}
   .battle-head .fighter-status {padding: 5px;gap: 4px;}
   .battle-head .fighter-status.foe {padding: 5px;}
@@ -1538,5 +1538,23 @@ button:active,
   .battle-head .fighter-status strong {font-size: 14px;gap: 3px;}
   .battle-head .fighter-status small {font-size: 9px;letter-spacing: 0;}
   .element-mark svg {width: 14px;height: 14px;}
-  #callout {top: 85px;}
+  #callout {top: 72px;}
+}
+
+.battle-head .round {width: 32px;height: 32px;}
+.battle-deck .battle-circle {min-width: 44px;min-height: 44px;}
+@media (orientation: portrait) { .battle-head {gap: 5px;} .battle-head .fighter-status {padding: 3px 5px;} .battle-head .fighter-portrait {width: 24px;height: 29px;flex-basis: 24px;} }
+@media (orientation: landscape) {
+  .battle-head .fighter-readout {display: grid;grid-template-columns: minmax(0, 1fr) auto;grid-template-areas: "name health" "bar bar";align-items: center;gap: 4px 8px;}
+  .battle-head .fighter-status strong {grid-area: name;margin: 0;font-size: clamp(15px, 1.5vw, 20px);}
+  .battle-head .fighter-status small {grid-area: health;white-space: nowrap;letter-spacing: 0;font-size: 10px;}
+  .battle-head .hp {grid-area: bar;width: 100%;}
+  .battle-head .fighter-status.foe strong {justify-content: flex-start;}
+  .battle-head .fighter-status {padding-block: 4px;}
+  #callout {top: 66px;}
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .battle-head .fighter-status {padding-block: 3px;}
+  .battle-head .fighter-status strong {font-size: 15px;}
+  #callout {top: 49px;}
 }
