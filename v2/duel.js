@@ -1,0 +1,373 @@
+import { monari } from "./data.js";
+import { creature, tone, signatureSound } from "./media.js";
+import { drawMoveFX, IMPACT_TIME } from "./battle-art.js";
+import { drawBackdrop } from "./world-art.js";
+
+const DURATION = {
+  strike: 0.58,
+  heavy: 0.94,
+  cast: 1.18,
+  signature: 2.05,
+  guard: 0.92,
+  step: 0.57,
+};
+const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const arc = (t) => Math.sin(Math.PI * clamp(t, 0, 1));
+function fighter(id, hp, x) {
+  return { id, hp, max: hp, x, act: null, hurt: 0, lock: 0, flash: 0 };
+}
+export class Duel {
+  constructor(player, enemy, kind, events, team = []) {
+    this.kind = kind;
+    this.events = events;
+    this.p = fighter(player, monari[player].stats.hp, 0.23);
+    this.e = fighter(
+      enemy,
+      kind === "wild" ? 78 : monari[enemy].stats.hp,
+      0.77,
+    );
+    this.bench = team
+      .filter((id) => id !== player)
+      .map((id) => fighter(id, monari[id].stats.hp, 0.23));
+    this.swapLock = 0;
+    this.guardHeld = false;
+    this.aura = 85;
+    this.sync = 38;
+    this.beat = 0;
+    this.clock = 0;
+    this.ai = 3.3;
+    this.started = false;
+    this.tell = "";
+    this.tellLeft = 0;
+    this.label = "";
+    this.labelLeft = 0;
+    this.shake = 0;
+    this.stop = 0;
+    this.over = "";
+    this.endDelay = 0;
+    this.pop = [];
+    this.charging = false;
+    this.charge = 0;
+    this.stepLock = 0;
+  }
+  relay() {
+    if (!this.bench.length || this.over || this.p.act || this.swapLock > 0)
+      return false;
+    this.cancelCharge();
+    this.guardHeld = false;
+    const incoming = this.bench.shift();
+    this.bench.push(this.p);
+    this.p = incoming;
+    this.swapLock = 4;
+    this.p.lock = 0.22;
+    this.started = true;
+    this.label = "Soul Relay · " + monari[incoming.id].name;
+    this.labelLeft = 0.9;
+    tone(370, 670, 0.25, "sine");
+    return true;
+  }
+  beginCharge() {
+    if (this.over || this.p.act || this.p.lock > 0) return;
+    this.charging = true;
+    this.charge = 0;
+  }
+  release() {
+    if (!this.charging) return;
+    const heavy = this.charge >= 0.43;
+    this.charging = false;
+    this.move(heavy ? "heavy" : "strike");
+  }
+  cancelCharge() {
+    this.charging = false;
+    this.charge = 0;
+  }
+  move(move) {
+    if (this.over || this.p.act || this.p.lock > 0) return false;
+    this.cancelCharge();
+    if (move === "cast" && this.aura < 28) {
+      this.events.hint("Technique needs 28 Aura");
+      return false;
+    }
+    if (move === "signature" && this.sync < 100) {
+      this.events.hint("Build Soul Sync with hits and guards");
+      return false;
+    }
+    if (move === "step" && this.stepLock > 0) return false;
+    if (move === "cast") this.aura -= 28;
+    if (move === "signature") {
+      this.sync = 0;
+      signatureSound(this.p.id);
+    }
+    if (move === "step") this.stepLock = 1.4;
+    this.started = true;
+    this.attack(this.p, move);
+    if (move === "guard") tone(210, 295, 0.16, "triangle");
+    return true;
+  }
+  attack(actor, move) {
+    const duration =
+      DURATION[move] *
+      (actor === this.p && move === "strike" ? monari[actor.id].recovery : 1);
+    actor.act = { move, t: 0, duration, hit: false };
+    if (INDEX[move] !== undefined) {
+      this.label = monari[actor.id].moves[INDEX[move]];
+      this.labelLeft = duration;
+    }
+  }
+  damage(actor, target, move) {
+    const mine = actor === this.p,
+      blocked = target.act?.move === "guard",
+      dodged = target.act?.move === "step";
+    if (dodged) {
+      this.pop.push({
+        x: target.x,
+        text: "EVADED",
+        life: 0.72,
+        color: "#bcf1ff",
+      });
+      if (!mine) this.sync = clamp(this.sync + 12, 0, 100);
+      return;
+    }
+    let value = { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
+    value +=
+      actor.id === "droplet" && ["heavy", "strike"].includes(move) ? 3 : 0;
+    if (!mine) value = Math.round(value * (this.kind === "wild" ? 0.72 : 0.92));
+    const counter =
+      mine &&
+      this.tellLeft > 0 &&
+      ["heavy", "cast", "signature"].includes(move);
+    if (counter) {
+      value += 5;
+      this.tellLeft = 0;
+      this.tell = "";
+      this.ai = 2.2;
+    }
+    if (blocked) {
+      value = Math.max(
+        1,
+        Math.round(value * (target.id === "sproutodon" ? 0.1 : 0.2)),
+      );
+      if (!mine) {
+        this.sync = Math.min(100, this.sync + 28);
+        this.aura = Math.min(100, this.aura + 12);
+      }
+    }
+    target.hp = Math.max(0, target.hp - value);
+    target.hurt = blocked ? 0 : 0.25;
+    target.flash = 0.12;
+    this.pop.push({
+      x: target.x,
+      text: (blocked ? "GUARD  " : counter ? "BREAK  " : "") + "−" + value,
+      life: 0.76,
+      color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d",
+    });
+    this.shake = move === "signature" ? 8 : move === "strike" ? 2.5 : 4.6;
+    this.stop = move === "signature" ? 0.09 : 0.044;
+    if (mine) {
+      this.sync = Math.min(
+        100,
+        this.sync + (move === "signature" ? 0 : move === "strike" ? 19 : 24),
+      );
+    }
+    tone(blocked ? 270 : 150, blocked ? 170 : 48, 0.21, "triangle", 0.13);
+    if (target.hp === 0) {
+      this.over = mine ? "win" : "lose";
+      this.endDelay = 0.84;
+      this.tell = "";
+      this.tellLeft = 0;
+    }
+  }
+  update(dt) {
+    if (this.stop > 0) {
+      this.stop -= dt;
+      return;
+    }
+    this.clock += dt;
+    this.shake = Math.max(0, this.shake - dt * 16);
+    this.labelLeft -= dt;
+    this.pop.forEach((x) => (x.life -= dt));
+    this.pop = this.pop.filter((x) => x.life > 0);
+    if (this.over) {
+      this.endDelay -= dt;
+      if (this.endDelay <= 0 && !this.reported) {
+        this.reported = true;
+        this.events.finish(this.over);
+      }
+    }
+    if (this.charging) this.charge = Math.min(1.3, this.charge + dt);
+    this.swapLock = Math.max(0, this.swapLock - dt);
+    this.stepLock = Math.max(0, this.stepLock - dt);
+    this.aura = Math.min(100, this.aura + dt * 6.2);
+    for (const [a, b] of [
+      [this.p, this.e],
+      [this.e, this.p],
+    ]) {
+      a.hurt = Math.max(0, a.hurt - dt);
+      a.flash = Math.max(0, a.flash - dt);
+      a.lock = Math.max(0, a.lock - dt);
+      if (!a.act) continue;
+      const act = a.act;
+      act.t += dt;
+      if (
+        a === this.p &&
+        act.move === "guard" &&
+        this.guardHeld &&
+        this.aura > 4
+      ) {
+        this.aura = Math.max(0, this.aura - dt * 14);
+        act.t = Math.min(act.t, act.duration * 0.75);
+      }
+      const t = act.t / act.duration;
+      if (
+        !act.hit &&
+        INDEX[act.move] !== undefined &&
+        t >= IMPACT_TIME[act.move] &&
+        !this.over
+      ) {
+        act.hit = true;
+        this.damage(a, b, act.move);
+      }
+      if (t >= 1) {
+        a.act = null;
+        a.lock = 0.07;
+      }
+    }
+    if (!this.started || this.over) return;
+    if (this.tellLeft > 0) {
+      this.tellLeft -= dt;
+      if (this.tellLeft <= 0) {
+        this.attack(this.e, this.tell);
+        this.tell = "";
+        this.ai = this.kind === "wild" ? 2.8 : 1.92;
+      }
+    } else if (!this.e.act) {
+      this.ai -= dt;
+      if (this.ai <= 0) {
+        this.beat++;
+        this.tell =
+          this.beat % 3 === 0
+            ? "cast"
+            : this.beat % 2 === 0
+              ? "heavy"
+              : "strike";
+        this.tellLeft = this.kind === "wild" ? 1.15 : 0.9;
+        tone(390, 320, 0.1, "triangle");
+      }
+    }
+  }
+  draw(ctx, w, h) {
+    drawBackdrop(ctx, w, h, this.clock, "battle");
+    const horizon = h * (w < h ? 0.66 : 0.75),
+      size = Math.min(w * 0.35, h * 0.49, 265);
+    const x1 = w * this.p.x,
+      x2 = w * this.e.x;
+    ctx.save();
+    if (this.shake > 0)
+      ctx.translate(
+        Math.sin(this.clock * 142) * this.shake,
+        Math.cos(this.clock * 106) * this.shake * 0.44,
+      );
+    for (const [actor, enemy, dir] of [
+      [this.p, this.e, 1],
+      [this.e, this.p, -1],
+    ]) {
+      let x = actor.x * w,
+        y = horizon,
+        clip = "idle",
+        f = Math.floor(this.clock * 6) % 8;
+      const a = actor.act,
+        t = a ? clamp(a.t / a.duration, 0, 1) : 0,
+        dist = (enemy.x - actor.x) * w;
+      if (a) {
+        clip = a.move === "step" ? "guard" : a.move;
+        f = Math.min(7, Math.floor(t * 8));
+        if (["strike", "heavy", "signature"].includes(a.move)) {
+          const target = IMPACT_TIME[a.move],
+            rush =
+              t < target
+                ? Math.pow(t / target, 2)
+                : Math.max(0, 1 - (t - target) / (1 - target));
+          const reach = Math.max(0, Math.abs(dist) - size * 0.63);
+          x +=
+            Math.sign(dist) *
+            reach *
+            rush *
+            (a.move === "signature" ? 0.65 : 1);
+          y -= arc(t) * (a.move === "heavy" ? size * 0.12 : size * 0.04);
+        }
+        if (a.move === "step") {
+          x -= dir * size * 0.36 * arc(t);
+          y -= arc(t) * size * 0.13;
+        }
+      } else if (actor === this.p && this.charging) {
+        clip = "heavy";
+        f = Math.min(2, Math.floor(this.charge * 6));
+      }
+      if (actor.hurt > 0 && !a) {
+        clip = "hurt";
+        f = Math.min(7, Math.floor((0.25 - actor.hurt) * 30));
+        x -= dir * size * 0.07;
+      }
+      const img = creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
+      ctx.fillStyle = "#101c256d";
+      ctx.beginPath();
+      ctx.ellipse(x, horizon + 2, size * 0.29, size * 0.065, 0, 0, Math.PI * 2);
+      ctx.fill();
+      if (img) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(dir, 1);
+        ctx.imageSmoothingEnabled = true;
+        ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
+        ctx.drawImage(img, -size * 0.5, (-size * 170) / 192, size, size);
+        ctx.restore();
+      }
+      if (this.charging && actor === this.p) {
+        ctx.strokeStyle = this.charge > 0.43 ? "#ffe59a" : "#cfe8ef";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(
+          x,
+          y - size * 0.45,
+          size * 0.46,
+          -Math.PI / 2,
+          -Math.PI / 2 + Math.PI * 2 * clamp(this.charge / 0.43, 0, 1),
+        );
+        ctx.stroke();
+      }
+    }
+    for (const [actor, fromX, toX, dir] of [
+      [this.p, x1, x2, 1],
+      [this.e, x2, x1, -1],
+    ]) {
+      const a = actor.act;
+      if (a && a.move !== "step")
+        drawMoveFX(ctx, {
+          id: actor.id,
+          move: a.move,
+          t: clamp(a.t / a.duration, 0, 1),
+          fromX,
+          toX,
+          groundY: horizon,
+          size,
+          dir,
+          time: this.clock,
+        });
+    }
+    for (const item of this.pop) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, item.life * 4);
+      ctx.textAlign = "center";
+      ctx.font = "900 " + Math.max(17, size * 0.14) + "px system-ui";
+      ctx.lineWidth = 4;
+      const y = horizon - size * 0.87 - (0.76 - item.life) * 38;
+      ctx.strokeStyle = "#152127";
+      ctx.strokeText(item.text, item.x * w, y);
+      ctx.fillStyle = item.color;
+      ctx.fillText(item.text, item.x * w, y);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
