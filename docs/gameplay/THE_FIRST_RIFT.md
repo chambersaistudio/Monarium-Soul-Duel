@@ -20,7 +20,7 @@ The proposed next checkpoint follows the rescued Soul Sprite into the village. D
 
 ## Controls and production
 
-Walk with the directional pad, tap a destination, or tap the current objective to follow a walkable route. Use Interact near the camp, shrine or arena. On a keyboard, use arrows or WASD to walk and E to interact. Hold Run on touch, or Shift/B on a keyboard, to run. Releasing the modifier returns to walking; pause and focus loss clear held controls. Amari has separate walk/run cycles in all four directions; the blue-jacketed Bonder retains its existing cels until its video pass is approved.
+Drag the thumb joystick to walk, including diagonally, and release it to stop. Map taps do not move the player. Tap the current objective to follow its walkable route; touching the joystick cancels that route. Use Interact near the camp, shrine or arena. On a keyboard, use arrows or WASD to walk and E to interact. Hold Run on touch, or Shift/B on a keyboard, to run. Releasing the modifier returns to walking; pause and focus loss clear held controls. Amari has separate walk/run cycles in all four directions; the blue-jacketed Bonder retains its existing cels until its video pass is approved.
 
 In a duel tap Basic for a basic strike and hold/release it for a charged strike. Four separate techniques spend Aura and each retains its own cooldown. Tap the filled Soul Burst meter to use the ultimate. Hold Guard through an impact to earn Soul Sync, or use Aura Step to evade. Soul Burst becomes available at 100 Sync. Keyboard bindings are J (tap/charge), K (technique), L (guard), I (step), U (burst) and Escape (pause).
 

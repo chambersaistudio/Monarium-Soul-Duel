@@ -406,57 +406,64 @@ button:active,
   align-items: flex-end;
   justify-content: space-between;
 }
-.pad {
+.joystick {
+  --stick-x: 0px;
+  --stick-y: 0px;
   width: 147px;
   height: 147px;
+  flex: none;
   position: relative;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #192d2bc4 8%,
-    #0d22289c 58%,
-    #cadec025 60%,
-    #18303885 63%,
-    #0a1c1e6b 67%
-  );
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(circle, #192d2bc4 8%, #0d22289c 58%, #cadec025 60%, #18303885 63%, #0a1c1e6b 67%);
   border: 1px solid #ebf0d346;
+  box-shadow: inset 0 2px 12px #03161966;
 }
-.pad button {
-  width: 34%;
-  height: 34%;
+.joystick:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.joystick.held {
+  transform: none;
+  cursor: grabbing;
+  border-color: #9ae6d399;
+}
+.joystick-ring {
   position: absolute;
-  background: #102627bb;
-  color: #f5e8c3;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid #c4d6c42e;
+  pointer-events: none;
+}
+.joystick-thumb {
+  position: absolute;
+  left: 29%;
+  top: 29%;
+  width: 42%;
+  height: 42%;
   display: grid;
   place-items: center;
-  border: 1px solid #c4d6c485;
-  border-radius: 9px;
-  touch-action: none;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 38% 28%, #516f69, #253e3b 65%, #152d30);
+  border: 2px solid #c4d6c499;
+  box-shadow: 0 5px 14px #03161988, inset 0 1px 3px #fff5d94d;
+  transform: translate(var(--stick-x), var(--stick-y));
+  transition: transform 100ms ease-out;
 }
-.pad .up {
-  top: 1%;
-  left: 33%;
+.joystick.held .joystick-thumb {
+  transition: none;
+  border-color: var(--gold);
 }
-.pad .down {
-  bottom: 1%;
-  left: 33%;
-}
-.pad .left {
-  left: 1%;
-  top: 33%;
-}
-.pad .right {
-  right: 1%;
-  top: 33%;
-}
-.pad i {
-  width: 8px;
-  height: 8px;
-  position: absolute;
-  left: calc(50% - 4px);
-  top: calc(50% - 4px);
-  background: #f6df9d;
+.joystick-thumb i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--gold);
   transform: rotate(45deg);
+  opacity: .9;
 }
 .field-actions {
   display: grid;
@@ -1038,7 +1045,7 @@ button:active,
   .field-controls {
     bottom: max(26px, env(safe-area-inset-bottom));
   }
-  .pad {
+  .joystick {
     width: 141px;
     height: 141px;
   }
@@ -1105,7 +1112,7 @@ button:active,
   .studio > svg {
     width: 26px;
   }
-  .pad {
+  .joystick {
     width: 116px;
     height: 116px;
   }
@@ -1274,11 +1281,11 @@ button:active,
 .field-head .round,
 .battle-head .round,
 .team-chip,
-.pad button {
+.joystick-thumb {
   background: linear-gradient(140deg, #20172de6, #25263bce);
   border-color: #e5cb93a8;
 }
-.pad {
+.joystick {
   background: radial-gradient(
     circle,
     #391f52bb,

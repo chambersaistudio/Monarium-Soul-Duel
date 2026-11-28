@@ -19,7 +19,7 @@ test("Amari source manifest matches the installed walk and run cycles", async ()
   }
 });
 
-test("the Bonder reaches each landmark in both directions on a touch-selected route", async () => {
+test("the Bonder reaches each landmark in both directions on an objective route", async () => {
   const { Field } = await import("../v2/field.js");
   const { LANDMARKS, canWalk } = await import("../v2/world-art.js");
   for (const fps of [30, 60, 120]) {
@@ -78,6 +78,58 @@ test("run changes travel speed without diagonal boosts, stuck input or path over
       assert.equal(reached, destination);
     }
   }
+});
+
+test("thumb steering ignores other fingers, clamps the handle and resets on release or interruption", async () => {
+  const { Thumbstick } = await import("../v2/joystick.js");
+  const stick = new Thumbstick();
+  const bounds = { left: 10, top: 20, width: 140, height: 140 };
+  assert.ok(stick.begin(1, 80, 90, bounds));
+  stick.move(1, 83, 92);
+  assert.equal(stick.x, 0, "small center movements must not drift");
+  assert.equal(stick.y, 0);
+  stick.move(1, 400, 410);
+  assert.ok(Math.abs(Math.hypot(stick.x, stick.y) - 1) < 1e-10);
+  assert.ok(Math.hypot(stick.offsetX, stick.offsetY) <= 140 * .27 + 1e-10);
+  assert.equal(stick.begin(2, 10, 20, bounds), false, "Run finger must not steal steering");
+  assert.equal(stick.move(2, 10, 20), false);
+  assert.equal(stick.end(2), false);
+  assert.ok(stick.x > 0 && stick.y > 0);
+  stick.move(1, 30, 90);
+  assert.equal(stick.x, -1, "direction can change during one drag");
+  assert.equal(stick.y, 0);
+  assert.ok(stick.end(1));
+  assert.equal(stick.x, 0);
+  assert.equal(stick.offsetX, 0);
+  stick.begin(3, 30, 90, bounds);
+  stick.reset();
+  assert.equal(stick.move(3, 30, 90), false, "a canceled touch cannot restart movement");
+  assert.equal(stick.id, null);
+});
+
+test("manual steering cancels objective travel and stops on release, while objectives can restart", async () => {
+  const { Field } = await import("../v2/field.js");
+  const { LANDMARKS } = await import("../v2/world-art.js");
+  const { Thumbstick } = await import("../v2/joystick.js");
+  const field = new Field({ avatar: "amari", stage: 1, ...LANDMARKS.spawn }, { save() {}, interact() {} });
+  field.goto("arena");
+  assert.ok(field.route.length);
+  const stick = new Thumbstick();
+  stick.begin(1, 70, 70, { left: 0, top: 0, width: 140, height: 140 });
+  field.cancelRoute();
+  const before = { ...field.pos };
+  field.update(.1, stick.x, stick.y);
+  assert.deepEqual(field.pos, before, "touching the neutral stick stops auto travel");
+  stick.move(1, 100, 100);
+  field.update(.1, stick.x, stick.y);
+  assert.ok(Math.abs(field.walked - 7.4) < 1e-8, "diagonal steering keeps walking speed");
+  stick.end(1);
+  const stopped = { ...field.pos };
+  for (let i = 0; i < 60; i++) field.update(1 / 60, stick.x, stick.y);
+  assert.deepEqual(field.pos, stopped);
+  assert.equal(field.pending, null);
+  field.goto("arena");
+  assert.ok(field.route.length, "objective navigation remains available");
 });
 
 test("all starters finish a duel using their live moves, including a charged basic", async () => {

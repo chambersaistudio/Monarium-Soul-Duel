@@ -21,6 +21,9 @@ import {
 import { LANDMARKS, prepareArena, prepareWorld } from "./world-art.js";
 import { Field, savedPosition } from "./field.js";
 import { Duel } from "./duel.js";
+import { Thumbstick } from "./joystick.js";
+
+const stick = new Thumbstick();
 
 const canvas = document.querySelector("#scene"),
   ctx = canvas.getContext("2d");
@@ -134,7 +137,6 @@ let save = load(),
   guideIndex = 0,
   pickerKind = "bond",
   press = null,
-  pad = null,
   width = 1,
   height = 1,
   last = 0,
@@ -155,10 +157,18 @@ function persist() {
       localStorage.setItem(key, JSON.stringify(save));
     } catch {}
 }
+function paintStick() {
+  const el = screen.querySelector("[data-joystick]");
+  if (!el) return;
+  el.style.setProperty("--stick-x", stick.offsetX + "px");
+  el.style.setProperty("--stick-y", stick.offsetY + "px");
+  el.classList.toggle("held", stick.id !== null);
+}
 function cancelInput() {
   keys.clear();
   runPointers.clear();
-  pad = null;
+  stick.reset();
+  paintStick();
   press = null;
   duel?.cancelCharge();
   if (duel) duel.guardHeld = false;
@@ -459,22 +469,8 @@ function renderFieldHUD() {
     "</span>" +
     icon("chevron") +
     "</button>" +
-    '<div class="field-controls"><div class="pad" aria-label="Directional movement">' +
-    ["up", "left", "right", "down"]
-      .map(
-        (d) =>
-          '<button class="dir ' +
-          d +
-          '" data-dir="' +
-          d +
-          '" aria-label="Walk ' +
-          d +
-          '">' +
-          icon(d) +
-          "</button>",
-      )
-      .join("") +
-    '<i></i></div><div class="field-actions">' +
+    '<div class="field-controls"><div class="joystick" data-joystick role="group" tabindex="0" aria-label="Movement joystick. Drag to walk; release to stop. Keyboard: arrows or WASD.">' +
+    '<span class="joystick-ring" aria-hidden="true"></span><span class="joystick-thumb" aria-hidden="true"><i></i></span></div><div class="field-actions">' +
     (save.active
       ? '<button class="team-chip" data-do="team"><img src="' +
         portrait(save.active) +
@@ -879,19 +875,22 @@ document.addEventListener("click", (e) => {
   if (el) doAction(el.dataset.do);
 });
 screen.addEventListener("pointerdown", (e) => {
-  if (panel) return;
-  const el = e.target.closest("[data-dir],[data-attack],[data-run]");
+  if (panel || e.button !== 0) return;
+  const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   if (!el) return;
   e.preventDefault();
   unlockAudio();
+  if (el.hasAttribute("data-joystick")) {
+    if (mode !== "field" || !stick.begin(e.pointerId, e.clientX, e.clientY, el.getBoundingClientRect())) return;
+    field.cancelRoute();
+    el.setPointerCapture(e.pointerId);
+    paintStick();
+    return;
+  }
   el.setPointerCapture(e.pointerId);
   el.classList.add("held");
   if (el.hasAttribute("data-run")) {
     runPointers.add(e.pointerId);
-    return;
-  }
-  if (el.dataset.dir) {
-    pad = { id: e.pointerId, dir: el.dataset.dir };
     return;
   }
   if (!duel) return;
@@ -903,12 +902,17 @@ screen.addEventListener("pointerdown", (e) => {
     if (el.dataset.attack === "guard") duel.guardHeld = true;
   }
 });
+screen.addEventListener("pointermove", (e) => {
+  if (panel || !stick.move(e.pointerId, e.clientX, e.clientY)) return;
+  e.preventDefault();
+  paintStick();
+});
 function lift(e, cancel = false) {
-  const el = e.target.closest("[data-dir],[data-attack],[data-run]");
+  const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   runPointers.delete(e.pointerId);
   el?.classList.remove("held");
   if (el?.dataset.attack === "guard" && duel) duel.guardHeld = false;
-  if (pad?.id === e.pointerId) pad = null;
+  if (stick.end(e.pointerId)) paintStick();
   if (press === e.pointerId) {
     press = null;
     if (cancel) duel?.cancelCharge();
@@ -921,9 +925,6 @@ screen.addEventListener("lostpointercapture", (e) => lift(e, true));
 screen.addEventListener("click", (e) => {
   const el = e.target.closest("[data-attack]");
   if (el && e.detail === 0 && !panel) duel?.move(el.dataset.attack);
-});
-canvas.addEventListener("pointerup", (e) => {
-  if (mode === "field" && !panel) field.tap(e.clientX, e.clientY);
 });
 const keyboard = {
   ArrowUp: "up",
@@ -1012,6 +1013,7 @@ window.addEventListener("contextmenu", (e) => {
   if (e.target.closest("#app")) e.preventDefault();
 });
 function resize() {
+  if (width !== app.clientWidth || height !== app.clientHeight) cancelInput();
   width = app.clientWidth;
   height = app.clientHeight;
   // Match a phone's native pixel density, with a budget for large tablets.
@@ -1037,7 +1039,8 @@ function tick(t) {
   last = t;
   if (mode === "field" && field) {
     if (!panel) {
-      const down = (k) => keys.has(k) || pad?.dir === k;
+      const dx = stick.id !== null ? stick.x : Number(keys.has("right")) - Number(keys.has("left"));
+      const dy = stick.id !== null ? stick.y : Number(keys.has("down")) - Number(keys.has("up"));
       const running = runPointers.size > 0 || keys.has("Shift") || keys.has("b");
       const runButton = screen.querySelector("[data-run]");
       runButton?.classList.toggle("held", running);
@@ -1045,8 +1048,8 @@ function tick(t) {
       for (let i = 0; i < steps && !panel; i++)
         field.update(
           dt,
-          Number(down("right")) - Number(down("left")),
-          Number(down("down")) - Number(down("up")),
+          dx,
+          dy,
           running,
         );
       const near = field.near;

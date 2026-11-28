@@ -171,16 +171,8 @@ export class Field {
       this.events.interact(name);
     }
   }
-  tap(x, y) {
-    const { x: cx, y: cy, scale } = this.camera,
-      target = { x: cx + x / scale, y: cy + y / scale };
-    for (const id of ["camp", "shrine", "arena"]) {
-      if (distance(target, LANDMARKS[id]) < 32) {
-        this.goto(id);
-        return;
-      }
-    }
-    this.route = trail(this.pos, target);
+  cancelRoute() {
+    this.route = [];
     this.pending = null;
   }
   update(dt, dx, dy, running = false) {
@@ -188,8 +180,7 @@ export class Field {
     const speed = running ? 128 : 74;
     this.time += dt;
     if (dx || dy) {
-      this.route = [];
-      this.pending = null;
+      this.cancelRoute();
     } else if (this.route.length) {
       const dest = this.route[0],
         dist = distance(this.pos, dest);
