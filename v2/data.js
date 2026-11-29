@@ -71,7 +71,7 @@ export const monari = Object.fromEntries(
     profile: STARTER_PROFILES[id], ability: ABILITY_BY_ID[STARTER_PROFILES[id].ability],
     techniques: kits[id].techniques.map((visual, slot) => {
       const move = MOVE_BY_ID[STARTER_PROFILES[id].techniques[slot]];
-      return { ...visual, id: move.id, name: move.name, category: move.category, accuracy: move.accuracy, power: move.power, level: move.level,
+      return { ...visual, id: move.id, name: move.name, category: move.category, element: move.element, accuracy: move.accuracy, power: move.power, level: move.level,
         cost: Math.ceil(move.auraCost * (ABILITY_BY_ID[STARTER_PROFILES[id].ability].modifiers.auraCost ?? 1)) };
     }),
   }]),

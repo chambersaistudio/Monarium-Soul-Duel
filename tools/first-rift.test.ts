@@ -191,18 +191,19 @@ test("all starters finish a duel using their live moves, including a charged bas
     const advance = (seconds: number) => {
       for (let i = 0; i < seconds * 60; i++) d.update(1 / 60);
     };
+    d.ai = Infinity; // Isolate the animation/cost contract; AI rules have separate tests.
     d.beginCharge();
     advance(0.5);
     d.release();
     assert.equal(d.p.act.move, "heavy");
-    advance(1.5);
+    advance(2);
     assert.ok(d.e.hp < d.e.max);
     assert.ok(d.move("cast"));
     assert.ok(d.aura < 85);
-    advance(1.5);
+    advance(2.3);
     for (let n = 0; n < 16 && !result; n++) {
       d.move("strike");
-      advance(0.95);
+      advance(1.4);
     }
     assert.equal(result, "win");
   }
@@ -223,8 +224,8 @@ test("an incoming telegraph can be guarded, a borrowed partner retains its own H
   assert.equal(d.p.act, null);
   d.move("guard");
   d.guardHeld = true;
-  for (let i = 0; i < 360; i++) d.update(1 / 60);
-  assert.ok(d.p.hp < d.p.max && d.p.hp >= d.p.max - 3);
+  for (let i = 0; i < 130; i++) d.update(1 / 60);
+  assert.ok(d.p.hp < d.p.max && d.p.hp >= d.p.max - 8);
   assert.ok(d.sync > 38);
   d.guardHeld = false;
   for (let i = 0; i < 70; i++) d.update(1 / 60);
@@ -355,6 +356,7 @@ test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst s
     for (let slot = 0; slot < 4; slot++) {
       const d = new Duel(id, "droplet", "practice", { hint() {}, finish() {} });
       const t = monari[id].techniques[slot];
+      d.ai = Infinity;
       d.aura = t.cost - 1;
       assert.equal(d.move("tech" + slot), false);
       d.aura = 100;
@@ -366,6 +368,7 @@ test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst s
       assert.ok(d.e.hp < d.e.max);
       assert.equal(d.move("tech" + slot), false, "cooldown survives the animation");
       assert.equal(d.move("signature"), false);
+      for (let i = 0; i < 180 && !d.ready(d.p); i++) d.update(1 / 60);
       d.sync = 100;
       assert.equal(d.move("signature"), true);
       assert.equal(d.sync, 0);
@@ -373,32 +376,22 @@ test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst s
   }
 });
 
-test("slower attacks retain one damage award, Aura cost and cooldown through a palm combination", async () => {
+test("palm combinations distribute one move budget across actual contacts", async () => {
   const { Duel } = await import("../v2/duel.js");
-  const { IMPACT_TIME, palmContacts, meleeTravel } = await import("../v2/battle-art.js");
-  for (const [input, power, cost, duration] of [
-    ["strike", 11, 0, .725 * .86],
-    ["tech0", 18, 18, 1.25],
-    ["tech2", 26, 28, 1.475],
-    ["tech3", 30, 32, 1.5],
-  ] as const) {
+  for (const input of ["strike", "tech0", "tech2", "tech3"]) {
     const d = new Duel("flarepaw", "droplet", "practice", { hint() {}, finish() {} });
-    d.aura = 100;
+    d.ai = Infinity; d.aura = 100;
     assert.ok(d.move(input));
     const act = d.p.act, hp = d.e.hp;
-    assert.equal(act.duration, duration);
+    const cost = act.technique?.cost ?? 0, power = act.technique?.power ?? 11;
     assert.equal(d.aura, 100 - cost);
-    d.update(duration * (IMPACT_TIME[act.move] - .01));
-    assert.equal(d.e.hp, hp, "damage waits for the visible finishing contact");
-    d.update(duration * .02);
-    const landedHP = d.e.hp;
-    assert.ok(hp - landedHP >= power * .8 && hp - landedHP <= power * 1.3);
-    for (let n = 0; n < 60; n++) d.update(1 / 60);
-    assert.equal(d.e.hp, landedHP, "visual combination must not multiply damage");
-  }
-  for (const move of ["strike", "heavy", "signature"]) {
-    const contacts = palmContacts(move, move === "signature" ? null : { palms: 3 });
-    for (const t of contacts) assert.equal(meleeTravel(t, IMPACT_TIME[move], true), 1);
-    assert.equal(meleeTravel(1, IMPACT_TIME[move], true), 0);
+    for (let i = 0; i < 180; i++) d.update(1 / 60);
+    const lost = hp - d.e.hp;
+    assert.ok(lost > 0 && lost < power * 1.5, `one damage budget, ${input}: ${lost}`);
+    assert.equal(d.p.contribution, 1, "combo cannot multiply progression rewards");
+    assert.equal(d.sync, 38 + (input === "strike" ? 8 : 14));
+    const after = d.e.hp;
+    for (let i = 0; i < 120; i++) d.update(1 / 60);
+    assert.equal(d.e.hp, after, "no delayed duplicate damage");
   }
 });

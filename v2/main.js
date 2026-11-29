@@ -24,6 +24,7 @@ import {
 } from "./media.js";
 import { LANDMARKS, prepareArena, prepareWorld } from "./world-art.js";
 import { Field, savedPosition } from "./field.js";
+import { COMBAT } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 
@@ -416,10 +417,10 @@ function guide() {
       "</h3><p>" +
       m.notes +
       '</p><p><b>' + m.ability.name + '</b> · ' + m.ability.description + '</p></div></div><div class="move-list">' +
-      [["Basic", m.moves[0]], ...m.techniques.map(t => [t.cost + " Aura", t.name]), ["Soul Burst", m.moves[3]]]
+      [["Basic", m.moves[0]], ...m.techniques.map(t => [t.element + " · " + t.cost + " Aura", t.name]), ["Soul Burst", m.moves[3]]]
         .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
-      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves accuracy and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>The four battle techniques above are equipped in this chapter. Later moves are Codex learnset plans.</small></details><div class="page-nav">' +
+      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves strength and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>The four battle techniques above are equipped in this chapter. Later moves are Codex learnset plans.</small></details><details class="learnset"><summary>Battle rules &amp; elements</summary><p>Basic attacks cost no Aura, but every action has wind-up and recovery. Tapping faster cannot skip them. Hold Basic for a charged strike. Hits require contact; attacks can miss a moving target.</p><p>Guard costs 8 Aura plus 14 per second, lasts up to 2 seconds plus its release, and can break. A guard timed in the first 0.16 seconds takes less chip damage. Aura Step costs 12 Aura: evade during its middle, not its startup or landing. Both sides follow the same rules.</p><p>Fire beats Flora. Flora beats Water. Water beats Fire. Super-effective moves deal 1.75× damage; resisted moves deal 0.75×. Dual-type defenses average the two matchups. Each move uses its listed element.</p></details><div class="page-nav">' +
       round("prev", "Previous Monari", "left") +
       "<span>" +
       (guideIndex + 1) +
@@ -663,9 +664,9 @@ function renderBattleHUD() {
     '<div class="battle-deck"' +
     (duel.loading ? " inert" : "") +
     ' style="--fighter-color:' + m.color + '">' +
-    '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong></button>' +
-    '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong></button>' +
-    '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong></button></div>' +
+    '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong><small>Ready</small></button>' +
+    '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong><small>8 Aura</small></button>' +
+    '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong><small>12 Aura</small></button></div>' +
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
     '<div class="techs">' + m.techniques.map((t, i) =>
@@ -679,7 +680,7 @@ function updateBattleHUD() {
     values = [
       d.p.hp,
       d.e.hp,
-      Math.floor(d.aura),
+      Math.floor(d.aura), Math.floor(d.e.aura), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10),
       Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
       d.tell,
       d.labelLeft > 0 ? d.label : "",
@@ -700,7 +701,7 @@ function updateBattleHUD() {
     document.getElementById("health-" + side).textContent =
       f.hp + " / " + f.max + " HP";
     const rhythm = document.getElementById("rhythm-" + side);
-    rhythm.textContent = "Sync " + Math.round(f.rhythm) + "% · " + syncTier(f.rhythm);
+    rhythm.textContent = "Sync " + Math.round(f.rhythm) + "% · " + Math.floor(f.aura) + " Aura";
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura + "%";
@@ -711,6 +712,16 @@ function updateBattleHUD() {
     .querySelector('[data-attack="signature"]')
     .classList.toggle("charged", d.sync >= 100);
   const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0;
+  for (const move of ["strike", "guard", "step"]) {
+    const el = screen.querySelector('[data-attack="' + move + '"]');
+    const unavailable = busy || (move === "guard" && d.aura < COMBAT.guardCost) ||
+      (move === "step" && (d.stepLock > 0 || d.aura < COMBAT.stepCost));
+    // aria-disabled retains pointer capture when a held guard starts.
+    el.setAttribute("aria-disabled", String(unavailable));
+    el.querySelector("small").textContent = move === "strike"
+      ? d.p.lock > 0 ? d.p.lock.toFixed(1) + "s" : d.p.act ? "Acting" : d.charging ? "Charge" : "Ready"
+      : move === "step" && d.stepLock > 0 ? d.stepLock.toFixed(1) + "s" : (move === "guard" ? "8" : "12") + " Aura";
+  }
   const burst = screen.querySelector('[data-attack="signature"]');
   burst.setAttribute("aria-disabled", String(busy || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
@@ -727,8 +738,8 @@ function updateBattleHUD() {
     ? "Entering the arena…"
     : d.tell
       ? "Incoming " +
-        monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2 }[d.tell]] +
-        " · Guard!"
+        (d.tell.startsWith("tech") ? monari[d.e.id].techniques[Number(d.tell.slice(4))].name : monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2, signature: 3 }[d.tell]]) +
+        " · Guard or step"
       : d.charging && d.charge >= 0.43
         ? "Charged · release!"
         : d.labelLeft > 0
@@ -930,11 +941,10 @@ screen.addEventListener("pointerdown", (e) => {
   }
   if (!duel) return;
   if (el.dataset.attack === "strike") {
-    press = e.pointerId;
-    duel.beginCharge();
+    if (duel.beginCharge()) press = e.pointerId;
   } else {
-    duel.move(el.dataset.attack);
-    if (el.dataset.attack === "guard") duel.guardHeld = true;
+    const accepted = duel.move(el.dataset.attack);
+    if (accepted && el.dataset.attack === "guard") duel.guardHeld = true;
   }
 });
 screen.addEventListener("pointermove", (e) => {
@@ -1019,8 +1029,8 @@ window.addEventListener("keydown", (e) => {
     unlockAudio();
     if (move === "strike") duel.beginCharge();
     else {
-      duel.move(move);
-      if (move === "guard") duel.guardHeld = true;
+      const accepted = duel.move(move);
+      if (accepted && move === "guard") duel.guardHeld = true;
     }
   }
 });

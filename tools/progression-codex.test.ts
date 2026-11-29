@@ -82,17 +82,16 @@ test('a level 35 Bond 10 partner can beat level 50 Bond 2 with equal attack oppo
   assert.ok(wins > 100 && wins < 490, `expected a viable, non-guaranteed underdog; ${wins}/500`);
 });
 
-test('real combat honors dodge and guard, bounds miss streaks, preserves per-partner Sync on relay', async () => {
+test('real combat honors contact, timed dodge and guard, and per-partner Sync on relay', async () => {
   const { Duel } = await import('../v2/duel.js');
   const d = new Duel('flarepaw', 'droplet', 'rival', events, ['flarepaw', 'sproutodon'], { random: () => .999 });
   d.p.rhythm = 28;
   d.attack(d.p, 'strike');
   const before = d.e.hp;
-  d.damage(d.p, d.e, 'strike'); d.damage(d.p, d.e, 'strike');
-  assert.equal(d.e.hp, before);
   d.damage(d.p, d.e, 'strike');
-  assert.ok(d.e.hp < before, 'third contact must land after two accuracy misses');
+  assert.ok(d.e.hp < before, 'low Sync cannot turn confirmed contact into a random miss');
   d.attack(d.e, 'step');
+  d.e.act.t = .2;
   const dodging = d.e.hp;
   d.damage(d.p, d.e, 'signature');
   assert.equal(d.e.hp, dodging, 'explicit dodge beats Burst guarantee');

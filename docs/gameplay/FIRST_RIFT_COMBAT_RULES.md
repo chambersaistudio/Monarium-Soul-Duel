@@ -1,0 +1,36 @@
+# First Rift combat rules — test build, November 28, 2026
+
+This revision applies to the live 2D First Rift engine in `v2/`. It supersedes the legacy accuracy-roll and timer-only-hit behavior. These are beta balance values, not a claim that competitive balance is finished.
+
+## Actions and contact
+
+- Every action has wind-up, active contact, animation recovery, and an additional recovery lock. Inputs during an action or lock are rejected, not queued or restarted. Charging cannot skip recovery.
+- Basic attacks cost no Aura. Recovery after the animation is 0.38 seconds for basic, 0.60 for heavy, 0.62 for cast, 0.90 for Burst, 0.18 for guard, 0.22 for step, adjusted by the existing bounded Speed factor.
+- Combat runs at 120 fixed simulation steps per second. Rendering reads the same fighter positions. All earned contacts in a tick resolve before checking knockout; simultaneous lethal hits can trade.
+- Melee tests the forward reach at each contact. Multi-hit combinations divide one move's damage budget among contacts; missed contacts lose their share. Progression and Soul charge are awarded once per move.
+- Projectiles aim at the opponent's position on release and then travel without homing. Swept collision includes target movement. A miss never produces delayed damage at a home position. Existing clips and element-specific visual motifs remain.
+- Area attacks telegraph a fixed ground footprint. Leaving it avoids damage. Seed Shot is a projectile; Vine Snare and Root Pulse are area attacks.
+- Confirmed spatial contact has no hidden accuracy roll or guaranteed-hit-after-two-misses override. Sync still influences strength, critical chance and disruption resistance. Technique accuracy metadata remains for the legacy engine / future systems, not this collision calculation.
+- Heavy and Burst contact can interrupt wind-up; released projectiles persist. A 1.25-second stagger immunity prevents repeated interruptions.
+
+## Defense and resources
+
+- Each fighter owns its Aura, Soul charge, cooldowns, HP and Sync; relay preserves them. Aura regenerates at 4/second outside guard, capped at 100.
+- Guard costs 8 Aura to enter, drains 14/second and has a two-second hold limit before release. Contact drains additional Aura proportional to incoming damage. Insufficient Aura breaks guard and causes 0.65 seconds of recovery. Ordinary guard takes 35% chip before ability adjustments; the first 0.16 seconds takes 10% chip. Perfect guard rewards cannot be farmed once per contact of a combo.
+- Aura Step costs 12 Aura and has a 1.65-second Speed-adjusted cooldown. Evasion is active only from 0.10 to 0.33 seconds of its 0.57-second animation. Startup and landing are vulnerable.
+- Opponents use the same action admission, resource, level, cooldown and recovery checks. They telegraph moves and can guard repeated basic pressure. Soul Burst requires 100 charge on either side.
+- The HUD shows recovery, step cooldown, both fighters' Aura and actual incoming technique names. The Field Guide explains these rules.
+
+## Elements
+
+The shared `src/config/elementEffectivenessConfig.ts` chart remains authoritative: advantage 1.75×, resistance 0.75×, neutral 1×. Fire beats Flora, Water beats Fire, Flora beats Water. Types come from the move, not an assumed species element: Frost Pounce is Ice, Miko's current attacks are Neutral, Pangnor's electrical casts are Thunder. For dual-type defenders First Rift averages both relationships, rather than multiplying them (weakness plus resistance is 1.25×).
+
+## Art
+
+Every decoded transparent Monari animation gets a three-source-pixel near-black outline. Only opaque body pixels seed the outline, leaving translucent aura and shadows soft. The stroke is cached with each clip, covers starters and all five additions, and preserves the shared canvas, scale and foot anchor. Bonder art is unchanged. New transparent Monari clips use the same renderer automatically.
+
+## Verification and remaining beta work
+
+Run `node --import tsx --test tools/combat-rules.test.ts tools/first-rift.test.ts tools/progression-codex.test.ts` and `VITE_ENABLE_ADMIN=true npm run build`. Regression coverage includes moving-target misses, swept projectile contact, recovery abuse, timed defense, dual elements, AI resource checks, relay projectiles, combo budgets and 30/60/120 FPS equivalence.
+
+This combat release does not implement the discussed expanded-map campaign, 20-species collection, rival evolution ladder, new player video locomotion, cinematics, cloud saves or online PvP. Those remain subsequent beta milestones; individual rival-team/evolution references are still pending. Keep these mechanics independent of rendering so a later authoritative multiplayer server can run the same rules.

@@ -788,3 +788,29 @@ export function drawMoveFX(
   }
   ctx.restore();
 }
+
+// Physics owns the position; these motifs only decorate that position.
+export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
+  const p = ink[shot.actor.id];
+  if (!p) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius);
+  if (shot.actor.id === "flarepaw") {
+    const vortex = shot.action.technique?.name !== "Ember Shot";
+    if (vortex) for (let n = 5; n >= 1; n--) {
+      flame(ctx, -Math.sign(shot.vx) * n * .55, Math.sin(time * 22 + n) * .22,
+        1 - n * .1, shot.vx < 0 ? Math.PI : 0, p, Math.sin(time * 17 + n));
+    }
+    flame(ctx, 0, 0, 1.1, shot.vx < 0 ? Math.PI : 0, p, Math.sin(time * 17));
+  } else if (shot.actor.id === "droplet") {
+    bubble(ctx, 0, 0, 1, p);
+    for (let n = 1; n <= 3; n++) bubble(ctx, -Math.sign(shot.vx) * n * .8, Math.sin(time * 9 + n) * .6, .6 - n * .1, p);
+  } else if (shot.actor.id === "sproutodon") {
+    leaf(ctx, 0, 0, 2.1, time * 8, p);
+  } else {
+    ellipse(ctx, 0, 0, 1.1, .9, p.mid);
+    ring(ctx, 0, 0, 1.3, 1.1, p.light, .2, time * 12, time * 12 + 4.9);
+    ellipse(ctx, -.2, -.1, .45, .35, p.white);
+    for (let n = 1; n <= 3; n++) shard(ctx, -Math.sign(shot.vx) * n * .8, Math.sin(time * 14 + n) * .6, 0, .6, .1, p.light);
+  }
+  ctx.restore();
+}

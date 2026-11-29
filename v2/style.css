@@ -1605,3 +1605,7 @@ button:active,
 }
 @media (orientation: portrait) {#callout {top: 132px;}}
 @media (orientation: landscape) and (max-height: 520px) {#callout {top: 70px;}}
+
+.battle-deck button[aria-disabled="true"] {opacity: .52;filter: saturate(.55);}
+
+.pick-card img, .specimen > img {filter: drop-shadow(1px 0 0 #101116) drop-shadow(-1px 0 0 #101116) drop-shadow(0 1px 0 #101116) drop-shadow(0 -1px 0 #101116);}

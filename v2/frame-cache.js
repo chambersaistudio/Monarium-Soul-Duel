@@ -1,3 +1,4 @@
+import { outlineCel } from "./cel-outline.js";
 import { unzipSync } from "fflate";
 import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
 
@@ -63,7 +64,7 @@ function animation(root, clip, group, count, first) {
             entries?.[file],
             "/v2/assets/hd/" + root + "/" + file,
           );
-          state.images[i] = image;
+          state.images[i] = root.startsWith("bonders/") ? image : outlineCel(image);
         }),
       );
     })

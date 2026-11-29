@@ -39,7 +39,7 @@ export const expansionMonari = Object.fromEntries(definitions.map(m => {
     profile: { slug: m.id, elements: m.elements, taxonomies: m.id === "pangnor" ? ["Golem", "Brute"] : ["Feral"], capabilities: m.capabilities },
     stats: { hp, attack, defense, specialAttack, specialDefense, speed, aura: 55, soulSync: 70, level: 7 },
     techniques: m.techniques.map(([name, clip, icon, category], slot) => ({
-      id: m.id + "-" + slot, name, clip, icon, category, level: 1 + slot * 2,
+      id: m.id + "-" + slot, name, clip, icon, category, element: m.id === "pangnor" && clip === "cast" ? "Thunder" : m.elements[0], level: 1 + slot * 2,
       cost: Math.ceil([18, 22, 28, 32][slot] * (ability.modifiers.auraCost ?? 1)),
       ...(m.id === "miko" && slot === 0 ? { duration: 1.25 } : {}),
       power: [18, 22, 26, 30][slot], accuracy: slot === 0 ? .96 : .92, cooldown: slot + 3,

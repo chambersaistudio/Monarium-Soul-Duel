@@ -339,7 +339,7 @@ The following data must be exposed for every active battle:
 
 | Term | Meaning |
 |------|---------|
-| **Effective** | The attacking element is **strong against** the defender → ×1.25 |
+| **Effective** | The attacking element is **strong against** the defender → ×1.75 |
 | **Resisted** | The defending element **resists** the attacking element → ×0.75 |
 | **Neutral** | No special relationship → ×1.0 |
 
@@ -349,14 +349,11 @@ The following data must be exposed for every active battle:
 > Both derive from the same table entry but are stated from opposite perspectives.
 >
 > Never display "weak against" when the correct term is "resisted."
-> Never say "super effective" — the game uses "effective."
+> Advantage is shown as "Super effective!" in First Rift.
 
-### Why ×1.25 / ×0.75 and not ×2?
+### Current beta multipliers
 
-MONARIUM has many compounding mechanics: Aura costs, Soul Sync tiers (×0.85–×1.10),
-Bond Level, guard (×0.30), crits (×1.5), and future Soul Burst / Ascension.
-With all of these stacking, ×2.0 type advantage would be too swingy for the MVP.
-**×1.25 / ×0.75 is the locked MVP range.**
+The shared element chart uses **1.75× advantage and 0.75× resistance**. First Rift uses the actual move element and averages matchups for dual-type defenders. See [First Rift combat rules](FIRST_RIFT_COMBAT_RULES.md) for contact, recovery and defense rules; those supersede older prototype combat descriptions. These beta values remain tunable.
 
 ### Official MVP Element List
 
@@ -407,12 +404,12 @@ neutral: strongAgainst: []                          resistedBy: []
 
 | Attack vs Defender | Modifier | Battle callout |
 |--------------------|----------|----------------|
-| Fire vs Water | ×0.75 | "It was resisted!" |
-| Water vs Fire | ×1.25 | "It was effective!" |
-| Fire vs Flora | ×1.25 | "It was effective!" |
-| Flora vs Fire | ×0.75 | "It was resisted!" |
-| Flora vs Water | ×1.25 | "It was effective!" |
-| Water vs Flora | ×0.75 | "It was resisted!" |
+| Fire vs Water | ×0.75 | "Not Very Effective..." |
+| Water vs Fire | ×1.75 | "Super Effective!" |
+| Fire vs Flora | ×1.75 | "Super Effective!" |
+| Flora vs Fire | ×0.75 | "Not Very Effective..." |
+| Flora vs Water | ×1.75 | "Super Effective!" |
+| Water vs Flora | ×0.75 | "Not Very Effective..." |
 | Neutral vs anything | ×1.0 | (no message) |
 
 ### Battle Callouts
@@ -433,10 +430,10 @@ Soul Sync was disrupted!
 ### Implementation
 
 - `src/config/elementEffectivenessConfig.ts` — single source of truth
-- `getElementModifier(attacking, defending)` — returns ×1.25, ×0.75, or ×1.0
+- `getElementModifier(attacking, defending)` — returns ×1.75, ×0.75, or ×1.0
 - `getEffectivenessLabel(modifier)` — returns `'effective'`, `'resisted'`, or `'neutral'`
-- `getEffectivenessMessage(modifier)` — returns `"It was effective!"`, `"It was resisted!"`, or `null`
-- `getEffectivenessBattleLabLabel(modifier)` — returns `"1.25× Effective"` etc. for Battle Lab
+- `getEffectivenessMessage(modifier)` — returns `"Super Effective!"`, `"Not Very Effective..."`, or `null`
+- `getEffectivenessBattleLabLabel(modifier)` — returns `"1.75× Effective"` etc. for Battle Lab
 
 ---
 

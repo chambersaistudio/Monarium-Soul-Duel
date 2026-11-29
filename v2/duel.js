@@ -2,324 +2,299 @@ import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, 
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
 import { creature, person, tone, signatureSound } from "./media.js";
-import { drawMoveFX, IMPACT_TIME, palmContacts, meleeTravel, palmFrame } from "./battle-art.js";
+import { drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
+import { COMBAT, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
-const DURATION = {
-  strike: 0.725,
-  heavy: 1.175,
-  cast: 1.475,
-  signature: 2.5625,
-  guard: 0.92,
-  step: 0.57,
-};
+const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const arc = (t) => Math.sin(Math.PI * clamp(t, 0, 1));
 function fighter(id, hp, x, record) {
   hp = levelHealth(hp, record.level);
-  return { ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers, misses: 0, contribution: 0, id, hp, max: hp, x, act: null, hurt: 0, lock: 0, flash: 0, cooldowns: [0, 0, 0, 0] };
+  return { ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
+    contribution: 0, id, hp, max: hp, x, homeX: x, aura: 85, burst: 38,
+    act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
+    staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
 }
 export class Duel {
   constructor(player, enemy, kind, events, team = [], options = {}) {
-    this.kind = kind;
-    this.events = events;
-    this.random = options.random ?? Math.random;
+    this.kind = kind; this.events = events; this.random = options.random ?? Math.random;
     const records = options.partners ?? {};
-    this.p = fighter(player, monari[player].stats.hp, 0.23, partnerRecord(player, records[player]));
-    this.e = fighter(
-      enemy,
-      kind === "wild" ? 78 : monari[enemy].stats.hp,
-      0.77,
-      options.enemy ?? encounterRecord(kind, this.p.level),
-    );
-    this.bench = team
-      .filter((id) => id !== player)
-      .map((id) => fighter(id, monari[id].stats.hp, 0.23, partnerRecord(id, records[id])));
-    this.swapLock = 0;
-    this.guardHeld = false;
-    this.aura = 85;
-    this.sync = 38;
-    this.beat = 0;
-    this.clock = 0;
-    this.ai = 3.3;
-    this.started = false;
-    this.tell = "";
-    this.tellLeft = 0;
-    this.label = "";
-    this.labelLeft = 0;
-    this.shake = 0;
-    this.stop = 0;
-    this.over = "";
-    this.endDelay = 0;
-    this.pop = [];
-    this.charging = false;
-    this.charge = 0;
-    this.stepLock = 0;
+    this.p = fighter(player, monari[player].stats.hp, .23, partnerRecord(player, records[player]));
+    this.e = fighter(enemy, kind === "wild" ? 78 : monari[enemy].stats.hp, .77,
+      options.enemy ?? encounterRecord(kind, this.p.level));
+    this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id])));
+    this.swapLock = 0; this.guardHeld = false; this.beat = 0; this.clock = 0;
+    this.ai = 1; this.started = false; this.tell = ""; this.tellLeft = 0;
+    this.label = ""; this.labelLeft = 0; this.shake = 0; this.stop = 0;
+    this.over = ""; this.endDelay = 0; this.pop = []; this.charging = false; this.charge = 0;
+    this.projectiles = []; this.impacts = []; this.accumulator = 0; this.basicChain = 0;
   }
+  get aura() { return this.p.aura; }
+  set aura(value) { this.p.aura = value; }
+  get sync() { return this.p.burst; }
+  set sync(value) { this.p.burst = value; }
+  get stepLock() { return this.p.stepLock; }
+  set stepLock(value) { this.p.stepLock = value; }
+  ready(actor) { return !this.loading && !this.over && actor.hp > 0 && !actor.act && actor.lock <= 0; }
   relay() {
-    if (
-      this.loading ||
-      !this.bench.length ||
-      this.over ||
-      this.p.act ||
-      this.swapLock > 0
-    )
-      return false;
-    this.cancelCharge();
-    this.guardHeld = false;
-    const incoming = this.bench.shift();
-    this.bench.push(this.p);
-    this.p = incoming;
-    this.swapLock = 4;
-    this.p.lock = 0.22;
-    this.started = true;
-    this.label = "Soul Relay · " + monari[incoming.id].name;
-    this.labelLeft = 0.9;
-    tone(370, 670, 0.25, "sine");
-    return true;
+    if (!this.ready(this.p) || !this.bench.some(f => f.hp > 0) || this.swapLock > 0) return false;
+    this.cancelCharge(); this.guardHeld = false;
+    const index = this.bench.findIndex(f => f.hp > 0);
+    const [incoming] = this.bench.splice(index, 1);
+    this.bench.push(this.p); this.p = incoming;
+    this.swapLock = 4; this.p.lock = .4; this.started = true;
+    this.label = "Soul Relay · " + monari[incoming.id].name; this.labelLeft = .9;
+    tone(370, 670, .25, "sine"); return true;
   }
   beginCharge() {
-    if (this.loading || this.over || this.p.act || this.p.lock > 0) return;
-    this.charging = true;
-    this.charge = 0;
+    if (!this.ready(this.p) || this.charging) return false;
+    this.charging = true; this.charge = 0; return true;
   }
   release() {
-    if (!this.charging) return;
-    const heavy = this.charge >= 0.43;
-    this.charging = false;
-    this.move(heavy ? "heavy" : "strike");
+    if (!this.charging) return false;
+    const heavy = this.charge >= .43;
+    this.charging = false; return this.move(heavy ? "heavy" : "strike");
   }
-  cancelCharge() {
-    this.charging = false;
-    this.charge = 0;
-  }
-  move(move) {
-    if (this.loading || this.over || this.p.act || this.p.lock > 0)
-      return false;
-    this.cancelCharge();
-    const slot = /^tech[0-3]$/.test(move) ? Number(move.slice(4)) : -1;
-    const technique = slot >= 0 ? monari[this.p.id].techniques[slot] : null;
-    if (technique) {
-      if (this.p.level < technique.level) { this.events.hint(technique.name + " unlocks at Lv. " + technique.level); return false; }
-      if (this.p.cooldowns[slot] > 0) return false;
-      if (this.aura < technique.cost) {
-        this.events.hint(technique.name + " needs " + technique.cost + " Aura");
-        return false;
-      }
-      this.aura -= technique.cost;
-      this.p.cooldowns[slot] = technique.cooldown * speedRecovery(monari[this.p.id].stats.speed) * cooldownScale(this.p.bondLevel) * (this.p.ability.cooldown ?? 1);
-      this.started = true;
-      this.attack(this.p, technique.clip);
-      this.p.act.technique = technique;
-      if (technique.duration) this.p.act.duration = technique.duration;
-      this.labelLeft = this.p.act.duration;
-      this.label = technique.name;
-      return true;
+  cancelCharge() { this.charging = false; this.charge = 0; }
+  move(input) {
+    if (!this.ready(this.p)) return false;
+    const accepted = this.startAction(this.p, input);
+    if (accepted) {
+      this.cancelCharge(); this.started = true;
+      this.basicChain = input === "strike" ? this.basicChain + 1 : 0;
     }
+    return accepted;
+  }
+  startAction(actor, input) {
+    if (!this.ready(actor)) return false;
+    const slot = /^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1;
+    const technique = slot >= 0 ? monari[actor.id].techniques[slot] : null;
+    const move = technique?.clip ?? input;
     if (!Object.hasOwn(DURATION, move)) return false;
-    if (move === "cast" && this.aura < 28) {
-      this.events.hint("Technique needs 28 Aura");
+    if (technique && (actor.level < technique.level || actor.cooldowns[slot] > 0)) return false;
+    const cost = technique?.cost ?? (move === "cast" ? 28 : move === "guard" ? COMBAT.guardCost : move === "step" ? COMBAT.stepCost : 0);
+    if (actor.aura < cost) {
+      if (actor === this.p) this.events.hint((technique?.name ?? move) + " needs " + cost + " Aura");
       return false;
     }
-    if (move === "signature" && this.sync < 100) {
-      this.events.hint("Build Soul charge with hits and guards");
-      return false;
-    }
-    if (move === "step" && this.stepLock > 0) return false;
-    if (move === "cast") this.aura -= 28;
-    if (move === "signature") {
-      this.sync = 0;
-      signatureSound(this.p.id);
-    }
-    if (move === "step") this.stepLock = 1.4 * speedRecovery(monari[this.p.id].stats.speed);
-    this.started = true;
-    this.attack(this.p, move);
-    if (move === "guard") tone(210, 295, 0.16, "triangle");
+    if (move === "signature" && actor.burst < 100) return false;
+    if (move === "step" && actor.stepLock > 0) return false;
+    actor.aura -= cost;
+    if (technique) actor.cooldowns[slot] = technique.cooldown * speedRecovery(monari[actor.id].stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
+    if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(monari[actor.id].stats.speed);
+    if (move === "signature") { actor.burst = 0; signatureSound(actor.id); }
+    this.attack(actor, move, technique);
+    if (move === "guard") tone(210, 295, .16, "triangle");
     return true;
   }
-  attack(actor, move) {
-    const duration =
-      DURATION[move] *
-      (actor === this.p && move === "strike" ? monari[actor.id].recovery : 1);
-    actor.act = { move, t: 0, duration, hit: false };
-    if (INDEX[move] !== undefined) {
-      this.label = monari[actor.id].moves[INDEX[move]];
+  attack(actor, move, technique = null) {
+    // Internal action constructor; gameplay inputs (including AI) use startAction.
+    const opponent = actor === this.p ? this.e : this.p;
+    const origin = combatPose(actor), aim = combatPose(opponent);
+    const duration = technique?.duration ?? DURATION[move] * (move === "strike" ? monari[actor.id].recovery : 1);
+    const combo = actor.id === "flarepaw" ? palmContacts(move, technique) :
+      actor.id === "miko" && (technique?.id === "miko-0" || move === "signature") ? [.32, .43, .54, .65] : [];
+    const contacts = combo.length > 1 ? combo : [IMPACT_TIME[move] ?? .5];
+    actor.act = { move, technique, t: 0, duration, hit: false, contactIndex: 0,
+      originX: origin.x, aimX: aim.x, dir: actor.homeX < opponent.homeX ? 1 : -1,
+      contact: contacts[0], contacts, landed: false, released: false };
+    actor.act.kind = Object.hasOwn(INDEX, move) ? attackKind(actor, actor.act) : "defense";
+    actor.act.element = attackElement(monari[actor.id], actor.act);
+    actor.returning = null;
+    if (Object.hasOwn(INDEX, move)) {
+      this.label = technique?.name ?? monari[actor.id].moves[INDEX[move]];
       this.labelLeft = duration;
     }
   }
-  damage(actor, target, move) {
-    const mine = actor === this.p,
-      blocked = target.act?.move === "guard",
-      dodged = target.act?.move === "step";
-    if (dodged) {
-      this.pop.push({
-        x: target.x,
-        text: "EVADED",
-        life: 0.72,
-        color: "#bcf1ff",
-      });
-      shiftSync(target, 5);
-      shiftSync(actor, -5);
-      target.contribution++;
-      if (!mine) this.sync = clamp(this.sync + 12, 0, 100);
-      return;
+  miss(actor, x) {
+    shiftSync(actor, -3);
+    this.pop.push({ x, text: "MISS", life: .65, color: "#d8e2ed" });
+  }
+  interrupt(target, duration) {
+    const pos = combatPose(target);
+    target.act = null; target.returning = { from: pos.x, t: 0 };
+    target.lock = Math.max(target.lock, duration);
+    target.staggerImmune = 1.25;
+    if (target === this.p) { this.cancelCharge(); this.guardHeld = false; }
+    else { this.tell = ""; this.tellLeft = 0; this.ai = .5; }
+  }
+  damage(actor, target, move, action = actor.act, weight = 1) {
+    if (target.hp <= 0 || !action) return false;
+    if (evading(target)) {
+      this.pop.push({ x: combatPose(target).x, text: "EVADED", life: .72, color: "#bcf1ff" });
+      // One defensive reward per attack, including a multi-contact combination.
+      if (!action.evadeRewarded) {
+        action.evadeRewarded = true; shiftSync(target, 5); shiftSync(actor, -3);
+        target.contribution++; target.burst = clamp(target.burst + 8, 0, 100);
+      }
+      return false;
     }
-    const counter = mine && this.tellLeft > 0 && ["heavy", "cast", "signature"].includes(move);
-    const odds = combatOdds(actor, target, actor.act?.technique?.accuracy ?? (move === "strike" ? .96 : .92));
-    // A visible dodge always wins. Guard, earned counters and a full Soul Burst
-    // never fail a hidden accuracy roll. Two misses guarantee the next contact.
-    if (!blocked && !counter && move !== "signature" && actor.misses < 2 && this.random() >= odds.accuracy) {
-      actor.misses++;
-      actor.contribution++;
-      shiftSync(actor, -5);
-      this.pop.push({ x: target.x, text: "OUT OF SYNC", life: .9, color: "#d2c6f8" });
-      return;
-    }
-    actor.misses = 0;
-    actor.contribution++;
+    const mine = actor === this.p;
+    let blocked = target.act?.move === "guard";
+    const perfect = blocked && target.act.t <= COMBAT.perfectGuard;
+    const odds = combatOdds(actor, target);
+    // Spatial contact is authoritative. Sync affects strength/crit, never makes
+    // an on-screen collision mysteriously miss or guarantees a spatial miss hits.
     const critical = !blocked && this.random() < Math.min(.20, odds.critical + (actor.ability.critical ?? 0));
-    let value = actor.act?.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
-    value +=
-      actor.id === "droplet" && ["heavy", "strike"].includes(move) ? 3 : 0;
-    if (!mine) value = Math.round(value * (this.kind === "wild" ? 0.72 : 0.92));
-    const special = actor.act?.technique?.category === "Special" || (!actor.act?.technique && ["cast", "signature"].includes(move));
+    let value = action.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
+    if (!Number.isFinite(value)) return false;
+    if (actor.id === "droplet" && ["heavy", "strike"].includes(move)) value += 3;
+    const special = action.technique?.category === "Special" || (!action.technique && ["cast", "signature"].includes(move));
     const attackStat = monari[actor.id].stats[special ? "specialAttack" : "attack"];
     const defenseStat = monari[target.id].stats[special ? "specialDefense" : "defense"];
-    value = Math.max(1, Math.round(value * damageScale(actor, target, attackStat, defenseStat) * (critical ? 1.4 : 1)));
-    shiftSync(actor, blocked ? 1 : 4);
-    if (!blocked) shiftSync(target, critical ? -9 : move === "heavy" || move === "signature" ? -5 : -2);
-    if (counter) {
-      value += 5;
-      this.tellLeft = 0;
-      this.tell = "";
-      this.ai = 2.2;
-    }
+    const modifier = elementMatchup(action.element ?? attackElement(monari[actor.id], action), monari[target.id]);
+    // Carry fractional combo damage, rather than rounding every tap upward.
+    const total = value * damageScale(actor, target, attackStat, defenseStat) * modifier * (critical ? 1.4 : 1);
+    action.damageRemainder = (action.damageRemainder ?? 0) + total * weight;
+    value = Math.floor(action.damageRemainder);
+    action.damageRemainder -= value;
+    let guardBreak = false;
     if (blocked) {
-      target.contribution++;
-      shiftSync(target, 5);
-      value = Math.max(
-        1,
-        Math.round(value * (target.id === "sproutodon" ? 0.1 : 0.2) * (target.ability.guardDamage ?? 1)),
-      );
-      if (!mine) {
-        this.sync = Math.min(100, this.sync + 28);
-        this.aura = Math.min(100, this.aura + 12);
+      const pressure = 5 + value * .45;
+      if (target.aura < pressure) { target.aura = 0; blocked = false; guardBreak = true; this.interrupt(target, .65); }
+      else {
+        target.aura -= pressure;
+        value = Math.max(1, Math.round(value * (perfect ? .1 : .35) * (target.ability.guardDamage ?? 1)));
+        if (!action.guardRewarded) {
+          action.guardRewarded = true; target.contribution++; shiftSync(target, perfect ? 7 : 3);
+          target.burst = clamp(target.burst + (perfect ? 12 : 5), 0, 100);
+          if (perfect) target.aura = clamp(target.aura + 4, 0, 100);
+        }
       }
     }
-    target.hp = Math.max(0, target.hp - value);
-    target.hurt = blocked ? 0 : 0.25;
-    target.flash = 0.12;
-    this.pop.push({
-      x: target.x,
-      text: (blocked ? "GUARD  " : counter ? "BREAK  " : critical ? "CRITICAL  " : "") + "−" + value,
-      life: 0.76,
-      color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d",
-    });
-    this.shake = move === "signature" ? 8 : move === "strike" ? 2.5 : 4.6;
-    this.stop = move === "signature" ? 0.09 : 0.044;
-    if (mine) {
-      this.sync = Math.min(
-        100,
-        this.sync + (move === "signature" ? 0 : move === "strike" ? 19 : 24),
-      );
+    if (!action.landed) {
+      actor.contribution++; shiftSync(actor, blocked ? 1 : modifier > 1 ? 6 : 4);
+      actor.burst = clamp(actor.burst + (move === "signature" ? 0 : blocked ? 2 : move === "strike" && !action.technique ? 8 : 14), 0, 100);
+      if (!blocked) shiftSync(target, critical ? -9 : move === "heavy" || move === "signature" ? -5 : -2);
     }
-    tone(blocked ? 270 : 150, blocked ? 170 : 48, 0.21, "triangle", 0.13);
-    if (target.hp === 0) {
-      this.over = mine ? "win" : "lose";
-      this.endDelay = 0.84;
-      this.tell = "";
-      this.tellLeft = 0;
-    }
+    action.landed = true;
+    target.hp = Math.max(0, target.hp - value); target.hurt = blocked ? 0 : .25; target.flash = .12;
+    const pos = combatPose(target);
+    const text = guardBreak ? "GUARD BREAK" : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : critical ? "CRITICAL" : "";
+    this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + value, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
+      color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
+    this.impacts.push({ x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
+    this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
+    this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
+    // Heavy contact can interrupt wind-up, but cannot repeatedly stun-lock or
+    // cancel a projectile that has already left the caster.
+    if (!blocked && !guardBreak && target.staggerImmune <= 0 && ["heavy", "signature"].includes(move) &&
+        target.act && !target.act.released && target.act.t / target.act.duration < target.act.contact) this.interrupt(target, .4);
+    tone(blocked ? 270 : 150, blocked ? 170 : 48, .15, "triangle", .08);
+    return true;
   }
   update(dt) {
-    if (this.stop > 0) {
-      this.stop -= dt;
-      return;
+    if (this.loading || !Number.isFinite(dt) || dt <= 0) return;
+    // Fixed step; stalls do not fast-forward a whole backgrounded match.
+    this.accumulator += Math.min(dt, .25);
+    while (this.accumulator + 1e-10 >= COMBAT.tick) {
+      this.accumulator -= COMBAT.tick; this.stepSimulation(COMBAT.tick);
     }
-    this.clock += dt;
-    this.shake = Math.max(0, this.shake - dt * 16);
-    this.labelLeft -= dt;
-    this.pop.forEach((x) => (x.life -= dt));
-    this.pop = this.pop.filter((x) => x.life > 0);
+  }
+  stepSimulation(dt) {
+    if (this.stop > 0) { this.stop = Math.max(0, this.stop - dt); return; }
+    this.clock += dt; this.shake = Math.max(0, this.shake - dt * 16); this.labelLeft -= dt;
+    this.pop.forEach(x => x.life -= dt); this.pop = this.pop.filter(x => x.life > 0);
+    this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
       this.endDelay -= dt;
-      if (this.endDelay <= 0 && !this.reported) {
-        this.reported = true;
-        this.events.finish(this.over);
-      }
+      if (this.endDelay <= 0 && !this.reported) { this.reported = true; this.events.finish(this.over); }
+      return;
     }
     if (this.charging) this.charge = Math.min(1.3, this.charge + dt);
     this.swapLock = Math.max(0, this.swapLock - dt);
-    this.stepLock = Math.max(0, this.stepLock - dt);
-    this.aura = Math.min(100, this.aura + dt * 4);
-    for (const f of [this.p, ...this.bench])
-      f.cooldowns = f.cooldowns.map(left => Math.max(0, left - dt));
-    for (const [a, b] of [
-      [this.p, this.e],
-      [this.e, this.p],
-    ]) {
-      if (this.started && !this.over && a.rhythm < startingSync(a.bondLevel))
-        a.rhythm = Math.min(startingSync(a.bondLevel), a.rhythm + dt * (.3 + a.bondLevel * .12) * (a.ability.syncRecovery ?? 1));
-      a.hurt = Math.max(0, a.hurt - dt);
-      a.flash = Math.max(0, a.flash - dt);
-      a.lock = Math.max(0, a.lock - dt);
+    const before = new Map([this.p, this.e].map(a => [a, combatPose(a)]));
+    for (const a of [this.p, this.e, ...this.bench]) {
+      a.cooldowns = a.cooldowns.map(t => Math.max(0, t - dt));
+      a.stepLock = Math.max(0, a.stepLock - dt); a.lock = Math.max(0, a.lock - dt);
+      a.staggerImmune = Math.max(0, a.staggerImmune - dt);
+      a.hurt = Math.max(0, a.hurt - dt); a.flash = Math.max(0, a.flash - dt);
+      if (a.returning) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
+      if (!a.act || a.act.move !== "guard") a.aura = Math.min(100, a.aura + dt * 4);
+      if (this.started && a.rhythm < startingSync(a.bondLevel)) a.rhythm = Math.min(startingSync(a.bondLevel), a.rhythm + dt * (.3 + a.bondLevel * .12) * (a.ability.syncRecovery ?? 1));
+    }
+    const pending = [], finished = [];
+    // Advance BOTH poses before evaluating contact; array order cannot teleport targets.
+    for (const a of [this.p, this.e]) {
       if (!a.act) continue;
       const act = a.act;
       act.t += dt;
-      if (
-        a === this.p &&
-        act.move === "guard" &&
-        this.guardHeld &&
-        this.aura > 4
-      ) {
-        this.aura = Math.max(0, this.aura - dt * 14);
-        act.t = Math.min(act.t, act.duration * 0.75);
-      }
-      const t = act.t / act.duration;
-      if (
-        !act.hit &&
-        INDEX[act.move] !== undefined &&
-        t >= IMPACT_TIME[act.move] &&
-        !this.over
-      ) {
-        act.hit = true;
-        this.damage(a, b, act.move);
-      }
-      if (t >= 1) {
-        a.act = null;
-        a.lock = 0.07;
+      if (act.move === "guard") {
+        act.heldTime = (act.heldTime ?? 0) + dt;
+        a.aura = Math.max(0, a.aura - COMBAT.guardDrain * dt);
+        if (a.aura <= 0) { this.interrupt(a, .65); continue; }
+        if (a === this.p && this.guardHeld && act.heldTime < COMBAT.guardLimit) act.t = Math.min(act.t, act.duration * .75);
       }
     }
-    if (!this.started || this.over) return;
-    if (this.tellLeft > 0) {
-      this.tellLeft -= dt;
-      if (this.tellLeft <= 0) {
-        this.attack(this.e, this.tell);
-        this.tell = "";
-        this.ai = this.kind === "wild" ? 2.8 : 1.92;
+    for (const [a, b] of [[this.p, this.e], [this.e, this.p]]) {
+      const act = a.act; if (!act) continue;
+      const t = act.t / act.duration;
+      if (act.kind === "projectile" && !act.released && t >= .3) {
+        act.released = true;
+        const pos = combatPose(a), aim = combatPose(b);
+        const dir = act.dir;
+        // Aim once on release. No invisible homing after the target moves.
+        const x = pos.x + dir * .10, y = pos.y + COMBAT.bodyCenter;
+        const travel = Math.max(.12, Math.abs(aim.x - x) / COMBAT.projectileSpeed);
+        this.projectiles.push({ actor: a, side: a === this.p ? "player" : "enemy", action: act, x, y, vx: dir * COMBAT.projectileSpeed,
+          vy: (aim.y + COMBAT.bodyCenter - y) / travel, life: 1.5 });
+      } else if (act.kind === "melee" || act.kind === "area") {
+        while (act.contactIndex < act.contacts.length && t >= act.contacts[act.contactIndex]) {
+          act.contactIndex++; act.hit = true;
+          if ((act.kind === "melee" ? meleeTouches(a, b, act) : areaTouches(b, act))) pending.push([a, b, act.move, act, 1 / act.contacts.length]);
+          else if (act.contactIndex === act.contacts.length && !act.landed) this.miss(a, act.aimX);
+        }
       }
-    } else if (!this.e.act) {
+      if (t >= 1) finished.push([a, act]);
+    }
+    for (const shot of this.projectiles) {
+      const old = { x: shot.x, y: shot.y }, target = shot.side === "player" ? this.e : this.p;
+      shot.x += shot.vx * dt; shot.y += shot.vy * dt; shot.life -= dt;
+      if (projectileTouches(old, shot, before.get(target) ?? combatPose(target), combatPose(target))) {
+        pending.push([shot.actor, target, shot.action.move, shot.action, 1]); shot.life = 0; shot.resolved = true;
+      } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9)); }
+    }
+    this.projectiles = this.projectiles.filter(s => s.life > 0);
+    // Contacts already earned in this tick can trade, even when the first is lethal.
+    for (const args of pending) this.damage(...args);
+    for (const [a, act] of finished) if (a.act === act) {
+      a.act = null; a.lock = COMBAT.recovery[act.move] * speedRecovery(monari[a.id].stats.speed);
+      a.x = a.homeX;
+    }
+    if (this.p.hp <= 0 || this.e.hp <= 0) {
+      this.over = this.p.hp > 0 && this.e.hp <= 0 ? "win" : "lose";
+      this.endDelay = .84; this.tell = ""; this.tellLeft = 0;
+      if (this.p.hp <= 0 && this.e.hp <= 0) { this.label = "Double knockout · rematch"; this.labelLeft = 2; }
+      return;
+    }
+    if (!this.started) return;
+    if (this.tellLeft > 0) {
+      this.tellLeft = Math.max(0, this.tellLeft - dt);
+      if (this.tellLeft === 0) {
+        this.startAction(this.e, this.tell); this.tell = ""; this.ai = .45;
+      }
+    } else if (this.ready(this.e)) {
       this.ai -= dt;
       if (this.ai <= 0) {
         this.beat++;
-        this.tell =
-          this.beat % 3 === 0
-            ? "cast"
-            : this.beat % 2 === 0
-              ? "heavy"
-              : "strike";
-        this.tellLeft = this.kind === "wild" ? 1.15 : 0.9;
-        tone(390, 320, 0.1, "triangle");
+        // Grunts and wild opponents telegraph honestly; no input reading or free moves.
+        if (this.basicChain >= 2 && this.e.aura >= 20 && this.random() < .55) {
+          this.startAction(this.e, "guard"); this.ai = .35;
+        } else {
+          const available = monari[this.e.id].techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost);
+          this.tell = this.e.burst >= 100 ? "signature" : this.beat % 3 !== 1 && available.length ? "tech" + available[this.beat % available.length].i : this.beat % 2 ? "strike" : "heavy";
+          this.tellLeft = this.kind === "wild" ? .8 : .55;
+        }
       }
     }
   }
   draw(ctx, w, h, arenaHeight = h) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
-    const horizon = arenaHeight * (w < h ? 0.86 : 0.90),
-      size = Math.min(w * (w < h ? 0.53 : 0.4), arenaHeight * 0.74, h * (w < h ? 0.74 : 0.54), 580);
-    const x1 = w * this.p.x,
-      x2 = w * this.e.x;
+    const horizon = arenaHeight * (w < h ? .86 : .90);
+    const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
+    const left = (w - span) / 2, size = span * .44;
+    const screenX = x => left + x * span;
     ctx.save();
     if (this.shake > 0)
       ctx.translate(
@@ -356,42 +331,21 @@ export class Duel {
       [this.p, this.e, 1],
       [this.e, this.p, -1],
     ]) {
-      let x = actor.x * w,
-        y = horizon,
-        clip = "idle",
-        f = Math.floor(this.clock * 6) % 8;
-      const a = actor.act,
-        t = a ? clamp(a.t / a.duration, 0, 1) : 0,
-        dist = (enemy.x - actor.x) * w;
+      const pos = combatPose(actor);
+      const x = screenX(pos.x), y = horizon - pos.y * span;
+      let clip = "idle", f = Math.floor(this.clock * 6) % 8;
+      const a = actor.act, t = a ? clamp(a.t / a.duration, 0, 1) : 0;
       if (a) {
         clip = a.move === "step" ? "guard" : a.move;
         f = Math.min(7, Math.floor(t * 8));
-        if (["strike", "heavy", "signature"].includes(a.move)) {
-          const target = IMPACT_TIME[a.move],
-            palms = actor.id === "flarepaw" && palmContacts(a.move, a.technique).length > 1,
-            rush = meleeTravel(t, target, palms);
-          if (palms) { clip = "strike"; f = palmFrame(t, palmContacts(a.move, a.technique)); }
-          const reach = Math.max(0, Math.abs(dist) - size * 0.63);
-          x +=
-            Math.sign(dist) *
-            reach *
-            rush *
-            (a.move === "signature" && !palms ? 0.65 : 1);
-          y -= arc(t) * (palms ? size * 0.015 : a.move === "heavy" ? size * 0.12 : size * 0.04);
+        if (actor.id === "flarepaw" && a.kind === "melee" && a.contacts.length > 1) {
+          clip = "strike"; f = palmFrame(t, a.contacts);
         }
         if (actor.id === "flarepaw" && a.move === "cast" && t >= .3 && t < .78) f = 4;
-        if (a.move === "step") {
-          x -= dir * size * 0.36 * arc(t);
-          y -= arc(t) * size * 0.13;
-        }
       } else if (actor === this.p && this.charging) {
-        clip = "heavy";
-        f = Math.min(2, Math.floor(this.charge * 6));
-      }
-      if (actor.hurt > 0 && !a) {
-        clip = "hurt";
-        f = Math.min(7, Math.floor((0.25 - actor.hurt) * 30));
-        x -= dir * size * 0.07;
+        clip = "heavy"; f = Math.min(2, Math.floor(this.charge * 6));
+      } else if (actor.hurt > 0) {
+        clip = "hurt"; f = Math.min(7, Math.floor((.25 - actor.hurt) * 30));
       }
       const img = creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
       ctx.save();
@@ -424,36 +378,61 @@ export class Duel {
         ctx.stroke();
       }
     }
-    for (const [actor, fromX, toX, dir] of [
-      [this.p, x1, x2, 1],
-      [this.e, x2, x1, -1],
-    ]) {
+    // Effects read the live simulation, including misses. Never draw a blast
+    // travelling to a home anchor or create an impact just because a timer ended.
+    for (const actor of [this.p, this.e]) {
       const a = actor.act;
-      if (a && a.move !== "step")
-        drawMoveFX(ctx, {
-          id: actor.id,
-          move: a.move,
-          technique: a.technique,
-          t: clamp(a.t / a.duration, 0, 1),
-          fromX,
-          toX,
-          groundY: horizon,
-          size,
-          dir,
-          time: this.clock,
-        });
+      if (!a) continue;
+      const pos = combatPose(actor), x = screenX(pos.x), y = horizon - pos.y * span;
+      const t = clamp(a.t / a.duration, 0, 1), color = monari[actor.id].color;
+      ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(2, span * .005);
+      if (a.move === "guard" || a.move === "step") {
+        ctx.globalAlpha = a.move === "step" ? (evading(actor) ? .75 : .20) : .55;
+        ctx.beginPath(); ctx.ellipse(x, y - span * .19, span * .10, span * .17, 0, 0, Math.PI * 2); ctx.stroke();
+      } else if (a.kind === "area") {
+        ctx.globalAlpha = a.hit ? Math.max(0, 1 - (t - a.contact) * 5) : .45;
+        const targetX = screenX(a.aimX);
+        ctx.beginPath(); ctx.ellipse(targetX, horizon, span * .115, span * .026, 0, 0, Math.PI * 2); ctx.stroke();
+        if (a.hit) for (let i = -2; i <= 2; i++) {
+          ctx.beginPath(); ctx.moveTo(targetX + i * span * .04, horizon);
+          ctx.lineTo(targetX + (i + .3) * span * .04, horizon - span * (.13 - Math.abs(i) * .025)); ctx.stroke();
+        }
+      } else if (a.kind === "melee") {
+        for (const contact of a.contacts) {
+          const delta = t - contact;
+          if (delta < -.07 || delta > .12) continue;
+          ctx.globalAlpha = Math.max(0, 1 - Math.abs(delta) / .12);
+          ctx.beginPath(); ctx.ellipse(x + a.dir * span * .105, y - span * .19,
+            span * .045, span * .085, a.dir * -.5, -1.5, 1.5); ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    for (const shot of this.projectiles) {
+      const x = screenX(shot.x), y = horizon - shot.y * span, r = span * COMBAT.projectileRadius;
+      drawLiveProjectile(ctx, shot, x, y, r, this.clock);
+    }
+    for (const hit of this.impacts) {
+      ctx.save(); ctx.globalAlpha = hit.life / .2; ctx.strokeStyle = hit.color;
+      ctx.lineWidth = 3; ctx.beginPath();
+      ctx.arc(screenX(hit.x), horizon - hit.y * span, span * (.02 + (.2 - hit.life) * .2), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
     for (const item of this.pop) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, item.life * 4);
       ctx.textAlign = "center";
-      ctx.font = "900 " + Math.max(17, size * 0.14) + "px system-ui";
+      ctx.font = "900 " + Math.max(14, size * .075) + "px system-ui";
       ctx.lineWidth = 4;
       const y = horizon - size * 0.87 - (0.76 - item.life) * 38;
       ctx.strokeStyle = "#152127";
-      ctx.strokeText(item.text, item.x * w, y);
+      ctx.strokeText(item.text, clamp(screenX(item.x), 78, w - 78), y);
       ctx.fillStyle = item.color;
-      ctx.fillText(item.text, item.x * w, y);
+      ctx.fillText(item.text, clamp(screenX(item.x), 78, w - 78), y);
+      if (item.detail) {
+        ctx.font = "700 " + Math.max(11, size * .045) + "px system-ui";
+        ctx.strokeText(item.detail, clamp(screenX(item.x), 78, w - 78), y + 20);
+        ctx.fillText(item.detail, clamp(screenX(item.x), 78, w - 78), y + 20);
+      }
       ctx.restore();
     }
     ctx.restore();
