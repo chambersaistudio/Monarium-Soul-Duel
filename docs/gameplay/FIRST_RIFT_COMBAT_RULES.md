@@ -60,3 +60,5 @@ Droplet’s existing visual size stays fixed. `v2/battle-scale.js` records per-s
 Lavyke starts with Flame Rush in native slot one (`lavyke-0`, `tech-0`): Physical Fire, 23 total power, 18 Aura, five-second slot cooldown, 0.95-second authored action, one contact at 0.52, and a faster shoulder-led melee approach. New low all-fours and airborne gallop keys drive its eight individual frames. Live shoulder/leg fire is separate from body art and deals no independent damage. Breath, wing and shard moves remain separate.
 
 Portrait places three rectangular utility buttons below the four techniques: the larger Basic target carries a permanent Hold to charge hint. Guard and Aura Step remain at least comfortable touch size. Landscape keeps the left-side cluster, with a larger Basic circle and enlarged defensive circles.
+
+The creator’s rough future Duskhare-form estimate of about four and a half feet is retained as art direction pending that form’s design; only the current three-and-a-half-foot estimate is implemented.
