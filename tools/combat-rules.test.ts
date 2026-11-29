@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test, { before } from 'node:test';
 Object.assign(globalThis, { Image: class {}, Audio: class { play() { return Promise.resolve(); } pause() {} }, document: { addEventListener() {} } });
-let Duel: any, COMBAT: any, combatPose: any, projectileTouches: any, meleeTouches: any, evading: any, elementMatchup: any, attackElement: any, monari: any;
+let Duel: any, COMBAT: any, basicLimit: any, combatPose: any, projectileTouches: any, meleeTouches: any, evading: any, elementMatchup: any, attackElement: any, monari: any;
 before(async () => {
   ({Duel} = await import('../v2/duel.js'));
-  ({COMBAT, combatPose, projectileTouches, meleeTouches, evading, elementMatchup, attackElement} = await import('../v2/combat-rules.js'));
+  ({COMBAT, basicLimit, combatPose, projectileTouches, meleeTouches, evading, elementMatchup, attackElement} = await import('../v2/combat-rules.js'));
   ({monari} = await import('../v2/data.js'));
 });
 const events = { hint() {}, finish() {} };
@@ -31,7 +31,7 @@ test('element chart uses move type including Ice, Neutral and dual-type defenses
   assert.ok(a.e.max - a.e.hp > (b.e.max - b.e.hp) * 1.6);
 });
 
-test('rapid taps, held charge and techniques cannot bypass action recovery', () => {
+test('rapid taps cannot cancel the current animation', () => {
   const d = duel();
   assert.equal(d.move('strike'), true);
   const first = d.p.act;
@@ -41,9 +41,7 @@ test('rapid taps, held charge and techniques cannot bypass action recovery', () 
   }
   assert.equal(d.p.act, first);
   while (d.p.act) d.update(1 / 120);
-  assert.ok(d.p.lock > .3);
-  assert.equal(d.beginCharge(), false); assert.equal(d.relay(), false);
-  advance(d, .5);
+  assert.equal(d.p.lock, 0);
   assert.equal(d.beginCharge(), true); advance(d, .5); assert.equal(d.release(), true);
   assert.equal(d.p.act.move, 'heavy');
 });
@@ -80,11 +78,12 @@ test('melee hit regions follow visible lunges and cannot strike through a passed
   assert.equal(meleeTouches(d.p, d.e, d.p.act), false);
 });
 
-test('step has a narrow protection window, Aura cost and cooldown for either side', () => {
+test('step works with zero Aura but retains its narrow evasion window and cooldown', () => {
   for (const side of ['p', 'e']) {
     const d = duel(), actor = d[side];
+    actor.aura = 0;
     assert.equal(d.startAction(actor, 'step'), true);
-    assert.equal(actor.aura, 85 - COMBAT.stepCost); assert.equal(evading(actor), false);
+    assert.equal(actor.aura, 0); assert.equal(evading(actor), false);
     actor.act.t = .2; assert.equal(evading(actor), true);
     actor.act.t = .4; assert.equal(evading(actor), false);
     advance(d, .5); assert.equal(d.startAction(actor, 'step'), false);
@@ -139,4 +138,58 @@ test('simultaneous lethal contacts trade instead of favoring update order', () =
   advance(d, 1.1);
   assert.equal(d.p.hp, 0); assert.equal(d.e.hp, 0);
   assert.ok(d.label.includes('Double knockout'));
+});
+
+
+test('only the used technique cools down; a different ready slot works on the next animation tick', () => {
+  for (const side of ['p', 'e']) {
+    const d = duel('miko', 'miko'), actor = d[side]; actor.aura = 100;
+    assert.ok(d.startAction(actor, 'tech0'));
+    assert.equal(d.startAction(actor, 'tech1'), false, 'cannot interrupt animation');
+    while (actor.act) d.update(1 / 120);
+    assert.ok(actor.cooldowns[0] > 0);
+    assert.equal(d.startAction(actor, 'tech0'), false);
+    assert.equal(d.startAction(actor, 'tech1'), true, 'no shared post-technique lock');
+    assert.ok(actor.cooldowns[1] > 0); assert.equal(actor.cooldowns[2], 0);
+  }
+});
+
+test('three/four basic chains exhaust only basics; zero-Aura step remains available', () => {
+  for (const id of Object.keys(monari)) {
+    const d = duel(id, 'pangnor'); d.e.hp = d.e.max = 10000; d.aura = 0;
+    for (let n = 0; n < basicLimit(id); n++) {
+      assert.ok(d.move('strike'), `${id} basic ${n}`);
+      while (d.p.act) d.update(1 / 120);
+      assert.equal(d.p.basicCount, n + 1);
+    }
+    assert.ok(d.p.basicLock > 0); assert.equal(d.move('strike'), false);
+    assert.equal(d.beginCharge(), false, 'charge cannot bypass basic fatigue');
+    d.aura = 100; assert.ok(d.move('tech0'), 'fatigue does not block techniques');
+    while (d.p.act) d.update(1 / 120);
+    advance(d, 1);
+    assert.equal(d.p.basicCount, 0); assert.equal(d.p.basicLock, 0);
+    d.aura = 0; assert.ok(d.move('step'), 'free escape at zero Aura');
+  }
+});
+
+test('pausing basic pressure resets its chain without needing to reach exhaustion', () => {
+  const d = duel(); d.move('strike'); while (d.p.act) d.update(1 / 120);
+  assert.equal(d.p.basicCount, 1); advance(d, 1);
+  assert.equal(d.p.basicCount, 0); assert.ok(d.move('strike'));
+});
+
+test('restored projectile cores are larger and use the same radius for rendering and contact', () => {
+  for (const id of ['flarepaw', 'droplet', 'umbrelette', 'miko', 'voltkit', 'pufflet']) {
+    const d = duel(id, 'pangnor'); d.move(id === 'droplet' ? 'tech0' : 'tech1'); advance(d, .46);
+    assert.equal(d.projectiles.length, 1, id);
+    assert.ok(d.projectiles[0].radius >= .06, id);
+    assert.ok(d.projectiles[0].radius <= .075, id);
+  }
+});
+
+test('a basic-only recovery never locks out zero-Aura evasion', () => {
+  const d = duel('droplet', 'pangnor'); d.e.hp = 10000;
+  for (let n = 0; n < 3; n++) { d.move('strike'); while (d.p.act) d.update(1 / 120); }
+  assert.ok(d.p.basicLock > 0); d.aura = 0;
+  assert.equal(d.move('strike'), false); assert.equal(d.move('step'), true);
 });

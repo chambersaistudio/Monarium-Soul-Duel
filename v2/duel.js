@@ -4,7 +4,7 @@ import { monari } from "./data.js";
 import { creature, person, tone, signatureSound } from "./media.js";
 import { drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
-import { COMBAT, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
+import { COMBAT, basicLimit, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
@@ -12,7 +12,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record) {
   hp = levelHealth(hp, record.level);
   return { ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
-    contribution: 0, id, hp, max: hp, x, homeX: x, aura: 85, burst: 38,
+    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, id, hp, max: hp, x, homeX: x, aura: 85, burst: 38,
     act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
 }
@@ -48,7 +48,7 @@ export class Duel {
     tone(370, 670, .25, "sine"); return true;
   }
   beginCharge() {
-    if (!this.ready(this.p) || this.charging) return false;
+    if (!this.ready(this.p) || this.p.basicLock > 0 || this.charging) return false;
     this.charging = true; this.charge = 0; return true;
   }
   release() {
@@ -73,6 +73,8 @@ export class Duel {
     const move = technique?.clip ?? input;
     if (!Object.hasOwn(DURATION, move)) return false;
     if (technique && (actor.level < technique.level || actor.cooldowns[slot] > 0)) return false;
+    const basic = !technique && ["strike", "heavy"].includes(move);
+    if (basic && actor.basicLock > 0) return false;
     const cost = technique?.cost ?? (move === "cast" ? 28 : move === "guard" ? COMBAT.guardCost : move === "step" ? COMBAT.stepCost : 0);
     if (actor.aura < cost) {
       if (actor === this.p) this.events.hint((technique?.name ?? move) + " needs " + cost + " Aura");
@@ -80,6 +82,7 @@ export class Duel {
     }
     if (move === "signature" && actor.burst < 100) return false;
     if (move === "step" && actor.stepLock > 0) return false;
+    if (basic) { actor.basicCount++; actor.basicRest = 0; }
     actor.aura -= cost;
     if (technique) actor.cooldowns[slot] = technique.cooldown * speedRecovery(monari[actor.id].stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
     if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(monari[actor.id].stats.speed);
@@ -207,6 +210,12 @@ export class Duel {
     const before = new Map([this.p, this.e].map(a => [a, combatPose(a)]));
     for (const a of [this.p, this.e, ...this.bench]) {
       a.cooldowns = a.cooldowns.map(t => Math.max(0, t - dt));
+      const wasExhausted = a.basicLock > 0;
+      a.basicLock = Math.max(0, a.basicLock - dt);
+      if (wasExhausted && a.basicLock === 0) a.basicCount = 0;
+      const basicActive = a.act && !a.act.technique && ["strike", "heavy"].includes(a.act.move);
+      if (!basicActive) a.basicRest += dt;
+      if (a.basicLock <= 0 && a.basicRest >= COMBAT.basicReset) a.basicCount = 0;
       a.stepLock = Math.max(0, a.stepLock - dt); a.lock = Math.max(0, a.lock - dt);
       a.staggerImmune = Math.max(0, a.staggerImmune - dt);
       a.hurt = Math.max(0, a.hurt - dt); a.flash = Math.max(0, a.flash - dt);
@@ -238,7 +247,7 @@ export class Duel {
         const x = pos.x + dir * .10, y = pos.y + COMBAT.bodyCenter;
         const travel = Math.max(.12, Math.abs(aim.x - x) / COMBAT.projectileSpeed);
         this.projectiles.push({ actor: a, side: a === this.p ? "player" : "enemy", action: act, x, y, vx: dir * COMBAT.projectileSpeed,
-          vy: (aim.y + COMBAT.bodyCenter - y) / travel, life: 1.5 });
+          vy: (aim.y + COMBAT.bodyCenter - y) / travel, radius: projectileRadiusFor(a.id, act.technique), life: 1.5 });
       } else if (act.kind === "melee" || act.kind === "area") {
         while (act.contactIndex < act.contacts.length && t >= act.contacts[act.contactIndex]) {
           act.contactIndex++; act.hit = true;
@@ -251,7 +260,7 @@ export class Duel {
     for (const shot of this.projectiles) {
       const old = { x: shot.x, y: shot.y }, target = shot.side === "player" ? this.e : this.p;
       shot.x += shot.vx * dt; shot.y += shot.vy * dt; shot.life -= dt;
-      if (projectileTouches(old, shot, before.get(target) ?? combatPose(target), combatPose(target))) {
+      if (projectileTouches(old, shot, before.get(target) ?? combatPose(target), combatPose(target), shot.radius)) {
         pending.push([shot.actor, target, shot.action.move, shot.action, 1]); shot.life = 0; shot.resolved = true;
       } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9)); }
     }
@@ -259,7 +268,14 @@ export class Duel {
     // Contacts already earned in this tick can trade, even when the first is lethal.
     for (const args of pending) this.damage(...args);
     for (const [a, act] of finished) if (a.act === act) {
-      a.act = null; a.lock = COMBAT.recovery[act.move] * speedRecovery(monari[a.id].stats.speed);
+      a.act = null;
+      const basic = !act.technique && ["strike", "heavy"].includes(act.move);
+      // Techniques have their own slot cooldown; no extra global cooldown.
+      a.lock = act.technique || basic ? 0 : COMBAT.recovery[act.move] * speedRecovery(monari[a.id].stats.speed);
+      if (basic) {
+        a.basicRest = 0;
+        if (a.basicCount >= basicLimit(a.id)) a.basicLock = COMBAT.basicRecovery * speedRecovery(monari[a.id].stats.speed);
+      }
       a.x = a.homeX;
     }
     if (this.p.hp <= 0 || this.e.hp <= 0) {
@@ -279,7 +295,7 @@ export class Duel {
       if (this.ai <= 0) {
         this.beat++;
         // Grunts and wild opponents telegraph honestly; no input reading or free moves.
-        if (this.basicChain >= 2 && this.e.aura >= 20 && this.random() < .55) {
+        if (this.p.basicCount >= 2 && this.e.aura >= 20 && this.random() < .55) {
           this.startAction(this.e, "guard"); this.ai = .35;
         } else {
           const available = monari[this.e.id].techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost);
@@ -409,7 +425,7 @@ export class Duel {
       ctx.restore();
     }
     for (const shot of this.projectiles) {
-      const x = screenX(shot.x), y = horizon - shot.y * span, r = span * COMBAT.projectileRadius;
+      const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
       drawLiveProjectile(ctx, shot, x, y, r, this.clock);
     }
     for (const hit of this.impacts) {

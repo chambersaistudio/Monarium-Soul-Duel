@@ -4,11 +4,12 @@ This revision applies to the live 2D First Rift engine in `v2/`. It supersedes t
 
 ## Actions and contact
 
-- Every action has wind-up, active contact, animation recovery, and an additional recovery lock. Inputs during an action or lock are rejected, not queued or restarted. Charging cannot skip recovery.
-- Basic attacks cost no Aura. Recovery after the animation is 0.38 seconds for basic, 0.60 for heavy, 0.62 for cast, 0.90 for Burst, 0.18 for guard, 0.22 for step, adjusted by the existing bounded Speed factor.
+- Every action has wind-up, active contact and animation recovery. Techniques become actionable immediately after their animation ends; only the used slot cools down. Inputs during an action or lock are rejected, not queued or restarted. Charging cannot skip recovery.
+- Basic attacks cost no Aura and have no added lock between the first three attacks (Droplet, Sproutodon, Umbrelette, Pangnor) or four attacks (Flarepaw, Miko, Voltkit, Pufflet). After that chain finishes, only basics recover for 0.8 seconds, adjusted by Speed. Non-basic actions remain usable. Charged basics share that limit. A 0.9-second pause from basics resets a partial chain.
+- Technique animations include their recovery; there is no additional shared lock. Burst retains 0.90 seconds, guard 0.18, and step 0.22, adjusted by Speed.
 - Combat runs at 120 fixed simulation steps per second. Rendering reads the same fighter positions. All earned contacts in a tick resolve before checking knockout; simultaneous lethal hits can trade.
 - Melee tests the forward reach at each contact. Multi-hit combinations divide one move's damage budget among contacts; missed contacts lose their share. Progression and Soul charge are awarded once per move.
-- Projectiles aim at the opponent's position on release and then travel without homing. Swept collision includes target movement. A miss never produces delayed damage at a home position. Existing clips and element-specific visual motifs remain.
+- Projectiles aim at the opponent's position on release and then travel without homing. Swept collision includes target movement. A miss never produces delayed damage at a home position. Projectile body radii are 0.045 for Seed Shot, 0.060 for Ember Shot, 0.075 for other Fire/Water casts, and 0.065 for other casts in arena units. Rendering and collision use that same radius; trails are decorative. Existing clips and element-specific visual motifs remain.
 - Area attacks telegraph a fixed ground footprint. Leaving it avoids damage. Seed Shot is a projectile; Vine Snare and Root Pulse are area attacks.
 - Confirmed spatial contact has no hidden accuracy roll or guaranteed-hit-after-two-misses override. Sync still influences strength, critical chance and disruption resistance. Technique accuracy metadata remains for the legacy engine / future systems, not this collision calculation.
 - Heavy and Burst contact can interrupt wind-up; released projectiles persist. A 1.25-second stagger immunity prevents repeated interruptions.
@@ -17,7 +18,7 @@ This revision applies to the live 2D First Rift engine in `v2/`. It supersedes t
 
 - Each fighter owns its Aura, Soul charge, cooldowns, HP and Sync; relay preserves them. Aura regenerates at 4/second outside guard, capped at 100.
 - Guard costs 8 Aura to enter, drains 14/second and has a two-second hold limit before release. Contact drains additional Aura proportional to incoming damage. Insufficient Aura breaks guard and causes 0.65 seconds of recovery. Ordinary guard takes 35% chip before ability adjustments; the first 0.16 seconds takes 10% chip. Perfect guard rewards cannot be farmed once per contact of a combo.
-- Aura Step costs 12 Aura and has a 1.65-second Speed-adjusted cooldown. Evasion is active only from 0.10 to 0.33 seconds of its 0.57-second animation. Startup and landing are vulnerable.
+- Aura Step costs no Aura and has a 1.65-second Speed-adjusted cooldown. Evasion is active only from 0.10 to 0.33 seconds of its 0.57-second animation. Startup and landing are vulnerable.
 - Opponents use the same action admission, resource, level, cooldown and recovery checks. They telegraph moves and can guard repeated basic pressure. Soul Burst requires 100 charge on either side.
 - The HUD shows recovery, step cooldown, both fighters' Aura and actual incoming technique names. The Field Guide explains these rules.
 

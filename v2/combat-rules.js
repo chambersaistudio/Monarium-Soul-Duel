@@ -5,8 +5,9 @@ import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts"
 export const COMBAT = Object.freeze({
   tick: 1 / 120, bodyX: .072, bodyY: .155, bodyCenter: .19,
   meleeReach: .145, projectileRadius: .025, projectileSpeed: .85,
-  recovery: { strike: .38, heavy: .60, cast: .62, signature: .9, guard: .18, step: .22 },
-  stepCost: 12, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
+  recovery: { strike: 0, heavy: 0, cast: 0, signature: .9, guard: .18, step: .22 },
+  basicReset: .9, basicRecovery: .8,
+  stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
   guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
 });
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -71,4 +72,15 @@ export function projectileTouches(previous, next, oldTarget, target, radius = CO
   const dx = bx - ax, dy = by - ay;
   const u = clamp(-(ax * dx + ay * dy) / (dx * dx + dy * dy || 1), 0, 1);
   return (ax + dx * u) ** 2 + (ay + dy * u) ** 2 <= 1;
+}
+
+// Fast martial fighters sustain four basics; heavier fighters sustain three.
+// This limits continuous pressure, independently of technique/defense readiness.
+export function basicLimit(id) {
+  return ["flarepaw", "miko", "voltkit", "pufflet"].includes(id) ? 4 : 3;
+}
+export function projectileRadiusFor(id, technique) {
+  if (technique?.id === "seed-shot") return .045;
+  if (technique?.name === "Ember Shot") return .06;
+  return id === "droplet" || id === "flarepaw" ? .075 : .065;
 }
