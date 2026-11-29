@@ -4,6 +4,14 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/admin/frames",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/frames/",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },

@@ -1,3 +1,5 @@
+import {getFramePlan} from "./frame-settings.js";
+import {timelineFrame} from "./frame-policy.js";
 import { outlineCel, outlineWidthFor } from "./cel-outline.js";
 import { unzipSync } from "fflate";
 import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
@@ -26,6 +28,7 @@ function decode(url) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.decoding = "async";
+    image.crossOrigin="anonymous";
     image.onload = () => resolve(image);
     image.onerror = () => reject(new Error("Unable to load character art"));
     image.src = url;
@@ -44,8 +47,8 @@ async function loadImage(bytes, fallback) {
   return decode(fallback);
 }
 function animation(root, clip, group, count, first) {
-  const radius=outlineWidthFor(root);
-  const key = root + "/" + clip + "/stroke-" + radius;
+  const radius=outlineWidthFor(root),plan=getFramePlan(root,clip);
+  const key = root + "/" + clip + "/stroke-" + radius + "/frames-"+(plan?.version||"original");
   let state = clips.get(key);
   if (state && !(state.failed && performance.now() > state.retryAfter)) {
     clips.delete(key);
@@ -59,12 +62,15 @@ function animation(root, clip, group, count, first) {
     .then(async (entries) => {
       if (clips.get(key) !== state) return;
       await Promise.all(
-        Array.from({ length: count }, async (_, i) => {
-          const file = clip + "/" + celNumber(i + first) + ".webp";
-          const image = await loadImage(
+        Array.from({ length: plan?.kept.length||count }, async (_, i) => {
+          const sourceFrame=plan?plan.kept[i]:i+first;
+          const file = clip + "/" + celNumber(sourceFrame) + ".webp";
+          const original=()=>loadImage(
             entries?.[file],
             "/v2/assets/hd/" + root + "/" + file,
           );
+          const replacement=plan?.sources[sourceFrame];
+          const image=replacement?await decode(replacement).catch(original):await original();
           state.images[i] = outlineCel(image, radius);
         }),
       );
@@ -85,7 +91,7 @@ function creatureClip(id, clip) {
 }
 export function creature(id, clip = "idle", frame = 0) {
   const { images } = creatureClip(id, clip);
-  return images[frame % 8] || images[0] || null;
+  return images[timelineFrame(frame,images.length)] || images[0] || null;
 }
 export function warmCreature(id) {
   return creatureClip(id, "idle").ready;

@@ -1,3 +1,4 @@
+import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
 import {equipTechnique} from "./loadouts.js";
@@ -32,7 +33,7 @@ import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 
-const appearanceReady=loadPublishedAppearance();
+const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames()]);
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
 let codexState={search:"",filter:"all"};
@@ -211,7 +212,7 @@ function title() {
     button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.4</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.5</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
