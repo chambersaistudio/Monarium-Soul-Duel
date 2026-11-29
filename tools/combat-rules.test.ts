@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test, { before } from 'node:test';
 Object.assign(globalThis, { Image: class {}, Audio: class { play() { return Promise.resolve(); } pause() {} }, document: { addEventListener() {} } });
-let Duel: any, COMBAT: any, basicLimit: any, combatPose: any, projectileTouches: any, meleeTouches: any, evading: any, elementMatchup: any, attackElement: any, monari: any;
+let Duel: any, COMBAT: any, basicLimit: any, armorActive: any, moveProfile: any, approachSpeed: any, combatPose: any, projectileTouches: any, meleeTouches: any, evading: any, elementMatchup: any, attackElement: any, monari: any;
 before(async () => {
   ({Duel} = await import('../v2/duel.js'));
-  ({COMBAT, basicLimit, combatPose, projectileTouches, meleeTouches, evading, elementMatchup, attackElement} = await import('../v2/combat-rules.js'));
+  ({COMBAT, basicLimit, armorActive, moveProfile, approachSpeed, combatPose, projectileTouches, meleeTouches, evading, elementMatchup, attackElement} = await import('../v2/combat-rules.js'));
   ({monari} = await import('../v2/data.js'));
 });
 const events = { hint() {}, finish() {} };
@@ -72,7 +72,7 @@ test('projectiles use swept contact, including a target moving into their path',
 test('melee hit regions follow visible lunges and cannot strike through a passed opponent', () => {
   const d = duel(); d.attack(d.p, 'strike');
   assert.equal(meleeTouches(d.p, d.e, d.p.act), false);
-  d.p.act.t = d.p.act.duration * d.p.act.contact;
+  while (d.p.act?.contactIndex === 0) d.update(1 / 120);
   assert.equal(meleeTouches(d.p, d.e, d.p.act), true);
   d.e.x = .1;
   assert.equal(meleeTouches(d.p, d.e, d.p.act), false);
@@ -192,4 +192,87 @@ test('a basic-only recovery never locks out zero-Aura evasion', () => {
   for (let n = 0; n < 3; n++) { d.move('strike'); while (d.p.act) d.update(1 / 120); }
   assert.ok(d.p.basicLock > 0); d.aura = 0;
   assert.equal(d.move('strike'), false); assert.equal(d.move('step'), true);
+});
+
+function finishAction(d: any, side = 'p') {
+  let ticks = 0;
+  while (d[side].act && ticks++ < 1200) d.update(1 / 120);
+  assert.ok(ticks < 1200, 'approach must finish, never chase forever');
+  return ticks / 120;
+}
+
+test('Speed changes real approach time while head starts and bounded startup still matter', () => {
+  assert.ok(approachSpeed(67) > approachSpeed(28));
+  const old = monari.miko.stats.speed;
+  try {
+    const times = [28, 67].map(speed => {
+      monari.miko.stats.speed = speed;
+      const d = duel('miko', 'pangnor'); d.e.hp = 10000; d.move('strike');
+      let n = 0; while (d.p.act && !d.p.act.landed && n++ < 400) d.update(1 / 120);
+      assert.ok(d.p.act?.landed); return n;
+    });
+    assert.ok(times[1] < times[0] - 8, `fast ${times[1]}, slow ${times[0]}`);
+  } finally { monari.miko.stats.speed = old; }
+  const early = duel('pangnor', 'miko'); early.e.hp = 10000; early.p.hp = 10000;
+  early.move('strike'); advance(early, .6); early.startAction(early.e, 'strike'); advance(early, 1.5);
+  assert.ok(early.e.hp < 10000, 'early slow attack can connect before a late fast attack');
+});
+
+test('mid-range lash misses distant targets but intercepts an incoming melee approach', () => {
+  const miss = duel('sproutodon', 'miko'); miss.move('tech0'); finishAction(miss);
+  assert.equal(miss.e.hp, miss.e.max);
+  const intercept = duel('sproutodon', 'pangnor');
+  intercept.startAction(intercept.e, 'strike'); advance(intercept, .22);
+  intercept.move('tech0'); advance(intercept, .9);
+  assert.ok(intercept.e.hp < intercept.e.max, 'lash intercepts approaching body');
+  assert.equal(intercept.p.hp, intercept.p.max, 'intercept interrupts the incoming light attack');
+});
+
+test('light contact interrupts light wind-up symmetrically; same-tick contacts trade', () => {
+  for (const side of ['p', 'e']) {
+    const d = duel('miko', 'miko'); const attacker = d[side], target = side === 'p' ? d.e : d.p;
+    d.attack(attacker, 'strike'); d.attack(target, 'strike');
+    d.damage(attacker, target, 'strike');
+    assert.equal(target.act, null); assert.ok(target.lock > 0);
+  }
+  const trade = duel('miko', 'miko'); trade.startAction(trade.p, 'strike'); trade.startAction(trade.e, 'strike');
+  advance(trade, 2); assert.ok(trade.p.hp < trade.p.max); assert.ok(trade.e.hp < trade.e.max);
+});
+
+test('armor is move-specific and timed: light deals damage, heavy breaks it, startup remains interruptible', () => {
+  const protectedDuel = duel('flarepaw', 'pangnor');
+  protectedDuel.attack(protectedDuel.p, 'strike'); protectedDuel.attack(protectedDuel.e, 'heavy');
+  protectedDuel.e.act.t = protectedDuel.e.act.duration * .3;
+  const heavy = protectedDuel.e.act;
+  assert.ok(armorActive(heavy)); protectedDuel.damage(protectedDuel.p, protectedDuel.e, 'strike');
+  assert.ok(protectedDuel.e.hp < protectedDuel.e.max); assert.equal(protectedDuel.e.act, heavy);
+  assert.ok(protectedDuel.pop.some((p: any) => p.text.includes('ARMORED')));
+  const breaker = duel('flarepaw', 'pangnor'); breaker.attack(breaker.p, 'heavy'); breaker.attack(breaker.e, 'heavy');
+  breaker.e.act.t = breaker.e.act.duration * .3; breaker.damage(breaker.p, breaker.e, 'heavy');
+  assert.equal(breaker.e.act, null); assert.ok(breaker.pop.some((p: any) => p.text.includes('ARMOR BREAK')));
+  const startup = duel('flarepaw', 'pangnor'); startup.attack(startup.p, 'strike'); startup.attack(startup.e, 'heavy');
+  assert.equal(armorActive(startup.e.act), false); startup.damage(startup.p, startup.e, 'strike'); assert.equal(startup.e.act, null);
+  assert.equal(moveProfile('pangnor', 'strike').armor, 0, 'bulk alone does not armor every move');
+  assert.equal(moveProfile('flarepaw', 'heavy').armor, 0, 'heavy alone does not imply armor');
+});
+
+test('projectiles can interrupt approach; released shots survive caster interruption', () => {
+  const d = duel('flarepaw', 'pangnor');
+  d.move('tech1'); advance(d, .46); assert.ok(d.projectiles.length);
+  const shot = d.projectiles[0];
+  d.attack(d.e, 'strike'); d.damage(d.e, d.p, 'strike');
+  assert.ok(d.projectiles.includes(shot)); advance(d, 1);
+  assert.ok(d.e.hp < d.e.max, 'travelling shot hits the approaching opponent');
+});
+
+test('opposing approaches never cross through one another and are frame-rate independent', () => {
+  const results = [30, 60, 120].map(fps => {
+    const d = duel('flarepaw', 'pangnor'); d.startAction(d.p, 'strike'); d.startAction(d.e, 'heavy');
+    for (let n = 0; n < fps * 3; n++) {
+      d.update(1 / fps);
+      assert.ok(combatPose(d.p).x <= combatPose(d.e).x + .001, 'no cross-through');
+    }
+    return [d.p.hp, d.e.hp, d.p.contribution, d.e.contribution];
+  });
+  assert.deepEqual(results[0], results[1]); assert.deepEqual(results[1], results[2]);
 });

@@ -41,11 +41,12 @@ export function combatPose(actor) {
   if (a) {
     const t = clamp(a.t / a.duration, 0, 1);
     if (a.kind === "melee") {
-      const reach = a.aimX - a.dir * .19;
-      const end = a.contacts?.at(-1) ?? a.contact;
-      const travel = t <= a.contact ? ease(t / a.contact) : 1 - ease((t - end - .08) / (1 - end - .08));
-      x = a.originX + (reach - a.originX) * travel;
-      y = Math.sin(Math.PI * t) * (a.move === "heavy" ? .052 : .014);
+      if (Number.isFinite(a.positionX)) {
+        const end = a.contacts?.at(-1) ?? a.contact;
+        const back = ease((t - end - .08) / Math.max(.08, 1 - end - .08));
+        x = a.positionX + (actor.homeX - a.positionX) * back;
+      } else x = a.originX;
+      y = a.phase === "approach" ? 0 : Math.sin(Math.PI * t) * (a.move === "heavy" ? .052 : .014);
     } else if (a.move === "step") {
       x = a.originX - a.dir * .15 * Math.sin(Math.PI * t);
       y = .055 * Math.sin(Math.PI * t);
@@ -56,7 +57,7 @@ export function combatPose(actor) {
 export function meleeTouches(actor, target, action) {
   const p = combatPose(actor), q = combatPose(target);
   const forward = (q.x - p.x) * action.dir;
-  return forward >= -.025 && forward <= COMBAT.meleeReach + COMBAT.bodyX && Math.abs(p.y - q.y) < .17;
+  return forward >= -.025 && forward <= (action.profile?.reach ?? COMBAT.meleeReach) + COMBAT.bodyX + .003 && Math.abs(p.y - q.y) < .17;
 }
 export function areaTouches(target, action) {
   const p = combatPose(target);
@@ -83,4 +84,30 @@ export function projectileRadiusFor(id, technique) {
   if (technique?.id === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;
   return id === "droplet" || id === "flarepaw" ? .075 : .065;
+}
+
+// Move properties are explicit. Body size/Defense never grants automatic armor.
+export function moveProfile(id, move, technique) {
+  const key = technique?.id;
+  const heavy = move === "heavy" || move === "signature" || key === "flame-vortex";
+  const profile = { weight: heavy ? "Heavy" : "Light", impact: heavy ? 2 : 1,
+    range: "Close", reach: .145, travel: .55, armor: 0, armorStart: .14, armorEnd: .68 };
+  if (move === "cast") Object.assign(profile, { range: "Long", travel: 0 });
+  if (key === "vine-lash") Object.assign(profile, { range: "Mid", reach: .32, travel: 0 });
+  if (["vine-snare", "root-pulse"].includes(key) ||
+      ((id === "pangnor" || (id === "sproutodon" && !technique)) && ["cast", "signature"].includes(move))) profile.range = "Area";
+  if ((id === "pangnor" && move === "heavy") || key === "breaker-ram" ||
+      (id === "droplet" && move === "signature")) profile.armor = 2;
+  return profile;
+}
+export function approachSpeed(speed) { return clamp(.90 + (speed - 44) * .01, .65, 1.15); }
+export function armorActive(action) {
+  if (!action?.profile?.armor) return false;
+  const t = action.t / action.duration;
+  return t >= action.profile.armorStart && t <= action.profile.armorEnd;
+}
+export function canInterrupt(target, incoming) {
+  const a = target.act;
+  if (!a || a.kind === "defense" || a.released || a.contactIndex > 0 || target.staggerImmune > 0) return false;
+  return !armorActive(a) || (incoming.profile?.impact ?? 1) >= a.profile.armor;
 }

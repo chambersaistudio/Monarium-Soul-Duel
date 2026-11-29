@@ -4,9 +4,10 @@ import { monari } from "./data.js";
 import { creature, person, tone, signatureSound } from "./media.js";
 import { drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
-import { COMBAT, basicLimit, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
+import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
+const actFrame = (a, t) => a.phase === "approach" ? 1 : Math.min(7, Math.floor(t * 8));
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record) {
@@ -101,12 +102,13 @@ export class Duel {
     const contacts = combo.length > 1 ? combo : [IMPACT_TIME[move] ?? .5];
     actor.act = { move, technique, t: 0, duration, hit: false, contactIndex: 0,
       originX: origin.x, aimX: aim.x, dir: actor.homeX < opponent.homeX ? 1 : -1,
-      contact: contacts[0], contacts, landed: false, released: false };
+      contact: contacts[0], contacts, landed: false, released: false,
+      profile: moveProfile(actor.id, move, technique), phase: "startup", positionX: origin.x, travelled: 0, approachTime: 0 };
     actor.act.kind = Object.hasOwn(INDEX, move) ? attackKind(actor, actor.act) : "defense";
     actor.act.element = attackElement(monari[actor.id], actor.act);
     actor.returning = null;
     if (Object.hasOwn(INDEX, move)) {
-      this.label = technique?.name ?? monari[actor.id].moves[INDEX[move]];
+      this.label = (technique?.name ?? monari[actor.id].moves[INDEX[move]]) + " · " + actor.act.profile.weight + " / " + actor.act.profile.range;
       this.labelLeft = duration;
     }
   }
@@ -133,6 +135,8 @@ export class Duel {
       }
       return false;
     }
+    const interruptible = canInterrupt(target, action);
+    const armored = armorActive(target.act);
     const mine = actor === this.p;
     let blocked = target.act?.move === "guard";
     const perfect = blocked && target.act.t <= COMBAT.perfectGuard;
@@ -174,16 +178,18 @@ export class Duel {
     action.landed = true;
     target.hp = Math.max(0, target.hp - value); target.hurt = blocked ? 0 : .25; target.flash = .12;
     const pos = combatPose(target);
-    const text = guardBreak ? "GUARD BREAK" : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : critical ? "CRITICAL" : "";
+    const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : "ARMORED") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : critical ? "CRITICAL" : "";
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + value, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
     this.impacts.push({ x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
-    // Heavy contact can interrupt wind-up, but cannot repeatedly stun-lock or
-    // cancel a projectile that has already left the caster.
-    if (!blocked && !guardBreak && target.staggerImmune <= 0 && ["heavy", "signature"].includes(move) &&
-        target.act && !target.act.released && target.act.t / target.act.duration < target.act.contact) this.interrupt(target, .4);
+    // First clean contact interrupts startup. Armor protects only its declared
+    // window; earned contacts this tick still resolve as trades.
+    if (!blocked && !guardBreak && interruptible) {
+      this.interrupt(target, action.profile?.impact >= 2 ? .36 : .22);
+      this.pop.push({ x: pos.x, text: "INTERRUPTED", life: .55, color: "#e4eafa" });
+    }
     tone(blocked ? 270 : 150, blocked ? 170 : 48, .15, "triangle", .08);
     return true;
   }
@@ -228,12 +234,35 @@ export class Duel {
     for (const a of [this.p, this.e]) {
       if (!a.act) continue;
       const act = a.act;
-      act.t += dt;
+      const speed = monari[a.id].stats.speed;
+      if (act.kind === "melee" && act.phase === "startup" && act.t / act.duration >= .18) act.phase = "approach";
+      if (act.kind === "melee" && act.phase === "approach") {
+        const opponent = a === this.p ? this.e : this.p;
+        const target = before.get(opponent), desiredGap = act.profile.reach + COMBAT.bodyX - .008;
+        const gap = (target.x - act.positionX) * act.dir;
+        const remaining = Math.max(0, act.profile.travel - act.travelled);
+        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, approachSpeed(speed) * dt);
+        act.positionX += act.dir * travel; act.travelled += travel; act.approachTime += dt;
+        if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1) act.phase = "attack";
+      } else {
+        // Speed gives bounded startup advantage. Contact/recovery cels retain
+        // their authored cadence; move startup still matters independently.
+        act.t += dt * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1);
+      }
       if (act.move === "guard") {
         act.heldTime = (act.heldTime ?? 0) + dt;
         a.aura = Math.max(0, a.aura - COMBAT.guardDrain * dt);
         if (a.aura <= 0) { this.interrupt(a, .65); continue; }
         if (a === this.p && this.guardHeld && act.heldTime < COMBAT.guardLimit) act.t = Math.min(act.t, act.duration * .75);
+      }
+    }
+    const pPos = combatPose(this.p), ePos = combatPose(this.e);
+    if (pPos.x > ePos.x - .15) {
+      const middle = (pPos.x + ePos.x) / 2;
+      for (const [actor, x] of [[this.p, middle - .075], [this.e, middle + .075]]) {
+        if (actor.act?.kind === "melee" && actor.act.phase === "approach") {
+          actor.act.positionX = x; actor.act.phase = "attack";
+        }
       }
     }
     for (const [a, b] of [[this.p, this.e], [this.e, this.p]]) {
@@ -247,7 +276,7 @@ export class Duel {
         const x = pos.x + dir * .10, y = pos.y + COMBAT.bodyCenter;
         const travel = Math.max(.12, Math.abs(aim.x - x) / COMBAT.projectileSpeed);
         this.projectiles.push({ actor: a, side: a === this.p ? "player" : "enemy", action: act, x, y, vx: dir * COMBAT.projectileSpeed,
-          vy: (aim.y + COMBAT.bodyCenter - y) / travel, radius: projectileRadiusFor(a.id, act.technique), life: 1.5 });
+          vy: (aim.y + COMBAT.bodyCenter - y) / travel, radius: projectileRadiusFor(a.id, act.technique), distance: 0, maxDistance: .78, life: 1.5 });
       } else if (act.kind === "melee" || act.kind === "area") {
         while (act.contactIndex < act.contacts.length && t >= act.contacts[act.contactIndex]) {
           act.contactIndex++; act.hit = true;
@@ -259,10 +288,13 @@ export class Duel {
     }
     for (const shot of this.projectiles) {
       const old = { x: shot.x, y: shot.y }, target = shot.side === "player" ? this.e : this.p;
-      shot.x += shot.vx * dt; shot.y += shot.vy * dt; shot.life -= dt;
+      const speed = Math.hypot(shot.vx, shot.vy);
+      const flightTime = Math.min(dt, Math.max(0, shot.maxDistance - shot.distance) / speed);
+      shot.x += shot.vx * flightTime; shot.y += shot.vy * flightTime; shot.life -= dt;
+      shot.distance += speed * flightTime;
       if (projectileTouches(old, shot, before.get(target) ?? combatPose(target), combatPose(target), shot.radius)) {
         pending.push([shot.actor, target, shot.action.move, shot.action, 1]); shot.life = 0; shot.resolved = true;
-      } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9)); }
+      } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0 || shot.distance >= shot.maxDistance) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9)); }
     }
     this.projectiles = this.projectiles.filter(s => s.life > 0);
     // Contacts already earned in this tick can trade, even when the first is lethal.
@@ -298,7 +330,8 @@ export class Duel {
         if (this.p.basicCount >= 2 && this.e.aura >= 20 && this.random() < .55) {
           this.startAction(this.e, "guard"); this.ai = .35;
         } else {
-          const available = monari[this.e.id].techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost);
+          const available = monari[this.e.id].techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost &&
+            (moveProfile(this.e.id, t.clip, t).range !== "Mid" || Math.abs(combatPose(this.p).x - combatPose(this.e).x) <= moveProfile(this.e.id, t.clip, t).reach + COMBAT.bodyX));
           this.tell = this.e.burst >= 100 ? "signature" : this.beat % 3 !== 1 && available.length ? "tech" + available[this.beat % available.length].i : this.beat % 2 ? "strike" : "heavy";
           this.tellLeft = this.kind === "wild" ? .8 : .55;
         }
@@ -353,8 +386,8 @@ export class Duel {
       const a = actor.act, t = a ? clamp(a.t / a.duration, 0, 1) : 0;
       if (a) {
         clip = a.move === "step" ? "guard" : a.move;
-        f = Math.min(7, Math.floor(t * 8));
-        if (actor.id === "flarepaw" && a.kind === "melee" && a.contacts.length > 1) {
+        f = actFrame(a, t);
+        if (actor.id === "flarepaw" && a.kind === "melee" && a.phase !== "approach" && a.contacts.length > 1) {
           clip = "strike"; f = palmFrame(t, a.contacts);
         }
         if (actor.id === "flarepaw" && a.move === "cast" && t >= .3 && t < .78) f = 4;
@@ -379,6 +412,10 @@ export class Duel {
         ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
         drawCel(ctx, img, MONARI_FRAME, x, y, size, dir);
         ctx.restore();
+      }
+      if (armorActive(a)) {
+        ctx.save(); ctx.strokeStyle = "#ffe5a0"; ctx.lineWidth = 2; ctx.globalAlpha = .7;
+        ctx.beginPath(); ctx.ellipse(x, y - span * .19, span * .105, span * .17, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
       if (this.charging && actor === this.p) {
         ctx.strokeStyle = this.charge > 0.43 ? "#ffe59a" : "#cfe8ef";
@@ -418,8 +455,8 @@ export class Duel {
           const delta = t - contact;
           if (delta < -.07 || delta > .12) continue;
           ctx.globalAlpha = Math.max(0, 1 - Math.abs(delta) / .12);
-          ctx.beginPath(); ctx.ellipse(x + a.dir * span * .105, y - span * .19,
-            span * .045, span * .085, a.dir * -.5, -1.5, 1.5); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(x + a.dir * span * a.profile.reach * .7, y - span * .19,
+            span * a.profile.reach * .4, span * .085, a.dir * -.5, -1.5, 1.5); ctx.stroke();
         }
       }
       ctx.restore();

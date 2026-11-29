@@ -12,7 +12,7 @@ This revision applies to the live 2D First Rift engine in `v2/`. It supersedes t
 - Projectiles aim at the opponent's position on release and then travel without homing. Swept collision includes target movement. A miss never produces delayed damage at a home position. Projectile body radii are 0.045 for Seed Shot, 0.060 for Ember Shot, 0.075 for other Fire/Water casts, and 0.065 for other casts in arena units. Rendering and collision use that same radius; trails are decorative. Existing clips and element-specific visual motifs remain.
 - Area attacks telegraph a fixed ground footprint. Leaving it avoids damage. Seed Shot is a projectile; Vine Snare and Root Pulse are area attacks.
 - Confirmed spatial contact has no hidden accuracy roll or guaranteed-hit-after-two-misses override. Sync still influences strength, critical chance and disruption resistance. Technique accuracy metadata remains for the legacy engine / future systems, not this collision calculation.
-- Heavy and Burst contact can interrupt wind-up; released projectiles persist. A 1.25-second stagger immunity prevents repeated interruptions.
+- Any clean light or heavy hit can interrupt unprotected wind-up; released projectiles persist. Armor on selected moves prevents light-hit interruption during its active window; heavy impact breaks it. A 1.25-second stagger immunity prevents repeated interruptions.
 
 ## Defense and resources
 
@@ -31,6 +31,15 @@ The shared `src/config/elementEffectivenessConfig.ts` chart remains authoritativ
 Every decoded transparent Monari animation gets a three-source-pixel near-black outline. Only opaque body pixels seed the outline, leaving translucent aura and shadows soft. The stroke is cached with each clip, covers starters and all five additions, and preserves the shared canvas, scale and foot anchor. Bonder art is unchanged. New transparent Monari clips use the same renderer automatically.
 
 ## Verification and remaining beta work
+
+## Speed, range and timed armor revision
+
+- Approach speed is `clamp(0.90 + (Speed - 44) * 0.01, 0.65, 1.15)` arena units/second. Startup advances with the existing bounded Speed factor; active contacts and recovery cels retain their authored cadence. Close attacks spend real time approaching rather than reaching a home anchor on a fixed timer. Both fighters sample the previous tick's positions; approach bodies cannot pass through each other.
+- Close moves can travel up to 0.55 arena units, then strike within 0.145 reach plus the target body radius. Approaches stop when in reach and expire after 1.1 seconds rather than chasing forever. Attack/recovery is committed after the approach, so the opponent can evade or punish it.
+- Vine Lash is Mid range: 0.32 reach, no approach. It misses a distant stationary opponent but can intercept one entering its reach. AI selects it only when in range. Other equipped casts are Long range or Area, shown in the Field Guide and action label. Long projectiles expire after 0.78 travelled arena units; no invisible hits beyond their travel.
+- Light impact is 1; Heavy impact is 2. Heavy classification does not automatically grant armor. Pangnor's heavy bash, Droplet's Breaker Ram and Water Wheel Smash have armor strength 2 between 14% and 68% of the move animation, including approach. Startup before 14% and recovery after 68% have no armor. A gold outline shows the armor window.
+- Light hits still deal full damage against armor (subject to normal stats and elements). They cannot interrupt it. Heavy impact can break strength-2 armor and interrupt an unspent attack; equal-time earned contacts trade. No additional random clash roll, size-based victory or damage immunity is added. The existing 1.25-second stagger immunity prevents repeated interruption loops.
+- Field Guide lists each equipped move's weight, range and timed armor. Speed stats, damage stats, Aura numbers, independent cooldowns, free Step and basic-chain limits remain visible and in force.
 
 Run `node --import tsx --test tools/combat-rules.test.ts tools/first-rift.test.ts tools/progression-codex.test.ts` and `VITE_ENABLE_ADMIN=true npm run build`. Regression coverage includes moving-target misses, swept projectile contact, recovery abuse, timed defense, dual elements, AI resource checks, relay projectiles, combo budgets and 30/60/120 FPS equivalence.
 

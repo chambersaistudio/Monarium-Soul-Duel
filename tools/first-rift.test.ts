@@ -222,9 +222,11 @@ test("an incoming telegraph can be guarded, a borrowed partner retains its own H
   d.cancelCharge();
   d.release();
   assert.equal(d.p.act, null);
+  d.started = true;
+  while (!d.tell) d.update(1 / 120);
   d.move("guard");
   d.guardHeld = true;
-  for (let i = 0; i < 130; i++) d.update(1 / 60);
+  for (let i = 0; i < 300 && d.p.hp === d.p.max; i++) d.update(1 / 120);
   assert.ok(d.p.hp < d.p.max && d.p.hp >= d.p.max - 8);
   assert.ok(d.sync > 38);
   d.guardHeld = false;
@@ -365,7 +367,8 @@ test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst s
       assert.equal(d.p.act.technique.name, t.name);
       assert.equal(d.move("tech" + slot), false);
       for (let i = 0; i < 100; i++) d.update(1 / 60);
-      assert.ok(d.e.hp < d.e.max);
+      if (t.id === "vine-lash") assert.equal(d.e.hp, d.e.max, "mid-range lashes cannot hit across the arena");
+      else assert.ok(d.e.hp < d.e.max, `${id}/${slot}`);
       assert.equal(d.move("tech" + slot), false, "cooldown survives the animation");
       assert.equal(d.move("signature"), false);
       for (let i = 0; i < 180 && !d.ready(d.p); i++) d.update(1 / 60);
