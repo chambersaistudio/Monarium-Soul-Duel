@@ -53,3 +53,11 @@ Original individual cels remain intact. Six new transparent keys live under `too
 Every agent must follow root `AGENTS.md` and report progress, features, fixes, milestones, verification, deployments and blockers to Slack **#monarium-game** (`C0CMEQRLUJX`). Never post credentials or preview share tokens. Catch-up posted Nov 29: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1795972029378829
 
 The local generated-art stamp speeds repeat builds. If editing the legacy source cels themselves, remove `v2/assets/hd/.techniques-version` before regenerating; clean checkouts always regenerate.
+
+## v2.7.1 connection correction
+
+The OpenAI settings disclosure and password input now remain mounted while the frame UI refreshes. Save/check/test status is shown inside that disclosure, independently of an earlier generation error. Failed saves retain the typed key in the current page; it is cleared only after the server confirms the key was saved. Leading/trailing paste whitespace is trimmed. Duplicate submissions are disabled during requests.
+
+An expired Monarium session now shows an inline admin reconnection form and synchronizes the editor's publishing lock state. Reconnecting preserves the entered OpenAI key. **Check saved status** reads the encrypted server setting; **Test connection** performs an authenticated model lookup with the entered key, or the saved key if the field is empty. Testing does not save an entered key or generate an image. Model-read access, image-write permission and billing are separate; a passed model check does not guarantee a later paid edit.
+
+Regression tests cover delayed save confirmation, expired admin recovery, provider rejection, missing persistence, key normalization, auth-before-body-parsing and no image generation during a connection test. `tools/qa/ai-connection.html` is a local Vite fixture for successful and failed mobile UI paths using simulated responses only.

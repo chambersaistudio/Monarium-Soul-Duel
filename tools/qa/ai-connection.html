@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monarium connection regression fixture</title><style>body{margin:0;background:#102123;color:#eff5ec;font:16px system-ui}main{max-width:760px;margin:auto;padding:20px}select,button,input{font:inherit}#parent-message{color:#b5c8bd}</style><main><h1>Connection UI regression fixture</h1><p>Local QA only. All connection responses below are simulated; no request goes to OpenAI.</p><label>Response mode<select id="response-mode"><option value="success">Successful save</option><option value="expired">Expired admin session</option><option value="rejected">OpenAI rejects key</option><option value="missing">No saved key</option></select></label><p id="parent-message">A previous frame error must not obscure connection results.</p><section id="fixture" class="ai-frame-workshop"></section><button id="parent-refresh">Simulate parent refresh</button><p id="refresh-count">0 parent refreshes</p></main><script type="module">
+import '/v2/admin/style.css';import '/v2/admin/frames.css';
+import {createAiConnection} from '/v2/admin/ai-connection.js';
+let authorized=true,saved=false,refreshes=0;
+const host=document.querySelector('#fixture'),mode=()=>document.querySelector('#response-mode').value;
+const ui=createAiConnection({hasAdmin:()=>authorized,connect:async()=>{authorized=true;},onSaved:()=>{document.querySelector('#parent-message').textContent='The frame connection error was cleared after saving.';ui.mount(host);},request:async(path,options)=>{
+ await new Promise(r=>setTimeout(r,500));
+ if(mode()==='expired'){authorized=false;const e=Error('Unauthorized');e.status=401;throw e;}
+ if(path.endsWith('/test')){if(mode()==='rejected')throw Error('OpenAI rejected this API key.');return {configured:saved,verified:true,model:'image-test-model',message:'Connection verified. No image was generated.'};}
+ if(options?.method==='PUT')saved=true;
+ return {configured:mode()==='missing'?false:saved,model:'image-test-model',managedByEnvironment:false};
+}});
+ui.mount(host);document.querySelector('#parent-refresh').onclick=()=>{refreshes++;host.replaceChildren();ui.mount(host);document.querySelector('#refresh-count').textContent=refreshes+' parent refreshes';};
+</script></html>
