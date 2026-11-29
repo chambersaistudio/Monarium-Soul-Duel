@@ -59,3 +59,10 @@ export function fieldObjective(save){
 export function writeCampaign(storage,save){const text=JSON.stringify(save),previous=storage.getItem(SAVE_KEY);if(previous)storage.setItem(SAVE_KEY+':backup',previous);storage.setItem(SAVE_KEY,text);return true;}
 export function readCampaign(storage){for(const key of [SAVE_KEY,SAVE_KEY+':backup']){try{const saved=migrateCampaign(JSON.parse(storage.getItem(key)));if(saved)return saved;}catch{}}return null;}
 export function decodeCampaign(text){let saved;try{saved=JSON.parse(text);}catch{throw Error('This file is not a valid Monarium save.');}const next=migrateCampaign(saved);if(!next||!next.starter)throw Error('Choose a First Rift save with an existing partner.');return next;}
+
+// An idle title/practice window must not flush its stale snapshot over another
+// window's newer team or loadout when pagehide/visibilitychange fires.
+export function createCampaignWriter(storage,initial){
+ let snapshot=JSON.stringify(initial);
+ return save=>{const next=JSON.stringify(save);if(next===snapshot)return false;writeCampaign(storage,save);snapshot=next;return true;};
+}

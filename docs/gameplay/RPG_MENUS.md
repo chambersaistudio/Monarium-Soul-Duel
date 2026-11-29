@@ -12,7 +12,7 @@ Summary shows current/max HP, level and level XP, Bond and Bond XP, six combat s
 
 ## Techniques
 
-Each owned partner has a saved four-slot loadout under campaign `loadouts`, keyed by stable species ID. Older saves receive their original four techniques. Choose Summary → Techniques → Change to equip a learned, compatible technique. Choosing a technique already equipped exchanges slots instead of duplicating its cooldown. Locked techniques remain visibly level gated; combat also enforces the requirement.
+Each owned partner has a saved four-slot loadout under campaign `loadouts`, keyed by stable species ID. Older saves receive their original four techniques. Unchanged title/practice windows skip background save writes so they cannot overwrite a newer lead or loadout when closing. Choose Summary → Techniques → Change to equip a learned, compatible technique. Choosing a technique already equipped exchanges slots instead of duplicating its cooldown. Locked techniques remain visibly level gated; combat also enforces the requirement.
 
 The compatible shared catalog supplies move records. The runtime registry includes supported Neutral body/paw attacks, Gloom Pulse, Gale Shear, Spark Knuckle and Prism Bolt, alongside each species' original four techniques. Anatomy and element compatibility apply. Uvee does not receive the paw-combination presentation. Unproduced signature/energy-blade choreography remains a documented record rather than an equip option. No new blade or tentacle animation is represented as completed.
 

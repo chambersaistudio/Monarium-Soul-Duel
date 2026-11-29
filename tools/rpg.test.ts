@@ -3,7 +3,7 @@ import test,{before} from 'node:test';
 import {mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {createCampaign,selectStarter,joinPartner,migrateCampaign,writeCampaign,readCampaign,applyBattleResult} from '../v2/campaign.js';
+import {createCampaign,selectStarter,joinPartner,migrateCampaign,writeCampaign,readCampaign,applyBattleResult,createCampaignWriter} from '../v2/campaign.js';
 import {equipTechnique,moveLibrary,defaultLoadout,normalizeLoadout,equippedTechniques} from '../v2/loadouts.js';
 import {orderedPartners,partnerDetails,codexEntries} from '../v2/rpg.js';
 import {teamView,partnerView,codexEntryView,codexView} from '../v2/rpg-views.js';
@@ -56,4 +56,8 @@ test('additional supported techniques execute contact and damage using the equip
   const s=fresh();if(id!=='droplet')joinPartner(s,id,Number(level));else s.partners.droplet.level=8;
   assert.equal(equipTechnique(s,id,0,key),'');const d=new Duel(id,'flarepaw','wild',events,[id],{partners:s.partners,loadouts:s.loadouts,random:()=>.5});d.ai=Infinity;const before=d.e.hp;assert.ok(d.move('tech0'));assert.equal(d.p.act.technique.id,key);assert.equal(d.p.act.element,d.p.techniques[0].element.toLowerCase());for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<before,id+'/'+key+' reaches contact');assert.ok(Number.isFinite(d.e.hp));
  }
+});
+
+test('an idle game window does not overwrite newer lead and technique choices during background saves',()=>{
+ const memory=new Map(),store={getItem:(k:string)=>memory.get(k)??null,setItem:(k:string,v:string)=>memory.set(k,v)};const original=fresh();joinPartner(original,'flarepaw',5);writeCampaign(store,original);const idle=readCampaign(store),active=readCampaign(store),idleWriter=createCampaignWriter(store,idle),activeWriter=createCampaignWriter(store,active);active.active='flarepaw';assert.equal(equipTechnique(active,'droplet',0,'pulse-drive'),'');assert.equal(activeWriter(active),true);assert.equal(idleWriter(idle),false);const restored=readCampaign(store);assert.equal(restored.active,'flarepaw');assert.equal(restored.loadouts.droplet[0],'pulse-drive');assert.equal(activeWriter(active),false);
 });

@@ -3,7 +3,7 @@ import {equipTechnique} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
-import {createCampaign,readCampaign,writeCampaign,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,PARTY_LIMIT} from "./campaign.js";
+import {createCampaign,readCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,PARTY_LIMIT} from "./campaign.js";
 import {REGIONS,region,rollEncounter} from "./regions.js";
 import "./style.css";
 import {
@@ -113,6 +113,7 @@ let save = load(),
   last = 0,
   lastHud = "",
   noticeTimer;
+const commitSave=createCampaignWriter({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},save);
 const hint = (msg) => {
   notice.textContent = msg;
   notice.classList.add("show");
@@ -121,7 +122,7 @@ const hint = (msg) => {
 };
 function persist() {
   if(!save)return;
-  try{writeCampaign(localStorage,save);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
+  try{commitSave(save);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
 }
 function paintStick() {
   const el = screen.querySelector("[data-joystick]");
