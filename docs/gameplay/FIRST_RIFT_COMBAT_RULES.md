@@ -44,3 +44,11 @@ Every decoded transparent Monari animation gets a three-source-pixel near-black 
 Run `node --import tsx --test tools/combat-rules.test.ts tools/first-rift.test.ts tools/progression-codex.test.ts` and `VITE_ENABLE_ADMIN=true npm run build`. Regression coverage includes moving-target misses, swept projectile contact, recovery abuse, timed defense, dual elements, AI resource checks, relay projectiles, combo budgets and 30/60/120 FPS equivalence.
 
 This combat release does not implement the discussed expanded-map campaign, 20-species collection, rival evolution ladder, new player video locomotion, cinematics, cloud saves or online PvP. Those remain subsequent beta milestones; individual rival-team/evolution references are still pending. Keep these mechanics independent of rendering so a later authoritative multiplayer server can run the same rules.
+
+## Live battle effects restoration
+
+Detailed Canvas motifs are restored on top of authoritative combat state. They are procedural effects, separate from painted character cels: shaped flame spirals and burning palms for Flarepaw, braided bubbles/water crests and ice-coated paws for Droplet, leafy vines, seed projectiles and thick root eruptions for Sproutodon. The short basic body strike remains intact. Moves sharing a casting cel have separate effect designs.
+
+`drawLiveActionFX` accepts the actor position, declared reach and fixed area aim; it never receives the opponent's current position. Ground growth stays at the originally aimed region even on a miss. `drawLiveProjectile` decorates the actual simulated projectile center; trails are decorative and do not add damage or increase contact radius. `drawLiveImpact` runs only from collision-earned impact records. No old timer-based damage or presentation-only dash is restored. Guard and Step retain their existing rules and detailed effects follow their actual body positions.
+
+Verification adds per-technique visual differentiation, finite geometry across every action phase, fixed ground aim after target movement, projectile mirroring and render-state immutability to the combat regression suite.

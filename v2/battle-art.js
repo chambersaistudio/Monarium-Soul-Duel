@@ -801,22 +801,196 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
     ring(ctx, 0, 0, 1.3, wave ? .7 : 1.1, p.light, .2, time*9, time*9+5.5);
     for (let n=0;n<4;n++) shard(ctx, Math.cos(time*7+n*1.57)*.5, Math.sin(time*7+n*1.57)*.5, n*1.57, .9, .15, p.white);
   } else if (shot.actor.id === "flarepaw") {
-    const vortex = shot.action.technique?.name !== "Ember Shot";
-    if (vortex) for (let n = 5; n >= 1; n--) {
-      flame(ctx, -Math.sign(shot.vx) * n * .55, Math.sin(time * 22 + n) * .22,
-        1 - n * .1, shot.vx < 0 ? Math.PI : 0, p, Math.sin(time * 17 + n));
+    const vortex = shot.action.technique?.id === "flame-vortex" || !shot.action.technique;
+    const facing = Math.sign(shot.vx) || 1;
+    ctx.scale(facing,1);
+    if (vortex) {
+      // A mouth-fired flame helix: a shaped fire body plus two spinning bands.
+      for(let n=13;n>=0;n--){
+        const q=n/13, px=-q*3.8, width=.85-q*.53;
+        flame(ctx,px,Math.sin(q*13-time*22)*width*.32,width*1.4,0,p,Math.sin(time*17+n));
+      }
+      for(let band=0;band<2;band++){
+        ctx.beginPath();
+        for(let n=0;n<=40;n++){
+          const q=n/40, px=-q*3.8,py=Math.sin(q*15-time*22+band*Math.PI)*(.74-q*.53);
+          if(n)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+        }
+        ctx.strokeStyle=band?p.white:p.light;ctx.lineWidth=band?.10:.18;ctx.stroke();
+      }
+    }else{
+      flame(ctx,0,0,1.45,0,p,Math.sin(time*19));
+      for(let i=1;i<=5;i++)shard(ctx,-i*.55,Math.sin(time*17+i)*.45,0,.28,.08,i%2?p.light:p.mid);
     }
-    flame(ctx, 0, 0, 1.1, shot.vx < 0 ? Math.PI : 0, p, Math.sin(time * 17));
   } else if (shot.actor.id === "droplet") {
-    bubble(ctx, 0, 0, 1, p);
-    for (let n = 1; n <= 3; n++) bubble(ctx, -Math.sign(shot.vx) * n * .8, Math.sin(time * 9 + n) * .6, .6 - n * .1, p);
+    const dance=shot.action.technique?.id === "bubble-dance";
+    const facing=Math.sign(shot.vx)||1;ctx.scale(facing,1);
+    if(dance){
+      for(let i=0;i<7;i++){
+        const a=time*7+i*TAU/7;
+        bubble(ctx,Math.cos(a)*.64,Math.sin(a)*.64,.33+(i%2)*.05,p);
+      }
+      bubble(ctx,0,0,.58,p);
+      for(let i=1;i<=5;i++)bubble(ctx,-1-i*.43,Math.sin(time*8+i)*.45,.22-i*.025,p);
+    }else{
+      waterWheel(ctx,0,0,.95,time*9,p);
+      ellipse(ctx,.02,0,.70,.60,p.mid);
+      ring(ctx,.06,-.07,.57,.46,p.white,.12,3.6,5.2);
+      for(let i=1;i<=7;i++){
+        const px=-i*.37,py=Math.sin(time*13+i*1.5)*.64;
+        bubble(ctx,px,py,.23-i*.018,p);
+      }
+    }
   } else if (shot.actor.id === "sproutodon") {
-    leaf(ctx, 0, 0, 2.1, time * 8, p);
+    const facing=Math.sign(shot.vx)||1;ctx.scale(facing,1);ctx.rotate(Math.sin(time*11)*.10);
+    // Aura-coated seed with a split shell, leaf crown and visible seed veins.
+    ellipse(ctx,0,0,.94,.85,p.deep);
+    ellipse(ctx,.04,-.05,.78,.69,p.dark);
+    ellipse(ctx,.13,-.15,.59,.49,p.light);
+    ring(ctx,-.02,.02,.47,.56,p.mid,.13,-1.3,1.3,.3);
+    leaf(ctx,-.45,-.50,.95,-.35,p);leaf(ctx,-.45,.48,.85,.45,p);
+    shard(ctx,.67,-.04,0,.40,.12,p.white);
+    for(let i=1;i<=5;i++)leaf(ctx,-.8-i*.47,Math.sin(time*12+i)*.38,.47-i*.045,time*4+i,p);
   } else {
     ellipse(ctx, 0, 0, 1.1, .9, p.mid);
     ring(ctx, 0, 0, 1.3, 1.1, p.light, .2, time * 12, time * 12 + 4.9);
     ellipse(ctx, -.2, -.1, .45, .35, p.white);
     for (let n = 1; n <= 3; n++) shard(ctx, -Math.sign(shot.vx) * n * .8, Math.sin(time * 14 + n) * .6, 0, .6, .1, p.light);
+  }
+  ctx.restore();
+}
+
+// Presentation samples the live action, never a timer-created target position.
+// No opponent coordinate is accepted by this API: misses must look like misses.
+export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, size, span, time}) {
+  const p = ink[actor.id];
+  if (!p || !a || !(size > 0) || !(span > 0)) return;
+  const t = clamp(a.t / a.duration), hit = a.contact;
+  const key = a.technique?.id;
+  ctx.save();
+  if (a.kind === 'area') {
+    // Keep the warning and growth inside the actual aimed ground region.
+    ctx.translate(aimX, groundY); ctx.scale(size * a.dir, size);
+    const radius = .115 * span / size;
+    ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
+    ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
+    if (actor.id === 'sproutodon') {
+      const grow = burst(phase(t, hit - .20, hit));
+      const fade = 1 - phase(t, Math.max(hit + .1, .78), 1);
+      ctx.globalAlpha *= fade;
+      const forest = a.move === 'signature';
+      const roots = key === 'root-pulse';
+      const count = forest ? 5 : roots ? 4 : 3;
+      for (let i=0;i<count;i++) {
+        const q = count === 1 ? 0 : i/(count-1)*2-1;
+        const h = (forest ? .85 : roots ? .40 : .69) * (1 - Math.abs(q)*.18) * grow;
+        const base = q * radius * .64;
+        vine(ctx, base, -.015, h, -q * .09, time*3+i*1.4, p, roots ? .075 : .055);
+        if (roots && grow > .3) shard(ctx, base, -.07, -1.57+q*.25, .15*grow, .07, p.light);
+      }
+      if (roots) {
+        const wave=phase(t, hit-.05, hit+.27);
+        if (wave>0&&wave<1) {ctx.globalAlpha *= 1-wave;ring(ctx,0,-.04,radius*burst(wave),radius*.22*burst(wave),p.light,.04);}
+      }
+      for(let i=0;i<(forest?12:6);i++){
+        const u=phase(t,hit-.1+i*.008,hit+.32+i*.008);
+        if(u>0&&u<1)leaf(ctx, Math.sin(i*2.4)*radius*.8, -.1-u*(forest?.9:.45), .10*(1-u),time*4+i,p);
+      }
+    } else if(actor.id==='pangnor') {
+      const u=phase(t,hit-.2,hit+.2), fade=Math.sin(Math.PI*u);
+      ctx.globalAlpha*=fade;
+      for(let branch=0;branch<5;branch++){
+        const q=(branch-2)/2;ctx.beginPath();ctx.moveTo(q*radius,-.02);
+        for(let n=1;n<6;n++)ctx.lineTo(q*radius+(n%2?.04:-.04),-.02-n*.085*fade);
+        ctx.strokeStyle=branch%2?p.mid:p.white;ctx.lineWidth=branch%2?.035:.016;ctx.stroke();
+      }
+    }
+    ctx.restore(); return;
+  }
+  ctx.translate(x,y); ctx.scale(size*a.dir,size);
+  if(a.move==='step') {
+    ctx.globalAlpha *= Math.sin(t*Math.PI)*.60;
+    for(let i=0;i<3;i++)ring(ctx,-.06-i*.10,-.38,.16,.33,p.light,.018,-1.3,1.3);
+    ctx.restore();return;
+  }
+  if(a.move==='guard') {
+    guard(ctx,actor.id,p,t,time);
+    if(key==='uvee-mirror-veil') {
+      ring(ctx,.17,-.43,.30,.41,p.white,.03,time*4,time*4+4.8);
+      for(let i=0;i<4;i++)shard(ctx,.17+Math.cos(i*1.57)*.27,-.43+Math.sin(i*1.57)*.38,i*1.57,.08,.02,p.white);
+    }
+    ctx.restore();return;
+  }
+  if(a.kind==='projectile') {
+    // Gather at the body; the flight is rendered only by drawLiveProjectile.
+    if(!a.released) {
+      const build=phase(t,0,.30), strength=Math.sin(build*Math.PI*.8);
+      ctx.globalAlpha*=strength;
+      if(actor.id==='flarepaw')flame(ctx,.20,-.43,.08+.10*build,0,p,Math.sin(time*18));
+      else if(actor.id==='droplet') {
+        const dance=key==='bubble-dance';
+        for(let i=0;i<(dance?5:3);i++){
+          const angle=time*4+i*TAU/(dance?5:3);
+          bubble(ctx,.18+Math.cos(angle)*.20,-.43+Math.sin(angle)*.14,.035+.02*build,p);
+        }
+      } else if(actor.id==='sproutodon') {
+        for(let i=0;i<4;i++)leaf(ctx,.15+Math.cos(time*4+i*1.57)*.13,-.60+Math.sin(time*4+i*1.57)*.08,.13,time+i,p);
+        ellipse(ctx,.20,-.48,.065*build,.085*build,p.light);
+      } else charge(ctx,actor.id,p,Math.min(.37,t/.3*.37),a.move);
+    }
+    ctx.restore();return;
+  }
+  if(a.kind==='melee') {
+    // Approaching fighters keep effects on their body, with no remote flash.
+    const active = a.phase !== 'approach' && a.phase !== 'startup';
+    if(actor.id==='droplet' && a.move==='heavy') {
+      if(key==='frost-pounce') {
+        for(let i=0;i<5;i++)shard(ctx,.18+(i-2)*.07,-.39+Math.sin(time*3+i)*.04,-.8+i*.4,.10,.035,i%2?p.white:p.light);
+      } else waterWheel(ctx,.09,-.40,a.move==='signature'?.42:.34,time*10,p);
+    }
+    if(actor.id==='droplet'&&a.move==='signature')waterWheel(ctx,.06,-.42,.48,time*13,p);
+    if(actor.id==='uvee'&&a.move==='heavy')guard(ctx,actor.id,p,t,time);
+    if(active) {
+      const reach=(a.profile?.reach??.145)*span/size;
+      if(actor.id==='flarepaw') {
+        // Palm motifs use local reach; old presentation-only lunges are disabled.
+        palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
+        if(key==='blazing-palm-chain') {
+          const finish=Math.sin(Math.PI*phase(t,hit-.06,hit+.13));
+          if(finish>0)for(const side of [-1,1])flame(ctx,.41,-.32+side*.09,.20*finish,side*.18,p,time*10);
+        }
+      } else if(actor.id==='sproutodon') {
+        if(key==='vine-lash')leafJab(ctx,p,t,reach,hit);
+        else if(a.move==='heavy')stomp(ctx,p,t,Math.min(reach,.42),hit);
+        else {
+          const pulse=Math.sin(Math.PI*phase(t,hit-.12,hit+.12));
+          if(pulse>0){ctx.globalAlpha*=pulse;leaf(ctx,.30,-.44,.25,-.2,p);ring(ctx,.32,-.35,.17,.14,p.light,.025,-1.2,1.2);}
+        }
+      } else if(actor.id==='droplet'&&a.move==='strike')waterSwipe(ctx,p,t,reach,hit,false);
+      else if(actor.id==='uvee'&&a.move==='strike') {
+        const sweep=Math.sin(Math.PI*phase(t,hit-.15,hit+.15));
+        if(sweep>0){ctx.globalAlpha*=sweep;for(let i=0;i<2;i++)ring(ctx,.14,-.35,.28+i*.04,.15+i*.03,i?p.white:p.mid,.022,-1.5+t*3,1.1+t*3,-.3);}
+      }
+      else if(actor.id!=='droplet'&&actor.id!=='uvee')expansionFX(ctx,actor.id,p,t,Math.min(reach,.45),hit,a.move);
+    }
+  }
+  ctx.restore();
+}
+
+// Only collision-earned impacts get a flash; no effect can invent a hit.
+export function drawLiveImpact(ctx, hit, x, y, span) {
+  const p=ink[hit.id];if(!p)return;
+  const u=clamp(1-hit.life/.2),r=span*(.02+.07*burst(u));
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-u;
+  if(hit.id==='droplet'){
+    for(let i=0;i<8;i++){const angle=i*TAU/8; bubble(ctx,Math.cos(angle)*r,Math.sin(angle)*r,r*(i%2?.17:.25),p);}
+  }else if(hit.id==='sproutodon'){
+    for(let i=0;i<7;i++){const angle=i*2.4;leaf(ctx,Math.cos(angle)*r,Math.sin(angle)*r,r*.65,angle+u*2,p);}
+  }else if(hit.id==='flarepaw'){
+    for(let i=0;i<7;i++){const angle=i*TAU/7;flame(ctx,Math.cos(angle)*r*.6,Math.sin(angle)*r*.6,r*.7,angle,p,u*2);}
+  }else{
+    ring(ctx,0,0,r,r,p.light,Math.max(1,span*.003));
+    for(let i=0;i<5;i++)shard(ctx,Math.cos(i*2.4)*r,Math.sin(i*2.4)*r,i*2.4,r*.6,r*.17,p.white);
   }
   ctx.restore();
 }

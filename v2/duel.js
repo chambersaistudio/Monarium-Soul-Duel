@@ -3,7 +3,7 @@ import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, 
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
 import { creature, person, tone, signatureSound } from "./media.js";
-import { drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
+import { drawLiveActionFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
 import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
@@ -182,7 +182,7 @@ export class Duel {
     const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : "ARMORED") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : critical ? "CRITICAL" : "";
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + value, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
-    this.impacts.push({ x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
+    this.impacts.push({ id:actor.id, move, technique:action.technique?.id, x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
     // First clean contact interrupts startup. Armor protects only its declared
@@ -449,48 +449,19 @@ export class Duel {
         ctx.stroke();
       }
     }
-    // Effects read the live simulation, including misses. Never draw a blast
-    // travelling to a home anchor or create an impact just because a timer ended.
+    // Detailed motifs decorate actual reach, aimed regions and live projectiles.
     for (const actor of [this.p, this.e]) {
-      const a = actor.act;
-      if (!a) continue;
-      const pos = combatPose(actor), x = screenX(pos.x), y = horizon - pos.y * span;
-      const t = clamp(a.t / a.duration, 0, 1), color = monari[actor.id].color;
-      ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(2, span * .005);
-      if (a.move === "guard" || a.move === "step") {
-        ctx.globalAlpha = a.move === "step" ? (evading(actor) ? .75 : .20) : .55;
-        ctx.beginPath(); ctx.ellipse(x, y - span * .19, span * .10, span * .17, 0, 0, Math.PI * 2); ctx.stroke();
-      } else if (a.kind === "area") {
-        ctx.globalAlpha = a.hit ? Math.max(0, 1 - (t - a.contact) * 5) : .45;
-        const targetX = screenX(a.aimX);
-        ctx.beginPath(); ctx.ellipse(targetX, horizon, span * .115, span * .026, 0, 0, Math.PI * 2); ctx.stroke();
-        if (a.hit) for (let i = -2; i <= 2; i++) {
-          ctx.beginPath(); ctx.moveTo(targetX + i * span * .04, horizon);
-          ctx.lineTo(targetX + (i + .3) * span * .04, horizon - span * (.13 - Math.abs(i) * .025)); ctx.stroke();
-        }
-      } else if (a.kind === "melee") {
-        if (actor.id === "uvee" && a.move === "heavy" && t < .85) {
-          ctx.globalAlpha = .48;
-          ctx.beginPath(); ctx.ellipse(x, y - span * .19, span * .12, span * .18, -.25 * a.dir, 0, Math.PI * 2); ctx.stroke();
-        }
-        for (const contact of a.contacts) {
-          const delta = t - contact;
-          if (delta < -.07 || delta > .12) continue;
-          ctx.globalAlpha = Math.max(0, 1 - Math.abs(delta) / .12);
-          ctx.beginPath(); ctx.ellipse(x + a.dir * span * a.profile.reach * .7, y - span * .19,
-            span * a.profile.reach * .4, span * .085, a.dir * -.5, -1.5, 1.5); ctx.stroke();
-        }
-      }
-      ctx.restore();
+      if (!actor.act) continue;
+      const pos = combatPose(actor);
+      drawLiveActionFX(ctx, {actor, action:actor.act, x:screenX(pos.x), y:horizon-pos.y*span,
+        aimX:screenX(actor.act.aimX), groundY:horizon, size, span, time:this.clock});
     }
     for (const shot of this.projectiles) {
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
       drawLiveProjectile(ctx, shot, x, y, r, this.clock);
     }
     for (const hit of this.impacts) {
-      ctx.save(); ctx.globalAlpha = hit.life / .2; ctx.strokeStyle = hit.color;
-      ctx.lineWidth = 3; ctx.beginPath();
-      ctx.arc(screenX(hit.x), horizon - hit.y * span, span * (.02 + (.2 - hit.life) * .2), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      drawLiveImpact(ctx, hit, screenX(hit.x), horizon-hit.y*span, span);
     }
     for (const item of this.pop) {
       ctx.save();
