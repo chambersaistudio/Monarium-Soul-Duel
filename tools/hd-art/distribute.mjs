@@ -16,6 +16,7 @@ import {
   celNumber,
 } from "../../v2/cel-format.mjs";
 
+import {TECHNIQUE_CLIPS,LIBRARY_CLIPS} from '../../v2/technique-motion.js';
 const hd = "v2/assets/hd";
 const groups = new Map();
 for (const id of [...combatMonari, ...combatSkins]) {
@@ -35,6 +36,7 @@ for (const id of [...combatMonari, ...combatSkins]) {
     first: 1,
     frame: MONARI_FRAME,
   });
+  for(const clip of [...TECHNIQUE_CLIPS,...LIBRARY_CLIPS])groups.set(id+'-'+clip,{id,root:id,clips:[clip],count:8,first:1,frame:MONARI_FRAME});
   if (walkingMonari.includes(id)) groups.set(id + "-walk", {
     id,
     root: id,

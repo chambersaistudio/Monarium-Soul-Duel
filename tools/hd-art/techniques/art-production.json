@@ -1,0 +1,12 @@
+{
+  "version": "2.7",
+  "method": "Built-in image generation edits from existing character cels; normalized as individual transparent keys, never sheet slicing.",
+  "keys": [
+    "flarepaw-palm",
+    "duskhare-cross",
+    "duskhare-rise",
+    "duskhare-gather",
+    "miko-kick",
+    "uvee-orb"
+  ]
+}

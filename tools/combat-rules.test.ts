@@ -214,7 +214,8 @@ test('Speed changes real approach time while head starts and bounded startup sti
     assert.ok(times[1] < times[0] - 8, `fast ${times[1]}, slow ${times[0]}`);
   } finally { monari.miko.stats.speed = old; }
   const early = duel('pangnor', 'miko'); early.e.hp = 10000; early.p.hp = 10000;
-  early.move('strike'); advance(early, .6); early.startAction(early.e, 'strike'); advance(early, 1.5);
+  early.move('strike'); advance(early, .8); // Miko now has a faster first jab within its three-piece basic.
+  early.startAction(early.e, 'strike'); advance(early, 1.5);
   assert.ok(early.e.hp < 10000, 'early slow attack can connect before a late fast attack');
 });
 

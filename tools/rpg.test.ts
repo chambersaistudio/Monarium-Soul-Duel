@@ -28,13 +28,13 @@ test('learned techniques swap slots or replace them, persist across save reload,
  const loadout=[...s.loadouts.droplet];d.p.contribution=2;applyBattleResult(s,d,'win');assert.deepEqual(s.loadouts.droplet,loadout);
 });
 test('level gates, anatomy and unproduced signature moves cannot be bypassed by equipping or imported loadouts',()=>{
- const s=fresh();assert.match(equipTechnique(s,'droplet',0,'frost-pounce'),/level 7/);assert.match(equipTechnique(s,'droplet',0,'ember-shot'),/not available/);assert.match(equipTechnique(s,'droplet',9,'pulse-drive'),/slot/);joinPartner(s,'miko',30);assert.match(equipTechnique(s,'miko',0,'lumen-edge'),/not available/);
+ const s=fresh();assert.match(equipTechnique(s,'droplet',0,'frost-pounce'),/level 10/);assert.match(equipTechnique(s,'droplet',0,'ember-shot'),/not available/);assert.match(equipTechnique(s,'droplet',9,'pulse-drive'),/slot/);joinPartner(s,'miko',30);assert.match(equipTechnique(s,'miko',0,'lumen-edge'),/not available/);
  for(const value of [['aqua-splash','aqua-splash','bubble-dance','frost-pounce'],['uvee-star-pulse','breaker-ram','bubble-dance','frost-pounce'],['lumen-edge'],null])assert.deepEqual(normalizeLoadout('droplet',value,5),defaultLoadout('droplet'));
  const old=structuredClone(s);delete old.loadouts;const migrated=migrateCampaign(old);assert.deepEqual(migrated.loadouts.droplet,defaultLoadout('droplet'));assert.equal(migrated.partners.miko.level,30);
  assert.ok(!moveLibrary('uvee').find(t=>t.id==='pulse-paw').available);
 });
 test('level-up rewards report newly available battle techniques, with no forced loadout replacement',()=>{
- const s=fresh();s.partners.droplet.level=6;s.partners.droplet.xp=179;const d=new Duel('droplet','flarepaw','wild',events,s.team,{partners:s.partners,loadouts:s.loadouts});d.p.contribution=4;const rewards=applyBattleResult(s,d,'win');assert.equal(s.partners.droplet.level,7);assert.ok(rewards[0].learned.includes('Frost Pounce'));assert.equal(equipTechnique(s,'droplet',0,'frost-pounce'),'');assert.equal(equippedTechniques('droplet',s.loadouts.droplet,7)[0].id,'frost-pounce');
+ const s=fresh();s.partners.droplet.level=6;s.partners.droplet.xp=179;const d=new Duel('droplet','flarepaw','wild',events,s.team,{partners:s.partners,loadouts:s.loadouts});d.p.contribution=4;const rewards=applyBattleResult(s,d,'win');assert.equal(s.partners.droplet.level,7);assert.ok(rewards[0].learned.includes('Bubble Dance'));assert.equal(equipTechnique(s,'droplet',0,'bubble-dance'),'');assert.equal(equippedTechniques('droplet',s.loadouts.droplet,7)[0].id,'bubble-dance');
 });
 test('reordered Uvee Mirror Veil retains its defensive behavior and correct Aura cost',()=>{
  const s=fresh();joinPartner(s,'uvee',8);assert.equal(equipTechnique(s,'uvee',0,'uvee-mirror-veil'),'');const d=new Duel('uvee','flarepaw','wild',events,s.team,{partners:s.partners,loadouts:s.loadouts});d.ai=Infinity;const before=d.aura;assert.ok(d.move('tech0'));assert.equal(d.p.act.technique.id,'uvee-mirror-veil');assert.equal(d.p.act.kind,'defense');assert.equal(d.p.act.move,'guard');assert.equal(d.aura,before-20);assert.equal(d.p.cooldowns.filter((n:number)=>n>0).length,1);

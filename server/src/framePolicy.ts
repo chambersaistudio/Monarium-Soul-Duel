@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {inflateSync} from 'node:zlib';
 export const FRAME_COUNT=8;
 export const MAX_PNG=1_100_000;
-const combat=['idle','strike','heavy','cast','hurt','guard','signature'],walking=['flarepaw','droplet','sproutodon','umbrelette'];
+const combat=['idle','strike','heavy','cast','hurt','guard','signature','basic',...Array.from({length:4},(_,i)=>'tech-'+i),...['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'].map(m=>'move-'+m)],walking=['flarepaw','droplet','sproutodon','umbrelette'];
 export function validFrameClip(id:string,clip:string):boolean{return ART_IDS.includes(id)&&[...combat,...(walking.includes(id)?['walk','walk-up','walk-down']:[])].includes(clip);}
 export function decodeFramePng(value:unknown):{png:Buffer;sha:string}{
  if(typeof value!=='string'||!value.startsWith('data:image/png;base64,')||value.length>1_500_000)throw Error('Frame edits must be transparent PNG images at 512 × 512.');

@@ -21,3 +21,9 @@ tools/hd-art/expansion/takes/
 /v2/assets/hd/nimbli/
 /v2/assets/hd/zapolotl/
 /v2/assets/hd/lambeau/
+
+# Individually editable technique cels are built from versioned pose keys.
+/v2/assets/hd/*/basic/
+/v2/assets/hd/*/tech-*/
+/v2/assets/hd/*/move-*/
+/v2/assets/hd/.techniques-version

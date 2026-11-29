@@ -796,10 +796,11 @@ export function drawMoveFX(
 
 // Physics owns the position; these motifs only decorate that position.
 export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
-  const p = ink[shot.actor.id];
+  const p = shot.action.technique?.shared ? elementInk(shot.action.element) : ink[shot.actor.id];
   if (!p) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius);
-  if(surveyMonari[shot.actor.id])surveyProjectile(ctx,shot,p,time);
+  if(shot.action.technique?.shared)sharedProjectile(ctx,shot,p,time);
+  else if(surveyMonari[shot.actor.id])surveyProjectile(ctx,shot,p,time);
   else if (shot.actor.id === "uvee") {
     const wave = shot.action.technique?.id === "uvee-orbital-wave";
     ellipse(ctx, 0, 0, wave ? 1.2 : 1, wave ? .6 : 1, p.mid);
@@ -901,7 +902,7 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
         const u=phase(t,hit-.1+i*.008,hit+.32+i*.008);
         if(u>0&&u<1)leaf(ctx, Math.sin(i*2.4)*radius*.8, -.1-u*(forest?.9:.45), .10*(1-u),time*4+i,p);
       }
-    } else if(actor.id==='pangnor') {
+    } else if(a.technique?.shared){const q=elementInk(a.element),growth=Math.sin(Math.PI*phase(t,hit-.2,hit+.3));ctx.globalAlpha*=growth;for(let n=0;n<5;n++){const u=(n-2)/2;ring(ctx,u*radius*.7,-.05-n*.015,.13,.30,q.light,.02,time*3+n,time*3+n+4);shard(ctx,u*radius*.7,-.10-growth*.25,-1.57,.18,.06,q.mid);}} else if(actor.id==='pangnor') {
       const u=phase(t,hit-.2,hit+.2), fade=Math.sin(Math.PI*u);
       ctx.globalAlpha*=fade;
       for(let branch=0;branch<5;branch++){
@@ -963,7 +964,12 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
     if(actor.id==='uvee'&&a.move==='heavy')guard(ctx,actor.id,p,t,time);
     if(active) {
       const reach=(a.profile?.reach??.145)*span/size;
-      if(actor.id==='flarepaw') {
+      if(actor.id==='duskhare') {
+        // Each earned claw contact has its own sweep, rather than a remote orb.
+        for(const [i,contact] of (a.contacts||[a.contact]).entries()){const pulse=Math.sin(Math.PI*phase(t,contact-.10,contact+.13));if(pulse>0){ctx.save();ctx.globalAlpha*=pulse;const rise=(a.technique?.motion==='palm'||i%2===1);for(let n=0;n<3;n++)ring(ctx,.12+reach*.28,-.39+(n-1)*.06,.22+reach*.22,.11+n*.02,n%2?p.light:p.mid,.018,rise?-2.2:2.9,rise?.7:5.7,rise?-.65:.3);ctx.restore();}}
+      } else if(actor.id==='miko'&&(a.contacts?.length||0)>1){
+        for(const [i,contact]of (a.contacts||[a.contact]).entries()){const pulse=Math.sin(Math.PI*phase(t,contact-.08,contact+.10));if(pulse>0){ctx.save();ctx.globalAlpha*=pulse;ring(ctx,.22,-.42+(i===2?.13:0),.20,.11,p.white,.025,-1.3,1.4,i===2?-.6:.1);for(let n=0;n<3;n++)shard(ctx,.15-n*.07,-.42+(i===2?.13:0),0,.12,.024,p.light);ctx.restore();}}
+      } else if(actor.id==='flarepaw') {
         // Palm motifs use local reach; old presentation-only lunges are disabled.
         palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
         if(key==='blazing-palm-chain') {
@@ -1032,3 +1038,11 @@ function surveyStrike(c,id,p,t,d,hit,move){
  c.restore();
 }
 const timeSeed=(t,i)=>Math.sin(t*20+i);
+
+const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b9f4','#c9f8ff'],flora:['#1c562e','#70c952','#e1ff9c'],wind:['#24726d','#68ddbe','#dcfff8'],thunder:['#794a16','#f4c342','#fff7c2'],stone:['#5a3f31','#b38b61','#ead1a4'],steel:['#34455e','#91abc5','#eff9ff'],light:['#9b6e2d','#f4de80','#fff9da'],dark:['#201435','#6f438e','#c4a6ee'],aether:['#30235f','#aa79e0','#e9ceff'],ice:['#266083','#8de3ef','#edfcff'],neutral:['#586477','#d1dcea','#ffffff']};
+function elementInk(element){const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}
+function sharedProjectile(c,shot,p,time){const m=shot.action.technique.motion;c.scale(Math.sign(shot.vx)||1,1);if(m==='wave'){for(let n=0;n<3;n++)ring(c,-n*.24,0,1+n*.12,.75,p.light,.18,time*4+n,time*4+n+3.4);}
+ else if(m==='feather'){for(let n=0;n<4;n++)leaf(c,-n*.35,Math.sin(n+time*7)*.2,.9,-.1,p);}
+ else if(m==='breath'){for(let n=6;n>=0;n--)flame(c,-n*.42,Math.sin(time*14+n)*.15,1.1-n*.10,0,p,time+n);}
+ else if(m==='twins'){ellipse(c,0,0,.8,.8,p.mid);for(let n=0;n<4;n++)shard(c,Math.cos(time*6+n*1.57)*.6,Math.sin(time*6+n*1.57)*.6,n*1.57,.65,.15,p.light);}
+ else {ellipse(c,0,0,1,.8,p.mid);ring(c,0,0,1.1,.9,p.light,.16,time*8,time*8+4.7);shard(c,.4,0,0,.6,.16,p.white);}}

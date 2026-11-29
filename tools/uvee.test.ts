@@ -74,7 +74,7 @@ test('Astral Bloom requires a full Soul meter, lasts eight simulation seconds, a
  assert.equal(monari.uvee.stats.specialAttack,78,'no permanent stat mutation');
 });
 test('Astral Bloom increases special damage by 15% subject to integer rounding; physical attacks retain their strength',()=>{
- for(const move of ['cast','strike']){
+ for(const move of ['cast','heavy']){
   const base=duel(), astral=duel();astral.p.formTime=8;
   base.attack(base.p,move);astral.attack(astral.p,move);
   base.damage(base.p,base.e,move);astral.damage(astral.p,astral.e,move);

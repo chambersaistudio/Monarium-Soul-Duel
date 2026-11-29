@@ -1,3 +1,4 @@
+import {produceTechniqueArt} from "./tools/hd-art/techniques/export.mjs";
 import {produceSurveyArt} from "./tools/hd-art/survey-expansion/export.mjs";
 import { readFileSync, cpSync } from "node:fs";
 import { resolve } from "node:path";
@@ -38,7 +39,7 @@ export default defineConfig({
     localIntakeData(),
     {
       name: "monarium-field-assets",
-      async buildStart(){await produceSurveyArt();},
+      async buildStart(){await produceSurveyArt();await produceTechniqueArt();},
       async closeBundle() {
         for (const directory of ["title", "audio", "hd"]) {
           cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
@@ -49,7 +50,7 @@ export default defineConfig({
         cpSync("v2/emblem.svg", "dist/v2/emblem.svg");
       },
       async configureServer(server) {
-        await produceSurveyArt();
+        await produceSurveyArt();await produceTechniqueArt();
         server.middlewares.use("/v2/art", async (request, response, next) => {
           const match = /^\/([a-z-]+)\.zip$/.exec(request.url ?? "");
           if (!match) return next();

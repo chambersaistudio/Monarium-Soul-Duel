@@ -1,4 +1,5 @@
 import { learnsetFor } from '../src/data/codex/sharedBattleCatalog.ts';
+import {compatibleLibrary} from './move-library.js';
 import { monari } from './data.js';
 
 // Only register moves with a supported battle presentation and contact model.
@@ -20,7 +21,9 @@ export function moveLibrary(id) {
     const available = Boolean(presentation) && !(id === 'uvee' && t.id === 'pulse-paw');
     return {...t, ...presentation, cost:Math.ceil(t.auraCost * (m.ability.modifiers.auraCost ?? 1)), available};
   });
-  return [...native, ...shared].sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
+  const ids=new Set([...native,...shared].map(t=>t.id));
+  const library=compatibleLibrary(m.profile).filter(t=>!ids.has(t.id)&&!names.has(t.name)).map(t=>({...t,animationClip:'move-'+t.motion,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
+  return [...native, ...shared, ...library].sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
 }
 export const defaultLoadout = id => monari[id].techniques.map(t => t.id);
 export function normalizeLoadout(id, value, level) {

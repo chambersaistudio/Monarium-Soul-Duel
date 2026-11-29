@@ -83,6 +83,7 @@ function animation(root, clip, group, count, first) {
   return state;
 }
 const creatureGroup = (id, clip) =>
+  /^(basic$|tech-|move-)/.test(clip)?id+"-"+clip:
   id +
   (clip === "idle" ? "-idle" : clip.startsWith("walk") ? "-walk" : "-battle");
 function creatureClip(id, clip) {
@@ -96,9 +97,12 @@ export function creature(id, clip = "idle", frame = 0) {
 export function warmCreature(id) {
   return creatureClip(id, "idle").ready;
 }
+export const warmAction=(id,clip)=>creatureClip(id,clip).ready;
 export async function warmDuel(id) {
-  await Promise.all([warmCreature(id), archive(id + "-battle"), ...(id === "uvee" ? [warmCreature("uvee-astral"), archive("uvee-astral-battle")] : [])]);
-  return creatureClip(id, "strike").ready;
+  // Prefetch compressed native actions, but decode only idle/basic now. A pair
+  // of fighters must not eagerly allocate every 512px technique on a phone.
+  await Promise.all([warmCreature(id),archive(id+'-battle'),archive(id+'-basic'),...['tech-0','tech-1','tech-2','tech-3'].map(clip=>archive(id+'-'+clip)),...(id==='uvee'?[warmCreature('uvee-astral'),archive('uvee-astral-battle'),archive('uvee-astral-basic')]:[])]);
+  return creatureClip(id,'basic').ready;
 }
 export async function warmWalker(id) {
   await Promise.all(bonderClips(id)

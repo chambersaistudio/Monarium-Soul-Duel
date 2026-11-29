@@ -45,7 +45,7 @@ test("all expansion fighters can use each equipped technique with finite combat 
       for (let tick = 0; tick < 180; tick++) duel.update(1 / 60);
       assert.ok(Number.isFinite(duel.e.hp));
       assert.ok(duel.e.hp < before, `${id}/${slot} did not hit`);
-      assert.ok(monari[id].techniques[slot].level <= 7);
+      assert.ok(monari[id].techniques[slot].level <= 10);
     }
   }
 });

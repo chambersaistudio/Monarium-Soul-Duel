@@ -1,3 +1,4 @@
+import {refineRoster} from './move-library.js';
 import {surveyIds,surveyMonari} from './survey-species.js';
 import { uvee } from "./uvee-data.js";
 import { STARTER_PROFILES, MOVE_BY_ID, ABILITY_BY_ID } from "../src/data/codex/sharedBattleCatalog.ts";
@@ -79,6 +80,7 @@ export const monari = Object.fromEntries(
   }]),
 );
 Object.assign(monari, expansionMonari, {uvee}, surveyMonari);
+refineRoster(monari);
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
   ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],

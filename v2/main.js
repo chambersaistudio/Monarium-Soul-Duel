@@ -1,3 +1,4 @@
+import {conditionLabels} from './conditions.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
@@ -213,7 +214,7 @@ function title() {
     button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.6</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.7</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -631,6 +632,7 @@ function updateBattleHUD() {
       d.e.hp,
       Math.floor(d.aura), Math.floor(d.e.aura), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10), Math.ceil(d.p.basicLock * 10), d.p.basicCount,
       Math.ceil(d.p.formTime), Math.ceil(d.e.formTime), Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
+      conditionLabels(d.p).join(),conditionLabels(d.e).join(),
       d.tell,
       d.labelLeft > 0 ? d.label : "",
       d.started,
@@ -651,6 +653,7 @@ function updateBattleHUD() {
       f.hp + " / " + f.max + " HP";
     const rhythm = document.getElementById("rhythm-" + side);
     rhythm.textContent = f.formTime > 0 ? "Astral Bloom · " + Math.ceil(f.formTime) + "s" : "Sync " + Math.round(f.rhythm) + "% · " + Math.floor(f.aura) + " Aura";
+    const conditions=conditionLabels(f);if(conditions.length)rhythm.textContent+=" · "+conditions.join(" · ");
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura + "%";
@@ -661,7 +664,7 @@ function updateBattleHUD() {
   screen
     .querySelector('[data-attack="signature"]')
     .classList.toggle("charged", d.sync >= 100);
-  const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0;
+  const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0 || d.p.conditions.stun?.left>0;
   for (const move of ["strike", "guard", "step"]) {
     const el = screen.querySelector('[data-attack="' + move + '"]');
     const unavailable = busy || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && d.aura < COMBAT.guardCost) ||
