@@ -7,6 +7,8 @@ import { intakeRouter } from './routes/intake.js';
 import { uploadsRouter } from './routes/uploads.js';
 import { codexRouter } from './routes/codex.js';
 import { pool } from './db.js';
+import { requireAdmin } from './auth.js';
+import { createGameArtRouter } from './routes/gameArt.js';
 import { applyMigrations } from './migrations.js';
 
 const app = express();
@@ -19,6 +21,7 @@ app.use('/health', healthRouter);
 app.use('/api/intake', intakeRouter);
 app.use('/api/uploads', uploadsRouter);
 app.use('/api/codex', codexRouter);
+app.use('/api/game-art', createGameArtRouter(pool, requireAdmin));
 app.use((_request, response) => response.status(404).json({ error: 'Not found' }));
 app.use((error: unknown, _request: express.Request, response: express.Response, _next: express.NextFunction) => {
   console.error(error);
