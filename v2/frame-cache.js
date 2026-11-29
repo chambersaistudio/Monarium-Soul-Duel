@@ -1,4 +1,4 @@
-import { outlineCel } from "./cel-outline.js";
+import { outlineCel, outlineWidthFor } from "./cel-outline.js";
 import { unzipSync } from "fflate";
 import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
 
@@ -64,7 +64,7 @@ function animation(root, clip, group, count, first) {
             entries?.[file],
             "/v2/assets/hd/" + root + "/" + file,
           );
-          state.images[i] = root.startsWith("bonders/") ? image : outlineCel(image);
+          state.images[i] = outlineCel(image, outlineWidthFor(root));
         }),
       );
     })
@@ -112,4 +112,9 @@ export function person(id, dir = "down", frame = 0, gait = "walk") {
   }
   const img = stills.get(id);
   return img.complete && img.naturalWidth ? img : null;
+}
+
+export function personStill(id) {
+  if(!stills.has(id)){const image=new Image();image.src="/v2/assets/hd/bonders/"+id+"/down/00.webp";stills.set(id,image);}
+  return stills.get(id);
 }

@@ -1,4 +1,6 @@
-# Monarium 2.1 · The First Rift
+# Monarium · The First Rift
+
+The current 2.2 field beta is documented in [FIELD_BETA.md](FIELD_BETA.md). It makes Amari an NPC, introduces forest/coast exploration, wild partnerships, a four-partner team with reserves, persistent field HP and escalating rival rematches. The checkpoint notes below describe the earlier 2.1 build.
 
 The First Rift is a playable side story on Earth after the Rift opens. Dr. Warren Ellis is studying three starter Monari in Starter Town when a Soul Sprite calls from the old shrine. The player can take the blue-jacketed Bonder or Amari onto the trail. Amari remains playable for this checkpoint and automatically starts with Umbrelette; the Field Bonder chooses one of the three starters. The campaign does not retell Amari’s canonical first bond. The creator prefers a future story where Amari is a recurring NPC ally; that transition is not implemented here.
 

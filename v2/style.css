@@ -1630,3 +1630,11 @@ button:active,
 .species-stats > div {padding: 8px;border: 1px solid #506866;border-radius: 10px;background: #142a30;}
 .species-stats dt {font-size: 11px;color: #c6d8d6;}
 .species-stats dd {margin: 3px 0 0;font-size: 19px;color: #f8edce;font-weight: 700;}
+
+/* Field beta: collection, route journal and save tools share the existing sheets. */
+.partner-entry{display:flex;gap:14px;align-items:center;padding:14px;background:#152c35c9;border:1px solid #b6d5c64a;border-radius:12px}
+.partner-entry>img{width:76px;height:76px;object-fit:contain}
+.partner-entry>div{flex:1;min-width:0}.partner-entry strong{display:block;color:#ffe8ad}.partner-entry small{display:block;font-size:12px;line-height:1.5;color:#d8e7de}
+.partner-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.partner-actions .ghost{font-size:12px;padding:8px 10px}
+.mission-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;background:#183139;border-radius:10px;font-size:13px;color:#ece4bd}
+.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.research-grid>div{background:#152b35;border:1px solid #aecfbd36;border-radius:9px;text-align:center;padding:10px 4px}.research-grid img{width:60px;height:60px;object-fit:contain}.research-grid b,.research-grid small{display:block}.research-grid b{font-size:12px}.research-grid small{font-size:10px;color:#c0d8cb;margin-top:5px}

@@ -1,6 +1,11 @@
 // Opaque-body stroke only: transparent aura and soft shadows stay soft.
 // Generated once during frame decoding and disposed with the existing clip LRU.
-export function outlineCel(image) {
+// Reviewed additions only. Source art already includes its own linework;
+// new Minari and alternate forms keep that linework by default.
+export const extraOutlinePixels = Object.freeze({ sproutodon: 3, umbrelette: 3, pangnor: 3 });
+export function outlineWidthFor(id) { return extraOutlinePixels[id] || 0; }
+export function outlineCel(image, radius = 0) {
+  if (radius <= 0) return image;
   const width = image.naturalWidth || image.width, height = image.naturalHeight || image.height;
   if (!width || !height || !globalThis.document?.createElement) return image;
   const mask = document.createElement("canvas");
@@ -17,10 +22,10 @@ export function outlineCel(image) {
   const result = document.createElement("canvas");
   result.width = width; result.height = height;
   const c = result.getContext("2d");
-  // Three source pixels = a thin animation line at battle display size.
+  // Radius is measured in source pixels, consistently across every pose.
   for (let n = 0; n < 12; n++) {
     const angle = n * Math.PI / 6;
-    c.drawImage(mask, Math.cos(angle) * 3, Math.sin(angle) * 3);
+    c.drawImage(mask, Math.cos(angle) * radius, Math.sin(angle) * radius);
   }
   c.drawImage(image, 0, 0);
   mask.width = mask.height = 0;

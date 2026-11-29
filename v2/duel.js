@@ -2,7 +2,7 @@ import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
-import { creature, person, tone, signatureSound } from "./media.js";
+import { creature, personStill, tone, signatureSound } from "./media.js";
 import { drawLiveActionFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
 import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
@@ -26,6 +26,7 @@ export class Duel {
     this.e = fighter(enemy, kind === "wild" ? 78 : monari[enemy].stats.hp, .77,
       options.enemy ?? encounterRecord(kind, this.p.level));
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id])));
+    if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
     this.swapLock = 0; this.guardHeld = false; this.beat = 0; this.clock = 0;
     this.ai = 1; this.started = false; this.tell = ""; this.tellLeft = 0;
     this.label = ""; this.labelLeft = 0; this.shake = 0; this.stop = 0;
@@ -378,7 +379,7 @@ export class Duel {
         [this.kind === "wild" || this.kind === "echo" ? null : (this.enemyBonder || "renzo"), 0.912],
       ]) {
         if (!id) continue;
-        const img = person(id);
+        const img = personStill(id);
         if (!img) continue;
         ctx.fillStyle = "rgba(38,32,61,.22)";
         ctx.beginPath();

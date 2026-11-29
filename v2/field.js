@@ -1,3 +1,5 @@
+import {region,regionId,inHabitat} from "./regions.js";
+import {fieldObjective} from "./campaign.js";
 import {
   WORLD,
   LANDMARKS,
@@ -6,7 +8,7 @@ import {
   drawWorldFront,
 } from "./world-art.js";
 import { objectives } from "./data.js";
-import { person, creature } from "./media.js";
+import { person, personStill, creature } from "./media.js";
 
 import { drawCel, MONARI_FRAME, BONDER_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
 
@@ -53,7 +55,8 @@ const dirs = [
   [-1, -1],
 ];
 // Touch targets can lie behind scenery. Find the closest reachable path cell.
-export function trail(from, to) {
+export function trail(from, to, map="town") {
+  const walkable=(x,y)=>canWalk(x,y,map);
   const cols = Math.ceil(WORLD.width / step),
     rows = Math.ceil(WORLD.height / step);
   const coord = (i) => ({
@@ -85,10 +88,10 @@ export function trail(from, to) {
         x >= WORLD.width ||
         y >= WORLD.height ||
         seen.has(k) ||
-        !canWalk(x, y)
+        !walkable(x, y)
       )
         continue;
-      if (dx && dy && (!canWalk(x, p.y) || !canWalk(p.x, y))) continue;
+      if (dx && dy && (!walkable(x, p.y) || !walkable(p.x, y))) continue;
       seen.set(k, i);
       queue.push(k);
     }
@@ -135,9 +138,12 @@ export class Field {
     this.save = save;
     this.events = events;
     this.avatar = save.avatar;
-    this.pos = canWalk(save.x, save.y)
+    this.map=regionId(save.map);this.region=region(this.map);this.landmarks=save.campaignRevision?this.region.landmarks:LANDMARKS;
+    this.walkable=(x,y)=>canWalk(x,y,this.map);
+    this.encounterDistance=0;this.encounterThreshold=150+Math.random()*100;this.encounterPending=false;this.encounterGrace=5;
+    this.pos = this.walkable(save.x, save.y)
       ? { x: save.x, y: save.y }
-      : { ...LANDMARKS.spawn };
+      : { ...this.region.spawn };
     this.buddy = { x: this.pos.x - 13, y: this.pos.y + 4 };
     this.buddyDir = "right";
     this.buddyStride = 0;
@@ -159,11 +165,12 @@ export class Field {
     this.footTime = 0;
   }
   target() {
-    return objectives[this.save.stage][2];
+    return this.save.campaignRevision?fieldObjective(this.save)[2]:objectives[this.save.stage][2];
   }
   goto(name) {
-    const pos = LANDMARKS[name];
-    this.route = trail(this.pos, pos);
+    const pos = this.landmarks[name];
+    if(!pos)return;
+    this.route = trail(this.pos, pos,this.map);
     this.pending = name;
     if (distance(this.pos, pos) < 28) {
       this.route = [];
@@ -176,6 +183,7 @@ export class Field {
     this.pending = null;
   }
   update(dt, dx, dy, running = false) {
+    this.encounterGrace=Math.max(0,this.encounterGrace-dt);
     this.gait = running ? "run" : "walk";
     const speed = running ? 128 : 74;
     this.time += dt;
@@ -195,15 +203,15 @@ export class Field {
     } else if (this.pending) {
       const name = this.pending;
       this.pending = null;
-      if (distance(this.pos, LANDMARKS[name]) < 42) this.events.interact(name);
+      if (distance(this.pos, this.landmarks[name]) < 42) this.events.interact(name);
     }
     const old = { ...this.pos },
       amount = Math.hypot(dx, dy) || 1,
       delta = dt * speed;
     const x = this.pos.x + (dx / amount) * delta,
       y = this.pos.y + (dy / amount) * delta;
-    if (canWalk(x, this.pos.y)) this.pos.x = x;
-    if (canWalk(this.pos.x, y)) this.pos.y = y;
+    if (this.walkable(x, this.pos.y)) this.pos.x = x;
+    if (this.walkable(this.pos.x, y)) this.pos.y = y;
     const traveled = distance(this.pos, old);
     if (traveled > 0.01) {
       this.lastStep = this.time;
@@ -250,10 +258,13 @@ export class Field {
       }
     }
     this.moving = this.time - this.lastStep < 0.08;
-    this.near =
-      ["camp", "shrine", "arena", ...(this.save.stage >= 3 ? ["erix"] : [])].find(
-        (k) => distance(this.pos, LANDMARKS[k]) < 42,
-      ) || "";
+    const places=this.save.campaignRevision?Object.keys(this.landmarks):["camp","shrine","arena",...(this.save.stage>=3?["erix"]:[])];
+    this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34).sort((a,b)=>distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
+    if(this.save.campaignRevision&&this.save.renzoDone&&traveled>0&&this.encounterGrace===0&&inHabitat(this.map,this.pos.x,this.pos.y)&&!this.encounterPending){
+      this.encounterDistance+=traveled;
+      if(this.encounterDistance>=this.encounterThreshold){this.encounterDistance=0;this.encounterPending=true;this.events.encounter?.();}
+    }
+
   }
   draw(ctx, w, h) {
     const scale = clamp(
@@ -276,14 +287,16 @@ export class Field {
     ctx.scale(scale, scale);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    drawWorld(ctx, x, y, vw, vh, this.time);
-    const chars = [
-      { id: this.avatar, ...this.pos, player: true },
-      { id: "warren_ellis", ...LANDMARKS.camp },
-      { id: "renzo", ...LANDMARKS.arena },
-    ];
-    if (this.save.stage >= 3) chars.push({id:"erix", ...LANDMARKS.erix});
-    if (!this.save.starter) {
+    drawWorld(ctx, x, y, vw, vh, this.time,this.map);
+    const chars = [{id:this.avatar,...this.pos,player:true},
+      ...(this.save.campaignRevision?this.region.npcs.filter(([id])=>id!=="obelisk_grunt"||!this.save.rescued).map(([id,spot])=>({id,...this.landmarks[spot]})):[{id:"warren_ellis",...LANDMARKS.camp},{id:"renzo",...LANDMARKS.arena},...(this.save.stage>=3?[{id:"erix",...LANDMARKS.erix}]:[])])];
+    if(this.save.campaignRevision&&this.map!=="town"){
+      for(const [name,pos]of Object.entries(this.landmarks)){
+        if(!["town","rest","scout"].includes(name))continue;
+        diamond(ctx,pos.x-x,pos.y-y-15,1,name==="rest"?"#a9f4dc":name==="scout"?"#bdde7c":"#e9dbaa");
+      }
+    }
+    if (!this.save.starter && this.map==="town") {
       chars.push(
         {
           id: "flarepaw",
@@ -312,7 +325,7 @@ export class Field {
         mon: true,
         follower: true,
       });
-    if (this.save.stage === 1)
+    if (!this.save.campaignRevision && this.save.stage === 1)
       chars.push({
         id: this.events.wild(),
         ...LANDMARKS.shrine,
@@ -357,14 +370,14 @@ export class Field {
         const frame = c.player && this.moving
           ? walk[Math.floor(this.stride * walk.length) % walk.length]
           : 0;
-        const img = person(c.id, dir, frame, gait) || person(c.id, dir, 0);
+        const img = c.player ? person(c.id, dir, frame, gait) || person(c.id, dir, 0) : personStill(c.id);
         const height = c.id === "warren_ellis" ? 52 : 49;
         shadow(ctx, sx, sy, height * 0.16);
         drawCel(ctx, img, BONDER_FRAME, sx, sy, height, c.id === "amari" && dir === "left" ? -1 : 1);
       }
     }
-    drawWorldFront(ctx, x, y, vw, vh, this.time, this.pos.y);
-    const dest = LANDMARKS[this.target()];
+    drawWorldFront(ctx, x, y, vw, vh, this.time, this.pos.y,this.map);
+    const dest = this.landmarks[this.target()]||this.region.spawn;
     diamond(
       ctx,
       dest.x - x,

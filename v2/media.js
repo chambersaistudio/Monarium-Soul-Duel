@@ -5,6 +5,7 @@ export {
   warmWalker,
   creature,
   person,
+  personStill,
 } from "./frame-cache.js";
 let enabled = true,
   track = null,

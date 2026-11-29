@@ -1,3 +1,4 @@
+import {region as regionSpec,regionId,regionWalkable} from "./regions.js";
 import { territory, solids } from "./assets/hd/world/terrain.js";
 import { motionPieces } from "./assets/hd/world/motion.js";
 
@@ -31,7 +32,8 @@ for (let index = 0; index < navigable.length; index++) {
     territory.some((area) => inside(x, y, area)) &&
     !solids.some((area) => inside(x, y, area));
 }
-export function canWalk(x, y) {
+export function canWalk(x, y, map = "town") {
+  if(regionId(map)!=="town") return regionWalkable(map,x,y);
   return (
     Number.isFinite(x) &&
     Number.isFinite(y) &&
@@ -76,8 +78,10 @@ function prepare(image) {
 export async function prepareArena(portrait) {
   await prepare(arenaImage(portrait));
 }
-export async function prepareWorld() {
-  await prepare(region);
+const regionImages = new Map();
+function regionImage(map) {if(!regionImages.has(map))regionImages.set(map,artwork(regionSpec(map).art));return regionImages.get(map);}
+export async function prepareWorld(map="town") {
+  await prepare(map==="town" ? region : regionImage(map));
 }
 const ready = (img) => img.complete && img.naturalWidth > 0;
 const tau = 2 * Math.PI;
@@ -420,7 +424,12 @@ function landmarkMotion(ctx, view, t) {
     }
   }
 }
-export function drawWorld(ctx, cameraX, cameraY, width, height, time = 0) {
+export function drawWorld(ctx, cameraX, cameraY, width, height, time = 0, map="town") {
+  if(map!=="town") {
+    const image=regionImage(map);ctx.save();ctx.fillStyle="#224b41";ctx.fillRect(0,0,width,height);ctx.translate(-cameraX,-cameraY);
+    if(ready(image))ctx.drawImage(image,0,0,WORLD.width,WORLD.height);
+    petals(ctx,{x:cameraX,y:cameraY,w:width,h:height},time);ctx.restore();return;
+  }
   const view = { x: cameraX, y: cameraY, w: width, h: height };
   ctx.save();
   ctx.fillStyle = "#273f4a";
@@ -468,7 +477,9 @@ export function drawWorldFront(
   height,
   time = 0,
   playerY = Infinity,
+  map = "town",
 ) {
+  if(map!=="town")return;
   const view = { x: cameraX, y: cameraY, w: width, h: height };
   ctx.save();
   ctx.translate(-cameraX, -cameraY);

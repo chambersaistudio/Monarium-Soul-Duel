@@ -16,7 +16,7 @@ export const combatMonari = [...starters, "umbrelette", "miko", "voltkit", "pang
 export const combatSkins = ["uvee-astral"];
 export const walkingMonari = [...starters, "umbrelette"];
 export const playableBonders = ["amari", "player"];
-export const npcs = ["warren_ellis", "renzo", "erix"];
+export const npcs = ["warren_ellis", "renzo", "erix", "sera", "obelisk_grunt"];
 export const combatClips = [
   "idle",
   "strike",
