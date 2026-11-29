@@ -4,6 +4,11 @@
 
 The creator assigned the First Rift mobile game, its gameplay, visuals, and sprite production to Codex. The live 2.0 entry is `index.html` and `v2/`. Build from the current production branch, keep the individual frame folders, and verify the mobile story and duel routes. See [the checkpoint](docs/gameplay/THE_FIRST_RIFT.md). The older ownership guidance below describes the Classic engine and tools.
 
+
+## Official vocabulary
+
+The creatures are **Monari**, spelled M-O-N-A-R-I, singular and plural. The franchise and in-game encyclopedia are **Monarium** and **Monarium Codex**. The creator frequently uses speech-to-text; transcribed alternate spellings are not canon changes. Normalize them to Monari in all dialogue, menus, Codex entries, prompts and new documentation. Never rename existing asset paths or save IDs just to fix display text. First Rift enforces vocabulary at the display boundary and during production builds; keep these guards in place. Do not invent evolution lines, stages, forms or missing canonical species information.
+
 ## Classic collaboration
 
 This repository uses two AI coding agents with intentionally separate areas of ownership.

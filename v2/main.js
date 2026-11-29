@@ -1,3 +1,6 @@
+import {protectDisplayVocabulary} from "./vocabulary.js";
+import {equipTechnique} from "./loadouts.js";
+import {teamView,partnerView,movePickerView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
 import {createCampaign,readCampaign,writeCampaign,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,PARTY_LIMIT} from "./campaign.js";
@@ -29,6 +32,8 @@ import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 
 const stick = new Thumbstick();
+protectDisplayVocabulary(document.querySelector("#app"));
+let codexState={search:"",filter:"all"};
 
 const canvas = document.querySelector("#scene"),
   ctx = canvas.getContext("2d");
@@ -152,7 +157,12 @@ function modal(name, html, callback) {
     '<section class="sheet" role="dialog" aria-modal="true" aria-label="' +
     ({
       pick: "Choose a Monari",
-      guide: "Field guide",
+      guide: "Battle field guide",
+      codex: "Monarium Codex",
+      partner: "Monari summary",
+      moves: "Monari techniques",
+      bag: "Bag",
+      menu: "Start menu",
       avatar: "Choose your Bonder",
       pause: "Pause menu",
       result: "Duel result",
@@ -195,10 +205,10 @@ function title() {
     button("start", save ? "Continue game" : "Start game", "gold", "play") +
     '<div class="sub-actions">' +
     button("practice", "Practice duel", "ghost", "swords") +
-    button("guide", "Field guide", "ghost", "book") +
+    button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.2</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.3</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -308,7 +318,7 @@ function guide() {
       [["Basic", m.moves[0]], ...m.techniques.map(t => { const p = moveProfile(id, t.clip, t); return [t.element + " · " + t.cost + " Aura · " + p.weight + " / " + p.range + (p.armor ? " · Timed armor" : ""), t.name]; }), ["Soul Burst", m.moves[3]]]
         .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
-      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves strength and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>The four battle techniques above are equipped in this chapter. Later moves are Codex learnset plans.</small></details><details class="learnset"><summary>Battle rules &amp; elements</summary><p>Basic attacks cost no Aura. Fast fighters can chain four; sturdy fighters three, then basics recover briefly. Pause for 0.9 seconds to reset the chain. Each attack must finish before another starts. Techniques have individual cooldowns and can follow a finished move immediately, with enough Aura. Hold Basic for a charged strike. Hits require contact; attacks can miss a moving target.</p><p>Guard costs 8 Aura plus 14 per second, lasts up to 2 seconds plus its release, and can break. A guard timed in the first 0.16 seconds takes less chip damage. Aura Step costs no Aura and has its own cooldown: evade during its middle, not its startup or landing. Both sides follow the same rules.</p><p>Close attacks approach using Speed. Mid-range Vine Lash stays planted and can miss distant targets. Long projectiles have limited travel. Light hits can interrupt wind-up; simultaneous contacts trade. A gold glow marks a move’s active armor window: light hits still deal damage but cannot stop it. Heavy hits can break armor. Startup and recovery remain vulnerable.</p><p>Fire beats Flora. Flora beats Water. Water beats Fire. Super-effective moves deal 1.75× damage; resisted moves deal 0.75×. Dual-type defenses average the two matchups. Each move uses its listed element.</p></details><div class="page-nav">' +
+      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves strength and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>Open Start → Your Monari → Summary → Techniques to manage your partner’s four slots. Learned battle techniques can be equipped; later Codex records remain documented until available.</small></details><details class="learnset"><summary>Battle rules &amp; elements</summary><p>Basic attacks cost no Aura. Fast fighters can chain four; sturdy fighters three, then basics recover briefly. Pause for 0.9 seconds to reset the chain. Each attack must finish before another starts. Techniques have individual cooldowns and can follow a finished move immediately, with enough Aura. Hold Basic for a charged strike. Hits require contact; attacks can miss a moving target.</p><p>Guard costs 8 Aura plus 14 per second, lasts up to 2 seconds plus its release, and can break. A guard timed in the first 0.16 seconds takes less chip damage. Aura Step costs no Aura and has its own cooldown: evade during its middle, not its startup or landing. Both sides follow the same rules.</p><p>Close attacks approach using Speed. Mid-range Vine Lash stays planted and can miss distant targets. Long projectiles have limited travel. Light hits can interrupt wind-up; simultaneous contacts trade. A gold glow marks a move’s active armor window: light hits still deal damage but cannot stop it. Heavy hits can break armor. Startup and recovery remain vulnerable.</p><p>Fire beats Flora. Flora beats Water. Water beats Fire. Super-effective moves deal 1.75× damage; resisted moves deal 0.75×. Dual-type defenses average the two matchups. Each move uses its listed element.</p></details><div class="page-nav">' +
       round("prev", "Previous Monari", "left") +
       "<span>" +
       (guideIndex + 1) +
@@ -360,9 +370,8 @@ function renderFieldHUD() {
     "</small><strong>" +
     o[0] +
     "</strong></div></div><div>" +
-    round("journal", "Field journal and routes", "book") +
-    soundButton() +
-    round("pause", "Pause game", "pause") +
+    round("codex", "Monarium Codex", "book") +
+    button("pause", "Start", "field-start", "crest") +
     "</div></header>" +
     '<button class="objective" data-do="follow" aria-label="Follow trail to ' +
     o[0] +
@@ -434,7 +443,7 @@ function interact(location){
 function fieldJournal(){
   const o=fieldObjective(save);
   modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div>'+round("close","Close","close")+'</div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
-    if(act==="close"){closePanel();return;}
+    if(act==="close"){startMenu();return;}
     if(act.startsWith("travel-")){if(act.slice(7)===save.map){closePanel();return;}travel(act.slice(7));return;}
     if(act==="export-save"){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-field-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save backup exported");}
     if(act==="import-save"){
@@ -450,10 +459,57 @@ function partnerSummary(id) {
     (p.bondLevel < 10 ? p.bondXP + "/" + bondXPNeeded(p.bondLevel) + " Bond XP" : "Max bond");
 }
 function team(){
-  modal("team",'<div class="sheet-head"><div><div class="kicker">'+save.team.length+'/'+PARTY_LIMIT+' field partners · '+save.collection.length+' registered</div><h2>Your partners</h2></div>'+round("close","Close","close")+'</div><p class="progression-help">Choose a lead and up to four field partners. Additional partners stay in reserve. Rest at a field station to restore HP.</p><div class="pick-list">'+save.collection.map(id=>'<div class="partner-entry"><img src="'+portrait(id)+'" alt=""><div><strong>'+monari[id].name+(save.active===id?' · Lead':'')+'</strong><small>'+partnerSummary(id)+'<br>'+save.health[id]+'/'+maximumHP(save,id)+' HP · '+(save.team.includes(id)?"Field team":"Reserve")+'</small><div class="partner-actions">'+(save.team.includes(id)?button("lead-"+id,"Make lead","ghost"):"")+button("party-"+id,save.team.includes(id)?"To reserve":"To field team","ghost")+'</div></div></div>').join("")+'</div>',act=>{
+  modal("team",teamView(save),act=>{
+    if(act==="menu"){startMenu();return;}
     if(act==="close"){closePanel();renderFieldHUD();return;}
-    if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){save.active=act.slice(5);warmCreature(save.active);persist();team();}
+    if(act.startsWith("inspect-")){partnerPanel(act.slice(8));return;}
+    if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){save.active=act.slice(5);warmCreature(save.active);persist();team();return;}
     if(act.startsWith("party-")){const error=toggleParty(save,act.slice(6));if(error)hint(error);else{persist();team();}}
+  });
+}
+function partnerPanel(id,tab="stats"){
+  if(!save?.collection.includes(id))return;
+  modal("partner",partnerView(save,id,tab),act=>{
+    if(act==="team"){team();return;}
+    if(act==="stats"||act==="moves"){partnerPanel(id,act);return;}
+    if(act.startsWith("slot-")){movePicker(id,Number(act.slice(5)));return;}
+    if(act.startsWith("codex-"))codexEntry(id);
+  });
+}
+function movePicker(id,slot){
+  modal("moves",movePickerView(save,id,slot),act=>{
+    if(act==="moves-back"){partnerPanel(id,"moves");return;}
+    if(act.startsWith("equip-")){const error=equipTechnique(save,id,slot,act.slice(6));if(error)hint(error);else{persist();hint("Technique equipped");partnerPanel(id,"moves");}}
+  });
+}
+function codex(){
+  modal("codex",codexView(save,codexState,mode==="field"),act=>{
+    if(act==="menu"){startMenu();return;}
+    if(act==="close"){closePanel();return;}
+    if(act.startsWith("entry-")){codexEntry(act.slice(6));return;}
+    if(act.startsWith("filter-")){codexState.filter=act.slice(7);codex();}
+  });
+  overlay.querySelector("#codex-search").addEventListener("input",event=>{
+    codexState.search=event.target.value;
+    overlay.querySelector("#codex-results").innerHTML=codexCards(save,codexState);
+  });
+}
+function codexEntry(id){
+  if(!ids.includes(id))return;
+  modal("codex",codexEntryView(save,id,mode==="field"),act=>{if(act==="codex-back")codex();else if(act.startsWith("partner-"))partnerPanel(id);});
+}
+function bag(){modal("bag",bagView(),()=>startMenu());}
+function startMenu(){
+  if(mode!=="field")return;
+  const lead=save.active;
+  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div>'+round("resume","Return to field","close")+'</div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monarium Codex","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("title","Title screen","secondary","back")+'</div>',act=>{
+    if(act==="team"){team();return;}
+    if(act==="codex"){codex();return;}
+    if(act==="bag"){bag();return;}
+    if(act==="journal"){fieldJournal();return;}
+    if(act==="sound"){setSound(!soundEnabled());startMenu();return;}
+    if(act==="title"){persist();title();return;}
+    closePanel();renderFieldHUD();
   });
 }
 function startBattle(id, enemy, kind, record=null) {
@@ -472,7 +528,7 @@ function startBattle(id, enemy, kind, record=null) {
     { hint, finish: finishBattle },
     kind === "practice" ? [] : save.team,
     {partners:kind==="practice"?{}:save.partners,
-      ...(kind!=="practice"?{health:save.health}:{}),
+      ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts}:{}),
       ...(record?{enemy:partnerRecord(enemy,{},record)}:{})},
   );
   duel.encounterRecord=record;
@@ -551,7 +607,7 @@ function renderBattleHUD() {
     '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong><small>Free</small></button></div>' +
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
-    '<div class="techs">' + m.techniques.map((t, i) =>
+    '<div class="techs">' + duel.p.techniques.map((t, i) =>
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + icon(t.icon) + '<strong>' + t.name + '</strong><small data-cost="' + i + '">' + t.cost + ' Aura</small></button>'
     ).join("") + '</div></div>' +
     '<div class="relay-controls"><button class="battle-circle relay" data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
@@ -608,7 +664,7 @@ function updateBattleHUD() {
   const burst = screen.querySelector('[data-attack="signature"]');
   burst.setAttribute("aria-disabled", String(busy || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
-  monari[d.p.id].techniques.forEach((t, i) => {
+  d.p.techniques.forEach((t, i) => {
     const el = screen.querySelector('[data-attack="tech' + i + '"]');
     const left = d.p.cooldowns[i];
     el.disabled = busy || left > 0 || d.aura < t.cost || d.p.level < t.level;
@@ -621,7 +677,7 @@ function updateBattleHUD() {
     ? "Entering the arena…"
     : d.tell
       ? "Incoming " +
-        (d.tell.startsWith("tech") ? monari[d.e.id].techniques[Number(d.tell.slice(4))].name : monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2, signature: 3 }[d.tell]]) +
+        (d.tell.startsWith("tech") ? d.e.techniques[Number(d.tell.slice(4))].name : monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2, signature: 3 }[d.tell]]) +
         " · Guard or step"
       : d.charging && d.charge >= 0.43
         ? "Charged · release!"
@@ -636,8 +692,8 @@ function finishBattle(outcome){
   if(won)chime();
   const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
-  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Soulwood Glade and Prism Coast are open through your journal or the marked town exits.":kind==="grunt"?"The SoulSprite cages open. The freed Minari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("again","Choose another fighter","gold")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
+  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Soulwood Glade and Prism Coast are open through your journal or the marked town exits.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
+  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("again","Choose another fighter","gold")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
     if(kind==="practice"){title();if(act==="again")pick("practice");return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
     if(act==="recover"){recover();return;}
@@ -646,6 +702,7 @@ function finishBattle(outcome){
 }
 function pause() {
   if (panel) return;
+  if(mode==="field"){startMenu();return;}
   const inField = mode === "field";
   modal(
     "pause",
@@ -717,6 +774,7 @@ function doAction(act) {
   if (act === "practice") pick("practice");
   else if (act === "erix-test") pick("erix-test");
   else if (act === "guide") guide();
+  else if (act === "codex") codex();
   else if (act === "pause") pause();
   else if (act === "team") team();
   else if (act === "journal") fieldJournal();
@@ -795,7 +853,7 @@ window.addEventListener("keydown", (e) => {
   if (k === "Escape") {
     if (e.repeat) return;
     if (panel) {
-      if (["guide", "avatar", "pick", "team", "pause", "journal", "encounter"].includes(panel)) {
+      if (["guide", "avatar", "pick", "team", "pause", "journal", "encounter", "menu", "partner", "moves", "codex", "bag"].includes(panel)) {
         if(panel==="encounter"&&field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}
         closePanel();
         if(mode==="field")renderFieldHUD();
@@ -804,6 +862,7 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (panel) return;
+  if(mode==="field"&&k==="Enter"){e.preventDefault();startMenu();return;}
   if (mode === "field" && (k === "Shift" || k === "b")) {
     e.preventDefault();
     keys.add(k);

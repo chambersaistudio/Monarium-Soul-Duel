@@ -24,6 +24,7 @@ export function elementMatchup(element, defender) {
   return types.reduce((sum, t) => sum + getElementModifier(element, t), 0) / types.length;
 }
 export function attackKind(actor, action) {
+  if(action.technique?.kind)return action.technique.kind;
   const id = action.technique?.id;
   if (actor.id === "uvee" && action.move === "signature") return "projectile";
   if (id === "seed-shot") return "projectile";
@@ -103,7 +104,7 @@ export function moveProfile(id, move, technique) {
       ((id === "pangnor" || (id === "sproutodon" && !technique)) && ["cast", "signature"].includes(move))) profile.range = "Area";
   if ((id === "pangnor" && move === "heavy") || key === "breaker-ram" ||
       (id === "droplet" && move === "signature")) profile.armor = 2;
-  return profile;
+  return Object.assign(profile, technique?.profile);
 }
 export function approachSpeed(speed) { return clamp(.90 + (speed - 44) * .01, .65, 1.15); }
 export function armorActive(action) {

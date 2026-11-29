@@ -1,3 +1,4 @@
+import { equippedTechniques } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
@@ -26,6 +27,8 @@ export class Duel {
     this.e = fighter(enemy, kind === "wild" ? 78 : monari[enemy].stats.hp, .77,
       options.enemy ?? encounterRecord(kind, this.p.level));
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id])));
+    for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level);
+    this.e.techniques=equippedTechniques(this.e.id,null,this.e.level);
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
     this.swapLock = 0; this.guardHeld = false; this.beat = 0; this.clock = 0;
     this.ai = 1; this.started = false; this.tell = ""; this.tellLeft = 0;
@@ -72,7 +75,7 @@ export class Duel {
   startAction(actor, input) {
     if (!this.ready(actor)) return false;
     const slot = /^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1;
-    const technique = slot >= 0 ? monari[actor.id].techniques[slot] : null;
+    const technique = slot >= 0 ? actor.techniques[slot] : null;
     const move = technique?.clip ?? input;
     if (!Object.hasOwn(DURATION, move)) return false;
     if (technique && (actor.level < technique.level || actor.cooldowns[slot] > 0)) return false;
@@ -100,7 +103,7 @@ export class Duel {
     const origin = combatPose(actor), aim = combatPose(opponent);
     const duration = technique?.duration ?? DURATION[move] * (move === "strike" ? monari[actor.id].recovery : 1);
     const combo = actor.id === "flarepaw" ? palmContacts(move, technique) :
-      actor.id === "miko" && (technique?.id === "miko-0" || move === "signature") ? [.32, .43, .54, .65] : [];
+      actor.id === "miko" && (technique?.id === "miko-0" || technique?.id === "pulse-paw" || move === "signature") ? [.32, .43, .54, .65] : [];
     const contacts = combo.length > 1 ? combo : [IMPACT_TIME[move] ?? .5];
     actor.act = { move, technique, t: 0, duration, hit: false, contactIndex: 0,
       originX: origin.x, aimX: aim.x, dir: actor.homeX < opponent.homeX ? 1 : -1,
@@ -350,7 +353,7 @@ export class Duel {
         if (this.p.basicCount >= 2 && this.e.aura >= 20 && this.random() < .55) {
           this.startAction(this.e, "guard"); this.ai = .35;
         } else {
-          const available = monari[this.e.id].techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost &&
+          const available = this.e.techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost &&
             (moveProfile(this.e.id, t.clip, t).range !== "Mid" || Math.abs(combatPose(this.p).x - combatPose(this.e).x) <= moveProfile(this.e.id, t.clip, t).reach + COMBAT.bodyX));
           this.tell = this.e.burst >= 100 ? "signature" : this.beat % 3 !== 1 && available.length ? "tech" + available[this.beat % available.length].i : this.beat % 2 ? "strike" : "heavy";
           this.tellLeft = this.kind === "wild" ? .8 : .55;

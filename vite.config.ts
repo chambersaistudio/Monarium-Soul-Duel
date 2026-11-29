@@ -2,6 +2,7 @@ import { readFileSync, cpSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
+import { assertPlayerVocabulary } from "./tools/player-vocabulary.mjs";
 import { distributeArt, packGroup } from "./tools/hd-art/distribute.mjs";
 
 const intakeBatchPath = resolve(
@@ -32,6 +33,7 @@ function localIntakeData(): Plugin {
 export default defineConfig({
   base: "/",
   plugins: [
+    {name:"monarium-official-vocabulary", async buildStart(){await assertPlayerVocabulary();}},
     localIntakeData(),
     {
       name: "monarium-field-assets",

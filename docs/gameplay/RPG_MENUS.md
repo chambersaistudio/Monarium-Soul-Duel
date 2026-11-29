@@ -1,0 +1,33 @@
+# Monarium field RPG menus
+
+The official creature name is **Monari**, singular and plural, spelled M-O-N-A-R-I. The encyclopedia is **Monarium Codex**. Speech-to-text variations do not change these names.
+
+## Start and team management
+
+The field HUD has a visible Start button. Enter or Escape also opens Start while exploring. Start contains Your Monari, Monarium Codex, Bag, Journal & routes, audio and return-to-title controls. Battles retain their existing pause menu; field loadouts cannot be edited during combat.
+
+Your Monari orders the current lead first with a gold border and LEAD MONARI badge, then other field partners, then reserves. This display order does not rewrite the underlying relay order. Changing lead immediately updates the menu, follower and team roster. The Start screen also identifies the lead and its current HP.
+
+Summary shows current/max HP, level and level XP, Bond and Bond XP, six combat stats, starting Sync, Aura capacity, taxonomy, ability name and effect. HP uses the same level formula as Duel; other reference stats are those consumed by the existing combat calculations. Level strength and Bond/Sync modifiers still apply during damage resolution.
+
+## Techniques
+
+Each owned partner has a saved four-slot loadout under campaign `loadouts`, keyed by stable species ID. Older saves receive their original four techniques. Choose Summary → Techniques → Change to equip a learned, compatible technique. Choosing a technique already equipped exchanges slots instead of duplicating its cooldown. Locked techniques remain visibly level gated; combat also enforces the requirement.
+
+The compatible shared catalog supplies move records. The runtime registry includes supported Neutral body/paw attacks, Gloom Pulse, Gale Shear, Spark Knuckle and Prism Bolt, alongside each species' original four techniques. Anatomy and element compatibility apply. Uvee does not receive the paw-combination presentation. Unproduced signature/energy-blade choreography remains a documented record rather than an equip option. No new blade or tentacle animation is represented as completed.
+
+Native move timings, costs, effects and collision behavior remain intact when moved to a different slot. Equipped choices are copied onto Duel actors and used consistently by the HUD, costs, cooldowns, AI notifications and contact calculations. Practice and enemy kits retain their original defaults. XP/Bond rewards never overwrite loadouts. Level-up results list newly available techniques.
+
+## Codex and Bag
+
+The Codex includes the nine released species with name/type/taxonomy search, All/Observed/Partners filters, research state, stats, ability, description and move records. Entries use stable species IDs and alphabetical display, without invented global species numbers or evolution chains. Missing evolution data says it is not yet documented. Astral Bloom is identified as Uvee's existing temporary battle form; its type remains Aether.
+
+Bag is an explicit empty inventory in this checkpoint. It does not grant potions or pretend that item use, shops or capture supplies are implemented. Field stations remain the available healing mechanic. Inventory contents and item use are a later gameplay pass.
+
+## Vocabulary enforcement
+
+`v2/vocabulary.js` normalizes the common alternate spelling to Monari on the live display boundary, including dynamically added text, dialogue and accessible labels. It leaves asset URLs, save keys and typed input values intact. `tools/player-vocabulary.mjs` also rejects the alternate spelling in authored live source during builds. `AGENTS.md` records the official spelling for future contributors. Keep legacy internal identifiers and stored data compatible; fix the presentation instead of renaming assets en masse.
+
+## Verification
+
+`tools/rpg.test.ts` covers lead order/highlight, combat-aligned summaries, slot swaps, independent costs/cooldowns, loadout persistence/migration, level/anatomy gates, unavailable signatures, new-technique rewards, reordered Uvee defenses, Codex discovery/search, vocabulary normalization and build rejection of typos. Run it with the existing First Rift, progression, combat, Uvee, battle FX and campaign suites. Verify Start → team → summary → techniques, Codex filters and Bag on portrait and landscape mobile layouts.

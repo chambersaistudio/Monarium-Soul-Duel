@@ -1,7 +1,7 @@
 // Opaque-body stroke only: transparent aura and soft shadows stay soft.
 // Generated once during frame decoding and disposed with the existing clip LRU.
 // Reviewed additions only. Source art already includes its own linework;
-// new Minari and alternate forms keep that linework by default.
+// new Monari and alternate forms keep that linework by default.
 export const extraOutlinePixels = Object.freeze({ sproutodon: 3, umbrelette: 3, pangnor: 3 });
 export function outlineWidthFor(id) { return extraOutlinePixels[id] || 0; }
 export function outlineCel(image, radius = 0) {
