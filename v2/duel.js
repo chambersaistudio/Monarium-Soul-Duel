@@ -24,12 +24,14 @@ export class Duel {
     this.kind = kind; this.events = events; this.random = options.random ?? Math.random;
     const records = options.partners ?? {};
     this.p = fighter(player, monari[player].stats.hp, .23, partnerRecord(player, records[player]));
-    this.e = fighter(enemy, kind === "wild" ? 78 : monari[enemy].stats.hp, .77,
+    this.e = fighter(enemy, kind === "wild" ? Math.round(monari[enemy].stats.hp*.85) : monari[enemy].stats.hp, .77,
       options.enemy ?? encounterRecord(kind, this.p.level));
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id])));
     for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level);
     this.e.techniques=equippedTechniques(this.e.id,null,this.e.level);
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
+    this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r));a.techniques=equippedTechniques(a.id,null,a.level);return a;});
+    this.enemyTeamSize=1+this.enemyBench.length;this.defeatedEnemies=[];this.rosterRevision=0;
     this.swapLock = 0; this.guardHeld = false; this.beat = 0; this.clock = 0;
     this.ai = 1; this.started = false; this.tell = ""; this.tellLeft = 0;
     this.label = ""; this.labelLeft = 0; this.shake = 0; this.stop = 0;
@@ -167,7 +169,7 @@ export class Duel {
       if (target.aura < pressure) { target.aura = 0; blocked = false; guardBreak = true; this.interrupt(target, .65); }
       else {
         target.aura -= pressure;
-        value = Math.max(1, Math.round(value * (perfect ? .1 : .35) * (target.ability.guardDamage ?? 1)));
+        value = Math.max(1, Math.round(value * (perfect ? .1 : .35) * (target.ability.guardDamage ?? 1) * (target.act?.technique?.guardReduction ?? 1)));
         if (!action.guardRewarded) {
           action.guardRewarded = true; target.contribution++; shiftSync(target, perfect ? 7 : 3);
           target.burst = clamp(target.burst + (perfect ? 12 : 5), 0, 100);
@@ -274,6 +276,10 @@ export class Duel {
     for (const [a, b] of [[this.p, this.e], [this.e, this.p]]) {
       const act = a.act; if (!act) continue;
       const t = act.t / act.duration;
+      if(act.kind==='support'&&!act.hit&&t>=act.contact){
+        act.hit=true;act.contactIndex=1;const heal=Math.min(a.max-a.hp,Math.round(a.max*act.technique.heal*(a.ability.healing??1)));
+        a.hp+=heal;if(heal>0){a.contribution++;this.pop.push({x:combatPose(a).x,text:'+'+heal+' HP',life:.9,color:'#b9f5be'});}else this.pop.push({x:combatPose(a).x,text:'HP FULL',life:.65,color:'#b9f5be'});
+      }
       if (act.kind === "projectile" && !act.released && t >= .3) {
         act.released = true;
         if (a.id === "uvee" && act.move === "signature") {
@@ -333,11 +339,18 @@ export class Duel {
       }
       a.x = a.homeX;
     }
-    if (this.p.hp <= 0 || this.e.hp <= 0) {
-      this.over = this.p.hp > 0 && this.e.hp <= 0 ? "win" : "lose";
-      this.endDelay = .84; this.tell = ""; this.tellLeft = 0;
-      if (this.p.hp <= 0 && this.e.hp <= 0) { this.label = "Double knockout · rematch"; this.labelLeft = 2; }
-      return;
+    if(this.p.hp<=0||this.e.hp<=0){
+      const playerAlive=this.p.hp>0||this.bench.some(a=>a.hp>0),enemyAlive=this.e.hp>0||this.enemyBench.some(a=>a.hp>0);
+      if(!playerAlive||!enemyAlive){
+        this.over=playerAlive&&!enemyAlive?'win':'lose';this.endDelay=.84;this.tell='';this.tellLeft=0;
+        if(!playerAlive&&!enemyAlive){this.label='Double knockout · rematch';this.labelLeft=2;}return;
+      }
+      const names=[];
+      if(this.p.hp<=0){const incoming=this.bench.splice(this.bench.findIndex(a=>a.hp>0),1)[0];this.bench.push(this.p);this.p=incoming;names.push('Your '+monari[incoming.id].name);}
+      if(this.e.hp<=0){this.defeatedEnemies.push(this.e);this.e=this.enemyBench.shift();names.push(monari[this.e.id].name);}
+      for(const a of [this.p,this.e]){a.act=null;a.returning=null;a.x=a.homeX;a.lock=.65;}
+      this.cancelCharge();this.guardHeld=false;this.projectiles=[];this.tell='';this.tellLeft=0;this.ai=.85;this.stop=.35;this.rosterRevision++;
+      this.label=names.join(' / ')+' takes the field';this.labelLeft=1.4;return;
     }
     if (!this.started) return;
     if (this.tellLeft > 0) {
@@ -353,7 +366,7 @@ export class Duel {
         if (this.p.basicCount >= 2 && this.e.aura >= 20 && this.random() < .55) {
           this.startAction(this.e, "guard"); this.ai = .35;
         } else {
-          const available = this.e.techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost &&
+          const available = this.e.techniques.map((t, i) => ({ t, i })).filter(({t, i}) => t.level <= this.e.level && this.e.cooldowns[i] <= 0 && this.e.aura >= t.cost && (t.kind!=='support'||this.e.hp<this.e.max*.75) &&
             (moveProfile(this.e.id, t.clip, t).range !== "Mid" || Math.abs(combatPose(this.p).x - combatPose(this.e).x) <= moveProfile(this.e.id, t.clip, t).reach + COMBAT.bodyX));
           this.tell = this.e.burst >= 100 ? "signature" : this.beat % 3 !== 1 && available.length ? "tech" + available[this.beat % available.length].i : this.beat % 2 ? "strike" : "heavy";
           this.tellLeft = this.kind === "wild" ? .8 : .55;

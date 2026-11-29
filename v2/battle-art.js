@@ -1,3 +1,4 @@
+import {surveyMonari} from './survey-species.js';
 // Effects use one creature-height as a drawing unit. All animation is sampled
 // from normalized action time, so pausing, mirroring, and hitstop stay in sync.
 export const IMPACT_TIME = Object.freeze({
@@ -37,6 +38,8 @@ const ink = {
     white: "#f1ffb7",
   },
 };
+const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],aether:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
+for(const [id,m]of Object.entries(surveyMonari)){const [deep,dark,mid,light]=surveyPalette[m.fx];ink[id]={deep,dark,mid,light,white:'#ffffff'};}
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a));
 const ease = (n) => n * n * (3 - 2 * n);
@@ -689,6 +692,7 @@ function guard(c, id, p, t, time) {
 // Expansion effects are separate from character cels and share the same
 // normalized contact time as damage. White Miko Aura is Neutral, not lightning.
 function expansionFX(c, id, p, t, d, hit, move) {
+  if(surveyMonari[id]){surveyStrike(c,id,p,t,d,hit,move);return;}
   const u = phase(t, .25, hit), fade = 1 - phase(t, hit + .08, .97);
   if (u <= 0 || fade <= 0) return;
   const x = mix(.15, d, ease(u)), y = -.38;
@@ -795,7 +799,8 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
   const p = ink[shot.actor.id];
   if (!p) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius);
-  if (shot.actor.id === "uvee") {
+  if(surveyMonari[shot.actor.id])surveyProjectile(ctx,shot,p,time);
+  else if (shot.actor.id === "uvee") {
     const wave = shot.action.technique?.id === "uvee-orbital-wave";
     ellipse(ctx, 0, 0, wave ? 1.2 : 1, wave ? .6 : 1, p.mid);
     ring(ctx, 0, 0, 1.3, wave ? .7 : 1.1, p.light, .2, time*9, time*9+5.5);
@@ -913,6 +918,12 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
     for(let i=0;i<3;i++)ring(ctx,-.06-i*.10,-.38,.16,.33,p.light,.018,-1.3,1.3);
     ctx.restore();return;
   }
+  if(a.kind==='support'){
+    const life=Math.sin(Math.PI*t);ctx.globalAlpha*=life;
+    ring(ctx,0,-.05,.34,.12,p.light,.025,time*2,time*2+5.4);
+    for(let i=0;i<6;i++){const u=(t+i/6)%1;if(actor.id==='bloomfawn')leaf(ctx,Math.cos(i*1.04)*.23,-.15-u*.65,.12*(1-u*.4),time+i,p);else shard(ctx,Math.cos(i*1.04)*.25,-.15-u*.65,-1.57,.10,.04,p.white);}
+    ctx.restore();return;
+  }
   if(a.move==='guard') {
     guard(ctx,actor.id,p,t,time);
     if(key==='uvee-mirror-veil') {
@@ -994,3 +1005,30 @@ export function drawLiveImpact(ctx, hit, x, y, span) {
   }
   ctx.restore();
 }
+
+// Survey species keep their own motifs. All flight and hit positions still
+// come from collision-owned projectiles and attacks above.
+function surveyProjectile(c,shot,p,time){
+ const fx=surveyMonari[shot.actor.id].fx,variant=Number(shot.action.technique?.id?.split('-').at(-1))||0;
+ c.scale(Math.sign(shot.vx)||1,1);
+ if(fx==='blade'){for(let n=0;n<3;n++)shard(c,-n*.5,Math.sin(time*9+n)*.3,-.15,.95,.26,n%2?p.light:p.mid);ring(c,0,0,1.2,.75,p.white,.12,time*10,time*10+3.5);}
+ else if(fx==='petal'||fx==='flora'){for(let n=0;n<5;n++){const a=time*5+n*TAU/5;leaf(c,Math.cos(a)*.6,Math.sin(a)*.6,1,a,p);}if(fx==='petal')for(let n=0;n<3;n++)shard(c,-1-n*.4,Math.sin(time*15+n)*.4,0,.7,.15,p.white);}
+ else if(fx==='stone'){for(let n=0;n<3;n++){c.save();c.translate(-n*.6,(n%2-.5)*.45);c.rotate(time*5+n);shard(c,0,0,0,1.3,.9,n%2?p.mid:p.dark);shard(c,.1,-.15,-1.8,.7,.4,p.light);c.restore();}}
+ else if(fx==='lava'){for(let n=5;n>=0;n--)flame(c,-n*.48,Math.sin(time*18+n)*.18,1.3-n*.12,0,p,time+n);}
+ else if(fx==='current'||fx==='wool'){for(let n=0;n<(fx==='wool'?7:4);n++){const a=time*5+n*1.7;bubble(c,Math.cos(a)*.45-n*.25,Math.sin(a)*.6,.45,p);}if(fx==='current')for(let n=0;n<3;n++)shard(c,-n*.55,Math.sin(time*20+n)*.3,0,.8,.1,'#fff7ad');}
+ else if(fx==='shadow'){ellipse(c,0,0,.95,.72,p.deep);for(let n=0;n<3;n++)ring(c,-n*.15,0,1+n*.15,.8+n*.05,n%2?p.mid:p.light,.13,time*7+n,time*7+n+3.5);}
+ else {ellipse(c,0,0,.65,.65,p.mid);for(let n=0;n<4;n++){const a=time*4+n*1.57;shard(c,Math.cos(a)*.6,Math.sin(a)*.6,a,fx==='solar'?1.4:.55,.25,p.light);}ring(c,0,0,1.2,1.1,p.white,.11,time*5,time*5+4.5);}
+ if(variant===3)ring(c,0,0,1.55,.85,p.white,.12,time*9,time*9+4);
+}
+function surveyStrike(c,id,p,t,d,hit,move){
+ const pulse=Math.sin(Math.PI*phase(t,hit-.16,hit+.18));if(pulse<=0)return;
+ const fx=surveyMonari[id].fx;c.save();c.globalAlpha*=pulse;const x=Math.min(.5,d),y=-.35;
+ if(fx==='stone'){ring(c,x,-.02,.30,.08,p.light,.035);for(let i=0;i<5;i++)shard(c,x+(i-2)*.07,-.03,-1.57+(i-2)*.2,.12+pulse*.08,.07,i%2?p.mid:p.dark);}
+ else if(fx==='lava'){for(let i=0;i<3;i++)flame(c,x,y+(i-1)*.08,.16+i*.02,-.2,p,timeSeed(t,i));}
+ else if(fx==='current'||fx==='wool'){waterWheel(c,x,y,.22,t*12,p);for(let i=0;i<4;i++)bubble(c,x-.15+i*.06,y+Math.sin(i+t*8)*.10,.055,p);}
+ else if(fx==='flora'||fx==='petal'){for(let i=0;i<4;i++)leaf(c,x+(i-1.5)*.06,y+Math.sin(t*9+i)*.10,.19,t*5+i,p);}
+ else if(fx==='blade'||fx==='solar'){for(let i=0;i<3;i++)shard(c,x,y+(i-1)*.08,-.15,.24,.07,i%2?p.white:p.mid);ring(c,x-.06,y,.22,.27,p.light,.025,-1,1,t*2);}
+ else for(let i=0;i<3;i++)ring(c,x+i*.025,y,.20,.28,i%2?p.light:p.mid,.025,-1.2,1.2,i*.3);
+ c.restore();
+}
+const timeSeed=(t,i)=>Math.sin(t*20+i);

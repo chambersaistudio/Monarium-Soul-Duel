@@ -1,0 +1,101 @@
+{
+  "tool": "built-in image_gen",
+  "neutralPromptTemplate": "Use case: identity-preserve / background-extraction. Asset type: individual 2D battle sprite for Monarium. Extract the precise design of the LEFT/LEFTMOST first-stage character from the provided original evolution sheet. Preserve its face, colors, anatomy, markings and baby proportions; never use its older evolution. Full body facing RIGHT in a neutral battle-ready three-quarter side pose. Vibrant 2D cel-shaded art with a clean moderately bold dark outline matching the reference. Not pixel art or 3D. One isolated character centered on a genuinely transparent background. No text, card borders, logos, ground shadow, effects or other characters. Entire silhouette fits with generous transparent padding. Keep the body pleasantly round, not skinny.",
+  "attackPromptTemplate": "Use case: identity-preserve. Asset type: one individual 2D game attack key pose for Monarium. Use the provided neutral sprite as the exact character model. Change only its pose to the species-appropriate attack described below. Maintain the exact face, colors, anatomy, round body proportions, markings, number of limbs/digits and moderately bold dark outline. Full body facing RIGHT, three-quarter side view. No redesign, evolution, extra fingers or horns. Vibrant 2D cel shading, not 3D or pixel art. Genuinely transparent background, one character, no text, background, ground shadow, energy blasts or detached effects. Leave about 20 percent transparent padding. One pose only, not a sprite sheet.",
+  "species": [
+    {
+      "id": "sparail",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/1349420D-06C1-45EB-B70D-1D9EC035FCA1_1_105_c.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/sparail-neutral.webp",
+      "attackKey": "keys/sparail-attack.webp",
+      "attackPose": "Forward hop, silver wing cutting strike, beak right."
+    },
+    {
+      "id": "budzap",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/1A82DD5F-7786-4114-B46E-6A4E187B76F6_1_105_c.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/budzap-neutral.webp",
+      "attackKey": "keys/budzap-attack.webp",
+      "attackPose": "Low braced quadruped, flower bud tail arched forward."
+    },
+    {
+      "id": "bloomfawn",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/1C30202A-DE45-44A8-A340-F2D0C388C06B_1_105_c.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/bloomfawn-neutral.webp",
+      "attackKey": "keys/bloomfawn-attack.webp",
+      "attackPose": "Two forepaws forward, standing, visible round cream belly."
+    },
+    {
+      "id": "duskhare",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/3544C778-F2FF-4E32-A531-B992C1749E78_1_102_o.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/duskhare-neutral.webp",
+      "attackKey": "keys/duskhare-attack.webp",
+      "attackPose": "Claw swipe right, other hand at chest, knees bent."
+    },
+    {
+      "id": "chipcub",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/359888FD-DC7B-4D90-B112-BCB1C53CD1D9_1_105_c.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/chipcub-neutral.webp",
+      "attackKey": "keys/chipcub-attack.webp",
+      "attackPose": "Low head-first charge, short tusks right, braced shoulders."
+    },
+    {
+      "id": "glintcub",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/46EC6065-D37C-40E2-945C-D226934D0880_1_105_c.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/glintcub-neutral.webp",
+      "attackKey": "keys/glintcub-attack.webp",
+      "attackPose": "Quadruped pounce, front paws right, rear legs slightly tucked."
+    },
+    {
+      "id": "lavyke",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/8FFAF9F1-9BCD-4DF7-ACE3-E085BC025E1F_1_102_o.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/lavyke-neutral.webp",
+      "attackKey": "keys/lavyke-attack.webp",
+      "attackPose": "Braced four-legged dragon, wings spread and mouth open ready to breathe."
+    },
+    {
+      "id": "nimbli",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/9C45BACF-979E-4442-A3CE-C056D2591B25_1_105_c.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/nimbli-neutral.webp",
+      "attackKey": "keys/nimbli-attack.webp",
+      "attackPose": "Hovering cast, tiny forepaws right, ribbon tail backward."
+    },
+    {
+      "id": "zapolotl",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/AAE479C6-2A9F-4ADE-B38F-1EA43FF0BEA5_1_102_o.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/zapolotl-neutral.webp",
+      "attackKey": "keys/zapolotl-attack.webp",
+      "attackPose": "Crouched axolotl, mouth open right, external gills fanned."
+    },
+    {
+      "id": "lambeau",
+      "sourcePath": "public/assets/monari/_incoming/batch_001/evolution_sheets/BBABB411-1CA4-4753-B10B-80D5E54A2605_1_102_o.jpeg",
+      "sourceStatus": "drafted",
+      "stage": 1,
+      "neutralKey": "keys/lambeau-neutral.webp",
+      "attackKey": "keys/lambeau-attack.webp",
+      "attackPose": "Quadruped sheep ram, lowered fluffy head, four short planted feet, no horns."
+    }
+  ],
+  "mapStyleReference": "v2/assets/hd/world/soulwood.webp",
+  "mapPrompt": "One full-screen top-down 2D RPG overworld background, landscape 3:2. Vibrant hand-painted anime style matching the forest reference; original meadow, volcanic plateau or twilight marsh. Middle 75% contiguous walkable ground, bottom-center path splitting toward top and right, four walkable habitat grass patches, small shelter far lower left, standing stones/altar/arch upper right. Obstacles and dangerous terrain only around perimeter. No people, creatures, sky, text or interface.",
+  "npcStyleReference": "v2/assets/hd/bonders/sera/down/00.webp",
+  "npcPrompt": "One full-body original 2D anime field-bonder NPC, distinct person, relaxed neutral standing front three-quarter right. Iris: Black botanist, curls, glasses, olive jacket and tan trousers. Niko: East Asian male hiker, dark tousled hair, orange scarf, rust jacket, cargo pants. Lea: brown-skinned researcher, braided bun, white and lavender coat, indigo trousers. One white Bontech glove with diamond plate and four blue orbs, two above two. Transparent background and full silhouette inside generous padding; no text, other people, creatures, effects or shadow."
+}

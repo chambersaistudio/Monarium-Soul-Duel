@@ -1,3 +1,4 @@
+import {surveyMonari} from './survey-species.js';
 import { rootArt } from "./data.js";
 export {
   warmCreature,
@@ -89,6 +90,7 @@ export function chime() {
 }
 export function signatureSound(id) {
   if (!enabled) return;
+  if(surveyMonari[id]){const base=surveyMonari[id].stats.speed<40?110:surveyMonari[id].element==="aether"?550:330;[1,1.5,2].forEach((v,i)=>tone(base*v,base*v*1.4,.3,"triangle",.07,i*.10));return;}
   const expansion = { umbrelette: [110, 165, 220], miko: [440, 660, 880], voltkit: [330, 660, 990], pangnor: [70, 105, 140], pufflet: [490, 730, 980] }[id];
   if (expansion) {
     expansion.forEach((n, i) => tone(n, n * 1.5, .35, "triangle", .08, i * .12));

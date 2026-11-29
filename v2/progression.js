@@ -23,12 +23,12 @@ export function partnerRecord(id, source = {}, defaults = {}) {
 export function migratePartners(team, starter, records = {}) {
   return Object.fromEntries(team.map(id => [id, partnerRecord(id, records?.[id] ?? {}, { bondLevel: id === starter ? 3 : 1 })]));
 }
-export function awardExperience(record, { won, enemyLevel, contribution, kind }) {
+export function awardExperience(record, { won, enemyLevel, contribution, kind, opponents = 1 }) {
   const next = { ...record };
   if (kind === 'practice' || contribution <= 0) return { record: next, xp: 0, bondXP: 0 };
   // Losses teach, but idle/bench participation does not. Guard/dodge contributions
   // are counted only when they actually defend an incoming attack.
-  const xp = Math.round((won ? 55 : 18) * clamp(enemyLevel / record.level, .5, 1.5));
+  const xp = Math.round((won ? 55 : 18) * (1+Math.min(3,Math.max(0,opponents-1))*.25) * clamp(enemyLevel / record.level, .5, 1.5));
   const bondXP = (won ? 24 : 10) + Math.min(16, contribution * 2);
   next.xp += xp;
   next.bondXP += bondXP;

@@ -1,3 +1,4 @@
+import {surveyIds} from '../../v2/survey-species.js';
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { zipSync } from "fflate";
@@ -100,9 +101,13 @@ export async function distributeArt(out) {
   await mkdir(dir, { recursive: true });
   for (const name of groups.keys())
     await writeFile(join(dir, name + ".zip"), await packGroup(name));
+  // Artist master sheets are an opt-in export; the game consumes activity packs.
+  if(process.env.MONARIUM_EXPORT_MASTER_SHEETS!=="true")return;
   const sheets = {},
     manifest = { version: 1, sheets: {} };
-  for (const id of [...combatMonari, ...combatSkins, ...playableBonders]) {
+  // Keep the legacy artist sheet export stable. Survey species ship individual
+  // cels and activity ZIPs; giant unused master sheets are not a game dependency.
+  for (const id of [...combatMonari.filter(id=>!surveyIds.includes(id)), ...combatSkins, ...playableBonders]) {
     const human = playableBonders.includes(id),
       frame = human ? BONDER_FRAME : MONARI_FRAME;
     const clips = human ? bonderClips(id) : [...combatClips, ...(walkingMonari.includes(id) ? followerClips : [])],

@@ -1,3 +1,4 @@
+import {surveyIds} from './survey-species.js';
 // All numbers describe source pixels. Foot anchors are shared by every pose.
 export const MONARI_FRAME = Object.freeze({
   width: 512,
@@ -12,7 +13,7 @@ export const BONDER_FRAME = Object.freeze({
   footY: 456,
 });
 export const starters = ["flarepaw", "droplet", "sproutodon"];
-export const combatMonari = [...starters, "umbrelette", "miko", "voltkit", "pangnor", "pufflet", "uvee"];
+export const combatMonari = [...starters, "umbrelette", "miko", "voltkit", "pangnor", "pufflet", "uvee", ...surveyIds];
 export const combatSkins = ["uvee-astral"];
 export const walkingMonari = [...starters, "umbrelette"];
 export const playableBonders = ["amari", "player"];

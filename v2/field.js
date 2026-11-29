@@ -289,10 +289,10 @@ export class Field {
     ctx.imageSmoothingQuality = "high";
     drawWorld(ctx, x, y, vw, vh, this.time,this.map);
     const chars = [{id:this.avatar,...this.pos,player:true},
-      ...(this.save.campaignRevision?this.region.npcs.filter(([id])=>id!=="obelisk_grunt"||!this.save.rescued).map(([id,spot])=>({id,...this.landmarks[spot]})):[{id:"warren_ellis",...LANDMARKS.camp},{id:"renzo",...LANDMARKS.arena},...(this.save.stage>=3?[{id:"erix",...LANDMARKS.erix}]:[])])];
+      ...(this.save.campaignRevision?this.region.npcs.filter(([id])=>id!=="obelisk_grunt"||this.map!=="forest"||!this.save.rescued).map(([id,spot])=>({id,...this.landmarks[spot]})):[{id:"warren_ellis",...LANDMARKS.camp},{id:"renzo",...LANDMARKS.arena},...(this.save.stage>=3?[{id:"erix",...LANDMARKS.erix}]:[])])];
     if(this.save.campaignRevision&&this.map!=="town"){
       for(const [name,pos]of Object.entries(this.landmarks)){
-        if(!["town","rest","scout"].includes(name))continue;
+        if(!["town","forest","coast","meadow","ridge","fen","rest","scout"].includes(name))continue;
         diamond(ctx,pos.x-x,pos.y-y-15,1,name==="rest"?"#a9f4dc":name==="scout"?"#bdde7c":"#e9dbaa");
       }
     }

@@ -1,3 +1,4 @@
+import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
@@ -79,7 +80,7 @@ const icon = (n) =>
   (paths[n] || "") +
   "</svg>";
 const elIcon = (id) =>
-  ({ flarepaw: "fire", droplet: "water", sproutodon: "leaf", umbrelette: "burst", miko: "burst", voltkit: "bolt", pangnor: "shield", pufflet: "step", uvee: "burst" })[id];
+  ({ flarepaw: "fire", droplet: "water", sproutodon: "leaf", umbrelette: "burst", miko: "burst", voltkit: "bolt", pangnor: "shield", pufflet: "step", uvee: "burst" })[id] || ({fire:"fire",water:"water",flora:"leaf",thunder:"bolt",steel:"shield",stone:"shield"})[monari[id]?.element] || "burst";
 const button = (id, label, style = "secondary", glyph = "") =>
   '<button type="button" class="' +
   style +
@@ -212,7 +213,7 @@ function title() {
     button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.5</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.6</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -418,9 +419,13 @@ function interact(location){
   if(!location){hint("Approach a character, or open your journal for routes");return;}
   if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
   if(!save.active){hint("Meet Dr. Ellis and your first partner");return;}
-  if(["forest","coast","town"].includes(location)){travel(location);return;}
+  if(Object.hasOwn(REGIONS,location)){travel(location);return;}
   if(location==="rest"){healTeam(save);persist();hint("Field rest · every partner fully restored");renderFieldHUD();return;}
   if(location==="scout"){offerWild();return;}
+  if(Object.hasOwn(BONDERS,location)&&!['amari','erix'].includes(location)){
+    const b=BONDERS[location],record=bonderEncounter(save,location);
+    story(b.sprite,b.name,b.intro+' '+(record.wins?'Rematch '+(record.wins+1)+'. ':'')+'Team: '+record.team.map(r=>monari[r.id].name+' Lv. '+r.level).join(', ')+'.',()=>startBattle(save.active,record.id,'trainer',record),'Challenge · '+record.team.length+' Monari');return;
+  }
   if(location==="arena"){
     const record=encounterOptions(save,"renzo");
     story("renzo","Renzo",save.renzoDone?"Another spar? Read the wind-up, manage your Aura, and protect your partner.":"Before your first assignment, show me you can respond under pressure. Guard, step, and use the space. I’ll restore your team after the spar.",()=>startBattle(save.active,record.id,"renzo",record),"Spar with Renzo");return;
@@ -428,11 +433,11 @@ function interact(location){
   if(location==="amari"){
     if(!save.renzoDone){story("amari","Amari","Umbrelette and I are checking the rift trail. Meet Renzo first—then come find us in Soulwood Glade.");return;}
     const record=encounterOptions(save,"amari");
-    story("amari","Amari",save.amariWins?"Umbrelette remembers your timing. We’ve been training too. Ready for another round?":"Umbrelette and I found traces of forced SoulSprite transport. Help the wild Monari first. When you’re ready, let’s see what your team has learned.",()=>startBattle(save.active,"umbrelette","amari",record),"Challenge Amari · Lv. "+record.level);return;
+    story("amari","Amari",save.amariWins?"Umbrelette remembers your timing. We’ve been training too. Ready for another round?":"Umbrelette and I found traces of forced SoulSprite transport. Help the wild Monari first. When you’re ready, let’s see what your team has learned.",()=>startBattle(save.active,"umbrelette","amari",record),"Challenge Amari · Lv. "+record.level+" · "+record.team.length+" Monari");return;
   }
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
-    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"A government appointment is a beginning, not proof of ability. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level);return;
+    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"A government appointment is a beginning, not proof of ability. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level+" · "+record.team.length+" Monari");return;
   }
   if(location==="grunt"){
     if(save.rescued){story("obelisk_grunt","Abandoned supply post","The transport cages are open. The freed SoulSprites have returned to the glade. Amari is waiting by the old stone terrace.");return;}
@@ -446,7 +451,7 @@ function interact(location){
 }
 function fieldJournal(){
   const o=fieldObjective(save);
-  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div>'+round("close","Close","close")+'</div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
+  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div>'+round("close","Close","close")+'</div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
     if(act==="close"){startMenu();return;}
     if(act.startsWith("travel-")){if(act.slice(7)===save.map){closePanel();return;}travel(act.slice(7));return;}
     if(act==="export-save"){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-field-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save backup exported");}
@@ -533,12 +538,13 @@ function startBattle(id, enemy, kind, record=null) {
     kind === "practice" ? [] : save.team,
     {partners:kind==="practice"?{}:save.partners,
       ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts}:{}),
-      ...(record?{enemy:partnerRecord(enemy,{},record)}:{})},
+      ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[]}:{})},
   );
   duel.encounterRecord=record;
   const encounter = duel;
   encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
-  encounter.enemyBonder = kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo";
+  encounter.trainerName=record?.trainerName;
+  encounter.enemyBonder = record?.sprite|| (kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo");
   if (kind === "practice" && id === "uvee") encounter.sync = 100;
   encounter.loading = true;
   app.dataset.loading = "Entering the arena…";
@@ -549,7 +555,7 @@ function startBattle(id, enemy, kind, record=null) {
     (deck?.getBoundingClientRect().top || height) + 12,
   );
   Promise.all([
-    appearanceReady.then(()=>Promise.all([warmDuel(id),warmDuel(enemy)])),
+    appearanceReady.then(()=>Promise.all([warmDuel(id),warmDuel(enemy),...(record?.team||[]).slice(1).map(r=>warmDuel(r.id))])),
     prepareArena(width < viewHeight),
   ]).then(() => {
     if (duel !== encounter) return;
@@ -583,13 +589,14 @@ function statusBar(f, name, side) {
 }
 function renderBattleHUD() {
   const m = monari[duel.p.id];
+  screen.dataset.rosterRevision=String(duel.rosterRevision||0);
   screen.innerHTML =
     '<div class="battle-head">' +
     statusBar(duel.p, "YOUR PARTNER", "you") +
     round("pause", "Pause duel", "pause") +
     statusBar(
       duel.e,
-      duel.enemyBonder === "erix"
+      duel.trainerName ? duel.trainerName.toUpperCase()+" · "+(duel.defeatedEnemies.length+1)+"/"+duel.enemyTeamSize : duel.enemyBonder === "erix"
         ? "ERIX"
         : duel.enemyBonder === "amari" ? "AMARI"
         : duel.enemyBonder === "obelisk_grunt" ? "OBELISK ORDER"
@@ -617,6 +624,7 @@ function renderBattleHUD() {
 
 }
 function updateBattleHUD() {
+  if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";}
   const d = duel,
     values = [
       d.p.hp,
@@ -695,7 +703,7 @@ function finishBattle(outcome){
   if(won)chime();
   const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
-  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Soulwood Glade and Prism Coast are open through your journal or the marked town exits.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
+  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
   modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("again","Choose another fighter","gold")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
     if(kind==="practice"){title();if(act==="again")pick("practice");return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
@@ -971,11 +979,11 @@ function tick(t) {
         );
       const near = field.near;
       const where = screen.querySelector(".location strong");
-      const area = region(save.map).name + (near==="amari"?" · Amari":near==="erix"?" · Erix":"");
+      const area = region(save.map).name + (Object.hasOwn(REGIONS,near)?" → "+region(near).name:near==="amari"?" · Amari":near==="erix"?" · Erix":Object.hasOwn(BONDERS,near)?" · "+BONDERS[near].name:"");
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)
-        btn.textContent = ["arena","amari","erix","sera","grunt"].includes(near)?"Talk":["forest","coast","town"].includes(near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
+        btn.textContent = (["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
     }
     field.draw(ctx, width, height);
   } else if (mode === "battle" && duel) {

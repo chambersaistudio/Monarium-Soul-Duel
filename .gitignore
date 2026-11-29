@@ -9,3 +9,15 @@ __pycache__/
 *.pyo
 # Source videos remain in Director OS Assets; extracted cels are versioned.
 tools/hd-art/expansion/takes/
+
+# Reproducible First Rift cels; source key poses are versioned under tools.
+/v2/assets/hd/sparail/
+/v2/assets/hd/budzap/
+/v2/assets/hd/bloomfawn/
+/v2/assets/hd/duskhare/
+/v2/assets/hd/chipcub/
+/v2/assets/hd/glintcub/
+/v2/assets/hd/lavyke/
+/v2/assets/hd/nimbli/
+/v2/assets/hd/zapolotl/
+/v2/assets/hd/lambeau/

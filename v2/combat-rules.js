@@ -1,3 +1,4 @@
+import {surveyMonari} from './survey-species.js';
 import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts";
 
 // Simulation coordinates are independent of the phone's orientation and size.
@@ -27,6 +28,7 @@ export function attackKind(actor, action) {
   if(action.technique?.kind)return action.technique.kind;
   const id = action.technique?.id;
   if (actor.id === "uvee" && action.move === "signature") return "projectile";
+  if (surveyMonari[actor.id]&&["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(actor.id)&&action.move==="signature")return "projectile";
   if (id === "seed-shot") return "projectile";
   if (["vine-snare", "root-pulse"].includes(id) ||
       (actor.id === "sproutodon" && ["cast", "signature"].includes(action.move)) ||
@@ -80,7 +82,7 @@ export function projectileTouches(previous, next, oldTarget, target, radius = CO
 // Fast martial fighters sustain four basics; heavier fighters sustain three.
 // This limits continuous pressure, independently of technique/defense readiness.
 export function basicLimit(id) {
-  return ["flarepaw", "miko", "voltkit", "pufflet"].includes(id) ? 4 : 3;
+  return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "nimbli", "zapolotl"].includes(id) ? 4 : 3;
 }
 export function projectileRadiusFor(id, technique) {
   if (technique?.id === "uvee-orbital-wave") return .09;
@@ -97,7 +99,7 @@ export function moveProfile(id, move, technique) {
     range: "Close", reach: .145, travel: .55, armor: 0, armorStart: .14, armorEnd: .68 };
   if (id === "uvee" && move === "strike") profile.reach = .20;
   if (id === "uvee" && move === "heavy") profile.armor = 2;
-  if (id === "uvee" && move === "signature") profile.range = "Long";
+  if ((id === "uvee"||["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(id)) && move === "signature") profile.range = "Long";
   if (move === "cast") Object.assign(profile, { range: "Long", travel: 0 });
   if (key === "vine-lash") Object.assign(profile, { range: "Mid", reach: .32, travel: 0 });
   if (["vine-snare", "root-pulse"].includes(key) ||
