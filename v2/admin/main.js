@@ -1,7 +1,7 @@
 import './style.css';
 import {monari} from '../data.js';
 import {outlineCel} from '../cel-outline.js';
-import {ART_IDS,ART_API,ART_SCOPE,DEFAULT_OUTLINES,loadPublishedAppearance,publishedAppearance,acceptPublishedAppearance,applyDevicePreview,clearDevicePreview,hasDevicePreview,validateOutlines} from '../art-settings.js';
+import {ART_IDS,ART_API,ART_SCOPE,DEFAULT_OUTLINES,loadPublishedAppearance,publishedAppearance,acceptPublishedAppearance,applyDevicePreview,clearDevicePreview,hasDevicePreview,validateOutlines,appearanceChanges,rebaseAppearanceDraft} from '../art-settings.js';
 import {protectDisplayVocabulary} from '../vocabulary.js';
 const app=document.querySelector('#admin-app');protectDisplayVocabulary(app);
 const enabled=import.meta.env.DEV||import.meta.env.VITE_ENABLE_ADMIN==='true';
@@ -12,8 +12,8 @@ let started=performance.now(),paused=false,frame=0,images=new Map(),rendered=nul
 function asset(id){return id==='uvee-astral'?monari.uvee:monari[id];}
 function name(id){return id==='uvee-astral'?'Uvee · Astral Bloom':asset(id).name;}
 function source(id,pose,index=1){return '/v2/assets/hd/'+id+'/'+pose+'/'+String(index).padStart(2,'0')+'.webp';}
-function image(url){if(!images.has(url)){const img=new Image();img.src=url;images.set(url,img);}return images.get(url);}
-function storeDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));}catch{notice='Draft storage is unavailable. Keep this page open until publishing.';}}
+function image(url){if(!images.has(url)){const img=new Image();img.src=url;images.set(url,img);if(images.size>24)images.delete(images.keys().next().value);}return images.get(url);}
+function storeDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({revision:publishedRevision,outlines:appearanceChanges(draft,baseline)}));}catch{notice='Draft storage is unavailable. Keep this page open until publishing.';}}
 function dirtyCount(){return ART_IDS.filter(id=>draft[id]!==baseline[id]).length;}
 function cardList(){return ART_IDS.filter(id=>(filter!=='on'||draft[id]>0)&&name(id).toLowerCase().includes(query.toLowerCase())).map(id=>'<button type="button" data-select="'+id+'" class="roster-card'+(id===selected?' selected':'')+'" aria-pressed="'+(id===selected)+'"><img src="/v2/assets/hd/'+id+'/portrait.webp" alt=""><span><strong>'+escape(name(id))+'</strong><small>'+escape(asset(id).elementLabel)+' · '+(draft[id]?draft[id]+' px added':'Original outline')+'</small></span><i class="'+(draft[id]?'on':'')+'">'+(draft[id]?'ON':'OFF')+'</i></button>').join('');}
 function render(){
@@ -47,12 +47,12 @@ app.addEventListener('click',async event=>{
   if(action==='preview'){applyDevicePreview(draft);notice='Preview applied on this browser. Open or return to the test game to see it.';}
   if(action==='clear-preview'){clearDevicePreview();notice='This browser now uses published game settings.';}
   if(action==='discard'){draft={...baseline};localStorage.removeItem(DRAFT_KEY);notice='Draft discarded. Published settings are unchanged.';}
-  if(action==='reload'){const data=await api('/settings',{key:null});acceptPublishedAppearance(data);baseline={...data.outlines};publishedRevision=data.revision;notice='Published settings reloaded. Your draft has been preserved.';}
+  if(action==='reload'){const data=await api('/settings',{key:null});acceptPublishedAppearance(data);draft=rebaseAppearanceDraft(draft,baseline,data.outlines);baseline={...data.outlines};publishedRevision=data.revision;storeDraft();notice='Published settings reloaded. Your edits have been preserved.';}
   if(action==='lock'){sessionStorage.removeItem(AUTH_KEY);authorized=false;notice='Publishing locked.';}
   if(action==='publish'){
    if(!authorized){notice='Connect with your Monarium admin key below to publish. You can apply a device preview now.';render();app.querySelector('#admin-key')?.focus();return;}
    if(!dirtyCount()){notice='Your draft already matches the published settings.';render();return;}
-   saving=true;render();const data=await api('/settings',{method:'PATCH',body:{revision:publishedRevision,outlines:validateOutlines(draft)}});acceptPublishedAppearance(data);baseline={...data.outlines};draft={...baseline};publishedRevision=data.revision;clearDevicePreview();localStorage.setItem('monarium:published-art:'+ART_SCOPE,JSON.stringify(data));localStorage.removeItem(DRAFT_KEY);notice='Published to the test game. Players receive the new outlines when they open or reload the game.';
+   saving=true;render();const data=await api('/settings',{method:'PATCH',body:{revision:publishedRevision,outlines:validateOutlines(appearanceChanges(draft,baseline))}});acceptPublishedAppearance(data);baseline={...data.outlines};draft={...baseline};publishedRevision=data.revision;clearDevicePreview();localStorage.setItem('monarium:published-art:'+ART_SCOPE,JSON.stringify(data));localStorage.removeItem(DRAFT_KEY);notice='Published to the test game. Players receive the new outlines when they open or reload the game.';
   }
  }catch(error){notice=error.message;}finally{saving=false;render();}
 });
@@ -67,7 +67,7 @@ function animate(time){
 async function start(){
  if(!enabled){app.innerHTML='<main><h1>Admin tools are disabled</h1></main>';return;}
  await loadPublishedAppearance();const current=publishedAppearance();baseline={...current.outlines};publishedRevision=current.revision;draft={...baseline};
- try{const stored=localStorage.getItem(DRAFT_KEY);if(stored)draft={...baseline,...validateOutlines(JSON.parse(stored))};}catch{}
+ try{const stored=localStorage.getItem(DRAFT_KEY);if(stored)draft={...baseline,...validateOutlines(JSON.parse(stored).outlines||JSON.parse(stored))};}catch{}
  try{if(sessionStorage.getItem(AUTH_KEY)){await api('/admin');authorized=true;}}catch{}
  render();requestAnimationFrame(animate);
 }

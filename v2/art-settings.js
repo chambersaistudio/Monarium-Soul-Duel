@@ -14,6 +14,8 @@ export function validateOutlines(value) {
   }
   return result;
 }
+export const appearanceChanges=(draft,baseline)=>Object.fromEntries(ART_IDS.filter(id=>draft[id]!==baseline[id]).map(id=>[id,draft[id]]));
+export const rebaseAppearanceDraft=(draft,baseline,latest)=>({...latest,...appearanceChanges(draft,baseline)});
 export function acceptPublishedAppearance(data){
   if(data?.scope!==ART_SCOPE || !Number.isInteger(data.revision)||data.revision<0)throw Error('Invalid published appearance settings.');
   const outlines=validateOutlines(data.outlines);
