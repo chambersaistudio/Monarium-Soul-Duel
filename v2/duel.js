@@ -410,12 +410,9 @@ export class Duel {
       if (img) {
         ctx.save();
         ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
+        if (armorActive(a)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
         drawCel(ctx, img, MONARI_FRAME, x, y, size, dir);
         ctx.restore();
-      }
-      if (armorActive(a)) {
-        ctx.save(); ctx.strokeStyle = "#ffe5a0"; ctx.lineWidth = 2; ctx.globalAlpha = .7;
-        ctx.beginPath(); ctx.ellipse(x, y - span * .19, span * .105, span * .17, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
       if (this.charging && actor === this.p) {
         ctx.strokeStyle = this.charge > 0.43 ? "#ffe59a" : "#cfe8ef";
