@@ -4,6 +4,22 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/appearance",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/appearance/",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/admin/monari-intake",
       "destination": "/classic.html"
     },

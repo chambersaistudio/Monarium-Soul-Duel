@@ -118,7 +118,7 @@ function render(options: { preserveListScroll?: boolean } = {}): void {
   app.innerHTML = `
     <header class="admin-header">
       <div><p class="eyebrow">MONARIUM STUDIO · PRIVATE DEV TOOL</p><h1>${view === 'intake' ? 'Review Queue' : 'Live Codex'}</h1></div>
-      <nav class="admin-tabs"><button class="${view === 'intake' ? 'active' : ''}" data-view="intake">Review Queue</button><button class="${view === 'codex' ? 'active' : ''}" data-view="codex">Live Codex</button></nav>
+      <nav class="admin-tabs"><a href="/admin/appearance" class="button secondary">Appearance controls</a><button class="${view === 'intake' ? 'active' : ''}" data-view="intake">Review Queue</button><button class="${view === 'codex' ? 'active' : ''}" data-view="codex">Live Codex</button></nav>
       <div class="header-actions"><span class="mode-indicator ${BACKEND_MODE ? 'backend' : 'local'}">${BACKEND_MODE ? 'Backend Mode' : 'Local JSON Mode'}</span><span class="connection-state">${BACKEND_MODE ? '<i></i> Connected to Railway' : 'Backend disabled'}</span><span id="save-state">${dirty ? 'Unsaved changes' : BACKEND_MODE ? 'Changes persist after refresh' : 'Saved locally'}</span></div>
     </header>
     ${view === 'intake' ? `<div class="admin-layout">

@@ -1,3 +1,4 @@
+import {loadPublishedAppearance} from "./art-settings.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
 import {equipTechnique} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
@@ -31,6 +32,7 @@ import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 
+const appearanceReady=loadPublishedAppearance();
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
 let codexState={search:"",filter:"all"};
@@ -209,7 +211,7 @@ function title() {
     button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.3</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.4</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -354,7 +356,7 @@ function beginField() {
   Promise.all([
     prepareWorld(save.map),
     warmWalker(save.avatar),
-    ...partners.map(warmCreature),
+    appearanceReady.then(()=>Promise.all(partners.map(warmCreature))),
   ]).then(() => {
     if (mode === "field" && field === scene) delete app.dataset.loading;
   });
@@ -546,8 +548,7 @@ function startBattle(id, enemy, kind, record=null) {
     (deck?.getBoundingClientRect().top || height) + 12,
   );
   Promise.all([
-    warmDuel(id),
-    warmDuel(enemy),
+    appearanceReady.then(()=>Promise.all([warmDuel(id),warmDuel(enemy)])),
     prepareArena(width < viewHeight),
   ]).then(() => {
     if (duel !== encounter) return;

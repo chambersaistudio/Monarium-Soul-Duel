@@ -44,7 +44,8 @@ async function loadImage(bytes, fallback) {
   return decode(fallback);
 }
 function animation(root, clip, group, count, first) {
-  const key = root + "/" + clip;
+  const radius=outlineWidthFor(root);
+  const key = root + "/" + clip + "/stroke-" + radius;
   let state = clips.get(key);
   if (state && !(state.failed && performance.now() > state.retryAfter)) {
     clips.delete(key);
@@ -64,7 +65,7 @@ function animation(root, clip, group, count, first) {
             entries?.[file],
             "/v2/assets/hd/" + root + "/" + file,
           );
-          state.images[i] = outlineCel(image, outlineWidthFor(root));
+          state.images[i] = outlineCel(image, radius);
         }),
       );
     })

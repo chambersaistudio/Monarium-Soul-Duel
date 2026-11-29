@@ -60,6 +60,7 @@ export default defineConfig({
           }
         });
         server.middlewares.use((request, _response, next) => {
+          if (/^\/admin(?:\/appearance)?\/?(?:\?|$)/.test(request.url ?? "")) request.url="/admin.html";
           if (/^\/admin\/monari-intake\/?(?:\?|$)/.test(request.url ?? ""))
             request.url = "/classic.html";
           next();
@@ -73,6 +74,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         game: resolve(__dirname, "index.html"),
+        admin: resolve(__dirname,"admin.html"),
         spriteReview: resolve(__dirname, "sprite-review.html"),
         classic: resolve(__dirname, "classic.html"),
       },

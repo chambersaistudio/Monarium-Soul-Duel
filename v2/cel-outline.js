@@ -2,8 +2,9 @@
 // Generated once during frame decoding and disposed with the existing clip LRU.
 // Reviewed additions only. Source art already includes its own linework;
 // new Monari and alternate forms keep that linework by default.
-export const extraOutlinePixels = Object.freeze({ sproutodon: 3, umbrelette: 3, pangnor: 3 });
-export function outlineWidthFor(id) { return extraOutlinePixels[id] || 0; }
+export { DEFAULT_OUTLINES as extraOutlinePixels } from "./art-settings.js";
+import { getOutlineWidth } from "./art-settings.js";
+export const outlineWidthFor = getOutlineWidth;
 export function outlineCel(image, radius = 0) {
   if (radius <= 0) return image;
   const width = image.naturalWidth || image.width, height = image.naturalHeight || image.height;
