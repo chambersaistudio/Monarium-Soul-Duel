@@ -4,6 +4,16 @@
 
 The creator assigned the First Rift mobile game, its gameplay, visuals, and sprite production to Codex. The live 2.0 entry is `index.html` and `v2/`. Build from the current production branch, keep the individual frame folders, and verify the mobile story and duel routes. See [the checkpoint](docs/gameplay/THE_FIRST_RIFT.md). The older ownership guidance below describes the Classic engine and tools.
 
+## Mandatory Slack project reporting
+
+The creator requires every agent working on Monarium to log all features, fixes, milestones, meaningful progress, release verification and blockers to **#monarium-game**, channel ID **C0CMEQRLUJX**. Posting project updates is explicitly authorized by the creator. This is a hard project rule, not optional final-answer polish.
+
+- Read the recent channel history before a catch-up to avoid duplicate announcements.
+- Post concrete completed changes and active work with accurate status. Do not call a queued build deployed or a proposal implemented.
+- Post a release completion with test results, relevant GitHub commit/branch and playable preview/editor links. Never include passwords, API keys, private share tokens or player data in messages.
+- When reporting is unavailable, retain an unsent entry in `docs/gameplay/SLACK_UPDATES.md` and tell the creator which update could not be posted. Retry when access returns; do not silently skip it.
+- Backfill missing released work when discovered, explicitly label it a catch-up and distinguish it from the current release.
+
 ## Classic collaboration
 
 This repository uses two AI coding agents with intentionally separate areas of ownership.
