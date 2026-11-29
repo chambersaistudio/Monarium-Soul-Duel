@@ -31,3 +31,23 @@ export async function editWithOpenAI(edit:ReturnType<typeof validateAiEdit>,apiK
  if(!response.ok){if(response.status===401)throw Error('OpenAI rejected the API key. Update the connection in AI settings.');if(response.status===429)throw Error('OpenAI reported a rate or billing limit. Check the API account before retrying.');if(response.status>=500)throw Error('OpenAI is temporarily unavailable. No frame was changed.');throw Error('OpenAI could not complete this edit ('+response.status+'). Adjust the prompt and retry.');}
  const result=await response.json() as any;const encoded=result.data?.[0]?.b64_json;if(typeof encoded!=='string'||encoded.length>24_000_000)throw Error('OpenAI returned no usable image. No frame was changed.');return normalizeProposal(Buffer.from(encoded,'base64'),edit.png,edit.region);
 }
+
+export function normalizeOpenAIKey(value:unknown):string {
+ const key=typeof value==='string'?value.trim():'';
+ if(!/^sk-[A-Za-z0-9_\-]{20,2048}$/.test(key))throw Error('Enter a valid OpenAI API key. Paste only the key, without quotes or spaces inside it.');
+ return key;
+}
+// A model lookup checks credentials/access without starting a paid image edit.
+// Billing/Images-write permissions can still fail on a later generation.
+export async function testOpenAIConnection(apiKey:string,fetcher:typeof fetch=fetch){
+ let response:Response;
+ try{response=await fetcher('https://api.openai.com/v1/models/'+encodeURIComponent(IMAGE_MODEL),{headers:{Authorization:'Bearer '+apiKey},signal:AbortSignal.timeout(12000)});}
+ catch{throw Error('Could not reach OpenAI before the connection test timed out. The saved key was not changed. Try the test again.');}
+ if(response.status===401)throw Error('OpenAI rejected this API key. Check that you copied the complete API key and that it has not been revoked.');
+ if(response.status===403)throw Error('OpenAI denied model-read access for this key. Check the key’s model permissions in your OpenAI project.');
+ if(response.status===404)throw Error('This OpenAI project could not access the configured image model ('+IMAGE_MODEL+'). Check its model access.');
+ if(response.status===429)throw Error('OpenAI is rate limiting this connection test. Wait briefly and try again.');
+ if(!response.ok)throw Error('OpenAI could not complete the connection test ('+response.status+'). Try again shortly.');
+ const result=await response.json() as {id?:string};if(result.id!==IMAGE_MODEL)throw Error('OpenAI did not confirm access to the configured image model.');
+ return {verified:true,model:IMAGE_MODEL,message:'Connection verified: the key can access '+IMAGE_MODEL+'. No image was generated. Billing and image-edit permissions are checked when you request an edit.'};
+}

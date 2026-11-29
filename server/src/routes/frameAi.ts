@@ -1,13 +1,19 @@
 import express,{Router,type RequestHandler} from 'express';
 import type {Pool} from 'pg';
 import {ART_SCOPE} from '../gameArtPolicy.js';
-import {editWithOpenAI,IMAGE_MODEL,openKey,sealKey,validateAiEdit} from '../frameAi.js';
-export function createFrameAiRouter(store:Pick<Pool,'query'|'connect'>,requireAdmin:RequestHandler,config:{secret:string;apiKey?:string},generate=editWithOpenAI){
+import {editWithOpenAI,IMAGE_MODEL,openKey,sealKey,validateAiEdit,normalizeOpenAIKey,testOpenAIConnection} from '../frameAi.js';
+export function createFrameAiRouter(store:Pick<Pool,'query'|'connect'>,requireAdmin:RequestHandler,config:{secret:string;apiKey?:string},generate=editWithOpenAI,verify=testOpenAIConnection){
  const router=Router();router.use(requireAdmin);router.use(express.json({limit:'2mb'}));router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();});
  async function key(){if(config.apiKey)return config.apiKey;const r=await store.query('SELECT encrypted_key FROM game_art_ai_settings WHERE scope=$1',[ART_SCOPE]);return r.rows[0]?openKey(r.rows[0].encrypted_key,config.secret):'';}
  router.get('/settings',async(_req,res,next)=>{try{res.json({configured:Boolean(await key()),model:IMAGE_MODEL,managedByEnvironment:Boolean(config.apiKey)});}catch(e){next(e);}});
- router.put('/settings',async(req,res,next)=>{try{if(config.apiKey){res.status(409).json({error:'This connection is managed by the server environment.'});return;}const value=req.body?.apiKey;if(typeof value!=='string'||!/^sk-[A-Za-z0-9_\-]{20,500}$/.test(value)){res.status(400).json({error:'Enter a valid OpenAI API key in this secure field.'});return;}
+ router.put('/settings',async(req,res,next)=>{try{if(config.apiKey){res.status(409).json({error:'This connection is managed by the server environment.'});return;}let value;try{value=normalizeOpenAIKey(req.body?.apiKey);}catch(e){res.status(400).json({error:(e as Error).message});return;}
  await store.query('INSERT INTO game_art_ai_settings(scope,encrypted_key) VALUES($1,$2) ON CONFLICT(scope) DO UPDATE SET encrypted_key=EXCLUDED.encrypted_key,updated_at=NOW()',[ART_SCOPE,sealKey(value,config.secret)]);res.json({configured:true,model:IMAGE_MODEL});}catch(e){next(e);}});
+ router.post('/settings/test',async(req,res,next)=>{
+  let value;try{value=req.body?.apiKey!==undefined?normalizeOpenAIKey(req.body.apiKey):await key();}catch(e){res.status(400).json({error:(e as Error).message});return;}
+  if(!value){res.status(400).json({error:'No OpenAI key is saved. Enter a key to test, or save it first.'});return;}
+  try{const result=await verify(value);res.json({...result,configured:Boolean(await key()),managedByEnvironment:Boolean(config.apiKey)});}
+  catch(e){res.status(502).json({error:e instanceof Error?e.message:'OpenAI connection test failed. The saved key was not changed.'});}
+ });
  const shape=(r:any)=>({id:r.id,monariId:r.monari_id,clip:r.clip,frame:r.frame,prompt:r.prompt,status:r.status,error:r.error??null,...(r.result?{proposal:'data:image/png;base64,'+r.result.toString('base64')}:{})});
  router.get('/jobs/:id',async(req,res,next)=>{if(!/^[0-9a-f-]{36}$/i.test(String(req.params.id))){res.status(404).json({error:'Proposal not found.'});return;}try{const r=await store.query('SELECT * FROM game_art_ai_jobs WHERE id=$1 AND scope=$2',[req.params.id,ART_SCOPE]);if(!r.rows[0]){res.status(404).json({error:'Proposal not found.'});return;}const row=r.rows[0];if(row.status==='running'&&Date.now()-new Date(row.created_at).getTime()>240000){await store.query("UPDATE game_art_ai_jobs SET status='failed',error=$2,updated_at=NOW() WHERE id=$1 AND status='running'",[row.id,'The generation ended without a result. Check the API account before retrying.']);row.status='failed';row.error='The generation ended without a result. Check the API account before retrying.';}res.json(shape(row));}catch(e){next(e);}});
  router.post('/jobs',async(req,res,next)=>{
