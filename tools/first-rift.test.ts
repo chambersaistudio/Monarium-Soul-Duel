@@ -11,6 +11,45 @@ Object.assign(globalThis, {
   document: { addEventListener() {} },
 });
 
+test("Amari gains Umbrelette without losing an existing team's progress; Field Bonders keep their choice", async () => {
+  const { bindAmariPartner } = await import("../v2/bonder-partner.js");
+  const { partnerRecord } = await import("../v2/progression.js");
+  const original = partnerRecord("droplet", { level: 12, xp: 14, bondLevel: 5, bondXP: 22 });
+  const save = { avatar: "amari", team: ["droplet"], active: "droplet", starter: "droplet", stage: 3, partners: { droplet: original } };
+  bindAmariPartner(save);
+  assert.deepEqual(save.team, ["umbrelette", "droplet"]);
+  assert.equal(save.active, "umbrelette");
+  assert.equal(save.starter, "umbrelette");
+  assert.equal(save.stage, 3);
+  assert.deepEqual(save.partners.droplet, original);
+  const stable = structuredClone(save);
+  bindAmariPartner(save);
+  assert.deepEqual(save, stable);
+  const player = { avatar: "player", team: [], active: null, starter: null, stage: 0, partners: {} };
+  bindAmariPartner(player);
+  assert.equal(player.stage, 0);
+  assert.deepEqual(player.team, []);
+});
+
+test("all expansion fighters can use each equipped technique with finite combat outcomes", async () => {
+  const { Duel } = await import("../v2/duel.js");
+  const { expansionIds } = await import("../v2/expansion-data.js");
+  const { monari, starterIds, rivalPick } = await import("../v2/data.js");
+  assert.deepEqual(starterIds, ["flarepaw", "droplet", "sproutodon"]);
+  for (const id of expansionIds) {
+    for (let slot = 0; slot < 4; slot++) {
+      const duel = new Duel(id, rivalPick(id), "practice", { hint() {}, finish() {} });
+      duel.aura = 100;
+      const before = duel.e.hp;
+      assert.equal(duel.move("tech" + slot), true, `${id}/${slot}`);
+      for (let tick = 0; tick < 180; tick++) duel.update(1 / 60);
+      assert.ok(Number.isFinite(duel.e.hp));
+      assert.ok(duel.e.hp < before, `${id}/${slot} did not hit`);
+      assert.ok(monari[id].techniques[slot].level <= 7);
+    }
+  }
+});
+
 test("Amari source manifest matches the installed walk and run cycles", async () => {
   const { bonderClips, bonderFrameCount } = await import("../v2/cel-format.mjs");
   const source = JSON.parse(await readFile("tools/hd-art/bonders/seedance-locomotion/frames.json", "utf8"));
@@ -201,7 +240,8 @@ test("every HD animation ships complete, distinct cels on its registered transpa
   const { createHash } = await import("node:crypto");
   const { default: sharp } = await import("sharp");
   const {
-    starters,
+    combatMonari,
+    walkingMonari,
     playableBonders,
     bonderFrameCount,
     combatClips,
@@ -211,13 +251,13 @@ test("every HD animation ships complete, distinct cels on its registered transpa
     BONDER_FRAME,
     celNumber,
   } = await import("../v2/cel-format.mjs");
-  for (const id of [...starters, ...playableBonders]) {
+  for (const id of [...combatMonari, ...playableBonders]) {
     const human = playableBonders.includes(id);
     const { width, height } = human ? BONDER_FRAME : MONARI_FRAME;
     const root = "v2/assets/hd/" + (human ? "bonders/" : "") + id;
     for (const action of human
       ? bonderClips(id)
-      : [...combatClips, ...followerClips]) {
+      : [...combatClips, ...(walkingMonari.includes(id) ? followerClips : [])]) {
       const hashes = new Set();
       for (let i = human ? 0 : 1; i <= (human ? bonderFrameCount(id, action) - 1 : 8); i++) {
         const bytes = await readFile(
@@ -268,13 +308,13 @@ test("attack and walk drawing share the same ground and scale, including when fa
   }
 });
 
-test("the starter and Bonder selection portraits are available at full resolution", async () => {
+test("the Monari and Bonder selection portraits are available at full resolution", async () => {
   const { default: sharp } = await import("sharp");
-  const { starters, playableBonders, npcs } = await import(
+  const { combatMonari, playableBonders, npcs } = await import(
     "../v2/cel-format.mjs"
   );
   for (const root of [
-    ...starters,
+    ...combatMonari,
     ...[...playableBonders, ...npcs].map((id) => "bonders/" + id),
   ]) {
     const meta = await sharp(

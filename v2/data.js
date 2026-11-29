@@ -1,8 +1,10 @@
 import { STARTER_PROFILES, MOVE_BY_ID, ABILITY_BY_ID } from "../src/data/codex/sharedBattleCatalog.ts";
 import { STORY_MONARI, renzoCounterPick } from "../src/data/storyMonari.ts";
+import { expansionIds, expansionMonari } from "./expansion-data.js";
 
-export const ids = Object.keys(STORY_MONARI);
-export const rivalPick = renzoCounterPick;
+export const starterIds = Object.keys(STORY_MONARI);
+export const ids = [...starterIds, ...expansionIds];
+export const rivalPick = id => ({ umbrelette: "miko", miko: "pangnor", voltkit: "sproutodon", pangnor: "droplet", pufflet: "voltkit" })[id] ?? renzoCounterPick(id);
 const kits = {
   flarepaw: {
     color: "#ff9760",
@@ -64,7 +66,7 @@ const kits = {
   },
 };
 export const monari = Object.fromEntries(
-  ids.map((id) => [id, {
+  starterIds.map((id) => [id, {
     ...STORY_MONARI[id], ...kits[id],
     profile: STARTER_PROFILES[id], ability: ABILITY_BY_ID[STARTER_PROFILES[id].ability],
     techniques: kits[id].techniques.map((visual, slot) => {
@@ -74,6 +76,7 @@ export const monari = Object.fromEntries(
     }),
   }]),
 );
+Object.assign(monari, expansionMonari);
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
   ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],

@@ -88,6 +88,11 @@ export function chime() {
 }
 export function signatureSound(id) {
   if (!enabled) return;
+  const expansion = { umbrelette: [110, 165, 220], miko: [440, 660, 880], voltkit: [330, 660, 990], pangnor: [70, 105, 140], pufflet: [490, 730, 980] }[id];
+  if (expansion) {
+    expansion.forEach((n, i) => tone(n, n * 1.5, .35, "triangle", .08, i * .12));
+    return;
+  }
   if (id === "sproutodon") {
     [90, 135, 190, 270].forEach((n, i) =>
       tone(n, n * 1.9, 0.52, "triangle", 0.1, i * 0.18),

@@ -1,0 +1,87 @@
+{
+  "reference_frame": 0,
+  "target_height": 250,
+  "target_width": 330,
+  "director_os_job": 970,
+  "upscale_job": 977,
+  "source_crop": [
+    0,
+    0,
+    1934,
+    1440
+  ],
+  "source_crop_note": "Exclude the two black encoder padding columns only.",
+  "clips": {
+    "idle": [
+      0,
+      8,
+      16,
+      24,
+      28,
+      32,
+      40,
+      44
+    ],
+    "strike": [
+      44,
+      48,
+      52,
+      56,
+      64,
+      68,
+      72,
+      76
+    ],
+    "heavy": [
+      72,
+      76,
+      80,
+      84,
+      88,
+      90,
+      92,
+      96
+    ],
+    "cast": [
+      108,
+      112,
+      116,
+      120,
+      128,
+      132,
+      140,
+      144
+    ],
+    "guard": [
+      172,
+      176,
+      180,
+      184,
+      188,
+      192,
+      196,
+      200
+    ],
+    "hurt": [
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      228,
+      236
+    ],
+    "signature": [
+      296,
+      300,
+      308,
+      312,
+      320,
+      324,
+      340,
+      352
+    ]
+  },
+  "horizontal_anchor": "bounds-center"
+}

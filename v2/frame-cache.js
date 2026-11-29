@@ -1,5 +1,5 @@
 import { unzipSync } from "fflate";
-import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip } from "./cel-format.mjs";
+import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
 
 const archives = new Map();
 const clips = new Map();
@@ -78,6 +78,7 @@ const creatureGroup = (id, clip) =>
   id +
   (clip === "idle" ? "-idle" : clip.startsWith("walk") ? "-walk" : "-battle");
 function creatureClip(id, clip) {
+  if (clip.startsWith("walk") && !walkingMonari.includes(id)) clip = "idle";
   return animation(id, clip, creatureGroup(id, clip), 8, 1);
 }
 export function creature(id, clip = "idle", frame = 0) {

@@ -9,6 +9,11 @@ export const IMPACT_TIME = Object.freeze({
 
 const TAU = Math.PI * 2;
 const ink = {
+  umbrelette: { deep: "#24133d", dark: "#513073", mid: "#9a56d9", light: "#d09aff", white: "#f5dbff" },
+  miko: { deep: "#63758c", dark: "#aabbd2", mid: "#dce7f7", light: "#f3f7ff", white: "#ffffff" },
+  voltkit: { deep: "#514577", dark: "#cda739", mid: "#ffe35f", light: "#fff6b2", white: "#ffffff" },
+  pangnor: { deep: "#45566e", dark: "#7c93ad", mid: "#d0b35c", light: "#ffdf7b", white: "#fff8ce" },
+  pufflet: { deep: "#287d85", dark: "#42b8b7", mid: "#8be5d2", light: "#d1fff2", white: "#f4fffc" },
   flarepaw: {
     deep: "#a12536",
     dark: "#e44729",
@@ -657,6 +662,10 @@ function guard(c, id, p, t, time) {
     vine(c, x + 0.11, -0.05, 0.77, -0.04, 0.5 + wave * 0.6, p, 0.061);
     for (let i = 0; i < 4; i++)
       leaf(c, x + 0.13, -0.15 - i * 0.16, 0.22, -0.65 - wave * 0.1, p);
+  } else if (id !== "flarepaw") {
+    c.globalAlpha *= .5 + .15 * wave;
+    ring(c, x, y, .28, .4, p.light, .024, -1.4, 1.4);
+    ring(c, x - .025, y, .25, .36, p.mid, .013, -1.4, 1.4);
   } else {
     for (let i = 0; i < 5; i++) {
       const a = -1.12 + i * 0.54,
@@ -672,6 +681,51 @@ function guard(c, id, p, t, time) {
       );
     }
     ring(c, x - 0.05, y, 0.3, 0.43, p.light, 0.018, -1.15, 1.19);
+  }
+  c.restore();
+}
+
+// Expansion effects are separate from character cels and share the same
+// normalized contact time as damage. White Miko Aura is Neutral, not lightning.
+function expansionFX(c, id, p, t, d, hit, move) {
+  const u = phase(t, .25, hit), fade = 1 - phase(t, hit + .08, .97);
+  if (u <= 0 || fade <= 0) return;
+  const x = mix(.15, d, ease(u)), y = -.38;
+  c.save(); c.globalAlpha *= fade;
+  if (id === "umbrelette") {
+    if (move === "cast") {
+      ellipse(c, x, y, .11 + u * .06, .13 + u * .07, p.deep);
+      ring(c, x, y, .16, .21, p.light, .024, t * 7, t * 7 + 5.2);
+    } else {
+      for (let i = 0; i < (move === "signature" ? 4 : 2); i++)
+        ring(c, x, y, .16 + i * .04, .29, i % 2 ? p.light : p.mid, .027, -.9, 1.05, i % 2 ? .65 : -.65);
+    }
+  } else if (id === "miko") {
+    if (move === "cast") {
+      ellipse(c, x, y, .12, .10, p.mid);
+      ellipse(c, x, y, .075, .065, p.white);
+      ring(c, x, y, .18, .15, p.white, .018);
+    } else if (move === "heavy") {
+      ring(c, x, -.25, .29, .24, p.white, .04, -1.5, 1, -.4);
+    } else {
+      const count = move === "signature" ? 6 : 3;
+      for (let i = 0; i < count; i++) {
+        const beat = Math.sin(Math.PI * phase(t, .25 + i * .045, .6 + i * .045));
+        if (beat > 0) shard(c, x - i * .035, y + (i % 3 - 1) * .08, (i % 2 ? 1 : -1) * .15, .19 * beat, .055 * beat, p.white);
+      }
+    }
+  } else if (id === "voltkit") {
+    for (let branch = 0; branch < 3; branch++) {
+      c.beginPath(); c.moveTo(x - .2, y + (branch - 1) * .07);
+      for (let i = 1; i <= 6; i++) c.lineTo(x - .2 + i * .065, y + (branch - 1) * .07 + (i % 2 ? .055 : -.055));
+      c.strokeStyle = branch === 1 ? p.white : p.mid; c.lineWidth = branch === 1 ? .025 : .014; c.stroke();
+    }
+  } else if (id === "pangnor") {
+    const ground = move === "cast" || move === "signature";
+    ring(c, x, ground ? -.035 : y, .24 + .15 * u, ground ? .075 : .26, p.light, .03, .1, 5.6);
+    for (let i = 0; i < 5; i++) shard(c, x + (i - 2) * .065, ground ? -.02 : y, -Math.PI / 2 + (i - 2) * .22, .12 + .07 * u, .045, i % 2 ? p.mid : p.dark);
+  } else if (id === "pufflet") {
+    for (let i = 0; i < 3; i++) ring(c, x + i * .06, y, .13 + i * .055, .26 + i * .025, i === 1 ? p.white : p.light, .017, -.8 + t * 3, 3.7 + t * 3, -.3);
   }
   c.restore();
 }
@@ -724,12 +778,12 @@ export function drawMoveFX(
       if (move === "cast") waterDance(ctx, p, t, d, hit);
       else if (move === "signature") wheelSmash(ctx, p, t, d, hit);
       else waterSwipe(ctx, p, t, d, hit, move === "heavy");
-    } else {
+    } else if (id === "sproutodon") {
       if (move === "cast") vineSnare(ctx, p, t, d, hit);
       else if (move === "signature") forestEruption(ctx, p, t, d, hit);
       else if (move === "heavy") stomp(ctx, p, t, d, hit);
       else leafJab(ctx, p, t, d, hit);
-    }
+    } else expansionFX(ctx, id, p, t, d, hit, move);
     impact(ctx, p, t, d, hit, move);
   }
   ctx.restore();

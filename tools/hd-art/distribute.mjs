@@ -6,7 +6,8 @@ import {
   MONARI_FRAME,
   BONDER_FRAME,
   bonderFrameCount,
-  starters,
+  combatMonari,
+  walkingMonari,
   playableBonders,
   bonderClips,
   combatClips,
@@ -16,7 +17,7 @@ import {
 
 const hd = "v2/assets/hd";
 const groups = new Map();
-for (const id of starters) {
+for (const id of combatMonari) {
   groups.set(id + "-idle", {
     id,
     root: id,
@@ -33,7 +34,7 @@ for (const id of starters) {
     first: 1,
     frame: MONARI_FRAME,
   });
-  groups.set(id + "-walk", {
+  if (walkingMonari.includes(id)) groups.set(id + "-walk", {
     id,
     root: id,
     clips: followerClips,
@@ -101,10 +102,10 @@ export async function distributeArt(out) {
     await writeFile(join(dir, name + ".zip"), await packGroup(name));
   const sheets = {},
     manifest = { version: 1, sheets: {} };
-  for (const id of [...starters, ...playableBonders]) {
+  for (const id of [...combatMonari, ...playableBonders]) {
     const human = playableBonders.includes(id),
       frame = human ? BONDER_FRAME : MONARI_FRAME;
-    const clips = human ? bonderClips(id) : [...combatClips, ...followerClips],
+    const clips = human ? bonderClips(id) : [...combatClips, ...(walkingMonari.includes(id) ? followerClips : [])],
       count = human ? Math.max(...bonderClips(id).map(dir => bonderFrameCount(id, dir))) : 8;
     const counts = human ? Object.fromEntries(bonderClips(id).map(dir => [dir, bonderFrameCount(id, dir)])) : undefined;
     const name = id + ".webp";

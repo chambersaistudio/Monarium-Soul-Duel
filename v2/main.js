@@ -1,8 +1,10 @@
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
 import { partnerRecord, migratePartners, awardExperience, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
+import { bindAmariPartner } from "./bonder-partner.js";
 import "./style.css";
 import {
   ids,
+  starterIds,
   monari,
   objectives,
   rivalPick,
@@ -69,7 +71,7 @@ const icon = (n) =>
   (paths[n] || "") +
   "</svg>";
 const elIcon = (id) =>
-  ({ flarepaw: "fire", droplet: "water", sproutodon: "leaf" })[id];
+  ({ flarepaw: "fire", droplet: "water", sproutodon: "leaf", umbrelette: "burst", miko: "burst", voltkit: "bolt", pangnor: "shield", pufflet: "step" })[id];
 const button = (id, label, style = "secondary", glyph = "") =>
   '<button type="button" class="' +
   style +
@@ -120,7 +122,7 @@ function load() {
   const team = Array.isArray(s.team) ? [...new Set(s.team.filter(single))] : [];
   const starter = single(s.starter) ? s.starter : null;
   if (starter && !team.includes(starter)) team.unshift(starter);
-  return {
+  return bindAmariPartner({
     ...base,
     avatar: s.bonderRevision === 3 && s.avatar === "player" ? "player" : "amari",
     stage: starter ? Math.max(1, Math.min(3, Number(s.stage) | 0)) : 0,
@@ -130,7 +132,7 @@ function load() {
     partners: migratePartners(team, starter, s.partners),
     ...savedPosition(s),
     wins: Math.max(0, Number(s.wins) | 0),
-  };
+  });
 }
 let save = load(),
   field = null,
@@ -264,7 +266,7 @@ function chooseAvatar(changing = false) {
             "</strong></button>",
         )
         .join("") +
-      "</div>" +
+      '</div><p class="progression-help">Amari begins with Umbrelette. Field Bonders choose Flarepaw, Droplet, or Sproutodon.</p>' +
       (!changing && single(oldChoice)
         ? button(
             "legacy",
@@ -279,6 +281,7 @@ function chooseAvatar(changing = false) {
       if (changing) {
         save.avatar = act === "avatar-player" ? "player" : "amari";
         save.bonderRevision = 3;
+        bindAmariPartner(save);
         persist();
         beginField();
         return;
@@ -286,11 +289,13 @@ function chooseAvatar(changing = false) {
       save = fresh();
       save.avatar = act === "avatar-player" ? "player" : "amari";
       if (act === "legacy") {
+        save.avatar = "player";
         save.starter = save.active = oldChoice;
         save.team = [oldChoice];
         save.partners = migratePartners(save.team, oldChoice);
         save.stage = 1;
       }
+      bindAmariPartner(save);
       persist();
       beginField();
       story(
@@ -337,7 +342,7 @@ function pick(kind) {
       "</h2></div>" +
       round("close", "Back", "close") +
       '</div><div class="pick-list">' +
-      ids
+      (kind === "bond" ? starterIds : ids)
         .map((id) => {
           const m = monari[id];
           return (
@@ -395,7 +400,7 @@ function guide() {
     m = monari[id];
   modal(
     "guide",
-    '<div class="sheet-head"><div><div class="kicker">Starter collection</div><h2>Field guide</h2></div>' +
+    '<div class="sheet-head"><div><div class="kicker">Monari collection</div><h2>Field guide</h2></div>' +
       round("close", "Close field guide", "close") +
       '</div><div class="specimen" style="--element:' +
       m.color +
@@ -414,11 +419,11 @@ function guide() {
       [["Basic", m.moves[0]], ...m.techniques.map(t => [t.cost + " Aura", t.name]), ["Soul Burst", m.moves[3]]]
         .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
-      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves accuracy and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + learnsetFor(m.profile).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>The four battle techniques above are equipped in this chapter. Later moves are Codex learnset plans.</small></details><div class="page-nav">' +
+      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves accuracy and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>The four battle techniques above are equipped in this chapter. Later moves are Codex learnset plans.</small></details><div class="page-nav">' +
       round("prev", "Previous Monari", "left") +
       "<span>" +
       (guideIndex + 1) +
-      " / 3</span>" +
+      " / " + ids.length + "</span>" +
       round("next", "Next Monari", "right") +
       '</div><a class="classic-link" href="/classic.html">Classic game modes</a>',
     (act) => {
@@ -427,7 +432,7 @@ function guide() {
         return;
       }
       if (act === "prev" || act === "next") {
-        guideIndex = (guideIndex + (act === "prev" ? 2 : 1)) % 3;
+        guideIndex = (guideIndex + (act === "prev" ? ids.length - 1 : 1)) % ids.length;
         guide();
       }
     },

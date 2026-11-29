@@ -7,3 +7,5 @@ assets/raw/**
 __pycache__/
 *.pyc
 *.pyo
+# Source videos remain in Director OS Assets; extracted cels are versioned.
+tools/hd-art/expansion/takes/

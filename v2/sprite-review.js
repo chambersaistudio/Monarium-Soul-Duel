@@ -1,9 +1,9 @@
-import { bonderWalkSequence, bonderWalkDistance, celNumber, combatClips, bonderClips, followerClips, playableBonders, starters } from "./cel-format.mjs";
+import { bonderWalkSequence, bonderWalkDistance, celNumber, combatClips, bonderClips, followerClips, playableBonders, combatMonari, walkingMonari } from "./cel-format.mjs";
 import { monari } from "./data.js";
 
 const byId = id => document.getElementById(id);
 const actor = byId("actor"), clip = byId("clip"), strip = byId("frames");
-const names = { amari: "Amari", player: "Field Bonder", ...Object.fromEntries(starters.map(id => [id, monari[id].name])) };
+const names = { amari: "Amari", player: "Field Bonder", ...Object.fromEntries(combatMonari.map(id => [id, monari[id].name])) };
 const labels = { idle: "Idle", hurt: "Hit reaction", guard: "Guard", walk: "Walk · side", "walk-up": "Walk · back", "walk-down": "Walk · front" };
 const attacks = ["strike", "heavy", "cast", "signature"];
 const duration = { idle: 8 / 6, strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, hurt: .25 };
@@ -103,7 +103,7 @@ function selectClip() {
   reschedule();
 }
 function selectActor() {
-  const clips = human() ? bonderClips(actor.value) : [...combatClips, ...followerClips];
+  const clips = human() ? bonderClips(actor.value) : [...combatClips, ...(walkingMonari.includes(actor.value) ? followerClips : [])];
   clip.replaceChildren(...clips.map(id => new Option(title(id), id)));
   selectClip();
 }

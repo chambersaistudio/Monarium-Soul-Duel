@@ -1,0 +1,99 @@
+{
+  "reference_frame": 0,
+  "target_height": 300,
+  "target_width": 300,
+  "director_os_job": 976,
+  "upscale_job": 979,
+  "source_crop": [
+    0,
+    0,
+    1934,
+    1440
+  ],
+  "source_crop_note": "Exclude the two black encoder padding columns only.",
+  "clips": {
+    "idle": [
+      0,
+      8,
+      16,
+      24,
+      28,
+      32,
+      40,
+      44
+    ],
+    "strike": [
+      44,
+      48,
+      50,
+      52,
+      56,
+      60,
+      64,
+      68
+    ],
+    "heavy": [
+      92,
+      96,
+      100,
+      102,
+      104,
+      108,
+      112,
+      116
+    ],
+    "cast": [
+      136,
+      140,
+      144,
+      148,
+      156,
+      164,
+      176,
+      180
+    ],
+    "guard": [
+      180,
+      184,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208
+    ],
+    "hurt": [
+      216,
+      220,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244
+    ],
+    "signature": [
+      272,
+      288,
+      300,
+      304,
+      308,
+      312,
+      324,
+      352
+    ]
+  },
+  "horizontal_anchor": "bounds-center",
+  "source_video": "pangnor-v2-1440.mp4",
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "scale": 0.45871559633027525,
+  "center_x": 749.0,
+  "floor_y": 1044
+}

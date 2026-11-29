@@ -12,6 +12,8 @@ export const BONDER_FRAME = Object.freeze({
   footY: 456,
 });
 export const starters = ["flarepaw", "droplet", "sproutodon"];
+export const combatMonari = [...starters, "umbrelette", "miko", "voltkit", "pangnor", "pufflet"];
+export const walkingMonari = [...starters, "umbrelette"];
 export const playableBonders = ["amari", "player"];
 export const npcs = ["warren_ellis", "renzo", "erix"];
 export const combatClips = [

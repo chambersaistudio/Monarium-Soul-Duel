@@ -1,0 +1,48 @@
+{
+  "kind": "locomotion",
+  "reference_frame": 0,
+  "target_height": 300,
+  "target_width": 350,
+  "horizontal_anchor": "bounds-center",
+  "director_os_job": 973,
+  "upscale_job": 980,
+  "source_crop": [
+    0,
+    0,
+    1934,
+    1440
+  ],
+  "source_crop_note": "Exclude the two black encoder padding columns only.",
+  "clips": {
+    "walk": [
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88
+    ],
+    "walk-up": [
+      120,
+      123,
+      126,
+      129,
+      132,
+      135,
+      138,
+      141
+    ],
+    "walk-down": [
+      280,
+      284,
+      288,
+      292,
+      296,
+      300,
+      304,
+      308
+    ]
+  }
+}

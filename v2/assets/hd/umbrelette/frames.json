@@ -1,0 +1,98 @@
+{
+  "reference_frame": 0,
+  "target_height": 300,
+  "target_width": 350,
+  "director_os_job": 969,
+  "upscale_job": 975,
+  "clips": {
+    "idle": [
+      0,
+      8,
+      16,
+      24,
+      28,
+      32,
+      40,
+      44
+    ],
+    "strike": [
+      52,
+      56,
+      60,
+      62,
+      64,
+      68,
+      72,
+      76
+    ],
+    "heavy": [
+      84,
+      92,
+      96,
+      100,
+      104,
+      112,
+      120,
+      124
+    ],
+    "cast": [
+      128,
+      136,
+      140,
+      144,
+      148,
+      152,
+      172,
+      180
+    ],
+    "guard": [
+      184,
+      188,
+      192,
+      196,
+      204,
+      212,
+      220,
+      224
+    ],
+    "hurt": [
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252
+    ],
+    "signature": [
+      288,
+      300,
+      304,
+      312,
+      316,
+      328,
+      340,
+      352
+    ]
+  },
+  "source_crop": [
+    0,
+    0,
+    1934,
+    1440
+  ],
+  "source_crop_note": "Topaz encodes 1936 pixels, with two black padding columns beyond the 1934-pixel image.",
+  "source_video": "umbrelette-v2-1440.mp4",
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "scale": 0.45045045045045046,
+  "center_x": 734.0,
+  "floor_y": 1148
+}
