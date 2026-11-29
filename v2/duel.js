@@ -1,3 +1,4 @@
+import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
 import {initializeConditions,tickConditions,movementScale,applyMoveEffect} from './conditions.js';
 import { equippedTechniques } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
@@ -15,7 +16,7 @@ const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record) {
   hp = levelHealth(hp, record.level);
-  const actor={ ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
+  const actor={ stats:{...monari[id].stats}, ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
     basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, id, hp, max: hp, x, homeX: x, aura: 85, burst: 38,
     formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
@@ -24,14 +25,16 @@ function fighter(id, hp, x, record) {
 export class Duel {
   constructor(player, enemy, kind, events, team = [], options = {}) {
     this.kind = kind; this.events = events; this.random = options.random ?? Math.random;
-    const records = options.partners ?? {};
+    this.practice=kind==='practice'&&options.practice?practiceSettings(options.practice):null;
+    const records = this.practice?{[player]:this.practice.player}:options.partners ?? {};
     const practiceDefault=kind==="practice"?{level:10}:{};
     this.p = fighter(player, monari[player].stats.hp, .23, partnerRecord(player, records[player],practiceDefault));
     this.e = fighter(enemy, kind === "wild" ? Math.round(monari[enemy].stats.hp*.85) : monari[enemy].stats.hp, .77,
-      options.enemy ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)));
+      (this.practice?partnerRecord(enemy,this.practice.enemy):options.enemy) ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)));
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id],practiceDefault)));
     for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level);
     this.e.techniques=equippedTechniques(this.e.id,null,this.e.level);
+    if(this.practice){configurePractice(this.p,this.practice.player);configurePractice(this.e,this.practice.enemy);}
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
     this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r));a.techniques=equippedTechniques(a.id,null,a.level);return a;});
     this.enemyTeamSize=1+this.enemyBench.length;this.defeatedEnemies=[];this.rosterRevision=0;
@@ -78,6 +81,7 @@ export class Duel {
     return accepted;
   }
   startAction(actor, input) {
+    maintainPractice(actor,actor.practice);
     if (!this.ready(actor)) return false;
     const slot = /^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1;
     const technique = slot >= 0 ? actor.techniques[slot] : null;
@@ -95,10 +99,11 @@ export class Duel {
     if (move === "step" && actor.stepLock > 0) return false;
     if (basic) { actor.basicCount++; actor.basicRest = 0; }
     actor.aura -= cost;
-    if (technique) actor.cooldowns[slot] = technique.cooldown * speedRecovery(monari[actor.id].stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
-    if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(monari[actor.id].stats.speed);
+    if (technique) actor.cooldowns[slot] = technique.cooldown * speedRecovery(actor.stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
+    if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(actor.stats.speed);
     if (move === "signature") { actor.burst = 0; signatureSound(actor.id); }
     this.attack(actor, move, technique);
+    maintainPractice(actor,actor.practice);
     if (move === "guard") tone(210, 295, .16, "triangle");
     return true;
   }
@@ -161,8 +166,8 @@ export class Duel {
     if (!Number.isFinite(value)) return false;
     if (actor.id === "droplet" && ["heavy", "strike"].includes(move)) value += 3;
     const special = action.basic?.category === "Special" || action.technique?.category === "Special" || (!action.technique && ["cast", "signature"].includes(move));
-    const attackStat = monari[actor.id].stats[special ? "specialAttack" : "attack"];
-    const defenseStat = monari[target.id].stats[special ? "specialDefense" : "defense"];
+    const attackStat = actor.stats[special ? "specialAttack" : "attack"];
+    const defenseStat = target.stats[special ? "specialDefense" : "defense"];
     const modifier = elementMatchup(action.element ?? attackElement(monari[actor.id], action), monari[target.id]);
     // Carry fractional combo damage, rather than rounding every tap upward.
     const total = value * damageScale(actor, target, attackStat, defenseStat) * modifier * (critical ? 1.4 : 1) * (special && action.astral ? ASTRAL_BLOOM.specialDamage : 1);
@@ -189,8 +194,9 @@ export class Duel {
       if (!blocked) shiftSync(target, critical ? -9 : move === "heavy" || move === "signature" ? -5 : -2);
     }
     action.landed = true;
+    if(target.practice?.infiniteHP)value=0;
     target.hp = Math.max(0, target.hp - value);
-    if(!blocked&&value>0){for(const text of applyMoveEffect(actor,target,action))this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
+    if(!blocked&&value>0){for(const text of (this.practice?.noConditions?[]:applyMoveEffect(actor,target,action)))this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
       if(target.conditions?.stun?.left>0){this.interrupt(target,target.conditions.stun.left);}
       if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;const from=clamp(combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.04,.96);this.interrupt(target,.22);target.returning={from,t:0};}
     } target.hurt = blocked ? 0 : .25; target.flash = .12;
@@ -213,12 +219,13 @@ export class Duel {
   update(dt) {
     if (this.loading || !Number.isFinite(dt) || dt <= 0) return;
     // Fixed step; stalls do not fast-forward a whole backgrounded match.
-    this.accumulator += Math.min(dt, .25);
+    this.accumulator += Math.min(dt, .25)*(this.practice?.speed??1);
     while (this.accumulator + 1e-10 >= COMBAT.tick) {
       this.accumulator -= COMBAT.tick; this.stepSimulation(COMBAT.tick);
     }
   }
   stepSimulation(dt) {
+    for(const a of [this.p,this.e])maintainPractice(a,a.practice);
     if (this.stop > 0) { this.stop = Math.max(0, this.stop - dt); return; }
     this.clock += dt; this.shake = Math.max(0, this.shake - dt * 16); this.labelLeft -= dt;
     this.pop.forEach(x => x.life -= dt); this.pop = this.pop.filter(x => x.life > 0);
@@ -232,7 +239,8 @@ export class Duel {
     this.swapLock = Math.max(0, this.swapLock - dt);
     const before = new Map([this.p, this.e].map(a => [a, combatPose(a)]));
     for (const a of [this.p, this.e, ...this.bench,...this.enemyBench]) {
-      tickConditions(a,dt,a===this.p||a===this.e);
+      if(!this.practice?.noConditions)tickConditions(a,dt,a===this.p||a===this.e);
+      maintainPractice(a,a.practice);
       a.formTime = Math.max(0, a.formTime - dt);
       a.cooldowns = a.cooldowns.map(t => Math.max(0, t - dt));
       const wasExhausted = a.basicLock > 0;
@@ -253,7 +261,7 @@ export class Duel {
     for (const a of [this.p, this.e]) {
       if (!a.act||a.hp<=0) continue;
       const act = a.act;
-      const speed = monari[a.id].stats.speed;
+      const speed = a.stats.speed;
       if (act.kind === "melee" && act.phase === "startup" && act.t / act.duration >= .18) act.phase = "approach";
       if (act.kind === "melee" && act.phase === "approach") {
         const opponent = a === this.p ? this.e : this.p;
@@ -346,10 +354,10 @@ export class Duel {
       a.act = null;
       const basic = !act.technique && ["strike", "heavy"].includes(act.move);
       // Techniques have their own slot cooldown; no extra global cooldown.
-      a.lock = act.technique || basic ? 0 : COMBAT.recovery[act.move] * speedRecovery(monari[a.id].stats.speed);
+      a.lock = act.technique || basic ? 0 : COMBAT.recovery[act.move] * speedRecovery(a.stats.speed);
       if (basic) {
         a.basicRest = 0;
-        if (a.basicCount >= basicLimit(a.id)) a.basicLock = COMBAT.basicRecovery * speedRecovery(monari[a.id].stats.speed);
+        if (a.basicCount >= basicLimit(a.id)) a.basicLock = COMBAT.basicRecovery * speedRecovery(a.stats.speed);
       }
       a.x = a.homeX;
     }
@@ -367,6 +375,8 @@ export class Duel {
       this.label=names.join(' / ')+' takes the field';this.labelLeft=1.4;return;
     }
     if (!this.started) return;
+    if(this.practice?.behavior==='idle')return;
+    if(this.practice?.behavior==='guard'){if(this.ready(this.e))this.startAction(this.e,'guard');return;}
     if (this.tellLeft > 0) {
       this.tellLeft = Math.max(0, this.tellLeft - dt);
       if (this.tellLeft === 0) {
