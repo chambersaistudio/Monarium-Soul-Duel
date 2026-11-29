@@ -1620,3 +1620,9 @@ button:active,
   white-space: nowrap;pointer-events: none;
 }
 @media (orientation: landscape) {.utility-controls {row-gap: 10px;padding-bottom: 5px;}}
+
+.aura-meter > small {font-size: 10px;white-space: nowrap;font-variant-numeric: tabular-nums;letter-spacing: 0;flex-shrink: 0;}
+.species-stats {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 8px;margin: 14px 0;}
+.species-stats > div {padding: 8px;border: 1px solid #506866;border-radius: 10px;background: #142a30;}
+.species-stats dt {font-size: 11px;color: #c6d8d6;}
+.species-stats dd {margin: 3px 0 0;font-size: 19px;color: #f8edce;font-weight: 700;}

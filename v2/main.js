@@ -416,7 +416,10 @@ function guide() {
       m.name +
       "</h3><p>" +
       m.notes +
-      '</p><p><b>' + m.ability.name + '</b> · ' + m.ability.description + '</p></div></div><div class="move-list">' +
+      '</p><p><b>' + m.ability.name + '</b> · ' + m.ability.description + '</p></div></div><dl class="species-stats" aria-label="Species stats at level 7">' +
+      [["HP", "hp"], ["Attack", "attack"], ["Defense", "defense"], ["Sp. Attack", "specialAttack"], ["Sp. Defense", "specialDefense"], ["Speed", "speed"]]
+        .map(([label, key]) => '<div><dt>' + label + '</dt><dd>' + m.stats[key] + '</dd></div>').join("") +
+      '</dl><p class="progression-help">Species baseline at level 7. Attack and Sp. Attack scale physical and special damage against the matching defense. Speed shortens cooldowns and recovery.</p><div class="move-list">' +
       [["Basic", m.moves[0]], ...m.techniques.map(t => [t.element + " · " + t.cost + " Aura", t.name]), ["Soul Burst", m.moves[3]]]
         .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
@@ -667,7 +670,7 @@ function renderBattleHUD() {
     '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong><small>Ready</small></button>' +
     '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong><small>8 Aura</small></button>' +
     '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong><small>Free</small></button></div>' +
-    '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i></div>' +
+    '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
     '<div class="techs">' + m.techniques.map((t, i) =>
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + icon(t.icon) + '<strong>' + t.name + '</strong><small data-cost="' + i + '">' + t.cost + ' Aura</small></button>'
@@ -705,6 +708,7 @@ function updateBattleHUD() {
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura + "%";
+  document.getElementById("aura-number").textContent = Math.floor(d.aura) + " / 100";
   document.getElementById("sync").style.width = d.sync + "%";
   document.getElementById("sync-number").textContent =
     d.sync >= 100 ? "READY" : Math.floor(d.sync) + " / 100";
