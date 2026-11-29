@@ -14,3 +14,5 @@ Required channel: **#monarium-game**, ID `C0CMEQRLUJX`. The standing rule is in 
 Read the live channel before sending a catch-up; do not duplicate another agent’s report.
 
 - Nov 29 active implementation: Uvee’s exhausted three-basic chain now has a minimum five-second basic-only recovery, Duskhare and the roster use a fixed species scale guide relative to unchanged Droplet, utility controls are larger in both orientations, and Lavyke has a genuine four-legged Flame Rush using two newly generated key poses. Move animation lab implementation covers individual-frame generation, continuity references, loop/live-effect preview, saved takes, cross-move pairing, and undoable draft approval. Tests and builds are in verification; no release is claimed yet. This update is unsent under this session’s external messaging rules.
+
+- Nov 29 follow-up in verification: lowered the shared battle floor in portrait and landscape while preserving larger controls and existing body scale; Nimbli now has three basics and the same minimum five-second exhaustion recovery as Uvee. Escalating fatigue is not enabled. This update remains unsent under the session external messaging rules.
