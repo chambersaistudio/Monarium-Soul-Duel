@@ -1,3 +1,7 @@
+import {practiceSettings} from './practice.js';
+import {practiceView,readPracticeView} from './practice-view.js';
+import {mountMonariPicker} from './monari-picker.js';
+import './monari-picker.css';
 import {conditionLabels} from './conditions.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
@@ -163,6 +167,7 @@ function modal(name, html, callback) {
     '<section class="sheet" role="dialog" aria-modal="true" aria-label="' +
     ({
       pick: "Choose a Monari",
+      "practice-settings": "Practice settings",
       guide: "Battle field guide",
       codex: "Monarium Codex",
       partner: "Monari summary",
@@ -247,6 +252,20 @@ function story(id, speaker, text, done, cta = "Continue") {
     },
   );
 }
+const PRACTICE_KEY='monarium:first-rift:practice-settings';
+let practiceConfig;try{practiceConfig=practiceSettings(JSON.parse(localStorage.getItem(PRACTICE_KEY)||'{}'));}catch{practiceConfig=practiceSettings();}
+let practiceMatch=null;
+function practiceSetup(player,enemy=rivalPick(player),during=false){
+ modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>Practice settings</h2></div>'+round('close','Close practice settings','close')+'</div>'+practiceView(player,enemy,practiceConfig)+'<div class="menu-stack">'+button('start',during?'Restart with these settings':'Start practice','gold','swords')+button('reset','Reset settings')+(during?button('finish-practice','Finish practice'):button('pick','Pick another fighter'))+'</div>',act=>{
+  if(act==='close'){closePanel();return;}
+  if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during);return;}
+  practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
+  if(act==='pick'){pick('practice');return;}
+  if(act==='finish-practice'){closePanel();finishBattle('practice');return;}
+  if(act==='start'){closePanel();startBattle(player,enemy,'practice');}
+ });
+ mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids,value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
+}
 function pick(kind) {
   pickerKind = kind;
   modal(
@@ -290,7 +309,7 @@ function pick(kind) {
       chime();
       if (pickerKind === "practice" || pickerKind === "erix-test") {
         closePanel();
-        startBattle(id, pickerKind === "erix-test" ? "uvee" : rivalPick(id), "practice");
+        practiceSetup(id, pickerKind === "erix-test" ? "uvee" : rivalPick(id));
         return;
       }
       closePanel();confirmStarter(id);
@@ -530,6 +549,7 @@ function startBattle(id, enemy, kind, record=null) {
     record=encounterOptions(save,kind,record);enemy=record?.id||enemy;
     if(!save.seen.includes(enemy))save.seen.push(enemy);persist();
   }
+  if(kind==="practice")practiceMatch={player:id,enemy,settings:structuredClone(practiceConfig)};
   useMode("battle");
   duel = new Duel(
     id,
@@ -538,6 +558,7 @@ function startBattle(id, enemy, kind, record=null) {
     { hint, finish: finishBattle },
     kind === "practice" ? [] : save.team,
     {partners:kind==="practice"?{}:save.partners,
+      ...(kind==="practice"?{practice:practiceConfig}:{}),
       ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts}:{}),
       ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[]}:{})},
   );
@@ -546,7 +567,7 @@ function startBattle(id, enemy, kind, record=null) {
   encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
   encounter.trainerName=record?.trainerName;
   encounter.enemyBonder = record?.sprite|| (kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo");
-  if (kind === "practice" && id === "uvee") encounter.sync = 100;
+
   encounter.loading = true;
   app.dataset.loading = "Entering the arena…";
   renderBattleHUD();
@@ -707,8 +728,8 @@ function finishBattle(outcome){
   const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
   const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("again","Choose another fighter","gold")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
-    if(kind==="practice"){title();if(act==="again")pick("practice");return;}
+  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("again","Fight again","gold")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
+    if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
     if(act==="recover"){recover();return;}
     beginField();
@@ -724,6 +745,7 @@ function pause() {
       round("close", "Resume", "close") +
       '</div><div class="menu-stack">' +
       button("resume", "Resume", "gold", "play") +
+      (duel?.kind==="practice"?button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
       (inField && save.active
         ? button("team", "Your partners", "secondary", "paw")
         : "") +
@@ -737,6 +759,8 @@ function pause() {
       button("title", "Title screen", "secondary", "back") +
       "</div>",
     (act) => {
+      if(act==="practice-settings"){practiceSetup(practiceMatch.player,practiceMatch.enemy,true);return;}
+      if(act==="finish-practice"){closePanel();finishBattle("practice");return;}
       if (act === "sound") {
         setSound(!soundEnabled());
         closePanel();
