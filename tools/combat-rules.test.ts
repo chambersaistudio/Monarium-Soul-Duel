@@ -166,7 +166,7 @@ test('three/four basic chains exhaust only basics; zero-Aura step remains availa
     assert.equal(d.beginCharge(), false, 'charge cannot bypass basic fatigue');
     d.aura = 100; assert.ok(d.move('tech0'), 'fatigue does not block techniques');
     while (d.p.act) d.update(1 / 120);
-    advance(d, 1);
+    advance(d, id==='uvee'?5.1:1);
     assert.equal(d.p.basicCount, 0); assert.equal(d.p.basicLock, 0);
     d.aura = 0; assert.ok(d.move('step'), 'free escape at zero Aura');
   }

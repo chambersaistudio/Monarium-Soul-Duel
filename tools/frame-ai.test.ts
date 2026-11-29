@@ -54,3 +54,7 @@ test('reference editing sends both actual images in order and binds the referenc
  let calls=0;await editWithOpenAI(edit,'sk-test-only',async(_url:any,init:any)=>{calls++;const images=init.body.getAll('image[]');assert.equal(images.length,2);assert.deepEqual(Buffer.from(await images[0].arrayBuffer()),edit.png);assert.deepEqual(Buffer.from(await images[1].arrayBuffer()),reference);return new Response(JSON.stringify({data:[{b64_json:(await sprite()).toString('base64')}]}));});assert.equal(calls,1);
  const {mentionedReference}=await import('../v2/admin/frame-reference.js');assert.equal(mentionedReference('Fix frame 04 to match frame 03',4),3);assert.equal(mentionedReference('make the paw the same as corrected frame 06',4),6);assert.equal(mentionedReference('fix frame 04',4),null);assert.equal(mentionedReference('match frame 04',4),null);
 });
+
+test('whole-animation mode permits new body poses and is idempotently distinct from a localized correction',async()=>{
+ const b=await body(),edit=validateAiEdit(b),animation=validateAiEdit({...b,mode:'animation'});assert.notEqual(edit.sha,animation.sha);assert.equal(edit.mode,'edit');assert.equal(animation.mode,'animation');assert.match(framePrompt(animation),/ONE individual/);assert.match(framePrompt(animation),/change the whole body pose/);assert.match(framePrompt(animation),/never a sprite sheet/);assert.throws(()=>validateAiEdit({...b,mode:'unsupported'}));
+});

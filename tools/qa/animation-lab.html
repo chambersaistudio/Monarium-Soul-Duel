@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monarium animation lab · simulated QA</title><style>body{margin:0;background:#102123;color:#eff5ec;font:16px system-ui}main{max-width:1100px;margin:auto;padding:18px}#qa-message{padding:12px;background:#294236;border-radius:8px}select,button{font:inherit}</style></head><body><main><h1>Animation lab verification</h1><p>Simulated image responses only. No keys, paid requests, publishing or player saves are used.</p><label>Response mode<select id="qa-mode"><option value="success">Success</option><option value="failure">Fail at frame 4</option><option value="uncertain">Drop one submission response</option></select></label><p id="qa-count">0 image requests · 0 approved drafts</p><p id="qa-message" role="status">Ready for simulated generation.</p><button id="qa-remount">Reload saved lab state</button><section id="qa-lab" class="ai-frame-workshop"></section></main><script type="module">
+import '/v2/admin/style.css';import '/v2/admin/frames.css';
+import {createMoveAnimationLab} from '/v2/admin/move-animation-lab.js';
+const store=new Map(),jobs=new Map();let posts=0,applied=0,contextClip='tech-0',dropped=false;
+const source=n=>'/v2/assets/hd/lavyke/tech-0/'+String(n).padStart(2,'0')+'.webp';
+const png=async n=>{const img=new Image();img.src=source(n);await img.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=512;canvas.getContext('2d').drawImage(img,0,0);return canvas.toDataURL('image/png');};
+const counter=()=>document.querySelector('#qa-count').textContent=posts+' image requests · '+applied+' approved drafts';
+const ui=createMoveAnimationLab({context:()=>({id:'lavyke',clip:contextClip,busy:false,framePng:png,sourceFor:source}),hasAdmin:()=>true,read:async key=>structuredClone(store.get(key)||null),write:async(key,value)=>{store.set(key,structuredClone(value));},request:async(path,options)=>{
+ if(path==='/ai/settings')return {configured:true,animationSequences:true};
+ if(options?.method==='POST'){
+ const b=options.body;if(jobs.has(b.requestId))return jobs.get(b.requestId);
+ posts++;counter();await new Promise(r=>setTimeout(r,160));
+ if(document.querySelector('#qa-mode').value==='failure'&&b.frame===4){const e=Error('Simulated provider failure at frame 4');e.status=502;throw e;}
+ const result={id:b.requestId,status:'ready',proposal:b.source};jobs.set(b.requestId,result);
+ if(document.querySelector('#qa-mode').value==='uncertain'&&!dropped){dropped=true;throw Error('Simulated lost submission response');}
+ return result;
+ }
+ throw Error('Unexpected simulated route');
+},stageDraft:async value=>{applied++;counter();document.querySelector('#qa-message').textContent='Approved '+value.frames.length+' frames into '+value.id+'/'+value.clip+' draft. No live art was changed.';}});
+void ui.mount(document.querySelector('#qa-lab')).catch(e=>{document.querySelector('#qa-message').textContent=e.message;});
+document.querySelector('#qa-remount').onclick=()=>ui.mount(document.querySelector('#qa-lab'));
+</script></body></html>

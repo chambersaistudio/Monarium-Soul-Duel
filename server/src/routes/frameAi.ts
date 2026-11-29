@@ -5,7 +5,7 @@ import {editWithOpenAI,IMAGE_MODEL,openKey,sealKey,validateAiEdit,normalizeOpenA
 export function createFrameAiRouter(store:Pick<Pool,'query'|'connect'>,requireAdmin:RequestHandler,config:{secret:string;apiKey?:string},generate=editWithOpenAI,verify=testOpenAIConnection){
  const router=Router();router.use(requireAdmin);router.use(express.json({limit:'4mb'}));router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();});
  async function key(){if(config.apiKey)return config.apiKey;const r=await store.query('SELECT encrypted_key FROM game_art_ai_settings WHERE scope=$1',[ART_SCOPE]);return r.rows[0]?openKey(r.rows[0].encrypted_key,config.secret):'';}
- router.get('/settings',async(_req,res,next)=>{try{res.json({configured:Boolean(await key()),referenceFrames:true,model:IMAGE_MODEL,managedByEnvironment:Boolean(config.apiKey)});}catch(e){next(e);}});
+ router.get('/settings',async(_req,res,next)=>{try{res.json({configured:Boolean(await key()),referenceFrames:true,animationSequences:true,model:IMAGE_MODEL,managedByEnvironment:Boolean(config.apiKey)});}catch(e){next(e);}});
  router.put('/settings',async(req,res,next)=>{try{if(config.apiKey){res.status(409).json({error:'This connection is managed by the server environment.'});return;}let value;try{value=normalizeOpenAIKey(req.body?.apiKey);}catch(e){res.status(400).json({error:(e as Error).message});return;}
  await store.query('INSERT INTO game_art_ai_settings(scope,encrypted_key) VALUES($1,$2) ON CONFLICT(scope) DO UPDATE SET encrypted_key=EXCLUDED.encrypted_key,updated_at=NOW()',[ART_SCOPE,sealKey(value,config.secret)]);res.json({configured:true,model:IMAGE_MODEL});}catch(e){next(e);}});
  router.post('/settings/test',async(req,res,next)=>{

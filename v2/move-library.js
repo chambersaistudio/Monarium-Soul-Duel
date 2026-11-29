@@ -69,6 +69,9 @@ export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
  ];
  for(const id of ['flarepaw','droplet','sproutodon']){const m=roster[id];for(const t of m.techniques){if(t.id==='flame-vortex')t.motion='breath';if(t.id==='blazing-palm-chain')t.motion='combo';if(t.id==='flaming-paw-combo')t.motion='palm';if(t.id==='bubble-dance')t.motion='twins';if(t.id==='frost-pounce')t.motion='claws';if(t.id==='vine-snare')Object.assign(t,{motion:'field',effect:{condition:'slow',duration:2.5}});if(t.id==='root-pulse')t.motion='ram';}}
  roster.uvee.techniques[0].motion='bolt';roster.uvee.techniques[1].motion='wave';roster.uvee.techniques[1].push=.07;
+ const l=roster.lavyke;
+ l.techniques[0]={...l.techniques[0],name:'Flame Rush',clip:'heavy',kind:'melee',category:'Physical',motion:'rush',duration:.95,contacts:[.52],power:23,cost:18,cooldown:5,profile:{range:'Close',reach:.16,travel:.58,armor:1,approachSpeed:1.4},summary:'Drop to all fours and burst forward in a shoulder-led flame tackle. One physical Fire impact, then brace and recover.'};
+ l.moves[1]='Flame Rush';
  roster.lavyke.techniques[1].motion='breath';roster.lavyke.techniques[2].motion='feather';roster.sparail.techniques[1].motion='feather';
  roster.miko.techniques[0].motion='combo';roster.miko.techniques[2].motion='kick';
  return roster;

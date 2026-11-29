@@ -1,11 +1,12 @@
+import {createMovePreview} from './move-preview.js';
 import {monari} from '../data.js';
-import {moveLibrary,defaultLoadout} from '../loadouts.js';
+import {moveLibrary} from '../loadouts.js';
 import {effectDescription} from '../move-library.js';
 import {moveProfile} from '../combat-rules.js';
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function actionLabel(id,clip){const m=monari[id==='uvee-astral'?'uvee':id];if(clip==='basic')return 'Basic · '+m.basic.name;const native=m.techniques.find(t=>t.animationClip===clip);return native?'Technique · '+native.name:clip.startsWith('move-')?'Shared motion · '+clip.slice(5):['strike','heavy','cast'].includes(clip)?'Legacy action · '+clip:null;}
 export function createTechniqueReview({context,openClip}){
- let selection=new Map(),host,run=0;
+ let selection=new Map(),host,run=0;const preview=createMovePreview();
  return {mount(element){host=element;const c=context(),id=c.id==='uvee-astral'?'uvee':c.id,m=monari[id],library=moveLibrary(id).filter(t=>t.available),current=selection.get(id)||'basic';
  let chosen=library.find(t=>t.id===current);if(c.clip==='basic')chosen=null;else if(!chosen||chosen.animationClip!==c.clip)chosen=library.find(t=>t.animationClip===c.clip);
  const selected=chosen?.id||'basic';selection.set(id,selected);
@@ -14,13 +15,11 @@ export function createTechniqueReview({context,openClip}){
  host.querySelector('#technique-review-select').onchange=async e=>{selection.set(id,e.target.value);const t=library.find(t=>t.id===e.target.value);await openClip(c.id,t?.animationClip||t?.clip||'basic');};
  host.querySelector('#review-frames').onclick=()=>openClip(c.id,chosen?.animationClip||chosen?.clip||'basic');
  host.querySelector('#review-play').onclick=async()=>{
- const serial=++run,button=host.querySelector('#review-play'),status=host.querySelector('#review-status'),canvas=host.querySelector('canvas');button.disabled=true;status.textContent='Loading technique frames…';
- try{const [{Duel},{warmDuel,warmAction}]=await Promise.all([import('../duel.js'),import('../frame-cache.js')]);const clip=chosen?.animationClip||chosen?.clip||'basic';await Promise.all([warmDuel(id),warmDuel('droplet'),warmAction(id,clip)]);if(serial!==run||!canvas.isConnected)return;
- const level=Math.max(10,chosen?.level||1),loadout=chosen?[chosen.id,...defaultLoadout(id).filter(k=>k!==chosen.id)].slice(0,4):null;
- const d=new Duel(id,'droplet','practice',{hint(){},finish(){}},[],{random:()=>.5,partners:{[id]:{level}},loadouts:loadout?{[id]:loadout}:{}});d.ai=Infinity;d.p.aura=100;d.e.max=d.e.hp=500;if(host.querySelector('#review-spacing').value==='near')d.e.homeX=d.e.x=.50;
- d.move(chosen?'tech0':'strike');canvas.hidden=false;status.textContent='Preview only. Your team and save are unchanged.';const ctx=canvas.getContext('2d');let last=performance.now(),elapsed=0;
- const tick=now=>{if(serial!==run||!canvas.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;d.update(dt);d.draw(ctx,900,480,480);if(elapsed<5&&(d.p.act||d.projectiles.length||elapsed<1.5))requestAnimationFrame(tick);else{button.disabled=false;status.textContent='Preview complete · '+(d.e.max-d.e.hp)+' HP damage to the preview target. Select a frame below to edit the body animation.';}};requestAnimationFrame(tick);
+ ++run;const button=host.querySelector('#review-play'),status=host.querySelector('#review-status'),canvas=host.querySelector('canvas');button.disabled=true;status.textContent='Loading technique frames…';
+ try{const clip=chosen?.animationClip||chosen?.clip||'basic';const sources=c.clip===clip&&c.previewSources?await c.previewSources():null;
+ await preview.play({id:c.id,move:chosen||{...m.basic,id:'basic',animationClip:'basic',level:1},canvas,status,sources,spacing:host.querySelector('#review-spacing').value,onDone:()=>{button.disabled=false;}});
  }catch(e){button.disabled=false;status.textContent=e.message;}
+
  };
- },stop(){run++;}};
+ },stop(){run++;preview.stop();}};
 }

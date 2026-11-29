@@ -78,6 +78,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         game: resolve(__dirname, "index.html"),
+        animationLabQA: resolve(__dirname,"tools/qa/animation-lab.html"),
         admin: resolve(__dirname,"admin.html"),
         spriteReview: resolve(__dirname, "sprite-review.html"),
         classic: resolve(__dirname, "classic.html"),
