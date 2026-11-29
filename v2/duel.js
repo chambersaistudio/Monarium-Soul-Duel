@@ -1,4 +1,4 @@
-import {battleVisualScale} from './battle-scale.js';
+import {battleVisualScale,battleGroundY} from './battle-scale.js';
 import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
 import {initializeConditions,tickConditions,movementScale,applyMoveEffect} from './conditions.js';
 import { equippedTechniques } from "./loadouts.js";
@@ -403,7 +403,7 @@ export class Duel {
   }
   draw(ctx, w, h, arenaHeight = h) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
-    const horizon = arenaHeight * (w < h ? .86 : .90);
+    const horizon = battleGroundY(w,h,arenaHeight);
     const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
     const left = (w - span) / 2, size = span * .44;
     const screenX = x => left + x * span;

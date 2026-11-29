@@ -62,3 +62,5 @@ Lavyke starts with Flame Rush in native slot one (`lavyke-0`, `tech-0`): Physica
 Portrait places three rectangular utility buttons below the four techniques: the larger Basic target carries a permanent Hold to charge hint. Guard and Aura Step remain at least comfortable touch size. Landscape keeps the left-side cluster, with a larger Basic circle and enlarged defensive circles.
 
 The creator’s rough future Duskhare-form estimate of about four and a half feet is retained as art direction pending that form’s design; only the current three-and-a-half-foot estimate is implemented.
+
+Nimbli and Uvee both exhaust a three-basic ranged chain into at least five seconds of basic-only recovery. Repeating a chain does not escalate this to ten seconds. Guard, Aura Step and techniques keep their own availability.
