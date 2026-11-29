@@ -251,7 +251,7 @@ export class Field {
     }
     this.moving = this.time - this.lastStep < 0.08;
     this.near =
-      ["camp", "shrine", "arena"].find(
+      ["camp", "shrine", "arena", ...(this.save.stage >= 3 ? ["erix"] : [])].find(
         (k) => distance(this.pos, LANDMARKS[k]) < 42,
       ) || "";
   }
@@ -282,6 +282,7 @@ export class Field {
       { id: "warren_ellis", ...LANDMARKS.camp },
       { id: "renzo", ...LANDMARKS.arena },
     ];
+    if (this.save.stage >= 3) chars.push({id:"erix", ...LANDMARKS.erix});
     if (!this.save.starter) {
       chars.push(
         {

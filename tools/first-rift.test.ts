@@ -244,6 +244,7 @@ test("every HD animation ships complete, distinct cels on its registered transpa
   const { default: sharp } = await import("sharp");
   const {
     combatMonari,
+    combatSkins,
     walkingMonari,
     playableBonders,
     bonderFrameCount,
@@ -254,7 +255,7 @@ test("every HD animation ships complete, distinct cels on its registered transpa
     BONDER_FRAME,
     celNumber,
   } = await import("../v2/cel-format.mjs");
-  for (const id of [...combatMonari, ...playableBonders]) {
+  for (const id of [...combatMonari, ...combatSkins, ...playableBonders]) {
     const human = playableBonders.includes(id);
     const { width, height } = human ? BONDER_FRAME : MONARI_FRAME;
     const root = "v2/assets/hd/" + (human ? "bonders/" : "") + id;

@@ -90,7 +90,7 @@ export function warmCreature(id) {
   return creatureClip(id, "idle").ready;
 }
 export async function warmDuel(id) {
-  await Promise.all([warmCreature(id), archive(id + "-battle")]);
+  await Promise.all([warmCreature(id), archive(id + "-battle"), ...(id === "uvee" ? [warmCreature("uvee-astral"), archive("uvee-astral-battle")] : [])]);
   return creatureClip(id, "strike").ready;
 }
 export async function warmWalker(id) {

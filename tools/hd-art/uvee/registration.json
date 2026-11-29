@@ -1,0 +1,51 @@
+{
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "scale": 0.36,
+  "headLandmarks": {
+    "idle": [
+      850,
+      260,
+      270,
+      130
+    ],
+    "cast": [
+      740,
+      300,
+      270,
+      140
+    ],
+    "strike": [
+      610,
+      330,
+      270,
+      140
+    ],
+    "heavy": [
+      995,
+      385,
+      285,
+      200
+    ],
+    "guard": [
+      850,
+      270,
+      270,
+      130
+    ],
+    "hurt": [
+      820,
+      290,
+      270,
+      135
+    ]
+  },
+  "clips": 8,
+  "method": "AI-painted individual keys; small floating/lean transforms; no sheet slicing"
+}

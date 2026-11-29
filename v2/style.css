@@ -301,7 +301,11 @@ button:active,
 }
 .sub-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+.sub-actions > [data-do="erix-test"] {
+  flex-basis: 100%;
 }
 .sub-actions svg {
   color: #e8d5a6;

@@ -9,6 +9,7 @@ export const IMPACT_TIME = Object.freeze({
 
 const TAU = Math.PI * 2;
 const ink = {
+  uvee: {deep:"#33205b",dark:"#62408d",mid:"#b18bed",light:"#e6ccff",white:"#ffffff"},
   umbrelette: { deep: "#24133d", dark: "#513073", mid: "#9a56d9", light: "#d09aff", white: "#f5dbff" },
   miko: { deep: "#63758c", dark: "#aabbd2", mid: "#dce7f7", light: "#f3f7ff", white: "#ffffff" },
   voltkit: { deep: "#514577", dark: "#cda739", mid: "#ffe35f", light: "#fff6b2", white: "#ffffff" },
@@ -794,7 +795,12 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
   const p = ink[shot.actor.id];
   if (!p) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius);
-  if (shot.actor.id === "flarepaw") {
+  if (shot.actor.id === "uvee") {
+    const wave = shot.action.technique?.id === "uvee-orbital-wave";
+    ellipse(ctx, 0, 0, wave ? 1.2 : 1, wave ? .6 : 1, p.mid);
+    ring(ctx, 0, 0, 1.3, wave ? .7 : 1.1, p.light, .2, time*9, time*9+5.5);
+    for (let n=0;n<4;n++) shard(ctx, Math.cos(time*7+n*1.57)*.5, Math.sin(time*7+n*1.57)*.5, n*1.57, .9, .15, p.white);
+  } else if (shot.actor.id === "flarepaw") {
     const vortex = shot.action.technique?.name !== "Ember Shot";
     if (vortex) for (let n = 5; n >= 1; n--) {
       flame(ctx, -Math.sign(shot.vx) * n * .55, Math.sin(time * 22 + n) * .22,

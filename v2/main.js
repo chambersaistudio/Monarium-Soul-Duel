@@ -72,7 +72,7 @@ const icon = (n) =>
   (paths[n] || "") +
   "</svg>";
 const elIcon = (id) =>
-  ({ flarepaw: "fire", droplet: "water", sproutodon: "leaf", umbrelette: "burst", miko: "burst", voltkit: "bolt", pangnor: "shield", pufflet: "step" })[id];
+  ({ flarepaw: "fire", droplet: "water", sproutodon: "leaf", umbrelette: "burst", miko: "burst", voltkit: "bolt", pangnor: "shield", pufflet: "step", uvee: "burst" })[id];
 const button = (id, label, style = "secondary", glyph = "") =>
   '<button type="button" class="' +
   style +
@@ -113,7 +113,7 @@ function fresh() {
     team: [],
     partners: {},
     ...LANDMARKS.spawn,
-    wins: 0,
+    wins: 0, erixWins: 0,
   };
 }
 function load() {
@@ -133,6 +133,7 @@ function load() {
     partners: migratePartners(team, starter, s.partners),
     ...savedPosition(s),
     wins: Math.max(0, Number(s.wins) | 0),
+    erixWins: Math.max(0, Math.min(20, Number(s.erixWins) | 0)),
   });
 }
 let save = load(),
@@ -242,6 +243,7 @@ function title() {
     '<div class="sub-actions">' +
     button("practice", "Practice duel", "ghost", "swords") +
     button("guide", "Field guide", "ghost", "book") +
+    button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
     '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.1</span></footer>';
 }
@@ -373,9 +375,9 @@ function pick(kind) {
       const id = act.slice(7);
       warmCreature(id);
       chime();
-      if (pickerKind === "practice") {
+      if (pickerKind === "practice" || pickerKind === "erix-test") {
         closePanel();
-        startBattle(id, rivalPick(id), "practice");
+        startBattle(id, pickerKind === "erix-test" ? "uvee" : rivalPick(id), "practice");
         return;
       }
       save.active = save.starter = id;
@@ -534,6 +536,11 @@ function interact(location) {
     );
     return;
   }
+  if (location === "erix") {
+    story("erix", "Erix", "A bond is a variable. Control is measurable. Uvee, take position.",
+      () => startBattle(save.active, "uvee", "erix"), "Duel Erix");
+    return;
+  }
   if (location === "arena") {
     if (save.stage === 1) {
       story(
@@ -602,10 +609,13 @@ function startBattle(id, enemy, kind) {
     kind,
     { hint, finish: finishBattle },
     kind === "practice" ? [] : save.team,
-    { partners: kind === "practice" ? {} : (save.partners = migratePartners(save.team, save.starter, save.partners)) },
+    { partners: kind === "practice" ? {} : (save.partners = migratePartners(save.team, save.starter, save.partners)),
+      ...(kind === "erix" ? {enemy:partnerRecord("uvee", {}, {level:Math.min(30,10+(save.erixWins||0)*3),bondLevel:5})} : {}) },
   );
   const encounter = duel;
-  encounter.bonder = save?.avatar || "amari";
+  encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
+  encounter.enemyBonder = enemy === "uvee" ? "erix" : "renzo";
+  if (kind === "practice" && id === "uvee") encounter.sync = 100;
   encounter.loading = true;
   app.dataset.loading = "Entering the arena…";
   renderBattleHUD();
@@ -656,7 +666,9 @@ function renderBattleHUD() {
     round("pause", "Pause duel", "pause") +
     statusBar(
       duel.e,
-      duel.kind === "rival"
+      duel.enemyBonder === "erix"
+        ? "ERIX"
+        : duel.kind === "rival"
         ? "RENZO"
         : duel.kind === "wild"
           ? "WILD MONARI"
@@ -684,7 +696,7 @@ function updateBattleHUD() {
       d.p.hp,
       d.e.hp,
       Math.floor(d.aura), Math.floor(d.e.aura), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10), Math.ceil(d.p.basicLock * 10), d.p.basicCount,
-      Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
+      Math.ceil(d.p.formTime), Math.ceil(d.e.formTime), Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
       d.tell,
       d.labelLeft > 0 ? d.label : "",
       d.started,
@@ -704,7 +716,7 @@ function updateBattleHUD() {
     document.getElementById("health-" + side).textContent =
       f.hp + " / " + f.max + " HP";
     const rhythm = document.getElementById("rhythm-" + side);
-    rhythm.textContent = "Sync " + Math.round(f.rhythm) + "% · " + Math.floor(f.aura) + " Aura";
+    rhythm.textContent = f.formTime > 0 ? "Astral Bloom · " + Math.ceil(f.formTime) + "s" : "Sync " + Math.round(f.rhythm) + "% · " + Math.floor(f.aura) + " Aura";
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura + "%";
@@ -770,6 +782,7 @@ function finishBattle(outcome) {
   const chapter = won && kind === "rival" && save?.stage === 2;
   if (won && kind !== "practice" && kind !== "wild") {
     save.wins++;
+    if (kind === "erix") save.erixWins = (save.erixWins || 0) + 1;
     if (chapter) save.stage = 3;
     persist();
   }
@@ -914,6 +927,7 @@ function doAction(act) {
     return;
   }
   if (act === "practice") pick("practice");
+  else if (act === "erix-test") pick("erix-test");
   else if (act === "guide") guide();
   else if (act === "pause") pause();
   else if (act === "team") team();
@@ -1108,7 +1122,9 @@ function tick(t) {
           ? "Starter Town"
           : near === "shrine"
             ? "Echo Ridge"
-            : near === "arena"
+            : near === "erix"
+              ? "River crossing · Erix"
+              : near === "arena"
               ? "Training field"
               : field.pos.x < 325
                 ? "West trail"
@@ -1121,7 +1137,7 @@ function tick(t) {
         btn.textContent =
           near === "camp"
             ? "Talk"
-            : near === "arena"
+            : near === "arena" || near === "erix"
               ? "Duel"
               : near === "shrine"
                 ? "Inspect"

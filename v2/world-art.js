@@ -6,6 +6,7 @@ export const LANDMARKS = Object.freeze({
   spawn: { x: 151, y: 299 },
   camp: { x: 178, y: 274 },
   crossing: { x: 369, y: 288 },
+  erix: { x: 414, y: 288 },
   shrine: { x: 596, y: 140 },
   arena: { x: 650, y: 337 },
 });

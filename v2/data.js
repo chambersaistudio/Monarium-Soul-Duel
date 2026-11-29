@@ -1,10 +1,11 @@
+import { uvee } from "./uvee-data.js";
 import { STARTER_PROFILES, MOVE_BY_ID, ABILITY_BY_ID } from "../src/data/codex/sharedBattleCatalog.ts";
 import { STORY_MONARI, renzoCounterPick } from "../src/data/storyMonari.ts";
 import { expansionIds, expansionMonari } from "./expansion-data.js";
 
 export const starterIds = Object.keys(STORY_MONARI);
-export const ids = [...starterIds, ...expansionIds];
-export const rivalPick = id => ({ umbrelette: "miko", miko: "pangnor", voltkit: "sproutodon", pangnor: "droplet", pufflet: "voltkit" })[id] ?? renzoCounterPick(id);
+export const ids = [...starterIds, ...expansionIds, "uvee"];
+export const rivalPick = id => ({ umbrelette: "miko", miko: "pangnor", voltkit: "sproutodon", pangnor: "droplet", pufflet: "voltkit", uvee: "umbrelette" })[id] ?? renzoCounterPick(id);
 const kits = {
   flarepaw: {
     color: "#ff9760",
@@ -76,12 +77,12 @@ export const monari = Object.fromEntries(
     }),
   }]),
 );
-Object.assign(monari, expansionMonari);
+Object.assign(monari, expansionMonari, {uvee});
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
   ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],
   ["Training field", "Meet Renzo at the eastern arena", "arena"],
-  ["Trail cleared", "Return to town or challenge Renzo again", "arena"],
+  ["A new challenger", "Meet Erix at the river crossing", "erix"],
 ];
 export const rootArt = "/v2/assets/";
 export const avatar = (id) => rootArt + "hd/bonders/" + id + "/portrait.webp";

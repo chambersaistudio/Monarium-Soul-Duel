@@ -1,3 +1,4 @@
+import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
@@ -14,7 +15,7 @@ function fighter(id, hp, x, record) {
   hp = levelHealth(hp, record.level);
   return { ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
     basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, id, hp, max: hp, x, homeX: x, aura: 85, burst: 38,
-    act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
+    formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
 }
 export class Duel {
@@ -103,7 +104,7 @@ export class Duel {
     actor.act = { move, technique, t: 0, duration, hit: false, contactIndex: 0,
       originX: origin.x, aimX: aim.x, dir: actor.homeX < opponent.homeX ? 1 : -1,
       contact: contacts[0], contacts, landed: false, released: false,
-      profile: moveProfile(actor.id, move, technique), phase: "startup", positionX: origin.x, travelled: 0, approachTime: 0 };
+      astral: actor.formTime > 0, profile: moveProfile(actor.id, move, technique), phase: "startup", positionX: origin.x, travelled: 0, approachTime: 0 };
     actor.act.kind = Object.hasOwn(INDEX, move) ? attackKind(actor, actor.act) : "defense";
     actor.act.element = attackElement(monari[actor.id], actor.act);
     actor.returning = null;
@@ -152,7 +153,7 @@ export class Duel {
     const defenseStat = monari[target.id].stats[special ? "specialDefense" : "defense"];
     const modifier = elementMatchup(action.element ?? attackElement(monari[actor.id], action), monari[target.id]);
     // Carry fractional combo damage, rather than rounding every tap upward.
-    const total = value * damageScale(actor, target, attackStat, defenseStat) * modifier * (critical ? 1.4 : 1);
+    const total = value * damageScale(actor, target, attackStat, defenseStat) * modifier * (critical ? 1.4 : 1) * (special && action.astral ? ASTRAL_BLOOM.specialDamage : 1);
     action.damageRemainder = (action.damageRemainder ?? 0) + total * weight;
     value = Math.floor(action.damageRemainder);
     action.damageRemainder -= value;
@@ -215,6 +216,7 @@ export class Duel {
     this.swapLock = Math.max(0, this.swapLock - dt);
     const before = new Map([this.p, this.e].map(a => [a, combatPose(a)]));
     for (const a of [this.p, this.e, ...this.bench]) {
+      a.formTime = Math.max(0, a.formTime - dt);
       a.cooldowns = a.cooldowns.map(t => Math.max(0, t - dt));
       const wasExhausted = a.basicLock > 0;
       a.basicLock = Math.max(0, a.basicLock - dt);
@@ -270,6 +272,10 @@ export class Duel {
       const t = act.t / act.duration;
       if (act.kind === "projectile" && !act.released && t >= .3) {
         act.released = true;
+        if (a.id === "uvee" && act.move === "signature") {
+          a.formTime = ASTRAL_BLOOM.duration; act.astral = true;
+          this.label = "Astral Bloom · 8 seconds"; this.labelLeft = 1.5;
+        }
         const pos = combatPose(a), aim = combatPose(b);
         const dir = act.dir;
         // Aim once on release. No invisible homing after the target moves.
@@ -293,6 +299,19 @@ export class Duel {
       shot.x += shot.vx * flightTime; shot.y += shot.vy * flightTime; shot.life -= dt;
       shot.distance += speed * flightTime;
       if (projectileTouches(old, shot, before.get(target) ?? combatPose(target), combatPose(target), shot.radius)) {
+        const mirror = target.act?.technique?.id === "uvee-mirror-veil";
+        const guardTime = target.act?.t ?? 0;
+        if (mirror && !shot.reflected && guardTime >= ASTRAL_BLOOM.reflectStart && guardTime <= ASTRAL_BLOOM.reflectEnd) {
+          shot.reflected = true; shot.actor = target; shot.side = target === this.p ? "player" : "enemy";
+          shot.action = {...shot.action, landed:false, damageRemainder:0, astral:target.formTime > 0,
+            technique:{...shot.action.technique, category:"Special", power:(shot.action.technique?.power ?? 22) * .75}};
+          shot.vx *= -1; shot.vy *= -1; shot.distance = 0; shot.life = 1.5;
+          const pos = combatPose(target); shot.x = pos.x + Math.sign(shot.vx) * .12;
+          shot.y = pos.y + COMBAT.bodyCenter;
+          this.pop.push({x:pos.x,text:"REFLECT",life:.8,color:"#e5c9ff"});
+          target.burst = Math.min(100, target.burst + 8); target.contribution++;
+          continue;
+        }
         pending.push([shot.actor, target, shot.action.move, shot.action, 1]); shot.life = 0; shot.resolved = true;
       } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0 || shot.distance >= shot.maxDistance) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9)); }
     }
@@ -356,7 +375,7 @@ export class Duel {
       const behind = horizon - coachH * 0.23;
       for (const [id, px] of [
         [this.bonder, 0.088],
-        [this.kind === "wild" || this.kind === "echo" ? null : "renzo", 0.912],
+        [this.kind === "wild" || this.kind === "echo" ? null : (this.enemyBonder || "renzo"), 0.912],
       ]) {
         if (!id) continue;
         const img = person(id);
@@ -396,7 +415,8 @@ export class Duel {
       } else if (actor.hurt > 0) {
         clip = "hurt"; f = Math.min(7, Math.floor((.25 - actor.hurt) * 30));
       }
-      const img = creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
+      const skin = actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : actor.id;
+      const img = creature(skin, clip, f) || creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
       ctx.save();
       ctx.translate(x, horizon + size * 0.009);
       ctx.scale(size * 0.28, size * 0.045);
@@ -410,6 +430,7 @@ export class Duel {
       if (img) {
         ctx.save();
         ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
+        if (actor.formTime > 0) { ctx.shadowColor = "#d29aff"; ctx.shadowBlur = Math.max(7, size * .03); }
         if (armorActive(a)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
         drawCel(ctx, img, MONARI_FRAME, x, y, size, dir);
         ctx.restore();
@@ -448,6 +469,10 @@ export class Duel {
           ctx.lineTo(targetX + (i + .3) * span * .04, horizon - span * (.13 - Math.abs(i) * .025)); ctx.stroke();
         }
       } else if (a.kind === "melee") {
+        if (actor.id === "uvee" && a.move === "heavy" && t < .85) {
+          ctx.globalAlpha = .48;
+          ctx.beginPath(); ctx.ellipse(x, y - span * .19, span * .12, span * .18, -.25 * a.dir, 0, Math.PI * 2); ctx.stroke();
+        }
         for (const contact of a.contacts) {
           const delta = t - contact;
           if (delta < -.07 || delta > .12) continue;

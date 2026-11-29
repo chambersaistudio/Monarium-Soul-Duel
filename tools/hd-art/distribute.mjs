@@ -6,7 +6,7 @@ import {
   MONARI_FRAME,
   BONDER_FRAME,
   bonderFrameCount,
-  combatMonari,
+  combatMonari, combatSkins,
   walkingMonari,
   playableBonders,
   bonderClips,
@@ -17,7 +17,7 @@ import {
 
 const hd = "v2/assets/hd";
 const groups = new Map();
-for (const id of combatMonari) {
+for (const id of [...combatMonari, ...combatSkins]) {
   groups.set(id + "-idle", {
     id,
     root: id,
@@ -102,7 +102,7 @@ export async function distributeArt(out) {
     await writeFile(join(dir, name + ".zip"), await packGroup(name));
   const sheets = {},
     manifest = { version: 1, sheets: {} };
-  for (const id of [...combatMonari, ...playableBonders]) {
+  for (const id of [...combatMonari, ...combatSkins, ...playableBonders]) {
     const human = playableBonders.includes(id),
       frame = human ? BONDER_FRAME : MONARI_FRAME;
     const clips = human ? bonderClips(id) : [...combatClips, ...(walkingMonari.includes(id) ? followerClips : [])],

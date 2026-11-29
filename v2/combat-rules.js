@@ -25,6 +25,7 @@ export function elementMatchup(element, defender) {
 }
 export function attackKind(actor, action) {
   const id = action.technique?.id;
+  if (actor.id === "uvee" && action.move === "signature") return "projectile";
   if (id === "seed-shot") return "projectile";
   if (["vine-snare", "root-pulse"].includes(id) ||
       (actor.id === "sproutodon" && ["cast", "signature"].includes(action.move)) ||
@@ -81,6 +82,7 @@ export function basicLimit(id) {
   return ["flarepaw", "miko", "voltkit", "pufflet"].includes(id) ? 4 : 3;
 }
 export function projectileRadiusFor(id, technique) {
+  if (technique?.id === "uvee-orbital-wave") return .09;
   if (technique?.id === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;
   return id === "droplet" || id === "flarepaw" ? .075 : .065;
@@ -92,6 +94,9 @@ export function moveProfile(id, move, technique) {
   const heavy = move === "heavy" || move === "signature" || key === "flame-vortex";
   const profile = { weight: heavy ? "Heavy" : "Light", impact: heavy ? 2 : 1,
     range: "Close", reach: .145, travel: .55, armor: 0, armorStart: .14, armorEnd: .68 };
+  if (id === "uvee" && move === "strike") profile.reach = .20;
+  if (id === "uvee" && move === "heavy") profile.armor = 2;
+  if (id === "uvee" && move === "signature") profile.range = "Long";
   if (move === "cast") Object.assign(profile, { range: "Long", travel: 0 });
   if (key === "vine-lash") Object.assign(profile, { range: "Mid", reach: .32, travel: 0 });
   if (["vine-snare", "root-pulse"].includes(key) ||
