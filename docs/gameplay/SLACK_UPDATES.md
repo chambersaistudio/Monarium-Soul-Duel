@@ -9,4 +9,6 @@ Required channel: **#monarium-game**, ID `C0CMEQRLUJX`. The standing rule is in 
 
 ## Unsent
 
-None queued. Read the live channel for subsequent release results; this file is a fallback queue, not a complete mirror of Slack.
+- Nov 29: reference-guided multi-frame editing, search/portrait Monari selectors, practice controls and ordered rematch choices implemented in PR #39 (`codex/frame-batch-practice-controls` → `codex/five-monari-animation-pass`). 81 existing/new regression tests and four batch recovery tests passed; frontend/server builds passed. Reference-image API commit `cc9af6fcac81580b73e97537c7bf8efd51815eaa` is deploying on the service branch. Frontend preview verification is pending. No paid images were generated for verification. This entry is unsent because this task does not authorize external Slack messages under the session’s messaging rules.
+
+Read the live channel before sending a catch-up; do not duplicate another agent’s report.
