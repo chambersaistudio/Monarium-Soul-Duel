@@ -4,6 +4,7 @@ type Store = {query: (sql:string,params?:unknown[])=>Promise<{rows:Record<string
 export function createGameArtRouter(store:Store,requireAdmin:RequestHandler){
  const router=Router();
  router.get('/settings',async(_request,response,next)=>{
+  response.setHeader('Access-Control-Allow-Origin','*');
   try{const result=await store.query('SELECT scope,revision,outlines,updated_at FROM game_art_settings WHERE scope=$1',[ART_SCOPE]);
    if(!result.rows[0]){response.status(503).json({error:'Appearance settings are not initialized.'});return;}
    response.setHeader('Cache-Control','no-store');response.json(result.rows[0]);

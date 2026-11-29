@@ -15,7 +15,7 @@ const app = express();
 const appliedMigrations = await applyMigrations(pool);
 console.log(`Database schema ready (${appliedMigrations.join(', ')})`);
 app.disable('x-powered-by');
-app.use(cors({ origin(origin, callback) { callback(null, !origin || corsOrigins.some(pattern => originMatches(origin, pattern))); }, allowedHeaders: ['Content-Type','x-admin-secret'], methods: ['GET','POST','PUT','PATCH','OPTIONS'] }));
+app.use(cors({ origin(origin, callback) { callback(null, !origin || [...corsOrigins, 'https://monarium-soul-duel-git-codex-566ea1-chambersaistudios-projects.vercel.app'].some(pattern => originMatches(origin, pattern))); }, allowedHeaders: ['Content-Type','x-admin-secret'], methods: ['GET','POST','PUT','PATCH','OPTIONS'] }));
 app.use(express.json({ limit: '10mb' }));
 app.use('/health', healthRouter);
 app.use('/api/intake', intakeRouter);
