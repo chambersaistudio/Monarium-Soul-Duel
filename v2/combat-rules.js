@@ -84,6 +84,10 @@ export function projectileTouches(previous, next, oldTarget, target, radius = CO
 export function basicLimit(id) {
   return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "nimbli", "zapolotl"].includes(id) ? 4 : 3;
 }
+export function basicRecoveryFor(id,speedFactor=1){
+ // Uvee's cheap ranged volleys need a real opening after the third basic.
+ return id==='uvee'?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
+}
 export function projectileRadiusFor(id, technique) {
   if (technique?.id === "uvee-orbital-wave") return .09;
   if (technique?.id === "seed-shot") return .045;

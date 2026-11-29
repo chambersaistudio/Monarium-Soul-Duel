@@ -953,6 +953,15 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
     ctx.restore();return;
   }
   if(a.kind==='melee') {
+    if(actor.id==='lavyke'&&a.technique?.motion==='rush'){
+      // Shoulder/leg flames travel with the low charge; no mouth-fired beam.
+      const energy=a.phase==='approach'?1:Math.sin(Math.PI*phase(t,.12,.82));
+      ctx.globalAlpha*=Math.max(0,energy);
+      for(let i=0;i<4;i++)flame(ctx,-.12-i*.07,-.13+Math.sin(time*18+i)*.025,.075-i*.008,-.15,p,time+i);
+      flame(ctx,.18,-.17,.09,.1,p,time*2);
+      if(a.landed){const impact=Math.sin(Math.PI*phase(t,hit-.03,hit+.20));if(impact>0)ring(ctx,.28,-.14,.18*impact,.10*impact,p.light,.025);}
+      ctx.restore();return;
+    }
     // Approaching fighters keep effects on their body, with no remote flash.
     const active = a.phase !== 'approach' && a.phase !== 'startup';
     if(actor.id==='droplet' && a.move==='heavy') {

@@ -1,7 +1,7 @@
 // One paid request at a time. An uncertain POST is retried with its original
 // request ID; a recovered running job is polled rather than submitted again.
 const pad=n=>String(n).padStart(2,'0');
-export async function runFrameBatch(record,{request,persist,changed=()=>{},wait=()=>new Promise(resolve=>setTimeout(resolve,1800))}){
+export async function runFrameBatch(record,{request,persist,changed=()=>{},prepare=()=>{},wait=()=>new Promise(resolve=>setTimeout(resolve,1800))}){
  if(record.running)return;
  record.running=true;record.stop=false;changed();
  try{
@@ -10,6 +10,7 @@ export async function runFrameBatch(record,{request,persist,changed=()=>{},wait=
    if(!['queued','running','submitting','uncertain'].includes(item.status))continue;
    record.message='Working on frame '+pad(item.frame)+'…';changed();
    if(!item.jobId){
+    if(item.status==='queued')await prepare(item,record);
     item.status='submitting';await persist(record);
     try{
      const result=await request('/ai/jobs',{method:'POST',body:item.body,timeout:20000});

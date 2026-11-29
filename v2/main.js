@@ -634,7 +634,7 @@ function renderBattleHUD() {
     '<div class="battle-deck"' +
     (duel.loading ? " inert" : "") +
     ' style="--fighter-color:' + m.color + '">' +
-    '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong><small>Ready</small></button>' +
+    '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong><small>Ready</small><span class="hold-hint">Hold to charge</span></button>' +
     '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong><small>8 Aura</small></button>' +
     '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong><small>Free</small></button></div>' +
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +

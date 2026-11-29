@@ -7,17 +7,17 @@ import {LIBRARY_MOTIONS} from '../../../v2/technique-motion.js';
 const keysRoot='tools/hd-art/techniques/keys';
 let prepared;
 const frame=(clip,n)=>({clip,n});
-const baseClip=motion=>({ward:'guard',field:'cast',ram:'heavy',kick:'heavy',breath:'cast',bolt:'cast',twins:'cast',wave:'cast',feather:'cast',palm:'strike',claws:'strike',combo:'strike',peck:'strike',paw:'strike'})[motion]||'strike';
-const recipes={bolt:[1,2,3,4,5,6,7,8],twins:[1,3,5,3,5,6,7,8],wave:[1,2,3,4,6,5,7,8],claws:[1,2,4,5,3,6,7,8],palm:[1,2,3,5,4,6,7,8],ram:[1,2,3,4,5,6,7,8],feather:[1,3,2,4,5,6,7,8],breath:[1,2,3,4,5,5,6,8],field:[1,2,3,4,4,5,6,8],ward:[1,2,3,4,5,6,7,8],combo:[1,3,4,3,5,6,5,8],kick:[1,2,3,4,5,6,7,8]};
+const baseClip=motion=>({ward:'guard',field:'cast',ram:'heavy',rush:'heavy',kick:'heavy',breath:'cast',bolt:'cast',twins:'cast',wave:'cast',feather:'cast',palm:'strike',claws:'strike',combo:'strike',peck:'strike',paw:'strike'})[motion]||'strike';
+const recipes={rush:[1,2,3,4,5,6,7,8],bolt:[1,2,3,4,5,6,7,8],twins:[1,3,5,3,5,6,7,8],wave:[1,2,3,4,6,5,7,8],claws:[1,2,4,5,3,6,7,8],palm:[1,2,3,5,4,6,7,8],ram:[1,2,3,4,5,6,7,8],feather:[1,3,2,4,5,6,7,8],breath:[1,2,3,4,5,5,6,8],field:[1,2,3,4,4,5,6,8],ward:[1,2,3,4,5,6,7,8],combo:[1,3,4,3,5,6,5,8],kick:[1,2,3,4,5,6,7,8]};
 export const produceTechniqueArt=()=>prepared??=(async()=>{
  const digest=createHash('sha256');for(const path of ['tools/hd-art/techniques/export.mjs','v2/move-library.js','v2/data.js','v2/expansion-data.js','v2/survey-species.js','v2/uvee-data.js'])digest.update(await readFile(path));
- for(const name of ['flarepaw-palm','duskhare-cross','duskhare-rise','duskhare-gather','miko-kick','uvee-orb'])digest.update(await readFile(keysRoot+'/'+name+'.webp'));
+ for(const name of ['flarepaw-palm','duskhare-cross','duskhare-rise','duskhare-gather','miko-kick','uvee-orb','lavyke-rush','lavyke-bound'])digest.update(await readFile(keysRoot+'/'+name+'.webp'));
  const buildVersion=digest.digest('hex'),stamp='v2/assets/hd/.techniques-version';
  try{if((await readFile(stamp,'utf8'))===buildVersion){await Promise.all([...ids,'uvee-astral'].flatMap(id=>['basic',...monari[id==='uvee-astral'?'uvee':id].techniques.map(t=>t.animationClip),...LIBRARY_MOTIONS.map(m=>'move-'+m)].flatMap(clip=>Array.from({length:8},(_,i)=>stat('v2/assets/hd/'+id+'/'+clip+'/'+String(i+1).padStart(2,'0')+'.webp')))));return;}}catch{}
  for(const root of [...ids,'uvee-astral']){
   const id=root==='uvee-astral'?'uvee':root,m=monari[id];
   const originals=new Map();for(const clip of ['idle','strike','heavy','cast','guard'])for(let n=1;n<=8;n++)originals.set(clip+'/'+n,await sharp(await readFile('v2/assets/hd/'+root+'/'+clip+'/'+String(n).padStart(2,'0')+'.webp')).png().toBuffer());
-  const custom={};for(const name of root==='uvee-astral'?[]:id==='flarepaw'?['palm']:id==='duskhare'?['cross','rise','gather']:id==='miko'?['kick']:id==='uvee'?['orb']:[]){custom[name]=await sharp(await readFile(keysRoot+'/'+id+'-'+name+'.webp')).png().toBuffer();}
+  const custom={};for(const name of root==='uvee-astral'?[]:id==='flarepaw'?['palm']:id==='duskhare'?['cross','rise','gather']:id==='miko'?['kick']:id==='uvee'?['orb']:id==='lavyke'?['rush','bound']:[]){custom[name]=await sharp(await readFile(keysRoot+'/'+id+'-'+name+'.webp')).png().toBuffer();}
   const motions=[{clip:'basic',motion:m.basic.motion,base:'strike'},...m.techniques.map(t=>({clip:t.animationClip,motion:t.motion,base:t.clip})),...LIBRARY_MOTIONS.map(motion=>({clip:'move-'+motion,motion,base:baseClip(motion)}))];
   for(const spec of motions){const dest='v2/assets/hd/'+root+'/'+spec.clip;await mkdir(dest,{recursive:true});const seq=recipes[spec.motion]||recipes.claws;
    await Promise.all(Array.from({length:8},async(_,i)=>{
@@ -26,8 +26,15 @@ export const produceTechniqueArt=()=>prepared??=(async()=>{
     if(id==='duskhare'&&active){base=spec.motion==='bolt'?custom.gather:spec.motion==='palm'?custom.rise:spec.motion==='combo'?(i%2?custom.rise:custom.cross):custom.cross;}
     if(id==='miko'&&active&&(spec.motion==='kick'||spec.motion==='combo'&&i>=4))base=custom.kick;
     if(id==='uvee'&&custom.orb&&active&&['bolt','twins'].includes(spec.motion))base=i%2?originals.get('cast/4'):custom.orb;
+    // Flame Rush uses authored crouch/contact and airborne gallop keys. It is
+    // a physical, closed-mouth tackle; live fire VFX stay in the renderer.
+    // Generated with built-in imagegen Nov 29 from Lavyke's two source keys.
+    if(id==='lavyke'&&spec.motion==='rush'){
+      base=i===0?originals.get('idle/1'):i===7?originals.get('idle/8'):i===2||i===3?custom.bound:i===6?originals.get('guard/6'):custom.rush;
+    }
     let angle=0,dx=0,dy=0,sx=1,sy=1;
-    if(spec.motion==='twins'){dx=-Math.abs(loop)*4;angle=loop*2;}
+    if(spec.motion==='rush'){angle=[0,-2,-3,-1,2,4,1,0][i];dx=[0,-3,1,3,5,2,0,0][i];dy=[0,2,-3,-6,0,2,0,0][i];sx=[1,.98,1,1.015,1.02,.99,1,1][i];sy=[1,.98,1,1,.97,.99,1,1][i];}
+    else if(spec.motion==='twins'){dx=-Math.abs(loop)*4;angle=loop*2;}
     else if(spec.motion==='wave'){angle=-s*5;dy=-s*3;}
     else if(spec.motion==='claws'){angle=loop*5;dx=s*3;}
     else if(spec.motion==='palm'){angle=-s*3;dx=s*5;}

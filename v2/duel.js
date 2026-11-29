@@ -1,3 +1,4 @@
+import {battleVisualScale} from './battle-scale.js';
 import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
 import {initializeConditions,tickConditions,movementScale,applyMoveEffect} from './conditions.js';
 import { equippedTechniques } from "./loadouts.js";
@@ -8,7 +9,7 @@ import { monari } from "./data.js";
 import { creature, personStill, tone, signatureSound } from "./media.js";
 import { drawLiveActionFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
-import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
+import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 const actFrame = (a, t) => a.phase === "approach" ? 1 : Math.min(7, Math.floor(t * 8));
@@ -24,6 +25,7 @@ function fighter(id, hp, x, record) {
 }
 export class Duel {
   constructor(player, enemy, kind, events, team = [], options = {}) {
+    this.artFrames=options.artFrames??null;
     this.kind = kind; this.events = events; this.random = options.random ?? Math.random;
     this.practice=kind==='practice'&&options.practice?practiceSettings(options.practice):null;
     const records = this.practice?{[player]:this.practice.player}:options.partners ?? {};
@@ -135,6 +137,7 @@ export class Duel {
     this.pop.push({ x, text: "MISS", life: .65, color: "#d8e2ed" });
   }
   interrupt(target, duration) {
+    if(target.act&&!target.act.technique&&["strike","heavy"].includes(target.act.move)&&target.basicCount>=basicLimit(target.id))target.basicLock=Math.max(target.basicLock,basicRecoveryFor(target.id,speedRecovery(target.stats.speed)));
     const pos = combatPose(target);
     target.act = null; target.returning = { from: pos.x, t: 0 };
     target.lock = Math.max(target.lock, duration);
@@ -268,7 +271,7 @@ export class Duel {
         const target = before.get(opponent), desiredGap = act.profile.reach + COMBAT.bodyX - .008;
         const gap = (target.x - act.positionX) * act.dir;
         const remaining = Math.max(0, act.profile.travel - act.travelled);
-        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, approachSpeed(speed) * movementScale(a) * dt);
+        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, approachSpeed(speed) * (act.profile.approachSpeed??1) * movementScale(a) * dt);
         act.positionX += act.dir * travel; act.travelled += travel; act.approachTime += dt;
         if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1) act.phase = "attack";
       } else {
@@ -357,7 +360,7 @@ export class Duel {
       a.lock = act.technique || basic ? 0 : COMBAT.recovery[act.move] * speedRecovery(a.stats.speed);
       if (basic) {
         a.basicRest = 0;
-        if (a.basicCount >= basicLimit(a.id)) a.basicLock = COMBAT.basicRecovery * speedRecovery(a.stats.speed);
+        if (a.basicCount >= basicLimit(a.id)) a.basicLock = basicRecoveryFor(a.id,speedRecovery(a.stats.speed));
       }
       a.x = a.homeX;
     }
@@ -458,10 +461,11 @@ export class Duel {
         clip = "hurt"; f = Math.min(7, Math.floor((.25 - actor.hurt) * 30));
       }
       const skin = actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : actor.id;
-      const img = creature(skin, clip, f) || creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
+      const actorSize=size*battleVisualScale(skin);
+      const img = (actor===this.p?this.artFrames?.[clip]?.[f]:null) || creature(skin, clip, f) || creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
       ctx.save();
-      ctx.translate(x, horizon + size * 0.009);
-      ctx.scale(size * 0.28, size * 0.045);
+      ctx.translate(x, horizon + actorSize * 0.009);
+      ctx.scale(actorSize * 0.28, actorSize * 0.045);
       const shade = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1);
       shade.addColorStop(0, "rgba(31,21,54,.52)");
       shade.addColorStop(0.55, "rgba(39,31,56,.28)");
@@ -474,7 +478,7 @@ export class Duel {
         ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
         if (actor.formTime > 0) { ctx.shadowColor = "#d29aff"; ctx.shadowBlur = Math.max(7, size * .03); }
         if (armorActive(a)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
-        drawCel(ctx, img, MONARI_FRAME, x, y, size, dir);
+        drawCel(ctx, img, MONARI_FRAME, x, y, actorSize, dir);
         ctx.restore();
       }
       if (this.charging && actor === this.p) {
@@ -496,7 +500,7 @@ export class Duel {
       if (!actor.act) continue;
       const pos = combatPose(actor);
       drawLiveActionFX(ctx, {actor, action:actor.act, x:screenX(pos.x), y:horizon-pos.y*span,
-        aimX:screenX(actor.act.aimX), groundY:horizon, size, span, time:this.clock});
+        aimX:screenX(actor.act.aimX), groundY:horizon, size:size*battleVisualScale(actor.id==='uvee'&&actor.formTime>0?'uvee-astral':actor.id), span, time:this.clock});
     }
     for (const shot of this.projectiles) {
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
