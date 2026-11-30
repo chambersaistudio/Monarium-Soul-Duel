@@ -25,8 +25,8 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
 });
 export function battleVisualScale(id){const rule=BATTLE_SIZE_GUIDE[id];return rule?rule.feet/3*350/rule.sourceHeight:1;}
 
-// Ground placement follows the arena art, with clearance above the control deck.
+// Ground placement follows the arena art, aligned with the central Aura/move controls.
 // Keep body/projectile scale independent of this floor correction.
 export function battleGroundY(width,height,arenaHeight=height){
- return Math.min(height*(width<height?.68:.76),Math.max(0,arenaHeight-24));
+ return Math.min(height*(width<height?.72:.80),Math.max(0,arenaHeight-12));
 }

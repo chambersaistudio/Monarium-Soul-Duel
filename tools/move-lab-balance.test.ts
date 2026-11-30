@@ -39,9 +39,16 @@ test('battle floor sits below the old raised line with deck clearance in both or
  for(const [w,h,cap] of [[390,844,540],[709,1253,714],[844,390,298],[1536,709,510]]){
   const ground=battleGroundY(w,h,cap+12);
   assert.ok(ground>(cap+12)*(w<h?.86:.90));
-  assert.ok(ground<=cap-12);
-  assert.ok(ground<=h*(w<h?.68:.76));
+  assert.ok(ground<=cap);
+  assert.ok(ground<=h*(w<h?.72:.80));
  }
  assert.equal(battleGroundY(390,844,700),battleGroundY(390,844,750));
  assert.equal(battleGroundY(844,390,340),battleGroundY(844,390,370));
+});
+
+test('central meter placement lowers the floor without changing the actor-scale area',()=>{
+ for(const [w,h,deck,meter] of [[390,844,540,548],[844,390,230,260]]){
+  const oldGround=Math.min(h*(w<h?.68:.76),deck-12);
+  assert.ok(battleGroundY(w,h,meter+12)>=oldGround+20);
+ }
 });

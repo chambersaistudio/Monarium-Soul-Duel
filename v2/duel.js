@@ -401,9 +401,9 @@ export class Duel {
       }
     }
   }
-  draw(ctx, w, h, arenaHeight = h) {
+  draw(ctx, w, h, arenaHeight = h, groundHeight = arenaHeight) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
-    const horizon = battleGroundY(w,h,arenaHeight);
+    const horizon = battleGroundY(w,h,groundHeight);
     const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
     const left = (w - span) / 2, size = span * .44;
     const screenX = x => left + x * span;

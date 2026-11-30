@@ -1018,7 +1018,8 @@ function tick(t) {
     const cap =
       screen.querySelector(".battle-deck")?.getBoundingClientRect().top ||
       height;
-    duel.draw(ctx, width, height, Math.min(height, cap + 12));
+    const groundCap = screen.querySelector(".dock-center .energy")?.getBoundingClientRect().top || cap;
+    duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
     updateBattleHUD();
   }
   requestAnimationFrame(tick);
