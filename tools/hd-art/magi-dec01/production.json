@@ -290,7 +290,7 @@
     "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/e5f6431707644c2298928945b95e0259.mp4",
     "review": "Creator rejected this take. Preserve current live Flarepaw sprites and moves."
   },
-  "integration_status": "Approved additions wired as separate techniques; main-game release verification in progress.",
+  "integration_status": "LIVE in main game. Gameplay revision 2f5b645b5f165667aeeb4f593ba2b9b447138552: Vercel production READY and Railway SUCCESS, December 1, 2026. All eleven added actions browser-verified for real damage. Portrait/landscape battles and mobile story entry verified.",
   "creator_update": "Dec 1: new savage sword clips approved; trim and speed up. Add hearted Sproutodon, Duskhare and Umbrelet takes alongside existing moves. Droplet opening punches only; Miko opening combination without later two-fist finish. Keep old combinations and Flarepaw. Retain code-driven Aqua Bullet VFX and existing body sprites. New generations must start at 480p and upscale only after approval; staged 480p retry was never submitted and is no longer needed.",
   "budget_note": "Original $10 batch; creator authorized overage and mentioned roughly $5 extra, then explicitly requested Seedance 2 sword retakes and a savage creature-style correction. No hard revised cap stated. Limit new generation to the requested sword retakes.",
   "unconfirmed_submissions": [
@@ -323,5 +323,12 @@
   "chat_approved_generation_ids": [
     1040,
     1041
-  ]
+  ],
+  "release": {
+    "commit": "2f5b645b5f165667aeeb4f593ba2b9b447138552",
+    "game": "https://monarium-soul-duel.vercel.app/",
+    "attack_review": "https://monarium-soul-duel.vercel.app/tools/qa/approved-moves.html",
+    "frontend_deployment": "dpl_4gqNcA9AKAtWdfhyBZpdBuW43NgL",
+    "backend_deployment": "f039e600-351f-4be8-8704-312171efd53e"
+  }
 }
