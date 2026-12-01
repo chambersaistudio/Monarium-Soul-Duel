@@ -1,0 +1,327 @@
+{
+  "budget_usd": null,
+  "provider": "Per-job: SandBase MAGI-2 originals; fal.ai Seedance 2 sword retakes",
+  "model": "sandbase/sandai/magi-2",
+  "generation_date": "2026-12-01",
+  "resolution": "1080p",
+  "duration_seconds": 8,
+  "price_each_usd": 0.64,
+  "jobs": [
+    {
+      "id": 1015,
+      "character": "amari",
+      "purpose": "walk",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/5a5dd21c724b43c0870a6bf1ce9c9c43.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1016,
+      "character": "flarepaw",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/7668d5facf6445d8bdc9e5ab10d917e1.mp4",
+      "actual_usd": 0.64,
+      "review": "Rejected by creator for cute performance. Completed creator remix 1028 is used instead; original is not installed."
+    },
+    {
+      "id": 1017,
+      "character": "droplet",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/4893a30334ae4ef09915706c0d7cb424.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1018,
+      "character": "sproutodon",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/af7bbb07994048f4b1a0f4ae62f47e5a.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1019,
+      "character": "umbrelette",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/1a84cb614c3d4cb1bccaf0f2118d613e.mp4",
+      "actual_usd": 0.64,
+      "review": "Superseded old Umbrelet design; do not install."
+    },
+    {
+      "id": 1020,
+      "character": "lavyke",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/745a927abf174885b54bad2758a8d8ae.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1021,
+      "character": "nimbli",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/dc5ba721e74746d08db9cbc0056161f9.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1022,
+      "character": "duskhare",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/3a080759e43d47a982f2aa42d553ad60.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1023,
+      "character": "miko",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/b8b0149ce9ed4cd88b6a8bf72fe7ff1b.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1024,
+      "character": "voltkit",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/9ed11ff78ea94179a6505d675bb525de.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1025,
+      "character": "uvee",
+      "purpose": "combat",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/a34229058c81420eae06df851df42ffa.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1026,
+      "character": "player",
+      "purpose": "walk",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/88bd19bd19e64d85b17c5e3f0ea1b2ec.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1027,
+      "character": "uvee-astral",
+      "purpose": "cinematic-review-only",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/9dbdde62d3f345778f5cc21087898d7d.mp4",
+      "actual_usd": 0.64,
+      "project": "monarium"
+    },
+    {
+      "id": 1029,
+      "character": "droplet",
+      "purpose": "aqua-bullet",
+      "status": "completed",
+      "quoted_usd": 0.32,
+      "duration_seconds": 4,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/5c2e81ab24564984893d3653c570cbe9.mp4",
+      "actual_usd": 0.32,
+      "project": "monarium"
+    },
+    {
+      "id": 1030,
+      "character": "miko",
+      "purpose": "aura-blade",
+      "status": "completed",
+      "quoted_usd": 0.32,
+      "duration_seconds": 4,
+      "review": "Creator requires approval of still sword concept before animation; existing video is review-only, do not install.",
+      "actual_usd": 0.32
+    },
+    {
+      "id": 1031,
+      "character": "umbrelette",
+      "purpose": "dark-aura-blade",
+      "status": "completed",
+      "quoted_usd": 0.32,
+      "duration_seconds": 4,
+      "review": "Superseded old Umbrelet design; do not install.",
+      "actual_usd": 0.32
+    },
+    {
+      "id": 1032,
+      "character": "umbrelette",
+      "purpose": "approved-dark-sword-combo",
+      "status": "completed",
+      "quoted_usd": 0.32,
+      "duration_seconds": 4,
+      "actual_usd": 0.32,
+      "project": "monarium",
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/954fc77c78a94bedafd0fa1e85a9f600.mp4",
+      "review": "Superseded: creator requested Seedance 2 sword retakes with restrained focused expression. Do not install MAGI sword takes."
+    },
+    {
+      "id": 1033,
+      "character": "miko",
+      "purpose": "approved-light-sword-combo",
+      "status": "completed",
+      "quoted_usd": 0.32,
+      "duration_seconds": 4,
+      "actual_usd": 0.32,
+      "project": "monarium",
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/66cbe5ba514a4a48ad7f152eece7df53.mp4",
+      "review": "Superseded: creator requested Seedance 2 sword retakes with restrained focused expression. Do not install MAGI sword takes."
+    },
+    {
+      "id": 1034,
+      "character": "umbrelette",
+      "purpose": "new-design-claws-six-tentacles",
+      "status": "completed",
+      "quoted_usd": 0.64,
+      "duration_seconds": 8,
+      "actual_usd": 0.64,
+      "project": "monarium",
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/166cbf2b43b949328175f4be714327aa.mp4",
+      "review": "Creator approved tentacles; preserve this take."
+    },
+    {
+      "id": 1039,
+      "character": "umbrelette",
+      "purpose": "focused-sword-retake",
+      "provider": "fal.ai",
+      "model": "bytedance/seedance-2.0",
+      "duration_seconds": 4,
+      "resolution": "1080p",
+      "status": "completed",
+      "quoted_usd": 2.728,
+      "actual_usd": 2.728,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/b34a199ca43e40a0bb569ca3087c1014.mp4",
+      "review": "Superseded by creator: too polished and samurai-like. Do not install."
+    },
+    {
+      "id": 1040,
+      "character": "umbrelette",
+      "purpose": "savage-creature-sword-cleaves",
+      "provider": "fal.ai",
+      "model": "bytedance/seedance-2.0",
+      "duration_seconds": 4,
+      "resolution": "1080p",
+      "status": "completed",
+      "quoted_usd": 2.728,
+      "review": "Creator explicitly approved both new savage sword takes. Selected eight unclipped cels, removed holds, integrated as an additional level-17 technique. Existing combos retained.",
+      "project": "monarium",
+      "provider_job": "01a232f4-e219-7980-a4e1-ace8014aff15",
+      "cancellation": "Cancellation requested but job completed. No refund confirmed; completed take subsequently approved by creator.",
+      "actual_usd": 2.728,
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/monarium/videos/8331d0889d78405da559d25c56603709.mp4"
+    },
+    {
+      "id": 1041,
+      "character": "miko",
+      "purpose": "savage-creature-sword-slashes",
+      "provider": "fal.ai",
+      "model": "bytedance/seedance-2.0",
+      "duration_seconds": 4,
+      "resolution": "1080p",
+      "status": "completed",
+      "quoted_usd": 2.728,
+      "review": "Creator explicitly approved both new savage sword takes. Selected eight unclipped cels, removed holds, integrated as an additional level-17 technique. Existing combos retained.",
+      "actual_usd": 2.728,
+      "project": "monarium",
+      "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/1a35b936aa2d4cef84fe54a543992d34.mp4",
+      "provider_job": "01a232f5-69c7-7c10-b19c-ec734d00f059"
+    }
+  ],
+  "existing_uvee_astral": {
+    "url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/monarium/videos/64690f05531347eeb37987703cceb9f6.mp4",
+    "duration_seconds": 5.2,
+    "cost_in_this_budget": 0,
+    "status": "Existing live art and cinematic retained; no new Astral overlay installed in this release."
+  },
+  "reserved_total_usd": 18.744,
+  "art_direction": "Fierce, intentional strikes meant to hurt: low braced stance, narrowed focused eyes, muscular tension, hips and shoulders drive each hit, explosive contact, forceful follow-through, guarded recovery. Anime combat, no cute pawing, playful swats or fluffy posing. Preserve species anatomy. Apply to future prompts; do not regenerate the entire batch. Facial acting must change with each attack phase; never hold the starting-frame face through the whole action. Exception: the approved Umbrelet and Miko sword reference expressions remain focused and restrained; do not force exaggerated facial acting into these sword clips.",
+  "creator_flarepaw_remix_allowance_usd": 0.64,
+  "total_including_creator_remix_allowance_usd": 19.384,
+  "umbrelet_design": {
+    "approved_reference": "references/umbrelet-approved.png",
+    "approved_game_sprite": "references/umbrelet-right.png",
+    "display_name": "Umbrelet",
+    "legacy_save_id": "umbrelette",
+    "creator_approved_game_sprite": true,
+    "abilities": [
+      "six summoned dark tentacles",
+      "claw slashes",
+      "irregular black aura blade with violet edges"
+    ],
+    "sword_gate": "Late pre-evolution unlock; exact species evolution thresholds remain undocumented. Sword animation must pass review before equipping."
+  },
+  "sword_concepts": {
+    "approved_pair": "references/approved-sword-pair.png",
+    "status": "Creator approved exact longer swords, closed fists and starting poses for both Umbrelet and Miko. Use these exact references; do not redesign.",
+    "animation_direction": "Seedance 2 only for these retakes. Creature-first: low hunched crouch, explosive short pounce, rough shoulder-led cleaves, low raking cuts, tail counterbalance and heavy follow-through. No fencing thrusts, formal guards, kata, salutes or graceful flourishes. Keep the focused reference face and closed mouth. Umbrelet heavy and ferocious; Miko quick and scrappy."
+  },
+  "creator_flarepaw_remix": {
+    "id": 1028,
+    "quoted_usd": 0.64,
+    "actual_usd": 0.64,
+    "status": "completed",
+    "preferred": false,
+    "project": "monarium",
+    "source_url": "https://pub-eed0c3bb127e43b9810d384130051af2.r2.dev/_playground/videos/e5f6431707644c2298928945b95e0259.mp4",
+    "review": "Creator rejected this take. Preserve current live Flarepaw sprites and moves."
+  },
+  "integration_status": "Approved additions wired as separate techniques; main-game release verification in progress.",
+  "creator_update": "Dec 1: new savage sword clips approved; trim and speed up. Add hearted Sproutodon, Duskhare and Umbrelet takes alongside existing moves. Droplet opening punches only; Miko opening combination without later two-fist finish. Keep old combinations and Flarepaw. Retain code-driven Aqua Bullet VFX and existing body sprites. New generations must start at 480p and upscale only after approval; staged 480p retry was never submitted and is no longer needed.",
+  "budget_note": "Original $10 batch; creator authorized overage and mentioned roughly $5 extra, then explicitly requested Seedance 2 sword retakes and a savage creature-style correction. No hard revised cap stated. Limit new generation to the requested sword retakes.",
+  "unconfirmed_submissions": [
+    {
+      "character": "miko",
+      "purpose": "superseded-focused-polished-sword-retake",
+      "provider": "PiAPI",
+      "model": "Seedance 2 (Omni)",
+      "quoted_usd": 2,
+      "status": "unknown-no-receipt",
+      "note": "Submit returned without job receipt. No corresponding asset found on repeat library check. Charge and acceptance unconfirmed; do not count as completed or blindly resubmit this old direction. New savage request supersedes it."
+    }
+  ],
+  "confirmed_completed_total_usd": 19.384,
+  "preview_policy": {
+    "generation_resolution": "480p",
+    "approval_required_before_upscale": true,
+    "approved_output_resolution": "1080p",
+    "method": "Upscale the approved take; do not regenerate it at 1080p.",
+    "route": "Director OS Seedance 2 (Omni) offers 480p; fal Seedance 2 currently exposes only 720p/1080p. Do not silently substitute a higher resolution.",
+    "observed_quote_usd": 0.4,
+    "duration_seconds": 4
+  },
+  "current_form_typing": "Lavyke first stage Fire only. Fire/Stone belongs to a later stage; no evolution threshold or species invented.",
+  "hearted_generation_ids": [
+    1018,
+    1022,
+    1034
+  ],
+  "chat_approved_generation_ids": [
+    1040,
+    1041
+  ]
+}

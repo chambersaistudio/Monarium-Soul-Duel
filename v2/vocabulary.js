@@ -1,7 +1,7 @@
 // Canonical player-facing vocabulary. Keep legacy asset paths and save IDs intact.
 export const MONARI_NAME = 'Monari';
 export function canonicalText(value) {
-  return String(value).replace(/\bminaris?\b/gi, MONARI_NAME).replace(/\bmonaris\b/gi, MONARI_NAME);
+  return String(value).replace(/\bminaris?\b/gi, MONARI_NAME).replace(/\bmonaris\b/gi, MONARI_NAME).replace(/\bumbrele(?:tte|te|t)\b/gi, 'Umbrelet');
 }
 const attributes = ['aria-label', 'title', 'alt', 'placeholder'];
 export function normalizeDisplayTree(root) {

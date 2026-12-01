@@ -1,0 +1,53 @@
+{
+  "source": "flarepaw-remix",
+  "character": "flarepaw",
+  "height": 374,
+  "clips": {
+    "strike": {
+      "frames": [
+        14,
+        20,
+        28,
+        34,
+        39,
+        44,
+        50,
+        58
+      ],
+      "targets": [
+        "basic",
+        "strike"
+      ],
+      "grounded": true,
+      "remove_travel": true
+    },
+    "heavy": {
+      "frames": [
+        60,
+        66,
+        72,
+        78,
+        83,
+        89,
+        95,
+        105
+      ],
+      "targets": [
+        "heavy",
+        "tech-1"
+      ],
+      "grounded": true,
+      "remove_travel": true
+    }
+  },
+  "scale": 0.3970276008492569,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}

@@ -1,0 +1,52 @@
+{
+  "source": "uvee",
+  "character": "uvee",
+  "height": 393,
+  "clips": {
+    "cast": {
+      "frames": [
+        10,
+        17,
+        23,
+        29,
+        36,
+        42,
+        48,
+        0
+      ],
+      "targets": [
+        "basic",
+        "cast",
+        "tech-0"
+      ],
+      "remove_travel": true
+    },
+    "heavy": {
+      "frames": [
+        114,
+        124,
+        131,
+        137,
+        137,
+        151,
+        162,
+        174
+      ],
+      "targets": [
+        "heavy",
+        "tech-3"
+      ],
+      "remove_travel": true
+    }
+  },
+  "scale": 0.5296495956873315,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}

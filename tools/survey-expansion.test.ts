@@ -13,9 +13,9 @@ Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolv
 let Duel:any,Field:any,canWalk:any,drawLiveProjectile:any,drawLiveActionFX:any;
 before(async()=>{({Duel}=await import('../v2/duel.js'));({Field}=await import('../v2/field.js'));({canWalk}=await import('../v2/world-art.js'));({drawLiveProjectile,drawLiveActionFX}=await import('../v2/battle-art.js'));});
 const events={hint(){},finish(){}},fresh=()=>{const s=createCampaign();selectStarter(s,'flarepaw');s.renzoDone=true;return s;};
-test('ten Codex source names, first stages and elements match the selected draft entries',async()=>{
+test('ten Codex source names, first stages and elements honor draft entries and the creator’s first-stage correction',async()=>{
  const entries=JSON.parse(await readFile('data/monari-intake/batches/batch_001.json','utf8')).entries;assert.equal(surveyIds.length,10);assert.equal(ids.length,19);assert.equal(new Set(ids).size,19);
- for(const id of surveyIds){const source=entries.find(e=>e.slug===id),m=monari[id];assert.equal(m.name,source.approved_name);assert.equal(source.stage_number,1);assert.deepEqual(m.elements,[source.element_1,source.element_2].filter(Boolean));assert.equal(m.ability.name,source.ability_name);assert.ok(Object.values(m.stats).every(Number.isFinite));assert.equal(new Set(m.techniques.map(t=>t.id)).size,4);assert.ok(m.techniques.every(t=>t.level<=10&&t.cost>0&&t.cooldown>0));}
+ for(const id of surveyIds){const source=entries.find(e=>e.slug===id),m=monari[id];assert.equal(m.name,source.approved_name);assert.equal(source.stage_number,1);assert.deepEqual(m.elements,id==='lavyke'?['Fire']:[source.element_1,source.element_2].filter(Boolean));assert.equal(m.ability.name,source.ability_name);assert.ok(Object.values(m.stats).every(Number.isFinite));assert.equal(new Set(m.techniques.map(t=>t.id)).size,4);assert.ok(m.techniques.every(t=>t.level<=10&&t.cost>0&&t.cooldown>0));}
  assert.ok(monari.chipcub.stats.defense>monari.budzap.stats.defense);assert.ok(monari.glintcub.stats.speed>monari.lambeau.stats.speed);assert.ok(monari.nimbli.stats.specialAttack>monari.nimbli.stats.attack);
 });
 test('all ten are catchable in distinct habitats, persist growth and leave the starter choice unchanged',()=>{

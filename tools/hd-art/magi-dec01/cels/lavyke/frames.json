@@ -1,0 +1,71 @@
+{
+  "source": "lavyke",
+  "character": "lavyke",
+  "height": 310,
+  "clips": {
+    "strike": {
+      "frames": [
+        0,
+        17,
+        23,
+        29,
+        36,
+        42,
+        50,
+        0
+      ],
+      "targets": [
+        "strike",
+        "basic"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    },
+    "heavy": {
+      "frames": [
+        55,
+        58,
+        60,
+        68,
+        68,
+        91,
+        99,
+        0
+      ],
+      "targets": [
+        "heavy",
+        "tech-0"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    },
+    "cast": {
+      "frames": [
+        115,
+        125,
+        133,
+        140,
+        147,
+        155,
+        164,
+        175
+      ],
+      "targets": [
+        "cast",
+        "tech-1"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    }
+  },
+  "scale": 0.4258241758241758,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}

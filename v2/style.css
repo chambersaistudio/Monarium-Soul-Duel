@@ -1661,3 +1661,20 @@ button:active,
 .hold-hint{display:block;font-size:10px;line-height:1.15;color:#f3dba3;white-space:nowrap}.utility-controls{grid-template-columns:1.35fr 1fr;gap:8px}.battle-deck{grid-template-columns:minmax(152px,174px) minmax(0,560px) minmax(56px,74px);gap:clamp(8px,1.5vw,22px)}.utility-controls .battle-circle{width:60px;max-width:60px;min-height:60px;padding:5px}.utility-controls .battle-circle.basic{width:96px;max-width:96px;min-height:96px;padding:7px}.utility-controls .basic svg{width:32px;height:32px}.utility-controls .battle-circle strong{font-size:13px}.utility-controls .battle-circle small{font-size:11px}
 @media(orientation:landscape) and (max-height:520px){.battle-deck{grid-template-columns:154px minmax(0,480px) 54px;gap:8px}.utility-controls{grid-template-columns:92px 54px;gap:6px}.utility-controls .battle-circle{width:54px;max-width:54px;min-height:54px;padding:3px}.utility-controls .battle-circle.basic{width:90px;max-width:90px;min-height:90px}.utility-controls .battle-circle strong{font-size:11px}.utility-controls .basic svg{width:28px;height:28px}.utility-controls .battle-circle small{font-size:10px}.utility-controls .hold-hint{font-size:9px}}
 @media(orientation:portrait){.battle-deck{grid-template-columns:minmax(0,1fr) 48px;gap:8px;padding-top:8px}.utility-controls{grid-column:1;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:7px;justify-content:start;align-items:center;max-width:350px;width:100%}.utility-controls .battle-circle{border-radius:15px;aspect-ratio:auto;width:100%;max-width:none;min-height:66px;height:66px;padding:5px 3px;gap:2px}.utility-controls .battle-circle.basic{width:100%;max-width:none;min-height:82px;height:82px;grid-row:auto}.utility-controls .basic svg{width:25px;height:25px}.utility-controls .battle-circle strong{font-size:12px}.utility-controls .battle-circle svg{width:23px;height:23px}.utility-controls .battle-circle small{font-size:11px}.utility-controls .hold-hint{font-size:10px}.relay-controls{grid-column:2;align-self:center}.battle-circle.relay{width:46px;min-width:44px;min-height:46px;padding:4px}.battle-deck .technique{min-height:70px}}
+
+/* Element and damage class stay inside the existing technique-card height. */
+.move-badge{display:flex;align-items:center;justify-content:center;gap:5px;min-height:18px;color:var(--move-color);font-size:10px;font-weight:700;line-height:1;white-space:nowrap}
+.move-badge svg{width:16px;height:16px;flex:none}
+.move-element{border-bottom:1px solid currentColor;padding:2px 0}
+@media(max-height:480px) and (orientation:landscape){.move-badge{min-height:14px;font-size:9px}.move-badge svg{width:13px;height:13px}}
+
+/* Current-form element assets: one chip for each actual type. */
+.element-types{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.element-chip{display:inline-flex;align-items:center;gap:4px;color:var(--type-color);font-size:11px;font-weight:700;line-height:1.25;padding:3px 6px;background:#141d29;border:1px solid #ffffff20;border-radius:20px;white-space:nowrap}
+.element-icon,.pick-card .element-icon,.specimen .element-icon,.partner-hero .element-icon,.codex-card .element-icon,.partner-entry .element-icon{width:18px;height:18px;min-width:18px;object-fit:contain;display:inline-block;filter:none;margin:0}
+.element-types.is-compact{flex-wrap:nowrap;margin-left:4px;gap:2px}
+.element-types.is-compact .element-chip{padding:1px;border:0;background:none}
+.element-types.is-compact .element-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fighter-status .element-icon{width:14px;height:14px;min-width:14px}
+.move-element{display:inline-flex;align-items:center;gap:3px}
+.move-element .element-icon{width:12px;height:12px;min-width:12px}

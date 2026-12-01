@@ -74,5 +74,7 @@ export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
  l.moves[1]='Flame Rush';
  roster.lavyke.techniques[1].motion='breath';roster.lavyke.techniques[2].motion='feather';roster.sparail.techniques[1].motion='feather';
  roster.miko.techniques[0].motion='combo';roster.miko.techniques[2].motion='kick';
+ // Keep the saved move ID stable while adopting the creator's named signature.
+ Object.assign(roster.droplet.techniques[0],{name:'Aqua Bullet',category:'Physical',element:'Water',kind:'projectile',motion:'bolt',duration:.95,shots:[.42],projectileSpeed:1.3,summary:'A committed punch fires one fist-sized pressurized water bullet. Uses Attack against Defense.'});
  return roster;
 }

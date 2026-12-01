@@ -1,5 +1,6 @@
 import {produceTechniqueArt} from "./tools/hd-art/techniques/export.mjs";
 import {produceSurveyArt} from "./tools/hd-art/survey-expansion/export.mjs";
+import {applyMagiArt} from "./tools/hd-art/magi-dec01/apply.mjs";
 import { readFileSync, cpSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
@@ -39,9 +40,9 @@ export default defineConfig({
     localIntakeData(),
     {
       name: "monarium-field-assets",
-      async buildStart(){await produceSurveyArt();await produceTechniqueArt();},
+      async buildStart(){await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();},
       async closeBundle() {
-        for (const directory of ["title", "audio", "hd"]) {
+        for (const directory of ["title", "audio", "hd", "elements"]) {
           cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
             recursive: true,
           });
@@ -50,7 +51,7 @@ export default defineConfig({
         cpSync("v2/emblem.svg", "dist/v2/emblem.svg");
       },
       async configureServer(server) {
-        await produceSurveyArt();await produceTechniqueArt();
+        await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();
         server.middlewares.use("/v2/art", async (request, response, next) => {
           const match = /^\/([a-z-]+)\.zip$/.exec(request.url ?? "");
           if (!match) return next();
@@ -78,7 +79,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         game: resolve(__dirname, "index.html"),
+        approvedMovesQA: resolve(__dirname,"tools/qa/approved-moves.html"),
         animationLabQA: resolve(__dirname,"tools/qa/animation-lab.html"),
+        battleLayoutQA: resolve(__dirname,"tools/qa/battle-layout.html"),
         admin: resolve(__dirname,"admin.html"),
         spriteReview: resolve(__dirname, "sprite-review.html"),
         classic: resolve(__dirname, "classic.html"),

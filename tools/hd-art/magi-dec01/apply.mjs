@@ -1,0 +1,29 @@
+import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import sharp from 'sharp';
+
+// Apply reviewed individual cels after procedural legacy/technique generation.
+// Sources and move assignments are explicit, so rebuilds cannot erase the work.
+export async function applyMagiArt() {
+  const root='tools/hd-art/magi-dec01';
+  const selections=JSON.parse(await readFile(root+'/selection.json','utf8'));
+  for(const take of selections) {
+    for(const [clip,action] of Object.entries(take.clips)) {
+      for(const target of action.targets) {
+        const dest='v2/assets/hd/'+(take.human?'bonders/':'')+take.character+'/'+target;
+        await mkdir(dest,{recursive:true});
+        for(let i=0;i<action.frames.length;i++) {
+          const n=String(i+(action.first??1)).padStart(2,'0');
+          const source=await readFile(root+'/cels/'+take.source+'/'+clip+'/'+n+'.png');
+          await writeFile(dest+'/'+n+'.webp',await sharp(source).webp({quality:94,alphaQuality:100}).toBuffer());
+        }
+      }
+    }
+    if(take.human){
+      const path='v2/assets/hd/bonders/'+take.character+'/locomotion.json';
+      let record={clips:{}};
+      try{record=JSON.parse(await readFile(path,'utf8'));}catch{}
+      for(const [clip,action] of Object.entries(take.clips))record.clips[clip]={source:'Director OS MAGI-2 / '+take.source,source_frames:action.frames.slice(1),idle:action.frames[0],frames:action.frames.length-1,mirror:!!action.mirror};
+      await writeFile(path,JSON.stringify(record,null,2)+'\n');
+    }
+  }
+}

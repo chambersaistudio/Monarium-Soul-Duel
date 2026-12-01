@@ -314,8 +314,9 @@ export class Duel {
         const dir = act.dir;
         // Aim once on release. No invisible homing after the target moves.
         const x = pos.x + dir * .10, y = pos.y + COMBAT.bodyCenter;
-        const travel = Math.max(.12, Math.abs(aim.x - x) / COMBAT.projectileSpeed);
-        this.projectiles.push({ actor: a, side: a === this.p ? "player" : "enemy", action: act, x, y, vx: dir * COMBAT.projectileSpeed,
+        const speed = act.technique?.projectileSpeed ?? COMBAT.projectileSpeed;
+        const travel = Math.max(.12, Math.abs(aim.x - x) / speed);
+        this.projectiles.push({ actor: a, side: a === this.p ? "player" : "enemy", action: act, x, y, vx: dir * speed,
           vy: (aim.y + COMBAT.bodyCenter - y) / travel, radius: projectileRadiusFor(a.id, act.technique), distance: 0, maxDistance: .78, life: 1.5,weight:1/act.shots.length });
        }
       } else if (act.kind === "melee" || act.kind === "area") {
@@ -462,7 +463,8 @@ export class Duel {
       }
       const skin = actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : actor.id;
       const actorSize=size*battleVisualScale(skin);
-      const img = (actor===this.p?this.artFrames?.[clip]?.[f]:null) || creature(skin, clip, f) || creature(actor.id, clip, f) || creature(actor.id, "idle", 0);
+      const actionImage = (actor===this.p?this.artFrames?.[clip]?.[f]:null) || creature(skin, clip, f) || creature(actor.id, clip, f);
+      const img = actionImage || creature(actor.id, "idle", 0);
       ctx.save();
       ctx.translate(x, horizon + actorSize * 0.009);
       ctx.scale(actorSize * 0.28, actorSize * 0.045);
@@ -478,7 +480,9 @@ export class Duel {
         ctx.globalAlpha = actor.hp === 0 ? 0.48 : 1;
         if (actor.formTime > 0) { ctx.shadowColor = "#d29aff"; ctx.shadowBlur = Math.max(7, size * .03); }
         if (armorActive(a)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
-        drawCel(ctx, img, MONARI_FRAME, x, y, actorSize, dir);
+        // Wide sword/tentacle silhouettes are packed smaller with a matching
+        // authored scale. The shared foot anchor keeps body size/grounding stable.
+        drawCel(ctx, img, MONARI_FRAME, x, y, actorSize*(actionImage?(a?.technique?.artScale??1):1), dir);
         ctx.restore();
       }
       if (this.charging && actor === this.p) {

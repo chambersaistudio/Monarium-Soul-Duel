@@ -1,3 +1,4 @@
+import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
 import {practiceView,readPracticeView} from './practice-view.js';
 import {mountMonariPicker} from './monari-picker.js';
@@ -7,6 +8,7 @@ import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
+import {moveBadge,moveClassification} from './move-badge.js';
 import {equipTechnique} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
@@ -287,10 +289,7 @@ function pick(kind) {
             m.color +
             '"><img src="' +
             portrait(id) +
-            '" alt=""><div><span class="element">' +
-            icon(elIcon(id)) +
-            m.elementLabel +
-            "</span><strong>" +
+            '" alt=""><div>' + elementBadges(m) + '<strong>' +
             m.name +
             "</strong><small>" +
             m.className +
@@ -329,10 +328,7 @@ function guide() {
       portrait(id) +
       '" alt="' +
       m.name +
-      '"><div><span class="element">' +
-      icon(elIcon(id)) +
-      m.elementLabel +
-      "</span><h3>" +
+      '"><div>' + elementBadges(m) + '<h3>' +
       m.name +
       "</h3><p>" +
       m.notes +
@@ -429,7 +425,7 @@ function offerWild(){
   const record=rollEncounter(save.map);if(!record)return;
   if(!save.seen.includes(record.id))save.seen.push(record.id);persist();
   const leave=()=>{if(field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}closePanel();};
-  modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><div class="kicker">'+region(save.map).name+' · Wild encounter</div><h2>'+monari[record.id].name+'</h2><p>Level '+record.level+' · '+monari[record.id].elementLabel+'. Approach carefully. A settled Monari may accept your offer of partnership.</p><div class="result-actions">'+button("engage","Approach","gold","paw")+button("leave","Leave it in peace")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
+  modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><div class="kicker">'+region(save.map).name+' · Wild encounter</div><h2>'+monari[record.id].name+'</h2>'+elementBadges(monari[record.id])+'<p>Level '+record.level+'. Approach carefully. A settled Monari may accept your offer of partnership.</p><div class="result-actions">'+button("engage","Approach","gold","paw")+button("leave","Leave it in peace")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
 }
 function fieldStation(){
   const reported=submitResearch(save);healTeam(save);persist();
@@ -451,9 +447,9 @@ function interact(location){
     story("renzo","Renzo",save.renzoDone?"Another spar? Read the wind-up, manage your Aura, and protect your partner.":"Before your first assignment, show me you can respond under pressure. Guard, step, and use the space. I’ll restore your team after the spar.",()=>startBattle(save.active,record.id,"renzo",record),"Spar with Renzo");return;
   }
   if(location==="amari"){
-    if(!save.renzoDone){story("amari","Amari","Umbrelette and I are checking the rift trail. Meet Renzo first—then come find us in Soulwood Glade.");return;}
+    if(!save.renzoDone){story("amari","Amari","Umbrelet and I are checking the rift trail. Meet Renzo first—then come find us in Soulwood Glade.");return;}
     const record=encounterOptions(save,"amari");
-    story("amari","Amari",save.amariWins?"Umbrelette remembers your timing. We’ve been training too. Ready for another round?":"Umbrelette and I found traces of forced SoulSprite transport. Help the wild Monari first. When you’re ready, let’s see what your team has learned.",()=>startBattle(save.active,"umbrelette","amari",record),"Challenge Amari · Lv. "+record.level+" · "+record.team.length+" Monari");return;
+    story("amari","Amari",save.amariWins?"Umbrelet remembers your timing. We’ve been training too. Ready for another round?":"Umbrelet and I found traces of forced SoulSprite transport. Help the wild Monari first. When you’re ready, let’s see what your team has learned.",()=>startBattle(save.active,"umbrelette","amari",record),"Challenge Amari · Lv. "+record.level+" · "+record.team.length+" Monari");return;
   }
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
@@ -577,7 +573,7 @@ function startBattle(id, enemy, kind, record=null) {
     (deck?.getBoundingClientRect().top || height) + 12,
   );
   Promise.all([
-    appearanceReady.then(()=>Promise.all([warmDuel(id),warmDuel(enemy),...(record?.team||[]).slice(1).map(r=>warmDuel(r.id))])),
+    appearanceReady.then(()=>Promise.all([warmDuel(id,encounter.p.techniques),warmDuel(enemy,encounter.e.techniques),...(record?.team||[]).slice(1).map(r=>warmDuel(r.id))])),
     prepareArena(width < viewHeight),
   ]).then(() => {
     if (duel !== encounter) return;
@@ -599,7 +595,7 @@ function statusBar(f, name, side) {
     name +
     "</span><strong>" +
     monari[f.id].name +
-    '<span class="element-mark" role="img" aria-label="' + monari[f.id].element + '">' + icon(elIcon(f.id)) + '</span>' +
+    elementBadges(monari[f.id],true) +
     '</strong><div class="partner-levels">Lv. ' + f.level + ' · ' +
     (["wild", "echo"].includes(duel.kind) && side === "foe" ? 'Unbonded' : 'Bond ' + f.bondLevel + '/10') +
     '</div><div class="hp"><i id="hp-' +
@@ -640,7 +636,7 @@ function renderBattleHUD() {
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
-      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + icon(t.icon) + '<strong>' + t.name + '</strong><small data-cost="' + i + '">' + t.cost + ' Aura</small></button>'
+      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><small data-cost="' + i + '">' + t.cost + ' Aura</small></button>'
     ).join("") + '</div></div>' +
     '<div class="relay-controls"><button class="battle-circle relay" data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
 
@@ -803,7 +799,7 @@ function doAction(act) {
   }
   if (act === "relay" && duel) {
     if (duel.relay()) {
-      warmDuel(duel.p.id);
+      warmDuel(duel.p.id,duel.p.techniques);
       lastHud = "";
       renderBattleHUD();
     } else hint("Finish the current action before relaying");

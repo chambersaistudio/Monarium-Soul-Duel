@@ -1,0 +1,355 @@
+[
+  {
+    "source": "umbrelet-savage",
+    "character": "umbrelette",
+    "height": 160,
+    "source_fps": 24,
+    "job": 1040,
+    "clips": {
+      "sword": {
+        "frames": [
+          6,
+          18,
+          27,
+          42,
+          60,
+          64,
+          70,
+          81
+        ],
+        "targets": [
+          "move-sword"
+        ]
+      }
+    },
+    "anchors": {
+      "0": [
+        546.5,
+        902
+      ],
+      "6": [
+        542.5,
+        902
+      ],
+      "18": [
+        504.5,
+        901
+      ],
+      "27": [
+        723.5,
+        901
+      ],
+      "42": [
+        733.5,
+        904
+      ],
+      "60": [
+        591.0,
+        904
+      ],
+      "64": [
+        591.0,
+        904
+      ],
+      "70": [
+        502.0,
+        900
+      ],
+      "81": [
+        546.5,
+        904
+      ]
+    }
+  },
+  {
+    "source": "miko-savage",
+    "character": "miko",
+    "height": 160,
+    "source_fps": 24,
+    "job": 1041,
+    "clips": {
+      "sword": {
+        "frames": [
+          12,
+          19,
+          30,
+          39,
+          46,
+          57,
+          75,
+          90
+        ],
+        "targets": [
+          "move-sword"
+        ]
+      }
+    },
+    "anchors": {
+      "0": [
+        522.5,
+        882
+      ],
+      "12": [
+        523.5,
+        882
+      ],
+      "19": [
+        535.5,
+        880
+      ],
+      "30": [
+        829.5,
+        900
+      ],
+      "39": [
+        852.0,
+        900
+      ],
+      "46": [
+        807.0,
+        902
+      ],
+      "57": [
+        1030.5,
+        896
+      ],
+      "75": [
+        1020.0,
+        882
+      ],
+      "90": [
+        521.5,
+        880
+      ]
+    }
+  },
+  {
+    "source": "umbrelet-combat",
+    "character": "umbrelette",
+    "height": 171.42857142857142,
+    "source_fps": 25,
+    "job": 1034,
+    "clips": {
+      "tentacles": {
+        "frames": [
+          78,
+          83,
+          90,
+          104,
+          110,
+          145,
+          165,
+          175
+        ],
+        "targets": [
+          "move-tentacles"
+        ]
+      },
+      "claws": {
+        "frames": [
+          15,
+          23,
+          28,
+          34,
+          39,
+          44,
+          50,
+          58
+        ],
+        "targets": [
+          "move-claw-combo"
+        ],
+        "grounded": true,
+        "remove_travel": true
+      }
+    },
+    "anchors": {
+      "0": [
+        852.5,
+        1026
+      ],
+      "78": [
+        853.5,
+        1026
+      ],
+      "83": [
+        893.5,
+        1030
+      ],
+      "90": [
+        867.5,
+        1030
+      ],
+      "104": [
+        826.5,
+        1030
+      ],
+      "110": [
+        823.5,
+        1028
+      ],
+      "145": [
+        798.5,
+        1030
+      ],
+      "165": [
+        895.5,
+        1028
+      ],
+      "175": [
+        869.5,
+        1028
+      ]
+    }
+  },
+  {
+    "source": "sproutodon",
+    "character": "sproutodon",
+    "height": 361,
+    "key": "magenta",
+    "clips": {
+      "heavy": {
+        "frames": [
+          52,
+          58,
+          64,
+          68,
+          73,
+          81,
+          90,
+          99
+        ],
+        "targets": [
+          "move-reviewed-heavy"
+        ],
+        "grounded": true,
+        "remove_travel": true
+      },
+      "cast": {
+        "frames": [
+          115,
+          125,
+          133,
+          140,
+          147,
+          155,
+          164,
+          175
+        ],
+        "targets": [
+          "move-reviewed-cast"
+        ],
+        "grounded": true,
+        "remove_travel": true
+      }
+    }
+  },
+  {
+    "source": "duskhare",
+    "character": "duskhare",
+    "height": 310,
+    "clips": {
+      "strike": {
+        "frames": [
+          0,
+          17,
+          23,
+          29,
+          36,
+          42,
+          50,
+          56
+        ],
+        "targets": [
+          "move-reviewed-strike"
+        ],
+        "remove_travel": true,
+        "grounded": true
+      },
+      "heavy": {
+        "frames": [
+          55,
+          62,
+          69,
+          76,
+          83,
+          91,
+          99,
+          108
+        ],
+        "targets": [
+          "move-reviewed-heavy"
+        ],
+        "remove_travel": true,
+        "grounded": true
+      },
+      "cast": {
+        "frames": [
+          115,
+          125,
+          133,
+          140,
+          147,
+          155,
+          164,
+          175
+        ],
+        "targets": [
+          "move-reviewed-cast"
+        ],
+        "remove_travel": true,
+        "grounded": true
+      }
+    }
+  },
+  {
+    "source": "droplet",
+    "character": "droplet",
+    "height": 350,
+    "source_fps": 25,
+    "clips": {
+      "opening": {
+        "frames": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          55
+        ],
+        "targets": [
+          "move-combo"
+        ],
+        "grounded": true,
+        "remove_travel": true
+      }
+    }
+  },
+  {
+    "source": "miko",
+    "character": "miko",
+    "height": 300,
+    "source_fps": 25,
+    "clips": {
+      "opening": {
+        "frames": [
+          15,
+          23,
+          29,
+          35,
+          41,
+          46,
+          51,
+          57
+        ],
+        "targets": [
+          "move-combo"
+        ],
+        "grounded": true,
+        "remove_travel": true
+      }
+    }
+  }
+]

@@ -4,7 +4,7 @@ import {moveLibrary} from '../loadouts.js';
 import {effectDescription} from '../move-library.js';
 import {moveProfile} from '../combat-rules.js';
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function actionLabel(id,clip){const m=monari[id==='uvee-astral'?'uvee':id];if(clip==='basic')return 'Basic · '+m.basic.name;const native=m.techniques.find(t=>t.animationClip===clip);return native?'Technique · '+native.name:clip.startsWith('move-')?'Shared motion · '+clip.slice(5):['strike','heavy','cast'].includes(clip)?'Legacy action · '+clip:null;}
+export function actionLabel(id,clip){const root=id==='uvee-astral'?'uvee':id,m=monari[root];if(clip==='basic')return 'Basic · '+m.basic.name;const native=moveLibrary(root).find(t=>t.animationClip===clip&&!t.shared);return native?'Technique · '+native.name:clip.startsWith('move-')?'Shared motion · '+clip.slice(5):['strike','heavy','cast'].includes(clip)?'Legacy action · '+clip:null;}
 export function createTechniqueReview({context,openClip}){
  let selection=new Map(),host,run=0;const preview=createMovePreview();
  return {mount(element){host=element;const c=context(),id=c.id==='uvee-astral'?'uvee':c.id,m=monari[id],library=moveLibrary(id).filter(t=>t.available),current=selection.get(id)||'basic';

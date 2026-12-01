@@ -1,0 +1,34 @@
+{
+  "source": "miko",
+  "character": "miko",
+  "height": 300,
+  "source_fps": 25,
+  "clips": {
+    "opening": {
+      "frames": [
+        15,
+        23,
+        29,
+        35,
+        41,
+        46,
+        51,
+        57
+      ],
+      "targets": [
+        "move-combo"
+      ],
+      "grounded": true,
+      "remove_travel": true
+    }
+  },
+  "scale": 0.379746835443038,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ]
+}

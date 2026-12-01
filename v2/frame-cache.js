@@ -3,6 +3,7 @@ import {timelineFrame} from "./frame-policy.js";
 import { outlineCel, outlineWidthFor } from "./cel-outline.js";
 import { unzipSync } from "fflate";
 import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
+import {speciesClips} from './technique-motion.js';
 
 const archives = new Map();
 const clips = new Map();
@@ -98,10 +99,11 @@ export function warmCreature(id) {
   return creatureClip(id, "idle").ready;
 }
 export const warmAction=(id,clip)=>creatureClip(id,clip).ready;
-export async function warmDuel(id) {
+export async function warmDuel(id,techniques=[]) {
   // Prefetch compressed native actions, but decode only idle/basic now. A pair
   // of fighters must not eagerly allocate every 512px technique on a phone.
   await Promise.all([warmCreature(id),archive(id+'-battle'),archive(id+'-basic'),...['tech-0','tech-1','tech-2','tech-3'].map(clip=>archive(id+'-'+clip)),...(id==='uvee'?[warmCreature('uvee-astral'),archive('uvee-astral-battle'),archive('uvee-astral-basic')]:[])]);
+  await Promise.all(techniques.filter(t=>speciesClips(id).includes(t.animationClip)).map(t=>warmAction(id,t.animationClip)));
   return creatureClip(id,'basic').ready;
 }
 export async function warmWalker(id) {

@@ -1,6 +1,7 @@
 import { learnsetFor } from '../src/data/codex/sharedBattleCatalog.ts';
 import {compatibleLibrary} from './move-library.js';
 import { monari } from './data.js';
+import {speciesTechniques} from './signature-techniques.js';
 
 // Only register moves with a supported battle presentation and contact model.
 // Unproduced energy-blade/signature choreography remains a Codex record.
@@ -14,16 +15,18 @@ const runtime = {
 };
 export function moveLibrary(id) {
   const m = monari[id], native = m.techniques.map(t => ({...t, available:true}));
+  const authored=speciesTechniques(id,native).map(t=>({...t,cost:t.variantOf?t.cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
+  const authoredIds=new Set(authored.map(t=>t.id));
   const names = new Set(native.map(t => t.name));
-  const shared = learnsetFor(m.profile).filter(t => !names.has(t.name)).map(t => {
+  const shared = learnsetFor(m.profile).filter(t => !names.has(t.name)&&!authoredIds.has(t.id)).map(t => {
     const presentation = runtime[t.id];
     // Uvee's physical motion is a shielded glide, not a paw combination.
     const available = Boolean(presentation) && !(id === 'uvee' && t.id === 'pulse-paw');
     return {...t, ...presentation, cost:Math.ceil(t.auraCost * (m.ability.modifiers.auraCost ?? 1)), available};
   });
-  const ids=new Set([...native,...shared].map(t=>t.id));
+  const ids=new Set([...native,...shared,...authored].map(t=>t.id));
   const library=compatibleLibrary(m.profile).filter(t=>!ids.has(t.id)&&!names.has(t.name)).map(t=>({...t,animationClip:'move-'+t.motion,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
-  return [...native, ...shared, ...library].sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
+  return [...native, ...shared, ...library,...authored].sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
 }
 export const defaultLoadout = id => monari[id].techniques.map(t => t.id);
 export function normalizeLoadout(id, value, level) {

@@ -1,7 +1,7 @@
 // Original First Rift field-bonder encounters. Rival teams only use partners
 // established by the creator (no invented evolution or unknown team members).
 export const BONDERS=Object.freeze({
- amari:{name:'Amari',sprite:'amari',level:10,team:['umbrelette','bloomfawn'],intro:'Umbrelette and I have been training. Read our timing, and show us what your partners have learned.'},
+ amari:{name:'Amari',sprite:'amari',level:10,team:['umbrelette','bloomfawn'],intro:'Umbrelet and I have been training. Read our timing, and show us what your partners have learned.'},
  erix:{name:'Erix',sprite:'erix',level:10,team:['uvee','voltkit'],intro:'You adapted. So have we. Uvee, take position.'},
  sera:{name:'Field Bonder Sera',sprite:'sera',level:8,team:['pufflet','zapolotl','lambeau','sparail'],intro:'Coastal partners teach you to read the current. Let’s test your team.'},
  iris:{name:'Field Bonder Iris',sprite:'iris',level:10,team:['budzap','bloomfawn','glintcub','miko'],intro:'Healthy habitats make strong partnerships. Let’s see how your team responds to ours.'},

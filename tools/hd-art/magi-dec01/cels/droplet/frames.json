@@ -1,0 +1,34 @@
+{
+  "source": "droplet",
+  "character": "droplet",
+  "height": 350,
+  "source_fps": 25,
+  "clips": {
+    "opening": {
+      "frames": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        55
+      ],
+      "targets": [
+        "move-combo"
+      ],
+      "grounded": true,
+      "remove_travel": true
+    }
+  },
+  "scale": 0.42997542997543,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ]
+}

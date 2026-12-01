@@ -36,7 +36,7 @@ const kits = {
     className: "Tidal bruiser",
     moves: ["Aqua Swipe", "Breaker Ram", "Bubble Dance", "Water Wheel Smash"],
     techniques: [
-      { name: "Aqua Splash", clip: "cast", icon: "water", cost: 18, power: 18, cooldown: 3 },
+      { name: "Aqua Bullet", clip: "cast", icon: "water", cost: 18, power: 18, cooldown: 3 },
       { name: "Breaker Ram", clip: "heavy", icon: "bolt", cost: 22, power: 22, cooldown: 4 },
       { name: "Bubble Dance", clip: "cast", icon: "water", cost: 28, power: 26, cooldown: 5 },
       { name: "Frost Pounce", clip: "heavy", icon: "paw", cost: 32, power: 30, cooldown: 6 },

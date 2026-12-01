@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {monari} from '../v2/data.js';
+import {moveLibrary,defaultLoadout} from '../v2/loadouts.js';
+import {ELEMENT_COLORS,elementBadges} from '../v2/element-assets.js';
+import {learnsetFor} from '../src/data/codex/sharedBattleCatalog.ts';
+Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
+test('approved additions never overwrite native animation actions or default loadouts',async()=>{
+ const selected=JSON.parse(await readFile('tools/hd-art/magi-dec01/selection.json','utf8'));
+ assert.deepEqual(new Set(selected.map(t=>t.character)),new Set(['umbrelette','miko','droplet','sproutodon','duskhare']));
+ for(const take of selected)for(const c of Object.values(take.clips) as any[])for(const target of c.targets)assert.ok(target.startsWith('move-'));
+ for(const id of Object.keys(monari))assert.deepEqual(defaultLoadout(id),monari[id].techniques.map(t=>t.id));
+ for(const id of ['sproutodon','duskhare'])for(const v of moveLibrary(id).filter(t=>t.variantOf)){
+  const base=monari[id].techniques.find(t=>t.id===v.variantOf);
+  assert.equal(v.power,base.power);assert.equal(v.cost,base.cost);assert.equal(v.cooldown,base.cooldown);assert.notEqual(v.animationClip,base.animationClip);
+ }
+});
+test('trimmed opening combinations execute in under a second and retain old combinations',async()=>{
+ const {Duel}=await import('../v2/duel.js');
+ for(const [id,key] of [['droplet','droplet-opening-combo'],['miko','miko-opening-combo']]){
+  const t=moveLibrary(id).find(t=>t.id===key);assert.ok(t.duration<1);assert.equal(t.contacts.length,3);
+  const d=new Duel(id,'flarepaw','practice',{hint(){},finish(){}},[],{random:()=>.99});d.ai=Infinity;d.p.level=10;
+  // Default spacing must approach before the first contact.
+  d.e.hp=d.e.max=10000;d.attack(d.p,'strike',t);
+  for(let i=0;i<360;i++)d.update(1/120);
+  assert.ok(d.e.hp<10000);assert.equal(d.p.act,null);
+  assert.equal(monari[id].techniques[0].animationClip,'tech-0');
+ }
+});
+test('element assets represent current dual types and first-stage Lavyke has no Stone affinity',async()=>{
+ assert.deepEqual(monari.lavyke.profile.elements,['Fire']);
+ assert.equal(monari.lavyke.elementLabel,'Fire');
+ assert.ok(!learnsetFor(monari.lavyke.profile).some(t=>t.element==='Stone'));
+ for(const id of Object.keys(monari)){
+  const html=elementBadges(monari[id]);
+  assert.equal((html.match(/class="element-chip"/g)||[]).length,new Set(monari[id].profile.elements).size);
+ }
+ assert.equal((elementBadges(monari.miko,true).match(/class="element-chip"/g)||[]).length,2);
+ for(const type of Object.keys(ELEMENT_COLORS))assert.match(await readFile('v2/assets/elements/'+type.toLowerCase()+'.svg','utf8'),/<svg/);
+});
+
+test('new individual actions can be saved through the authenticated frame editor',async()=>{
+ const {validFrameClip}=await import('../server/src/framePolicy.ts');
+ const {clipsFor}=await import('../v2/frame-policy.js');
+ for(const id of Object.keys(monari))for(const clip of clipsFor(id))assert.ok(validFrameClip(id,clip),id+'/'+clip);
+ assert.equal(validFrameClip('flarepaw','move-sword'),false);
+ assert.equal(validFrameClip('miko','move-tentacles'),false);
+});

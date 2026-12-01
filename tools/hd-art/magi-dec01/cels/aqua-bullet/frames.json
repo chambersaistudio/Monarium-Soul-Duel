@@ -1,0 +1,36 @@
+{
+  "source": "aqua-bullet",
+  "character": "droplet",
+  "height": 350,
+  "clips": {
+    "punch": {
+      "frames": [
+        15,
+        25,
+        35,
+        55,
+        60,
+        68,
+        78,
+        85
+      ],
+      "targets": [
+        "basic",
+        "strike",
+        "tech-0"
+      ],
+      "grounded": true,
+      "remove_travel": true
+    }
+  },
+  "scale": 0.3458498023715415,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}

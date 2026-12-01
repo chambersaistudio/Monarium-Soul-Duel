@@ -1,0 +1,69 @@
+{
+  "source": "nimbli",
+  "character": "nimbli",
+  "height": 310,
+  "clips": {
+    "strike": {
+      "frames": [
+        0,
+        17,
+        23,
+        29,
+        36,
+        42,
+        50,
+        0
+      ],
+      "targets": [
+        "basic"
+      ],
+      "remove_travel": true,
+      "grounded": false
+    },
+    "heavy": {
+      "frames": [
+        55,
+        62,
+        69,
+        76,
+        83,
+        91,
+        99,
+        108
+      ],
+      "targets": [
+        "heavy"
+      ],
+      "remove_travel": true,
+      "grounded": false
+    },
+    "cast": {
+      "frames": [
+        115,
+        125,
+        133,
+        140,
+        147,
+        155,
+        164,
+        175
+      ],
+      "targets": [
+        "cast",
+        "tech-0"
+      ],
+      "remove_travel": true,
+      "grounded": false
+    }
+  },
+  "scale": 0.4036458333333333,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}

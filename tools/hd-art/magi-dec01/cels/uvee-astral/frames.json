@@ -1,0 +1,35 @@
+{
+  "source": "uvee-astral",
+  "character": "uvee-astral",
+  "height": 396,
+  "clips": {
+    "cast": {
+      "frames": [
+        0,
+        8,
+        14,
+        20,
+        38,
+        40,
+        8,
+        0
+      ],
+      "targets": [
+        "basic",
+        "cast",
+        "tech-0"
+      ],
+      "remove_travel": true
+    }
+  },
+  "scale": 0.532258064516129,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}

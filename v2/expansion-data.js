@@ -3,7 +3,7 @@ import { ABILITY_BY_ID } from "../src/data/codex/sharedBattleCatalog.ts";
 // First Rift encounter balance. These chapter stats do not replace franchise
 // canon or the intake proposals. Register only after the cels pass review.
 const definitions = [
-  { id: "umbrelette", name: "Umbrelette", elements: ["Dark"], color: "#c08aff", code: "Eclipse", className: "Shadow skirmisher", ability: "aura-thrift",
+  { id: "umbrelette", name: "Umbrelet", elements: ["Dark"], color: "#c08aff", code: "Eclipse", className: "Shadow skirmisher", ability: "aura-thrift",
     capabilities: ["Hands", "Claws", "Agile", "Aura"], stats: [96, 54, 39, 58, 42, 53], recovery: .9,
     moves: ["Shade Claw", "Rising Crescent", "Gloom Pulse", "Eclipse Rend"],
     techniques: [["Shade Claw", "strike", "swords", "Physical"], ["Gloom Pulse", "cast", "burst", "Special"], ["Rising Crescent", "heavy", "swords", "Physical"], ["Midnight Pulse", "cast", "burst", "Special"]],

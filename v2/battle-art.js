@@ -831,7 +831,12 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
   } else if (shot.actor.id === "droplet") {
     const dance=shot.action.technique?.id === "bubble-dance";
     const facing=Math.sign(shot.vx)||1;ctx.scale(facing,1);
-    if(dance){
+    if(shot.action.technique?.id==='aqua-splash'){
+      // Fist-sized condensed water slug, with a tight speed trail.
+      ctx.beginPath();ctx.moveTo(1.25,0);ctx.bezierCurveTo(.7,-.9,-1.1,-.85,-1.1,0);ctx.bezierCurveTo(-1.1,.85,.7,.9,1.25,0);ctx.fillStyle=p.mid;ctx.fill();
+      ellipse(ctx,.05,-.04,.68,.35,p.white);
+      for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-.8,-.3+i*.3);ctx.lineTo(-3-i*.45,-.2+i*.2);ctx.strokeStyle=p.light;ctx.lineWidth=.09;ctx.stroke();}
+    }else if(dance){
       for(let i=0;i<7;i++){
         const a=time*7+i*TAU/7;
         bubble(ctx,Math.cos(a)*.64,Math.sin(a)*.64,.33+(i%2)*.05,p);

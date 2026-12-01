@@ -89,6 +89,7 @@ export function basicRecoveryFor(id,speedFactor=1){
  return ['uvee','nimbli'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
 }
 export function projectileRadiusFor(id, technique) {
+  if (id === 'droplet' && technique?.id === 'aqua-splash') return .028;
   if (technique?.id === "uvee-orbital-wave") return .09;
   if (technique?.id === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;

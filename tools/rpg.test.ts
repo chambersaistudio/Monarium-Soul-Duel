@@ -28,7 +28,7 @@ test('learned techniques swap slots or replace them, persist across save reload,
  const loadout=[...s.loadouts.droplet];d.p.contribution=2;applyBattleResult(s,d,'win');assert.deepEqual(s.loadouts.droplet,loadout);
 });
 test('level gates, anatomy and unproduced signature moves cannot be bypassed by equipping or imported loadouts',()=>{
- const s=fresh();assert.match(equipTechnique(s,'droplet',0,'frost-pounce'),/level 10/);assert.match(equipTechnique(s,'droplet',0,'ember-shot'),/not available/);assert.match(equipTechnique(s,'droplet',9,'pulse-drive'),/slot/);joinPartner(s,'miko',30);assert.match(equipTechnique(s,'miko',0,'lumen-edge'),/not available/);
+ const s=fresh();assert.match(equipTechnique(s,'droplet',0,'frost-pounce'),/level 10/);assert.match(equipTechnique(s,'droplet',0,'ember-shot'),/not available/);assert.match(equipTechnique(s,'droplet',9,'pulse-drive'),/slot/);joinPartner(s,'miko',30);assert.match(equipTechnique(s,'miko',0,'brightline-slash'),/not available/);
  for(const value of [['aqua-splash','aqua-splash','bubble-dance','frost-pounce'],['uvee-star-pulse','breaker-ram','bubble-dance','frost-pounce'],['lumen-edge'],null])assert.deepEqual(normalizeLoadout('droplet',value,5),defaultLoadout('droplet'));
  const old=structuredClone(s);delete old.loadouts;const migrated=migrateCampaign(old);assert.deepEqual(migrated.loadouts.droplet,defaultLoadout('droplet'));assert.equal(migrated.partners.miko.level,30);
  assert.ok(!moveLibrary('uvee').find(t=>t.id==='pulse-paw').available);

@@ -1,0 +1,93 @@
+{
+  "source": "player",
+  "character": "player",
+  "human": true,
+  "height": 382,
+  "clips": {
+    "right": {
+      "frames": [
+        0,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "first": 0,
+      "targets": [
+        "right"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    },
+    "left": {
+      "frames": [
+        0,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "first": 0,
+      "targets": [
+        "left"
+      ],
+      "remove_travel": true,
+      "grounded": true,
+      "mirror": true
+    }
+  },
+  "scale": 0.41885964912280704,
+  "canvas": [
+    320,
+    480
+  ],
+  "anchor": [
+    160,
+    456
+  ],
+  "source_fps": 25
+}

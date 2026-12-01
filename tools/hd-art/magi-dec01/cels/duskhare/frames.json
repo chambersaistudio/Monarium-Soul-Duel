@@ -1,0 +1,72 @@
+{
+  "source": "duskhare",
+  "character": "duskhare",
+  "height": 310,
+  "clips": {
+    "strike": {
+      "frames": [
+        0,
+        17,
+        23,
+        29,
+        36,
+        42,
+        50,
+        56
+      ],
+      "targets": [
+        "strike",
+        "basic",
+        "tech-0"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    },
+    "heavy": {
+      "frames": [
+        55,
+        62,
+        69,
+        76,
+        83,
+        91,
+        99,
+        108
+      ],
+      "targets": [
+        "heavy",
+        "tech-3"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    },
+    "cast": {
+      "frames": [
+        115,
+        125,
+        133,
+        140,
+        147,
+        155,
+        164,
+        175
+      ],
+      "targets": [
+        "cast",
+        "tech-1"
+      ],
+      "remove_travel": true,
+      "grounded": true
+    }
+  },
+  "scale": 0.3875,
+  "canvas": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    450
+  ],
+  "source_fps": 25
+}
