@@ -47,3 +47,15 @@ test('new individual actions can be saved through the authenticated frame editor
  assert.equal(validFrameClip('flarepaw','move-sword'),false);
  assert.equal(validFrameClip('miko','move-tentacles'),false);
 });
+
+test('animation variants preserve projectile/area classification, reach and collision radii',async()=>{
+ const {attackKind,moveProfile,projectileRadiusFor}=await import('../v2/combat-rules.js');
+ const {techniqueIdentity}=await import('../v2/technique-identity.js');
+ for(const id of ['sproutodon','duskhare'])for(const v of moveLibrary(id).filter(t=>t.variantOf)){
+  const base=monari[id].techniques.find(t=>t.id===v.variantOf);
+  assert.equal(techniqueIdentity(v),base.id);
+  assert.equal(attackKind({id},{move:v.clip,technique:v}),attackKind({id},{move:base.clip,technique:base}));
+  assert.deepEqual(moveProfile(id,v.clip,v),moveProfile(id,base.clip,base));
+  assert.equal(projectileRadiusFor(id,v),projectileRadiusFor(id,base));
+ }
+});

@@ -1,3 +1,4 @@
+import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
 import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts";
 
@@ -26,7 +27,7 @@ export function elementMatchup(element, defender) {
 }
 export function attackKind(actor, action) {
   if(action.technique?.kind)return action.technique.kind;
-  const id = action.technique?.id;
+  const id = techniqueIdentity(action.technique);
   if (actor.id === "uvee" && action.move === "signature") return "projectile";
   if (surveyMonari[actor.id]&&["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(actor.id)&&action.move==="signature")return "projectile";
   if (id === "seed-shot") return "projectile";
@@ -89,16 +90,16 @@ export function basicRecoveryFor(id,speedFactor=1){
  return ['uvee','nimbli'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
 }
 export function projectileRadiusFor(id, technique) {
-  if (id === 'droplet' && technique?.id === 'aqua-splash') return .028;
-  if (technique?.id === "uvee-orbital-wave") return .09;
-  if (technique?.id === "seed-shot") return .045;
+  if (id === 'droplet' && techniqueIdentity(technique) === 'aqua-splash') return .028;
+  if (techniqueIdentity(technique) === "uvee-orbital-wave") return .09;
+  if (techniqueIdentity(technique) === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;
   return id === "droplet" || id === "flarepaw" ? .075 : .065;
 }
 
 // Move properties are explicit. Body size/Defense never grants automatic armor.
 export function moveProfile(id, move, technique) {
-  const key = technique?.id;
+  const key = techniqueIdentity(technique);
   const heavy = move === "heavy" || move === "signature" || key === "flame-vortex";
   const profile = { weight: heavy ? "Heavy" : "Light", impact: heavy ? 2 : 1,
     range: "Close", reach: .145, travel: .55, armor: 0, armorStart: .14, armorEnd: .68 };

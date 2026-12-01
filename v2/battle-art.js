@@ -1,3 +1,4 @@
+import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
 // Effects use one creature-height as a drawing unit. All animation is sampled
 // from normalized action time, so pausing, mirroring, and hitstop stay in sync.
@@ -802,12 +803,12 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
   if(shot.action.technique?.shared)sharedProjectile(ctx,shot,p,time);
   else if(surveyMonari[shot.actor.id])surveyProjectile(ctx,shot,p,time);
   else if (shot.actor.id === "uvee") {
-    const wave = shot.action.technique?.id === "uvee-orbital-wave";
+    const wave = techniqueIdentity(shot.action.technique) === "uvee-orbital-wave";
     ellipse(ctx, 0, 0, wave ? 1.2 : 1, wave ? .6 : 1, p.mid);
     ring(ctx, 0, 0, 1.3, wave ? .7 : 1.1, p.light, .2, time*9, time*9+5.5);
     for (let n=0;n<4;n++) shard(ctx, Math.cos(time*7+n*1.57)*.5, Math.sin(time*7+n*1.57)*.5, n*1.57, .9, .15, p.white);
   } else if (shot.actor.id === "flarepaw") {
-    const vortex = shot.action.technique?.id === "flame-vortex" || !shot.action.technique;
+    const vortex = techniqueIdentity(shot.action.technique) === "flame-vortex" || !shot.action.technique;
     const facing = Math.sign(shot.vx) || 1;
     ctx.scale(facing,1);
     if (vortex) {
@@ -829,9 +830,9 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
       for(let i=1;i<=5;i++)shard(ctx,-i*.55,Math.sin(time*17+i)*.45,0,.28,.08,i%2?p.light:p.mid);
     }
   } else if (shot.actor.id === "droplet") {
-    const dance=shot.action.technique?.id === "bubble-dance";
+    const dance=techniqueIdentity(shot.action.technique) === "bubble-dance";
     const facing=Math.sign(shot.vx)||1;ctx.scale(facing,1);
-    if(shot.action.technique?.id==='aqua-splash'){
+    if(techniqueIdentity(shot.action.technique)==='aqua-splash'){
       // Fist-sized condensed water slug, with a tight speed trail.
       ctx.beginPath();ctx.moveTo(1.25,0);ctx.bezierCurveTo(.7,-.9,-1.1,-.85,-1.1,0);ctx.bezierCurveTo(-1.1,.85,.7,.9,1.25,0);ctx.fillStyle=p.mid;ctx.fill();
       ellipse(ctx,.05,-.04,.68,.35,p.white);
@@ -877,7 +878,7 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
   const p = ink[actor.id];
   if (!p || !a || !(size > 0) || !(span > 0)) return;
   const t = clamp(a.t / a.duration), hit = a.contact;
-  const key = a.technique?.id;
+  const key = techniqueIdentity(a.technique);
   ctx.save();
   if (a.kind === 'area') {
     // Keep the warning and growth inside the actual aimed ground region.
@@ -1029,7 +1030,7 @@ export function drawLiveImpact(ctx, hit, x, y, span) {
 // Survey species keep their own motifs. All flight and hit positions still
 // come from collision-owned projectiles and attacks above.
 function surveyProjectile(c,shot,p,time){
- const fx=surveyMonari[shot.actor.id].fx,variant=Number(shot.action.technique?.id?.split('-').at(-1))||0;
+ const fx=surveyMonari[shot.actor.id].fx,variant=Number(techniqueIdentity(shot.action.technique)?.split('-').at(-1))||0;
  c.scale(Math.sign(shot.vx)||1,1);
  if(fx==='blade'){for(let n=0;n<3;n++)shard(c,-n*.5,Math.sin(time*9+n)*.3,-.15,.95,.26,n%2?p.light:p.mid);ring(c,0,0,1.2,.75,p.white,.12,time*10,time*10+3.5);}
  else if(fx==='petal'||fx==='flora'){for(let n=0;n<5;n++){const a=time*5+n*TAU/5;leaf(c,Math.cos(a)*.6,Math.sin(a)*.6,1,a,p);}if(fx==='petal')for(let n=0;n<3;n++)shard(c,-1-n*.4,Math.sin(time*15+n)*.4,0,.7,.15,p.white);}

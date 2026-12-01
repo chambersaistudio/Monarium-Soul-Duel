@@ -1,3 +1,4 @@
+import {techniqueIdentity} from './technique-identity.js';
 import {battleVisualScale,battleGroundY} from './battle-scale.js';
 import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
 import {initializeConditions,tickConditions,movementScale,applyMoveEffect} from './conditions.js';
@@ -207,7 +208,7 @@ export class Duel {
     const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : "ARMORED") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : critical ? "CRITICAL" : "";
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + value, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
-    this.impacts.push({ id:actor.id, move, technique:action.technique?.id, x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
+    this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
     // First clean contact interrupts startup. Armor protects only its declared
