@@ -19,7 +19,19 @@
         ],
         "targets": [
           "move-sword"
-        ]
+        ],
+        "frameOrderByTarget": {
+          "move-sword": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ]
+        }
       }
     },
     "anchors": {
@@ -142,8 +154,31 @@
           175
         ],
         "targets": [
-          "move-tentacles"
-        ]
+          "move-tentacles",
+          "move-coil-guard"
+        ],
+        "frameOrderByTarget": {
+          "move-tentacles": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            4,
+            3,
+            0
+          ],
+          "move-coil-guard": [
+            0,
+            3,
+            6,
+            7,
+            6,
+            7,
+            6,
+            0
+          ]
+        }
       },
       "claws": {
         "frames": [
@@ -160,7 +195,19 @@
           "move-claw-combo"
         ],
         "grounded": true,
-        "remove_travel": true
+        "remove_travel": true,
+        "frameOrderByTarget": {
+          "move-claw-combo": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ]
+        }
       }
     },
     "anchors": {

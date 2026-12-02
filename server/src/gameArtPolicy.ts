@@ -1,6 +1,6 @@
 export const ART_SCOPE = 'first-rift-test';
 export const ART_IDS = ['flarepaw','droplet','sproutodon','umbrelette','miko','voltkit','pangnor','pufflet','uvee','uvee-astral','sparail','budzap','bloomfawn','duskhare','chipcub','glintcub','lavyke','nimbli','zapolotl','lambeau'];
-export const DEFAULT_OUTLINES = Object.fromEntries(ART_IDS.map(id=>[id,['sproutodon','umbrelette','miko','pangnor'].includes(id)?3:0]));
+export const DEFAULT_OUTLINES = Object.fromEntries(ART_IDS.map(id=>[id,['sproutodon','pangnor'].includes(id)?3:0]));
 export function validateOutlinePatch(value: unknown): Record<string, number> {
   if(!value || typeof value!=='object'||Array.isArray(value))throw Error('Supply outline settings.');
   const result:Record<string,number>={};

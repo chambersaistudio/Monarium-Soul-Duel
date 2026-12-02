@@ -51,8 +51,8 @@ test('full assignment persists partner growth, rescue, rival escalation and rese
  for(let n=0;n<20;n++)result(s,'erix');assert.equal(encounterOptions(s,'erix').level,30);
 });
 test('only reviewed thin-outline designs receive an additional stroke, including alternate-form safety',()=>{
- for(const id of ['sproutodon','umbrelette','miko','pangnor'])assert.equal(outlineWidthFor(id),3);
- for(const id of ['uvee','uvee-astral','flarepaw','droplet','voltkit','pufflet','future-design','bonders/erix'])assert.equal(outlineWidthFor(id),0);
+ for(const id of ['sproutodon','pangnor'])assert.equal(outlineWidthFor(id),3);
+ for(const id of ['umbrelette','miko','uvee','uvee-astral','flarepaw','droplet','voltkit','pufflet','future-design','bonders/erix'])assert.equal(outlineWidthFor(id),0);
  const original={width:512,height:512};assert.equal(outlineCel(original),original);assert.equal(outlineCel(original,outlineWidthFor('uvee')),original);
 });
 test('new habitat and Bonder assets have the runtime dimensions and transparent backgrounds',async()=>{

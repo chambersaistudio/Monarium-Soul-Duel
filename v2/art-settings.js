@@ -1,6 +1,6 @@
 export const ART_SCOPE = 'first-rift-test';
 export const ART_IDS = Object.freeze(['flarepaw','droplet','sproutodon','umbrelette','miko','voltkit','pangnor','pufflet','uvee','uvee-astral','sparail','budzap','bloomfawn','duskhare','chipcub','glintcub','lavyke','nimbli','zapolotl','lambeau']);
-export const DEFAULT_OUTLINES = Object.freeze(Object.fromEntries(ART_IDS.map(id=>[id,['sproutodon','umbrelette','miko','pangnor'].includes(id)?3:0])));
+export const DEFAULT_OUTLINES = Object.freeze(Object.fromEntries(ART_IDS.map(id=>[id,['sproutodon','pangnor'].includes(id)?3:0])));
 export const ART_PREVIEW_KEY = 'monarium:art-preview:'+ART_SCOPE;
 const CACHE_KEY = 'monarium:published-art:'+ART_SCOPE;
 export const ART_API = (import.meta.env?.VITE_MONARIUM_ADMIN_API_URL || '').trim().replace(/\/+$/,'');

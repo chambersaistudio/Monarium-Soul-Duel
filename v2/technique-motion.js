@@ -4,6 +4,6 @@ export const TECHNIQUE_CLIPS=['basic','tech-0','tech-1','tech-2','tech-3'];
 export const LIBRARY_MOTIONS=['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'];
 export const LIBRARY_CLIPS=LIBRARY_MOTIONS.map(m=>'move-'+m);
 // Authored species actions are never generated for unrelated Monari.
-export const SPECIES_CLIPS={droplet:['move-combo'],miko:['move-sword','move-combo'],umbrelette:['move-sword','move-tentacles','move-claw-combo'],sproutodon:['move-reviewed-heavy','move-reviewed-cast'],duskhare:['move-reviewed-strike','move-reviewed-heavy','move-reviewed-cast']};
+export const SPECIES_CLIPS={droplet:['move-combo'],miko:['move-sword','move-combo'],umbrelette:['move-sword','move-tentacles','move-claw-combo','move-coil-guard'],sproutodon:['move-reviewed-heavy','move-reviewed-cast'],duskhare:['move-reviewed-strike','move-reviewed-heavy','move-reviewed-cast']};
 export const speciesClips=id=>SPECIES_CLIPS[id]||[];
 export const isTechniqueClip=c=>TECHNIQUE_CLIPS.includes(c)||LIBRARY_CLIPS.includes(c)||Object.values(SPECIES_CLIPS).some(clips=>clips.includes(c));

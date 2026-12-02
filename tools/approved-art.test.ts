@@ -59,3 +59,29 @@ test('animation variants preserve projectile/area classification, reach and coll
   assert.equal(projectileRadiusFor(id,v),projectileRadiusFor(id,base));
  }
 });
+
+test('Eclipse Coil blocks Special chip, spends Aura and can break without dealing damage',async()=>{
+ const {Duel}=await import('../v2/duel.js');
+ const coil=moveLibrary('umbrelette').find(t=>t.id==='umbrelet-coil-guard');
+ assert.equal(coil.cost,23);
+ function hit(category:string,guard:any,aura=100,time=.45){
+  const d=new Duel('umbrelette','droplet','practice',{hint(){},finish(){}},[],{random:()=>0});
+  d.attack(d.p,'guard',guard);d.p.act.t=time;d.p.aura=aura;
+  d.attack(d.e,'strike',{category,power:50,element:'Neutral',clip:'strike'});
+  const before=d.p.hp;
+  d.damage(d.e,d.p,'strike');
+  return {lost:before-d.p.hp,aura:d.p.aura,report:d.pop.map(p=>p.text).join(' ')};
+ }
+ const normal=hit('Special',null),protectedHit=hit('Special',coil);
+ assert.ok(Math.abs(protectedHit.lost-normal.lost/2)<=1);
+ assert.equal(protectedHit.aura,normal.aura);
+ for(const time of [.08,1.14])assert.equal(hit('Special',coil,100,time).lost,hit('Special',null,100,time).lost);
+ assert.equal(hit('Physical',coil).lost,hit('Physical',null).lost);
+ assert.match(hit('Special',coil,1).report,/GUARD BREAK/);
+ const d=new Duel('umbrelette','droplet','practice',{hint(){},finish(){}},[],{random:()=>.99});
+ d.ai=Infinity;d.p.level=17;d.p.techniques[0]=coil;d.p.aura=100;
+ assert.ok(d.startAction(d.p,'tech0'));assert.equal(d.p.aura,77);
+ assert.ok(d.p.cooldowns[0]>0);d.guardHeld=true;
+ const hp=d.e.hp;for(let i=0;i<175;i++)d.update(1/120);
+ assert.equal(d.p.act,null);assert.equal(d.e.hp,hp);assert.ok(d.p.cooldowns[0]>0);
+});

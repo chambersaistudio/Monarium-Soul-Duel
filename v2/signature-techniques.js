@@ -18,7 +18,12 @@ export const SPECIES_TECHNIQUES={
    level:1,power:28,cost:28,cooldown:6,accuracy:1,clip:'heavy',kind:'melee',
    icon:'burst',motion:'tentacles',animationClip:'move-tentacles',duration:1.2,
    contacts:[.5],artScale:1.75,profile:{range:'Mid',reach:.35,travel:.3,armor:0},available:true,
-   summary:'Summon six dark tentacles, lash forward, then curl them into a shell while recovering. Recovery is visual, not invulnerability.'},
+   summary:'Six dark tentacles lash forward together for one mid-range physical hit.'},
+  {id:'umbrelet-coil-guard',name:'Eclipse Coil',element:'Dark',category:'Status',
+   level:5,power:0,cost:24,cooldown:8,accuracy:1,clip:'guard',kind:'defense',
+   icon:'shield',motion:'ward',animationClip:'move-coil-guard',duration:1.2,
+   artScale:1.75,specialGuard:{multiplier:.5,start:.25,end:.875},available:true,
+   summary:'Coil six tentacles around yourself for 1.2 seconds. While fully coiled, blocked Special hits deal half their usual guard damage. Physical hits and Aura pressure follow ordinary guard rules.'},
  ],
 };
 // Optional presentations of approved native moves keep their original combat

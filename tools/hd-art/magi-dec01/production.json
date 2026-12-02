@@ -263,8 +263,8 @@
   "creator_flarepaw_remix_allowance_usd": 0.64,
   "total_including_creator_remix_allowance_usd": 19.384,
   "umbrelet_design": {
-    "approved_reference": "references/umbrelet-approved.png",
-    "approved_game_sprite": "references/umbrelet-right.png",
+    "approved_reference": "tools/hd-art/expansion/models/umbrelette.png",
+    "approved_game_sprite": "tools/hd-art/umbrelet/base.png",
     "display_name": "Umbrelet",
     "legacy_save_id": "umbrelette",
     "creator_approved_game_sprite": true,
@@ -273,7 +273,9 @@
       "claw slashes",
       "irregular black aura blade with violet edges"
     ],
-    "sword_gate": "Late pre-evolution unlock; exact species evolution thresholds remain undocumented. Sword animation must pass review before equipping."
+    "sword_gate": "Late pre-evolution unlock; exact species evolution thresholds remain undocumented. Sword animation must pass review before equipping.",
+    "source_image": "IMG_2258.png",
+    "new_animation_model": "Seedance 2.0, 480p review first. Use the unarmed game sprite as the starting frame."
   },
   "sword_concepts": {
     "approved_pair": "references/approved-sword-pair.png",

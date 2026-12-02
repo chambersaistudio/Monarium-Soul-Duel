@@ -43,7 +43,7 @@ export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((
 }));
 export const compatibleLibrary=profile=>UNIVERSAL_MOVES.filter(t=>compatible(t.element==='Ice'&&profile.elements.includes('Water')&&profile.capabilities.includes('Frost')?{...profile,elements:[...profile.elements,'Ice']}:profile,t.compatibility));
 export const CONDITION_RULES=Object.freeze({burn:{name:'Burn',duration:4,dps:.008},poison:{name:'Poison',duration:5,dps:.01},slow:{name:'Slow',duration:3,speed:.78},stun:{name:'Stun',duration:.25,immunity:4}});
-export function effectDescription(t){const e=t.effect;if(!e)return t.push?'Pushes back on a clean hit.':'Damage only.';return [e.condition?CONDITION_RULES[e.condition].name+' · '+e.duration+'s':'',e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean).join(' · ');}
+export function effectDescription(t){if(t.specialGuard)return 'Reduces Special damage while guarding.';const e=t.effect;if(!e)return t.push?'Pushes back on a clean hit.':'Damage only.';return [e.condition?CONDITION_RULES[e.condition].name+' · '+e.duration+'s':'',e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean).join(' · ');}
 const basicDefinitions={
  flarepaw:{name:'Flare Palm',contacts:[.42,.62],duration:1.0,motion:'palm',summary:'Two alternating open-palm strikes. One basic damage budget.'},
  miko:{name:'Aura Three-Piece',contacts:[.30,.47,.66],duration:1.05,motion:'combo',summary:'Jab, cross and roundhouse, carrying white Neutral Aura.'},

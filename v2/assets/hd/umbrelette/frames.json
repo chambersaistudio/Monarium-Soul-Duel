@@ -1,89 +1,9 @@
 {
-  "reference_frame": 0,
-  "target_height": 300,
-  "target_width": 350,
-  "director_os_job": 969,
-  "upscale_job": 975,
-  "clips": {
-    "idle": [
-      0,
-      8,
-      16,
-      24,
-      28,
-      32,
-      40,
-      44
-    ],
-    "strike": [
-      52,
-      56,
-      60,
-      62,
-      64,
-      68,
-      72,
-      76
-    ],
-    "heavy": [
-      84,
-      92,
-      96,
-      100,
-      104,
-      112,
-      120,
-      124
-    ],
-    "cast": [
-      128,
-      136,
-      140,
-      144,
-      148,
-      152,
-      172,
-      180
-    ],
-    "guard": [
-      184,
-      188,
-      192,
-      196,
-      204,
-      212,
-      220,
-      224
-    ],
-    "hurt": [
-      224,
-      228,
-      232,
-      236,
-      240,
-      244,
-      248,
-      252
-    ],
-    "signature": [
-      288,
-      300,
-      304,
-      312,
-      316,
-      328,
-      340,
-      352
-    ]
-  },
-  "source_crop": [
-    0,
-    0,
-    1934,
-    1440
-  ],
-  "source_crop_note": "Topaz encodes 1936 pixels, with two black padding columns beyond the 1934-pixel image.",
-  "source_video": "umbrelette-v2-1440.mp4",
+  "model": "Seedance 2.0",
+  "resolution": "480p",
+  "request_id": "01a23507-f1e1-7bc0-99d0-87dea6bdf6fb",
+  "reference": "tools/hd-art/umbrelet/base.png",
+  "fps": 24,
   "canvas": [
     512,
     512
@@ -92,7 +12,86 @@
     256,
     450
   ],
-  "scale": 0.45045045045045046,
-  "center_x": 734.0,
-  "floor_y": 1148
+  "clips": {
+    "idle": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      9,
+      6,
+      3
+    ],
+    "guard": [
+      0,
+      22,
+      25,
+      28,
+      30,
+      31,
+      28,
+      0
+    ],
+    "hurt": [
+      0,
+      32,
+      44,
+      45,
+      46,
+      48,
+      50,
+      0
+    ],
+    "cast": [
+      0,
+      76,
+      81,
+      96,
+      102,
+      132,
+      136,
+      0
+    ],
+    "heavy": [
+      0,
+      141,
+      145,
+      149,
+      153,
+      158,
+      164,
+      0
+    ]
+  },
+  "approved_actions": {
+    "strike": {
+      "director_os_job": 1034,
+      "source": "claws",
+      "cels": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ]
+    },
+    "signature": {
+      "director_os_job": 1034,
+      "source": "claws",
+      "cels": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        3,
+        0
+      ]
+    }
+  }
 }

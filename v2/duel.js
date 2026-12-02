@@ -184,7 +184,12 @@ export class Duel {
       if (target.aura < pressure) { target.aura = 0; blocked = false; guardBreak = true; this.interrupt(target, .65); }
       else {
         target.aura -= pressure;
-        value = Math.max(1, Math.round(value * (perfect ? .1 : .35) * (target.ability.guardDamage ?? 1) * (target.act?.technique?.guardReduction ?? 1)));
+        const guard = target.act.technique;
+        const window = guard?.specialGuard;
+        const phase = target.act.t / target.act.duration;
+        const coiled = special && window && phase >= window.start && phase < window.end;
+        const guardMultiplier = (guard?.guardReduction ?? 1) * (coiled ? window.multiplier : 1);
+        value = Math.max(1, Math.round(value * (perfect ? .1 : .35) * (target.ability.guardDamage ?? 1) * guardMultiplier));
         if (!action.guardRewarded) {
           action.guardRewarded = true; target.contribution++; shiftSync(target, perfect ? 7 : 3);
           target.burst = clamp(target.burst + (perfect ? 12 : 5), 0, 100);
@@ -284,7 +289,7 @@ export class Duel {
         act.heldTime = (act.heldTime ?? 0) + dt;
         a.aura = Math.max(0, a.aura - COMBAT.guardDrain * dt);
         if (a.aura <= 0) { this.interrupt(a, .65); continue; }
-        if (a === this.p && this.guardHeld && act.heldTime < COMBAT.guardLimit) act.t = Math.min(act.t, act.duration * .75);
+        if (a === this.p && this.guardHeld && !act.technique?.specialGuard && act.heldTime < COMBAT.guardLimit) act.t = Math.min(act.t, act.duration * .75);
       }
     }
     const pPos = combatPose(this.p), ePos = combatPose(this.e);

@@ -12,6 +12,9 @@ const recipes={rush:[1,2,3,4,5,6,7,8],bolt:[1,2,3,4,5,6,7,8],twins:[1,3,5,3,5,6,
 export const produceTechniqueArt=()=>prepared??=(async()=>{
  const digest=createHash('sha256');for(const path of ['tools/hd-art/techniques/export.mjs','v2/move-library.js','v2/data.js','v2/expansion-data.js','v2/survey-species.js','v2/uvee-data.js'])digest.update(await readFile(path));
  for(const name of ['flarepaw-palm','duskhare-cross','duskhare-rise','duskhare-gather','miko-kick','uvee-orb','lavyke-rush','lavyke-bound'])digest.update(await readFile(keysRoot+'/'+name+'.webp'));
+ // Changing a source action must invalidate the generated technique cels.
+ for(const clip of ['strike','heavy','cast','guard'])for(let n=1;n<=8;n++)
+  digest.update(await readFile('v2/assets/hd/umbrelette/'+clip+'/'+String(n).padStart(2,'0')+'.webp'));
  const buildVersion=digest.digest('hex'),stamp='v2/assets/hd/.techniques-version';
  try{if((await readFile(stamp,'utf8'))===buildVersion){await Promise.all([...ids,'uvee-astral'].flatMap(id=>['basic',...monari[id==='uvee-astral'?'uvee':id].techniques.map(t=>t.animationClip),...LIBRARY_MOTIONS.map(m=>'move-'+m)].flatMap(clip=>Array.from({length:8},(_,i)=>stat('v2/assets/hd/'+id+'/'+clip+'/'+String(i+1).padStart(2,'0')+'.webp')))));return;}}catch{}
  for(const root of [...ids,'uvee-astral']){
