@@ -71,7 +71,8 @@
         546.5,
         904
       ]
-    }
+    },
+    "cels": "umbrelet-savage-clean"
   },
   {
     "source": "miko-savage",
@@ -192,7 +193,10 @@
           58
         ],
         "targets": [
-          "move-claw-combo"
+          "move-claw-combo",
+          "move-grasp",
+          "move-lash",
+          "move-coil"
         ],
         "grounded": true,
         "remove_travel": true,
@@ -205,6 +209,36 @@
             5,
             6,
             7,
+            0
+          ],
+          "move-grasp": [
+            0,
+            2,
+            2,
+            3,
+            3,
+            5,
+            5,
+            0
+          ],
+          "move-lash": [
+            0,
+            4,
+            2,
+            5,
+            3,
+            6,
+            8,
+            0
+          ],
+          "move-coil": [
+            0,
+            8,
+            4,
+            4,
+            4,
+            4,
+            8,
             0
           ]
         }
@@ -247,7 +281,8 @@
         869.5,
         1028
       ]
-    }
+    },
+    "cels": "umbrelet-combat-clean"
   },
   {
     "source": "sproutodon",

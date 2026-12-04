@@ -1,5 +1,6 @@
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
+import { drawRigFX, drawRigImpact } from "./fx/index.js";
 // Effects use one creature-height as a drawing unit. All animation is sampled
 // from normalized action time, so pausing, mirroring, and hitstop stay in sync.
 export const IMPACT_TIME = Object.freeze({
@@ -874,9 +875,12 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
 
 // Presentation samples the live action, never a timer-created target position.
 // No opponent coordinate is accepted by this API: misses must look like misses.
-export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, size, span, time}) {
+export function drawLiveActionFX(ctx, args) {
+  const {actor, action:a, x, y, aimX, groundY, size, span, time} = args;
   const p = ink[actor.id];
   if (!p || !a || !(size > 0) || !(span > 0)) return;
+  // Species with an authored rig draw their own choreography for the move.
+  if (drawRigFX(ctx, args, "front")) return;
   const t = clamp(a.t / a.duration), hit = a.contact;
   const key = techniqueIdentity(a.technique);
   ctx.save();
@@ -942,7 +946,7 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
   if(a.kind==='projectile') {
     // Gather at the body; the flight is rendered only by drawLiveProjectile.
     if(!a.released) {
-      const build=phase(t,0,.30), strength=Math.sin(build*Math.PI*.8);
+      const build=phase(t,0,a.shots?.[0]??.30), strength=Math.sin(build*Math.PI*.8);
       ctx.globalAlpha*=strength;
       if(actor.id==='flarepaw')flame(ctx,.20,-.43,.08+.10*build,0,p,Math.sin(time*18));
       else if(actor.id==='droplet') {
@@ -954,7 +958,7 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
       } else if(actor.id==='sproutodon') {
         for(let i=0;i<4;i++)leaf(ctx,.15+Math.cos(time*4+i*1.57)*.13,-.60+Math.sin(time*4+i*1.57)*.08,.13,time+i,p);
         ellipse(ctx,.20,-.48,.065*build,.085*build,p.light);
-      } else charge(ctx,actor.id,p,Math.min(.37,t/.3*.37),a.move);
+      } else charge(ctx,actor.id,p,Math.min(.37,t/(a.shots?.[0]??.3)*.37),a.move);
     }
     ctx.restore();return;
   }
@@ -1012,7 +1016,8 @@ export function drawLiveActionFX(ctx, {actor, action:a, x, y, aimX, groundY, siz
 // Only collision-earned impacts get a flash; no effect can invent a hit.
 export function drawLiveImpact(ctx, hit, x, y, span) {
   const p=ink[hit.id];if(!p)return;
-  const u=clamp(1-hit.life/.2),r=span*(.02+.07*burst(u));
+  if(drawRigImpact(ctx,hit,x,y,span))return;
+  const u=clamp(1-hit.life/(hit.duration||.2)),r=span*(.02+.07*burst(u));
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-u;
   if(hit.id==='droplet'){
     for(let i=0;i<8;i++){const angle=i*TAU/8; bubble(ctx,Math.cos(angle)*r,Math.sin(angle)*r,r*(i%2?.17:.25),p);}

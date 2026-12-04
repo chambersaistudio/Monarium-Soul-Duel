@@ -10,10 +10,11 @@ import { monari } from "./data.js";
 import { creature, personStill, tone, signatureSound } from "./media.js";
 import { drawLiveActionFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
+import { poseFrame } from "./release-sync.js";
+import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
-const actFrame = (a, t) => a.phase === "approach" ? 1 : Math.min(7, Math.floor(t * 8));
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record) {
@@ -203,6 +204,8 @@ export class Duel {
       if (!blocked) shiftSync(target, critical ? -9 : move === "heavy" || move === "signature" ? -5 : -2);
     }
     action.landed = true;
+    // A clean (unguarded) contact is what lets a grab keep hold of its target.
+    if (!blocked && !guardBreak) action.clean = true;
     if(target.practice?.infiniteHP)value=0;
     target.hp = Math.max(0, target.hp - value);
     if(!blocked&&value>0){for(const text of (this.practice?.noConditions?[]:applyMoveEffect(actor,target,action)))this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
@@ -213,7 +216,9 @@ export class Duel {
     const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : "ARMORED") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : critical ? "CRITICAL" : "";
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + value, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
-    this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, life: .2 });
+    const impactLife = rigImpactLife(actor.id, action);
+    this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color,
+      life: impactLife, duration: impactLife, kind: action.kind, n: action.contactIndex, dir: action.dir, blocked });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
     // First clean contact interrupts startup. Armor protects only its declared
@@ -221,6 +226,10 @@ export class Duel {
     if (!blocked && !guardBreak && interruptible) {
       this.interrupt(target, action.profile?.impact >= 2 ? .36 : .22);
       this.pop.push({ x: pos.x, text: "INTERRUPTED", life: .55, color: "#e4eafa" });
+    }
+    // A grab holds an unarmored target in place until its follow-up lands.
+    if (action.technique?.hold && action.clean && !armored && !action.holding && target.hp > 0) {
+      action.holding = true; this.interrupt(target, action.technique.hold);
     }
     tone(blocked ? 270 : 150, blocked ? 170 : 48, .15, "triangle", .08);
     return true;
@@ -446,17 +455,31 @@ export class Duel {
         drawCel(ctx, img, BONDER_FRAME, w * px, behind, coachH);
       }
     }
+    const visualSize = actor => size * battleVisualScale(actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : actor.id);
+    const fxArgs = (actor, enemy) => {
+      const pos = combatPose(actor), aim = combatPose(enemy);
+      return { actor, action: actor.act, x: screenX(pos.x), y: horizon - pos.y * span, aimX: screenX(actor.act.aimX),
+        targetX: screenX(aim.x), targetY: horizon - aim.y * span, targetSize: visualSize(enemy),
+        groundY: horizon, size: visualSize(actor), span, time: this.clock };
+    };
+    // Authored rigs may draw behind both fighters (limbs that wrap, ground shadow).
+    for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
+      if (actor.act) drawRigFX(ctx, fxArgs(actor, enemy), "back");
+    }
     for (const [actor, enemy, dir] of [
       [this.p, this.e, 1],
       [this.e, this.p, -1],
     ]) {
       const pos = combatPose(actor);
-      const x = screenX(pos.x), y = horizon - pos.y * span;
+      let x = screenX(pos.x), y = horizon - pos.y * span, tilt = 0;
+      // Presentation-only: a held target is lifted by the opponent's grab.
+      const grip = enemy.act ? rigHeld(enemy) : null;
+      if (grip) { const unit = visualSize(enemy); x += dir * grip.x * unit; y -= grip.y * unit; tilt = (grip.tilt || 0) * dir; }
       let clip = "idle", f = Math.floor(this.clock * 6) % 8;
       const a = actor.act, t = a ? clamp(a.t / a.duration, 0, 1) : 0;
       if (a) {
         clip = a.move === "step" ? "guard" : a.move;
-        f = actFrame(a, t);
+        f = poseFrame(actor.id, a, t);
         if (!a.animationClip && actor.id === "flarepaw" && a.kind === "melee" && a.phase !== "approach" && a.contacts.length > 1) {
           clip = "strike"; f = palmFrame(t, a.contacts);
         }
@@ -488,7 +511,19 @@ export class Duel {
         if (armorActive(a)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
         // Wide sword/tentacle silhouettes are packed smaller with a matching
         // authored scale. The shared foot anchor keeps body size/grounding stable.
-        drawCel(ctx, img, MONARI_FRAME, x, y, actorSize*(actionImage?(a?.technique?.artScale??1):1), dir);
+        const celHeight = actorSize*(actionImage?(a?.technique?.artScale??1):1);
+        const ghosts = a ? rigAfterimage(actor) : 0;
+        if (ghosts > 0) {
+          const alpha = ctx.globalAlpha;
+          const ghost = rigGhost(actor, img);
+          for (let n = 2; n >= 1; n--) {
+            ctx.globalAlpha = alpha * ghosts * .42 / n;
+            drawCel(ctx, ghost, MONARI_FRAME, x - dir * actorSize * .2 * n, y, celHeight, dir);
+          }
+          ctx.globalAlpha = alpha;
+        }
+        if (tilt) { ctx.translate(x, y - actorSize * .28); ctx.rotate(tilt); ctx.translate(-x, -(y - actorSize * .28)); }
+        drawCel(ctx, img, MONARI_FRAME, x, y, celHeight, dir);
         ctx.restore();
       }
       if (this.charging && actor === this.p) {
@@ -506,11 +541,8 @@ export class Duel {
       }
     }
     // Detailed motifs decorate actual reach, aimed regions and live projectiles.
-    for (const actor of [this.p, this.e]) {
-      if (!actor.act) continue;
-      const pos = combatPose(actor);
-      drawLiveActionFX(ctx, {actor, action:actor.act, x:screenX(pos.x), y:horizon-pos.y*span,
-        aimX:screenX(actor.act.aimX), groundY:horizon, size:size*battleVisualScale(actor.id==='uvee'&&actor.formTime>0?'uvee-astral':actor.id), span, time:this.clock});
+    for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
+      if (actor.act) drawLiveActionFX(ctx, fxArgs(actor, enemy));
     }
     for (const shot of this.projectiles) {
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;

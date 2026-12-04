@@ -30,7 +30,8 @@ test('six tentacles are available before swords and use their own midrange physi
  const s=createCampaign();selectStarter(s,'droplet');joinPartner(s,'umbrelette',1);
  assert.equal(equipTechnique(s,'umbrelette',0,'umbrelet-six-tentacles'),'');
  const t=moveLibrary('umbrelette').find(t=>t.id==='umbrelet-six-tentacles');
- assert.equal(t.level,1);assert.equal(t.animationClip,'move-tentacles');assert.equal(t.category,'Physical');
+ // The limbs are rig-drawn over claw poses; the video cels stay registered below.
+ assert.equal(t.level,1);assert.equal(t.animationClip,'move-lash');assert.equal(t.category,'Physical');
  assert.ok(t.profile.reach>.23);assert.equal(t.profile.armor,0);
  assert.ok(clipsFor('umbrelette').includes('move-tentacles'));
  assert.ok(!clipsFor('miko').includes('move-tentacles'));assert.ok(!clipsFor('droplet').includes('move-sword'));

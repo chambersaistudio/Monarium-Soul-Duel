@@ -59,7 +59,7 @@ export const SHARED_MOVES: SharedMove[] = [
   move('canopy-burst', 'Canopy Burst', 'Flora', 'Special', 18, 34, 36, elemental('Flora', [['Leaves', 'Seeds']]), 'Spiral leaves and seeds converge into one burst.', .88),
   // Level 17 is adjustable First Rift balance, not an evolution threshold.
   move('lumen-edge', 'Light Sword', 'Light', 'Physical', 17, 32, 32, elemental('Light', [['Hands'], ['Precision']]), 'Savage creature cleaves with a Light Aura sword formed from a closed fist; no metal, hilt or formal swordsmanship.'),
-  move('dark-blade', 'Dark Sword', 'Dark', 'Physical', 17, 32, 32, {exclusiveTo:['umbrelette'],requires:[['Hands']]}, 'Heavy creature cleaves with a black Aura blade edged in violet, formed directly from a closed fist.'),
+  move('dark-blade', 'Dark Blade', 'Dark', 'Physical', 17, 32, 32, {exclusiveTo:['umbrelette'],requires:[['Hands']]}, 'Heavy creature cleaves with a black Aura blade edged in violet, formed directly from a closed fist.'),
   move('brightline-slash', 'Brightline Slash', 'Light', 'Physical', 20, 34, 36, elemental('Light', [['Hands'], ['Agile']]), 'A grounded slash with a held sword made entirely from Light Aura leaves a thin light trail; no metal, hilt or physical handle.', .88),
   move('gloom-pulse', 'Gloom Pulse', 'Dark', 'Special', 5, 22, 22, elemental('Dark'), 'Release a compact dark Aura ring.'),
   move('gale-shear', 'Gale Shear', 'Wind', 'Special', 8, 24, 24, elemental('Wind'), 'A crescent of compressed air cuts across the arena.'),

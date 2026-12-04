@@ -3,6 +3,7 @@ import sharp from 'sharp';
 
 // Apply reviewed individual cels after procedural legacy/technique generation.
 // Sources and move assignments are explicit, so rebuilds cannot erase the work.
+// `cels` names a cleaned copy of a take; the approved masters stay under `source`.
 async function umbreletNeutral(height) {
   const figure=await sharp('tools/hd-art/umbrelet/base.png').trim({threshold:3}).resize({height:Math.round(height)}).png().toBuffer();
   const size=await sharp(figure).metadata();
@@ -24,7 +25,7 @@ export async function applyMagiArt() {
           const selected=action.frameOrderByTarget?.[target]?.[i];
           const source=selected===0
             ? await umbreletNeutral(take.height)
-            : await readFile(root+'/cels/'+take.source+'/'+clip+'/'+(selected?String(selected).padStart(2,'0'):n)+'.png');
+            : await readFile(root+'/cels/'+(take.cels??take.source)+'/'+clip+'/'+(selected?String(selected).padStart(2,'0'):n)+'.png');
           await writeFile(dest+'/'+n+'.webp',await sharp(source).webp({quality:94,alphaQuality:100}).toBuffer());
         }
       }
