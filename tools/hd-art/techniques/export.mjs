@@ -4,13 +4,14 @@ sharp.concurrency(1);
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
 import {monari,ids} from '../../../v2/data.js';
 import {LIBRARY_MOTIONS} from '../../../v2/technique-motion.js';
+import {TECHNIQUE_RECIPES,baseClip} from '../../../v2/technique-recipes.js';
 const keysRoot='tools/hd-art/techniques/keys';
 let prepared;
 const frame=(clip,n)=>({clip,n});
-const baseClip=motion=>({ward:'guard',field:'cast',ram:'heavy',rush:'heavy',kick:'heavy',breath:'cast',bolt:'cast',twins:'cast',wave:'cast',feather:'cast',palm:'strike',claws:'strike',combo:'strike',peck:'strike',paw:'strike'})[motion]||'strike';
-const recipes={rush:[1,2,3,4,5,6,7,8],bolt:[1,2,3,4,5,6,7,8],twins:[1,3,5,3,5,6,7,8],wave:[1,2,3,4,6,5,7,8],claws:[1,2,4,5,3,6,7,8],palm:[1,2,3,5,4,6,7,8],ram:[1,2,3,4,5,6,7,8],feather:[1,3,2,4,5,6,7,8],breath:[1,2,3,4,5,5,6,8],field:[1,2,3,4,4,5,6,8],ward:[1,2,3,4,5,6,7,8],combo:[1,3,4,3,5,6,5,8],kick:[1,2,3,4,5,6,7,8]};
+
+const recipes=TECHNIQUE_RECIPES;
 export const produceTechniqueArt=()=>prepared??=(async()=>{
- const digest=createHash('sha256');for(const path of ['tools/hd-art/techniques/export.mjs','v2/move-library.js','v2/data.js','v2/expansion-data.js','v2/survey-species.js','v2/uvee-data.js'])digest.update(await readFile(path));
+ const digest=createHash('sha256');for(const path of ['tools/hd-art/techniques/export.mjs','v2/technique-recipes.js','v2/move-library.js','v2/data.js','v2/expansion-data.js','v2/survey-species.js','v2/uvee-data.js'])digest.update(await readFile(path));
  for(const name of ['flarepaw-palm','duskhare-cross','duskhare-rise','duskhare-gather','miko-kick','uvee-orb','lavyke-rush','lavyke-bound'])digest.update(await readFile(keysRoot+'/'+name+'.webp'));
  // Changing a source action must invalidate the generated technique cels.
  for(const clip of ['strike','heavy','cast','guard'])for(let n=1;n<=8;n++)

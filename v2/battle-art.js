@@ -946,7 +946,7 @@ export function drawLiveActionFX(ctx, args) {
   if(a.kind==='projectile') {
     // Gather at the body; the flight is rendered only by drawLiveProjectile.
     if(!a.released) {
-      const build=phase(t,0,.30), strength=Math.sin(build*Math.PI*.8);
+      const build=phase(t,0,a.shots?.[0]??.30), strength=Math.sin(build*Math.PI*.8);
       ctx.globalAlpha*=strength;
       if(actor.id==='flarepaw')flame(ctx,.20,-.43,.08+.10*build,0,p,Math.sin(time*18));
       else if(actor.id==='droplet') {
@@ -958,7 +958,7 @@ export function drawLiveActionFX(ctx, args) {
       } else if(actor.id==='sproutodon') {
         for(let i=0;i<4;i++)leaf(ctx,.15+Math.cos(time*4+i*1.57)*.13,-.60+Math.sin(time*4+i*1.57)*.08,.13,time+i,p);
         ellipse(ctx,.20,-.48,.065*build,.085*build,p.light);
-      } else charge(ctx,actor.id,p,Math.min(.37,t/.3*.37),a.move);
+      } else charge(ctx,actor.id,p,Math.min(.37,t/(a.shots?.[0]??.3)*.37),a.move);
     }
     ctx.restore();return;
   }

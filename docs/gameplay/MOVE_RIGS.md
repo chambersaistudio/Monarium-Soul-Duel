@@ -62,3 +62,11 @@ The tentacle patches came from that key. The tentacles are near-black with small
 `tools/hd-art/umbrelet-clean/clean.py` writes cleaned copies of the approved claw, tentacle and sword takes beside the masters (`<take>-clean`, selected through `cels` in `selection.json`). It removes the pale key fringe, closes small pinholes, matches the body tone to the idle art and relaxes the hard black edge. The approved masters are unchanged. The runtime `strike` and `signature` cels, derived from the claw take, were normalised in place once.
 
 Known limit: the action cels are 160 px video extractions shown at 1.75×, while idle is drawn from the 300 px sprite. Tone and edges now match, but the action poses stay softer until they are regenerated at a higher resolution.
+
+## Blast release timing
+
+A projectile leaves at its shot time (30% into most casts), but several cast clips show the launch pose later, so the orb flew while the body was still charging it. `v2/release-sync.js` retimes the pose and leaves the shot alone: the cels before the launch pose play during the wind-up, the launch pose lands on the release, and the action returns to rest only at the end. Shot times, durations and damage are unchanged.
+
+Launch cels were read from the art: Umbrelet 5, Miko 6, Droplet 4, Sproutodon 4, Voltkit 3, Pangnor 4, Pufflet 4, plus Duskhare's Shadow Pulse (6) and the Sproutodon and Duskhare reviewed variants (3). Species whose cast pose starts on cel 2 already matched. Flarepaw keeps its own palm-hold rule. Add a species to `CAST_LAUNCH` when its cast clip is redrawn.
+
+Miko's cast cel 7 was drawn 100 px left of the shared foot anchor, so Miko jumped backward on release. The cel is re-anchored; the drawing is unchanged.

@@ -10,11 +10,11 @@ import { monari } from "./data.js";
 import { creature, personStill, tone, signatureSound } from "./media.js";
 import { drawLiveActionFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
+import { poseFrame } from "./release-sync.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
-const actFrame = (a, t) => a.phase === "approach" ? 1 : Math.min(7, Math.floor(t * 8));
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record) {
@@ -479,7 +479,7 @@ export class Duel {
       const a = actor.act, t = a ? clamp(a.t / a.duration, 0, 1) : 0;
       if (a) {
         clip = a.move === "step" ? "guard" : a.move;
-        f = actFrame(a, t);
+        f = poseFrame(actor.id, a, t);
         if (!a.animationClip && actor.id === "flarepaw" && a.kind === "melee" && a.phase !== "approach" && a.contacts.length > 1) {
           clip = "strike"; f = palmFrame(t, a.contacts);
         }
