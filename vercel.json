@@ -28,6 +28,14 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/admin/moves",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/moves/",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/admin/monari-intake",
       "destination": "/classic.html"
     },

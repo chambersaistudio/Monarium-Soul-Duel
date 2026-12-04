@@ -19,7 +19,8 @@ test('approved swords unlock at 17, survive save normalization and cannot be gra
   assert.deepEqual(normalizeLoadout(id,s.loadouts[id],17),s.loadouts[id]);
   const d=new Duel(id,'droplet','practice',{hint(){},finish(){}},[],{partners:s.partners,loadouts:s.loadouts,random:()=>.99});
   d.ai=Infinity;const hp=d.e.hp;assert.ok(d.move('tech0'));
-  assert.equal(d.p.act.animationClip,'move-sword');assert.equal(d.p.act.duration,1.05);
+  // Umbrelet's blade uses its own rig-driven action; Miko keeps the approved sword cels.
+  assert.equal(d.p.act.animationClip,id==='umbrelette'?'move-blade':'move-sword');assert.equal(d.p.act.duration,id==='umbrelette'?1.15:1.05);
   assert.equal(d.p.act.contacts.length,2);assert.equal(d.p.act.kind,'melee');
   for(let n=0;n<360;n++)d.update(1/120);
   assert.ok(d.e.hp<hp,'approved sword reaches its opponent');

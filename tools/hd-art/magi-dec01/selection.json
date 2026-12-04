@@ -192,7 +192,9 @@
           58
         ],
         "targets": [
-          "move-claw-combo"
+          "move-claw-combo",
+          "move-grasp",
+          "move-blade"
         ],
         "grounded": true,
         "remove_travel": true,
@@ -204,6 +206,26 @@
             4,
             5,
             6,
+            7,
+            0
+          ],
+          "move-grasp": [
+            0,
+            2,
+            2,
+            3,
+            3,
+            5,
+            5,
+            0
+          ],
+          "move-blade": [
+            8,
+            4,
+            2,
+            3,
+            4,
+            7,
             7,
             0
           ]
