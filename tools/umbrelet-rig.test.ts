@@ -28,12 +28,15 @@ test('a guard beats Umbral Grasp: no hold, no lift and no slow',async()=>{
  for(let n=0;n<240&&d.p.act===act;n++){if(act.t/act.duration>.36&&!d.e.act)d.attack(d.e,'guard');d.update(1/120);lifted||=Boolean(rigHeld(d.p));}
  assert.ok(!act.clean&&!lifted,'a blocked grab never takes hold');assert.ok(!d.e.conditions.slow,'guarding prevents the slow');
 });
-test('Dark Blade keeps the sword balance on its own rig-driven action',async()=>{
- const {moveLibrary}=await import('../v2/loadouts.js');const {BLADE_POSES}=await import('../v2/fx/umbrelet.js');
- const blade=moveLibrary('umbrelette').find((t:any)=>t.id==='dark-blade'),sword=moveLibrary('miko').find((t:any)=>t.id==='lumen-edge');
- assert.equal(blade.name,'Dark Blade');assert.equal(blade.power,sword.power);assert.equal(blade.cooldown,sword.cooldown);assert.equal(blade.level,17);
- assert.equal(sword.animationClip,'move-sword','Miko keeps the approved sword cels');assert.equal(BLADE_POSES.length,8);
- const d=await duel('dark-blade'),hp=d.e.hp;assert.ok(d.move('tech0'));for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<hp);
+test('Dark Blade plays the approved sword take; Six Tentacles and Eclipse Coil play rig-drawn limbs',async()=>{
+ const {moveLibrary}=await import('../v2/loadouts.js');
+ const find=(id:string,key:string)=>moveLibrary(id).find((t:any)=>t.id===key);
+ const blade=find('umbrelette','dark-blade'),sword=find('miko','lumen-edge');
+ assert.equal(blade.name,'Dark Blade');assert.equal(blade.animationClip,'move-sword');assert.equal(blade.power,sword.power);assert.equal(blade.duration,sword.duration);assert.equal(blade.level,17);
+ assert.equal(find('umbrelette','umbrelet-six-tentacles').animationClip,'move-lash');assert.equal(find('umbrelette','umbrelet-coil-guard').animationClip,'move-coil');
+ const {clipsFor}=await import('../v2/frame-policy.js');
+ for(const clip of ['move-lash','move-coil','move-grasp','move-tentacles','move-coil-guard'])assert.ok(clipsFor('umbrelette').includes(clip),clip+' stays registered');
+ const d=await duel('umbrelet-six-tentacles'),hp=d.e.hp;assert.ok(d.move('tech0'));assert.equal(d.p.act.contacts.length,1);for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<hp,'the lash reaches its target');
 });
 test('every Umbrelet action draws finite geometry on both layers, with or without a live target',async()=>{
  const {drawLiveActionFX,drawLiveImpact}=await import('../v2/battle-art.js');const {drawRigFX}=await import('../v2/fx/index.js');const {moveLibrary}=await import('../v2/loadouts.js');

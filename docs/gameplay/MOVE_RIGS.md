@@ -21,15 +21,30 @@ Every effect starts from a body part the species has. Umbrelet has three talons 
 | Move | Body cels | Drawn by the rig |
 | --- | --- | --- |
 | Basic strike, Shade Claw, Rising Crescent, Eclipse Rend | existing | Three-talon trails, alternating direction on basics; talon scars on the target |
-| Savage Claw Combination | approved claw take (1034) | Down rake then up rake, crossing scars |
-| Six Tentacles | approved tentacle take (1034), unchanged | Ground shadow, six separate points of contact |
-| Eclipse Coil | approved coil cels, unchanged | Dark aura behind the coil |
+| Savage Claw Combination | approved claw take (1034), cleaned copy | Down rake then up rake, crossing scars |
+| Six Tentacles | claw poses, reordered as `move-lash` | Six tentacles fan out, draw back and spear the target together |
+| Eclipse Coil | claw poses, reordered as `move-coil` | Six tentacles grow into a cocoon around the body |
 | Umbral Grasp (new, Lv. 9) | claw poses, reordered as `move-grasp` | Six tentacles that cross the arena, wrap, lift and slam |
-| Dark Blade (Lv. 17) | claw poses, reordered as `move-blade` | The blade itself, its swing and both cut trails |
+| Dark Blade (Lv. 17) | approved Seedance sword take (1040), cleaned copy | Nothing; only the cut marks on the target |
+
+Creator decisions, December 4:
+
+- **Tentacles are rig-drawn for now.** The video tentacle cels (`move-tentacles`, `move-coil-guard`) have see-through patches from keying. They stay registered and in the repository but no move plays them.
+- **Dark Blade plays the existing Seedance sword take** as a placeholder until a clip the creator likes exists. A code-drawn blade was tried and withdrawn.
 
 Umbral Grasp is the only new rule: `hold` on a technique keeps an unarmored target in place after a clean first contact, until the follow-up lands. A guard or Aura Step beats it. Power 26 split over two contacts, 28 Aura, 7.5 s cooldown, Slow 2.5 s on a clean grab. These numbers are a first proposal.
 
-Dark Blade keeps the sword's power, cost, cooldown and level. The Seedance sword cels (`move-sword`) stay in the repository and Miko's Light Sword still uses them.
+## Video-to-sprite workflow and the keying problem
+
+The studio workflow for complex actions: animate the right-facing sprite in a video model (Seedance 2) over a chroma background, key the background out, export frames, pick eight cels.
+
+The tentacle patches came from that key. The tentacles are near-black with small bright flecks, and the key treated flecks and dark-green shadow as background. For future takes of dark characters:
+
+- Ask the model for flat, fully opaque limbs with no sparkle, transparency or glow inside the shape; add glow in the rig or in post instead.
+- Key on a narrow green range and keep anything darker than the background, rather than keying by distance from green alone.
+- Check each cel on a bright backdrop before selecting it; holes do not show on dark ones.
+
+`tools/hd-art/umbrelet-clean/clean.py` repairs small holes and fringe on copies, but it cannot rebuild large missing areas.
 
 ## Adding a rig
 
@@ -42,10 +57,8 @@ Dark Blade keeps the sword's power, cost, cooldown and level. The Seedance sword
 
 `/admin/moves` lists every move from the live battle data (`v2/move-pool.js`): basics, charged attacks, native techniques, signatures, the 120-move shared library, Codex catalogue records and Soul Bursts. Filter by element, category, type and learner; each card shows power, Aura, cooldown, unlock level, effect, range, hits and who learns it, and can play the move. It is a viewer and changes no balance.
 
-## December 4 follow-up: creator review
+## Cel clean-up
 
-- **Dark Blade** is now traced from the approved blade sprite: a slim saber with three flame licks on the spine, one barb near the tip and a ringed pommel. Length 0.43 of body size.
-- **Cel clean-up.** `tools/hd-art/umbrelet-clean/clean.py` writes cleaned copies of the approved claw and tentacle takes to `magi-dec01/cels/umbrelet-combat-clean/` (selected through `cels` in `selection.json`). It removes the pale key fringe, closes the see-through pinholes in the tentacles, matches the body tone to the idle art and relaxes the hard black edge. The approved masters are unchanged. The runtime `strike` and `signature` cels, derived from the same take, are normalised in place.
-- **Umbral Grasp** fans three tentacles to each side before it strikes.
+`tools/hd-art/umbrelet-clean/clean.py` writes cleaned copies of the approved claw, tentacle and sword takes beside the masters (`<take>-clean`, selected through `cels` in `selection.json`). It removes the pale key fringe, closes small pinholes, matches the body tone to the idle art and relaxes the hard black edge. The approved masters are unchanged. The runtime `strike` and `signature` cels, derived from the claw take, were normalised in place once.
 
 Known limit: the action cels are 160 px video extractions shown at 1.75×, while idle is drawn from the 300 px sprite. Tone and edges now match, but the action poses stay softer until they are regenerated at a higher resolution.

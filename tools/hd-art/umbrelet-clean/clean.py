@@ -4,21 +4,26 @@ The Director OS takes were keyed from video at 160 px body height. That left
 three visible differences from the idle art: a pale key fringe around the
 silhouette, pinholes inside the tentacles, and a greener body with a harder
 black edge. This script fixes those on copies; the approved masters in
-`magi-dec01/cels/umbrelet-combat/` are never modified.
+`magi-dec01/cels/umbrelet-combat/` and `umbrelet-savage/` are never modified.
 
-    python3 tools/hd-art/umbrelet-clean/clean.py
+    python3 tools/hd-art/umbrelet-clean/clean.py            # cleaned copies of the takes
+    python3 tools/hd-art/umbrelet-clean/clean.py --runtime  # also the derived strike/signature cels, once
 
-Output: tools/hd-art/magi-dec01/cels/umbrelet-combat-clean/<clip>/NN.png,
+Output: tools/hd-art/magi-dec01/cels/<take>-clean/<clip>/NN.png,
 plus the derived runtime cels in v2/assets/hd/umbrelette/{strike,signature}.
 """
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "magi-dec01/cels/umbrelet-combat"
-OUTPUT = ROOT / "magi-dec01/cels/umbrelet-combat-clean"
+CELS = ROOT / "magi-dec01/cels"
+# Each take gets a "<take>-clean" copy. The flag says whether see-through
+# pinholes are repaired: yes for limbs, no for the sword take, whose pale
+# slash smears would be mistaken for key spill.
+TAKES = {"umbrelet-combat": True, "umbrelet-savage": False}
 RUNTIME = ROOT.parents[1] / "v2/assets/hd/umbrelette"
 IDLE = RUNTIME / "idle/01.webp"
 RUNTIME_CLIPS = ("strike", "signature")
@@ -46,7 +51,7 @@ def body_tone(rgb, solid):
     return rgb[mask].mean(axis=0)
 
 
-def clean(path, target_tone):
+def clean(path, target_tone, repair_holes=True):
     data = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32)
     rgb, alpha = data[..., :3].copy(), data[..., 3] / 255
     solid = alpha > .5
@@ -73,6 +78,8 @@ def clean(path, target_tone):
     r, g, b = channels(rgb)
     spill = solid & (g > r * 1.12) & (g > 55) & ~purple(rgb)  # teal key spill left inside
     dark = solid & ~spill & ~purple(rgb) & (luminance(rgb) < 70)
+    if not repair_holes:
+        pin, spill = np.zeros_like(solid), np.zeros_like(solid)
     if dark.any():
         _, nearest = nd.distance_transform_edt(~dark, return_indices=True)
         repair = pin | spill
@@ -98,19 +105,23 @@ def clean(path, target_tone):
 def main():
     idle = np.asarray(Image.open(IDLE).convert("RGBA")).astype(np.float32)
     target = body_tone(idle[..., :3], idle[..., 3] > 127)
-    for clip in sorted(p for p in SOURCE.iterdir() if p.is_dir()):
-        (OUTPUT / clip.name).mkdir(parents=True, exist_ok=True)
-        for cel in sorted(clip.glob("*.png")):
-            clean(cel, target).save(OUTPUT / clip.name / cel.name)
+    for take, repair in TAKES.items():
+        for clip in sorted(p for p in (CELS / take).iterdir() if p.is_dir()):
+            output = CELS / (take + "-clean") / clip.name
+            output.mkdir(parents=True, exist_ok=True)
+            for cel in sorted(clip.glob("*.png")):
+                clean(cel, target, repair).save(output / cel.name)
+    print("idle body tone", target.round(1), "→", ", ".join(take + "-clean" for take in TAKES))
     # The runtime strike and Soul Burst cels come from the same claw take.
-    # They are derived files, so they are normalised in place (git keeps the
-    # previous versions). Basics and techniques are rebuilt from them.
+    # They are derived files, normalised in place once with `--runtime` (git
+    # keeps the previous versions). Do not repeat it on already cleaned cels.
+    if "--runtime" not in sys.argv:
+        return
     for clip in RUNTIME_CLIPS:
         for cel in sorted((RUNTIME / clip).glob("*.png")):
             image = clean(cel, target)
             image.save(cel)
             image.save(cel.with_suffix(".webp"), "WEBP", quality=94, method=6)
-    print("idle body tone", target.round(1), "→", OUTPUT.relative_to(ROOT.parents[1]))
 
 
 if __name__ == "__main__":

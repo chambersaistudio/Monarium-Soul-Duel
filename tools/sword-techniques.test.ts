@@ -19,8 +19,7 @@ test('approved swords unlock at 17, survive save normalization and cannot be gra
   assert.deepEqual(normalizeLoadout(id,s.loadouts[id],17),s.loadouts[id]);
   const d=new Duel(id,'droplet','practice',{hint(){},finish(){}},[],{partners:s.partners,loadouts:s.loadouts,random:()=>.99});
   d.ai=Infinity;const hp=d.e.hp;assert.ok(d.move('tech0'));
-  // Umbrelet's blade uses its own rig-driven action; Miko keeps the approved sword cels.
-  assert.equal(d.p.act.animationClip,id==='umbrelette'?'move-blade':'move-sword');assert.equal(d.p.act.duration,id==='umbrelette'?1.15:1.05);
+  assert.equal(d.p.act.animationClip,'move-sword');assert.equal(d.p.act.duration,1.05);
   assert.equal(d.p.act.contacts.length,2);assert.equal(d.p.act.kind,'melee');
   for(let n=0;n<360;n++)d.update(1/120);
   assert.ok(d.e.hp<hp,'approved sword reaches its opponent');
@@ -31,7 +30,8 @@ test('six tentacles are available before swords and use their own midrange physi
  const s=createCampaign();selectStarter(s,'droplet');joinPartner(s,'umbrelette',1);
  assert.equal(equipTechnique(s,'umbrelette',0,'umbrelet-six-tentacles'),'');
  const t=moveLibrary('umbrelette').find(t=>t.id==='umbrelet-six-tentacles');
- assert.equal(t.level,1);assert.equal(t.animationClip,'move-tentacles');assert.equal(t.category,'Physical');
+ // The limbs are rig-drawn over claw poses; the video cels stay registered below.
+ assert.equal(t.level,1);assert.equal(t.animationClip,'move-lash');assert.equal(t.category,'Physical');
  assert.ok(t.profile.reach>.23);assert.equal(t.profile.armor,0);
  assert.ok(clipsFor('umbrelette').includes('move-tentacles'));
  assert.ok(!clipsFor('miko').includes('move-tentacles'));assert.ok(!clipsFor('droplet').includes('move-sword'));

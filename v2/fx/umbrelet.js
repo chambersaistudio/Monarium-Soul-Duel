@@ -1,15 +1,16 @@
 // Umbrelet's move choreography.
 //
 // Build: an upright clawed skirmisher — three talons per hand, a barbed tail,
-// six shadow tentacles that unfold from its back, and a manifested dark blade.
+// six shadow tentacles that unfold from its back, and a manifested dark blade
+// (the blade currently plays from approved video cels, not from this file).
 // Every attack here comes from one of those parts. Nothing fires from a body
 // part Umbrelet does not have.
 //
-// Body poses are the approved cels. Claws, tentacles and the blade are drawn
+// Body poses are the approved cels. Claw trails and tentacles are drawn
 // here so they can reach the real target position and move at full frame rate.
 import { techniqueIdentity } from "../technique-identity.js";
 import {
-  TAU, clamp01, mix, phase, smooth, easeOut, easeIn, easeOutBack, pulse, rand,
+  clamp01, mix, phase, smooth, easeOut, easeIn, easeOutBack, pulse,
   lerpPose, limbPath, drawLimb, drawSlash, drawBurst, diamond, ringStroke, softDisc,
 } from "./kit.js";
 
@@ -17,9 +18,6 @@ const INK = Object.freeze({ body: "#100818", rim: "#a855f7", light: "#e2bcff", g
 // One source pixel of a 1.75× action cel, measured from the shared foot anchor.
 const PX = 1.75 / 512;
 const at = (x, y) => [x * PX, y * PX];
-// Front-hand positions on the approved claw poses (source frame → hand).
-const HAND = { 1: at(65, -70), 2: at(80, -75), 3: at(92, -82), 4: at(45, -68), 5: at(85, -80), 6: at(95, -86), 7: at(86, -78), 8: at(65, -70) };
-const RAISED_HAND = at(-75, -100);
 const BACK = at(-20, -76);
 const CHEST = -.27;
 
@@ -28,10 +26,6 @@ export const BLADE = "dark-blade";
 const TENTACLES = "umbrelet-six-tentacles";
 const COIL = "umbrelet-coil-guard";
 const CLAW_COMBO = "umbrelet-claw-combo";
-// Body cel shown in each eighth of the blade action (claw source frames).
-export const BLADE_POSES = Object.freeze([8, 4, 2, 3, 4, 7, 7, 1]);
-
-const celIndex = (a, t) => a.phase === "approach" ? 1 : Math.min(7, Math.floor(t * 8));
 
 function local(args) {
   const { x, y, size, aimX, targetX = aimX, targetY = y, targetSize, action: a } = args;
@@ -137,11 +131,7 @@ function grasp(c, args, layer) {
   const retract = missed ? smooth(phase(u, grab + .04, grab + .3)) : smooth(phase(u, slam + .04, slam + .2));
   const vanish = missed ? easeIn(phase(u, grab + .18, grab + .46)) : easeIn(phase(u, slam + .12, .985));
   if (layer === "back") {
-    const power = pulse(phase(u, 0, .98));
-    c.save(); c.globalAlpha *= power;
-    c.save(); c.scale(1, .2); softDisc(c, -.02, 0, .34 + .1 * coil, "rgba(22,8,40,.9)", .8); c.restore();
-    softDisc(c, BACK[0], BACK[1] - .05, .3 + .05 * Math.sin(time * 9), "rgba(168,85,247,.6)", .28 + .22 * coil);
-    c.restore();
+    shadowPool(c, time, pulse(phase(u, 0, .98)), coil);
   }
   for (let i = 0; i < 6; i++) {
     if ((i % 2 ? "front" : "back") !== layer) continue;
@@ -188,133 +178,60 @@ function grasp(c, args, layer) {
   return true;
 }
 
-// The approved Six Tentacles cels already contain the limbs. Add only the
-// shadow they rise from and the six separate points of contact.
-function tentacleStrike(c, args, layer) {
-  const { action: a, time } = args, u = clamp01(a.t / a.duration), contact = a.contacts[0];
-  const { tx, ratio } = local(args);
-  if (layer === "back") {
-    const power = pulse(phase(u, .06, .94));
-    c.save(); c.globalAlpha *= power;
-    c.save(); c.scale(1, .2); softDisc(c, 0, 0, .42, "rgba(22,8,40,.9)", .8); c.restore();
-    softDisc(c, BACK[0], -.3, .4 + .05 * Math.sin(time * 10), "rgba(139,61,255,.5)", .4);
-    c.restore();
-    return true;
-  }
-  if (a.phase === "startup" || a.phase === "approach") return true;
-  const stab = phase(u, contact - .07, contact + .16);
-  if (stab > 0 && stab < 1) {
-    c.save(); c.globalAlpha *= 1 - phase(stab, .55, 1);
-    for (let i = 0; i < 6; i++) {
-      const y = CHEST + mix(-.2, .17, i / 5) * ratio, reach = easeOut(phase(stab, i * .035, .4 + i * .035));
-      const x = mix(.3, tx - .03, reach);
-      diamond(c, x, mix(CHEST - .12 + i * .04, y, reach), Math.atan2(y - CHEST, tx) * .5, .12, .014, INK.rim);
-      diamond(c, x, mix(CHEST - .12 + i * .04, y, reach), Math.atan2(y - CHEST, tx) * .5, .1, .008, INK.body);
-    }
-    c.restore();
-  }
-  return true;
-}
-
-function coilAura(c, args, layer) {
-  if (layer !== "back") return false;
-  const { action: a, time } = args, u = clamp01(a.t / a.duration), power = pulse(phase(u, .05, .95));
+function shadowPool(c, time, power, strength = 0) {
   c.save(); c.globalAlpha *= power;
-  softDisc(c, 0, -.3, .5, "rgba(18,6,34,.95)", .55);
-  for (let i = 0; i < 3; i++) ringStroke(c, 0, -.3, .36 + i * .03, .4 + i * .03, i === 1 ? INK.light : INK.rim, .012, time * (3 + i) + i * 2, time * (3 + i) + i * 2 + 2.2);
+  c.save(); c.scale(1, .2); softDisc(c, -.02, 0, .36 + .08 * strength, "rgba(22,8,40,.9)", .8); c.restore();
+  softDisc(c, BACK[0], BACK[1] - .05, .3 + .05 * Math.sin(time * 9), "rgba(168,85,247,.6)", .28 + .22 * strength);
   c.restore();
-  return false;
 }
 
-// ── Dark Blade ──────────────────────────────────────────────────────────────
-// A manifested saber: black body, lit edge, barbs along the spine near the
-// grip. The grip follows the hand of whichever body pose is on screen.
-// Outline traced from the approved blade sprite, in blade lengths: x runs
-// from the grip to the tip, negative y is the spine. A slim saber with three
-// flame licks along the spine, one barb near the tip and a smooth belly.
-const SPINE = [
-  [.009, -.041], [.115, -.0485], [.172, -.077], [.197, -.047], [.27, -.038], [.305, -.0545], [.328, -.024],
-  [.427, -.024], [.444, -.0486], [.467, -.024], [.671, -.019], [.676, -.044], [.709, -.0095],
-];
-function bladeShape(c, L) {
-  const at = i => [SPINE[i][0] * L, SPINE[i][1] * L];
-  c.beginPath();
-  c.moveTo(0, .006 * L);
-  c.lineTo(...at(0)); c.lineTo(...at(1));
-  // Each lick rises in a curve to a cusp, then scoops back down to the spine.
-  for (const [base, peak, valley] of [[1, 2, 3], [4, 5, 6], [7, 8, 9]]) {
-    c.lineTo(...at(base));
-    c.quadraticCurveTo((SPINE[peak][0] - .03) * L, (SPINE[peak][1] + .004) * L, ...at(peak));
-    c.quadraticCurveTo((SPINE[peak][0] - .002) * L, (SPINE[valley][1] - .006) * L, ...at(valley));
-  }
-  c.lineTo(...at(10)); c.lineTo(...at(11)); c.lineTo(...at(12));
-  c.quadraticCurveTo(.86 * L, -.012 * L, L, 0);
-  c.quadraticCurveTo(.5 * L, .014 * L, 0, .006 * L);
-  c.closePath();
-}
-function drawBlade(c, grip, angle, length, alpha = 1) {
-  if (length <= .01 || alpha <= 0) return;
-  c.save(); c.translate(grip[0], grip[1]); c.rotate(angle); c.globalAlpha *= alpha;
-  c.lineJoin = "round"; c.lineCap = "round";
-  // Pommel: a short tang behind the fist ending in a lit ring, as on the sprite.
-  c.beginPath(); c.moveTo(0, -.004); c.lineTo(-.15 * length, -.03 * length);
-  c.strokeStyle = INK.rim; c.lineWidth = .012; c.stroke();
-  ringStroke(c, -.175 * length, -.037 * length, .022 * length, .022 * length, INK.light, .006);
-  c.save(); c.globalAlpha *= .24;
-  bladeShape(c, length); c.strokeStyle = INK.glow; c.lineWidth = .04; c.stroke();
-  c.restore();
-  bladeShape(c, length); c.strokeStyle = INK.rim; c.lineWidth = .015; c.stroke();
-  c.fillStyle = INK.body; c.fill();
-  c.strokeStyle = INK.light; c.lineWidth = .0045; c.stroke();
-  c.restore();
-}
-const BLADE_LENGTH = .43;
-// Blade angles keep the tip above the ground line in every pose.
-const CUT_DOWN = [-1.9, .55], CUT_UP = [.6, -1.3];
-function bladeState(a) {
-  const u = clamp01(a.t / a.duration), pose = BLADE_POSES[celIndex(a, u)];
-  const [first, second] = a.contacts;
-  let grip = HAND[pose], angle = .3, length = BLADE_LENGTH;
-  if (a.phase === "approach" || (u >= .125 && u < .25)) angle = 2.85;
-  else if (u < .125) length *= easeOut(phase(u, .015, .11));
-  else if (pose === 2) { grip = RAISED_HAND; angle = -2.25 - .12 * Math.sin(phase(u, .25, .375) * Math.PI); }
-  else if (u < .5) angle = mix(CUT_DOWN[0], CUT_DOWN[1], easeOut(phase(u, first - .03, first + .03)));
-  else if (u < .625) angle = mix(2.95, 3.2, smooth(phase(u, .5, .625)));
-  else if (u < .875) angle = mix(CUT_UP[0], CUT_UP[1], easeOut(phase(u, second - .035, second + .025)));
-  const fade = 1 - smooth(phase(u, .8, .9));
-  return { u, grip, angle, length: length * mix(.4, 1, fade), alpha: fade, first, second };
-}
-function blade(c, args, layer) {
-  const { action: a, time } = args, s = bladeState(a);
-  if (layer === "back") {
-    const power = pulse(phase(s.u, 0, .9));
-    softDisc(c, .02, CHEST, .36 + .04 * Math.sin(time * 11), "rgba(139,61,255,.5)", .3 * power);
-    return true;
-  }
-  if (a.phase !== "approach" && a.phase !== "startup") {
-    const cuts = [
-      { grip: HAND[3], from: CUT_DOWN[0], to: CUT_DOWN[1], q: phase(s.u, s.first - .03, s.first + .17) },
-      { grip: HAND[7], from: CUT_UP[0], to: CUT_UP[1], q: phase(s.u, s.second - .035, s.second + .17) },
-    ];
-    for (const cut of cuts) {
-      c.save(); c.translate(cut.grip[0], cut.grip[1]);
-      drawSlash(c, { radius: BLADE_LENGTH * 1.04, from: cut.from, to: cut.to, width: .12, q: cut.q, ink: INK });
-      drawSlash(c, { radius: BLADE_LENGTH * .72, from: cut.from + .1, to: cut.to - .1, width: .045, q: cut.q - .04, ink: INK, alpha: .8 });
-      c.restore();
-    }
-  }
-  drawBlade(c, s.grip, s.angle, s.length, s.alpha);
-  // Ignition sparks, then a glint at the top of each wind-up.
-  const ignite = phase(s.u, .01, .14);
-  if (ignite > 0 && ignite < 1) drawBurst(c, s.grip[0] + .1, s.grip[1], ignite, INK, { count: 7, reach: .2, seed: 4, aim: .3, spread: 1.6, gravity: -.05, size: .028 });
-  for (const [from, to] of [[.27, .37], [.52, .62]]) {
-    const glint = pulse(phase(s.u, from, to));
-    if (glint <= 0) continue;
-    const tip = [s.grip[0] + Math.cos(s.angle) * s.length, s.grip[1] + Math.sin(s.angle) * s.length];
-    diamond(c, tip[0], tip[1], 0, .09 * glint, .012 * glint, INK.white);
-    diamond(c, tip[0], tip[1], Math.PI / 2, .09 * glint, .012 * glint, INK.white);
+// Six Tentacles: fan out, draw back, then all six spear the target at once.
+function lash(c, args, layer) {
+  const { action: a, time } = args, u = clamp01(a.t / a.duration), contact = a.contacts[0];
+  const { tx, ty, ratio } = local(args), centre = [tx, ty - .27 * ratio];
+  const emerge = Math.min(1, easeOutBack(phase(u, 0, .16)));
+  const coil = smooth(phase(u, .2, contact - .12));
+  const retract = smooth(phase(u, contact + .13, contact + .32));
+  const vanish = easeIn(phase(u, contact + .24, .97));
+  if (layer === "back") shadowPool(c, time, pulse(phase(u, 0, .98)), coil);
+  for (let i = 0; i < 6; i++) {
+    if ((i % 2 ? "front" : "back") !== layer) continue;
+    const point = [centre[0] + (i % 2 ? .02 : -.02) * ratio, centre[1] + mix(-.2, .17, i / 5) * ratio];
+    const strike = easeIn(phase(u, contact - .1 + i * .008, contact - .004)) ** .8;
+    let pose = lerpPose(fanPose(i, time), fanPose(i, time, 1), coil);
+    pose = lerpPose(pose, reachPose(i, point), strike);
+    pose = lerpPose(pose, fanPose(i, time), retract);
+    const planted = strike >= 1 && retract <= 0;
+    const points = limbPath(pose, { grow: emerge * (1 - vanish), amp: planted ? .012 : mix(.024, .012, strike), waves: planted ? 2.6 : 1.6,
+      shift: time * (planted ? 18 : 5) + i * 1.3, anchorTip: strike > .5 && retract < .5 });
+    drawLimb(c, points, mix(.054, .046, i / 5), INK, { seed: i + 11 });
   }
   return true;
+}
+
+// Eclipse Coil: the six tentacles grow straight into a cocoon around the
+// body, three over the horns and three across the legs, and hold there.
+function coilPose(i, time) {
+  const lane = Math.floor(i / 2), sway = .012 * Math.sin(time * 5 + i);
+  if (i % 2) return [BACK, [-.3 - lane * .04, -.66 + lane * .07], [.36 - lane * .03, -.7 + lane * .16], [.17 + sway, -.42 + lane * .15]];
+  return [BACK, [-.34 + lane * .03, -.02 - lane * .02], [.38 - lane * .04, -lane * .1], [.19 + sway, -.1 - lane * .1]];
+}
+function coil(c, args, layer) {
+  const { action: a, time } = args, u = clamp01(a.t / a.duration);
+  const grow = Math.min(1, easeOut(phase(u, 0, .24))) * (1 - easeIn(phase(u, .86, 1)));
+  if (layer === "back") {
+    const power = pulse(phase(u, .03, .97));
+    c.save(); c.globalAlpha *= power;
+    softDisc(c, 0, -.3, .5, "rgba(18,6,34,.95)", .5);
+    for (let i = 0; i < 3; i++) ringStroke(c, 0, -.3, .38 + i * .03, .42 + i * .03, i === 1 ? INK.light : INK.rim, .012, time * (3 + i) + i * 2, time * (3 + i) + i * 2 + 2.2);
+    c.restore();
+    return;
+  }
+  const held = u > .25 && u < .875;
+  for (let i = 0; i < 6; i++) {
+    const points = limbPath(coilPose(i, time), { grow, amp: held ? .008 : .02, waves: 2, shift: time * (held ? 9 : 5) + i });
+    drawLimb(c, points, .062 - Math.floor(i / 2) * .004, INK, { seed: i + 21 });
+  }
 }
 
 // ── Entry points ────────────────────────────────────────────────────────────
@@ -323,13 +240,15 @@ function blade(c, args, layer) {
 export function draw(c, args, layer) {
   const a = args.action, key = techniqueIdentity(a.technique);
   if (a.move === "step" || a.kind === "projectile" || a.kind === "area" || a.kind === "support") return false;
-  if (key === COIL) return coilAura(c, args, layer);
-  if (a.move === "guard") return false;
+  if (a.move === "guard" && key !== COIL) return false;
+  // Dark Blade's approved sword cels already carry the blade and its trails.
+  if (key === BLADE) return true;
   c.save(); c.translate(args.x, args.y); c.scale(args.size * a.dir, args.size);
   let handled = true;
-  if (key === GRASP) grasp(c, args, layer);
-  else if (key === BLADE) blade(c, args, layer);
-  else if (key === TENTACLES) tentacleStrike(c, args, layer);
+  // The stock guard arc is still drawn in front of the cocoon.
+  if (key === COIL) { coil(c, args, layer); handled = false; }
+  else if (key === GRASP) grasp(c, args, layer);
+  else if (key === TENTACLES) lash(c, args, layer);
   else if (a.kind === "melee") { if (layer === "front") claws(c, args); }
   else handled = false;
   c.restore();
