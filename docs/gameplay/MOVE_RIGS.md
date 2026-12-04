@@ -41,3 +41,11 @@ Dark Blade keeps the sword's power, cost, cooldown and level. The Seedance sword
 ## Move pool
 
 `/admin/moves` lists every move from the live battle data (`v2/move-pool.js`): basics, charged attacks, native techniques, signatures, the 120-move shared library, Codex catalogue records and Soul Bursts. Filter by element, category, type and learner; each card shows power, Aura, cooldown, unlock level, effect, range, hits and who learns it, and can play the move. It is a viewer and changes no balance.
+
+## December 4 follow-up: creator review
+
+- **Dark Blade** is now traced from the approved blade sprite: a slim saber with three flame licks on the spine, one barb near the tip and a ringed pommel. Length 0.43 of body size.
+- **Cel clean-up.** `tools/hd-art/umbrelet-clean/clean.py` writes cleaned copies of the approved claw and tentacle takes to `magi-dec01/cels/umbrelet-combat-clean/` (selected through `cels` in `selection.json`). It removes the pale key fringe, closes the see-through pinholes in the tentacles, matches the body tone to the idle art and relaxes the hard black edge. The approved masters are unchanged. The runtime `strike` and `signature` cels, derived from the same take, are normalised in place.
+- **Umbral Grasp** fans three tentacles to each side before it strikes.
+
+Known limit: the action cels are 160 px video extractions shown at 1.75×, while idle is drawn from the 300 px sprite. Tone and edges now match, but the action poses stay softer until they are regenerated at a higher resolution.

@@ -92,11 +92,16 @@ function claws(c, args) {
 // Odd tentacles arc high over the horns and are drawn in front; even ones
 // sweep low behind both fighters. That split is what makes a wrap read as
 // going around the target instead of lying on top of it.
+// The fan opens three to each side of the body. Even tentacles (drawn behind)
+// take the opponent's side so they never cross Umbrelet's face.
+const FAN_ANGLES = [.42, 1.9, .86, 2.34, 1.3, 2.78];
 function fanPose(i, time, tighten = 0) {
-  const angle = mix(1.2, 3.42, i / 5) + .08 * Math.sin(time * 2.3 + i * 1.7) + tighten * .28;
-  const length = mix(.54, .43, i / 5) * (1 - tighten * .2);
+  const side = i % 2 ? 1 : -1;
+  const angle = FAN_ANGLES[i] + .08 * Math.sin(time * 2.3 + i * 1.7) + tighten * .2 * side;
+  const length = (.5 + .04 * Math.cos(FAN_ANGLES[i] * 2)) * (1 - tighten * .2);
   const dir = (a, r) => [BACK[0] + Math.cos(a) * r, BACK[1] - Math.sin(a) * r];
-  return [BACK, dir(angle + .55, length * .42), dir(angle - .3, length * .82), dir(angle, length)];
+  // Each side curls outward: an S-curve that bends away from the spine.
+  return [BACK, dir(angle + .5 * side, length * .42), dir(angle - .3 * side, length * .82), dir(angle, length)];
 }
 function reachPose(i, point) {
   const lane = Math.floor(i / 2);
@@ -203,8 +208,8 @@ function tentacleStrike(c, args, layer) {
     for (let i = 0; i < 6; i++) {
       const y = CHEST + mix(-.2, .17, i / 5) * ratio, reach = easeOut(phase(stab, i * .035, .4 + i * .035));
       const x = mix(.3, tx - .03, reach);
-      diamond(c, x, mix(CHEST - .12 + i * .04, y, reach), Math.atan2(y - CHEST, tx) * .5, .2, .02, INK.rim);
-      diamond(c, x, mix(CHEST - .12 + i * .04, y, reach), Math.atan2(y - CHEST, tx) * .5, .17, .012, INK.body);
+      diamond(c, x, mix(CHEST - .12 + i * .04, y, reach), Math.atan2(y - CHEST, tx) * .5, .12, .014, INK.rim);
+      diamond(c, x, mix(CHEST - .12 + i * .04, y, reach), Math.atan2(y - CHEST, tx) * .5, .1, .008, INK.body);
     }
     c.restore();
   }
@@ -224,31 +229,46 @@ function coilAura(c, args, layer) {
 // ── Dark Blade ──────────────────────────────────────────────────────────────
 // A manifested saber: black body, lit edge, barbs along the spine near the
 // grip. The grip follows the hand of whichever body pose is on screen.
-function bladeShape(c, length) {
-  const L = length;
+// Outline traced from the approved blade sprite, in blade lengths: x runs
+// from the grip to the tip, negative y is the spine. A slim saber with three
+// flame licks along the spine, one barb near the tip and a smooth belly.
+const SPINE = [
+  [.009, -.041], [.115, -.0485], [.172, -.077], [.197, -.047], [.27, -.038], [.305, -.0545], [.328, -.024],
+  [.427, -.024], [.444, -.0486], [.467, -.024], [.671, -.019], [.676, -.044], [.709, -.0095],
+];
+function bladeShape(c, L) {
+  const at = i => [SPINE[i][0] * L, SPINE[i][1] * L];
   c.beginPath();
-  c.moveTo(0, .008);
-  c.lineTo(.03 * L, -.045 * L); c.lineTo(.085 * L, -.075 * L); c.lineTo(.115 * L, -.04 * L);
-  c.lineTo(.19 * L, -.085 * L); c.lineTo(.225 * L, -.045 * L); c.lineTo(.31 * L, -.075 * L); c.lineTo(.35 * L, -.04 * L);
-  c.quadraticCurveTo(.62 * L, -.05 * L, .8 * L, -.012 * L);
-  c.lineTo(.79 * L, -.05 * L); c.lineTo(.87 * L, -.004 * L);
-  c.quadraticCurveTo(.95 * L, .01 * L, L, .03 * L);
-  c.quadraticCurveTo(.6 * L, .055 * L, 0, .03 * L);
+  c.moveTo(0, .006 * L);
+  c.lineTo(...at(0)); c.lineTo(...at(1));
+  // Each lick rises in a curve to a cusp, then scoops back down to the spine.
+  for (const [base, peak, valley] of [[1, 2, 3], [4, 5, 6], [7, 8, 9]]) {
+    c.lineTo(...at(base));
+    c.quadraticCurveTo((SPINE[peak][0] - .03) * L, (SPINE[peak][1] + .004) * L, ...at(peak));
+    c.quadraticCurveTo((SPINE[peak][0] - .002) * L, (SPINE[valley][1] - .006) * L, ...at(valley));
+  }
+  c.lineTo(...at(10)); c.lineTo(...at(11)); c.lineTo(...at(12));
+  c.quadraticCurveTo(.86 * L, -.012 * L, L, 0);
+  c.quadraticCurveTo(.5 * L, .014 * L, 0, .006 * L);
   c.closePath();
 }
 function drawBlade(c, grip, angle, length, alpha = 1) {
   if (length <= .01 || alpha <= 0) return;
-  c.save(); c.translate(grip[0], grip[1]); c.rotate(angle); c.scale(1, 1.5); c.globalAlpha *= alpha;
-  c.lineJoin = "round";
-  bladeShape(c, length); c.strokeStyle = INK.glow; c.lineWidth = .05; c.globalAlpha *= .22; c.stroke();
-  c.globalAlpha /= .22;
-  bladeShape(c, length); c.strokeStyle = INK.rim; c.lineWidth = .02; c.stroke();
+  c.save(); c.translate(grip[0], grip[1]); c.rotate(angle); c.globalAlpha *= alpha;
+  c.lineJoin = "round"; c.lineCap = "round";
+  // Pommel: a short tang behind the fist ending in a lit ring, as on the sprite.
+  c.beginPath(); c.moveTo(0, -.004); c.lineTo(-.15 * length, -.03 * length);
+  c.strokeStyle = INK.rim; c.lineWidth = .012; c.stroke();
+  ringStroke(c, -.175 * length, -.037 * length, .022 * length, .022 * length, INK.light, .006);
+  c.save(); c.globalAlpha *= .24;
+  bladeShape(c, length); c.strokeStyle = INK.glow; c.lineWidth = .04; c.stroke();
+  c.restore();
+  bladeShape(c, length); c.strokeStyle = INK.rim; c.lineWidth = .015; c.stroke();
   c.fillStyle = INK.body; c.fill();
-  c.beginPath(); c.moveTo(.04 * length, .028 * length); c.quadraticCurveTo(.6 * length, .05 * length, .99 * length, .03 * length);
-  c.strokeStyle = INK.light; c.lineWidth = .006; c.stroke();
+  c.strokeStyle = INK.light; c.lineWidth = .0045; c.stroke();
   c.restore();
 }
-const BLADE_LENGTH = .5;
+const BLADE_LENGTH = .43;
 // Blade angles keep the tip above the ground line in every pose.
 const CUT_DOWN = [-1.9, .55], CUT_UP = [.6, -1.3];
 function bladeState(a) {
@@ -278,8 +298,8 @@ function blade(c, args, layer) {
     ];
     for (const cut of cuts) {
       c.save(); c.translate(cut.grip[0], cut.grip[1]);
-      drawSlash(c, { radius: BLADE_LENGTH * 1.04, from: cut.from, to: cut.to, width: .17, q: cut.q, ink: INK });
-      drawSlash(c, { radius: BLADE_LENGTH * .7, from: cut.from + .1, to: cut.to - .1, width: .06, q: cut.q - .04, ink: INK, alpha: .8 });
+      drawSlash(c, { radius: BLADE_LENGTH * 1.04, from: cut.from, to: cut.to, width: .12, q: cut.q, ink: INK });
+      drawSlash(c, { radius: BLADE_LENGTH * .72, from: cut.from + .1, to: cut.to - .1, width: .045, q: cut.q - .04, ink: INK, alpha: .8 });
       c.restore();
     }
   }
@@ -351,7 +371,7 @@ export function impact(c, hit, x, y, span) {
       const angle = mix(-.9, .9, i / 5), px = Math.cos(angle + Math.PI) * .05 * (1 - grow), py = (i - 2.5) * .022;
       diamond(c, px, py, angle * .4, .05 * grow, .008, i % 2 ? INK.light : INK.rim);
     }
-    ringStroke(c, 0, 0, .05 + .07 * grow, .05 + .07 * grow, INK.rim, .008 * (1 - u));
+    ringStroke(c, 0, 0, .025 + .04 * grow, .025 + .04 * grow, INK.rim, .006 * (1 - u));
   } else if (hit.technique === GRASP) {
     ringStroke(c, 0, 0, .02 + .035 * grow, .02 + .035 * grow, INK.light, .006 * (1 - u));
     drawBurst(c, 0, 0, u, INK, { count: 8, reach: .09, seed: hit.n + 5, size: .014 });
