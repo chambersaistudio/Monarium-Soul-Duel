@@ -51,5 +51,5 @@ A pose may carry a motion and an effect: `a5.lunge.kick`. `s6.hop>s7.slam.blade`
 1. Draw two sheets of eight poses (four across, two down) on transparency, using the Monari's idle cel as the reference. The current set was made with Nano Banana 3 in ElevenLabs, 16:9, 2K, transparent background. Describe the anatomy first, then the eight poses.
 2. Save them as `<masters>/a/<id>.png` and `<masters>/b/<id>.png`.
 3. Run `python3 tools/hd-art/battle-poses/cut.py <masters> <id>`. It separates the figures by shape, matches the idle size and sets the feet on the shared ground line.
-4. Sproutodon's faces: `tools/hd-art/battle-poses/faces.py` replaces all his angry poses with friendly redraws. Only the ground smash (`c1`–`c5`) keeps the mean face, by creator direction.
+4. Sproutodon's faces: `tools/hd-art/battle-poses/faces.py` replaces all his angry poses with friendly redraws. Only the ground smash (`c1`–`c5`) keeps the mean face, by creator direction. His guard `b7` is the original crossed-arms block (`guard/04`), also by creator direction.
 5. The build copies `tools/hd-art/battle-poses/keys` into the game. Pose `b1` is the ready stance, `a8` the hurt pose and `b8` the victory pose.
