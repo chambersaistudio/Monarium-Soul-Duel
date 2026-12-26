@@ -45,7 +45,7 @@ export function buildMovePool() {
     addLearner(pool, "charged:" + id, () => entry("charged:" + id, charged, { source: "Charged", owner: id }), who(1), id, null, "heavy");
     const burst = { name: m.moves[3], element, power: BASIC_POWER.signature, cost: 0, cooldown: 0, level: 1, clip: "signature",
       summary: "Soul Burst. Available when the Sync meter reaches 100, then the meter resets." };
-    addLearner(pool, "burst:" + id, () => entry("burst:" + id, burst, { source: "Soul Burst", category: "Special", owner: id }), who(1), id, null, "signature");
+    addLearner(pool, "burst:" + id, () => entry("burst:" + id, burst, { source: "Soul Burst", category: m.burstCategory, owner: id }), who(1), id, null, "signature");
     const natives = new Set(m.techniques.map(t => t.id)), equipped = new Set(defaultLoadout(id));
     for (const move of moveLibrary(id)) {
       const source = move.shared ? "Shared library" : natives.has(move.id) ? "Native" : move.compatibility ? "Codex catalog" : "Signature";

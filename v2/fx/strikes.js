@@ -1,0 +1,137 @@
+// Contact effects for the choreographed Monari. Each hit is drawn as the thing
+// that made it — a fist, a tail, a pair of jaws — on that hit's own timing.
+// Units follow kit.js: feet at the origin, +x forward, 1 = on-screen size.
+import { TAU, clamp01, mix, phase, smooth, easeOut, pulse, rand, drawSlash, drawBurst, diamond, ringStroke, softDisc } from "./kit.js";
+import { hitCues } from "../choreo.js";
+
+const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
+// How long each effect stays, in seconds, around its contact.
+const LIFE = { jab: .22, sweep: .34, default: .30 };
+
+function speedLines(c, x, y, q, ink, { count = 4, length = .3, spread = .16, seed = 1 } = {}) {
+  c.save(); c.globalAlpha *= pulse(q);
+  for (let i = 0; i < count; i++) {
+    const lane = y + ((i + .5) / count - .5) * spread * 2, reach = length * mix(.6, 1, rand(i, seed));
+    diamond(c, x - reach * (1 - easeOut(q)) , lane, 0, reach * .5, .010 + .008 * rand(i, seed + 3), i % 2 ? ink.white : ink.body);
+  }
+  c.restore();
+}
+function starburst(c, x, y, q, ink, size = .17) {
+  if (q <= 0 || q >= 1) return;
+  const r = size * easeOut(phase(q, 0, .3)), fade = 1 - smooth(phase(q, .35, 1));
+  c.save(); c.globalAlpha *= fade; c.translate(x, y);
+  c.beginPath();
+  for (let i = 0; i < 16; i++) { const long = i % 2 ? .42 : i % 4 ? .8 : 1.12, a = i * TAU / 16 + .2; c.lineTo(Math.cos(a) * r * long, Math.sin(a) * r * long); }
+  c.closePath(); c.fillStyle = ink.rim; c.fill();
+  c.scale(.62, .62); c.beginPath();
+  for (let i = 0; i < 16; i++) { const long = i % 2 ? .42 : i % 4 ? .8 : 1.12, a = i * TAU / 16 + .2; c.lineTo(Math.cos(a) * r * long, Math.sin(a) * r * long); }
+  c.closePath(); c.fillStyle = ink.white; c.fill();
+  c.restore();
+}
+function ground(c, x, q, ink, size = .42) {
+  if (q <= 0 || q >= 1) return;
+  const r = size * easeOut(q);
+  c.save(); c.globalAlpha *= 1 - q;
+  ringStroke(c, x, -.015, r, r * .17, ink.body, .030 * (1 - q) + .006);
+  ringStroke(c, x, -.015, r * .66, r * .11, ink.white, .016 * (1 - q) + .004);
+  c.restore();
+  drawBurst(c, x, -.03, q, ink, { count: 12, reach: size * .8, seed: 7, spread: 2.6, aim: -Math.PI / 2, gravity: .20, size: .040 });
+}
+function swing(c, x, y, tilt, q, ink, { radius = .30, from = -2, to = .9, width = .10, squash = 1 } = {}) {
+  c.save(); c.translate(x, y); c.rotate(tilt); c.scale(1, squash);
+  drawSlash(c, { radius, from, to, width: width * .78, q, ink, alpha: .9 }); c.restore();
+}
+
+const DRAW = {
+  punch(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .26, spread: .06, seed: n }); starburst(c, x + .05, y, phase(q, .28, 1), ink, .13); },
+  fist(c, q, ink, { x }) { swing(c, x - .20, -.40, .5, q, ink, { radius: .32, from: -2, to: .7, width: .13 }); starburst(c, x, -.16, phase(q, .28, 1), ink, .20); ground(c, x, phase(q, .30, 1), ink, .34); },
+  kick(c, q, ink, { x, y, n, low }) {
+    if (low) { swing(c, x - .30, -.06, 0, q, ink, { radius: .44, from: -2.7, to: .5, width: .13, squash: .30 }); starburst(c, x + .02, -.10, phase(q, .25, 1), ink, .12); return; }
+    swing(c, x - .22, y + .04, n % 2 ? .35 : -.10, q, ink, { radius: .30, from: -1.5, to: .9, width: .10 }); starburst(c, x + .04, y, phase(q, .3, 1), ink, .12); },
+  claw(c, q, ink, { x, y, n }) {
+    const side = n % 2 ? -1 : 1;
+    for (let i = -1; i <= 1; i++) swing(c, x - .20 + i * .012, y + i * .075, side * .35, q, ink, { radius: .30, from: -1.25 * side, to: 1.15 * side, width: .050, squash: .92 });
+  },
+  paw(c, q, ink, { x, y }) { swing(c, x - .18, y, 0, q, ink, { radius: .26, from: -1.2, to: 1, width: .075 }); starburst(c, x + .03, y + .03, phase(q, .3, 1), ink, .10); },
+  tail(c, q, ink, { x, y }) { swing(c, x - .30, y + .12, -.16, q, ink, { radius: .46, from: -2.5, to: .7, width: .14, squash: .52 }); starburst(c, x + .08, y + .08, phase(q, .3, 1), ink, .13); },
+  wing(c, q, ink, { x, y, n }) { for (let i = 0; i < 2; i++) swing(c, x - .26, y + i * .10 - .05, n % 2 ? .5 : -.35, clamp01(q - i * .05), ink, { radius: .42 - i * .05, from: -1.7, to: 1, width: .10 - i * .03, squash: .8 }); },
+  horn(c, q, ink, { x, y }) { swing(c, x - .16, y - .02, -.5, q, ink, { radius: .32, from: 1.5, to: -.9, width: .09 }); starburst(c, x + .05, y - .10, phase(q, .28, 1), ink, .15); },
+  beak(c, q, ink, { x, y }) { for (let i = -1; i <= 1; i++) { c.save(); c.globalAlpha *= pulse(q); diamond(c, x - .16 * (1 - easeOut(q)), y + i * .05 * (1 - q), i * -.16, .20, .020, i ? ink.body : ink.white); c.restore(); } starburst(c, x + .08, y, phase(q, .3, 1), ink, .11); },
+  bite(c, q, ink, { x, y }) {
+    const shut = easeOut(phase(q, 0, .32)), fade = 1 - smooth(phase(q, .5, 1));
+    c.save(); c.globalAlpha *= fade;
+    for (const jaw of [-1, 1]) {
+      const gap = jaw * mix(.24, .045, shut);
+      for (let i = 0; i < 4; i++) diamond(c, x - .10 + i * .065, y + gap, jaw * -Math.PI / 2, .075 - Math.abs(i - 1.5) * .010, .020, i % 2 ? ink.body : ink.white);
+      c.beginPath(); c.moveTo(x - .15, y + gap * 1.05); c.quadraticCurveTo(x, y + gap + jaw * .075, x + .15, y + gap * 1.05); c.strokeStyle = ink.rim; c.lineWidth = .020; c.stroke();
+    }
+    c.restore(); starburst(c, x, y, phase(q, .32, 1), ink, .12);
+  },
+  leaf(c, q, ink, { x, y, tools, p }) { swing(c, x - .22, y, .2, q, ink, { radius: .32, from: -1.8, to: .9, width: .09 }); c.save(); c.globalAlpha *= pulse(q); for (let i = 0; i < 4; i++) tools.leaf(c, x + (i - 1.5) * .07, y + .08 * Math.sin(i * 2 + q * 5), .15, q * 4 + i, p); c.restore(); },
+  stomp(c, q, ink, { x }) { ground(c, x - .10, phase(q, .16, 1), ink, .50); starburst(c, x, -.10, phase(q, .2, .8), ink, .12); },
+  body(c, q, ink, { x, y }) {
+    speedLines(c, x - .10, y, q, ink, { count: 5, length: .34, spread: .20, seed: 4 });
+    const u = phase(q, .22, 1); if (u > 0 && u < 1) { c.save(); c.globalAlpha *= 1 - u; ringStroke(c, x + .06, y, .07 + .10 * easeOut(u), .13 + .20 * easeOut(u), ink.body, .035 * (1 - u) + .006); c.restore(); }
+    starburst(c, x + .05, y, u, ink, .17);
+  },
+};
+// Little pieces of the fighter's own element, thrown off by a real hit.
+function garnish(c, x, y, u, p, theme, tools, seed) {
+  if (u <= 0 || u >= 1) return;
+  c.save(); c.globalAlpha *= 1 - u * u;
+  const out = easeOut(u);
+  for (let i = 0; i < 6; i++) {
+    const a = mix(-2.3, .7, rand(i, seed)), r = mix(.12, .30, rand(i, seed + 2)) * out;
+    const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r + .16 * u * u, size = .075 * (1 - u * .6);
+    if (theme === "fire") tools.flame(c, px, py, size * 1.1, a, p, Math.sin(u * 20 + i));
+    else if (theme === "leaf") tools.leaf(c, px, py, size * 1.6, a + u * 5, p);
+    else if (theme === "water") tools.bubble(c, px, py, size * .55, p);
+    else if (theme === "spark") { c.beginPath(); c.moveTo(x + (px - x) * .4, y + (py - y) * .4); c.lineTo(mix(x, px, .7) + .02, mix(y, py, .7) - .025); c.lineTo(mix(x, px, .8) - .015, mix(y, py, .8) + .02); c.lineTo(px, py); c.strokeStyle = i % 2 ? p.white : p.light; c.lineWidth = .014 * (1 - u) + .003; c.stroke(); }
+    else tools.shard(c, px, py, a, size * 1.3, size * .5, i % 2 ? p.light : p.mid);
+  }
+  c.restore();
+}
+export const THEME = { flarepaw: "fire", lavyke: "fire", droplet: "water", lambeau: "water", zapolotl: "water", sproutodon: "leaf", budzap: "leaf", bloomfawn: "leaf", voltkit: "spark", pangnor: "spark", sparail: "spark" };
+const DUST = { glow: "#8a7a64", rim: "#a4937a", body: "#cdbfa6", light: "#e6dcc8", white: "#f5efe2" };
+
+// Dust, skid and speed marks while a fighter closes in.
+function travel(c, action, gait, ink, time) {
+  const s = action.approachTime || 0, seedless = Math.floor(s * 12);
+  if (gait === "burrow") {
+    for (let i = 0; i < 9; i++) { const u = (s * 3 + i / 9) % 1; diamond(c, -.22 + .44 * rand(i, 2) + .02, -.02 - .16 * Math.sin(Math.PI * u), -1.5 + rand(i, 5), .05 * (1 - u) + .02, .022, i % 2 ? DUST.rim : DUST.glow); }
+    return;
+  }
+  const flying = ["glide", "leap", "swim", "corkscrew"].includes(gait);
+  if (!flying) for (let i = 0; i < 4; i++) {
+    const u = (s * 4.2 + i / 4) % 1;
+    softDisc(c, -.16 - u * .34, -.03 - u * .05, .05 + .06 * u, DUST.body, .55 * (1 - u) * Math.min(1, s * 8));
+  }
+  c.save(); c.globalAlpha *= .75 * Math.min(1, s * 8);
+  for (let i = 0; i < 4; i++) {
+    const u = (s * 5 + rand(i, 9)) % 1, y = -.12 - .42 * rand(i, 4 + seedless % 3);
+    diamond(c, .02 - u * .62, y, 0, .15, .006, i % 2 ? ink.white : ink.body);
+  }
+  c.restore();
+  if (gait === "roll" || gait === "wheel" || gait === "corkscrew") { c.save(); c.globalAlpha *= .8; for (let i = 0; i < 3; i++) ringStroke(c, 0, -.26, .30 + i * .03, .30 + i * .03, i % 2 ? ink.white : ink.rim, .016, time * 18 + i * 2, time * 18 + i * 2 + 1.5); c.restore(); }
+}
+
+// Draws one melee action. Returns false when the move keeps its older effect.
+export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
+  const cues = hitCues(actor.id, action, actor.basicCount);
+  if (!cues) return false;
+  const ink = paint(p), d = action.duration, t = clamp01(action.t / d);
+  if (action.phase === "startup") return true;
+  if (action.phase === "approach") { travel(c, action, cues.track.run?.gait, ink, time); return true; }
+  const x = Math.min(.52, Math.max(.30, reach * .62 + .12));
+  cues.hits.forEach((hit, n) => {
+    const draw = DRAW[hit.effect]; if (!draw) return;
+    const life = (LIFE[hit.motion] || LIFE.default) * (action.move === "signature" ? 1.35 : 1), since = (t - hit.at) * d;
+    const q = (since + life * .15) / life;
+    if (q > 0 && q < 1) {
+      const y = hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : hit.motion === "slam" ? -.24 : -.31;
+      c.save(); draw(c, q, ink, { x, y, n, tools, p, low: hit.motion === "low" }); c.restore();
+    }
+    if (action.landed) garnish(c, x + .04, -.30, since / .42, p, THEME[actor.id], tools, n + 1);
+  });
+  return true;
+}

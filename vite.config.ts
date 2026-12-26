@@ -1,6 +1,7 @@
 import {produceTechniqueArt} from "./tools/hd-art/techniques/export.mjs";
 import {produceSurveyArt} from "./tools/hd-art/survey-expansion/export.mjs";
 import {applyMagiArt} from "./tools/hd-art/magi-dec01/apply.mjs";
+import {installBattlePoses} from "./tools/hd-art/battle-poses/install.mjs";
 import { readFileSync, cpSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
@@ -40,7 +41,7 @@ export default defineConfig({
     localIntakeData(),
     {
       name: "monarium-field-assets",
-      async buildStart(){await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();},
+      async buildStart(){await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();await installBattlePoses();},
       async closeBundle() {
         for (const directory of ["title", "audio", "hd", "elements"]) {
           cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
@@ -51,7 +52,7 @@ export default defineConfig({
         cpSync("v2/emblem.svg", "dist/v2/emblem.svg");
       },
       async configureServer(server) {
-        await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();
+        await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();await installBattlePoses();
         server.middlewares.use("/v2/art", async (request, response, next) => {
           const match = /^\/([a-z-]+)\.zip$/.exec(request.url ?? "");
           if (!match) return next();

@@ -1678,3 +1678,23 @@ button:active,
 .fighter-status .element-icon{width:14px;height:14px;min-width:14px}
 .move-element{display:inline-flex;align-items:center;gap:3px}
 .move-element .element-icon{width:12px;height:12px;min-width:12px}
+
+/* Matchup: who is fighting, one big Fight button, then the details. */
+.versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:0 0 14px}
+.versus-side{display:grid;justify-items:center;text-align:center;gap:3px;padding:10px 6px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--element) 45%,transparent);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--element) 30%,transparent),transparent 72%)}
+.versus-side:last-child>img{transform:scaleX(-1)}
+.versus-side>img{width:min(100%,128px);height:112px;object-fit:contain}
+.versus-side small{font-size:12px;color:#c3d2cb}
+.versus-side strong{font:700 21px/1.1 Georgia,serif}
+.versus-side>div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.versus-side em{font:normal 13px/1.3 system-ui;color:#c3d2cb}
+.versus-mark{font:700 22px Georgia,serif;color:var(--gold)}
+.sheet .fight-now{width:100%;min-height:60px;font-size:20px;margin:0 0 10px}
+.matchup-opponent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin:4px 0 6px}
+.matchup-opponent .secondary{min-height:48px}
+.sheet .moves-title{font-size:22px;margin:16px 0 8px}
+.matchup-moves{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.matchup-moves li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;background:#13272b;border:1px solid #c9dcd625}
+.matchup-moves b{display:block;font-size:16px}.matchup-moves small{display:block;font-size:13px;line-height:1.35;color:#c3d2cb}
+.move-slot{display:grid;place-items:center;min-height:32px;border-radius:7px;background:#e5cd8c22;color:var(--gold);font-weight:700;font-size:14px}
+.practice-options{border-top:1px solid #c9dcd635;padding:12px 0}.practice-options>summary{font-size:16px;cursor:pointer;padding:8px 0}

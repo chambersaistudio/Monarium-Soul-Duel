@@ -8,13 +8,17 @@ import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, 
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
 import { creature, personStill, tone, signatureSound } from "./media.js";
-import { drawLiveActionFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
+import { drawLiveActionFX, drawLiveBackFX, drawLiveImpact, drawLiveProjectile, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
 import { poseFrame } from "./release-sync.js";
+import { MUZZLE } from "./fx/shots.js";
+import { actionPose, restPose, choreographed, trackFor } from "./choreo.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
+// Long enough to see the fall and the winner celebrate.
+const KNOCKOUT_HOLD = 1.5;
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record) {
@@ -170,7 +174,7 @@ export class Duel {
     let value = action.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
     if (!Number.isFinite(value)) return false;
     if (actor.id === "droplet" && ["heavy", "strike"].includes(move)) value += 3;
-    const special = action.basic?.category === "Special" || action.technique?.category === "Special" || (!action.technique && ["cast", "signature"].includes(move));
+    const special = action.basic?.category === "Special" || action.technique?.category === "Special" || (!action.technique && (move === "cast" || (move === "signature" && monari[actor.id].burstCategory !== "Physical")));
     const attackStat = actor.stats[special ? "specialAttack" : "attack"];
     const defenseStat = target.stats[special ? "specialDefense" : "defense"];
     const modifier = elementMatchup(action.element ?? attackElement(monari[actor.id], action), monari[target.id]);
@@ -250,6 +254,7 @@ export class Duel {
     this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
       this.endDelay -= dt;
+      for (const a of [this.p, this.e]) { a.flash = Math.max(0, a.flash - dt); a.hurt = Math.max(0, a.hurt - dt); }
       if (this.endDelay <= 0 && !this.reported) { this.reported = true; this.events.finish(this.over); }
       return;
     }
@@ -383,7 +388,7 @@ export class Duel {
     if(this.p.hp<=0||this.e.hp<=0){
       const playerAlive=this.p.hp>0||this.bench.some(a=>a.hp>0),enemyAlive=this.e.hp>0||this.enemyBench.some(a=>a.hp>0);
       if(!playerAlive||!enemyAlive){
-        this.over=playerAlive&&!enemyAlive?'win':'lose';this.endDelay=.84;this.tell='';this.tellLeft=0;
+        this.over=playerAlive&&!enemyAlive?'win':'lose';this.endDelay=KNOCKOUT_HOLD;this.tell='';this.tellLeft=0;
         if(!playerAlive&&!enemyAlive){this.label='Double knockout · rematch';this.labelLeft=2;}return;
       }
       const names=[];
@@ -416,6 +421,56 @@ export class Duel {
         }
       }
     }
+  }
+  // Which body pose a choreographed fighter shows right now; null keeps the
+  // authored clip (Umbrelet's rig, manifested swords, Astral Bloom).
+  bodyPose(actor, enemy, skin) {
+    if (!choreographed(actor.id) || skin !== actor.id) return null;
+    const side = actor === this.p ? 0 : 1;
+    if (this.over) {
+      const since = KNOCKOUT_HOLD - this.endDelay;
+      if (actor.hp <= 0) return restPose(actor.id, { clock: this.clock, down: since, side });
+      if (enemy.hp <= 0 && since > .3) return restPose(actor.id, { clock: this.clock, won: since - .3, side });
+    }
+    if (actor.act) return actionPose(actor.id, actor.act, actor.basicCount);
+    return restPose(actor.id, { clock: this.clock, side, hurt: actor.hurt, reeling: actor.returning ? actor.returning.t : -1,
+      charging: actor === this.p && this.charging ? this.charge : -1 });
+  }
+  drawPose(ctx, image, pose, { actor, x, y, dir, tilt, size, ground }) {
+    const height = pose.dy * size, body = size * .27, lift = Math.max(0, (ground - y + height) / size);
+    ctx.save();
+    ctx.translate(x + dir * pose.dx * size, ground + size * .009);
+    const spread = Math.max(.45, 1 - lift * 1.2);
+    ctx.scale(size * .28 * spread, size * .045 * spread);
+    const shade = ctx.createRadialGradient(0, 0, .05, 0, 0, 1);
+    shade.addColorStop(0, "rgba(31,21,54,.52)"); shade.addColorStop(.55, "rgba(39,31,56,.28)"); shade.addColorStop(1, "rgba(38,23,52,0)");
+    ctx.fillStyle = shade; ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+    ctx.save();
+    // A digger disappears into the ground instead of sliding over it.
+    if (pose.dy < -.08) { ctx.beginPath(); ctx.rect(x - size, ground - size * 2, size * 2, size * 2); ctx.clip(); }
+    if (actor.formTime > 0) { ctx.shadowColor = "#d29aff"; ctx.shadowBlur = Math.max(7, size * .03); }
+    if (armorActive(actor.act)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
+    const stamp = (back, alpha) => {
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      ctx.translate(x + dir * (pose.dx - back) * size, y - height);
+      if (tilt || pose.rot) { ctx.translate(0, -body); ctx.rotate(tilt + dir * pose.rot); ctx.translate(0, body); }
+      ctx.scale(pose.sx, pose.sy);
+      drawCel(ctx, image, MONARI_FRAME, 0, 0, size, dir);
+      ctx.restore();
+    };
+    if (pose.ghosts > .05) { stamp(.20, .16 * pose.ghosts); stamp(.10, .28 * pose.ghosts); }
+    stamp(0, 1);
+    if (actor.flash > 0) { ctx.globalCompositeOperation = "lighter"; stamp(0, Math.min(.55, actor.flash * 5)); }
+    ctx.restore();
+  }
+  drawCharge(ctx, x, y, size) {
+    ctx.strokeStyle = this.charge > 0.43 ? "#ffe59a" : "#cfe8ef";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(x, y - size * 0.45, size * 0.46, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(this.charge / 0.43, 0, 1));
+    ctx.stroke();
   }
   draw(ctx, w, h, arenaHeight = h, groundHeight = arenaHeight) {
     drawBackdrop(ctx, w, h, this.clock, "battle");
@@ -456,15 +511,18 @@ export class Duel {
       }
     }
     const visualSize = actor => size * battleVisualScale(actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : actor.id);
+    // Choreographed contact moves bring their own leaps, so the simulation's
+    // generic arc is not added on top of a roll, a stomp or a sweep.
+    const grounded = actor => actor.act?.kind === "melee" && Boolean(trackFor(actor.id, actor.act, actor.basicCount));
     const fxArgs = (actor, enemy) => {
       const pos = combatPose(actor), aim = combatPose(enemy);
-      return { actor, action: actor.act, x: screenX(pos.x), y: horizon - pos.y * span, aimX: screenX(actor.act.aimX),
+      return { actor, action: actor.act, x: screenX(pos.x), y: horizon - (grounded(actor) ? 0 : pos.y * span), aimX: screenX(actor.act.aimX),
         targetX: screenX(aim.x), targetY: horizon - aim.y * span, targetSize: visualSize(enemy),
         groundY: horizon, size: visualSize(actor), span, time: this.clock };
     };
     // Authored rigs may draw behind both fighters (limbs that wrap, ground shadow).
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
-      if (actor.act) drawRigFX(ctx, fxArgs(actor, enemy), "back");
+      if (actor.act) { drawRigFX(ctx, fxArgs(actor, enemy), "back"); drawLiveBackFX(ctx, fxArgs(actor, enemy)); }
     }
     for (const [actor, enemy, dir] of [
       [this.p, this.e, 1],
@@ -492,6 +550,13 @@ export class Duel {
       }
       const skin = actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : actor.id;
       const actorSize=size*battleVisualScale(skin);
+      const act = this.bodyPose(actor, enemy, skin);
+      const posed = act && !this.artFrames?.[clip] ? creature(actor.id, act.clip, act.frame) : null;
+      if (posed) {
+        this.drawPose(ctx, posed, act, { actor, x, y: grounded(actor) && !grip ? horizon : y, dir, tilt, size: actorSize, ground: horizon });
+        if (this.charging && actor === this.p) this.drawCharge(ctx, x, y, size);
+        continue;
+      }
       const actionImage = (actor===this.p?this.artFrames?.[clip]?.[f]:null) || creature(skin, clip, f) || creature(actor.id, clip, f);
       const img = actionImage || creature(actor.id, "idle", 0);
       ctx.save();
@@ -526,27 +591,17 @@ export class Duel {
         drawCel(ctx, img, MONARI_FRAME, x, y, celHeight, dir);
         ctx.restore();
       }
-      if (this.charging && actor === this.p) {
-        ctx.strokeStyle = this.charge > 0.43 ? "#ffe59a" : "#cfe8ef";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(
-          x,
-          y - size * 0.45,
-          size * 0.46,
-          -Math.PI / 2,
-          -Math.PI / 2 + Math.PI * 2 * clamp(this.charge / 0.43, 0, 1),
-        );
-        ctx.stroke();
-      }
+      if (this.charging && actor === this.p) this.drawCharge(ctx, x, y, size);
     }
     // Detailed motifs decorate actual reach, aimed regions and live projectiles.
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
-      if (actor.act) drawLiveActionFX(ctx, fxArgs(actor, enemy));
+      if (actor.act && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
     }
     for (const shot of this.projectiles) {
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
-      drawLiveProjectile(ctx, shot, x, y, r, this.clock);
+      const settle = clamp(shot.distance / .22, 0, 1), muzzle = MUZZLE[shot.actor.id];
+      const drop = muzzle && !shot.reflected ? (COMBAT.bodyCenter * span - muzzle * size) * (1 - settle * settle * (3 - 2 * settle)) : 0;
+      drawLiveProjectile(ctx, shot, x, y + Math.max(0, drop), r, this.clock);
     }
     for (const hit of this.impacts) {
       drawLiveImpact(ctx, hit, screenX(hit.x), horizon-hit.y*span, span);

@@ -1,0 +1,72 @@
+import test,{before} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {TRACKS} from '../v2/choreo-tracks.js';
+import {actionPose,restPose,trackFor,parseTrack,posesUsed,hitTimes,choreographed,MOTIONS,GAITS} from '../v2/choreo.js';
+import {ARCHETYPE} from '../v2/archetypes.js';
+Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
+let Duel:any,monari:any,moveLibrary:any,defaultLoadout:any;
+before(async()=>{({Duel}=await import('../v2/duel.js'));({monari}=await import('../v2/data.js'));({moveLibrary,defaultLoadout}=await import('../v2/loadouts.js'));});
+const events={hint(){},finish(){}};
+function duel(id:string,key?:string){
+ const loadouts=key?{[id]:[key,...defaultLoadout(id).filter((k:string)=>k!==key)].slice(0,4)}:{};
+ const d:any=new Duel(id,'droplet','practice',events,[],{random:()=>.5,partners:{[id]:{level:30}},loadouts});
+ d.ai=Infinity;d.p.aura=100;d.p.burst=100;d.e.max=d.e.hp=1e6;return d;
+}
+const finite=(p:any,label:string)=>{for(const k of ['dx','dy','rot','sx','sy','ghosts','frame'])assert.ok(Number.isFinite(p[k]),label+' '+k);assert.ok(p.frame>=0&&p.frame<8);assert.ok(Math.abs(p.dx)<.4&&Math.abs(p.dy)<.4&&Math.abs(p.sx)>.2&&p.sy>.5,label+' stays readable');};
+// The visible sequence: the poses shown from start to finish.
+function sequence(d:any){const a=d.p.act,seen:string[]=[];while(d.p.act===a&&seen.length<60){const p:any=actionPose(d.p.id,a,d.p.basicCount);if(p){finite(p,d.p.id);const k=p.clip.slice(-1)+(p.frame+1);if(seen.at(-1)!==k)seen.push(k);}d.update(1/120);}return seen;}
+
+test('every Monari except the rigged Umbrelet is choreographed with its own drawn poses',()=>{
+ for(const id of Object.keys(monari)){assert.equal(choreographed(id),id!=='umbrelette',id);if(id==='umbrelette')continue;
+  for(const sheet of ['pose-a','pose-b'])for(let n=1;n<=8;n++)assert.ok(existsSync(`tools/hd-art/battle-poses/keys/${id}/${sheet}/0${n}.webp`),id+' '+sheet+' '+n);
+  assert.ok(posesUsed(id).length>=13,id+' uses most of its sixteen poses, got '+posesUsed(id).length);}
+});
+test('tracks only name poses, motions and gaits that exist',()=>{
+ for(const [id,s] of Object.entries(TRACKS) as any){for(const text of [...s.basic,s.charged,s.burst,...Object.values(s.moves),s.shoot,s.strike,s.ram,s.breath,s.field,s.wave].filter(Boolean)){
+  const t:any=parseTrack(text);assert.ok(t.wind.length&&t.hits.length&&t.end.length,id+' '+text);
+  for(const b of [...t.wind,...t.pre,...t.hits,...t.end]){assert.match(b.pose,/^[ab][1-8]$/,id+' '+text);assert.ok(Object.hasOwn(MOTIONS,b.motion),id+' motion '+b.motion);}
+  if(t.run)assert.ok(Object.hasOwn(GAITS,t.run.gait),id+' gait '+t.run.gait);}}
+});
+test('the basic attack, charged attack, four techniques and Soul Burst all look different on every Monari',()=>{
+ for(const id of Object.keys(TRACKS)){const shown=new Map<string,string>();
+  for(const input of ['strike','heavy','tech0','tech1','tech2','tech3','signature']){const d=duel(id);assert.ok(d.move(input),id+' '+input);const seq=sequence(d).join(' ');assert.ok(seq,id+' '+input);assert.ok(!shown.has(seq),id+': '+input+' repeats '+shown.get(seq));shown.set(seq,input);}
+ }
+});
+test('repeated basic attacks change from one to the next',()=>{
+ for(const id of Object.keys(TRACKS)){const d=duel(id),texts=new Set();for(let n=1;n<=3;n++){d.attack(d.p,'strike');texts.add(trackFor(id,d.p.act,n));d.p.act=null;}assert.equal(texts.size,3,id);}
+});
+test('each blow is showing its hit pose on its own contact, and each blast on its own release',()=>{
+ for(const id of Object.keys(TRACKS))for(const input of ['strike','tech0','tech1','tech2','tech3','signature']){
+  const d=duel(id);d.move(input);const a=d.p.act,text=trackFor(id,a,d.p.basicCount);if(!text)continue;
+  const hits=parseTrack(text).hits,marks=a.kind==='projectile'?a.shots:a.contacts;a.phase='attack';
+  assert.deepEqual(hitTimes(a).map((t:number,i:number)=>t<marks[i]&&marks[i]-t<=.046),marks.map(()=>true));
+  marks.forEach((at:number,i:number)=>{a.t=(at+.001)*a.duration;const p:any=actionPose(id,a,d.p.basicCount),want=hits[i%hits.length].pose;assert.equal(p.clip.slice(-1)+(p.frame+1),want,id+' '+input+' hit '+i);});
+ }
+});
+test('choreography never touches the simulation',()=>{
+ for(const id of ['miko','pangnor','uvee']){const a=duel(id),b=duel(id);for(const d of [a,b])d.move('tech2');for(let n=0;n<360;n++){a.update(1/120);b.update(1/120);const before=JSON.stringify(b.p.act);actionPose(id,b.p.act,1);restPose(id,{clock:b.clock});assert.equal(JSON.stringify(b.p.act),before);}assert.equal(a.e.hp,b.e.hp);assert.equal(a.p.aura,b.p.aura);}
+});
+test('every learnable technique has a body animation, and resting, hurt and knockout poses stay finite',()=>{
+ for(const id of Object.keys(TRACKS)){
+  for(const t of moveLibrary(id).filter((t:any)=>t.available)){const d=duel(id,t.id);if(!d.move('tech0'))continue;const seq=sequence(d);if(!/^move-(sword|reviewed)/.test(t.animationClip||''))assert.ok(seq.length>=1,id+' '+t.id);}
+  for(let n=0;n<40;n++){const k=n/20;for(const state of [{clock:k},{clock:k,charging:k},{clock:k,hurt:.25-k/8},{clock:k,reeling:k/6},{clock:k,down:k},{clock:k,won:k}])finite(restPose(id,state as any),id);}
+ }
+});
+test('physical attackers fight physically and special attackers specially',()=>{
+ for(const [id,type] of Object.entries(ARCHETYPE)){const m=monari[id],count=(c:string)=>m.techniques.filter((t:any)=>t.category===c).length;assert.equal(m.archetype,type);
+  if(type==='Physical'){assert.ok(m.stats.attack>m.stats.specialAttack+9,id);assert.ok(count('Physical')>=3,id+' natural kit is physical');assert.equal(m.burstCategory,'Physical');}
+  if(type==='Special'){assert.ok(m.stats.specialAttack>m.stats.attack,id);assert.ok(count('Physical')<=1,id+' natural kit is special');assert.equal(m.burstCategory,'Special');}
+  if(type==='Balanced'){assert.ok(count('Physical')>=1&&count('Special')>=1,id+' mixes both');}
+ }
+ assert.equal(monari.miko.techniques.filter((t:any)=>t.category==='Special').length,0,'Miko has no natural special attack');
+ assert.ok(moveLibrary('miko').filter((t:any)=>t.available&&t.category==='Special').length<=3,'and can only pick up a couple');
+ assert.deepEqual(monari.flarepaw.techniques.map((t:any)=>t.category).sort(),['Physical','Physical','Special','Special']);
+});
+test('Miko never opens his hand: every blow is a fist or a kick',()=>{
+ const s:any=TRACKS.miko;for(const text of [...s.basic,s.charged,s.burst,...Object.values(s.moves),s.strike,s.ram] as string[])for(const h of parseTrack(text).hits)assert.ok(['punch','kick'].includes(h.effect),text);
+});
+test('one retired move no longer wipes the rest of a saved loadout',async()=>{
+ const {normalizeLoadout}=await import('../v2/loadouts.js');const kept=['miko-0','miko-2','miko-3'];
+ const fixed=normalizeLoadout('miko',[...kept,'library-light-2'],30);assert.deepEqual(fixed.slice(0,3),kept);assert.equal(fixed[3],'miko-1');
+});

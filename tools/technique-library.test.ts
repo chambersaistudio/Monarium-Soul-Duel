@@ -21,7 +21,8 @@ test('every species starts with two native techniques through level five and unl
 test('all 120 shared techniques with at least one eligible species execute their declared range, effect and damage model',()=>{
  const coverage=new Set<string>();for(const id of Object.keys(monari)){for(const t of moveLibrary(id).filter((t:any)=>t.shared)){coverage.add(t.id);const loadout=[t.id,...defaultLoadout(id).filter((k:string)=>k!==t.id)].slice(0,4);const d=new Duel(id,'droplet','practice',events,[],{partners:{[id]:{level:30}},loadouts:{[id]:loadout},random:()=>.5});d.ai=Infinity;d.p.aura=100;const before=d.e.hp;assert.ok(d.move('tech0'),id+'/'+t.name);advance(d,3);assert.ok(Number.isFinite(d.e.hp));assert.equal(d.e.hp<before,t.clip!=='guard',id+'/'+t.name);assert.ok(d.p.cooldowns.filter((n:number)=>n>0).length<=1);}}
  // Missing Ice-only/Wing/Mouth combinations remain anatomy-gated, not granted to fake test species.
- assert.ok(coverage.size>=85,'broad actual-roster coverage: '+coverage.size);
+ // Physical and special specialists only learn a few off-type moves (archetypes.js).
+ assert.ok(coverage.size>=75,'broad actual-roster coverage: '+coverage.size);
 });
 test('basic combinations split power, reward Sync once and preserve free defenses after exhaustion',()=>{
  for(const [id,count]of [['miko',3],['duskhare',2],['uvee',2]]){const d=new Duel(id,'droplet','practice',events,[],{random:()=>.5});d.ai=Infinity;d.move('strike');assert.equal(d.p.act.kind==='projectile'?d.p.act.shots.length:d.p.act.contacts.length,count);const burst=d.p.burst;advance(d,3);assert.ok(d.e.hp<d.e.max);assert.equal(d.p.burst-burst,8);assert.ok(d.e.max-d.e.hp<25,'one basic budget, not power per contact');}

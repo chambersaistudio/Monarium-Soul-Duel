@@ -32,8 +32,10 @@ export const defaultLoadout = id => monari[id].techniques.map(t => t.id);
 export function normalizeLoadout(id, value, level) {
   const defaults = defaultLoadout(id), library = moveLibrary(id);
   if (!Array.isArray(value) || value.length !== 4 || new Set(value).size !== 4) return defaults;
-  const valid = value.every(key => library.some(t => t.id === key && t.available && (t.level <= level || defaults.includes(key))));
-  return valid ? [...value] : defaults;
+  // One move a Monari can no longer use must not wipe the other three choices.
+  const usable = key => library.some(t => t.id === key && t.available && (t.level <= level || defaults.includes(key)));
+  const kept = value.filter(usable), spare = defaults.filter(key => !kept.includes(key));
+  return value.map(key => usable(key) ? key : spare.shift());
 }
 export function equippedTechniques(id, loadout, level) {
   const library = moveLibrary(id);
