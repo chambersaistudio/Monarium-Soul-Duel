@@ -62,9 +62,9 @@ function ribbon(c, points, width, taper) {
 }
 
 // A shadow limb: soft aura, bright rim, near-black body, faint inner flecks.
-export function drawLimb(c, points, width, ink, { seed = 0, alpha = 1, flecks = 5 } = {}) {
+export function drawLimb(c, points, width, ink, { seed = 0, alpha = 1, flecks = 5, taper: shape = null } = {}) {
   if (points.length < 3) return;
-  const taper = s => Math.max(0, (1 - s) ** .72) * (.72 + .28 * Math.min(1, s * 6));
+  const taper = shape || (s => Math.max(0, (1 - s) ** .72) * (.72 + .28 * Math.min(1, s * 6)));
   c.save();
   c.globalAlpha *= alpha;
   c.lineCap = "round"; c.lineJoin = "round";

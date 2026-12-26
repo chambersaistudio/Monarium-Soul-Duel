@@ -22,9 +22,9 @@ Every effect starts from a body part the species has. Umbrelet has three talons 
 | --- | --- | --- |
 | Basic strike, Shade Claw, Rising Crescent, Eclipse Rend | existing | Three-talon trails, alternating direction on basics; talon scars on the target |
 | Savage Claw Combination | approved claw take (1034), cleaned copy | Down rake then up rake, crossing scars |
-| Six Tentacles | claw poses, reordered as `move-lash` | Six tentacles fan out, draw back and spear the target together |
-| Eclipse Coil | claw poses, reordered as `move-coil` | Six tentacles grow into a cocoon around the body |
-| Umbral Grasp (new, Lv. 9) | claw poses, reordered as `move-grasp` | Six tentacles that cross the arena, wrap, lift and slam |
+| Umbra Barrage (`umbrelet-six-tentacles`) | sheet t: `t4 t3 t2>t3` | Six Umbra Tails strike three times, two at a time and then all six |
+| Umbra Cocoon (`umbrelet-coil-guard`) | `t8` | Six tails close into a cocoon around the body: his block |
+| Umbra Throw (`umbrelet-umbral-grasp`, Lv. 7) | `t5 t6 t7` | A counter: the tails catch someone who comes close, hold them overhead and throw them back to their own side |
 | Dark Blade (Lv. 17) | approved Seedance sword take (1040), cleaned copy | Nothing; only the cut marks on the target |
 
 Creator decisions, December 4:
@@ -32,7 +32,7 @@ Creator decisions, December 4:
 - **Tentacles are rig-drawn for now.** The video tentacle cels (`move-tentacles`, `move-coil-guard`) have see-through patches from keying. They stay registered and in the repository but no move plays them.
 - **Dark Blade plays the existing Seedance sword take** as a placeholder until a clip the creator likes exists. A code-drawn blade was tried and withdrawn.
 
-Umbral Grasp is the only new rule: `hold` on a technique keeps an unarmored target in place after a clean first contact, until the follow-up lands. A guard or Aura Step beats it. Power 26 split over two contacts, 28 Aura, 7.5 s cooldown, Slow 2.5 s on a clean grab. These numbers are a first proposal.
+Umbra Throw uses `hold` and `throwAt`: a clean first contact pins an unarmored target until the throw, and the landing is the second contact. A guard or Aura Step beats it, and it misses anyone who has not come close. The tails are thick, pointed and black with a purple aura, three per side, by creator direction (Dec 26).
 
 ## Video-to-sprite workflow and the keying problem
 

@@ -35,16 +35,20 @@ test("all expansion fighters can use each equipped technique with finite combat 
   const { Duel } = await import("../v2/duel.js");
   const { expansionIds } = await import("../v2/expansion-data.js");
   const { monari, starterIds, rivalPick } = await import("../v2/data.js");
+  const { moveType } = await import("../v2/move-type.js");
   assert.deepEqual(starterIds, ["flarepaw", "droplet", "sproutodon"]);
   for (const id of expansionIds) {
     for (let slot = 0; slot < 4; slot++) {
       const duel = new Duel(id, rivalPick(id), "practice", { hint() {}, finish() {} });
       duel.aura = 100;
+      // A counter is thrown at someone who has come close.
+      const type = moveType(monari[id], monari[id].techniques[slot]);
+      if (type === "stand") duel.e.x = duel.e.homeX = .46;
       const before = duel.e.hp;
       assert.equal(duel.move("tech" + slot), true, `${id}/${slot}`);
       for (let tick = 0; tick < 180; tick++) duel.update(1 / 60);
       assert.ok(Number.isFinite(duel.e.hp));
-      assert.ok(duel.e.hp < before, `${id}/${slot} did not hit`);
+      if (type !== "guard") assert.ok(duel.e.hp < before, `${id}/${slot} did not hit`);
       assert.ok(monari[id].techniques[slot].level <= 10);
     }
   }
@@ -192,6 +196,8 @@ test("all starters finish a duel using their live moves, including a charged bas
       for (let i = 0; i < seconds * 60; i++) d.update(1 / 60);
     };
     d.ai = Infinity; // Isolate the animation/cost contract; AI rules have separate tests.
+    // Flarepaw's charged palm is a counter: it needs someone to come close.
+    d.e.x = d.e.homeX = .46;
     d.beginCharge();
     advance(0.5);
     d.release();
@@ -353,6 +359,7 @@ test("old saves resume on walkable ground near their previous landmark", async (
 
 test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst separate", async () => {
   const { Duel } = await import("../v2/duel.js");
+  const { moveType } = await import("../v2/move-type.js");
   const { monari } = await import("../v2/data.js");
   for (const id of ["flarepaw", "droplet", "sproutodon"]) {
     assert.equal(monari[id].techniques.length, 4);
@@ -368,7 +375,7 @@ test("four techniques consume Aura, resist repeat inputs, and leave Soul Burst s
       assert.equal(d.p.act.technique.name, t.name);
       assert.equal(d.move("tech" + slot), false);
       for (let i = 0; i < 100; i++) d.update(1 / 60);
-      if (t.id === "vine-lash") assert.equal(d.e.hp, d.e.max, "mid-range lashes cannot hit across the arena");
+      if (moveType(monari[id], t) === "stand") assert.equal(d.e.hp, d.e.max, "a counter cannot hit across the arena");
       else assert.ok(d.e.hp < d.e.max, `${id}/${slot}`);
       assert.equal(d.move("tech" + slot), false, "cooldown survives the animation");
       assert.equal(d.move("signature"), false);

@@ -14,9 +14,10 @@ const runtime = {
   'prism-bolt': {clip:'cast', icon:'burst', cooldown:5, kind:'projectile'},
 };
 export function moveLibrary(id) {
-  const m = monari[id], native = m.techniques.map(t => ({...t, available:true}));
+  const m = monari[id], native = [...m.techniques,...(m.reserve||[])].map(t => ({...t, available:true}));
   const authored=speciesTechniques(id,native).map(t=>({...t,cost:t.variantOf?t.cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
-  const authoredIds=new Set(authored.map(t=>t.id));
+  // A renamed native keeps its saved ID; the Codex entry with that ID is the same move.
+  const authoredIds=new Set([...authored,...native].map(t=>t.id));
   const names = new Set(native.map(t => t.name));
   const shared = learnsetFor(m.profile).filter(t => !names.has(t.name)&&!authoredIds.has(t.id)).map(t => {
     const presentation = runtime[t.id];

@@ -12,6 +12,14 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/admin/animator",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/animator/",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },

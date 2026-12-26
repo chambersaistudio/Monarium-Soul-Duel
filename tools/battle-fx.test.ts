@@ -53,7 +53,7 @@ test('all live effects remain finite through startup, approach, release and reco
  }
 });
 test('Vine Lash follows local reach while the body strike keeps its compact contact effect',async()=>{
- const {d,a}=await action('sproutodon',0);a.phase='attack';a.t=.52*a.duration;
+ const {d,a}=await action('sproutodon',0);a.phase='attack';a.t=(a.contact+.02)*a.duration;
  const vine=canvas();render(d,a,vine.ctx);
  assert.ok(vine.calls.some(c=>c[0]==='bezierCurveTo'),'connected leafy lash');
  d.p.act=null;d.startAction(d.p,'strike');const basic=d.p.act;basic.phase='attack';basic.t=.52*basic.duration;

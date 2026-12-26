@@ -66,7 +66,7 @@ export default defineConfig({
           }
         });
         server.middlewares.use((request, _response, next) => {
-          if (/^\/admin(?:\/(?:appearance|frames|moves))?\/?(?:\?|$)/.test(request.url ?? "")) request.url="/admin.html";
+          if (/^\/admin(?:\/(?:appearance|frames|moves|animator))?\/?(?:\?|$)/.test(request.url ?? "")) request.url="/admin.html";
           if (/^\/admin\/monari-intake\/?(?:\?|$)/.test(request.url ?? ""))
             request.url = "/classic.html";
           next();

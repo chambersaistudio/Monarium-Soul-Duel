@@ -6,7 +6,7 @@ import { hitCues } from "../choreo.js";
 
 const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
 // How long each effect stays, in seconds, around its contact.
-const LIFE = { jab: .22, sweep: .34, default: .30 };
+const LIFE = { jab: .22, sweep: .34, nova: .46, blade: .32, default: .30 };
 
 function speedLines(c, x, y, q, ink, { count = 4, length = .3, spread = .16, seed = 1 } = {}) {
   c.save(); c.globalAlpha *= pulse(q);
@@ -42,7 +42,43 @@ function swing(c, x, y, tilt, q, ink, { radius = .30, from = -2, to = .9, width 
   drawSlash(c, { radius, from, to, width: width * .78, q, ink, alpha: .9 }); c.restore();
 }
 
+// Crackle that tells you a blow carries Thunder, whatever made contact.
+function arcs(c, x, y, r, time, q, ink, count = 5) {
+  const beat = Math.floor(time * 26);
+  c.save(); c.globalAlpha *= pulse(clamp01(q)); c.lineJoin = "round"; c.lineCap = "round";
+  for (let i = 0; i < count; i++) {
+    const a = i * TAU / count + rand(i, beat) * 1.2, inner = r * .30, px = Math.cos(a), py = Math.sin(a);
+    c.beginPath(); c.moveTo(x + px * inner, y + py * inner);
+    for (let n = 1; n < 4; n++) { const d = mix(inner, r, n / 4), off = (rand(n + i * 5, beat) - .5) * r * .55; c.lineTo(x + px * d - py * off, y + py * d + px * off); }
+    c.lineTo(x + px * r, y + py * r);
+    c.strokeStyle = ink.rim; c.lineWidth = .026; c.stroke(); c.strokeStyle = ink.white; c.lineWidth = .010; c.stroke();
+  }
+  c.restore();
+}
+// Everything lets go at once, all around the body.
+function nova(c, q, ink, { element, time }) {
+  const grow = easeOut(phase(q, 0, .55)), fade = 1 - smooth(phase(q, .55, 1)), cy = -.30;
+  c.save(); c.globalAlpha *= fade;
+  softDisc(c, 0, cy, .20 + .34 * grow, ink.rim, .20);
+  for (let i = 0; i < 2; i++) { const r = (.16 + .40 * grow) * (1 - i * .24); ringStroke(c, 0, cy, r, r * .92, i ? ink.white : ink.rim, (.045 - i * .022) * (1 - q * .5)); }
+  if (element === "thunder") { arcs(c, 0, cy, .22 + .42 * grow, time, .5, ink, 9); }
+  else if (element === "wind") for (let i = 0; i < 6; i++) { const y = -.04 - i * .115, r = (.16 + i * .055) * (.5 + .75 * grow); ringStroke(c, Math.sin(time * 15 + i) * .03, y, r, r * .24, i % 2 ? ink.white : ink.rim, .034, time * 16 + i, time * 16 + i + 4.4); }
+  else if (element === "light") for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + time * .6; diamond(c, Math.cos(a) * (.14 + .30 * grow), cy + Math.sin(a) * (.14 + .30 * grow), a, (i % 2 ? .13 : .24) * grow, i % 2 ? .014 : .026, i % 2 ? ink.body : ink.white); }
+  else if (element === "aether") for (let i = 0; i < 2; i++) { const a = time * 9 + i * Math.PI, x = Math.cos(a) * (.18 + .34 * grow), y = cy + Math.sin(a) * (.10 + .15 * grow); ringStroke(c, 0, cy, .18 + .34 * grow, .10 + .15 * grow, ink.body, .012); softDisc(c, x, y, .11, ink.rim, .7); c.beginPath(); c.arc(x, y, .058, 0, TAU); c.fillStyle = ink.body; c.fill(); c.beginPath(); c.arc(x + .016, y - .016, .030, 0, TAU); c.fillStyle = ink.white; c.fill(); }
+  else drawBurst(c, 0, cy, q, ink, { count: 14, reach: .52, seed: 5, size: .05 });
+  c.restore();
+}
+
 const DRAW = {
+  nova,
+  // A slim sword draws one long clean crescent with a hot edge.
+  blade(c, q, ink, { x, y, motion }) {
+    const cut = { rise: [.05, 1.35, -1.50, 1], slam: [-.10, -2.15, .85, 1] }[motion] || [-.06, -1.75, .55, .42];
+    c.save(); c.translate(x - .24, y + (motion === "slam" ? -.02 : -.04)); c.rotate(cut[0]); c.scale(1.12, cut[3]);
+    drawSlash(c, { radius: .54, from: cut[1], to: cut[2], width: .088, q, ink });
+    c.restore();
+    starburst(c, x + .12, y + (motion === "slam" ? .06 : 0), phase(q, .28, .85), ink, .11);
+  },
   punch(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .26, spread: .06, seed: n }); starburst(c, x + .05, y, phase(q, .28, 1), ink, .13); },
   fist(c, q, ink, { x }) { swing(c, x - .20, -.40, .5, q, ink, { radius: .32, from: -2, to: .7, width: .13 }); starburst(c, x, -.16, phase(q, .28, 1), ink, .20); ground(c, x, phase(q, .30, 1), ink, .34); },
   kick(c, q, ink, { x, y, n, low }) {
@@ -91,7 +127,10 @@ function garnish(c, x, y, u, p, theme, tools, seed) {
   }
   c.restore();
 }
-export const THEME = { flarepaw: "fire", lavyke: "fire", droplet: "water", lambeau: "water", zapolotl: "water", sproutodon: "leaf", budzap: "leaf", bloomfawn: "leaf", voltkit: "spark", pangnor: "spark", sparail: "spark" };
+// The pieces match the move's element, not the fighter's: a Steel move from a
+// Thunder bird throws no sparks, and a Neutral bite throws nothing elemental.
+export const THEME = { fire: "fire", water: "water", flora: "leaf", thunder: "spark" };
+const SHADOW = { glow: "#8b3dff", rim: "#a855f7", body: "#160a24", light: "#e2bcff", white: "#fbf1ff" };
 const DUST = { glow: "#8a7a64", rim: "#a4937a", body: "#cdbfa6", light: "#e6dcc8", white: "#f5efe2" };
 
 // Dust, skid and speed marks while a fighter closes in.
@@ -119,19 +158,22 @@ function travel(c, action, gait, ink, time) {
 export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
   const cues = hitCues(actor.id, action, actor.basicCount);
   if (!cues) return false;
-  const ink = paint(p), d = action.duration, t = clamp01(action.t / d);
-  if (action.phase === "startup") return true;
-  if (action.phase === "approach") { travel(c, action, cues.track.run?.gait, ink, time); return true; }
+  // Umbrelet's edge is black with a violet rim, like the blade itself.
+  const ink = actor.id === "umbrelette" && action.element === "dark" ? SHADOW : paint(p), d = action.duration, t = clamp01(action.t / d);
+  const element = action.element || "neutral", thunder = element === "thunder";
+  if (action.kind === "melee" && action.phase === "startup") return true;
+  if (action.phase === "approach") { travel(c, action, cues.track.run?.gait, ink, time); if (thunder) arcs(c, 0, -.28, .40, time, .5, ink, 6); return true; }
   const x = Math.min(.52, Math.max(.30, reach * .62 + .12));
   cues.hits.forEach((hit, n) => {
     const draw = DRAW[hit.effect]; if (!draw) return;
-    const life = (LIFE[hit.motion] || LIFE.default) * (action.move === "signature" ? 1.35 : 1), since = (t - hit.at) * d;
+    const life = (LIFE[hit.effect] || LIFE[hit.motion] || LIFE.default) * (action.move === "signature" ? 1.35 : 1), since = (t - hit.at) * d;
     const q = (since + life * .15) / life;
     if (q > 0 && q < 1) {
       const y = hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : hit.motion === "slam" ? -.24 : -.31;
-      c.save(); draw(c, q, ink, { x, y, n, tools, p, low: hit.motion === "low" }); c.restore();
+      c.save(); draw(c, q, ink, { x, y, n, tools, p, element, time, motion: hit.motion, low: hit.motion === "low" }); c.restore();
+      if (thunder && hit.effect !== "nova") arcs(c, x, y, .30, time, q, ink, 6);
     }
-    if (action.landed) garnish(c, x + .04, -.30, since / .42, p, THEME[actor.id], tools, n + 1);
+    if (action.landed) garnish(c, x + .04, -.30, since / .42, p, THEME[element], tools, n + 1);
   });
   return true;
 }

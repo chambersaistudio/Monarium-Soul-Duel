@@ -35,24 +35,27 @@ const amariCounts = Object.freeze({
   down: 24, up: 24, right: 26, left: 26,
   "run-down": 18, "run-up": 18, "run-right": 18, "run-left": 18,
 });
+// The player's walk and run follow Amari's cycles, twelve frames each way.
+const playerClips = Object.freeze([...directions, ...directions.map(dir => "run-" + dir)]);
+const playerCycle = Object.freeze(Array.from({ length: 12 }, (_, i) => i + 1));
 const amariSequences = Object.fromEntries(Object.entries(amariCounts).map(
   ([clip, count]) => [clip, Object.freeze(Array.from({ length: count }, (_, i) => i + 1))],
 ));
 export function bonderClips(id) {
-  return id === "amari" ? Object.keys(amariCounts) : directions;
+  return id === "amari" ? Object.keys(amariCounts) : id === "player" ? playerClips : directions;
 }
 export function bonderClip(id, direction, gait = "walk") {
-  return id === "amari" && gait === "run" ? "run-" + direction : direction;
+  return playableBonders.includes(id) && gait === "run" ? "run-" + direction : direction;
 }
 export function bonderWalkSequence(id, direction, gait = "walk") {
-  return id === "amari" ? amariSequences[bonderClip(id, direction, gait)] : fullBonderWalk;
+  return id === "amari" ? amariSequences[bonderClip(id, direction, gait)] : id === "player" ? playerCycle : fullBonderWalk;
 }
 export function bonderWalkDistance(id, direction, gait = "walk") {
-  if (id === "amari") return gait === "run" ? 128 * .75 : 74 * (direction === "left" || direction === "right" ? 26 / 24 : 1);
+  if (playableBonders.includes(id)) return gait === "run" ? 128 * .75 : 74 * (direction === "left" || direction === "right" ? 26 / 24 : 1);
   return gait === "run" ? 48 : 39.2;
 }
 export function bonderFrameCount(id, clip) {
-  return (id === "amari" ? amariCounts[clip] : bonderWalkCount) + 1;
+  return (id === "amari" ? amariCounts[clip] : id === "player" ? playerCycle.length : bonderWalkCount) + 1;
 }
 export const celNumber = (n) => String(n).padStart(2, "0");
 export function drawCel(ctx, image, frame, x, y, displayHeight, facing = 1) {

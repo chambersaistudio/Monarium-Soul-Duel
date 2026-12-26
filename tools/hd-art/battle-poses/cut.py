@@ -2,14 +2,14 @@
 
     python3 tools/hd-art/battle-poses/cut.py <masters> [id ...]
 
-<masters>/a/<id>.png and <masters>/b/<id>.png each hold eight separate figures (4 across, 2 down) on
-transparency.
+<masters>/<sheet>/<id>.png holds eight separate figures (4 across, 2 down) on transparency. Every Monari
+has sheets a and b. Some have more: c (extra poses), r (run cycle), s (sword), t (tentacle conducting).
 Figures are separated by connected shape, never by slicing along a grid, so a
 tail or ear that crosses a cell line stays with its body. Every cel lands on
 the shared 512 x 512 canvas with the feet on y = 450 and the body mass centred
 on x = 256, at one scale per species matched to that species' idle art.
 
-Output: tools/hd-art/battle-poses/keys/<id>/pose-a|pose-b/01.webp ... 08.webp
+Output: tools/hd-art/battle-poses/keys/<id>/pose-<sheet>/01.webp ... 08.webp
 (versioned). See docs/gameplay/BATTLE_POSES.md for what each pose is.
 """
 import sys
@@ -24,10 +24,11 @@ HD = ROOT / "v2/assets/hd"
 SIZE, FOOT_X, FOOT_Y = 512, 256, 450
 # Hand corrections after comparing heads side by side with the idle cel.
 SCALE = {}
+SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6)}
 # These two trail loose ribbon wisps that belong to the drawing.
-WISPY = {"uvee", "nimbli"}
+WISPY = {"uvee", "uvee-astral", "nimbli"}
 
 
 # The master drew Flarepaw's black coat as dark brown. Bring the darkest tones
@@ -102,10 +103,14 @@ def place(cel, scale):
 
 def main():
     folder = Path(sys.argv[1])
-    ids = sys.argv[2:] or sorted(p.stem for p in (folder / "a").glob("*.png"))
+    only = [a for a in sys.argv[2:] if a.startswith("--sheet=")]
+    ids = [a for a in sys.argv[2:] if not a.startswith("--")] or sorted(p.stem for p in (folder / "a").glob("*.png"))
+    wanted = only[0][8:] if only else SHEETS
     for name in ids:
         idle = silhouette(HD / name / "idle/01.webp")
-        for sheet in "ab":
+        for sheet in wanted:
+            if not (folder / sheet / f"{name}.png").exists():
+                continue
             cels = list(figures(Image.open(folder / sheet / f"{name}.png").convert("RGBA"), name in WISPY))
             area = np.median([np.sqrt((c[..., 3] > 127).sum()) for c in cels])
             scale = idle / area * SCALE.get((name, sheet), 1)

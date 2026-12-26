@@ -8,7 +8,7 @@ import { TAU, mix, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 // A native move wears its species' flavour of the element; a learned move uses
 // the element's common look.
-const STYLE = { voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava" };
+const STYLE = { sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava" };
 const ELEMENT = { fire: "lava", water: "water", flora: "leaf", wind: "wind", thunder: "thunder", stone: "stone", steel: "steel", light: "light", dark: "shadow", aether: "aether", ice: "ice", neutral: "aura" };
 export const hasShotArt = id => Object.hasOwn(STYLE, id);
 
@@ -158,8 +158,37 @@ const DRAW = {
     for (let i = 4; i >= 0; i--) tools.flame(c, -i * .52, Math.sin(time * 17 + i) * .20, 1.35 - i * .18, 0, p, Math.sin(time * 18 + i));
   },
 };
+// The edge of a sword, thrown: a slim crescent with a hot inner line. Drawn the
+// same for any blade; the ink is the sword's own light or shadow.
+function slash(c, p, time) {
+  const edge = (r, w, color, k = 1) => {
+    c.beginPath(); c.ellipse(-.75, 0, r * 1.02, r * 1.52 * k, 0, -1.12, 1.12); c.ellipse(-.75 - w, 0, r * .98, r * 1.40 * k, 0, 1.02, -1.02, true); c.closePath(); c.fillStyle = color; c.fill();
+  };
+  softDisc(c, .1, 0, 1.9, p.light, .55);
+  for (let i = 2; i >= 1; i--) { c.save(); c.globalAlpha *= .30 / i; c.translate(-i * .55, 0); edge(1.45, .32, p.mid, 1 - i * .10); c.restore(); }
+  edge(1.62, .52, p.dark); edge(1.55, .40, p.mid); edge(1.50, .20, p.white);
+  for (let i = 0; i < 5; i++) { const y = (i - 2) * .62 + Math.sin(time * 14 + i) * .10; diamond(c, -.6 - Math.abs(i - 2) * .28, y, 0, .55, .05, i % 2 ? p.white : p.light); }
+}
+// Aqua Bullet: water packed hard by a punch. Round and heavy in front, drawn to
+// a stiff ragged point behind, like a bullet leaving a fist.
+function bullet(c, p, time) {
+  const ripple = Math.sin(time * 26) * .05;
+  softDisc(c, .1, 0, 1.75, p.light, .40);
+  for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-1.5, (i - 1) * .34); c.lineTo(-3.4 - i % 2 * .7, (i - 1) * .30); c.strokeStyle = p.light; c.lineWidth = .08; c.stroke(); }
+  const body = (k, color) => {
+    c.beginPath(); c.moveTo(.18 * k, -1.02 * k); c.bezierCurveTo(1.48 * k, -1.02 * k, 1.48 * k, 1.02 * k, .18 * k, 1.02 * k);
+    // Stiff steps toward the tail, not a soft teardrop.
+    for (const [x, y] of [[-.62, .84], [-.98, .52 + ripple], [-1.42, .50], [-1.72, .22], [-2.55, 0], [-1.72, -.22], [-1.42, -.50], [-.98, -.52 - ripple], [-.62, -.84]]) c.lineTo(x * k, y * k);
+    c.closePath(); c.fillStyle = color; c.fill();
+  };
+  body(1.10, p.deep); body(1, p.dark); body(.80, p.mid);
+  c.beginPath(); c.ellipse(.42, -.36, .46, .20, -.35, 0, TAU); c.fillStyle = p.white; c.fill();
+  c.beginPath(); c.ellipse(.30, .10, .78, .70, 0, -1.1, 1.1); c.strokeStyle = p.light; c.lineWidth = .11; c.stroke();
+}
 // A move without its own motion (a Soul Burst) flies as the grandest shape.
 export function drawShot(c, id, action, p, time, tools, flown = 9) {
+  if (action.motion === "slash") { if (action.move === "signature") c.scale(1.25, 1.25); slash(c, p, time); return true; }
+  if (action.technique && (action.technique.variantOf || action.technique.id) === "aqua-splash") { bullet(c, p, time); return true; }
   const shared = action.technique?.shared, style = shared ? ELEMENT[String(action.element || "neutral").toLowerCase()] || "aura" : STYLE[id];
   const draw = DRAW[style]; if (!draw) return false;
   const motion = action.technique?.motion || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
@@ -176,4 +205,6 @@ export function drawShot(c, id, action, p, time, tools, flown = 9) {
 }
 // Where a blast visibly leaves the body, as a share of the arena's body unit.
 // The path eases onto the collision line, so what you see is what can hit.
-export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33 };
+export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33, droplet: .345, miko: .28, umbrelette: .30 };
+// How far past the body the blast first shows, for a fist held at full stretch.
+export const REACH = { droplet: .055 };

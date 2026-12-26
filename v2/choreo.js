@@ -4,6 +4,7 @@
 // gives the same picture, so pausing, hitstop and slow motion stay in step.
 import { TRACKS } from "./choreo-tracks.js";
 import { techniqueIdentity } from "./technique-identity.js";
+import { poseEdits } from "./pose-edits.js";
 
 const TAU = Math.PI * 2;
 const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
@@ -15,11 +16,12 @@ const STARTUP = .18; // melee commits to its approach here (duel.js)
 export const choreographed = id => Object.hasOwn(TRACKS, id);
 export const poseCel = code => ({ clip: "pose-" + code[0], frame: Number(code[1]) - 1 });
 // Approved art that already shows its own full action keeps playing as drawn.
-const AUTHORED = /^move-(sword|reviewed)/;
+const AUTHORED = /^move-reviewed/;
+export const sheetsFor = id => TRACKS[id]?.sheets || "ab";
 
 const parsed = new Map();
 const words = part => part.trim().split(/\s+/).filter(Boolean);
-const beat = word => { const [pose, motion = "", effect = ""] = word.split("."); return { pose, motion, effect }; };
+const beat = word => { const [lead, main] = word.includes(">") ? word.split(">") : [null, word], [pose, motion = "", effect = ""] = main.split("."); return { pose, motion, effect, lead: lead ? beat(lead) : null }; };
 export function parseTrack(text) {
   if (!parsed.has(text)) {
     const [wind, run, pre, hits, end] = text.split("|").map(words);
@@ -28,9 +30,31 @@ export function parseTrack(text) {
   return parsed.get(text);
 }
 
+// A track is playable when all five parts are there, the parts that must show
+// something do, and every pose exists for this Monari.
+export function validTrack(id, text) {
+  if (typeof text !== "string" || text.split("|").length !== 5) return false;
+  const t = parseTrack(text), known = new RegExp("^[" + sheetsFor(id) + "][1-8]$");
+  const beats = [...t.wind, ...t.pre, ...t.hits, ...t.end];
+  return Boolean(t.wind.length && t.hits.length && t.end.length)
+    && [...beats, ...beats.map(b => b.lead).filter(Boolean)].every(b => known.test(b.pose) && (!b.motion || Object.hasOwn(MOTIONS, b.motion)))
+    && (!t.run || (t.run.pose === "r" ? sheetsFor(id).includes("r") : known.test(t.run.pose) && Object.hasOwn(GAITS, t.run.gait)));
+}
+// The name a move's track is kept under, for the Move animator.
+export function trackSlot(id, action, count = 1) {
+  if (action.technique) return techniqueIdentity(action.technique);
+  if (action.move === "strike") return "basic-" + (Math.max(1, count) - 1) % TRACKS[id].basic.length;
+  return { heavy: "charged", signature: "burst" }[action.move] || null;
+}
 const LIBRARY = { bolt: "shoot", twins: "shoot", wave: "wave", feather: "wave", breath: "breath", field: "field", claws: "strike", palm: "strike", combo: "strike", paw: "strike", kick: "strike", ram: "ram", rush: "ram" };
 // The track text for an action, or null when it should play its authored clip.
 export function trackFor(id, action, count = 1) {
+  const text = drawnTrack(id, action, count);
+  if (!text) return null;
+  const mine = poseEdits(id)[trackSlot(id, action, count)];
+  return mine && validTrack(id, mine) ? mine : text;
+}
+export function drawnTrack(id, action, count = 1) {
   const s = TRACKS[id];
   if (!s || !action || AUTHORED.test(action.animationClip || "")) return null;
   const technique = action.technique;
@@ -92,6 +116,8 @@ const GAITS = {
   wheel: s => ({ dy: .05 * Math.abs(Math.sin(s * 9)), rot: s * 12, ghosts: .7 }),
   burrow: s => ({ dy: -.17 + .02 * Math.sin(s * 30), sx: 1.04, sy: .94, ghosts: 0 }),
 };
+// One closing-in frame: a drawn run cycle, or a single pose carried by a gait.
+const stride = (run, s) => run.pose === "r" ? { ...REST, clip: "pose-r", frame: Math.floor(s * 17) % 8, ghosts: .35 } : compose(run.pose, GAITS[run.gait](s));
 const compose = (pose, motion) => ({ ...poseCel(pose), ...REST, ...motion });
 const pick = (list, k) => list[Math.min(list.length - 1, Math.floor(clamp(k) * list.length))];
 function spread(list, t, from, to, duration, fallback) {
@@ -101,8 +127,11 @@ function spread(list, t, from, to, duration, fallback) {
 }
 
 // When each hit pose snaps in, just ahead of its own contact or release.
+// A clean throw adds two poses of its own: held overhead, then let go.
+const marksOf = action => action.kind === "projectile" ? action.shots
+  : action.throwAt && action.clean ? [action.contacts[0], action.contacts[0] + .10, action.throwAt] : action.throwAt ? [action.contacts[0]] : action.contacts;
 export function hitTimes(action) {
-  const marks = action.kind === "projectile" ? action.shots : action.contacts;
+  const marks = marksOf(action);
   return marks.map((at, i) => at - Math.min(.045, (at - (i ? marks[i - 1] : 0)) * .45));
 }
 
@@ -118,28 +147,33 @@ export function actionPose(id, action, count = 1) {
   if (!text) {
     if (action.kind !== "defense") return null;
     const e = action.t; // brace: sink into the guard, then breathe behind it
-    return compose(s.guard, { sx: 1 + .10 * spring(e, 10, 24) + .008 * Math.sin(e * 8), sy: 1 - .10 * spring(e, 10, 24) - .008 * Math.sin(e * 8) });
+    return compose(s.guards?.[techniqueIdentity(action.technique)] || s.guard, { sx: 1 + .10 * spring(e, 10, 24) + .008 * Math.sin(e * 8), sy: 1 - .10 * spring(e, 10, 24) - .008 * Math.sin(e * 8) });
   }
-  const track = parseTrack(text), marks = action.kind === "projectile" ? action.shots : action.contacts;
+  const track = parseTrack(text), marks = marksOf(action);
   const melee = action.kind === "melee";
   if (melee && action.phase === "startup") return spread(track.wind, t, 0, STARTUP, d, "coil");
-  if (melee && action.phase === "approach" && track.run) return compose(track.run.pose, GAITS[track.run.gait]((action.approachTime || 0) + .02));
+  if (melee && action.phase === "approach" && track.run) return stride(track.run, (action.approachTime || 0) + .02);
   const snaps = hitTimes(action);
   if (t < snaps[0]) {
+    if (track.hits[0].lead && t > snaps[0] - .07) return compose(track.hits[0].lead.pose, MOTIONS[track.hits[0].lead.motion || "coil"](1, .2));
     if (melee && track.pre.length) return spread(track.pre, t, Math.min(STARTUP, snaps[0] - .01), snaps[0], d, "coil");
     return spread(track.wind, t, 0, snaps[0], d, "coil");
   }
   const last = marks.length - 1;
-  const settle = Math.min(.93, marks[last] + Math.max(.10, (1 - marks[last]) * (melee ? .34 : .55)));
+  // A planted strike holds its pose for as long as it can still connect.
+  const live = action.liveUntil && !action.landed ? action.liveUntil : 0;
+  const settle = Math.min(.93, Math.max(live, marks[last] + Math.max(.10, (1 - marks[last]) * (melee ? .34 : .55))));
   if (t < settle) {
     let n = 0;
     while (n < last && t >= snaps[n + 1]) n++;
     const item = track.hits[n % track.hits.length], end = n < last ? snaps[n + 1] : settle;
+    const next = n < last ? track.hits[(n + 1) % track.hits.length] : null;
+    if (next?.lead && t > snaps[n] + (end - snaps[n]) * .52) return compose(next.lead.pose, MOTIONS[next.lead.motion || "coil"](phase(t, snaps[n], end), .12));
     return compose(item.pose, (MOTIONS[item.motion] || MOTIONS[""])(phase(t, snaps[n], end), (t - snaps[n]) * d, (t - marks[n]) * d));
   }
   const item = pick(track.end, phase(t, settle, 1.001)), k = phase(t, settle, 1);
   // Melee fighters hop back to their mark; casters simply relax.
-  return compose(item.pose, { dy: melee ? .07 * Math.sin(Math.PI * k) : 0, sx: 1 + .03 * Math.sin(Math.PI * k), sy: 1 - .03 * Math.sin(Math.PI * k) });
+  return compose(item.pose, { dy: melee && track.run ? .07 * Math.sin(Math.PI * k) : 0, sx: 1 + .03 * Math.sin(Math.PI * k), sy: 1 - .03 * Math.sin(Math.PI * k) });
 }
 
 // The effect cues of an action, for fx/strikes.js.
@@ -147,7 +181,8 @@ export function hitCues(id, action, count = 1) {
   const text = trackFor(id, action, count);
   if (!text) return null;
   const track = parseTrack(text);
-  return { track, hits: (action.contacts || [action.contact ?? .55]).map((at, i) => ({ at, ...track.hits[i % track.hits.length] })) };
+  const marks = action.throwAt || action.kind === "projectile" ? marksOf(action) : action.contacts || [action.contact ?? .55];
+  return { track, hits: marks.map((at, i) => ({ at, ...track.hits[i % track.hits.length] })) };
 }
 
 // Every state outside an action: ready, charging, hurt, knocked out, cheering.
@@ -176,8 +211,16 @@ export function posesUsed(id) {
   const s = TRACKS[id];
   if (!s) return [];
   const texts = [...s.basic, s.charged, s.burst, ...Object.values(s.moves), ...["shoot", "wave", "breath", "field", "strike", "ram"].map(k => s[k]).filter(Boolean)];
-  const used = new Set([s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
-  for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) used.add(item.pose); if (t.run) used.add(t.run.pose); }
+  const used = new Set([...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
+  for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) { used.add(item.pose); if (item.lead) used.add(item.lead.pose); } if (t.run?.pose === "r") for (let n = 1; n < 9; n++) used.add("r" + n); else if (t.run) used.add(t.run.pose); }
   return [...used];
 }
 export { MOTIONS, GAITS };
+// The pose sheets a duel needs for this fighter's equipped moves.
+export function sheetsUsed(id, techniques = []) {
+  const s = TRACKS[id], used = new Set("ab");
+  if (!s) return [];
+  const add = text => { if (text) for (const code of text.match(/[a-z](?=\d)|r(?= run)/g) || []) used.add(code); };
+  [...s.basic, s.charged, s.burst, s.dodge, ...Object.values(poseEdits(id)), ...techniques.flatMap(t => [trackFor(id, { technique: t, kind: t.kind || "melee", move: t.clip, animationClip: t.animationClip }), s.guards?.[techniqueIdentity(t)]])].forEach(add);
+  return [...used].filter(code => sheetsFor(id).includes(code)).map(code => "pose-" + code);
+}

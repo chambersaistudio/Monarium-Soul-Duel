@@ -6,9 +6,10 @@ export const MAX_PNG=1_100_000;
 const combat=['idle','strike','heavy','cast','hurt','guard','signature','basic',...Array.from({length:4},(_,i)=>'tech-'+i),...['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'].map(m=>'move-'+m)],walking=['flarepaw','droplet','sproutodon','umbrelette'];
 // Kept in parity with the frontend registry by the approved-art regression.
 const authored:Record<string,string[]>={droplet:['move-combo'],miko:['move-sword','move-combo'],umbrelette:['move-sword','move-tentacles','move-claw-combo','move-coil-guard','move-grasp','move-lash','move-coil'],sproutodon:['move-reviewed-heavy','move-reviewed-cast'],duskhare:['move-reviewed-strike','move-reviewed-heavy','move-reviewed-cast']};
-// Umbrelet has its own rig instead of the shared battle poses.
-const poses=['pose-a','pose-b'];
-export function validFrameClip(id:string,clip:string):boolean{return ART_IDS.includes(id)&&[...combat,...(authored[id]||[]),...(id==='umbrelette'?[]:poses),...(walking.includes(id)?['walk','walk-up','walk-down']:[])].includes(clip);}
+// Battle pose sheets: a and b for everyone, a few extras.
+const sheets:Record<string,string>={miko:'abcs',droplet:'abc',sproutodon:'abcr',umbrelette:'abst'};
+const poses=(id:string)=>[...(sheets[id]||'ab')].map(code=>'pose-'+code);
+export function validFrameClip(id:string,clip:string):boolean{return ART_IDS.includes(id)&&[...combat,...(authored[id]||[]),...poses(id),...(walking.includes(id)?['walk','walk-up','walk-down']:[])].includes(clip);}
 export function decodeFramePng(value:unknown):{png:Buffer;sha:string}{
  if(typeof value!=='string'||!value.startsWith('data:image/png;base64,')||value.length>1_500_000)throw Error('Frame edits must be transparent PNG images at 512 × 512.');
  const encoded=value.slice(22);if(!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))throw Error('Invalid PNG data.');
