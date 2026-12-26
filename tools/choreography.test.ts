@@ -70,3 +70,11 @@ test('one retired move no longer wipes the rest of a saved loadout',async()=>{
  const {normalizeLoadout}=await import('../v2/loadouts.js');const kept=['miko-0','miko-2','miko-3'];
  const fixed=normalizeLoadout('miko',[...kept,'library-light-2'],30);assert.deepEqual(fixed.slice(0,3),kept);assert.equal(fixed[3],'miko-1');
 });
+test('every natural damaging move can land on an opponent standing at its own mark',()=>{
+ for(const id of Object.keys(monari))for(let i=0;i<4;i++){
+  const d=duel(id),t=d.p.techniques[i];if(!t.power||t.category==='Status'||t.clip==='guard')continue;
+  // Planted counters wait for the opponent to come in, and say so.
+  if(['duskhare-3','vine-lash','budzap-1'].includes(t.id)){assert.match(t.summary,/counter/i);continue;}
+  d.move('tech'+i);for(let n=0;n<700;n++)d.update(1/120);assert.ok(d.e.hp<d.e.max,id+' '+t.name+' lands');
+ }
+});

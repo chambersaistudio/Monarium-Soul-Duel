@@ -58,7 +58,7 @@ const KITS = {
     0: { name: "Tail Fan", clip: "cast", kind: "projectile", category: "Special", icon: "step", motion: "wave", push: .07, summary: "Whirls around and fans a wall of wind off its tail. Pushes back on a clean hit." },
     2: { name: "Cyclone Tumble", category: "Special", motion: "roll", summary: "Somersaults inside its own spinning gale and tumbles into the target." },
   },
-  budzap: { 1: { category: "Special", motion: "tail", summary: "Cracks its flower-bud tail like a whip and discharges on contact." } },
+  budzap: { 1: { category: "Special", motion: "tail", summary: "Cracks its flower-bud tail like a whip and discharges on contact. A counter: use it as the opponent comes in." } },
   zapolotl: { 1: { category: "Special", motion: "swim", summary: "Corkscrews forward through an electrified current." } },
   uvee: { 3: { category: "Special", summary: "Spins inside a ring of its own ribbons and glides through the target as pure Aether." } },
 };
@@ -67,7 +67,7 @@ const SUMMARY = {
   miko: { 0: "Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits.", 2: "Turns its back, then whips a high roundhouse kick through the target." },
   flarepaw: { 0: "Three burning palm strikes in the rhythm of a gentle-fist form.", 1: "Cups fire at the hip and pushes it out with both palms.", 2: "Takes a deep breath and roars out a spiral of flame.", 3: "Spins in and lands three heavy flaming palms, the last from the air." },
   droplet: { 1: "Lowers a shoulder and charges behind a spinning water wheel.", 2: "Twirls on one foot and flicks a cluster of bubbles.", 3: "Leaps and comes down with both frozen hands." },
-  sproutodon: { 0: "Whips its head forward so the sprout lashes out as a vine.", 1: "Fills its cheeks and spits one heavy seed.", 2: "Presses its hands to the ground; vines grab whoever is standing there.", 3: "Jumps and stomps, and roots burst up under the target." },
+  sproutodon: { 0: "Whips its head forward so the sprout lashes out as a vine. A counter: use it as the opponent comes in.", 1: "Fills its cheeks and spits one heavy seed.", 2: "Presses its hands to the ground; vines grab whoever is standing there.", 3: "Jumps and stomps, and roots burst up under the target." },
   voltkit: { 1: "Arches its back, then fires a bolt off its tail.", 2: "Leaps straight up and drops on the target claws first.", 3: "Two discharges: one from the roar, one from the tail." },
   pufflet: { 1: "One huge breath in, one hard gust out.", 3: "A puff and a tail flick send two little twisters." },
   uvee: { 0: "Gathers starlight at the chest and pushes it out.", 1: "Sweeps an arm and sends a tall crescent. Pushes back on a clean hit.", 2: "Raises both hands behind a ribbon mirror. Well-timed, it sends a blast back." },
