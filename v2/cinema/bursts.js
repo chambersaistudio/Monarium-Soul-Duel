@@ -41,7 +41,7 @@ const flarepaw = {
   finisher(c, w, h, f, t, art) {
     const U = unitOf(w, h), hits = PALMS.filter(p => f >= p.at).length, last = PALMS[Math.max(0, hits - 1)], fresh = f - last.at, big = f >= .94;
     const [sx, sy] = shake(t, U * .05 * (1 - phase(fresh, 0, .12))); c.save(); c.translate(sx, sy);
-    fill(c, w * 1.1, h * 1.1, hits % 2 ? "#ff8a1f" : "#ffcf52", hits % 2 ? "#6d0f03" : "#c12d06", .5, .5); radial(c, w, h, w * .5, h * .5, twos(t * 1.4), { color: hits % 2 ? "#ffe9a8" : "#5a0b02", alpha: .7, inner: .18, width: .035 });
+    fill(c, w * 1.1, h * 1.1, "#ff9a2a", "#8d1604", .5, .5); radial(c, w, h, w * .5, h * .5, twos(t), { color: hits % 2 ? "#ffd98a" : "#6d0f03", alpha: .6, inner: .18, width: .035 });
     const palm = art.palm;
     for (const [i, p] of PALMS.entries()) {
       const age = f - p.at; if (age < 0 || age > .62) continue;
@@ -176,7 +176,7 @@ const miko = {
   finisher(c, w, h, f, t, art, foe) {
     const U = unitOf(w, h), hold = f >= .74, n = SWINGS.filter(s => f >= s.at).length, last = SWINGS[Math.max(0, n - 1)], fresh = f - last.at, cx = w * .5, cy = h * .44;
     if (!hold) {
-      const light = n % 2 === 0; flat(c, w, h, light ? "#fff4cc" : GOLD.ink); radial(c, w, h, cx, cy, twos(t), { color: light ? "#c98612" : GOLD.rim, alpha: .55, inner: .26 });
+      const light = false; flat(c, w, h, light ? "#fff4cc" : GOLD.ink); radial(c, w, h, cx, cy, twos(t), { color: light ? "#c98612" : GOLD.rim, alpha: .55, inner: .26 });
       const [sx, sy] = shake(t, U * .06); foeShape(c, foe, cx + sx, cy + sy, U * .52, light ? GOLD.ink : "#fff3c2", { wide: w * .78 });
       SWINGS.slice(0, n).forEach((s, i) => { const age = f - s.at, k = phase(age, 0, .06), thick = U * mix(.062, .008, easeOut(phase(age, .03, .26))); ray(c, w, h, cx + s.dx * w, cy + s.dy * h, s.a, k, thick, [[GOLD.rim, 1.9], ["#fffdf0", 1]]); });
       // Miko is only ever seen at the end of a cut.

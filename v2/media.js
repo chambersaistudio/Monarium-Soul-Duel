@@ -60,6 +60,26 @@ document.addEventListener("visibilitychange", () => {
     cue?.pause();
   } else if (enabled) track?.play().catch(() => {});
 });
+// Recorded voices and movie sound, decoded ahead of time so they start on cue.
+const flag = (key, value) => { try { if (value === undefined) return localStorage.getItem(key) !== "off"; localStorage.setItem(key, value ? "on" : "off"); } catch {} return value ?? true; };
+let voices = flag("monarium-v2-voices"), movies = flag("monarium-v2-movies");
+export const voicesEnabled = () => voices;
+export const setVoices = value => { voices = flag("monarium-v2-voices", value); };
+export const moviesEnabled = () => movies;
+export const setMovies = value => { movies = flag("monarium-v2-movies", value); };
+const clips = new Map();
+export function loadClip(url) {
+  if (!audioCtx) return Promise.resolve(null);
+  if (!clips.has(url)) clips.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then(b => audioCtx.decodeAudioData(b)).catch(() => { clips.delete(url); return null; }));
+  return clips.get(url);
+}
+// Returns a stop function. `from` starts part way through a clip.
+export function playClip(buffer, { volume = 1, loop = false, from = 0 } = {}) {
+  if (!enabled || !buffer || !audioCtx || audioCtx.state !== "running" || from >= buffer.duration) return () => {};
+  const source = audioCtx.createBufferSource(), gain = audioCtx.createGain(); source.buffer = buffer; source.loop = loop; gain.gain.value = volume; source.connect(gain); gain.connect(audioCtx.destination); source.start(0, from);
+  return (fade = .08) => { try { const now = audioCtx.currentTime; gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(.0001, now + fade); source.stop(now + fade + .02); } catch {} };
+}
+export function duckMusic(level = 1) { if (track) track.volume = .23 * level; }
 export function tone(
   start,
   end,

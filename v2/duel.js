@@ -110,7 +110,8 @@ export class Duel {
     actor.aura -= cost;
     if (technique) actor.cooldowns[slot] = technique.cooldown * speedRecovery(actor.stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
     if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(actor.stats.speed);
-    if (move === "signature") { actor.burst = 0; signatureSound(actor.id); }
+    // A Soul Burst can open with its movie; the fight waits until it is over.
+    if (move === "signature") { actor.burst = 0; if (!this.events.burst?.(actor)) signatureSound(actor.id); }
     this.attack(actor, move, technique);
     maintainPractice(actor,actor.practice);
     if (move === "guard") tone(210, 295, .16, "triangle");

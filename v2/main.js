@@ -42,6 +42,9 @@ import { Field } from "./field.js";
 import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
+import { creature, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
+import { BurstMovie, SummitScene, prepareBurst, prepareSummit } from "./cinema/player.js";
+import { MOVIES } from "./cinema/bursts.js";
 
 const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames()]);
 const stick = new Thumbstick();
@@ -125,6 +128,8 @@ let save = load(),
   height = 1,
   last = 0,
   lastHud = "",
+  movie = null,
+  metErix = false,
   noticeTimer;
 const commitSave=createCampaignWriter({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},save);
 const hint = (msg) => {
@@ -154,6 +159,43 @@ function cancelInput() {
   if (duel) duel.guardHeld = false;
   document.querySelectorAll(".held").forEach((e) => e.classList.remove("held"));
   screen.querySelector("[data-run]")?.setAttribute("aria-pressed", "false");
+}
+// The movies flash and cut quickly, so a device set to reduced motion skips them.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function openMovie(make) {
+  const next = make(() => { movie = null; delete app.dataset.movie; last = performance.now(); });
+  if (!next) return false;
+  cancelInput(); movie = next; app.dataset.movie = next.kind; return true;
+}
+function drawBattle() {
+  const cap = screen.querySelector(".battle-deck")?.getBoundingClientRect().top || height;
+  const groundCap = screen.querySelector(".dock-center .energy")?.getBoundingClientRect().top || cap;
+  duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
+}
+function burstMovie(actor) {
+  if (!moviesEnabled() || calm.matches || movie || !duel) return false;
+  const fight = duel, mine = actor === fight.p, foe = mine ? fight.e : fight.p;
+  return openMovie(end => BurstMovie.start(app, { id: actor.id, bonder: mine ? fight.bonder : fight.enemyBonder, foe: creature(foe.id), battle: drawBattle, done: end }));
+}
+// The first meeting on the terrace is a scene; after that he keeps it short.
+async function meetErix(record) {
+  const fight = () => startBattle(save.active, "uvee", "erix", record);
+  app.dataset.loading = "The Observation Terrace…";
+  let art = null; try { art = await prepareSummit(save.avatar); } catch {}
+  delete app.dataset.loading; if (mode !== "field" || movie) return;
+  if (!art) { story("erix", "Erix", "You climbed all this way just to stare? Uvee, take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
+  metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
+}
+function scenes() {
+  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div>' + round("close", "Close", "close") + '</div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="start-grid">' + Object.entries(MOVIES).map(([id, m]) => button("scene-" + id, monari[id].name + " · " + m.words.join(" ").toLowerCase().replace(/\b\w/g, l => l.toUpperCase()), "secondary", "burst")).join("") + "</div>", async act => {
+    if (act === "close") { closePanel(); return; }
+    const id = act.slice(6), back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
+    const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
+    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareBurst(id, bonder), warmCreature(rival)]); } catch {}
+    delete app.dataset.loading; if (mode !== "title" || movie) return;
+    const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
+    if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
+  });
 }
 function closePanel() {
   panel = "";
@@ -222,6 +264,7 @@ function title() {
     button("practice", "Practice duel", "ghost", "swords") +
     button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
+    button("scenes", "Watch scenes", "ghost", "play") +
     "</div></div></main>" +
     '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.8</span></footer>';
 }
@@ -460,7 +503,8 @@ function interact(location){
   }
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
-    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"A government appointment is a beginning, not proof of ability. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level+" · "+record.team.length+" Monari");return;
+    if(!save.erixWins&&!metErix&&!calm.matches){meetErix(record);return;}
+    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"Back again. I don’t work for anyone, and I don’t need an audience. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level+" · "+record.team.length+" Monari");return;
   }
   if(location==="grunt"){
     if(save.rescued){story("obelisk_grunt","Abandoned supply post","The transport cages are open. The freed SoulSprites have returned to the glade. Amari is waiting by the old stone terrace.");return;}
@@ -469,7 +513,7 @@ function interact(location){
   }
   if(location==="sera"){
     const record=encounterOptions(save,"trainer");
-    story("sera","Field Bonder Sera","The coast’s wild partners fight differently from the forest’s. I can help you test your team before Erix’s assessment.",()=>startBattle(save.active,record.id,"trainer",record),"Spar with Sera · Lv. "+record.level);
+    story("sera","Field Bonder Sera","The coast’s wild partners fight differently from the forest’s. I can help you test your team before you face Erix. He trains alone up on the terrace.",()=>startBattle(save.active,record.id,"trainer",record),"Spar with Sera · Lv. "+record.level);
   }
 }
 function fieldJournal(){
@@ -534,12 +578,14 @@ function bag(){modal("bag",bagView(),()=>startMenu());}
 function startMenu(){
   if(mode!=="field")return;
   const lead=save.active;
-  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div>'+round("resume","Return to field","close")+'</div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monarium Codex","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("title","Title screen","secondary","back")+'</div>',act=>{
+  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div>'+round("resume","Return to field","close")+'</div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monarium Codex","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("title","Title screen","secondary","back")+'</div>',act=>{
     if(act==="team"){team();return;}
     if(act==="codex"){codex();return;}
     if(act==="bag"){bag();return;}
     if(act==="journal"){fieldJournal();return;}
     if(act==="sound"){setSound(!soundEnabled());startMenu();return;}
+    if(act==="voices"){setVoices(!voicesEnabled());startMenu();return;}
+    if(act==="movies"){setMovies(!moviesEnabled());startMenu();return;}
     if(act==="title"){persist();title();return;}
     closePanel();renderFieldHUD();
   });
@@ -558,7 +604,7 @@ function startBattle(id, enemy, kind, record=null) {
     id,
     enemy,
     kind,
-    { hint, finish: finishBattle },
+    { hint, finish: finishBattle, burst: burstMovie },
     kind === "practice" ? [] : save.team,
     {partners:kind==="practice"?{}:save.partners,
       ...(kind==="practice"?{practice:practiceConfig}:{}),
@@ -584,6 +630,7 @@ function startBattle(id, enemy, kind, record=null) {
     prepareArena(width < viewHeight),
   ]).then(() => {
     if (duel !== encounter) return;
+    readyMovies();
     encounter.loading = false;
     delete app.dataset.loading;
     lastHud = "";
@@ -653,8 +700,13 @@ function tellAdvice(d) {
   const foe = monari[d.e.id], type = d.tell.startsWith("tech") ? moveType(foe, d.e.techniques[Number(d.tell.slice(4))]) : slotType(foe, d.tell);
   return MOVE_TYPES[type].label + ({ rush: " · Counter, guard or step", long: " · Guard or step", ground: " · Step away", mid: " · Guard or step", stand: " · Don’t run in", guard: "", heal: " · Attack now" })[type];
 }
+// Fetch a Soul Burst movie while the meter is still filling.
+function readyMovies() {
+  if (!moviesEnabled() || calm.matches) return;
+  prepareBurst(duel.p.id, duel.bonder); prepareBurst(duel.e.id, duel.enemyBonder);
+}
 function updateBattleHUD() {
-  if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";}
+  if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";readyMovies();}
   const d = duel,
     values = [
       d.p.hp,
@@ -820,6 +872,7 @@ function doAction(act) {
   }
   if (act === "practice") pick("practice");
   else if (act === "erix-test") pick("erix-test");
+  else if (act === "scenes") scenes();
   else if (act === "guide") guide();
   else if (act === "codex") codex();
   else if (act === "pause") pause();
@@ -833,7 +886,7 @@ document.addEventListener("click", (e) => {
   if (el) doAction(el.dataset.do);
 });
 screen.addEventListener("pointerdown", (e) => {
-  if (panel || e.button !== 0) return;
+  if (movie || panel || e.button !== 0) return;
   const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   if (!el) return;
   e.preventDefault();
@@ -897,6 +950,12 @@ window.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,textarea"))
     return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (movie) {
+    if (e.repeat || (e.target.closest?.(".movie-controls button") && (k === "Enter" || k === " "))) return;
+    e.preventDefault(); unlockAudio();
+    if (k === "Escape") movie.finish(); else if (k === "m") movie.toggleVoice?.(); else if (k === "1" || k === "2") movie.answer?.(Number(k) - 1); else if (["Enter", " ", "e", "a", "j"].includes(k)) movie.tap();
+    return;
+  }
   if (k === "Escape") {
     if (e.repeat) return;
     if (panel) {
@@ -960,13 +1019,13 @@ window.addEventListener("keyup", (e) => {
 });
 window.addEventListener("blur", () => {
   cancelInput();
-  if (mode === "battle" && !panel && !duel?.over) pause();
+  if (mode === "battle" && !panel && !movie && !duel?.over) pause();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     persist();
     cancelInput();
-    if (mode === "battle" && !panel && !duel?.over) pause();
+    if (mode === "battle" && !panel && !movie && !duel?.over) pause();
   }
 });
 window.addEventListener("pagehide", persist);
@@ -998,7 +1057,10 @@ function tick(t) {
   const steps = Math.max(1, Math.ceil(elapsed * 60));
   const dt = elapsed / steps;
   last = t;
-  if (mode === "field" && field) {
+  if (movie) {
+    movie.update(elapsed);
+    if (movie) movie.draw(ctx, width, height);
+  } else if (mode === "field" && field) {
     if (!panel) {
       const dx = stick.id !== null ? stick.x : Number(keys.has("right")) - Number(keys.has("left"));
       const dy = stick.id !== null ? stick.y : Number(keys.has("down")) - Number(keys.has("up"));
@@ -1023,12 +1085,8 @@ function tick(t) {
     }
     field.draw(ctx, width, height);
   } else if (mode === "battle" && duel) {
-    for (let i = 0; i < steps && !panel; i++) duel.update(dt);
-    const cap =
-      screen.querySelector(".battle-deck")?.getBoundingClientRect().top ||
-      height;
-    const groundCap = screen.querySelector(".dock-center .energy")?.getBoundingClientRect().top || cap;
-    duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
+    for (let i = 0; i < steps && !panel && !movie; i++) duel.update(dt);
+    drawBattle();
     updateBattleHUD();
   }
   requestAnimationFrame(tick);

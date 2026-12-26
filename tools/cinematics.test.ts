@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import { existsSync, statSync } from "node:fs";
+import test from "node:test";
+// @ts-ignore JavaScript modules
+import { MOVIES, CUES, movieArt, movieLength, movieOpens } from "../v2/cinema/bursts.js";
+// @ts-ignore
+import { BEATS, FIRST, beatLength, summitArt } from "../v2/cinema/summit.js";
+// @ts-ignore
+import { SECONDS, MOUTHS } from "../v2/cinema/voices.js";
+const file = (url: string) => assert.ok(existsSync("." + url) && statSync("." + url).size > 0, url);
+
+test("every Soul Burst movie has its pictures, its sound and a readable timeline", () => {
+  for (const id of Object.keys(MOVIES)) {
+    for (const bonder of ["player", "amari", "erix"]) Object.values(movieArt(id, bonder)).forEach(url => file(url as string));
+    file(`/v2/assets/cinema/sound/${id}.mp3`);
+    assert.ok(CUES.call < CUES.hero && CUES.hero < CUES.finish && CUES.finish < movieOpens(id) && movieOpens(id) < movieLength(id), id);
+    assert.ok(movieLength(id) < 5.6, id + " stays short");
+  }
+  file("/v2/assets/fonts/anton-caps.woff2");
+});
+test("the terrace scene reaches its end down both answers, and every line has a voice", () => {
+  Object.values(summitArt()).forEach(url => file(url as string));
+  for (const pick of [0, 1]) {
+    let beat: string | null = FIRST, steps = 0;
+    while (beat) { const b: any = BEATS[beat]; assert.ok(b, beat); assert.ok(beatLength(beat, SECONDS) > 0); if (b.voice) { file(`/v2/assets/cinema/voice/${b.voice}.mp3`); assert.ok(SECONDS[b.voice] > 0); assert.match(MOUTHS[b.voice], /^[012]+$/); } beat = b.answers ? b.next[pick] : b.next; assert.ok(++steps < 20); }
+  }
+});

@@ -304,8 +304,8 @@ button:active,
   flex-wrap: wrap;
   gap: 8px;
 }
-.sub-actions > [data-do="erix-test"] {
-  flex-basis: 100%;
+.sub-actions > button {
+  flex: 1 1 calc(50% - 4px);
 }
 .sub-actions svg {
   color: #e8d5a6;
@@ -1739,3 +1739,12 @@ button:active,
 .type-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 4px}
 .type-legend b{display:block;font-size:14px;margin-top:4px}.type-legend small{display:block;font-size:12.5px;line-height:1.35;color:#c3d2cb}
 .matchup-moves li{grid-template-columns:36px minmax(0,1fr) auto}
+
+/* Movies play on the scene canvas. Clear buttons lie over the painted ones. */
+#app[data-movie] #screen,#app[data-movie] #notice{visibility:hidden}
+.movie-controls{position:absolute;inset:0;z-index:60;cursor:pointer;touch-action:manipulation}
+.movie-controls button{position:absolute;padding:0;border:0;background:transparent;border-radius:14px;cursor:pointer}
+.movie-controls button[hidden]{display:none}
+.movie-controls button:focus-visible{outline:3px solid #ffe7a8;outline-offset:2px}
+.movie-words{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.sheet .start-grid .btn span{white-space:normal}
