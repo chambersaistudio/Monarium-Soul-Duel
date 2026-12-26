@@ -10,6 +10,12 @@ let prepared;
 const frame=(clip,n)=>({clip,n});
 
 const recipes=TECHNIQUE_RECIPES;
+// Every Monari ships all four native slots. A native move that waits in reserve
+// keeps its slot, and moves with authored clips are never generated here.
+const nativeSlots=m=>['tech-0','tech-1','tech-2','tech-3'].map((clip,i)=>{
+ const t=[...m.techniques,...(m.reserve||[])].find(t=>t.animationClip===clip)||m.techniques[i];
+ return {clip,motion:t.motion,base:t.clip};
+});
 export const produceTechniqueArt=()=>prepared??=(async()=>{
  const digest=createHash('sha256');for(const path of ['tools/hd-art/techniques/export.mjs','v2/technique-recipes.js','v2/move-library.js','v2/data.js','v2/expansion-data.js','v2/survey-species.js','v2/uvee-data.js'])digest.update(await readFile(path));
  for(const name of ['flarepaw-palm','duskhare-cross','duskhare-rise','duskhare-gather','miko-kick','uvee-orb','lavyke-rush','lavyke-bound'])digest.update(await readFile(keysRoot+'/'+name+'.webp'));
@@ -17,12 +23,12 @@ export const produceTechniqueArt=()=>prepared??=(async()=>{
  for(const clip of ['strike','heavy','cast','guard'])for(let n=1;n<=8;n++)
   digest.update(await readFile('v2/assets/hd/umbrelette/'+clip+'/'+String(n).padStart(2,'0')+'.webp'));
  const buildVersion=digest.digest('hex'),stamp='v2/assets/hd/.techniques-version';
- try{if((await readFile(stamp,'utf8'))===buildVersion){await Promise.all([...ids,'uvee-astral'].flatMap(id=>['basic',...monari[id==='uvee-astral'?'uvee':id].techniques.map(t=>t.animationClip),...LIBRARY_MOTIONS.map(m=>'move-'+m)].flatMap(clip=>Array.from({length:8},(_,i)=>stat('v2/assets/hd/'+id+'/'+clip+'/'+String(i+1).padStart(2,'0')+'.webp')))));return;}}catch{}
+ try{if((await readFile(stamp,'utf8'))===buildVersion){await Promise.all([...ids,'uvee-astral'].flatMap(id=>['basic',...nativeSlots(monari[id==='uvee-astral'?'uvee':id]).map(t=>t.clip),...LIBRARY_MOTIONS.map(m=>'move-'+m)].flatMap(clip=>Array.from({length:8},(_,i)=>stat('v2/assets/hd/'+id+'/'+clip+'/'+String(i+1).padStart(2,'0')+'.webp')))));return;}}catch{}
  for(const root of [...ids,'uvee-astral']){
   const id=root==='uvee-astral'?'uvee':root,m=monari[id];
   const originals=new Map();for(const clip of ['idle','strike','heavy','cast','guard'])for(let n=1;n<=8;n++)originals.set(clip+'/'+n,await sharp(await readFile('v2/assets/hd/'+root+'/'+clip+'/'+String(n).padStart(2,'0')+'.webp')).png().toBuffer());
   const custom={};for(const name of root==='uvee-astral'?[]:id==='flarepaw'?['palm']:id==='duskhare'?['cross','rise','gather']:id==='miko'?['kick']:id==='uvee'?['orb']:id==='lavyke'?['rush','bound']:[]){custom[name]=await sharp(await readFile(keysRoot+'/'+id+'-'+name+'.webp')).png().toBuffer();}
-  const motions=[{clip:'basic',motion:m.basic.motion,base:'strike'},...m.techniques.map(t=>({clip:t.animationClip,motion:t.motion,base:t.clip})),...LIBRARY_MOTIONS.map(motion=>({clip:'move-'+motion,motion,base:baseClip(motion)}))];
+  const motions=[{clip:'basic',motion:m.basic.motion,base:'strike'},...nativeSlots(m),...LIBRARY_MOTIONS.map(motion=>({clip:'move-'+motion,motion,base:baseClip(motion)}))];
   for(const spec of motions){const dest='v2/assets/hd/'+root+'/'+spec.clip;await mkdir(dest,{recursive:true});const seq=recipes[spec.motion]||recipes.claws;
    await Promise.all(Array.from({length:8},async(_,i)=>{
     const t=i/7,s=Math.sin(t*Math.PI),loop=Math.sin(t*Math.PI*2),active=i>=2&&i<=5;let base=originals.get(spec.base+'/'+seq[i])||originals.get('cast/'+seq[i]);
