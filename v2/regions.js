@@ -13,4 +13,8 @@ export const region=id=>REGIONS[regionId(id)];
 export function polygonContains(x,y,points){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [a,b]=points[i],[c,d]=points[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)yes=!yes;}return yes;}
 export function regionWalkable(map,x,y){const r=region(map);return Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<768&&y<512&&polygonContains(x,y,r.territory)&&!(r.solids||[]).some(p=>polygonContains(x,y,p));}
 export function inHabitat(map,x,y){return region(map).grass.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);}
+// A habitat keeps pace with whoever explores it, up to its own limit, so there is
+// always a fair fight nearby and the far regions stay the wild ones.
+const WILD_LIMIT={forest:26,coast:30,meadow:36,ridge:46,fen:58};
+export const wildLevel=(map,rolled,lead)=>Math.max(rolled,Math.min(WILD_LIMIT[map]||20,lead-2+rolled%4));
 export function rollEncounter(map,random=Math.random){const r=region(map);if(!r.encounters)return null;const total=r.encounters.reduce((n,[,w])=>n+w,0);let pick=Math.max(0,Math.min(.999999,random()))*total;let id=r.encounters.at(-1)[0];for(const [candidate,w]of r.encounters){pick-=w;if(pick<0){id=candidate;break;}}return {id,level:r.levels[0]+Math.floor(Math.max(0,Math.min(.999999,random()))*(r.levels[1]-r.levels[0]+1)),bondLevel:1,map:regionId(map)};}

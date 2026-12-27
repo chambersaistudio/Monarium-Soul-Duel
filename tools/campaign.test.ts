@@ -48,7 +48,7 @@ test('grass encounters require movement, have an entry grace and do not retrigge
 test('full assignment persists partner growth, rescue, rival escalation and research across save recovery',()=>{
  const s=fresh();result(s,'renzo');changeRegion(s,'forest');joinPartner(s,'miko',6);result(s,'grunt');assert.ok(s.rescued);result(s,'amari');assert.equal(encounterOptions(s,'amari').level,13);changeRegion(s,'coast');joinPartner(s,'pangnor',9);result(s,'erix');assert.equal(encounterOptions(s,'erix').level,13);assert.ok(submitResearch(s)>0);assert.equal(submitResearch(s),0);
  const map=new Map(),storage={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>map.set(k,v)};writeCampaign(storage,s);s.health.droplet=17;writeCampaign(storage,s);const restored=readCampaign(storage);assert.deepEqual(restored,s);assert.deepEqual(decodeCampaign(JSON.stringify(s)),s);map.set(SAVE_KEY,'broken');assert.equal(readCampaign(storage).amariWins,1);assert.equal(readCampaign(storage).map,'coast');assert.throws(()=>decodeCampaign('{bad'));assert.throws(()=>decodeCampaign('{"version":1}'));assert.throws(()=>decodeCampaign(JSON.stringify(createCampaign())));
- for(let n=0;n<20;n++)result(s,'erix');assert.equal(encounterOptions(s,'erix').level,30);
+ for(let n=0;n<20;n++)result(s,'erix');assert.equal(encounterOptions(s,'erix').level,60);
 });
 test('only reviewed thin-outline designs receive an additional stroke, including alternate-form safety',()=>{
  for(const id of ['sproutodon','pangnor'])assert.equal(outlineWidthFor(id),3);

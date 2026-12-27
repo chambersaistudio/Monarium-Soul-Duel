@@ -23,10 +23,13 @@ KEYS = ROOT / "tools/hd-art/battle-poses/keys"
 HD = ROOT / "v2/assets/hd"
 SIZE, FOOT_X, FOOT_Y = 512, 256, 450
 # Hand corrections after comparing heads side by side with the idle cel.
-SCALE = {}
+SCALE = {("mirox", "s"): 1.17}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6)}
+# Evolved stages (v2/stages.js). They have no idle clip to be measured against, so
+# the biggest pose fills the canvas and battle-scale.js sets the size in a duel.
+STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane"}
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli"}
 
@@ -101,19 +104,42 @@ def place(cel, scale):
     return canvas, size, y
 
 
+def solid_size(cels):
+    return np.median([np.sqrt((c[..., 3] > 127).sum()) for c in cels])
+
+
+def stage_scales(folder, name, wanted):
+    """One body size across all of a stage's sheets, as large as the canvas allows."""
+    sheets = {s: list(figures(Image.open(folder / s / f"{name}.png").convert("RGBA"), False)) for s in wanted if (folder / s / f"{name}.png").exists()}
+    body = solid_size(sheets["b"])
+    ratio = {s: body / solid_size(c) if s in "ab" else SCALE.get((name, s), 1) for s, c in sheets.items()}
+    fit = min(min(500 / (c.shape[1] * ratio[s]), 440 / (c.shape[0] * ratio[s])) for s, cels in sheets.items() for c in cels)
+    return {s: ratio[s] * fit for s in sheets}
+
+
+# Head and shoulders of the ready stance: left, top and side of the crop on the 512 canvas.
+PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (165, 20, 200)}
+
+
+def portrait(name):
+    x, y, side = PORTRAIT[name]
+    cel = Image.open(KEYS / name / "pose-b/01.webp").crop((x, y, x + side, y + side)).resize((256, 256), Image.LANCZOS)
+    cel.save(KEYS / name / "portrait.webp", "WEBP", quality=92, method=4)
+
+
 def main():
     folder = Path(sys.argv[1])
     only = [a for a in sys.argv[2:] if a.startswith("--sheet=")]
     ids = [a for a in sys.argv[2:] if not a.startswith("--")] or sorted(p.stem for p in (folder / "a").glob("*.png"))
     wanted = only[0][8:] if only else SHEETS
     for name in ids:
-        idle = silhouette(HD / name / "idle/01.webp")
+        staged = stage_scales(folder, name, wanted) if name in STAGES else None
+        idle = None if staged else silhouette(HD / name / "idle/01.webp")
         for sheet in wanted:
             if not (folder / sheet / f"{name}.png").exists():
                 continue
             cels = list(figures(Image.open(folder / sheet / f"{name}.png").convert("RGBA"), name in WISPY))
-            area = np.median([np.sqrt((c[..., 3] > 127).sum()) for c in cels])
-            scale = idle / area * SCALE.get((name, sheet), 1)
+            scale = staged[sheet] if staged else idle / solid_size(cels) * SCALE.get((name, sheet), 1)
             out = KEYS / name / f"pose-{sheet}"
             out.mkdir(parents=True, exist_ok=True)
             notes = []
@@ -126,6 +152,8 @@ def main():
                 if size[0] > SIZE - 8 or top < 0:
                     notes.append(f"{n}:{size}")
                 canvas.save(out / f"{n:02d}.webp", "WEBP", quality=92, alpha_quality=100, method=4)
+            if staged and sheet == "b":
+                portrait(name)
             print(f"{name:11s} {sheet} scale {scale:.3f}", "too large " + " ".join(notes) if notes else "")
 
 

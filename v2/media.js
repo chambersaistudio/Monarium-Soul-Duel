@@ -3,6 +3,7 @@ import { rootArt } from "./data.js";
 export {
   warmCreature,
   warmDuel,
+  warmStage,
   warmWalker,
   creature,
   person,

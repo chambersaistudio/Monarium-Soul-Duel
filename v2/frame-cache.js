@@ -12,7 +12,8 @@ const stills = new Map();
 // Six Amari movement clips plus follower/duel clips. Left mirrors right,
 // avoiding duplicate decoded textures. GPU textures are disposable,
 // compressed WebP bytes are kept for quick re-entry and repeated moves.
-const maxClips = 18;
+// A stage change adds the grown form's own sheets.
+const maxClips = 22;
 function archive(name) {
   if (!archives.has(name)) {
     const read = fetch("/v2/art/" + name + ".zip")
@@ -104,6 +105,7 @@ export function warmCreature(id) {
   return creatureClip(id, "idle").ready;
 }
 export const warmAction=(id,clip)=>creatureClip(id,clip).ready;
+export const warmStage=(skin,techniques=[])=>Promise.all(sheetsUsed(skin,techniques).map(clip=>warmAction(skin,clip)));
 export async function warmDuel(id,techniques=[]) {
   // Prefetch compressed native actions, but decode only idle/basic now. A pair
   // of fighters must not eagerly allocate every 512px technique on a phone.

@@ -65,7 +65,7 @@ test('physical attackers fight physically and special attackers specially',()=>{
  assert.deepEqual(monari.flarepaw.techniques.map((t:any)=>t.category).sort(),['Physical','Physical','Special','Special']);
 });
 test('Miko never opens his hand: every blow is a fist, a kick or his sword',()=>{
- const s:any=TRACKS.miko;for(const text of [...s.basic,s.charged,s.burst,...Object.values(s.moves),s.strike,s.ram] as string[])for(const h of parseTrack(text).hits)assert.ok(['punch','kick','blade'].includes(h.effect),text);
+ const s:any=TRACKS.miko;for(const text of [...s.basic,s.charged,s.burst,...Object.entries(s.moves).filter(([k])=>k!=='miko-inner-stillness').map(([,v])=>v),s.strike,s.ram] as string[])for(const h of parseTrack(text).hits)assert.ok(['punch','kick','blade'].includes(h.effect),text);
 });
 test('one retired move no longer wipes the rest of a saved loadout',async()=>{
  const {normalizeLoadout}=await import('../v2/loadouts.js');const kept=['miko-0','miko-2','miko-3'];

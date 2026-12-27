@@ -3,6 +3,7 @@
 // here is read back by collision, damage or AI, and the same action time always
 // gives the same picture, so pausing, hitstop and slow motion stay in step.
 import { TRACKS } from "./choreo-tracks.js";
+import { STAGE_BASE } from "./stages.js";
 import { techniqueIdentity } from "./technique-identity.js";
 import { poseEdits } from "./pose-edits.js";
 
@@ -13,11 +14,12 @@ const smooth = n => n * n * (3 - 2 * n);
 const easeOut = n => 1 - (1 - n) ** 3;
 const STARTUP = .18; // melee commits to its approach here (duel.js)
 
-export const choreographed = id => Object.hasOwn(TRACKS, id);
+// A grown stage fights with its own drawings of its young form's poses.
+export const choreographed = id => Object.hasOwn(TRACKS, id) || Object.hasOwn(STAGE_BASE, id);
 export const poseCel = code => ({ clip: "pose-" + code[0], frame: Number(code[1]) - 1 });
 // Approved art that already shows its own full action keeps playing as drawn.
 const AUTHORED = /^move-reviewed/;
-export const sheetsFor = id => TRACKS[id]?.sheets || "ab";
+export const sheetsFor = id => TRACKS[STAGE_BASE[id] || id]?.sheets || "ab";
 
 const parsed = new Map();
 const words = part => part.trim().split(/\s+/).filter(Boolean);
@@ -218,6 +220,7 @@ export function posesUsed(id) {
 export { MOTIONS, GAITS };
 // The pose sheets a duel needs for this fighter's equipped moves.
 export function sheetsUsed(id, techniques = []) {
+  id = STAGE_BASE[id] || id;
   const s = TRACKS[id], used = new Set("ab");
   if (!s) return [];
   const add = text => { if (text) for (const code of text.match(/[a-z](?=\d)|r(?= run)/g) || []) used.add(code); };

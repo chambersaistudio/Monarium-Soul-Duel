@@ -13,7 +13,7 @@ export const BONDERS=Object.freeze({
 export function bonderWins(save,id){return Math.max(0,Math.floor(id==='amari'?save.amariWins||0:id==='erix'?save.erixWins||0:save.bonderWins?.[id]??(id==='sera'?save.trainerWins||0:0)));}
 export function bonderEncounter(save,id){
  const b=BONDERS[id];if(!b)return null;const wins=bonderWins(save,id),size=Math.min(b.team.length,1+Math.floor(wins/2));
- const cap=id==='amari'||id==='erix'?30:40,level=Math.min(cap,b.level+wins*3),bondLevel=Math.min(9,4+Math.floor(wins/2));
+ const cap=60,level=Math.min(cap,b.level+wins*3),bondLevel=Math.min(9,4+Math.floor(wins/2));
  const team=b.team.slice(0,size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel}));
  return {...team[0],trainerId:id,trainerName:b.name,sprite:b.sprite,team,wins};
 }

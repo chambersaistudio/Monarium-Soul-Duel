@@ -22,6 +22,13 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  nimbli:{feet:1.9,sourceHeight:310,basis:'Small floating spirit'},
  zapolotl:{feet:2.1,sourceHeight:257,basis:'Low axolotl body'},
  lambeau:{feet:2.8,sourceHeight:310,basis:'Rounded wool defender'},
+ // Grown stages. Bigger than their young, and still small enough for a phone.
+ mirox:{feet:4.5,sourceHeight:367,basis:'Tall adult martial artist'},
+ volkrax:{feet:4.1,sourceHeight:347,basis:'Long-necked young drake'},
+ volkarax:{feet:4.8,sourceHeight:399,basis:'Massive adult dragon'},
+ galefang:{feet:3.2,sourceHeight:341,basis:'Lean long-legged wolf'},
+ tempestik:{feet:4,sourceHeight:354,basis:'Large storm wolf'},
+ noxvane:{feet:4.8,sourceHeight:436,basis:'Tall shadow assassin'},
 });
 export function battleVisualScale(id){const rule=BATTLE_SIZE_GUIDE[id];return rule?rule.feet/3*350/rule.sourceHeight:1;}
 

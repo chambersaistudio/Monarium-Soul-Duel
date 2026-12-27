@@ -66,18 +66,20 @@ export function combatPose(actor) {
   }
   return { x: clamp(x, .04, .96), y };
 }
+// A grown stage is a bigger target.
+export const bodyOf = actor => COMBAT.bodyX * (actor?.body ?? 1);
 export function meleeTouches(actor, target, action) {
   const p = combatPose(actor), q = combatPose(target);
   const forward = (q.x - p.x) * action.dir;
-  return forward >= -.025 && forward <= (action.profile?.reach ?? COMBAT.meleeReach) + COMBAT.bodyX + .003 && Math.abs(p.y - q.y) < .17;
+  return forward >= -.025 && forward <= (action.profile?.reach ?? COMBAT.meleeReach) + bodyOf(target) + .003 && Math.abs(p.y - q.y) < .17;
 }
 export function areaTouches(target, action) {
   const p = combatPose(target);
-  return Math.abs(p.x - action.aimX) <= .115 + COMBAT.bodyX && p.y < .035;
+  return Math.abs(p.x - action.aimX) <= .115 + bodyOf(target) && p.y < .035;
 }
 // Swept relative segment avoids tunnelling when either projectile OR target moves.
-export function projectileTouches(previous, next, oldTarget, target, radius = COMBAT.projectileRadius) {
-  const rx = COMBAT.bodyX + radius, ry = COMBAT.bodyY + radius;
+export function projectileTouches(previous, next, oldTarget, target, radius = COMBAT.projectileRadius, body = COMBAT.bodyX) {
+  const rx = body + radius, ry = COMBAT.bodyY + radius;
   const ax = (previous.x - oldTarget.x) / rx;
   const ay = (previous.y - oldTarget.y - COMBAT.bodyCenter) / ry;
   const bx = (next.x - target.x) / rx;

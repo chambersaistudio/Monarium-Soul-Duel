@@ -16,6 +16,7 @@
 // before the cut. "r run" plays the whole run cycle on sheet r.
 //
 // Rule of the house: only use body parts the creature has.
+import { MASTERY_TRACKS } from "./mastery-moves.js";
 export const TRACKS = {
   // Kung fu mouse: closed fists and long kicks, never an open palm.
   miko: {
@@ -318,3 +319,5 @@ export const TRACKS = {
 // Astral Bloom is Uvee's own body in its cosmic form: the same choreography,
 // drawn from its own sixteen poses, so the everyday form never shows through.
 TRACKS["uvee-astral"] = TRACKS.uvee;
+// Mastery moves bring their own poses (mastery-moves.js).
+for (const [id, tracks] of Object.entries(MASTERY_TRACKS)) Object.assign(TRACKS[id].moves, tracks);

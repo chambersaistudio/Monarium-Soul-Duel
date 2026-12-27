@@ -1,14 +1,18 @@
 import {CONDITION_RULES} from './move-library.js';
 import {shiftSync} from './progression.js';
+import {addBoost,steadyBonus} from './abilities.js';
+import {stageRule} from './stages.js';
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export function initializeConditions(actor){actor.conditions={};actor.conditionImmunity={};actor.dotRemainder=0;}
 export function conditionLabels(actor){return Object.entries(actor.conditions||{}).filter(([,s])=>s.left>0).map(([id,s])=>CONDITION_RULES[id].name+' '+Math.ceil(s.left)+'s');}
-export const movementScale=actor=>actor.conditions?.slow?.left>0?.78:1;
+export const movementScale=(actor,sky='')=>(actor.conditions?.slow?.left>0?.78:1)*steadyBonus(actor,'speed',sky)*stageRule(actor).speed;
+export const cleanse=actor=>{const had=Object.keys(actor.conditions).length>0||actor.boosts?.some(b=>b.name==='Weakened');actor.conditions={};actor.boosts=(actor.boosts||[]).filter(b=>b.name!=='Weakened');return had;};
 export function applyMoveEffect(actor,target,action){
  const effect=action.technique?.effect;if(!effect||action.effectApplied)return [];
  action.effectApplied=true;const notices=[];
  if(effect.auraDrain){const n=Math.min(target.aura,clamp(effect.auraDrain,0,12));target.aura-=n;if(n>0)notices.push('−'+Math.round(n)+' AURA');}
  if(effect.syncDrain){shiftSync(target,-clamp(effect.syncDrain,0,10));notices.push('SYNC DISRUPTED');}
+ if(effect.weaken&&target.hp>0){addBoost(target,{...effect.weaken},'Weakened');notices.push('DEFENSE DOWN');}
  const id=effect.condition,rule=CONDITION_RULES[id];
  if(!rule||target.hp<=0||target.conditionImmunity[id]>0||target.conditions[id]?.left>0)return notices;
  if((id==='burn'||id==='poison')&&(target.conditions.burn?.left>0||target.conditions.poison?.left>0))return notices;

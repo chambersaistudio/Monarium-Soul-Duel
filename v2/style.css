@@ -1748,3 +1748,31 @@ button:active,
 .movie-controls button:focus-visible{outline:3px solid #ffe7a8;outline-offset:2px}
 .movie-words{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .sheet .start-grid .btn span{white-space:normal}
+
+/* Growing: move lists, abilities, stages (rpg-views.js) and the Ascend button. */
+:root{--el-fire:#ff7a43;--el-water:#4fc0f7;--el-flora:#86d968;--el-wind:#77e3c6;--el-thunder:#f7ca4d;--el-stone:#c19a6e;--el-steel:#a5bdd3;--el-light:#f7e592;--el-dark:#a878d8;--el-aether:#bb8cf0;--el-ice:#9ceaf4;--el-neutral:#d6e0ec}
+.move-list{display:grid;gap:8px;margin:10px 0 20px}
+.move-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 10px;background:#152d36;border:1px solid #9cb7a640;border-radius:10px}
+.move-card.is-equipped{border-color:#f2cf7b;background:#2a3532}.move-card.is-locked{background:#10222a;border-style:dashed}.move-card.is-locked .move-body>strong,.move-card.is-locked p{opacity:.62}
+.move-level{text-align:center;color:#f2d88b;font-variant-numeric:tabular-nums}.move-level small{display:block;font-size:10px;color:#a9c3bb}.move-level b{font-size:19px}
+.move-body>strong{display:block;font-size:15px;color:#ffedbd;margin-bottom:5px}.move-body p,.move-facts{font-size:12px;line-height:1.45;color:#c4dcd5;margin:5px 0 0}.move-facts{display:block}.move-effect{color:#ffe0a1!important}
+.element-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-right:5px}
+.move-card>button,.stage-card button{min-height:44px;padding:9px 12px;font-size:12px}
+.ability-list{display:grid;gap:10px;margin:10px 0}.ability-card.is-active{border:2px solid #f2cf7b;background:#2b3a35}.ability-card.is-locked{border-style:dashed;opacity:.72}.ability-card h3{font-size:21px}.ability-card button{margin-top:12px;min-height:44px}
+.stage-list{display:grid;gap:10px;margin:10px 0 18px}.stage-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:12px;background:#152d36;border:1px solid #9cb7a65c;border-radius:12px}.stage-card.is-anchor{border:2px solid #f2cf7b;background:#2b3a35}.stage-card img{width:96px;height:96px;object-fit:contain}.stage-card.is-locked img{filter:brightness(.16) saturate(0);opacity:.85}.stage-card small{font-size:11px;color:#a9c3bb}.stage-card strong{display:block;font-size:20px;color:#ffedbd}.stage-card p{font-size:13px;line-height:1.45;margin:6px 0}.stage-lock{font-size:12px;color:#a9c3bb}
+.stage-unknown{display:grid;place-items:center;width:96px;height:96px;font-size:44px;color:#5d7a78;background:#0e2028;border-radius:12px}
+.teach-demo{display:grid;place-items:center;margin:12px 0}.teach-demo .move-demo{width:170px;height:60px}
+.teach-slots{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.teach-slots button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:64px;padding:10px 12px;text-align:left}.teach-slots strong{font-size:14px}.teach-slots small{font-size:11px;font-weight:400;opacity:.8}
+.result-art.evolve{position:relative}.evolve .evolve-from{position:absolute;inset:0;margin:auto;animation:evolve-out 1.5s ease-in both}.evolve .evolve-to{animation:evolve-in 1.5s ease-out both}
+@keyframes evolve-out{0%{opacity:1;filter:none}60%{opacity:1;filter:brightness(6) saturate(0)}80%,100%{opacity:0;filter:brightness(6) saturate(0);transform:scale(1.15)}}
+@keyframes evolve-in{0%,58%{opacity:0;filter:brightness(6) saturate(0);transform:scale(.8)}74%{opacity:1;filter:brightness(4) saturate(0);transform:scale(1.12)}100%{opacity:1;filter:none;transform:none}}
+.relay-controls{align-items:center;gap:7px}.stage-controls{position:relative}
+.battle-circle.ascend{width:60px;max-width:60px;min-height:60px;padding:4px 2px;color:#fff1c4;border-color:color-mix(in srgb,var(--fighter-color) 70%,#fff);background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--fighter-color) 45%,#24203c),#17142b)}
+.battle-circle.ascend strong{font-size:11px;white-space:nowrap}.battle-circle.ascend small{font-size:10px}.battle-circle.ascend svg{width:20px;height:20px}.battle-circle.ascend svg+svg,.battle-circle.ascend.down svg{display:none}.battle-circle.ascend.down svg+svg{display:block}
+.battle-circle.ascend.ready{animation:ascend-ready 1.8s ease-in-out infinite}.battle-circle.ascend.holding{box-shadow:0 0 0 2px var(--fighter-color),0 0 18px var(--fighter-color)}
+@keyframes ascend-ready{50%{box-shadow:0 0 16px var(--fighter-color)}}
+.stage-back{position:absolute;left:-8px;top:-40px;width:44px;height:36px;padding:0;display:grid;place-items:center;border-radius:12px;border:1px solid #9cb7a6;background:#17142bf2;color:#e6f2de}.stage-back[hidden]{display:none}.stage-back svg{width:18px;height:18px}
+@media(orientation:portrait){.relay-controls{align-self:start}.battle-deck{grid-template-columns:minmax(0,1fr) auto}.battle-circle.ascend{border-radius:15px;height:82px;min-height:82px}}
+@media(orientation:landscape){.relay-controls{flex-direction:column;justify-content:flex-end;align-items:flex-end}.battle-circle.ascend{width:64px;max-width:64px;min-height:60px;height:60px;border-radius:16px}.battle-circle.ascend svg{width:16px;height:16px}}
+@media(orientation:landscape) and (max-height:520px){.battle-deck{grid-template-columns:154px minmax(0,480px) 64px}}
+@media(prefers-reduced-motion:reduce){.battle-circle.ascend.ready,.evolve img{animation:none!important}.evolve .evolve-from{display:none}}

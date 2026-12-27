@@ -1,0 +1,45 @@
+# Stages, conditions and weather
+
+> Written by `npm run codex:database` from the live game data. Do not edit by hand.
+
+## Stages
+
+| Monari | Stage 2 | Stage 3 |
+|---|---|---|
+| Miko | Mirox · Lv. 20 | — |
+| Pangnor | Aegarthund · Lv. 20 · art to come | — |
+| Pufflet | Galefang · Lv. 20 | Tempestik · Lv. 40 |
+| Sparail | Voltrike · Lv. 20 · art to come | Railshrike · Lv. 40 · art to come |
+| Budzap | Stormpetal · Lv. 20 · art to come | — |
+| Bloomfawn | Bloomhart · Lv. 20 · art to come | — |
+| Duskhare | Noxvane · Lv. 20 | — |
+| Chipcub | Riftsnout · Lv. 20 · art to come | Riftusk · Lv. 40 · art to come |
+| Glintcub | Gleamfang · Lv. 20 · art to come | — |
+| Lavyke | Volkrax · Lv. 20 | Volkarax · Lv. 40 |
+| Nimbli | Veilumi · Lv. 20 · art to come | — |
+| Zapolotl | Reefflash · Lv. 20 · art to come | — |
+| Lambeau | Rambuoy · Lv. 20 · art to come | Tidaltor · Lv. 40 · art to come |
+
+| Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
+|---|---|---|---|---|---|
+| 1 | 100% | 100% | 100% | 100% | 100% |
+| 2 | 112% | 94% | 74% | 96% | 112% |
+| 3 | 125% | 88% | 52% | 92% | 124% |
+
+Ascending costs 12 Aura and needs 50 Sync. Each stage above the Soul Anchor adds 18% damage, drains 1.9 Sync a second and cuts Aura recovery to 45% of that stage's. Below 28 Sync the form breaks: back to the anchor and exhausted for 3 seconds.
+
+## Conditions
+
+| Condition | Lasts | Effect |
+|---|---|---|
+| Burn | 4s | 1% of max HP a second |
+| Poison | 5s | 1% of max HP a second |
+| Slow | 3s | Run-up speed 78% |
+| Stun | 0.25s | Cannot act |
+
+## Weather
+
+| Weather | Lasts | Effect |
+|---|---|---|
+| Rain | 12s | Water attacks hit 25% harder, Fire attacks 30% softer. |
+| Sunlight | 12s | Fire and Light attacks hit 15% harder, Flora 10% harder, Water 20% softer. |

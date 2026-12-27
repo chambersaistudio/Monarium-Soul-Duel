@@ -11,7 +11,7 @@ export const MOVE_TYPES = Object.freeze({
   long: { label: "Long range", hint: "Holds its ground and sends a blast across the arena." },
   ground: { label: "Ground strike", hint: "Holds its ground and strikes the spot where the target stands." },
   guard: { label: "Guard", hint: "Braces and takes less damage." },
-  heal: { label: "Recovery", hint: "Restores its own health." },
+  heal: { label: "Support", hint: "Helps itself: heals, shields, powers up or changes the weather." },
 });
 // The gap between two fighters who are both standing at their marks.
 const APART = .54;

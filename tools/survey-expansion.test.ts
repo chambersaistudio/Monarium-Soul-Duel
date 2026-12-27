@@ -67,6 +67,6 @@ test('all new projectile and melee presentations produce finite geometry rather 
 });
 
 test('rival rosters respect their level cap and new Soul Bursts use their declared ranges',()=>{
- const s=fresh();s.amariWins=99;s.erixWins=99;for(const id of ['amari','erix'])assert.ok(bonderEncounter(s,id).team.every(r=>r.level<=30));
+ const s=fresh();s.amariWins=99;s.erixWins=99;for(const id of ['amari','erix'])assert.ok(bonderEncounter(s,id).team.every(r=>r.level<=60));
  for(const id of surveyIds){const d=new Duel(id,'droplet','practice',events);d.ai=Infinity;d.sync=100;assert.ok(d.move('signature'));for(let n=0;n<240;n++)d.update(1/60);assert.ok(d.e.hp<d.e.max,id+' signature must make contact');}
 });

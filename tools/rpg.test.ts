@@ -52,7 +52,7 @@ test('production vocabulary guard catches a future spelling regression before de
  const root=await mkdtemp(join(tmpdir(),'monarium-vocabulary-'));try{await writeFile(join(root,'dialog.js'),'export const text="Free the Monari"');await assertPlayerVocabulary(root);await writeFile(join(root,'dialog.js'),'export const text="Free the Minari"');await assert.rejects(()=>assertPlayerVocabulary(root),/Official spelling is Monari/);}finally{await rm(root,{recursive:true,force:true});}
 });
 test('additional supported techniques execute contact and damage using the equipped move element',()=>{
- for(const [id,key,level] of [['droplet','pulse-drive',8],['flarepaw','pulse-paw',8],['pufflet','gale-shear',8],['voltkit','spark-knuckle',8],['uvee','prism-bolt',12]]){
+ for(const [id,key,level] of [['droplet','pulse-drive',8],['flarepaw','pulse-paw',50],['pufflet','gale-shear',50],['voltkit','spark-knuckle',50],['uvee','prism-bolt',50]]){
   const s=fresh();if(id!=='droplet')joinPartner(s,id,Number(level));else s.partners.droplet.level=8;
   assert.equal(equipTechnique(s,id,0,key),'');const d=new Duel(id,'flarepaw','wild',events,[id],{partners:s.partners,loadouts:s.loadouts,random:()=>.5});d.ai=Infinity;const before=d.e.hp;assert.ok(d.move('tech0'));assert.equal(d.p.act.technique.id,key);assert.equal(d.p.act.element,d.p.techniques[0].element.toLowerCase());for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<before,id+'/'+key+' reaches contact');assert.ok(Number.isFinite(d.e.hp));
  }
