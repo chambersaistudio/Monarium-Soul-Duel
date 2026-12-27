@@ -1,6 +1,7 @@
 import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
-import {practiceView,readPracticeView} from './practice-view.js';
+import {practiceView,readPracticeView,matchupView} from './practice-view.js';
+import {ARCHETYPE_LABEL} from './archetypes.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {conditionLabels} from './conditions.js';
@@ -9,6 +10,7 @@ import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
 import {moveBadge,moveClassification} from './move-badge.js';
+import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
@@ -221,7 +223,7 @@ function title() {
     button("codex", "Monarium Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.7</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.8</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -257,15 +259,20 @@ function story(id, speaker, text, done, cta = "Continue") {
 const PRACTICE_KEY='monarium:first-rift:practice-settings';
 let practiceConfig;try{practiceConfig=practiceSettings(JSON.parse(localStorage.getItem(PRACTICE_KEY)||'{}'));}catch{practiceConfig=practiceSettings();}
 let practiceMatch=null;
-function practiceSetup(player,enemy=rivalPick(player),during=false){
- modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>Practice settings</h2></div>'+round('close','Close practice settings','close')+'</div>'+practiceView(player,enemy,practiceConfig)+'<div class="menu-stack">'+button('start',during?'Restart with these settings':'Start practice','gold','swords')+button('reset','Reset settings')+(during?button('finish-practice','Finish practice'):button('pick','Pick another fighter'))+'</div>',act=>{
+const otherThan=id=>{const pool=ids.filter(other=>other!==id);return pool[Math.floor(Math.random()*pool.length)];};
+function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
+ warmDuel(player,monari[player].techniques);warmDuel(enemy,monari[enemy].techniques);
+ const view=matchupView(player,enemy);
+ modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+round('close','Close','close')+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
   if(act==='close'){closePanel();return;}
-  if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during);return;}
+  if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
   practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
   if(act==='pick'){pick('practice');return;}
+  if(act==='random'){practiceSetup(player,otherThan(player),during);return;}
   if(act==='finish-practice'){closePanel();finishBattle('practice');return;}
   if(act==='start'){closePanel();startBattle(player,enemy,'practice');}
  });
+ if(open)overlay.querySelector('.practice-options').open=true;
  mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids,value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
 }
 function pick(kind) {
@@ -292,7 +299,7 @@ function pick(kind) {
             '" alt=""><div>' + elementBadges(m) + '<strong>' +
             m.name +
             "</strong><small>" +
-            m.className +
+            m.className + " · " + ARCHETYPE_LABEL[m.archetype] +
             "</small></div>" +
             icon("chevron") +
             "</button>"
@@ -636,10 +643,15 @@ function renderBattleHUD() {
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
-      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><small data-cost="' + i + '">' + t.cost + ' Aura</small></button>'
+      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
-    '<div class="relay-controls"><button class="battle-circle relay" data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
+    '<div class="relay-controls"' + (duel.bench.length ? '' : ' style="visibility:hidden"') + '><button class="battle-circle relay" data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
 
+}
+// The tell says what is coming and what beats it, so timing can be learned.
+function tellAdvice(d) {
+  const foe = monari[d.e.id], type = d.tell.startsWith("tech") ? moveType(foe, d.e.techniques[Number(d.tell.slice(4))]) : slotType(foe, d.tell);
+  return MOVE_TYPES[type].label + ({ rush: " · Counter, guard or step", long: " · Guard or step", ground: " · Step away", mid: " · Guard or step", stand: " · Don’t run in", guard: "", heal: " · Attack now" })[type];
 }
 function updateBattleHUD() {
   if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";}
@@ -669,8 +681,9 @@ function updateBattleHUD() {
     document.getElementById("health-" + side).textContent =
       f.hp + " / " + f.max + " HP";
     const rhythm = document.getElementById("rhythm-" + side);
-    rhythm.textContent = f.formTime > 0 ? "Astral Bloom · " + Math.ceil(f.formTime) + "s" : "Sync " + Math.round(f.rhythm) + "% · " + Math.floor(f.aura) + " Aura";
-    const conditions=conditionLabels(f);if(conditions.length)rhythm.textContent+=" · "+conditions.join(" · ");
+    const conditions=conditionLabels(f);
+    rhythm.textContent = f.formTime > 0 ? "Astral Bloom · " + Math.ceil(f.formTime) + "s" : "Sync " + Math.round(f.rhythm) + "%" + (conditions.length ? "" : " · " + Math.floor(f.aura) + " Aura");
+    if(conditions.length)rhythm.textContent+=" · "+conditions.join(" · ");
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura + "%";
@@ -709,7 +722,7 @@ function updateBattleHUD() {
     : d.tell
       ? "Incoming " +
         (d.tell.startsWith("tech") ? d.e.techniques[Number(d.tell.slice(4))].name : monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2, signature: 3 }[d.tell]]) +
-        " · Guard or step"
+        " · " + tellAdvice(d)
       : d.charging && d.charge >= 0.43
         ? "Charged · release!"
         : d.labelLeft > 0
@@ -724,8 +737,8 @@ function finishBattle(outcome){
   const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
   const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("again","Fight again","gold")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
-    if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else{title();if(act==="pick")pick("practice");}return;}
+  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
+    if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
     if(act==="recover"){recover();return;}
     beginField();

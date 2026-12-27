@@ -12,7 +12,7 @@ test('Aqua Bullet keeps saved identity and uses physical stats despite being a w
  const technique=monari.droplet.techniques[0];
  assert.equal(technique.id,'aqua-splash');assert.equal(technique.name,'Aqua Bullet');
  assert.deepEqual(moveClassification(technique),{element:'Water',category:'Physical'});
- assert.equal(projectileRadiusFor('droplet',technique),.028);
+ assert.equal(projectileRadiusFor('droplet',technique),.042);
  const damage=(attack:number,specialAttack:number,defense:number,specialDefense:number)=>{
   const d=new Duel('droplet','miko','practice',{hint(){},finish(){}},[],{random:()=>.99});
   Object.assign(d.p.stats,{attack,specialAttack});Object.assign(d.e.stats,{defense,specialDefense});
@@ -37,6 +37,7 @@ test('existing walks retain their approved frame counts',()=>{
  for(const id of ['amari'])for(const dir of ['left','right']){
   assert.equal(bonderFrameCount(id,dir),27);assert.equal(bonderWalkSequence(id,dir).length,26);
  }
- assert.equal(bonderFrameCount('player','left'),7);assert.equal(bonderWalkSequence('player','left').length,6);
+ for(const gait of ['walk','run'])assert.equal(bonderWalkSequence('player','left',gait).length,12);
+ assert.equal(bonderFrameCount('player','left'),13);assert.equal(bonderFrameCount('player','run-left'),13);
  assert.equal(bonderFrameCount('renzo','left'),7);assert.equal(bonderWalkSequence('renzo','left').length,6);
 });

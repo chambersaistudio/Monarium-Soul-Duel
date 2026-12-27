@@ -14,9 +14,10 @@ const runtime = {
   'prism-bolt': {clip:'cast', icon:'burst', cooldown:5, kind:'projectile'},
 };
 export function moveLibrary(id) {
-  const m = monari[id], native = m.techniques.map(t => ({...t, available:true}));
+  const m = monari[id], native = [...m.techniques,...(m.reserve||[])].map(t => ({...t, available:true}));
   const authored=speciesTechniques(id,native).map(t=>({...t,cost:t.variantOf?t.cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
-  const authoredIds=new Set(authored.map(t=>t.id));
+  // A renamed native keeps its saved ID; the Codex entry with that ID is the same move.
+  const authoredIds=new Set([...authored,...native].map(t=>t.id));
   const names = new Set(native.map(t => t.name));
   const shared = learnsetFor(m.profile).filter(t => !names.has(t.name)&&!authoredIds.has(t.id)).map(t => {
     const presentation = runtime[t.id];
@@ -32,8 +33,10 @@ export const defaultLoadout = id => monari[id].techniques.map(t => t.id);
 export function normalizeLoadout(id, value, level) {
   const defaults = defaultLoadout(id), library = moveLibrary(id);
   if (!Array.isArray(value) || value.length !== 4 || new Set(value).size !== 4) return defaults;
-  const valid = value.every(key => library.some(t => t.id === key && t.available && (t.level <= level || defaults.includes(key))));
-  return valid ? [...value] : defaults;
+  // One move a Monari can no longer use must not wipe the other three choices.
+  const usable = key => library.some(t => t.id === key && t.available && (t.level <= level || defaults.includes(key)));
+  const kept = value.filter(usable), spare = defaults.filter(key => !kept.includes(key));
+  return value.map(key => usable(key) ? key : spare.shift());
 }
 export function equippedTechniques(id, loadout, level) {
   const library = moveLibrary(id);

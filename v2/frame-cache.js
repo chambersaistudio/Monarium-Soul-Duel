@@ -4,6 +4,7 @@ import { outlineCel, outlineWidthFor } from "./cel-outline.js";
 import { unzipSync } from "fflate";
 import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
 import {speciesClips} from './technique-motion.js';
+import {choreographed,sheetsUsed} from './choreo.js';
 
 const archives = new Map();
 const clips = new Map();
@@ -11,7 +12,7 @@ const stills = new Map();
 // Six Amari movement clips plus follower/duel clips. Left mirrors right,
 // avoiding duplicate decoded textures. GPU textures are disposable,
 // compressed WebP bytes are kept for quick re-entry and repeated moves.
-const maxClips = 12;
+const maxClips = 18;
 function archive(name) {
   if (!archives.has(name)) {
     const read = fetch("/v2/art/" + name + ".zip")
@@ -48,7 +49,11 @@ async function loadImage(bytes, fallback) {
   return decode(fallback);
 }
 function animation(root, clip, group, count, first) {
-  const radius=outlineWidthFor(root),plan=getFramePlan(root,clip);
+  // Battle poses are drawn with their own finished outline.
+  const posed=/^pose-/.test(clip),radius=posed?0:outlineWidthFor(root);
+  // A pose sheet is a library, not a sequence: moves ask for a pose by number.
+  // Edited pixels apply, but leaving one out must never renumber the rest.
+  const stored=getFramePlan(root,clip),plan=posed&&stored?{...stored,kept:Array.from({length:count},(_,i)=>i+first)}:stored;
   const key = root + "/" + clip + "/stroke-" + radius + "/frames-"+(plan?.version||"original");
   let state = clips.get(key);
   if (state && !(state.failed && performance.now() > state.retryAfter)) {
@@ -84,7 +89,7 @@ function animation(root, clip, group, count, first) {
   return state;
 }
 const creatureGroup = (id, clip) =>
-  /^(basic$|tech-|move-)/.test(clip)?id+"-"+clip:
+  /^(basic$|tech-|move-|pose-)/.test(clip)?id+"-"+clip:
   id +
   (clip === "idle" ? "-idle" : clip.startsWith("walk") ? "-walk" : "-battle");
 function creatureClip(id, clip) {
@@ -102,6 +107,13 @@ export const warmAction=(id,clip)=>creatureClip(id,clip).ready;
 export async function warmDuel(id,techniques=[]) {
   // Prefetch compressed native actions, but decode only idle/basic now. A pair
   // of fighters must not eagerly allocate every 512px technique on a phone.
+  if(choreographed(id)){
+    // A handful of pose sheets cover every move, so a duel decodes little.
+    // Uvee's cosmic form brings its own two, ready before the Soul Burst.
+    await Promise.all([warmCreature(id),...sheetsUsed(id,techniques).map(clip=>warmAction(id,clip)),...(id==='uvee'?[warmCreature('uvee-astral'),...sheetsUsed('uvee-astral').map(clip=>warmAction('uvee-astral',clip))]:[])]);
+    await Promise.all(techniques.filter(t=>/^move-reviewed/.test(t.animationClip||'')).map(t=>warmAction(id,t.animationClip)));
+    return;
+  }
   await Promise.all([warmCreature(id),archive(id+'-battle'),archive(id+'-basic'),...['tech-0','tech-1','tech-2','tech-3'].map(clip=>archive(id+'-'+clip)),...(id==='uvee'?[warmCreature('uvee-astral'),archive('uvee-astral-battle'),archive('uvee-astral-basic')]:[])]);
   await Promise.all(techniques.filter(t=>speciesClips(id).includes(t.animationClip)).map(t=>warmAction(id,t.animationClip)));
   return creatureClip(id,'basic').ready;

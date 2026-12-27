@@ -1,4 +1,5 @@
 import {compatible} from '../src/data/codex/sharedBattleCatalog.ts';
+import {applyArchetypes,learnableFor} from './archetypes.js';
 export const MOVE_ELEMENTS=['Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Aether','Ice','Neutral'];
 const names={
  Fire:['Cinder Bolt','Cinder Twins','Heat Wave','Scorch Claw','Ember Palm','Magma Rush','Blazing Feather','Fire Breath','Scorched Ground','Ember Ward'],
@@ -41,7 +42,7 @@ export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((
  if(area)Object.assign(technique,{profile:{range:'Area',travel:0}});
  return technique;
 }));
-export const compatibleLibrary=profile=>UNIVERSAL_MOVES.filter(t=>compatible(t.element==='Ice'&&profile.elements.includes('Water')&&profile.capabilities.includes('Frost')?{...profile,elements:[...profile.elements,'Ice']}:profile,t.compatibility));
+export const compatibleLibrary=profile=>UNIVERSAL_MOVES.filter(t=>learnableFor(profile.archetype,t)&&compatible(t.element==='Ice'&&profile.elements.includes('Water')&&profile.capabilities.includes('Frost')?{...profile,elements:[...profile.elements,'Ice']}:profile,t.compatibility));
 export const CONDITION_RULES=Object.freeze({burn:{name:'Burn',duration:4,dps:.008},poison:{name:'Poison',duration:5,dps:.01},slow:{name:'Slow',duration:3,speed:.78},stun:{name:'Stun',duration:.25,immunity:4}});
 export function effectDescription(t){if(t.specialGuard)return 'Reduces Special damage while guarding.';const e=t.effect;if(!e)return t.push?'Pushes back on a clean hit.':'Damage only.';return [e.condition?CONDITION_RULES[e.condition].name+' · '+e.duration+'s':'',e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean).join(' · ');}
 const basicDefinitions={
@@ -57,7 +58,7 @@ const basicDefinitions={
 };
 export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
  if(id==='miko')m.profile.capabilities.push('Feet');
- m.basic=basicDefinitions[id]||{name:m.moves[0],contacts:[.54],motion:m.profile.capabilities.includes('Claws')?'claws':m.profile.capabilities.includes('Paws')?'paw':'ram',summary:m.profile.capabilities.includes('Claws')?'A short anatomically matched claw swipe.':'A compact species-specific contact.'};m.moves[0]=m.basic.name;
+ m.basic=basicDefinitions[id]||{name:m.moves[0],contacts:[.54],motion:m.profile.capabilities.includes('Claws')?'claws':m.profile.capabilities.includes('Paws')?'paw':'ram',summary:m.profile.capabilities.includes('Claws')?'A quick claw swipe.':'A compact species-specific contact.'};m.moves[0]=m.basic.name;
  m.techniques=m.techniques.map((t,i)=>({...t,level:[1,3,7,10][i],animationClip:'tech-'+i,summary:t.summary||t.name+' · '+(t.kind==='support'?'A restorative stance.':t.clip==='guard'?'A braced defensive stance.':t.clip==='cast'?'Gather, release and recover.':'Approach, make contact, then recover.'),motion:t.clip==='guard'?'ward':t.kind==='support'?'field':t.clip==='heavy'?'ram':t.clip==='cast'?(i===3?'twins':i===2?'wave':'bolt'):'claws'}));
  }
  for(const m of Object.values(roster))for(const t of m.techniques){if(t.motion==='twins'&&t.clip==='cast')Object.assign(t,{shots:[.30,.54]});}
@@ -76,5 +77,5 @@ export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
  roster.miko.techniques[0].motion='combo';roster.miko.techniques[2].motion='kick';
  // Keep the saved move ID stable while adopting the creator's named signature.
  Object.assign(roster.droplet.techniques[0],{name:'Aqua Bullet',category:'Physical',element:'Water',kind:'projectile',motion:'bolt',duration:.95,shots:[.42],projectileSpeed:1.3,summary:'A committed punch fires one fist-sized pressurized water bullet. Uses Attack against Defense.'});
- return roster;
+ return applyArchetypes(roster);
 }

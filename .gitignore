@@ -26,4 +26,5 @@ tools/hd-art/expansion/takes/
 /v2/assets/hd/*/basic/
 /v2/assets/hd/*/tech-*/
 /v2/assets/hd/*/move-*/
+/v2/assets/hd/*/pose-*/
 /v2/assets/hd/.techniques-version

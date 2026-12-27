@@ -1,5 +1,6 @@
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
+import { CHARGED_SPEC, BURST_SPEC } from "./archetypes.js";
 import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts";
 
 // Simulation coordinates are independent of the phone's orientation and size.
@@ -9,6 +10,10 @@ export const COMBAT = Object.freeze({
   meleeReach: .145, projectileRadius: .025, projectileSpeed: .85,
   recovery: { strike: 0, heavy: 0, cast: 0, signature: .9, guard: .18, step: .22 },
   basicReset: .9, basicRecovery: .8,
+  // A planted strike stays live this long, so it can be timed against a run-up.
+  // Everything hits a little softer, so a duel has room for reading and timing.
+  pace: .78,
+  counterWindow: .30, counterDamage: 1.35,
   stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
   guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
 });
@@ -18,7 +23,8 @@ const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 export function attackElement(monari, action) {
   // Miko's starting martial arts carry Neutral Aura; Light Sword is a later move.
   if (monari.profile?.slug === "pangnor" && ["cast", "signature"].includes(action?.move)) return "thunder";
-  return (action?.technique?.element ?? monari.profile?.elements?.[0] ?? monari.element ?? "neutral").toLowerCase();
+  const spec = action?.move === "signature" ? BURST_SPEC[monari.profile?.slug] : null;
+  return (action?.technique?.element ?? action?.basic?.element ?? spec?.element ?? monari.profile?.elements?.[0] ?? monari.element ?? "neutral").toLowerCase();
 }
 export function elementMatchup(element, defender) {
   const types = [...new Set(defender.profile.elements.map(t => t.toLowerCase()))];
@@ -28,6 +34,7 @@ export function elementMatchup(element, defender) {
 export function attackKind(actor, action) {
   if(action.technique?.kind)return action.technique.kind;
   const id = techniqueIdentity(action.technique);
+  if (!action.technique && action.move === "signature" && BURST_SPEC[actor.id]?.kind) return BURST_SPEC[actor.id].kind;
   if (actor.id === "uvee" && action.move === "signature") return "projectile";
   if (surveyMonari[actor.id]&&["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(actor.id)&&action.move==="signature")return "projectile";
   if (id === "seed-shot") return "projectile";
@@ -90,10 +97,11 @@ export function basicRecoveryFor(id,speedFactor=1){
  return ['uvee','nimbli'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
 }
 export function projectileRadiusFor(id, technique) {
-  if (id === 'droplet' && techniqueIdentity(technique) === 'aqua-splash') return .028;
+  if (id === 'droplet' && techniqueIdentity(technique) === 'aqua-splash') return .042;
   if (techniqueIdentity(technique) === "uvee-orbital-wave") return .09;
   if (techniqueIdentity(technique) === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;
+  if (technique?.motion === "slash" || (id === "miko" && !technique)) return .075;
   return id === "droplet" || id === "flarepaw" ? .075 : .065;
 }
 
@@ -107,13 +115,18 @@ export function moveProfile(id, move, technique) {
   if (id === "uvee" && move === "heavy") profile.armor = 2;
   if ((id === "uvee"||["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(id)) && move === "signature") profile.range = "Long";
   if (move === "cast") Object.assign(profile, { range: "Long", travel: 0 });
-  if (key === "vine-lash") Object.assign(profile, { range: "Mid", reach: .32, travel: 0 });
   if (["vine-snare", "root-pulse"].includes(key) ||
       ((id === "pangnor" || (id === "sproutodon" && !technique)) && ["cast", "signature"].includes(move))) profile.range = "Area";
   if ((id === "pangnor" && move === "heavy") || key === "breaker-ram" ||
       (id === "droplet" && move === "signature")) profile.armor = 2;
+  if (!technique && move === "heavy") Object.assign(profile, CHARGED_SPEC[id]?.profile);
+  if (!technique && move === "signature") Object.assign(profile, BURST_SPEC[id]?.profile);
   return Object.assign(profile, technique?.profile);
 }
+// A melee move with no travel is planted: it waits for the opponent to come.
+export const planted = action => action?.kind === "melee" && action.profile?.travel === 0;
+// Still on the way in, with nothing landed yet: the moment to counter.
+export const runningIn = action => action?.kind === "melee" && action.profile?.travel > 0 && action.contactIndex === 0;
 export function approachSpeed(speed) { return clamp(.90 + (speed - 44) * .01, .65, 1.15); }
 export function armorActive(action) {
   if (!action?.profile?.armor) return false;

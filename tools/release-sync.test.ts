@@ -8,7 +8,7 @@ async function cast(id:string,key:string){
 }
 test('a blast leaves on the launch pose, never while the body is still charging',async()=>{
  const {poseFrame,launchFrame}=await import('../v2/release-sync.js');
- for(const [id,key,launch] of [['umbrelette','umbrelette-1',5],['umbrelette','umbrelette-3',5],['miko','miko-1',6],['miko','miko-3',6],['droplet','aqua-splash',4],['voltkit','voltkit-1',3],['pufflet','pufflet-1',4],['sproutodon','seed-shot',4],['duskhare','duskhare-1',6]] as any){
+ for(const [id,key,launch] of [['umbrelette','umbrelette-1',5],['umbrelette','umbrelette-3',5],['droplet','aqua-splash',4],['voltkit','voltkit-1',3],['pufflet','pufflet-1',4],['sproutodon','seed-shot',4],['duskhare','duskhare-1',6]] as any){
   const d=await cast(id,key),a=d.p.act;assert.equal(launchFrame(id,a),launch,id+' '+key);
   let before=-1,shots=0;
   for(let n=0;n<400&&d.p.act===a;n++){

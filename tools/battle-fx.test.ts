@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {drawLiveActionFX, drawLiveProjectile, drawLiveImpact} from '../v2/battle-art.js';
+import {drawLiveActionFX, drawLiveBackFX, drawLiveProjectile, drawLiveImpact} from '../v2/battle-art.js';
 Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
 function canvas(){
  const calls:any[]=[];const ctx:any=new Proxy({globalAlpha:1},{get(target:any,key:string){if(key in target)return target[key];return (...args:any[])=>{for(const arg of args)if(typeof arg==='number')assert.ok(Number.isFinite(arg),key+' must use finite geometry');calls.push([key,...args]);};},set(target:any,key:string,value:any){calls.push([key,value]);target[key]=value;return true;}});
@@ -11,7 +11,7 @@ async function action(id:string,slot:number){
  const d:any=new Duel(id,'miko','practice',{hint(){},finish(){}},[],{random:()=>.5});d.ai=Infinity;d.aura=100;d.move('tech'+slot);
  return {d,a:d.p.act};
 }
-function render(d:any,a:any,ctx:any){drawLiveActionFX(ctx,{actor:d.p,action:a,x:100,y:300,aimX:410,groundY:300,size:220,span:500,time:.73});}
+function render(d:any,a:any,ctx:any){const args={actor:d.p,action:a,x:100,y:300,aimX:410,groundY:300,size:220,span:500,time:.73};drawLiveBackFX(ctx,args);drawLiveActionFX(ctx,args);}
 test('each starter technique has a distinct effect, even when sharing a casting cel',async()=>{
  for(const id of ['flarepaw','droplet','sproutodon']){
   const motifs=[];
@@ -53,7 +53,7 @@ test('all live effects remain finite through startup, approach, release and reco
  }
 });
 test('Vine Lash follows local reach while the body strike keeps its compact contact effect',async()=>{
- const {d,a}=await action('sproutodon',0);a.phase='attack';a.t=.52*a.duration;
+ const {d,a}=await action('sproutodon',0);a.phase='attack';a.t=(a.contact+.02)*a.duration;
  const vine=canvas();render(d,a,vine.ctx);
  assert.ok(vine.calls.some(c=>c[0]==='bezierCurveTo'),'connected leafy lash');
  d.p.act=null;d.startAction(d.p,'strike');const basic=d.p.act;basic.phase='attack';basic.t=.52*basic.duration;

@@ -7,28 +7,29 @@ function canvas(){
 }
 async function duel(key:string,enemy='droplet'){
  const {Duel}=await import('../v2/duel.js');const {defaultLoadout}=await import('../v2/loadouts.js');
- const d:any=new Duel('umbrelette',enemy,'practice',{hint(){},finish(){}},[],{random:()=>.99,partners:{umbrelette:{level:20}},loadouts:{umbrelette:[key,...defaultLoadout('umbrelette').slice(1)]}});
+ const d:any=new Duel('umbrelette',enemy,'practice',{hint(){},finish(){}},[],{random:()=>.99,partners:{umbrelette:{level:20}},loadouts:{umbrelette:[key,...defaultLoadout('umbrelette').filter((k:string)=>k!==key)].slice(0,4)}});
  d.ai=Infinity;d.p.aura=100;return d;
 }
-test('Umbral Grasp reaches across the arena, holds a clean target for the slam and slows it',async()=>{
+test('Umbra Throw seizes someone who comes close, lifts them, throws them home and slows them',async()=>{
  const {rigHeld}=await import('../v2/fx/index.js');
- const d=await duel('umbrelet-umbral-grasp'),hp=d.e.hp;assert.ok(d.move('tech0'));
+ const far=await duel('umbrelet-umbral-grasp');far.move('tech0');for(let n=0;n<300;n++)far.update(1/120);assert.equal(far.e.hp,far.e.max,'the tails cannot seize a target across the arena');
+ const d=await duel('umbrelet-umbral-grasp'),hp=d.e.hp;d.startAction(d.e,'strike');for(let n=0;n<14;n++)d.update(1/120);assert.ok(d.move('tech0'));
  const act=d.p.act;assert.equal(act.animationClip,'move-grasp');assert.equal(act.contacts.length,2);assert.equal(act.profile.travel,0);
- let lifted=0,heldLock=0,afterGrab=0;
- for(let n=0;n<240&&d.p.act===act;n++){d.update(1/120);const grip=rigHeld(d.p);if(grip){lifted=Math.max(lifted,grip.y);heldLock=Math.max(heldLock,d.e.lock);}if(act.contactIndex===1&&!afterGrab)afterGrab=hp-d.e.hp;}
+ let lifted=0,heldLock=0,afterGrab=0,caughtAt=0;
+ for(let n=0;n<240&&d.p.act===act;n++){d.update(1/120);const grip=rigHeld(d.p);if(grip){lifted=Math.max(lifted,grip.y);heldLock=Math.max(heldLock,d.e.lock);}if(act.contactIndex===1&&!afterGrab){afterGrab=hp-d.e.hp;caughtAt=d.e.returning?.from??0;}}
  assert.ok(act.clean,'an unguarded grab is clean');assert.ok(lifted>.2,'the held target is visibly lifted');assert.ok(heldLock>.3,'the target cannot act while held');
- assert.ok(afterGrab>0&&hp-d.e.hp>afterGrab,'grab and slam are separate damage contacts');
+ assert.ok(afterGrab>0&&hp-d.e.hp>afterGrab,'the grab and the landing are separate damage contacts');assert.ok(caughtAt>0&&caughtAt<.6,'caught on the way in');assert.equal(d.e.x,d.e.homeX,'and thrown back to its own side');
  assert.ok(d.e.conditions.slow?.left>0,'a clean grab leaves the target slowed');
  assert.equal(d.p.x,d.p.homeX,'Umbrelet never leaves its position');
 });
-test('a guard beats Umbral Grasp: no hold, no lift and no slow',async()=>{
+test('a guard beats Umbra Throw: no hold, no lift and no slow',async()=>{
  const {rigHeld}=await import('../v2/fx/index.js');
- const d=await duel('umbrelet-umbral-grasp');assert.ok(d.move('tech0'));const act=d.p.act;
+ const d=await duel('umbrelet-umbral-grasp');d.e.x=d.e.homeX=.46;d.attack(d.e,'guard');assert.ok(d.move('tech0'));const act=d.p.act;
  let lifted=false;
- for(let n=0;n<240&&d.p.act===act;n++){if(act.t/act.duration>.36&&!d.e.act)d.attack(d.e,'guard');d.update(1/120);lifted||=Boolean(rigHeld(d.p));}
+ for(let n=0;n<240&&d.p.act===act;n++){if(!d.e.act)d.attack(d.e,'guard');d.update(1/120);lifted||=Boolean(rigHeld(d.p));}
  assert.ok(!act.clean&&!lifted,'a blocked grab never takes hold');assert.ok(!d.e.conditions.slow,'guarding prevents the slow');
 });
-test('Dark Blade plays the approved sword take; Six Tentacles and Eclipse Coil play rig-drawn limbs',async()=>{
+test('Dark Blade matches the Light Sword; Umbra Barrage strikes three times across the arena',async()=>{
  const {moveLibrary}=await import('../v2/loadouts.js');
  const find=(id:string,key:string)=>moveLibrary(id).find((t:any)=>t.id===key);
  const blade=find('umbrelette','dark-blade'),sword=find('miko','lumen-edge');
@@ -36,7 +37,7 @@ test('Dark Blade plays the approved sword take; Six Tentacles and Eclipse Coil p
  assert.equal(find('umbrelette','umbrelet-six-tentacles').animationClip,'move-lash');assert.equal(find('umbrelette','umbrelet-coil-guard').animationClip,'move-coil');
  const {clipsFor}=await import('../v2/frame-policy.js');
  for(const clip of ['move-lash','move-coil','move-grasp','move-tentacles','move-coil-guard'])assert.ok(clipsFor('umbrelette').includes(clip),clip+' stays registered');
- const d=await duel('umbrelet-six-tentacles'),hp=d.e.hp;assert.ok(d.move('tech0'));assert.equal(d.p.act.contacts.length,1);for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<hp,'the lash reaches its target');
+ const d=await duel('umbrelet-six-tentacles'),hp=d.e.hp;assert.ok(d.move('tech0'));assert.equal(d.p.act.contacts.length,3);for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<hp,'the lash reaches its target');
 });
 test('every Umbrelet action draws finite geometry on both layers, with or without a live target',async()=>{
  const {drawLiveActionFX,drawLiveImpact}=await import('../v2/battle-art.js');const {drawRigFX}=await import('../v2/fx/index.js');const {moveLibrary}=await import('../v2/loadouts.js');
@@ -61,7 +62,7 @@ test('the move pool lists every move once with its learners and honest filters',
  for(const id of Object.keys(monari))for(const kind of ['basic','charged','burst'])assert.ok(pool.some((m:any)=>m.id===kind+':'+id));
  const fire=filterMovePool(pool,{element:'Fire',category:'Physical'});assert.ok(fire.length>0&&fire.every((m:any)=>m.element==='Fire'&&m.category==='Physical'));
  const mine=filterMovePool(pool,{learner:'umbrelette'});assert.ok(mine.some((m:any)=>m.id==='umbrelet-umbral-grasp')&&mine.every((m:any)=>m.learners.some((l:any)=>l.id==='umbrelette')));
- const grasp=pool.find((m:any)=>m.id==='umbrelet-umbral-grasp');assert.equal(grasp.hits,2);assert.match(grasp.effect,/Slow/);assert.equal(grasp.range,'Mid');
- assert.deepEqual(filterMovePool(pool,{query:'umbral grasp'}).map((m:any)=>m.id),['umbrelet-umbral-grasp']);
+ const grasp=pool.find((m:any)=>m.id==='umbrelet-umbral-grasp');assert.equal(grasp.hits,2);assert.match(grasp.effect,/Slow/);assert.equal(grasp.delivery,'Counter');assert.ok(pool.every((m:any)=>m.delivery||m.source==='Codex catalog'),'every move says how it is delivered');
+ assert.deepEqual(filterMovePool(pool,{query:'umbra throw'}).map((m:any)=>m.id),['umbrelet-umbral-grasp']);
  const strongest=filterMovePool(pool,{sort:'power'});assert.ok(strongest[0].power>=strongest.at(-1).power);
 });

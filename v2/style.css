@@ -1526,7 +1526,7 @@ button:active,
 .battle-deck .technique > svg {width: 27px;height: 27px;color: var(--fighter-color);filter: drop-shadow(0 0 6px color-mix(in srgb, var(--fighter-color) 50%, transparent));}
 .battle-deck .technique strong {font-size: clamp(12px, 1.2vw, 14px);line-height: 1.12;}
 .battle-deck .technique small {font-size: 11px;color: #e2e9db;}
-.slot-number {position: absolute;top: 5px;left: 6px;font-size: 11px;color: #f5d59d;}
+.slot-number {position: absolute;top: 3px;left: 5px;font-size: 11px;color: #f5d59d;}
 .battle-deck button:disabled {opacity: .52;filter: saturate(.55);}
 .battle-deck button:focus-visible {outline: 3px solid #e5b2ff;outline-offset: 3px;}
 .battle-deck button.held {transform: translateY(2px);}
@@ -1678,3 +1678,64 @@ button:active,
 .fighter-status .element-icon{width:14px;height:14px;min-width:14px}
 .move-element{display:inline-flex;align-items:center;gap:3px}
 .move-element .element-icon{width:12px;height:12px;min-width:12px}
+
+/* Matchup: who is fighting, one big Fight button, then the details. */
+.versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:0 0 14px}
+.versus-side{display:grid;justify-items:center;text-align:center;gap:3px;padding:10px 6px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--element) 45%,transparent);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--element) 30%,transparent),transparent 72%)}
+.versus-side:last-child>img{transform:scaleX(-1)}
+.versus-side>img{width:min(100%,128px);height:112px;object-fit:contain}
+.versus-side small{font-size:12px;color:#c3d2cb}
+.versus-side strong{font:700 21px/1.1 Georgia,serif}
+.versus-side>div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.versus-side em{font:normal 13px/1.3 system-ui;color:#c3d2cb}
+.versus-mark{font:700 22px Georgia,serif;color:var(--gold)}
+.sheet .fight-now{width:100%;min-height:60px;font-size:20px;margin:0 0 10px}
+.matchup-opponent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;margin:4px 0 6px}
+.matchup-opponent .secondary{min-height:48px}
+.sheet .moves-title{font-size:22px;margin:16px 0 8px}
+.matchup-moves{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.matchup-moves li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;background:#13272b;border:1px solid #c9dcd625}
+.matchup-moves b{display:block;font-size:16px}.matchup-moves small{display:block;font-size:13px;line-height:1.35;color:#c3d2cb}
+.move-slot{display:grid;place-items:center;min-height:32px;border-radius:7px;background:#e5cd8c22;color:var(--gold);font-weight:700;font-size:14px}
+.practice-options{border-top:1px solid #c9dcd635;padding:12px 0}.practice-options>summary{font-size:16px;cursor:pointer;padding:8px 0}
+
+/* Move delivery: symbol, label and the two-shadow demonstration. */
+.type-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 5px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.3;color:#eaf4ee;background:#ffffff14;border:1px solid #ffffff26;white-space:nowrap}
+.type-tag .type-icon{width:15px;height:15px}
+.type-rush{color:#ffd2a1}.type-stand{color:#ffe88c}.type-mid{color:#d9c5ff}.type-long{color:#a9e4ff}.type-ground{color:#c8efae}.type-guard,.type-heal{color:#d6e4de}
+.key-type{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.key-type .type-icon{width:15px;height:15px;flex:none;opacity:.95}
+.move-delivery{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.move-demo{width:84px;height:30px;flex:none;border-radius:7px;background:#0a191d;overflow:hidden}
+.move-record>div>.move-demo{display:block;margin-bottom:6px}
+.move-demo path,.move-demo circle{stroke:none}
+.demo-floor{fill:none;stroke:#ffffff2e!important;stroke-width:1}
+.demo-you{fill:#e9f4ee;transform:translate(18px,30px)}
+.demo-foe{fill:#8fa39c;transform:translate(78px,30px) scaleX(-1)}
+.demo-hit{fill:#ffd98a;opacity:0}.demo-arc,.demo-reach,.demo-shield,.demo-plus{fill:none;stroke:#ffe07d!important;stroke-width:3;stroke-linecap:round;opacity:0}
+.demo-shot{fill:#8fe0ff;opacity:0}.demo-spike{fill:#a9e389;opacity:0}
+.demo-rush .demo-you{animation:demo-run 1.9s infinite}
+.demo-rush .demo-hit{transform:translate(72px,20px);animation:demo-flash 1.9s infinite}
+.demo-stand .demo-foe{animation:demo-come 1.9s infinite}
+.demo-stand .demo-arc{transform:translate(24px,30px);animation:demo-flash 1.9s infinite}
+.demo-mid .demo-reach{transform:translate(24px,24px);stroke-dasharray:46;animation:demo-stretch 1.9s infinite}
+.demo-mid .demo-foe,.demo-long .demo-foe,.demo-ground .demo-foe{animation:demo-knock 1.9s infinite}
+.demo-long .demo-shot{animation:demo-fly 1.9s infinite linear}
+.demo-ground .demo-spike{transform:translate(78px,30px);animation:demo-grow 1.9s infinite}
+.demo-ground .demo-you{animation:demo-stomp 1.9s infinite}
+.demo-guard .demo-shield{transform:translate(25px,28px);animation:demo-hold 1.9s infinite}
+.demo-heal .demo-plus{transform:translate(18px,34px);animation:demo-rise 1.9s infinite}
+@keyframes demo-run{0%,12%{transform:translate(18px,30px)}42%,58%{transform:translate(62px,30px)}85%,100%{transform:translate(18px,30px)}}
+@keyframes demo-flash{0%,40%{opacity:0}46%,56%{opacity:1}66%,100%{opacity:0}}
+@keyframes demo-come{0%,10%{transform:translate(78px,30px) scaleX(-1)}42%{transform:translate(42px,30px) scaleX(-1)}58%{transform:translate(58px,27px) scaleX(-1) rotate(-22deg)}85%,100%{transform:translate(78px,30px) scaleX(-1)}}
+@keyframes demo-stretch{0%,25%{opacity:0;stroke-dashoffset:46}28%{opacity:1;stroke-dashoffset:46}45%,58%{opacity:1;stroke-dashoffset:0}75%,100%{opacity:0;stroke-dashoffset:46}}
+@keyframes demo-fly{0%,20%{opacity:0;transform:translateX(26px)}23%{opacity:1;transform:translateX(28px)}50%{opacity:1;transform:translateX(74px)}54%,100%{opacity:0;transform:translateX(76px)}}
+@keyframes demo-knock{0%,48%{transform:translate(78px,30px) scaleX(-1)}56%{transform:translate(83px,30px) scaleX(-1) rotate(-14deg)}76%,100%{transform:translate(78px,30px) scaleX(-1)}}
+@keyframes demo-grow{0%,42%{opacity:0;transform:translate(78px,30px) scaleY(0)}50%,62%{opacity:1;transform:translate(78px,30px) scaleY(1.25)}78%,100%{opacity:0;transform:translate(78px,30px) scaleY(0)}}
+@keyframes demo-stomp{0%,14%{transform:translate(18px,30px)}30%{transform:translate(18px,24px)}42%,100%{transform:translate(18px,30px)}}
+@keyframes demo-hold{0%,15%{opacity:0}30%,75%{opacity:1}92%,100%{opacity:0}}
+@keyframes demo-rise{0%,15%{opacity:0;transform:translate(18px,40px)}45%{opacity:1}85%,100%{opacity:0;transform:translate(18px,28px)}}
+@media(prefers-reduced-motion:reduce){.move-demo *{animation:none!important}.demo-hit,.demo-arc,.demo-reach,.demo-shot,.demo-spike,.demo-shield,.demo-plus{opacity:1}.demo-shot{transform:translateX(48px)}}
+.type-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 4px}
+.type-legend b{display:block;font-size:14px;margin-top:4px}.type-legend small{display:block;font-size:12.5px;line-height:1.35;color:#c3d2cb}
+.matchup-moves li{grid-template-columns:36px minmax(0,1fr) auto}

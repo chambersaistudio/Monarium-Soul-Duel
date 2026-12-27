@@ -1,16 +1,18 @@
 // Umbrelet's move choreography.
 //
 // Build: an upright clawed skirmisher — three talons per hand, a barbed tail,
-// six shadow tentacles that unfold from its back, and a manifested dark blade
-// (the blade currently plays from approved video cels, not from this file).
+// a slim dark blade, and the Umbra Tails: six thick shadow tails that unfold
+// from his back, three to a side, heavy in the middle and pointed at the tip.
 // Every attack here comes from one of those parts. Nothing fires from a body
 // part Umbrelet does not have.
 //
-// Body poses are the approved cels. Claw trails and tentacles are drawn
-// here so they can reach the real target position and move at full frame rate.
+// The body is drawn (pose sheets a, b, s and t, played by choreo-tracks.js).
+// Claw trails and the Umbra Tails are drawn here so they can reach the real
+// target position and move at full frame rate.
 import { techniqueIdentity } from "../technique-identity.js";
+import { hitCues } from "../choreo.js";
 import {
-  clamp01, mix, phase, smooth, easeOut, easeIn, easeOutBack, pulse,
+  TAU, clamp01, mix, phase, smooth, easeOut, easeIn, easeOutBack, pulse,
   lerpPose, limbPath, drawLimb, drawSlash, drawBurst, diamond, ringStroke, softDisc,
 } from "./kit.js";
 
@@ -35,7 +37,11 @@ function local(args) {
 }
 
 // ── Claws ───────────────────────────────────────────────────────────────────
+const SWING_FOR = { lunge: "rake", sweep: "up", rise: "rise", slam: "down", jab: "down" };
 function clawStyles(actor, a) {
+  // The swing follows the pose the body is actually in.
+  const cues = hitCues(actor.id, a, actor.basicCount);
+  if (cues) return cues.hits.map(hit => SWING_FOR[hit.motion] || "rake");
   const key = techniqueIdentity(a.technique);
   if (key === CLAW_COMBO) return ["down", "up"];
   if (a.move === "signature") return a.contacts.map(() => "cross");
@@ -44,6 +50,7 @@ function clawStyles(actor, a) {
   return a.contacts.map((_, i) => (actor.basicCount + i) % 2 ? "down" : "up");
 }
 const SWINGS = {
+  // Thicker and slower than a claw rake: both hands coming down.
   down: { from: -1.3, to: .95, talons: 3, radius: 1, width: .075 },
   up: { from: 1.1, to: -1.2, talons: 3, radius: 1, width: .075 },
   rake: { from: -1.45, to: 1.1, talons: 3, radius: 1.12, width: .09 },
@@ -82,7 +89,11 @@ function claws(c, args) {
   return true;
 }
 
-// ── Six shadow tentacles (shared by the grab) ───────────────────────────────
+// ── The Umbra Tails (shared by strike, throw and cocoon) ─────────────────────
+// Like a nine-tails' tails: narrow where they leave the back, thickest past the
+// middle, then a long point.
+const tailShape = s => s < .45 ? mix(.52, 1, smooth(s / .45)) : (1 - ((s - .45) / .55) ** 1.9) ** .9;
+const tail = (c, points, width, seed) => drawLimb(c, points, width, INK, { seed, flecks: 7, taper: tailShape });
 // Odd tentacles arc high over the horns and are drawn in front; even ones
 // sweep low behind both fighters. That split is what makes a wrap read as
 // going around the target instead of lying on top of it.
@@ -92,7 +103,7 @@ const FAN_ANGLES = [.42, 1.9, .86, 2.34, 1.3, 2.78];
 function fanPose(i, time, tighten = 0) {
   const side = i % 2 ? 1 : -1;
   const angle = FAN_ANGLES[i] + .08 * Math.sin(time * 2.3 + i * 1.7) + tighten * .2 * side;
-  const length = (.5 + .04 * Math.cos(FAN_ANGLES[i] * 2)) * (1 - tighten * .2);
+  const length = (.60 + .05 * Math.cos(FAN_ANGLES[i] * 2)) * (1 - tighten * .2);
   const dir = (a, r) => [BACK[0] + Math.cos(a) * r, BACK[1] - Math.sin(a) * r];
   // Each side curls outward: an S-curve that bends away from the spine.
   return [BACK, dir(angle + .5 * side, length * .42), dir(angle - .3 * side, length * .82), dir(angle, length)];
@@ -106,74 +117,75 @@ function reachPose(i, point) {
   return [BACK, [BACK[0] - .2 - lane * .04, BACK[1] + .06 + lane * .07], [across, point[1] + .2 + lane * .05], point];
 }
 function graspTimeline(a) {
-  const u = clamp01(a.t / a.duration), grab = a.contacts[0], slam = a.contacts[1] ?? .72;
+  const u = clamp01(a.t / a.duration), grab = a.contacts[0], land = a.contacts[1] ?? .8, release = a.throwAt ?? .62;
   const clean = Boolean(a.clean), past = u >= grab;
-  return { u, grab, slam, clean, held: clean && past && u < slam + .02, missed: past && !clean };
+  return { u, grab, release, land, clean, missed: past && !clean };
 }
-// How far a cleanly grabbed target is lifted and drawn in, in attacker units.
+// Where a caught target is held, in attacker units: +x is toward Umbrelet.
+// Lifted overhead, swung back, then flung in a tumbling arc to its own side.
 export function held(act) {
   if (techniqueIdentity(act?.technique) !== GRASP || !act.clean) return null;
-  const { u, grab, slam } = graspTimeline(act);
+  const { u, grab, release, land } = graspTimeline(act);
   if (u < grab) return null;
-  if (u < slam) {
-    const lift = easeOut(phase(u, grab, grab + .16)) * (1 - easeIn(phase(u, slam - .055, slam)));
-    return { x: .09 * smooth(phase(u, grab, slam - .05)), y: .3 * lift, tilt: -.22 * lift };
+  if (u < release) {
+    const lift = easeOut(phase(u, grab, grab + .16)), wind = smooth(phase(u, grab + .14, release));
+    return { x: .04 * lift + .20 * wind, y: .27 * lift + .05 * wind + .010 * Math.sin(u * 90), tilt: -.30 * lift - .45 * wind };
   }
-  const settle = phase(u, slam, slam + .1);
-  return settle < 1 ? { x: .09 * (1 - settle), y: .035 * Math.sin(Math.PI * settle), tilt: 0 } : null;
+  const fly = phase(u, release, land);
+  if (fly < 1) return { x: .24 * (1 - fly) ** 2, y: .32 * (1 - fly) + .20 * Math.sin(Math.PI * fly), tilt: -.75 * (1 - fly) - TAU * fly };
+  const settle = phase(u, land, land + .09);
+  return settle < 1 ? { x: 0, y: .07 * Math.sin(Math.PI * settle), tilt: .10 * Math.sin(Math.PI * settle) } : null;
 }
 function grasp(c, args, layer) {
-  const { action: a, time } = args, { u, grab, slam, clean, missed } = graspTimeline(a);
+  const { action: a, time } = args, { u, grab, release, land, clean, missed } = graspTimeline(a);
   const { tx, ty, ratio } = local(args), lift = held(a) || { x: 0, y: 0 };
-  const centre = [tx - lift.x, ty - .27 * ratio - lift.y];
-  const emerge = Math.min(1, easeOutBack(phase(u, 0, .17)));
-  const coil = smooth(phase(u, .17, .30));
-  const retract = missed ? smooth(phase(u, grab + .04, grab + .3)) : smooth(phase(u, slam + .04, slam + .2));
-  const vanish = missed ? easeIn(phase(u, grab + .18, grab + .46)) : easeIn(phase(u, slam + .12, .985));
-  if (layer === "back") {
-    shadowPool(c, time, pulse(phase(u, 0, .98)), coil);
-  }
+  // Before the catch the tails wait, open like a trap, just in front of him.
+  const near = Math.min(tx, .52), centre = clean ? [tx - lift.x, ty - .27 * ratio - lift.y] : [near, -.28];
+  const emerge = Math.min(1, easeOutBack(phase(u, 0, .14)));
+  const coil = smooth(phase(u, .12, grab - .03));
+  const open = missed ? smooth(phase(u, (a.liveUntil ?? grab) , (a.liveUntil ?? grab) + .14)) : smooth(phase(u, release, release + .10));
+  const vanish = missed ? easeIn(phase(u, (a.liveUntil ?? grab) + .05, .97)) : easeIn(phase(u, release + .16, .985));
+  if (layer === "back") shadowPool(c, time, pulse(phase(u, 0, .98)), coil);
+  // Holding someone overhead, every tail stays behind him: his face is clear.
+  const overhead = clean && u > grab + .05;
   for (let i = 0; i < 6; i++) {
-    if ((i % 2 ? "front" : "back") !== layer) continue;
-    const spread = [(i % 2 ? .03 : -.03) * ratio, mix(-.15, .13, i / 5) * ratio];
-    const wrap = clean ? smooth(phase(u, grab, grab + .08)) : 0;
-    const orbit = i * 1.05 + 1.2;
-    const point = [centre[0] + mix(spread[0], Math.cos(orbit) * .13 * ratio, wrap), centre[1] + mix(spread[1], Math.sin(orbit) * .17 * ratio, wrap)];
-    const strike = easeIn(phase(u, grab - .115 + i * .009, grab - .004)) ** .8;
+    if ((i % 2 && !overhead ? "front" : "back") !== layer) continue;
+    const spread = [(i % 2 ? .03 : -.03) * ratio, mix(-.16, .14, i / 5) * ratio];
+    const wrap = clean ? smooth(phase(u, grab, grab + .06)) : 0, orbit = i * 1.05 + 1.2;
+    const point = [centre[0] + mix(spread[0], Math.cos(orbit) * .14 * ratio, wrap), centre[1] + mix(spread[1], Math.sin(orbit) * .18 * ratio, wrap)];
+    const strike = easeIn(phase(u, grab - .10 + i * .008, grab - .004)) ** .8;
     let pose = lerpPose(fanPose(i, time), fanPose(i, time, 1), coil);
     pose = lerpPose(pose, reachPose(i, point), strike);
-    pose = lerpPose(pose, fanPose(i, time), retract);
-    const settled = strike >= 1 && retract <= 0;
-    const points = limbPath(pose, { grow: emerge * (1 - vanish), amp: settled ? .009 : mix(.024, .012, strike), waves: settled ? 2.4 : 1.6,
-      shift: time * (settled ? 14 : 5) + i * 1.3, anchorTip: strike > .5 && retract < .5 });
-    drawLimb(c, points, mix(.052, .044, i / 5), INK, { seed: i + 3 });
+    pose = lerpPose(pose, fanPose(i, time), open);
+    const settled = strike >= 1 && open <= 0;
+    const points = limbPath(pose, { grow: emerge * (1 - vanish), amp: settled ? .010 : mix(.026, .012, strike), waves: settled ? 2.2 : 1.5,
+      shift: time * (settled ? 13 : 5) + i * 1.3, anchorTip: strike > .5 && open < .5 });
+    tail(c, points, mix(.092, .080, i / 5), i + 3);
   }
-  if (layer !== "front") return true;
-  // Coils across the target's body while it is held.
-  if (clean && u >= grab && u < slam + .05) {
-    const grip = smooth(phase(u, grab, grab + .08)) * (1 - phase(u, slam, slam + .05));
-    const squeeze = 1 + .05 * Math.sin(time * 22);
-    c.save(); c.globalAlpha *= grip; c.lineCap = "round";
+  if (layer !== "front" || !clean) return true;
+  // Coils across the body for as long as it is held.
+  if (u >= grab && u < release + .015) {
+    const grip = smooth(phase(u, grab, grab + .06)), squeeze = 1 + .05 * Math.sin(time * 22);
+    c.save(); c.globalAlpha *= grip; c.translate(centre[0], centre[1]); c.rotate((lift.tilt || 0) * -1); c.lineCap = "round";
     for (let band = 0; band < 3; band++) {
-      const y = centre[1] + (band - 1) * .095 * ratio, half = .145 * ratio * squeeze, sag = (band % 2 ? -.035 : .045) * ratio;
-      for (const [color, width] of [[INK.rim, .056], [INK.body, .04]]) {
-        c.beginPath(); c.moveTo(centre[0] - half, y - sag * .4);
-        c.quadraticCurveTo(centre[0], y + sag, centre[0] + half, y - sag * .4);
+      const y = (band - 1) * .105 * ratio, half = .15 * ratio * squeeze, sag = (band % 2 ? -.035 : .045) * ratio;
+      for (const [color, width] of [[INK.rim, .078], [INK.body, .058]]) {
+        c.beginPath(); c.moveTo(-half, y - sag * .4); c.quadraticCurveTo(0, y + sag, half, y - sag * .4);
         c.strokeStyle = color; c.lineWidth = width * ratio; c.stroke();
       }
     }
     c.restore();
   }
-  // The slam is only shown when the grab really connected.
-  if (clean) {
-    const shock = phase(u, slam, slam + .22);
-    if (shock > 0 && shock < 1) {
-      c.save(); c.globalAlpha *= 1 - shock;
-      ringStroke(c, tx, ty - .01, .08 + .34 * easeOut(shock), .02 + .075 * easeOut(shock), INK.rim, .03 * (1 - shock));
-      ringStroke(c, tx, ty - .01, .05 + .22 * easeOut(shock), .012 + .05 * easeOut(shock), INK.light, .014 * (1 - shock));
-      c.restore();
-      drawBurst(c, tx, ty - .02, shock, INK, { count: 12, reach: .36, seed: 9, aim: -Math.PI / 2, spread: 2.5, gravity: .22, size: .04 });
-    }
+  // Streaks behind the thrown body, then the landing.
+  const fly = phase(u, release, land);
+  if (fly > 0 && fly < 1) { c.save(); c.globalAlpha *= Math.sin(Math.PI * fly) * .8; for (let i = 0; i < 4; i++) diamond(c, centre[0] - .16 - i * .05, centre[1] + (i - 1.5) * .09, mix(-.5, .7, fly), .20, .014, i % 2 ? INK.light : INK.rim); c.restore(); }
+  const shock = phase(u, land, land + .20);
+  if (shock > 0 && shock < 1) {
+    c.save(); c.globalAlpha *= 1 - shock;
+    ringStroke(c, tx, ty - .01, .08 + .40 * easeOut(shock), .02 + .085 * easeOut(shock), INK.rim, .034 * (1 - shock));
+    ringStroke(c, tx, ty - .01, .05 + .26 * easeOut(shock), .012 + .06 * easeOut(shock), INK.light, .016 * (1 - shock));
+    c.restore();
+    drawBurst(c, tx, ty - .02, shock, INK, { count: 14, reach: .42, seed: 9, aim: -Math.PI / 2, spread: 2.5, gravity: .22, size: .045 });
   }
   return true;
 }
@@ -185,31 +197,32 @@ function shadowPool(c, time, power, strength = 0) {
   c.restore();
 }
 
-// Six Tentacles: fan out, draw back, then all six spear the target at once.
+// Umbra Barrage: the three left tails, the three right tails, then all six.
 function lash(c, args, layer) {
-  const { action: a, time } = args, u = clamp01(a.t / a.duration), contact = a.contacts[0];
+  const { action: a, time } = args, u = clamp01(a.t / a.duration), marks = a.contacts, first = marks[0], last = marks.at(-1);
   const { tx, ty, ratio } = local(args), centre = [tx, ty - .27 * ratio];
   const emerge = Math.min(1, easeOutBack(phase(u, 0, .16)));
-  const coil = smooth(phase(u, .2, contact - .12));
-  const retract = smooth(phase(u, contact + .13, contact + .32));
-  const vanish = easeIn(phase(u, contact + .24, .97));
+  const coil = smooth(phase(u, .16, first - .10));
+  const vanish = easeIn(phase(u, last + .14, .97));
   if (layer === "back") shadowPool(c, time, pulse(phase(u, 0, .98)), coil);
+  const thrust = at => u < at ? easeIn(phase(u, at - .10, at - .004)) ** .8 : 1 - smooth(phase(u, at + .045, at + .14));
   for (let i = 0; i < 6; i++) {
     if ((i % 2 ? "front" : "back") !== layer) continue;
-    const point = [centre[0] + (i % 2 ? .02 : -.02) * ratio, centre[1] + mix(-.2, .17, i / 5) * ratio];
-    const strike = easeIn(phase(u, contact - .1 + i * .008, contact - .004)) ** .8;
+    const lane = Math.floor(i / 2), mine = marks.filter((_, n) => n === marks.length - 1 || n % 2 !== i % 2);
+    const strike = Math.max(...mine.map(at => thrust(at + (lane - 1) * .006)));
+    const high = mix(-.22, .18, i / 5) * ratio;
+    const point = [centre[0] + (i % 2 ? .04 : -.02) * ratio, centre[1] + high];
     let pose = lerpPose(fanPose(i, time), fanPose(i, time, 1), coil);
     pose = lerpPose(pose, reachPose(i, point), strike);
-    pose = lerpPose(pose, fanPose(i, time), retract);
-    const planted = strike >= 1 && retract <= 0;
-    const points = limbPath(pose, { grow: emerge * (1 - vanish), amp: planted ? .012 : mix(.024, .012, strike), waves: planted ? 2.6 : 1.6,
-      shift: time * (planted ? 18 : 5) + i * 1.3, anchorTip: strike > .5 && retract < .5 });
-    drawLimb(c, points, mix(.054, .046, i / 5), INK, { seed: i + 11 });
+    const planted = strike > .98;
+    const points = limbPath(pose, { grow: emerge * (1 - vanish), amp: planted ? .010 : mix(.028, .010, strike), waves: planted ? 2.4 : 1.5,
+      shift: time * (planted ? 18 : 5) + i * 1.3, anchorTip: strike > .5 });
+    tail(c, points, mix(.094, .082, i / 5), i + 11);
   }
   return true;
 }
 
-// Eclipse Coil: the six tentacles grow straight into a cocoon around the
+// Umbra Cocoon: the six tails grow straight into a cocoon around the
 // body, three over the horns and three across the legs, and hold there.
 function coilPose(i, time) {
   const lane = Math.floor(i / 2), sway = .012 * Math.sin(time * 5 + i);
@@ -230,7 +243,7 @@ function coil(c, args, layer) {
   const held = u > .25 && u < .875;
   for (let i = 0; i < 6; i++) {
     const points = limbPath(coilPose(i, time), { grow, amp: held ? .008 : .02, waves: 2, shift: time * (held ? 9 : 5) + i });
-    drawLimb(c, points, .062 - Math.floor(i / 2) * .004, INK, { seed: i + 21 });
+    tail(c, points, .100 - Math.floor(i / 2) * .006, i + 21);
   }
 }
 
@@ -241,8 +254,11 @@ export function draw(c, args, layer) {
   const a = args.action, key = techniqueIdentity(a.technique);
   if (a.move === "step" || a.kind === "projectile" || a.kind === "area" || a.kind === "support") return false;
   if (a.move === "guard" && key !== COIL) return false;
-  // Dark Blade's approved sword cels already carry the blade and its trails.
-  if (key === BLADE) return true;
+  // A blade or barbed-tail blow uses the shared contact effects.
+  if (a.kind === "melee" && key !== GRASP && key !== TENTACLES) {
+    const cues = hitCues(args.actor.id, a, args.actor.basicCount);
+    if (cues?.hits.some(hit => hit.effect && hit.effect !== "claw")) return false;
+  }
   c.save(); c.translate(args.x, args.y); c.scale(args.size * a.dir, args.size);
   let handled = true;
   // The stock guard arc is still drawn in front of the cocoon.
@@ -278,7 +294,7 @@ export function impact(c, hit, x, y, span) {
   }
   const grow = easeOut(phase(u, 0, .22)), fade = 1 - phase(u, .45, 1);
   c.globalAlpha *= fade;
-  if (hit.technique === BLADE) {
+  if (hit.technique === BLADE || hit.move === "signature") {
     const angle = odd ? -.75 : .7;
     diamond(c, 0, 0, angle, .2 * grow, .013, INK.rim);
     diamond(c, 0, 0, angle + Math.PI, .2 * grow, .013, INK.rim);

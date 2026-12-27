@@ -1,0 +1,226 @@
+// Turns the simulation's action clock into a body pose: which battle cel to
+// show and how it leans, leaps, spins or squashes. Presentation only — nothing
+// here is read back by collision, damage or AI, and the same action time always
+// gives the same picture, so pausing, hitstop and slow motion stay in step.
+import { TRACKS } from "./choreo-tracks.js";
+import { techniqueIdentity } from "./technique-identity.js";
+import { poseEdits } from "./pose-edits.js";
+
+const TAU = Math.PI * 2;
+const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
+const phase = (t, a, b) => clamp((t - a) / (b - a || 1));
+const smooth = n => n * n * (3 - 2 * n);
+const easeOut = n => 1 - (1 - n) ** 3;
+const STARTUP = .18; // melee commits to its approach here (duel.js)
+
+export const choreographed = id => Object.hasOwn(TRACKS, id);
+export const poseCel = code => ({ clip: "pose-" + code[0], frame: Number(code[1]) - 1 });
+// Approved art that already shows its own full action keeps playing as drawn.
+const AUTHORED = /^move-reviewed/;
+export const sheetsFor = id => TRACKS[id]?.sheets || "ab";
+
+const parsed = new Map();
+const words = part => part.trim().split(/\s+/).filter(Boolean);
+const beat = word => { const [lead, main] = word.includes(">") ? word.split(">") : [null, word], [pose, motion = "", effect = ""] = main.split("."); return { pose, motion, effect, lead: lead ? beat(lead) : null }; };
+export function parseTrack(text) {
+  if (!parsed.has(text)) {
+    const [wind, run, pre, hits, end] = text.split("|").map(words);
+    parsed.set(text, { text, wind: wind.map(beat), run: run.length ? { pose: run[0], gait: run[1] } : null, pre: pre.map(beat), hits: hits.map(beat), end: end.map(beat) });
+  }
+  return parsed.get(text);
+}
+
+// A track is playable when all five parts are there, the parts that must show
+// something do, and every pose exists for this Monari.
+export function validTrack(id, text) {
+  if (typeof text !== "string" || text.split("|").length !== 5) return false;
+  const t = parseTrack(text), known = new RegExp("^[" + sheetsFor(id) + "][1-8]$");
+  const beats = [...t.wind, ...t.pre, ...t.hits, ...t.end];
+  return Boolean(t.wind.length && t.hits.length && t.end.length)
+    && [...beats, ...beats.map(b => b.lead).filter(Boolean)].every(b => known.test(b.pose) && (!b.motion || Object.hasOwn(MOTIONS, b.motion)))
+    && (!t.run || (t.run.pose === "r" ? sheetsFor(id).includes("r") : known.test(t.run.pose) && Object.hasOwn(GAITS, t.run.gait)));
+}
+// The name a move's track is kept under, for the Move animator.
+export function trackSlot(id, action, count = 1) {
+  if (action.technique) return techniqueIdentity(action.technique);
+  if (action.move === "strike") return "basic-" + (Math.max(1, count) - 1) % TRACKS[id].basic.length;
+  return { heavy: "charged", signature: "burst" }[action.move] || null;
+}
+const LIBRARY = { bolt: "shoot", twins: "shoot", wave: "wave", feather: "wave", breath: "breath", field: "field", claws: "strike", palm: "strike", combo: "strike", paw: "strike", kick: "strike", ram: "ram", rush: "ram" };
+// The track text for an action, or null when it should play its authored clip.
+export function trackFor(id, action, count = 1) {
+  const text = drawnTrack(id, action, count);
+  if (!text) return null;
+  const mine = poseEdits(id)[trackSlot(id, action, count)];
+  return mine && validTrack(id, mine) ? mine : text;
+}
+export function drawnTrack(id, action, count = 1) {
+  const s = TRACKS[id];
+  if (!s || !action || AUTHORED.test(action.animationClip || "")) return null;
+  const technique = action.technique;
+  if (technique) {
+    const own = s.moves[techniqueIdentity(technique)];
+    if (own) return own;
+    if (action.kind === "defense") return null;
+    const role = LIBRARY[technique.motion] || { strike: "strike", heavy: "ram", cast: "shoot" }[technique.clip] || "strike";
+    if (action.kind === "melee" && !["strike", "ram"].includes(role)) return s.ram;
+    if (action.kind !== "melee" && ["strike", "ram"].includes(role)) return action.kind === "area" ? s.field : s.shoot;
+    return s[role] || (role === "wave" ? s.shoot : s.strike);
+  }
+  if (action.move === "strike") return s.basic[(Math.max(1, count) - 1) % s.basic.length];
+  if (action.move === "heavy") return s.charged;
+  if (action.move === "signature") return s.burst;
+  return action.move === "cast" ? s.shoot : null;
+}
+
+const REST = { dx: 0, dy: 0, rot: 0, sx: 1, sy: 1, ghosts: 0 };
+const spring = (s, rate = 15, wave = 34) => Math.exp(-s * rate) * Math.cos(s * wave);
+// p: 0→1 through this beat. s: seconds since it began. hit: seconds since the
+// contact it belongs to (negative while still swinging in).
+const MOTIONS = {
+  "": (p, s) => ({ sx: 1 + .05 * spring(s), sy: 1 - .05 * spring(s) }),
+  coil: (p, s) => { const k = smooth(clamp(s / .16)); return { dx: -.05 * k, sx: 1 + .05 * k, sy: 1 - .07 * k + .012 * Math.sin(s * 40) * k, rot: -.03 * k }; },
+  jab: (p, s, hit) => ({ dx: .07 * Math.exp(-Math.max(0, hit) * 7), sx: 1 + .10 * spring(s, 20), sy: 1 - .07 * spring(s, 20), ghosts: hit < .05 ? .6 : 0 }),
+  lunge: (p, s, hit) => ({ dx: .13 * Math.exp(-Math.max(0, hit) * 5), sx: 1 + .13 * spring(s), sy: 1 - .10 * spring(s), rot: .05 * Math.exp(-s * 6), ghosts: hit < .06 ? .8 : 0 }),
+  low: (p, s, hit) => ({ dx: .12 * easeOut(clamp(s / .12)) * Math.exp(-Math.max(0, hit) * 3), sy: 1 - .06 * spring(s), sx: 1 + .08 * spring(s), ghosts: .5 * (1 - p) }),
+  rise: (p, s) => ({ dy: .17 * Math.sin(Math.PI * clamp(s / .46)), dx: .05 * (1 - p), sy: 1 + .12 * spring(s), sx: 1 - .08 * spring(s), ghosts: s < .16 ? .6 : 0 }),
+  slam: (p, s, hit) => hit < 0 ? { dy: .26 * clamp(-hit / .1), rot: .12, sy: 1.08, sx: .95, ghosts: .8 } : { sx: 1 + .20 * spring(hit, 11, 26), sy: 1 - .22 * spring(hit, 11, 26) },
+  plant: (p, s, hit) => ({ dy: hit < 0 ? .12 * clamp(-hit / .07) : 0, sx: 1 + .16 * spring(Math.max(0, hit), 10, 26), sy: 1 - .18 * spring(Math.max(0, hit), 10, 26) }),
+  hop: p => ({ dy: .20 * Math.sin(Math.PI * clamp(p * .5 + .1)), sy: 1.05, sx: .97 }),
+  fly: (p, s, hit) => ({ dy: .10 * Math.exp(-Math.max(0, hit) * 9), dx: .12 * Math.exp(-Math.max(0, hit) * 5), rot: .05, sx: 1 + .12 * spring(s, 12), sy: 1 - .08 * spring(s, 12), ghosts: hit < .08 ? 1 : 0 }),
+  flip: (p, s) => ({ rot: TAU * easeOut(clamp(s / .34)), dy: .20 * Math.sin(Math.PI * clamp(s / .36)), ghosts: .4 }),
+  // Flat spins read as a quick turn on the spot: the body narrows and widens.
+  // As a hit, the turn is over by the time it lands and the full pose reads.
+  twirl: (p, s, hit) => {
+    if (hit > -.5) return { sx: clamp(.40 + s * 14, .40, 1) + .08 * spring(s), sy: 1 - .06 * spring(s), rot: -.16 * Math.exp(-s * 14), dx: .08 * Math.exp(-Math.max(0, hit) * 5), dy: .05 * Math.sin(Math.PI * clamp(s / .3)), ghosts: hit < .06 ? .6 : 0 };
+    const turn = clamp(s / .40), c = Math.cos(TAU * easeOut(turn));
+    return { sx: turn < 1 ? (c < 0 ? -1 : 1) * Math.max(.42, Math.abs(c)) : 1, dy: .05 * Math.sin(Math.PI * turn), ghosts: .3 * (1 - turn) };
+  },
+  turn: (p, s) => ({ sx: clamp(.45 + s * 9, .45, 1), dy: .04 * Math.sin(Math.PI * p) }),
+  sweep: (p, s, hit) => ({ rot: -.10 + .16 * easeOut(clamp(s / .16)), dx: .07 * Math.exp(-Math.max(0, hit) * 5), sx: 1 + .12 * spring(s), sy: 1 - .08 * spring(s), ghosts: hit < .05 ? .5 : 0 }),
+  roll: (p, s) => ({ rot: s * 19, dy: .02 * Math.abs(Math.sin(s * 14)), ghosts: .8 }),
+  wheel: (p, s) => ({ rot: s * 11, dy: .06 * Math.abs(Math.sin(s * 9)), ghosts: .5 }),
+  sink: p => ({ dy: -.16 * easeOut(p), sy: .92 }),
+  recoil: (p, s, hit) => ({ dx: .05 - .13 * smooth(clamp(s / .07)) * Math.exp(-Math.max(0, hit) * 5), sx: 1 + .10 * spring(s, 13), sy: 1 - .08 * spring(s, 13) }),
+  brace: (p, s) => ({ dx: -.03 + .010 * Math.sin(s * 70), sx: 1 + .03 * Math.sin(s * 31), sy: 1 - .02 * Math.sin(s * 31) }),
+};
+const GAITS = {
+  dash: s => ({ dy: .022 * Math.abs(Math.sin(s * 15)), rot: .07, sx: 1.05, sy: .97, ghosts: 1 }),
+  gallop: s => ({ dy: .06 * Math.abs(Math.sin(s * 10.5)), rot: .09 * Math.sin(s * 21), sx: 1 + .05 * Math.sin(s * 21 + 1), ghosts: .7 }),
+  hop: s => ({ dy: .11 * Math.abs(Math.sin(s * 9)), sy: 1 + .06 * Math.sin(s * 18), ghosts: .3 }),
+  leap: s => ({ dy: .20 * Math.sin(Math.PI * clamp(s / .55 + .08, 0, .9)), rot: -.06 + .20 * clamp(s / .55), ghosts: 1 }),
+  glide: s => ({ dy: .09 + .02 * Math.sin(s * 9), rot: .04, ghosts: 1 }),
+  swim: s => ({ dy: .06 + .035 * Math.sin(s * 13), rot: .13 * Math.sin(s * 13 + 1), sx: 1 + .04 * Math.sin(s * 26), ghosts: .8 }),
+  corkscrew: s => ({ dy: .08, rot: s * 15, ghosts: 1 }),
+  roll: s => ({ dy: .03 * Math.abs(Math.sin(s * 14)), rot: s * 19, ghosts: 1 }),
+  wheel: s => ({ dy: .05 * Math.abs(Math.sin(s * 9)), rot: s * 12, ghosts: .7 }),
+  burrow: s => ({ dy: -.17 + .02 * Math.sin(s * 30), sx: 1.04, sy: .94, ghosts: 0 }),
+};
+// One closing-in frame: a drawn run cycle, or a single pose carried by a gait.
+const stride = (run, s) => run.pose === "r" ? { ...REST, clip: "pose-r", frame: Math.floor(s * 17) % 8, ghosts: .35 } : compose(run.pose, GAITS[run.gait](s));
+const compose = (pose, motion) => ({ ...poseCel(pose), ...REST, ...motion });
+const pick = (list, k) => list[Math.min(list.length - 1, Math.floor(clamp(k) * list.length))];
+function spread(list, t, from, to, duration, fallback) {
+  const width = (to - from) / list.length, n = Math.min(list.length - 1, Math.max(0, Math.floor((t - from) / (width || 1))));
+  const item = list[n], start = from + n * width;
+  return compose(item.pose, MOTIONS[item.motion || fallback](phase(t, start, start + width), (t - start) * duration, -1));
+}
+
+// When each hit pose snaps in, just ahead of its own contact or release.
+// A clean throw adds two poses of its own: held overhead, then let go.
+const marksOf = action => action.kind === "projectile" ? action.shots
+  : action.throwAt && action.clean ? [action.contacts[0], action.contacts[0] + .10, action.throwAt] : action.throwAt ? [action.contacts[0]] : action.contacts;
+export function hitTimes(action) {
+  const marks = marksOf(action);
+  return marks.map((at, i) => at - Math.min(.045, (at - (i ? marks[i - 1] : 0)) * .45));
+}
+
+export function actionPose(id, action, count = 1) {
+  const s = TRACKS[id];
+  if (!s || !action) return null;
+  const t = clamp(action.t / action.duration), d = action.duration;
+  if (action.move === "step") {
+    const arc = Math.sin(Math.PI * t);
+    return compose(t < .85 ? s.dodge : s.ready, { dy: .05 * arc, rot: s.tumble ? -TAU * easeOut(phase(t, 0, .85)) : -.12 * arc, ghosts: arc });
+  }
+  const text = trackFor(id, action, count);
+  if (!text) {
+    if (action.kind !== "defense") return null;
+    const e = action.t; // brace: sink into the guard, then breathe behind it
+    return compose(s.guards?.[techniqueIdentity(action.technique)] || s.guard, { sx: 1 + .10 * spring(e, 10, 24) + .008 * Math.sin(e * 8), sy: 1 - .10 * spring(e, 10, 24) - .008 * Math.sin(e * 8) });
+  }
+  const track = parseTrack(text), marks = marksOf(action);
+  const melee = action.kind === "melee";
+  if (melee && action.phase === "startup") return spread(track.wind, t, 0, STARTUP, d, "coil");
+  if (melee && action.phase === "approach" && track.run) return stride(track.run, (action.approachTime || 0) + .02);
+  const snaps = hitTimes(action);
+  if (t < snaps[0]) {
+    if (track.hits[0].lead && t > snaps[0] - .07) return compose(track.hits[0].lead.pose, MOTIONS[track.hits[0].lead.motion || "coil"](1, .2));
+    if (melee && track.pre.length) return spread(track.pre, t, Math.min(STARTUP, snaps[0] - .01), snaps[0], d, "coil");
+    return spread(track.wind, t, 0, snaps[0], d, "coil");
+  }
+  const last = marks.length - 1;
+  // A planted strike holds its pose for as long as it can still connect.
+  const live = action.liveUntil && !action.landed ? action.liveUntil : 0;
+  const settle = Math.min(.93, Math.max(live, marks[last] + Math.max(.10, (1 - marks[last]) * (melee ? .34 : .55))));
+  if (t < settle) {
+    let n = 0;
+    while (n < last && t >= snaps[n + 1]) n++;
+    const item = track.hits[n % track.hits.length], end = n < last ? snaps[n + 1] : settle;
+    const next = n < last ? track.hits[(n + 1) % track.hits.length] : null;
+    if (next?.lead && t > snaps[n] + (end - snaps[n]) * .52) return compose(next.lead.pose, MOTIONS[next.lead.motion || "coil"](phase(t, snaps[n], end), .12));
+    return compose(item.pose, (MOTIONS[item.motion] || MOTIONS[""])(phase(t, snaps[n], end), (t - snaps[n]) * d, (t - marks[n]) * d));
+  }
+  const item = pick(track.end, phase(t, settle, 1.001)), k = phase(t, settle, 1);
+  // Melee fighters hop back to their mark; casters simply relax.
+  return compose(item.pose, { dy: melee && track.run ? .07 * Math.sin(Math.PI * k) : 0, sx: 1 + .03 * Math.sin(Math.PI * k), sy: 1 - .03 * Math.sin(Math.PI * k) });
+}
+
+// The effect cues of an action, for fx/strikes.js.
+export function hitCues(id, action, count = 1) {
+  const text = trackFor(id, action, count);
+  if (!text) return null;
+  const track = parseTrack(text);
+  const marks = action.throwAt || action.kind === "projectile" ? marksOf(action) : action.contacts || [action.contact ?? .55];
+  return { track, hits: marks.map((at, i) => ({ at, ...track.hits[i % track.hits.length] })) };
+}
+
+// Every state outside an action: ready, charging, hurt, knocked out, cheering.
+export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, down = -1, won = -1, side = 0 } = {}) {
+  const s = TRACKS[id];
+  if (!s) return null;
+  const lift = s.floats ? .035 + .02 * Math.sin(clock * 2.1 + side) : 0;
+  if (down >= 0) {
+    const fall = easeOut(clamp(down / .42)), bounce = Math.abs(Math.sin(clamp((down - .30) / .30) * Math.PI)) * .05;
+    return compose(s.hurt, { rot: -.80 * fall, dx: -.16 * fall, dy: .16 * Math.sin(Math.PI * clamp(down / .36)) + bounce - .07 * fall });
+  }
+  if (won >= 0) return compose(s.win, { dy: lift + .11 * Math.abs(Math.sin(won * 6.2)) * Math.exp(-won * .8), sy: 1 + .05 * spring(won, 6, 20), sx: 1 - .05 * spring(won, 6, 20) });
+  if (hurt > 0 || reeling >= 0) {
+    const e = reeling >= 0 ? reeling : .25 - hurt;
+    return compose(s.hurt, { dx: -.05 * Math.exp(-e * 8), rot: -.14 * Math.exp(-e * 7), dy: lift + .05 * Math.sin(Math.PI * clamp(e / .22)), sx: 1 - .09 * spring(e, 11), sy: 1 + .07 * spring(e, 11) });
+  }
+  if (charging >= 0) {
+    const k = clamp(charging / .43);
+    return compose(s.charge, { dx: -.04 * k + (k === 1 ? .006 * Math.sin(clock * 90) : 0), sx: 1 + .05 * k, sy: 1 - .07 * k, dy: lift });
+  }
+  const breath = Math.sin(clock * s.tempo + side * 1.7);
+  return compose(s.ready, { sy: 1 + .016 * breath, sx: 1 - .010 * breath, rot: s.floats ? .02 * Math.sin(clock * 1.3 + side) : 0, dy: lift });
+}
+// Every cel a species can be asked for; used to preload and to test.
+export function posesUsed(id) {
+  const s = TRACKS[id];
+  if (!s) return [];
+  const texts = [...s.basic, s.charged, s.burst, ...Object.values(s.moves), ...["shoot", "wave", "breath", "field", "strike", "ram"].map(k => s[k]).filter(Boolean)];
+  const used = new Set([...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
+  for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) { used.add(item.pose); if (item.lead) used.add(item.lead.pose); } if (t.run?.pose === "r") for (let n = 1; n < 9; n++) used.add("r" + n); else if (t.run) used.add(t.run.pose); }
+  return [...used];
+}
+export { MOTIONS, GAITS };
+// The pose sheets a duel needs for this fighter's equipped moves.
+export function sheetsUsed(id, techniques = []) {
+  const s = TRACKS[id], used = new Set("ab");
+  if (!s) return [];
+  const add = text => { if (text) for (const code of text.match(/[a-z](?=\d)|r(?= run)/g) || []) used.add(code); };
+  [...s.basic, s.charged, s.burst, s.dodge, ...Object.values(poseEdits(id)), ...techniques.flatMap(t => [trackFor(id, { technique: t, kind: t.kind || "melee", move: t.clip, animationClip: t.animationClip }), s.guards?.[techniqueIdentity(t)]])].forEach(add);
+  return [...used].filter(code => sheetsFor(id).includes(code)).map(code => "pose-" + code);
+}
