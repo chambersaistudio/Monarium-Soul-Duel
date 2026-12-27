@@ -22,7 +22,7 @@ const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
 export function attackElement(monari, action) {
   // Miko's starting martial arts carry Neutral Aura; Light Sword is a later move.
-  if (monari.profile?.slug === "pangnor" && ["cast", "signature"].includes(action?.move)) return "thunder";
+  if (monari.profile?.slug === "pangnor" && !action?.technique?.mastery && ["cast", "signature"].includes(action?.move)) return "thunder";
   const spec = action?.move === "signature" ? BURST_SPEC[monari.profile?.slug] : null;
   return (action?.technique?.element ?? action?.basic?.element ?? spec?.element ?? monari.profile?.elements?.[0] ?? monari.element ?? "neutral").toLowerCase();
 }

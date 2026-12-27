@@ -53,3 +53,7 @@ A pose may carry a motion and an effect: `a5.lunge.kick`. `s6.hop>s7.slam.blade`
 3. Run `python3 tools/hd-art/battle-poses/cut.py <masters> <id>`. It separates the figures by shape, matches the idle size and sets the feet on the shared ground line.
 4. Sproutodon's faces: `tools/hd-art/battle-poses/faces.py` replaces all his angry poses with friendly redraws. Only the ground smash (`c1`–`c5`) keeps the mean face, by creator direction. His guard `b7` is the original crossed-arms block (`guard/04`), also by creator direction.
 5. The build copies `tools/hd-art/battle-poses/keys` into the game. Pose `b1` is the ready stance, `a8` the hurt pose and `b8` the victory pose.
+
+## Grown stages
+
+A stage needs the same sheets as its young form, in the same order. Draw them from the grown design alone and describe the poses in words: with the young form's sheet as a second reference, the drawing keeps baby proportions. References are `refs/stage-*.jpg`. `cut.py` keeps one body size across a stage's sheets and also cuts the portrait.

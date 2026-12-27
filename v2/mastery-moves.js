@@ -97,7 +97,7 @@ const ROWS = {
   ],
   budzap: [
     ["pollen-cloud", "Pollen Cloud", "Flora", "b4.twirl | | | b6.rise | b1",
-      tune(15, 24, 19, 6.5, quake(.56, { icon: "leaf", effect: { condition: "poison", duration: 5 }, summary: "Shakes out a cloud that settles where the target stands. Poisons." }))],
+      tune(15, 24, 19, 6.5, quake(.56, { look: "cloud", icon: "leaf", effect: { condition: "poison", duration: 5 }, summary: "Shakes out a cloud that settles where the target stands. Poisons." }))],
     ["root-socket", "Root Socket", "Flora", "a6 a6 | | | b5.recoil | b1",
       tune(29, 29, 23, 7, shot([.46], { drain: .35, icon: "leaf", summary: "Plugs a root into the target and charges itself: recovers 35% of the damage." }))],
     ["thunder-garden", "Thunder Garden", "Thunder", "a1 b4.twirl a6 | | | b6.rise | b6 b1",
@@ -147,7 +147,7 @@ const ROWS = {
   ],
   nimbli: [
     ["dream-dust", "Dream Dust", "Aether", "a5 | | | a4.rise | b1",
-      tune(15, 23, 18, 6.5, quake(.56, { effect: { condition: "slow", duration: 3 }, summary: "A pinch of sleep where the target stands. Slows." }))],
+      tune(15, 23, 18, 6.5, quake(.56, { look: "cloud", effect: { condition: "slow", duration: 3 }, summary: "A pinch of sleep where the target stands. Slows." }))],
     ["wishing-star", "Wishing Star", "Aether", "a5 a5 | | | a4.rise | b1",
       tune(28, 0, 22, 14, focus({ heal: .10, boost: { power: 1.15, left: 8 }, summary: "Makes a wish and means it. Restores 10% HP and hits 15% harder for 8 seconds." }))],
     ["falling-constellation", "Falling Constellation", "Aether", "a1 b4 | | | b6.recoil b5.recoil a6.recoil b6.recoil | b1",

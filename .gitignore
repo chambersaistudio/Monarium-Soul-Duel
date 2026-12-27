@@ -21,6 +21,12 @@ tools/hd-art/expansion/takes/
 /v2/assets/hd/nimbli/
 /v2/assets/hd/zapolotl/
 /v2/assets/hd/lambeau/
+/v2/assets/hd/mirox/
+/v2/assets/hd/volkrax/
+/v2/assets/hd/volkarax/
+/v2/assets/hd/galefang/
+/v2/assets/hd/tempestik/
+/v2/assets/hd/noxvane/
 
 # Individually editable technique cels are built from versioned pose keys.
 /v2/assets/hd/*/basic/

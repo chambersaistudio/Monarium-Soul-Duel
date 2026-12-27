@@ -1751,7 +1751,7 @@ button:active,
 
 /* Growing: move lists, abilities, stages (rpg-views.js) and the Ascend button. */
 :root{--el-fire:#ff7a43;--el-water:#4fc0f7;--el-flora:#86d968;--el-wind:#77e3c6;--el-thunder:#f7ca4d;--el-stone:#c19a6e;--el-steel:#a5bdd3;--el-light:#f7e592;--el-dark:#a878d8;--el-aether:#bb8cf0;--el-ice:#9ceaf4;--el-neutral:#d6e0ec}
-.move-list{display:grid;gap:8px;margin:10px 0 20px}
+.lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0 20px}
 .move-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 10px;background:#152d36;border:1px solid #9cb7a640;border-radius:10px}
 .move-card.is-equipped{border-color:#f2cf7b;background:#2a3532}.move-card.is-locked{background:#10222a;border-style:dashed}.move-card.is-locked .move-body>strong,.move-card.is-locked p{opacity:.62}
 .move-level{text-align:center;color:#f2d88b;font-variant-numeric:tabular-nums}.move-level small{display:block;font-size:10px;color:#a9c3bb}.move-level b{font-size:19px}
@@ -1776,3 +1776,6 @@ button:active,
 @media(orientation:landscape){.relay-controls{flex-direction:column;justify-content:flex-end;align-items:flex-end}.battle-circle.ascend{width:64px;max-width:64px;min-height:60px;height:60px;border-radius:16px}.battle-circle.ascend svg{width:16px;height:16px}}
 @media(orientation:landscape) and (max-height:520px){.battle-deck{grid-template-columns:154px minmax(0,480px) 64px}}
 @media(prefers-reduced-motion:reduce){.battle-circle.ascend.ready,.evolve img{animation:none!important}.evolve .evolve-from{display:none}}
+.partner .sheet h3,.moves .sheet h3{margin:22px 0 10px;line-height:1.25}.move-slots article strong{display:block;margin-bottom:6px}.partner .partner-hero .lead-badge{margin-right:8px}
+@media(min-width:760px){.lesson-list,.ability-list,.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.moves .result-art{display:grid;place-items:center;margin:0 auto}.moves .sheet>.kicker,.moves .result-art~h2{text-align:center}.evolve .evolve-to,.stage-card:not(:first-child) img{border-radius:20px}

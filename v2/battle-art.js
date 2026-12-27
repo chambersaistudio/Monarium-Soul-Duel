@@ -1,3 +1,4 @@
+import { drawQuake } from "./fx/quake.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
 import { drawRigFX, drawRigImpact } from "./fx/index.js";
@@ -899,7 +900,8 @@ export function drawLiveActionFX(ctx, args) {
     const radius = .115 * span / size;
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
-    if (actor.id === 'sproutodon') {
+    if (a.technique?.mastery) drawQuake(ctx, a.element, radius, t, hit, time, elementInk(a.element), a.technique.look);
+    else if (actor.id === 'sproutodon') {
       const grow = burst(phase(t, hit - .20, hit));
       const fade = 1 - phase(t, Math.max(hit + .1, .78), 1);
       ctx.globalAlpha *= fade;
