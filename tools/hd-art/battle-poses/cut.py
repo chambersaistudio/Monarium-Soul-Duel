@@ -118,7 +118,7 @@ def stage_scales(folder, name, wanted):
 
 
 # Head and shoulders of the ready stance: left, top and side of the crop on the 512 canvas.
-PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (165, 20, 200)}
+PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212)}
 
 
 def portrait(name):

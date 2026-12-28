@@ -28,7 +28,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  volkarax:{feet:4.8,sourceHeight:399,basis:'Massive adult dragon'},
  galefang:{feet:3.2,sourceHeight:341,basis:'Lean long-legged wolf'},
  tempestik:{feet:4,sourceHeight:354,basis:'Large storm wolf'},
- noxvane:{feet:4.8,sourceHeight:436,basis:'Tall shadow assassin'},
+ noxvane:{feet:4.8,sourceHeight:415,basis:'Tall cloaked shadow assassin (creator redesign, Dec 27)'},
 });
 export function battleVisualScale(id){const rule=BATTLE_SIZE_GUIDE[id];return rule?rule.feet/3*350/rule.sourceHeight:1;}
 
