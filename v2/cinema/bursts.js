@@ -277,10 +277,15 @@ export const movieOpens = id => CUES.finish + MOVIES[id].open;
 export const movieArt = (id, bonder) => ({ eyes: `/v2/assets/cinema/${id}/eyes.webp`, hero: `/v2/assets/cinema/${id}/hero.webp`, bonder: `/v2/assets/cinema/bonders/${bonder}.webp`, ...(id === "flarepaw" ? { palm: "/v2/assets/cinema/flarepaw/palm.webp" } : {}) });
 
 let kept = { key: "", still: null };
-export function drawBurstMovie(c, w, h, t, { id, bonder = "player", art, foe = null, battle = null }) {
+export function drawBurstMovie(c, w, h, t, { id, bonder = "player", art, foe = null, battle = null, film = null }) {
   const look = MOVIES[id], f = t - CUES.finish, shot = { art, look, bonder }; c.save();
   if (t < CUES.call) eyesShot(c, w, h, t, shot);
   else if (t < CUES.hero) callShot(c, w, h, t, shot, CUES.call);
+  else if (film && t < film.opens) { film.draw(c, w, h); const u = t - CUES.hero; if (u < 1.25) { c.save(); c.globalAlpha *= 1 - phase(u, 1, 1.25); title(c, w, h, u - .06, look.words, look, { step: .22 }); c.restore(); } }
+  else if (film) {
+    const key = ["film", id, w, h, c.getTransform().a].join(); if (kept.key !== key) kept = { key, still: frozen(c, w, h, p => film.draw(p, w, h)) };
+    battle?.(); look.leave(c, w, h, phase(t, film.opens, film.opens + film.leave), kept.still, t);
+  }
   else if (f < 0) { look.hero(c, w, h, t - CUES.hero, t, art); title(c, w, h, t - CUES.hero - (id === "uvee" ? .40 : .06), look.words, look, { step: id === "umbrelette" ? .50 : .30 }); }
   else if (f < look.open) look.finisher(c, w, h, f, t, art, foe);
   else {
@@ -288,7 +293,7 @@ export function drawBurstMovie(c, w, h, t, { id, bonder = "player", art, foe = n
     battle?.(); look.leave(c, w, h, phase(f, look.open, look.finish), kept.still, t);
   }
   // A single bright frame joins the shots.
-  for (const at of [CUES.call, CUES.hero, CUES.finish]) if (t >= at) flat(c, w, h, look.flash, 1 - phase(t, at, at + .10));
+  for (const at of film ? [CUES.call, CUES.hero] : [CUES.call, CUES.hero, CUES.finish]) if (t >= at) flat(c, w, h, look.flash, 1 - phase(t, at, at + .10));
   c.restore();
 }
 export const forgetStill = () => { kept = { key: "", still: null }; };

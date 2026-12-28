@@ -118,7 +118,7 @@ export function title(c, w, h, u, lines, look, { step = .36, side = "right" } = 
   const x = w * (side === "right" ? .955 : .045), y0 = h * (wide ? .88 : .90) - (lines.length - 1) * size * 1.08;
   lines.forEach((line, i) => {
     const k = phase(u, i * step, i * step + .13); if (!k) return;
-    const s = mix(2.6, 1, easeOut(k)); c.save(); c.translate(x, y0 + i * size * 1.08); c.rotate(-.075); c.scale(s, s); c.globalAlpha = k;
+    const s = mix(2.6, 1, easeOut(k)); c.save(); c.translate(x, y0 + i * size * 1.08); c.rotate(-.075); c.scale(s, s); c.globalAlpha *= k;
     c.lineWidth = size * .20; c.strokeStyle = look.ink; c.strokeText(line, 0, 0); c.lineWidth = size * .075; c.strokeStyle = look.hot; c.strokeText(line, 0, 0); c.fillStyle = WHITE; c.fillText(line, 0, 0); c.restore();
   });
   c.restore();

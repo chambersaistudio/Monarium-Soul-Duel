@@ -4,6 +4,8 @@ import test from "node:test";
 // @ts-ignore JavaScript modules
 import { MOVIES, CUES, movieArt, movieLength, movieOpens } from "../v2/cinema/bursts.js";
 // @ts-ignore
+import { FILMS, filmBox, filmLength, filmOpens, filmSound, filmUrl, focusAt } from "../v2/cinema/film.js";
+// @ts-ignore
 import { BEATS, FIRST, beatLength, summitArt } from "../v2/cinema/summit.js";
 // @ts-ignore
 import { SECONDS, MOUTHS } from "../v2/cinema/voices.js";
@@ -23,5 +25,13 @@ test("the terrace scene reaches its end down both answers, and every line has a 
   for (const pick of [0, 1]) {
     let beat: string | null = FIRST, steps = 0;
     while (beat) { const b: any = BEATS[beat]; assert.ok(b, beat); assert.ok(beatLength(beat, SECONDS) > 0); if (b.voice) { file(`/v2/assets/cinema/voice/${b.voice}.mp3`); assert.ok(SECONDS[b.voice] > 0); assert.match(MOUTHS[b.voice], /^[012]+$/); } beat = b.answers ? b.next[pick] : b.next; assert.ok(++steps < 20); }
+  }
+});
+
+test("every filmed ultimate has its clip, its sound and a drawn stand-in, and fills any screen", () => {
+  for (const id of Object.keys(FILMS)) {
+    file(filmUrl(id)); file(`/v2/assets/cinema/sound/${filmSound(id)}.mp3`); assert.ok(id in MOVIES, id + " has a drawn movie to fall back on");
+    assert.ok(statSync("." + filmUrl(id)).size < 4e6, id + " stays light enough for a phone"); assert.ok(FILMS[id].open < FILMS[id].seconds && filmOpens(id) < filmLength(id));
+    for (const [w, h] of [[390, 844], [844, 390], [1440, 900]]) { const b = filmBox(w, h, 1920, 1080, focusAt(id, 2)); assert.ok(b.x <= 0 && b.y <= 0 && b.x + b.w >= w - .01 && b.y + b.h >= h - .01); }
   }
 });

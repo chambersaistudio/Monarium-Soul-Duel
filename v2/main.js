@@ -48,7 +48,7 @@ import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 import { creature, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
-import { BurstMovie, SummitScene, prepareBurst, prepareSummit } from "./cinema/player.js";
+import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { MOVIES } from "./cinema/bursts.js";
 
 const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames()]);
@@ -198,7 +198,7 @@ function scenes() {
     if (act === "close") { closePanel(); return; }
     const id = act.slice(6), back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
     const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
-    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareBurst(id, bonder), warmCreature(rival)]); } catch {}
+    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareWholeBurst(id, bonder), warmCreature(rival)]); } catch {}
     delete app.dataset.loading; if (mode !== "title" || movie) return;
     const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
     if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
