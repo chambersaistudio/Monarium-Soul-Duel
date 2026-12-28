@@ -12,4 +12,4 @@ Scenes are drawn key frames moved by code on the game canvas. No video files.
 Rules: movies stay under six seconds and can always be skipped. A device set to reduced motion skips them.
 Hits do not flash the whole screen; keep full-screen light and dark changes to three a second at most.
 Bonders with a call drawing: player, Amari, Erix. Others cut straight from the eyes to the Monari.
-Voices are placeholders until the creator picks them. Amari has no voice right now: the creator turned the first one down, and his new voice is being chosen. His Soul Burst call shows as words only until then.
+Voices are placeholders until the creator picks them. Amari's voice is the creator's pick, "Amari Chill B" (Dec 27): a designed adult voice, chill and low-key, raised to about 203 Hz (`pitch 203, formant 1.05` in Praat's Change gender). New lines need the same raise.
