@@ -1760,7 +1760,7 @@ button:active,
 .sheet .start-grid .btn span{white-space:normal}
 
 /* Growing: move lists, abilities, stages (rpg-views.js) and the Ascend button. */
-:root{--el-fire:#ff7a43;--el-water:#4fc0f7;--el-flora:#86d968;--el-wind:#77e3c6;--el-thunder:#f7ca4d;--el-stone:#c19a6e;--el-steel:#a5bdd3;--el-light:#f7e592;--el-dark:#a878d8;--el-aether:#bb8cf0;--el-ice:#9ceaf4;--el-neutral:#d6e0ec}
+:root{--el-fire:#ff7a43;--el-water:#4fc0f7;--el-flora:#86d968;--el-wind:#77e3c6;--el-thunder:#f7ca4d;--el-stone:#c19a6e;--el-steel:#a5bdd3;--el-light:#f7e592;--el-dark:#a878d8;--el-cosmic:#bb8cf0;--el-ice:#9ceaf4;--el-neutral:#d6e0ec}
 .lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0 20px}
 .move-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 10px;background:#152d36;border:1px solid #9cb7a640;border-radius:10px}
 .move-card.is-equipped{border-color:#f2cf7b;background:#2a3532}.move-card.is-locked{background:#10222a;border-style:dashed}.move-card.is-locked .move-body>strong,.move-card.is-locked p{opacity:.62}
@@ -1918,3 +1918,81 @@ button:active,
  .slots-side{margin:0;box-shadow:none}.slots-side .slot-grid{grid-template-columns:1fr}.library-side{padding-top:8px}
 }
 @media (orientation:landscape) and (max-height:520px){.slots-side{top:50px;padding-top:4px}.slots-side .slot-tile{min-height:50px;padding:5px 9px}.slots-side .slot-tile strong{font-size:15px}.slots-side .slot-grid{gap:6px}}
+
+/* ── Walking about: who you are top left, the map top right, everything you press bottom right ── */
+.field-head{top:max(12px,env(safe-area-inset-top));align-items:flex-start;pointer-events:none}
+.hud-card,.hud-map{pointer-events:auto}
+.hud-card{position:relative;display:flex;align-items:center;gap:10px;min-width:0;max-width:min(262px,64vw);padding:7px 14px 8px 76px;min-height:66px;text-align:left;color:#f7f0ff;background:linear-gradient(100deg,#15122aee,#1c1733e0);border:1px solid #d9b878;border-radius:12px;box-shadow:inset 0 0 0 2px #17122a,inset 0 0 0 3px #d9b87855,0 4px 12px #0b071a70}
+.hud-face{position:absolute;left:3px;bottom:3px;width:70px;height:calc(100% + 26px);overflow:hidden;border-radius:9px}
+.hud-face img{position:absolute;left:50%;bottom:-6px;height:88px;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 2px 3px #0009)}
+.hud-info{display:grid;gap:4px;flex:1;min-width:0}
+.hud-name{display:flex;align-items:center;gap:5px;min-width:0}.hud-name img{width:22px;height:22px;object-fit:contain;flex:none}
+.hud-name strong{flex:1;min-width:0;font:700 15px/1.15 "Trebuchet MS",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-card .hud-name small{text-transform:none;flex:none;font-size:12px;font-weight:700;letter-spacing:0;color:#ffdf9a}
+.hud-info>small{font-size:12px;color:#cfc4e6}
+.hud-bar{display:grid;grid-template-columns:25px minmax(46px,1fr) auto;align-items:center;gap:5px;font-size:11px;line-height:1}
+.hud-bar b{font-size:10px;color:#cfc4e6}.hud-bar i{height:7px;border-radius:5px;background:#0a0818;box-shadow:0 0 0 1px #ffffff2b;overflow:hidden}.hud-bar i em{display:block;height:100%;border-radius:5px;background:linear-gradient(#b0f27a,#55c23e)}.hud-bar.low i em{background:linear-gradient(#ff9d7c,#e0432f)}.hud-bar.exp i em{background:linear-gradient(#b99bff,#7a4fe0)}
+.hud-bar small{font-size:11px;font-weight:700;letter-spacing:0;color:#fff;font-variant-numeric:tabular-nums}
+.field-head>.hud-place:last-child{display:grid;justify-items:center;gap:4px;flex:none;width:92px}
+.hud-map{width:88px;height:88px;padding:0;border-radius:50%;overflow:hidden;border:2px solid #d9b878;background:#17142c;box-shadow:0 0 0 2px #17122a,0 4px 12px #0b071a80}
+.hud-map canvas{display:block;width:100%;height:100%}
+.hud-place strong{max-width:120px;padding:2px 9px;border-radius:10px;background:#15122acc;color:#fff;font:700 12px/1.3 "Trebuchet MS",system-ui,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.objective{top:calc(max(12px,env(safe-area-inset-top)) + 76px);max-width:min(290px,64vw);padding:6px 10px;border-radius:9px;font-size:12.5px;line-height:1.3}
+.objective>span{min-width:0}
+.field-actions{position:relative;display:block;width:204px;height:196px;pointer-events:none}
+.field-actions>button{position:absolute;pointer-events:auto;padding:0}
+.field-actions .action-circle{right:44px;bottom:46px;width:84px;height:84px}
+.field-actions .action-circle svg{width:38px;height:34px;color:#d4a1ff}
+.field-actions .action-circle span{font-size:12px;margin-top:0}
+.field-actions .run-circle{right:138px;bottom:28px;width:64px;height:64px;align-items:center}
+.hud-round{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:52px;height:52px;border-radius:50%;border:2px solid #d9b878;background:radial-gradient(circle at 38% 24%,#3a2a5e,#1a1530 60%,#120f22);color:#f4e9ff;box-shadow:0 3px 9px #0b071a80}
+.hud-round svg{width:21px;height:21px;color:#e9d4ff}.hud-round span{font-size:9.5px;font-weight:700;line-height:1}
+.hud-codex span{font-size:9px;letter-spacing:-.02em}
+.hud-round:active{background:#7851a3}
+.hud-menu{right:0;bottom:0}.hud-bag{right:124px;bottom:104px}.hud-codex{right:62px;bottom:142px}
+@media (orientation:landscape) and (max-height:560px){
+ .field-head{top:max(9px,env(safe-area-inset-top))}
+ .field-actions{width:300px;height:140px}
+ .field-actions .run-circle{right:140px;bottom:34px;width:60px;height:60px}
+ .hud-bag{right:210px;bottom:6px}.hud-codex{right:268px;bottom:0}
+ .hud-bag{bottom:16px}.field-actions{width:320px}
+ .field-actions .action-circle span{font-size:12px;margin-top:0}
+ .hud-map{width:82px;height:82px}
+ .objective{top:calc(max(9px,env(safe-area-inset-top)) + 74px)}
+ .field-controls{bottom:max(12px,env(safe-area-inset-bottom))}
+ .joystick{width:124px;height:124px}
+}
+@media (min-width:900px) and (min-height:620px){.hud-map{width:124px;height:124px}.field-head>.hud-place:last-child{width:128px}}
+
+/* ── Talking: a box the size of the words, clear of the camera cut-out on both sides ── */
+.story-stage{--side:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));padding:0 var(--side) calc(16px + env(safe-area-inset-bottom));max-width:none;align-items:center}
+.story-stage>*{max-width:430px}
+.story-face{width:min(48vw,210px);margin:0 auto -20px max(0px,calc(50% - 215px))}
+.story-box{min-height:92px;padding:22px 16px 18px;border-width:1.5px;border-radius:14px}
+.story-box b{top:-15px;left:12px;padding:5px 12px;border-width:1.5px;border-radius:10px;font-size:15px}
+.story-box p,.story-box.told p{font-size:16px;line-height:1.42}
+.story-more{right:13px;bottom:8px;border-width:6px}
+.story-skip{top:max(12px,env(safe-area-inset-top));right:var(--edge);right:max(14px,env(safe-area-inset-right));min-height:44px;padding:0 15px;font-size:14px}
+.story-ask{max-width:360px;gap:9px;padding-bottom:14px}
+.story-ask button,.story-name button{min-height:46px;padding:9px 15px;border-width:1.5px;border-radius:13px;font-size:16px}
+.story-name{max-width:360px;padding:15px;border-width:1.5px;border-radius:14px}
+.story-name h3{margin-bottom:10px;font-size:18px}.story-name label{margin:11px 0 9px;font-size:13px}.story-name input{min-height:44px;font-size:16px}
+@media (orientation:landscape) and (max-height:560px){
+ .story-stage{align-items:flex-end;justify-content:center;gap:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .story-stage>*{max-width:470px}
+ .story-face{width:min(20vw,158px);margin:0 -8px 0 0}
+ .story-face.orb,.story-face.shade{height:104px;width:110px}.orb i{width:56px;height:56px}.shade i{width:88px;height:88px}
+ .story-box{min-height:70px;padding:18px 15px 13px}
+ .story-box p,.story-box.told p{font-size:15px;line-height:1.38}
+ .story-box b{font-size:14px;top:-14px;padding:4px 11px}
+ .story-ask{max-width:400px;gap:7px;padding-bottom:4px}
+ .story-ask button{min-height:44px;font-size:15px;padding:7px 14px}
+ .story-name{max-width:400px;padding:10px 14px}.story-name h3{margin-bottom:7px;font-size:16px}.story-name label{margin:7px 0}.story-name button{min-height:44px;padding:6px;font-size:15px}.story-name input{min-height:44px;margin-top:4px}
+}
+@media (min-width:900px) and (min-height:620px){.story-stage>*{max-width:640px}.story-face{width:260px;margin-left:calc(50% - 320px)}.story-box p,.story-box.told p{font-size:18px}.story-ask,.story-name{max-width:460px}}
+/* The same goes for people met on the road. */
+.dialog .sheet{width:min(520px,100%);padding:14px 16px;gap:14px}
+.dialog-body h2{font-size:19px;margin:2px 0}.dialog-body p{font-size:15.5px;line-height:1.42;margin:4px 0 10px}
+@media (orientation:portrait){.dialog .sheet{width:min(430px,100%)}.dialog-person{width:min(44vw,190px)}}
+@media (orientation:landscape) and (max-height:560px){.dialog .sheet{width:min(500px,100%);padding:11px 14px;max-height:62vh;overflow:auto}.dialog-body p{font-size:15px;margin:3px 0 8px}.dialog-body h2{font-size:17px}.dialog-person{width:76px}}
+@media (orientation:landscape) and (max-height:520px){.battle-circle.step strong{font-size:10.5px;white-space:nowrap;letter-spacing:-.02em}}

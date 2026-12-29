@@ -15,7 +15,7 @@ test('a rename changes what people read everywhere and never an id',()=>{
 test('names are letters only, unique, and suggestions follow the element',()=>{
  for(const bad of ['','x','R2D2','a'.repeat(30),'<i>Hi</i>'])assert.throws(()=>names.cleanName(bad));
  assert.equal(names.cleanName('  Volt   Tigra '),'Volt Tigra');assert.equal(names.nameTaken('glacia','shadynt'),'glacia');assert.equal(names.nameTaken('Glacia','glacia'),null);
- for(const stage of [1,2,3]){const list=names.makeNames(['Ice','Aether'],stage);assert.equal(new Set(list).size,8);for(const n of list){assert.equal(names.cleanName(n),n);assert.equal(names.nameTaken(n),null);}}
+ for(const stage of [1,2,3]){const list=names.makeNames(['Ice','Cosmic'],stage);assert.equal(new Set(list).size,8);for(const n of list){assert.equal(names.cleanName(n),n);assert.equal(names.nameTaken(n),null);}}
 });
 test('the evolution editor offers the next empty stage and a complete prompt for each job',()=>{
  assert.deepEqual(lineOf(monari.glacia).map((s:any)=>[s.key,s.stage]),[['glacia',1],[null,2]]);assert.equal(lineOf(monari.shadynt).length,3);

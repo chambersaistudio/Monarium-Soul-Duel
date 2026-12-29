@@ -101,7 +101,7 @@ export function basicLimit(id) {
   return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "zapolotl", "foamlet", "fernix"].includes(id) ? 4 : 3;
 }
 export function basicRecoveryFor(id,speedFactor=1){
- // Ranged Aether basics leave a real opening after the third attack.
+ // Ranged Cosmic basics leave a real opening after the third attack.
  return ['uvee','nimbli','prismaris'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
 }
 export function projectileRadiusFor(id, technique) {

@@ -13,11 +13,11 @@ const events={hint(){},finish(){}};
 function duel(p='uvee',e='flarepaw',team:string[]=[]){const d=new Duel(p,e,'practice',events,team,{random:()=>.5});d.ai=Infinity;return d;}
 function advance(d:any,s:number){for(let i=0;i<Math.round(s*120);i++)d.update(1/120);}
 function waitFor(d:any,condition:()=>boolean){for(let i=0;i<600&&!condition();i++)d.update(1/120);assert.ok(condition(),'simulation reached expected contact');}
-test('Uvee is Aether, vulnerable to Dark, with special offense and low physical offense',()=>{
- assert.deepEqual(monari.uvee.profile.elements,['Aether']);
+test('Uvee is Cosmic, vulnerable to Dark, with special offense and low physical offense',()=>{
+ assert.deepEqual(monari.uvee.profile.elements,['Cosmic']);
  assert.equal(elementMatchup('dark',monari.uvee),1.75);
  assert.ok(monari.uvee.stats.specialAttack>monari.uvee.stats.attack*2);
- for(const tech of monari.uvee.techniques)assert.equal(tech.element,'Aether');
+ for(const tech of monari.uvee.techniques)assert.equal(tech.element,'Cosmic');
 });
 test('Uvee offensive techniques land, spend Aura and cool down independently; Mirror Veil deals no free damage',()=>{
  for(let slot=0;slot<4;slot++){

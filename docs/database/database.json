@@ -1558,7 +1558,7 @@
    "id": "uvee",
    "name": "Uvee",
    "elements": [
-    "Aether"
+    "Cosmic"
    ],
    "taxonomy": [
     "Astral"
@@ -1645,7 +1645,7 @@
     },
     {
      "level": 11,
-     "id": "library-aether-0",
+     "id": "library-cosmic-0",
      "name": "Astral Dart",
      "start": false
     },
@@ -1663,7 +1663,7 @@
     },
     {
      "level": 18,
-     "id": "library-aether-1",
+     "id": "library-cosmic-1",
      "name": "Binary Stars",
      "start": false
     },
@@ -1675,7 +1675,7 @@
     },
     {
      "level": 23,
-     "id": "library-aether-2",
+     "id": "library-cosmic-2",
      "name": "Orbital Push",
      "start": false
     },
@@ -1699,7 +1699,7 @@
     },
     {
      "level": 31,
-     "id": "library-aether-8",
+     "id": "library-cosmic-8",
      "name": "Gravity Field",
      "start": false
     },
@@ -1711,7 +1711,7 @@
     },
     {
      "level": 37,
-     "id": "library-aether-9",
+     "id": "library-cosmic-9",
      "name": "Orbit Ward",
      "start": false
     },
@@ -3109,7 +3109,7 @@
    "id": "nimbli",
    "name": "Nimbli",
    "elements": [
-    "Aether"
+    "Cosmic"
    ],
    "taxonomy": [
     "Wisp"
@@ -3198,7 +3198,7 @@
     },
     {
      "level": 8,
-     "id": "library-aether-0",
+     "id": "library-cosmic-0",
      "name": "Astral Dart",
      "start": false
     },
@@ -3222,7 +3222,7 @@
     },
     {
      "level": 16,
-     "id": "library-aether-1",
+     "id": "library-cosmic-1",
      "name": "Binary Stars",
      "start": false
     },
@@ -3234,7 +3234,7 @@
     },
     {
      "level": 21,
-     "id": "library-aether-2",
+     "id": "library-cosmic-2",
      "name": "Orbital Push",
      "start": false
     },
@@ -3258,7 +3258,7 @@
     },
     {
      "level": 30,
-     "id": "library-aether-8",
+     "id": "library-cosmic-8",
      "name": "Gravity Field",
      "start": false
     },
@@ -3270,7 +3270,7 @@
     },
     {
      "level": 37,
-     "id": "library-aether-9",
+     "id": "library-cosmic-9",
      "name": "Orbit Ward",
      "start": false
     },
@@ -3936,7 +3936,7 @@
    "name": "Gemora",
    "elements": [
     "Stone",
-    "Aether"
+    "Cosmic"
    ],
    "taxonomy": [
     "Drake"
@@ -4023,7 +4023,7 @@
     },
     {
      "level": 9,
-     "id": "library-aether-0",
+     "id": "library-cosmic-0",
      "name": "Astral Dart",
      "start": false
     },
@@ -4053,7 +4053,7 @@
     },
     {
      "level": 16,
-     "id": "library-aether-1",
+     "id": "library-cosmic-1",
      "name": "Binary Stars",
      "start": false
     },
@@ -4071,7 +4071,7 @@
     },
     {
      "level": 22,
-     "id": "library-aether-2",
+     "id": "library-cosmic-2",
      "name": "Orbital Push",
      "start": false
     },
@@ -4101,7 +4101,7 @@
     },
     {
      "level": 30,
-     "id": "library-aether-8",
+     "id": "library-cosmic-8",
      "name": "Gravity Field",
      "start": false
     },
@@ -4119,7 +4119,7 @@
     },
     {
      "level": 36,
-     "id": "library-aether-9",
+     "id": "library-cosmic-9",
      "name": "Orbit Ward",
      "start": false
     },
@@ -4323,7 +4323,7 @@
    "id": "prismaris",
    "name": "Prismaris",
    "elements": [
-    "Aether",
+    "Cosmic",
     "Stone"
    ],
    "taxonomy": [
@@ -4413,7 +4413,7 @@
     },
     {
      "level": 8,
-     "id": "library-aether-0",
+     "id": "library-cosmic-0",
      "name": "Astral Dart",
      "start": false
     },
@@ -4437,7 +4437,7 @@
     },
     {
      "level": 14,
-     "id": "library-aether-1",
+     "id": "library-cosmic-1",
      "name": "Binary Stars",
      "start": false
     },
@@ -4461,7 +4461,7 @@
     },
     {
      "level": 20,
-     "id": "library-aether-2",
+     "id": "library-cosmic-2",
      "name": "Orbital Push",
      "start": false
     },
@@ -4491,7 +4491,7 @@
     },
     {
      "level": 29,
-     "id": "library-aether-8",
+     "id": "library-cosmic-8",
      "name": "Gravity Field",
      "start": false
     },
@@ -4509,7 +4509,7 @@
     },
     {
      "level": 36,
-     "id": "library-aether-9",
+     "id": "library-cosmic-9",
      "name": "Orbit Ward",
      "start": false
     },
@@ -5528,7 +5528,7 @@
    "name": "Glacia",
    "elements": [
     "Ice",
-    "Aether"
+    "Cosmic"
    ],
    "taxonomy": [
     "Astral"
@@ -5615,7 +5615,7 @@
     },
     {
      "level": 9,
-     "id": "library-aether-0",
+     "id": "library-cosmic-0",
      "name": "Astral Dart",
      "start": false
     },
@@ -5645,7 +5645,7 @@
     },
     {
      "level": 16,
-     "id": "library-aether-1",
+     "id": "library-cosmic-1",
      "name": "Binary Stars",
      "start": false
     },
@@ -5663,7 +5663,7 @@
     },
     {
      "level": 22,
-     "id": "library-aether-2",
+     "id": "library-cosmic-2",
      "name": "Orbital Push",
      "start": false
     },
@@ -5693,7 +5693,7 @@
     },
     {
      "level": 30,
-     "id": "library-aether-8",
+     "id": "library-cosmic-8",
      "name": "Gravity Field",
      "start": false
     },
@@ -5711,7 +5711,7 @@
     },
     {
      "level": 36,
-     "id": "library-aether-9",
+     "id": "library-cosmic-9",
      "name": "Orbit Ward",
      "start": false
     },
@@ -10556,7 +10556,7 @@
   {
    "id": "basic:uvee",
    "name": "Binary Pulse",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 11,
@@ -10578,7 +10578,7 @@
   {
    "id": "charged:uvee",
    "name": "Ribbon Whip",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Physical",
    "delivery": "Counter",
    "power": 19,
@@ -10600,7 +10600,7 @@
   {
    "id": "burst:uvee",
    "name": "Astral Bloom",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 35,
@@ -10622,7 +10622,7 @@
   {
    "id": "uvee-star-pulse",
    "name": "Star Pulse",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 18,
@@ -10644,7 +10644,7 @@
   {
    "id": "uvee-orbital-wave",
    "name": "Orbital Wave",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 26,
@@ -10666,7 +10666,7 @@
   {
    "id": "uvee-mirror-veil",
    "name": "Mirror Veil",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Status",
    "delivery": "Guard",
    "power": 0,
@@ -10688,7 +10688,7 @@
   {
    "id": "uvee-halo-glide",
    "name": "Halo Glide",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Run-up",
    "power": 22,
@@ -10708,9 +10708,9 @@
    ]
   },
   {
-   "id": "library-aether-0",
+   "id": "library-cosmic-0",
    "name": "Astral Dart",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 18,
@@ -10752,7 +10752,7 @@
   {
    "id": "uvee-starlight-mend",
    "name": "Starlight Mend",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -10772,9 +10772,9 @@
    ]
   },
   {
-   "id": "library-aether-1",
+   "id": "library-cosmic-1",
    "name": "Binary Stars",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 22,
@@ -10814,9 +10814,9 @@
    ]
   },
   {
-   "id": "library-aether-2",
+   "id": "library-cosmic-2",
    "name": "Orbital Push",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 24,
@@ -10858,7 +10858,7 @@
   {
    "id": "prism-bolt",
    "name": "Prism Bolt",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 28,
@@ -10900,7 +10900,7 @@
   {
    "id": "uvee-event-horizon",
    "name": "Event Horizon",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Ground strike",
    "power": 32,
@@ -10920,9 +10920,9 @@
    ]
   },
   {
-   "id": "library-aether-8",
+   "id": "library-cosmic-8",
    "name": "Gravity Field",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Ground strike",
    "power": 26,
@@ -10962,9 +10962,9 @@
    ]
   },
   {
-   "id": "library-aether-9",
+   "id": "library-cosmic-9",
    "name": "Orbit Ward",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Status",
    "delivery": "Guard",
    "power": 0,
@@ -11006,7 +11006,7 @@
   {
    "id": "uvee-supernova",
    "name": "Supernova",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 42,
@@ -13046,7 +13046,7 @@
   {
    "id": "basic:nimbli",
    "name": "Mote Pair",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 11,
@@ -13068,7 +13068,7 @@
   {
    "id": "charged:nimbli",
    "name": "Ribbon Flick",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 19,
@@ -13090,7 +13090,7 @@
   {
    "id": "burst:nimbli",
    "name": "Nebula Cascade",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 35,
@@ -13112,7 +13112,7 @@
   {
    "id": "nimbli-0",
    "name": "Aether Whisper",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Support",
    "power": 0,
@@ -13134,7 +13134,7 @@
   {
    "id": "nimbli-1",
    "name": "Luminos Veil",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Guard",
    "power": 23,
@@ -13156,7 +13156,7 @@
   {
    "id": "nimbli-2",
    "name": "Nebula Cascade",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 26,
@@ -13178,7 +13178,7 @@
   {
    "id": "nimbli-3",
    "name": "Moon Orbit",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Counter",
    "power": 30,
@@ -13200,7 +13200,7 @@
   {
    "id": "nimbli-dream-dust",
    "name": "Dream Dust",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Ground strike",
    "power": 23,
@@ -13222,7 +13222,7 @@
   {
    "id": "nimbli-wishing-star",
    "name": "Wishing Star",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -13244,7 +13244,7 @@
   {
    "id": "nimbli-falling-constellation",
    "name": "Falling Constellation",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 41,
@@ -14193,7 +14193,7 @@
   {
    "id": "gemora-0",
    "name": "Aether Claw",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Run-up",
    "power": 19,
@@ -14215,7 +14215,7 @@
   {
    "id": "gemora-1",
    "name": "Shard Pulse",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 22,
@@ -14281,7 +14281,7 @@
   {
    "id": "gemora-prism-skin",
    "name": "Prism Skin",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -14406,7 +14406,7 @@
   {
    "id": "gemora-starcore-cannon",
    "name": "Starcore Cannon",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 43,
@@ -14714,7 +14714,7 @@
   {
    "id": "charged:prismaris",
    "name": "Crown Strike",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 19,
@@ -14758,7 +14758,7 @@
   {
    "id": "prismaris-0",
    "name": "Crystal Rush",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Run-up",
    "power": 18,
@@ -14780,7 +14780,7 @@
   {
    "id": "prismaris-1",
    "name": "Refraction Ray",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 23,
@@ -14846,7 +14846,7 @@
   {
    "id": "prismaris-prism-field",
    "name": "Prism Field",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -16166,7 +16166,7 @@
   {
    "id": "glacia-2",
    "name": "Astral Waltz",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Counter",
    "power": 24,
@@ -16276,7 +16276,7 @@
   {
    "id": "glacia-aurora-verse",
    "name": "Aurora Verse",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 32,
@@ -16714,9 +16714,9 @@
    "learnedBy": []
   },
   {
-   "id": "library-aether-3",
+   "id": "library-cosmic-3",
    "name": "Rift Claw",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 22,
@@ -16730,9 +16730,9 @@
    "learnedBy": []
   },
   {
-   "id": "library-aether-4",
+   "id": "library-cosmic-4",
    "name": "Astral Palm",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 24,
@@ -16746,9 +16746,9 @@
    "learnedBy": []
   },
   {
-   "id": "library-aether-5",
+   "id": "library-cosmic-5",
    "name": "Comet Rush",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 27,
@@ -16762,9 +16762,9 @@
    "learnedBy": []
   },
   {
-   "id": "library-aether-6",
+   "id": "library-cosmic-6",
    "name": "Nebula Feather",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 24,
@@ -16778,9 +16778,9 @@
    "learnedBy": []
   },
   {
-   "id": "library-aether-7",
+   "id": "library-cosmic-7",
    "name": "Cosmic Breath",
-   "element": "Aether",
+   "element": "Cosmic",
    "category": "Special",
    "delivery": "Long range",
    "power": 28,
@@ -17029,7 +17029,7 @@
   {
    "id": "cosmic-resonance",
    "name": "Cosmic Resonance",
-   "description": "Soul Burst activates Astral Bloom for 8 seconds: special attacks deal 15% more damage. Remains Aether; no healing or invulnerability.",
+   "description": "Soul Burst activates Astral Bloom for 8 seconds: special attacks deal 15% more damage. Remains Cosmic; no healing or invulnerability.",
    "rules": [],
    "usedBy": [
     {

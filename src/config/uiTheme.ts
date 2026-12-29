@@ -51,7 +51,7 @@ export const UI_THEME = {
     steel:   0x8899bb,
     light:   0xfff0b8,
     dark:    0x8b5cff,
-    aether:  0xd7c6ff,
+    cosmic:  0xd7c6ff,
     ice:     0x88ddff,
     neutral: 0x9da3c7,
     // Legacy aliases (kept so old references don't break at runtime)
@@ -121,7 +121,7 @@ export function elementLabel(element?: string): string {
   const labels: Record<string, string> = {
     fire: 'Fire', water: 'Water', flora: 'Flora', wind: 'Wind',
     thunder: 'Thunder', stone: 'Stone', steel: 'Steel', light: 'Light',
-    dark: 'Dark', aether: 'Aether', ice: 'Ice', neutral: 'Neutral',
+    dark: 'Dark', cosmic: 'Cosmic', ice: 'Ice', neutral: 'Neutral',
   };
   return labels[normalized] ?? normalized.replace(/\b\w/g, c => c.toUpperCase());
 }

@@ -80,7 +80,7 @@ function nova(c, q, ink, { element, time, gem }) {
   else if (element === "thunder") { arcs(c, 0, cy, .22 + .42 * grow, time, .5, ink, 9); }
   else if (element === "wind") for (let i = 0; i < 6; i++) { const y = -.04 - i * .115, r = (.16 + i * .055) * (.5 + .75 * grow); ringStroke(c, Math.sin(time * 15 + i) * .03, y, r, r * .24, i % 2 ? ink.white : ink.rim, .034, time * 16 + i, time * 16 + i + 4.4); }
   else if (element === "light") for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + time * .6; diamond(c, Math.cos(a) * (.14 + .30 * grow), cy + Math.sin(a) * (.14 + .30 * grow), a, (i % 2 ? .13 : .24) * grow, i % 2 ? .014 : .026, i % 2 ? ink.body : ink.white); }
-  else if (element === "aether") for (let i = 0; i < 2; i++) { const a = time * 9 + i * Math.PI, x = Math.cos(a) * (.18 + .34 * grow), y = cy + Math.sin(a) * (.10 + .15 * grow); ringStroke(c, 0, cy, .18 + .34 * grow, .10 + .15 * grow, ink.body, .012); softDisc(c, x, y, .11, ink.rim, .7); c.beginPath(); c.arc(x, y, .058, 0, TAU); c.fillStyle = ink.body; c.fill(); c.beginPath(); c.arc(x + .016, y - .016, .030, 0, TAU); c.fillStyle = ink.white; c.fill(); }
+  else if (element === "cosmic") for (let i = 0; i < 2; i++) { const a = time * 9 + i * Math.PI, x = Math.cos(a) * (.18 + .34 * grow), y = cy + Math.sin(a) * (.10 + .15 * grow); ringStroke(c, 0, cy, .18 + .34 * grow, .10 + .15 * grow, ink.body, .012); softDisc(c, x, y, .11, ink.rim, .7); c.beginPath(); c.arc(x, y, .058, 0, TAU); c.fillStyle = ink.body; c.fill(); c.beginPath(); c.arc(x + .016, y - .016, .030, 0, TAU); c.fillStyle = ink.white; c.fill(); }
   else drawBurst(c, 0, cy, q, ink, { count: 14, reach: .52, seed: 5, size: .05 });
   c.restore();
 }

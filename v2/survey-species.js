@@ -10,7 +10,7 @@ const rows=[
  ['chipcub','Chipcub',['Stone'],'Stone bruiser','Brute','#d7b58c',[109,58,60,33,43,34],'Rift Runner',{guardDamage:.8},'Braced guard takes 20% less chip damage. Armor belongs to declared heavy moves.','stone',['Tusk Tap','Stone Crush','Pebble Volley','Rift Upheaval']],
  ['glintcub','Glintcub',['Light'],'Light scout','Feral','#ffe797',[87,50,35,51,44,66],'Sunlit Step',{cooldown:.92},'Techniques recover 8% faster.','solar',['Gleam Paw','Gleam Dash','Sun Spark','Solar Fang']],
  ['lavyke','Lavyke',['Fire'],'Volcanic drake','Drake','#ff9b59',[102,61,48,55,42,43],'Magma Core',{guardDamage:.85},'Guard takes 15% less chip damage.','lava',['Ember Claw','Eruption Claw','Lava Breath','Lava Wing']],
- ['nimbli','Nimbli',['Aether'],'Spirit support','Wisp','#cfb7ff',[87,32,39,62,60,61],'Aether Flow',{auraCost:.92},'Techniques consume 8% less Aura, rounded up.','aether',['Mote Tap','Aether Whisper','Luminos Veil','Nebula Cascade']],
+ ['nimbli','Nimbli',['Cosmic'],'Spirit support','Wisp','#cfb7ff',[87,32,39,62,60,61],'Aether Flow',{auraCost:.92},'Techniques consume 8% less Aura, rounded up.','cosmic',['Mote Tap','Aether Whisper','Luminos Veil','Nebula Cascade']],
  ['zapolotl','Zapolotl',['Water','Thunder'],'Current caster','Feral','#7be3f2',[94,43,40,55,45,60],'Current Surge',{syncRecovery:1.25},'Passive recovery toward starting Sync is 25% faster.','current',['Gill Tap','Reef Bolt','Flash Current','Reef Storm']],
  ['lambeau','Lambeau',['Water'],'Wool defender','Brute','#aedfff',[108,51,56,41,49,35],'Tidal Wool',{guardDamage:.8},'Guard takes 20% less chip damage.','wool',['Wool Bump','Water Ram','Foam Spout','Tidal Crash']],
 ];

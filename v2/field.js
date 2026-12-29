@@ -2,7 +2,7 @@ import {region,regionId,inHabitat} from "./regions.js";
 import {fieldObjective} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
-import { TONES, drawFind, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, warmMap } from "./maps/scene.js";
+import { TONES, drawFind, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
 import { DOING, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
@@ -92,6 +92,8 @@ export class Field {
     this.pending = null;
     this.camera = { x: 0, y: 0, scale: 1 };
     this.near = "";
+    // The camera looks a little ahead of whoever is walking.
+    this.ahead = { x: 0, y: 0 };
     this.footTime = 0;
     this.stepped = 0;
     this.exitWait = 1.2;
@@ -132,7 +134,7 @@ export class Field {
     if (!dx && !dy && this.route.length) running = true;
     this.encounterGrace=Math.max(0,this.encounterGrace-dt);
     this.gait = running ? "run" : "walk";
-    const speed = running ? 128 : 74;
+    const speed = running ? 116 : 68;
     this.time += dt;
     if (dx || dy) {
       this.cancelRoute();
@@ -225,6 +227,9 @@ export class Field {
       }
     }
     this.moving = this.time - this.lastStep < 0.08;
+    const lead = this.moving ? (running ? 26 : 16) : 0, ease = Math.min(1, dt * (this.moving ? 2.2 : 1.6));
+    this.ahead.x += ((this.dir === "right" ? lead : this.dir === "left" ? -lead : 0) - this.ahead.x) * ease;
+    this.ahead.y += ((this.dir === "down" ? lead * .8 : this.dir === "up" ? -lead * .8 : 0) - this.ahead.y) * ease;
     // Walking out along the path is all it takes to travel.
     this.exitWait = Math.max(0, this.exitWait - dt);
     if (this.save.campaignRevision && !this.pending && traveled > 0 && !this.exitWait) for (const [name, way] of Object.entries(this.region.exits || {})) {
@@ -287,9 +292,27 @@ export class Field {
     return out;
   }
   view(w, h) {
-    const map = mapOf(this.map), scale = clamp(w < h ? Math.max(w / 202, h / map.height) : Math.min(w / 330, h / 236), 1.2, 3);
+    // Close enough to see faces: a person stands about a quarter of the screen tall on a
+    // phone held sideways. Large screens see a little further.
+    const map = mapOf(this.map), wide = clamp((Math.min(w, h) - 480) / 500, 0, 1), scale = clamp(w < h ? Math.max(w / (146 + wide * 80), h / map.height) : h / (154 + wide * 46), 1.2, 5.6);
     const vw = w / scale, vh = h / scale, along = (at, size, all) => size >= all ? (all - size) / 2 : clamp(at - size * .5, 0, all - size);
-    return { x: along(this.pos.x, vw, map.width), y: along(this.pos.y - 14, vh, map.height), w: vw, h: vh, scale };
+    return { x: along(this.pos.x + this.ahead.x, vw, map.width), y: along(this.pos.y - 16 + this.ahead.y, vh, map.height), w: vw, h: vh, scale };
+  }
+  // Painting the small map takes a moment, so it happens while the region loads.
+  readMap() { miniMap(this.map); }
+  // The round map in the corner: the land round the player, and where to go next.
+  drawMini(canvas) {
+    const size = canvas.width, c = canvas.getContext("2d"), { img, k } = miniMap(this.map), span = 340, z = size / span, map = mapOf(this.map);
+    const fit = (at, all) => span >= all ? (all - span) / 2 : clamp(at - span / 2, 0, all - span), x = fit(this.pos.x, map.width), y = fit(this.pos.y, map.height);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#17142c"; c.fillRect(0, 0, size, size);
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(img, -x * z, -y * z, img.width / k * z, img.height / k * z);
+    const dot = (px, py, r, fill) => { c.beginPath(); c.arc((px - x) * z, (py - y) * z, r * size / 100, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); c.lineWidth = size / 60; c.strokeStyle = "#17102e"; c.stroke(); };
+    for (const p of this.people()) dot(p.x, p.y, 3, "#8fd8ff");
+    // Further away than the map shows, the goal waits at the rim.
+    const goal = this.landmarks[this.target()];
+    if (goal) { const cx = x + span / 2, cy = y + span / 2, gx = goal.x - cx, gy = goal.y - cy, far = Math.hypot(gx, gy), pull = Math.min(1, span * .4 / (far || 1)); dot(cx + gx * pull, cy + gy * pull, 4.6 + Math.sin(this.time * 4) * .7, "#ffd76a"); }
+    c.save(); c.translate((this.pos.x - x) * z, (this.pos.y - y) * z); c.rotate({ up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2 }[this.dir]); c.scale(size / 100, size / 100);
+    c.beginPath(); c.moveTo(0, -8); c.lineTo(6, 6); c.lineTo(0, 3); c.lineTo(-6, 6); c.closePath(); c.fillStyle = "#d9a6ff"; c.fill(); c.lineWidth = 1.8; c.strokeStyle = "#1c1038"; c.stroke(); c.restore();
   }
   warm(w, h, all = false) { return warmMap(this.map, this.view(w, h), all); }
   draw(ctx, w, h) {

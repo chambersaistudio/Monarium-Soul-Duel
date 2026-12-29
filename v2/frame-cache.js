@@ -20,6 +20,8 @@ const stills = new Map();
 // compressed WebP bytes are kept for quick re-entry and repeated moves.
 // A stage change adds the grown form's own sheets.
 const maxClips = 22;
+// The black line round people on the map, in pixels of their 480 px drawing.
+const PEOPLE_LINE = 3;
 function archive(name) {
   if (!archives.has(name)) {
     const read = fetch("/v2/art/" + name + ".zip")
@@ -57,7 +59,7 @@ async function loadImage(bytes, fallback) {
 }
 function animation(root, clip, group, count, first) {
   // Battle poses are drawn with their own finished outline.
-  const posed=/^pose-/.test(clip),radius=posed?0:outlineWidthFor(root);
+  const posed=/^pose-/.test(clip),radius=posed?0:root.startsWith('bonders/')?PEOPLE_LINE:outlineWidthFor(root);
   // A pose sheet is a library, not a sequence: moves ask for a pose by number.
   // Edited pixels apply, but leaving one out must never renumber the rest.
   const stored=getFramePlan(root,clip),plan=posed&&stored?{...stored,kept:Array.from({length:count},(_,i)=>i+first)}:stored;
@@ -139,16 +141,10 @@ export function person(id, dir = "down", frame = 0, gait = "walk") {
     const { images } = animation("bonders/" + id, clip, id + "-bonder", bonderFrameCount(id, clip), 0);
     return images[frame] || images[0] || null;
   }
-  if (!stills.has(id)) {
-    const image = new Image();
-    image.src = "/v2/assets/hd/bonders/" + id + "/down/00.webp";
-    stills.set(id, image);
-  }
-  const img = stills.get(id);
-  return img.complete && img.naturalWidth ? img : null;
+  return personStill(id);
 }
 
 export function personStill(id) {
-  if(!stills.has(id)){const image=new Image();image.src="/v2/assets/hd/bonders/"+id+"/down/00.webp";stills.set(id,image);}
+  if(!stills.has(id)){stills.set(id,null);const image=new Image();image.onload=()=>stills.set(id,outlineCel(image,PEOPLE_LINE*image.naturalHeight/480));image.src="/v2/assets/hd/bonders/"+id+"/down/00.webp";}
   return stills.get(id);
 }

@@ -708,7 +708,7 @@ function normalizeEntry(value: unknown, index: number, now: string): MonariEntry
 function normalizeElement(value: string): string {
   if (value === 'Shadow') return 'Dark';
   if (value === 'Gale') return 'Wind';
-  if (value === 'Crystal') return 'Aether';
+  if (value === 'Crystal' || value === 'Aether') return 'Cosmic';
   if (value === 'Void' || value === 'Spirit') return 'Neutral';
   return value;
 }

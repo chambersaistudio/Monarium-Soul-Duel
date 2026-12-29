@@ -38,7 +38,7 @@ export function drawQuake(c, element, radius, t, hit, time, ink, look = "") {
   // The ground gives the attack away first.
   if (warn > 0 && fade > 0) {
     c.save(); c.globalAlpha *= .75 * warn * fade; oval(c, radius * warn, radius * .17 * warn, ink.mid); c.globalAlpha *= .8; oval(c, radius * .62 * warn, radius * .10 * warn, ink.light); c.restore();
-    if (rise === 0 && element !== "aether") for (let i = 0; i < 7; i++) { const u = (time * 1.6 + i * .31) % 1; c.globalAlpha = .8 * warn * (1 - u); path(c, [[(i - 3) * radius * .27, -u * .3 - .06], [(i - 3) * radius * .27 + .02, -u * .3], [(i - 3) * radius * .27, -u * .3 + .06], [(i - 3) * radius * .27 - .02, -u * .3]], ink.light); }
+    if (rise === 0 && element !== "cosmic") for (let i = 0; i < 7; i++) { const u = (time * 1.6 + i * .31) % 1; c.globalAlpha = .8 * warn * (1 - u); path(c, [[(i - 3) * radius * .27, -u * .3 - .06], [(i - 3) * radius * .27 + .02, -u * .3], [(i - 3) * radius * .27, -u * .3 + .06], [(i - 3) * radius * .27 - .02, -u * .3]], ink.light); }
     c.globalAlpha = 1;
   }
   if (look === "cloud") {
@@ -66,7 +66,7 @@ export function drawQuake(c, element, radius, t, hit, time, ink, look = "") {
     }
     c.restore(); return;
   }
-  if (element === "aether") {
+  if (element === "cosmic") {
     // A small black hole: it opens, everything leans in, it closes.
     const open = out(phase(t, hit - .20, hit)) * (1 - phase(t, hit + .16, hit + .36)), r = radius * .52 * open;
     if (r > .001) {

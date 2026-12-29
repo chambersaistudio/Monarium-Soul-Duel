@@ -1,4 +1,4 @@
-export type Element = 'fire' | 'water' | 'flora' | 'wind' | 'thunder' | 'stone' | 'steel' | 'light' | 'dark' | 'aether' | 'ice' | 'neutral';
+export type Element = 'fire' | 'water' | 'flora' | 'wind' | 'thunder' | 'stone' | 'steel' | 'light' | 'dark' | 'cosmic' | 'ice' | 'neutral';
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
 export type MonariGender = 'male' | 'female' | 'unknown';
 

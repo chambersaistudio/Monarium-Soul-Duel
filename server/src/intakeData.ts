@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 
-const officialElements = new Set(['Neutral','Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Aether','Ice']);
+const officialElements = new Set(['Neutral','Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Cosmic','Ice']);
 const officialRarities = new Set(['Common','Rare','Super Rare','Ultra Rare','Legendary']);
 const officialTaxonomies = new Set(['Wisp','Drake','Feral','Sylph','Golem','Seraph','Brute','Tempest','Chitin','Astral','Curio']);
 const officialStatuses = new Set(['incoming','drafted','needs_review','approved','in_game','rejected','archive']);
@@ -44,7 +44,7 @@ function normalizeElement(value: unknown, state: { tags: string | null; notes: s
   if (original === 'Shadow') { state.tags = addTag(state.tags, 'shadow'); state.notes = append(state.notes, 'Shadow element normalized to Dark.'); return 'Dark'; }
   if (original === 'Void' || original === 'Spirit') { state.tags = addTag(state.tags, original.toLowerCase()); state.notes = append(state.notes, `${original} is not an official element and requires review.`); return null; }
   if (original === 'Gale') return 'Wind';
-  if (original === 'Crystal') return 'Aether';
+  if (original === 'Crystal' || original === 'Aether') return 'Cosmic';
   return officialElements.has(original) ? original : null;
 }
 

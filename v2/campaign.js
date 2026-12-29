@@ -17,10 +17,12 @@ const list=value=>Array.isArray(value)?[...new Set(value.filter(valid))]:[];
 export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},known:{},abilities:{},anchors:{},lessons:LESSONS,ids:IDS,renzoDone:false,rescued:false,story:createStory(),...REGIONS.town.spawn};}
 // Dark Vivix shipped for a few hours as "Fire Vivix". Saves from then keep him,
 // and his old ID stays free for the real Fire Vivix.
-export const IDS=2;
+// Version 3: the Aether type is called Cosmic, and its shared moves with it.
+export const IDS=3;
+const RENAMED=[[2,/(^|:)vivix-fire(?=$|-)/,'$1vivix-dark'],[3,/^library-aether-/,'library-cosmic-']];
 function rename(source){
- const swap=key=>key==='vivix-fire'?'vivix-dark':key;
- const text=JSON.stringify(source,(key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).map(([k,v])=>[swap(k),v])):typeof value==='string'?value.replace(/(^|:)vivix-fire(?=$|-)/,'$1vivix-dark'):value);
+ const from=Number(source.ids)||1,steps=RENAMED.filter(([version])=>version>from),swap=text=>steps.reduce((t,[,was,now])=>t.replace(was,now),text);
+ const text=JSON.stringify(source,(key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).map(([k,v])=>[swap(k),v])):typeof value==='string'?swap(value):value);
  return JSON.parse(text);
 }
 export function migrateCampaign(source){

@@ -106,11 +106,11 @@ test("run changes travel speed without diagonal boosts, stuck input or path over
     assert.ok(run.walked > walk.walked * 1.7);
     const before = run.walked;
     run.update(.01, 1, 0, false);
-    assert.ok(Math.abs(run.walked - before - .74) < .001);
+    assert.ok(Math.abs(run.walked - before - .68) < .001);
     assert.equal(run.gait, "walk");
     const diagonal = new Field({ avatar: "amari", stage: 1, ...LANDMARKS.spawn }, events);
     diagonal.update(.01, 1, 1, true);
-    assert.ok(Math.abs(diagonal.walked - 1.28) < .001);
+    assert.ok(Math.abs(diagonal.walked - 1.16) < .001);
     for (const destination of ["camp", "shrine", "arena"]) {
       let reached = "";
       const f = new Field({ avatar: "amari", stage: 1, ...LANDMARKS.spawn }, {
@@ -168,7 +168,7 @@ test("manual steering cancels objective travel and stops on release, while objec
   assert.deepEqual(field.pos, before, "touching the neutral stick stops auto travel");
   stick.move(1, 100, 100);
   field.update(.1, stick.x, stick.y);
-  assert.ok(Math.abs(field.walked - 7.4) < 1e-8, "diagonal steering keeps walking speed");
+  assert.ok(Math.abs(field.walked - 6.8) < 1e-8, "diagonal steering keeps walking speed");
   stick.end(1);
   const stopped = { ...field.pos };
   for (let i = 0; i < 60; i++) field.update(1 / 60, stick.x, stick.y);

@@ -66,7 +66,7 @@ export const SHARED_MOVES: SharedMove[] = [
   move('spark-knuckle', 'Spark Knuckle', 'Thunder', 'Physical', 8, 24, 24, elemental('Thunder', [['Hands', 'Paws']]), 'A quick electrified contact with a short discharge.'),
   move('fault-crash', 'Fault Crash', 'Stone', 'Physical', 12, 28, 28, elemental('Stone', [['Sturdy', 'Armor']]), 'Heavy body impact cracks the ground.'),
   move('alloy-cleave', 'Alloy Cleave', 'Steel', 'Physical', 12, 28, 28, elemental('Steel', [['Blade', 'Claws']]), 'A metal edge makes one controlled cutting swing.'),
-  move('prism-bolt', 'Prism Bolt', 'Aether', 'Special', 12, 28, 28, elemental('Aether'), 'A faceted Aura bolt with a clear charging point.'),
+  move('prism-bolt', 'Prism Bolt', 'Cosmic', 'Special', 12, 28, 28, elemental('Cosmic'), 'A faceted Aura bolt with a clear charging point.'),
 ];
 export const ABILITY_BY_ID = Object.fromEntries(SHARED_ABILITIES.map(a => [a.id, a]));
 export const MOVE_BY_ID = Object.fromEntries(SHARED_MOVES.map(m => [m.id, m]));

@@ -80,11 +80,11 @@ const ROWS = {
       tune(45, 41, 32, 9.5, hold([.32, .50, .68], { category: "Special", icon: "step", motion: "nova", duration: 1.6, push: .08, profile: { reach: .36 }, summary: "Becomes the calm middle of a hurricane. Anyone close is hit three times and thrown back." }))],
   ],
   uvee: [
-    ["starlight-mend", "Starlight Mend", "Aether", "b3 | | | b4.rise | b1",
+    ["starlight-mend", "Starlight Mend", "Cosmic", "b3 | | | b4.rise | b1",
       tune(17, 0, 22, 14, focus({ cleanse: true, heal: .13, summary: "Folds starlight over the wound. Restores 13% HP and clears conditions." }))],
-    ["event-horizon", "Event Horizon", "Aether", "a6 | | | b4.rise | b1",
+    ["event-horizon", "Event Horizon", "Cosmic", "a6 | | | b4.rise | b1",
       tune(29, 32, 26, 7.5, quake(.58, { effect: { auraDrain: 12 }, duration: 1.4, summary: "Opens a tiny black hole under the target. Pulls away 12 Aura." }))],
-    ["supernova", "Supernova", "Aether", "b7 b3 | | | b6.recoil b2.recoil a2.recoil | b1",
+    ["supernova", "Supernova", "Cosmic", "b7 b3 | | | b6.recoil b2.recoil a2.recoil | b1",
       tune(46, 42, 33, 10, shot([.38, .56, .74], { duration: 1.8, summary: "Three stars, born and thrown one after another." }))],
   ],
   sparail: [
@@ -148,11 +148,11 @@ const ROWS = {
       tune(45, 42, 33, 10, quake(.58, { icon: "fire", duration: 1.6, effect: { condition: "burn", duration: 4 }, summary: "Breathes into the ground until it gives. A volcano opens under the target. Burns." }))],
   ],
   nimbli: [
-    ["dream-dust", "Dream Dust", "Aether", "a5 | | | a4.rise | b1",
+    ["dream-dust", "Dream Dust", "Cosmic", "a5 | | | a4.rise | b1",
       tune(15, 23, 18, 6.5, quake(.56, { look: "cloud", effect: { condition: "slow", duration: 3 }, summary: "A pinch of sleep where the target stands. Slows." }))],
-    ["wishing-star", "Wishing Star", "Aether", "a5 a5 | | | a4.rise | b1",
+    ["wishing-star", "Wishing Star", "Cosmic", "a5 a5 | | | a4.rise | b1",
       tune(28, 0, 22, 14, focus({ heal: .10, boost: { power: 1.15, left: 8 }, summary: "Makes a wish and means it. Restores 10% HP and hits 15% harder for 8 seconds." }))],
-    ["falling-constellation", "Falling Constellation", "Aether", "a1 b4 | | | b6.recoil b5.recoil a6.recoil b6.recoil | b1",
+    ["falling-constellation", "Falling Constellation", "Cosmic", "a1 b4 | | | b6.recoil b5.recoil a6.recoil b6.recoil | b1",
       tune(45, 41, 32, 9.5, shot([.32, .46, .60, .76], { duration: 1.8, summary: "Four stars come loose from the sky, one by one." }))],
   ],
   zapolotl: [

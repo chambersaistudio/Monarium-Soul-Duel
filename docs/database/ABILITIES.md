@@ -17,7 +17,7 @@ Every Monari has three and uses one at a time.
 | Bulwark | A perfect guard stores the blow: the next hit is 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Pangnor (wakes up at Lv. 12) |
 | Canopy Runner | Techniques recover 7% faster. | Always: technique cooldowns −7% | Fernix (from the start) |
 | Conductor | Landing a Thunder attack makes it 20% faster for 4 seconds. | On landing an attack (Thunder): speed +20% for 4s | Sparail (opens at Bond 6) |
-| Cosmic Resonance | Soul Burst activates Astral Bloom for 8 seconds: special attacks deal 15% more damage. Remains Aether; no healing or invulnerability. | See description | Uvee (from the start) |
+| Cosmic Resonance | Soul Burst activates Astral Bloom for 8 seconds: special attacks deal 15% more damage. Remains Cosmic; no healing or invulnerability. | See description | Uvee (from the start) |
 | Counter Rhythm | He fights on the off-beat. Landing a counter gives 12 Aura and makes the next hit 20% stronger. | On a counter: +12 Aura, damage +20% (next hit) for 5s | Miko (wakes up at Lv. 12) |
 | Cryo Divinity | Techniques consume 6% less Aura, rounded up. | Always: technique Aura cost −6% | Glacia (from the start) |
 | Current Surge | Passive recovery toward starting Sync is 25% faster. | Always: Sync recovery +25% | Zapolotl (from the start) |

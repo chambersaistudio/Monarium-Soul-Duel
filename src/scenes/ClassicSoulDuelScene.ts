@@ -55,7 +55,7 @@ function elementLabelForMove(type?: string): string {
     case 'steel':   return 'Steel';
     case 'light':   return 'Light';
     case 'dark':    return 'Dark';
-    case 'aether':  return 'Aether';
+    case 'cosmic':  return 'Cosmic';
     case 'ice':     return 'Ice';
     case 'none':    return 'Guard';
     default:        return 'Neutral';
@@ -73,7 +73,7 @@ function dmgTypeTheme(type: string): BtnTheme {
     case 'steel':   return { fill: 0x101820, selFill: 0x203040, border: 0x7799aa, accent: 0x99bbcc };
     case 'light':   return { fill: 0x1e1a00, selFill: 0x3d3500, border: 0xeedd77, accent: 0xfff0aa };
     case 'dark':    return { fill: 0x11002a, selFill: 0x220055, border: 0x7733cc, accent: 0x9955ee };
-    case 'aether':  return { fill: 0x00101e, selFill: 0x001e3c, border: 0x3366dd, accent: 0x5588ff };
+    case 'cosmic':  return { fill: 0x00101e, selFill: 0x001e3c, border: 0x3366dd, accent: 0x5588ff };
     case 'ice':     return { fill: 0x001422, selFill: 0x002244, border: 0x66ccff, accent: 0x88ddff };
     case 'none':    return { fill: 0x0e1e2e, selFill: 0x1a3248, border: 0x5588aa, accent: 0x88aacc };
     default:        return { fill: 0x111128, selFill: 0x1e1e44, border: 0x4455aa, accent: 0x6677bb };

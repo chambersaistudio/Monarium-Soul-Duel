@@ -18,7 +18,7 @@ import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,teachView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
-import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
+import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
 import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
 import { abilitiesOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
@@ -69,7 +69,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.3";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.4";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -101,6 +101,10 @@ const paths = {
   fire: '<path d="M12 2c2 5-1 7 1 9 2-1 3-3 3-5 6 5 7 14-2 16 2-3 1-6-1-8-1 4-4 4-3 8C1 19 2 12 7 7c-1 5 1 6 2 5 2-2 1-5 3-10z"/>',
   water:
     '<path d="M12 2C9 8 4 11 4 15a8 8 0 0 0 16 0c0-4-5-7-8-13z M8 15c0 2 2 4 4 4"/>',
+  wings: '<path d="M2 3c1 6 4 10 8 12l2 6 2-6c4-2 7-6 8-12l-7 7-3 5-3-5z" fill="currentColor" stroke-width=".6"/><path d="M5.5 12.5c1.500 2.500 2.600 3.500 4 4.200M18.500 12.500c-1.500 2.500-2.600 3.500-4 4.200"/>',
+  gem: '<path d="M12 2 16 8v8l-4 6-4-6V8zM12 2v20M8 8l4 3 4-3M4 11l2.500 2.500V18L4 20l-1.500-4zM20 11l-2.500 2.500V18l2.500 2 1.500-4z"/>',
+  bag: '<path d="M6 9c0-2 2-3 6-3s6 1 6 3l1.500 9c0 2-1 3-3 3h-9c-2 0-3-1-3-3zM9 6V4.500C9 3 10 2 12 2s3 1 3 2.500V6M5.500 13h13M10 12h4v4h-4z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16" stroke-width="2.600"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
 };
 const icon = (n) =>
@@ -272,6 +276,8 @@ function useMode(next) {
   delete app.dataset.loading;
   app.dataset.mode = next;
   lastHud = "";
+  const wanted = next === "field" ? mapSoftness : 1;
+  if (softness !== wanted) { softness = wanted; resize(); }
   closePanel();
   music(next);
 }
@@ -525,23 +531,24 @@ function beginField() {
 async function warmField(scene) {
   await new Promise(done => setTimeout(done, 30));
   while (field === scene && scene.warm(width, height) > 0) await new Promise(done => setTimeout(done, 0));
+  if (field === scene) scene.readMap();
   scene.ready = true;
+}
+// Who is walking, and how their lead partner is doing.
+function bonderCard() {
+  const id = save.active, face = '<span class="hud-face"><img src="' + avatar(save.avatar) + '" alt=""></span>';
+  if (!id) return '<button type="button" class="hud-card" data-do="pause" aria-label="Field Bonder. Open the menu">' + face + '<span class="hud-info"><span class="hud-name"><strong>Field Bonder</strong></span><small>No partner yet</small></span></button>';
+  const { level, xp } = save.partners[id], hp = Math.max(0, Math.round(save.health[id])), full = maximumHP(save, id), need = levelXPNeeded(level), name = monari[id].name;
+  const bar = (key, label, now, all) => '<span class="hud-bar ' + key + (key === "life" && now < all * .3 ? " low" : "") + '"><b>' + label + '</b><i><em style="width:' + Math.min(100, now / all * 100) + '%"></em></i><small>' + now + "/" + all + "</small></span>";
+  return '<button type="button" class="hud-card" data-do="team" aria-label="' + escapeHTML(name) + ", level " + level + ", " + hp + " of " + full + ' HP. Open your team">' + face + '<span class="hud-info"><span class="hud-name"><img src="' + portrait(id) + '" alt=""><strong>' + escapeHTML(name) + "</strong><small>Lv. " + level + "</small></span>" + bar("life", "HP", hp, full) + bar("exp", "EXP", level >= MAX_LEVEL ? need : xp, need) + "</span></button>";
 }
 function renderFieldHUD() {
   cancelInput();
   const o = currentGoal();
   screen.innerHTML =
-    '<header class="field-head"><div class="location">' +
-    '<img class="field-avatar" src="' +
-    avatar(save.avatar) +
-    '" alt=""><div><small>' +
-    "Field Bonder" +
-    "</small><strong>" +
-    o[0] +
-    "</strong></div></div><div>" +
-    round("codex", "Monarium Codex", "book") +
-    button("pause", "Start", "field-start", "crest") +
-    "</div></header>" +
+    '<header class="field-head">' + bonderCard() +
+    '<div class="hud-place"><button type="button" class="hud-map" data-do="journal" aria-label="Map. Open the journal and routes"><canvas width="264" height="264" aria-hidden="true"></canvas></button><strong>' +
+    escapeHTML(region(save.map).name) + "</strong></div></header>" +
     '<button class="objective" data-do="follow" aria-label="Follow trail to ' +
     o[0] +
     '"><i>◆</i><span>' +
@@ -551,16 +558,10 @@ function renderFieldHUD() {
     "</button>" +
     '<div class="field-controls"><div class="joystick" data-joystick role="group" tabindex="0" aria-label="Movement joystick. Drag to walk; release to stop. Keyboard: arrows or WASD.">' +
     '<span class="joystick-ring" aria-hidden="true"></span><span class="joystick-thumb" aria-hidden="true"><i></i></span></div><div class="field-actions">' +
-    (save.active
-      ? '<button class="team-chip" data-do="team"><img src="' +
-        portrait(save.active) +
-        '" alt="">' +
-        monari[save.active].name +
-        "</button>"
-      : "") +
-    '<div class="field-action-row"><button type="button" class="run-circle" data-run aria-label="Hold to run" aria-pressed="false" title="Hold Run, Shift or B">' +
+    button("codex", "Monarium", "hud-round hud-codex", "gem") + button("bag", "Items", "hud-round hud-bag", "bag") + button("pause", "Menu", "hud-round hud-menu", "menu") +
+    '<button type="button" class="run-circle" data-run aria-label="Hold to run" aria-pressed="false" title="Hold Run, Shift or B">' +
     icon("step") + '<strong>Run</strong><small>HOLD</small></button>' +
-    button("interact", "Interact", "action-circle", "crest") + '</div>' +
+    button("interact", "Interact", "action-circle", "wings") +
     "</div></div>";
 }
 function travel(map){
@@ -1091,6 +1092,8 @@ function doAction(act) {
   else if (act === "pause") pause();
   else if (act === "practice-moves" && duel?.kind === "practice" && !duel.over) practiceMoves(duel.p.id);
   else if (act === "team") team();
+  else if (act === "bag") bag();
+  else if (act === "journal") fieldJournal();
   else if (act === "journal") fieldJournal();
   else if (act === "follow") field.goto(field.target());
   else if (act === "interact") interact(field.near);
@@ -1282,12 +1285,13 @@ for (const name of ["orientationchange", "resize", "pageshow", "focusout"]) wind
 window.addEventListener("scroll", settle, { passive: true });
 window.visualViewport?.addEventListener("resize", settleSoon);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) settleSoon(); });
-// A slower phone gets a slightly softer map before it gets a jerky one.
-let fieldFrames = 0, softness = 1, pace = 16, paceAt = 0;
+// A slower phone gets a slightly softer map before it gets a jerky one. A phone saving
+// its battery runs at a steady 30 frames a second: that is a limit, not a struggle.
+let fieldFrames = 0, softness = 1, mapSoftness = 1, pace = 16, paceAt = 0;
 function keepPace(t) {
   if (paceAt && t - paceAt < 250) pace += (t - paceAt - pace) * .04;
   paceAt = t;
-  if (fieldFrames > 150 && pace > 25 && softness > .5) { softness -= .17; pace = 16; fieldFrames = 0; resize(); }
+  if (fieldFrames > 150 && pace > 41 && softness > .8) { softness = mapSoftness -= .12; pace = 33; fieldFrames = 0; resize(); }
 }
 function tick(t) {
   // Asked for first, so one bad frame can never stop the game.
@@ -1318,14 +1322,14 @@ function tick(t) {
           running,
         );
       const near = field.near;
-      const where = screen.querySelector(".location strong");
+      const where = screen.querySelector(".hud-place strong");
       const area = Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)
         btn.textContent = near==="story"?(storyOf(save).step===DOING?"Touch":"Talk"):(["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
     }
-    if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); keepPace(t); }
+    if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); if (fieldFrames % 3 === 1) { const mini = screen.querySelector(".hud-map canvas"); if (mini) field.drawMini(mini); } keepPace(t); }
   } else if (mode === "battle" && duel) {
     for (let i = 0; i < steps && !panel && !movie; i++) duel.update(dt);
     drawBattle();

@@ -7,7 +7,7 @@
 
 export type AttackElement =
   | 'fire' | 'water' | 'flora' | 'wind' | 'thunder'
-  | 'stone' | 'steel' | 'light' | 'dark' | 'aether' | 'ice' | 'neutral';
+  | 'stone' | 'steel' | 'light' | 'dark' | 'cosmic' | 'ice' | 'neutral';
 
 export type AnimDirection = 'ltr' | 'rtl' | 'both';
 

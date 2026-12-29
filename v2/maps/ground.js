@@ -2,7 +2,9 @@
 // It does not move, so it is painted once in squares as they come into view.
 import { TAU, area, clamp, edgeGap, hash, inside, mix, noise, random, shifted } from './shape.js';
 import { INKS, RES, acrossOf as across, beamOf as beam, blocksOf as blocks, downOf as down, massOf as mass, ovalOf as oval, poly } from './ink.js';
-export const SQUARE = 176;
+export const SQUARE = 132;
+// Neighbours repeat this much of each other, so no seam shows between them.
+const LAP = 1.5;
 const trace = (c, shape) => { c.beginPath(); shape.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); c.closePath(); };
 export const pathOf = shape => { const p = new Path2D(); shape.forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](q[0], q[1])); p.closePath(); return p; };
 const cells = (v, step, grow, visit) => { for (let j = Math.floor((v.y - grow) / step); j <= Math.ceil((v.y + v.h + grow) / step); j++) for (let i = Math.floor((v.x - grow) / step); i <= Math.ceil((v.x + v.w + grow) / step); i++) visit(i * step, j * step, i, j); };
@@ -116,9 +118,11 @@ export function net(tone, thick = 3.3) {
   c.putImageData(data, 0, 0); nets.set(key, img); return img;
 }
 /* ── Squares, painted as they come into view ── */
-const store = new Map(), KEEP = 40;
+const store = new Map(), KEEP = 44;
 export function clearGround() { store.clear(); }
-function square(map, i, j) { const key = `${map.id}:${i}:${j}`; let s = store.get(key); if (s) { store.delete(key); store.set(key, s); return s; } s = document.createElement('canvas'); const res = Math.min(RES, 3); s.width = s.height = Math.round(SQUARE * res); const c = s.getContext('2d'); c.scale(s.width / SQUARE, s.height / SQUARE); c.translate(-i * SQUARE, -j * SQUARE); paint(c, map, { x: i * SQUARE, y: j * SQUARE, w: SQUARE, h: SQUARE }); store.set(key, s); if (store.size > KEEP) store.delete(store.keys().next().value); return s; }
-export function drawGround(ctx, map, view) { const i0 = Math.floor(view.x / SQUARE), i1 = Math.floor((view.x + view.w) / SQUARE), j0 = Math.floor(view.y / SQUARE), j1 = Math.floor((view.y + view.h) / SQUARE); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) ctx.drawImage(square(map, i, j), i * SQUARE, j * SQUARE, SQUARE + .3, SQUARE + .3); }
+function square(map, i, j) { const key = `${map.id}:${i}:${j}`; let s = store.get(key); if (s) { store.delete(key); store.set(key, s); return s; } s = document.createElement('canvas'); const res = Math.min(RES, 4.8); const all = SQUARE + LAP * 2; s.width = s.height = Math.round(all * res); const c = s.getContext('2d'), v = { x: i * SQUARE - LAP, y: j * SQUARE - LAP, w: all, h: all }; c.scale(s.width / all, s.height / all); c.translate(-v.x, -v.y); paint(c, map, v); store.set(key, s); if (store.size > KEEP) store.delete(store.keys().next().value); return s; }
+// The whole land at once, small, for the map in the corner.
+export const sketchGround = (c, map) => paint(c, map, { x: 0, y: 0, w: map.width, h: map.height });
+export function drawGround(ctx, map, view) { const i0 = Math.floor(view.x / SQUARE), i1 = Math.floor((view.x + view.w) / SQUARE), j0 = Math.floor(view.y / SQUARE), j1 = Math.floor((view.y + view.h) / SQUARE); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) ctx.drawImage(square(map, i, j), i * SQUARE - LAP, j * SQUARE - LAP, SQUARE + LAP * 2, SQUARE + LAP * 2); }
 // One more square each time it is asked, nearest first, so walking never waits.
 export function warmGround(map, view, limit = 1) { const cx = view.x + view.w / 2, cy = view.y + view.h / 2, want = []; for (let j = Math.floor(view.y / SQUARE) - 1; j <= Math.floor((view.y + view.h) / SQUARE) + 1; j++) for (let i = Math.floor(view.x / SQUARE) - 1; i <= Math.floor((view.x + view.w) / SQUARE) + 1; i++) { if (i < 0 || j < 0 || i * SQUARE >= map.width || j * SQUARE >= map.height || store.has(`${map.id}:${i}:${j}`)) continue; want.push([Math.hypot((i + .5) * SQUARE - cx, (j + .5) * SQUARE - cy), i, j]); } want.sort((a, b) => a[0] - b[0]); for (const [, i, j] of want.slice(0, limit)) square(map, i, j); return want.length; }

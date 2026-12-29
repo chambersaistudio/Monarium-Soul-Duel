@@ -7,7 +7,7 @@ import { moveType, typeTag } from './move-type.js';
 import { moveBadge } from './move-badge.js';
 
 export const PRACTICE_MOVES_KEY = 'monarium:first-rift:practice-moves';
-const read = storage => { try { const all = JSON.parse(storage.getItem(PRACTICE_MOVES_KEY) || '{}'); return all && typeof all === 'object' && !Array.isArray(all) ? all : {}; } catch { return {}; } };
+const read = storage => { try { const all = JSON.parse((storage.getItem(PRACTICE_MOVES_KEY) || '{}').replaceAll('library-aether-', 'library-cosmic-')); return all && typeof all === 'object' && !Array.isArray(all) ? all : {}; } catch { return {}; } };
 const write = (storage, all) => { try { storage.setItem(PRACTICE_MOVES_KEY, JSON.stringify(all)); } catch { /* a full or blocked store only forgets the choice */ } };
 // Everything this Monari can do in a battle today.
 export const practiceLibrary = id => moveLibrary(id).filter(t => t.available);

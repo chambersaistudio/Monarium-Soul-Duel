@@ -45,7 +45,7 @@ const ink = {
     white: "#f1ffb7",
   },
 };
-const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],crimson:['#14060b','#7d0f1c','#f0303a','#ff9a8c'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],aether:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
+const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],crimson:['#14060b','#7d0f1c','#f0303a','#ff9a8c'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],cosmic:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
 for(const [id,m]of Object.entries(surveyMonari)){const [deep,dark,mid,light]=surveyPalette[m.fx];ink[id]={deep,dark,mid,light,white:'#ffffff'};}
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a));
@@ -903,7 +903,7 @@ export function drawLiveActionFX(ctx, args) {
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
     const forest = actor.id === 'sproutodon' && !a.technique?.shared && !a.technique?.mastery;
-    if (!forest) drawQuake(ctx, a.element, radius, t, hit, time, GEM.has(actor.id) || HOME[actor.id] === a.element ? p : elementInk(a.element), a.technique?.look || (a.technique?.shared && a.element === "fire" ? "tornado" : "") || (GEM.has(actor.id) && ["stone", "aether"].includes(a.element) ? "crystal" : ""));
+    if (!forest) drawQuake(ctx, a.element, radius, t, hit, time, GEM.has(actor.id) || HOME[actor.id] === a.element ? p : elementInk(a.element), a.technique?.look || (a.technique?.shared && a.element === "fire" ? "tornado" : "") || (GEM.has(actor.id) && ["stone", "cosmic"].includes(a.element) ? "crystal" : ""));
     else if (actor.id === 'sproutodon') {
       const grow = burst(phase(t, hit - .20, hit));
       const fade = 1 - phase(t, Math.max(hit + .1, .78), 1);
@@ -1095,7 +1095,7 @@ function surveyStrike(c,id,p,t,d,hit,move){
 }
 const timeSeed=(t,i)=>Math.sin(t*20+i);
 
-const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b9f4','#c9f8ff'],flora:['#1c562e','#70c952','#e1ff9c'],wind:['#24726d','#68ddbe','#dcfff8'],thunder:['#794a16','#f4c342','#fff7c2'],stone:['#5a3f31','#b38b61','#ead1a4'],steel:['#34455e','#91abc5','#eff9ff'],light:['#9b6e2d','#f4de80','#fff9da'],dark:['#201435','#6f438e','#c4a6ee'],aether:['#30235f','#aa79e0','#e9ceff'],ice:['#266083','#8de3ef','#edfcff'],neutral:['#586477','#d1dcea','#ffffff']};
+const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b9f4','#c9f8ff'],flora:['#1c562e','#70c952','#e1ff9c'],wind:['#24726d','#68ddbe','#dcfff8'],thunder:['#794a16','#f4c342','#fff7c2'],stone:['#5a3f31','#b38b61','#ead1a4'],steel:['#34455e','#91abc5','#eff9ff'],light:['#9b6e2d','#f4de80','#fff9da'],dark:['#201435','#6f438e','#c4a6ee'],cosmic:['#30235f','#aa79e0','#e9ceff'],ice:['#266083','#8de3ef','#edfcff'],neutral:['#586477','#d1dcea','#ffffff']};
 // A fighter's own palette is for its own element. Any other element, and every
 // Neutral body blow, wears that element's colours, so a Thunder move from a
 // steel bird is yellow and a plain bite never looks like fire.

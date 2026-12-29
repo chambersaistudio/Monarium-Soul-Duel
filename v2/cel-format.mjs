@@ -1,3 +1,4 @@
+import { crisp, pixelsPerUnit } from "./crisp.js";
 import {surveyIds} from './survey-species.js';
 // All numbers describe source pixels. Foot anchors are shared by every pose.
 export const MONARI_FRAME = Object.freeze({
@@ -60,6 +61,7 @@ export function bonderFrameCount(id, clip) {
 export const celNumber = (n) => String(n).padStart(2, "0");
 export function drawCel(ctx, image, frame, x, y, displayHeight, facing = 1) {
   if (!image) return;
+  image = crisp(image, displayHeight * pixelsPerUnit(ctx));
   const scale = displayHeight / frame.height;
   ctx.save();
   ctx.translate(x, y);

@@ -368,7 +368,7 @@ The shared element chart uses **1.75× advantage and 0.75× resistance**. First 
 | Steel | `steel` |
 | Light | `light` |
 | Dark | `dark` |
-| Aether | `aether` |
+| Cosmic (Aether until 3.4) | `cosmic` |
 | Ice | `ice` |
 | Neutral | `neutral` |
 

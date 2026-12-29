@@ -9,7 +9,7 @@ const ELEM_COLORS: Record<string, string> = {
   fire:    '#ff6b35', water:   '#38c8ff', flora:   '#66c86d',
   wind:    '#66e7de', thunder: '#ffe65c', stone:   '#a08a6a',
   steel:   '#8899bb', light:   '#fff0b8', dark:    '#8b5cff',
-  aether:  '#d7c6ff', ice:     '#88ddff', neutral: '#9da3c7',
+  cosmic:  '#d7c6ff', ice:     '#88ddff', neutral: '#9da3c7',
   // legacy aliases
   ember: '#ff6b35', aqua: '#38c8ff', terra: '#66c86d', shadow: '#8b5cff',
   bolt: '#ffe65c', gale: '#66e7de', physical: '#d09055', none: '#9da3c7',
@@ -20,7 +20,7 @@ const ELEM_COLORS_DARK: Record<string, string> = {
   flora: 'rgba(102, 200, 109, 0.38)',  wind: 'rgba(102, 231, 222, 0.35)',
   thunder: 'rgba(255, 230, 92, 0.40)', stone: 'rgba(160, 138, 106, 0.40)',
   steel: 'rgba(136, 153, 187, 0.38)', light: 'rgba(255, 240, 184, 0.30)',
-  dark: 'rgba(139, 92, 255, 0.45)',   aether: 'rgba(215, 198, 255, 0.32)',
+  dark: 'rgba(139, 92, 255, 0.45)',   cosmic: 'rgba(215, 198, 255, 0.32)',
   ice: 'rgba(136, 221, 255, 0.38)',   neutral: 'rgba(157, 163, 199, 0.32)',
   none: 'rgba(157, 163, 199, 0.32)',
 };
@@ -48,7 +48,7 @@ function elemLabel(type?: string): string {
   const m: Record<string, string> = {
     fire: 'Fire', water: 'Water', flora: 'Flora', wind: 'Wind',
     thunder: 'Thunder', stone: 'Stone', steel: 'Steel', light: 'Light',
-    dark: 'Dark', aether: 'Aether', ice: 'Ice', none: 'Guard',
+    dark: 'Dark', cosmic: 'Cosmic', ice: 'Ice', none: 'Guard',
   };
   return m[type ?? ''] ?? 'Neutral';
 }

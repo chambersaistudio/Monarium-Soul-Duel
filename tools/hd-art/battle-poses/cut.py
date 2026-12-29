@@ -30,8 +30,8 @@ KEYS = ROOT / "tools/hd-art/battle-poses/keys"
 HD = ROOT / "v2/assets/hd"
 CEL = 1.5  # file pixels per unit of the 512-unit frame
 SIZE, FOOT_X, FOOT_Y = round(512 * CEL), 256 * CEL, round(450 * CEL)
-LINE = 2.9        # wanted line weight in a duel, in units of the 512 frame
-MOST = 2.4        # and the most that is ever added
+LINE = 3.7        # wanted black line in a duel, in units of the 512 frame (about 1.5 px on a phone)
+MOST = 3.2        # and the most that is ever added
 INK = (12, 13, 18)
 SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
@@ -112,9 +112,9 @@ def own_line(cels):
     runs = []
     for cel in cels:
         rgb, solid = cel[..., :3].astype(np.float32), (np.pad(cel[..., 3], 2) > 200).astype(np.uint8)
-        lum = np.pad(rgb @ np.array([.299, .587, .114], np.float32), 2)
+        dark = np.pad(rgb.max(axis=2), 2, constant_values=255) < 62  # a dark blue or green line is not a black one
         depth = cv2.distanceTransform(solid, cv2.DIST_L2, 5)
-        runs.append([((lum < 72) & (depth > d) & (depth <= d + 1)).sum() / max(1, ((depth > d) & (depth <= d + 1)).sum()) for d in range(7)])
+        runs.append([(dark & (depth > d) & (depth <= d + 1)).sum() / max(1, ((depth > d) & (depth <= d + 1)).sum()) for d in range(7)])
     share = np.median(runs, axis=0)
     # A dark coat is dark all the way in; that is body, not line.
     return float(np.clip((share - share[-1] * .999) / max(.05, 1 - share[-1]), 0, 1).sum()) if share[-1] < .75 else 4.0

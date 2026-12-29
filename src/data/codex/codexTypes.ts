@@ -3,7 +3,7 @@ export type CodexRarity = typeof CODEX_RARITIES[number];
 
 export const CODEX_ELEMENTS = [
   'Neutral', 'Fire', 'Water', 'Flora', 'Wind', 'Thunder', 'Stone', 'Steel',
-  'Light', 'Dark', 'Aether', 'Ice', 'Void', 'Spirit',
+  'Light', 'Dark', 'Cosmic', 'Ice', 'Void', 'Spirit',
 ] as const;
 export type CodexElement = typeof CODEX_ELEMENTS[number];
 

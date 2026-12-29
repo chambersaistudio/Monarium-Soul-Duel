@@ -48,7 +48,7 @@ export const NEW_LINES = {
     stages: [["crestwave", "Crestwave", "It stopped hopping and started riding the mist. The tail now hits before the beak does.", 3.6], ["aqualume", "Aqualume", "A river that decided to fly. When it sings, the sea goes quiet to listen.", 4.9]],
   },
   gemora: {
-    name: "Gemora", elements: ["Stone", "Aether"], role: "Crystal duelist", taxonomy: "Drake", color: "#b58cff", fx: "aether", archetype: "Special",
+    name: "Gemora", elements: ["Stone", "Cosmic"], role: "Crystal duelist", taxonomy: "Drake", color: "#b58cff", fx: "cosmic", archetype: "Special",
     base: [86, 43, 38, 62, 46, 57], caps: ["Claws", "Hands", "Agile", "Caster", "Aura"],
     notes: "A curious crystal drake. The shards on its tail store Aether, and it can’t resist finding out how much.",
     ability: ["Facet Eye", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
@@ -60,8 +60,8 @@ export const NEW_LINES = {
     charged: "Crystal Lash", burst: "Geode Nova",
     burstSpec: { kind: "projectile", shots: [.32, .46, .60, .76], motion: "feather", element: "Stone", duration: 2.2, profile: { range: "Long", travel: 0 } },
     techniques: [
-      native("Aether Claw", "Aether", 19, 18, 3.5, run([.40, .60], { category: "Special", icon: "paw", motion: "claws", duration: 1.1, summary: "Dashes in, swipes across and rips upward." })),
-      native("Shard Pulse", "Aether", 22, 23, 4.5, shot([.52], { summary: "Cups Aether in both hands and thrusts it forward." })),
+      native("Aether Claw", "Cosmic", 19, 18, 3.5, run([.40, .60], { category: "Special", icon: "paw", motion: "claws", duration: 1.1, summary: "Dashes in, swipes across and rips upward." })),
+      native("Shard Pulse", "Cosmic", 22, 23, 4.5, shot([.52], { summary: "Cups Aether in both hands and thrusts it forward." })),
       native("Crystal Tail", "Stone", 25, 25, 6, hold([.40], { category: "Special", icon: "swords", motion: "tail", duration: 1.05, profile: { reach: .34 }, summary: "Turns on its heel and swings a tail full of shards at whoever is close." })),
       native("Shard Barrage", "Stone", 29, 31, 7.5, shot([.32, .48, .64], { motion: "feather", duration: 1.4, summary: "Aims its tail over its shoulder and fires three shards in a row." })),
     ],
@@ -75,11 +75,11 @@ export const NEW_LINES = {
       strike: "a1 | a3 dash | b1 | a2.jab.claw b2.rise.claw | b1", ram: "a1 | a3 dash | a4.hop | b7.slam.claw | b1",
     },
     mastery: [
-      ["prism-skin", "Prism Skin", "Aether", "a6 | | | b6.rise | b1", tune(15, 0, 15, 12, focus({ icon: "shield", boost: { guard: .8, left: 8 }, summary: "Crystal closes over its scales. Takes 20% less damage for 8 seconds." }))],
+      ["prism-skin", "Prism Skin", "Cosmic", "a6 | | | b6.rise | b1", tune(15, 0, 15, 12, focus({ icon: "shield", boost: { guard: .8, left: 8 }, summary: "Crystal closes over its scales. Takes 20% less damage for 8 seconds." }))],
       ["geode-slam", "Geode Slam", "Stone", "a1 a4.hop | | | b7.slam.claw | b1", tune(28, 32, 26, 7, quake(.58, { icon: "shield", summary: "Jumps and drives a claw into the floor. A geode splits open under the target." }))],
-      ["starcore-cannon", "Starcore Cannon", "Aether", "a6 b4.turn a1 | | | b5.recoil | b1", tune(45, 43, 34, 10, shot([.58], { duration: 1.6, projectileSpeed: .9, summary: "Everything the tail has stored, out of one shard, all at once." }))],
+      ["starcore-cannon", "Starcore Cannon", "Cosmic", "a6 b4.turn a1 | | | b5.recoil | b1", tune(45, 43, 34, 10, shot([.58], { duration: 1.6, projectileSpeed: .9, summary: "Everything the tail has stored, out of one shard, all at once." }))],
     ],
-    look: { style: "crystal", muzzle: .30, home: "aether" }, feet: 2.9, stages: [],
+    look: { style: "crystal", muzzle: .30, home: "cosmic" }, feet: 2.9, stages: [],
   },
   fernix: {
     name: "Fernix", elements: ["Flora", "Wind"], role: "Canopy striker", taxonomy: "Feral", color: "#96dd5f", fx: "flora", archetype: "Physical",
@@ -116,7 +116,7 @@ export const NEW_LINES = {
     look: { style: "leaf", muzzle: .30, home: "flora" }, feet: 3, stages: [],
   },
   prismaris: {
-    name: "Prismaris", elements: ["Aether", "Stone"], role: "Prism controller", taxonomy: "Astral", color: "#9fb4ff", fx: "aether", archetype: "Special",
+    name: "Prismaris", elements: ["Cosmic", "Stone"], role: "Prism controller", taxonomy: "Astral", color: "#9fb4ff", fx: "cosmic", archetype: "Special",
     base: [80, 31, 43, 66, 57, 56], caps: ["Caster", "Aura", "Precision", "Fluid"],
     notes: "A floating crystal that bends incoming energy. It watches a fight the way others read a book.",
     ability: ["Refraction", { auraCost: .93 }, "Techniques consume 7% less Aura, rounded up."],
@@ -128,8 +128,8 @@ export const NEW_LINES = {
     charged: "Crown Strike", burst: "Infinite Facets",
     burstSpec: { kind: "projectile", shots: [.30, .44, .58, .72], motion: "feather", element: "Stone", duration: 2.3, profile: { range: "Long", travel: 0 } },
     techniques: [
-      native("Crystal Rush", "Aether", 18, 18, 3.5, run([.54], { category: "Special", clip: "heavy", icon: "swords", motion: "rush", duration: 1.05, profile: { reach: .20 }, summary: "Glides in behind its own crystals and cuts straight through." })),
-      native("Refraction Ray", "Aether", 23, 24, 4.5, shot([.50], { motion: "breath", duration: 1.35, summary: "Focuses light through the forehead gem into one long beam." })),
+      native("Crystal Rush", "Cosmic", 18, 18, 3.5, run([.54], { category: "Special", clip: "heavy", icon: "swords", motion: "rush", duration: 1.05, profile: { reach: .20 }, summary: "Glides in behind its own crystals and cuts straight through." })),
+      native("Refraction Ray", "Cosmic", 23, 24, 4.5, shot([.50], { motion: "breath", duration: 1.35, summary: "Focuses light through the forehead gem into one long beam." })),
       native("Shard Orbit", "Stone", 25, 25, 6, hold([.36, .56], { category: "Special", icon: "burst", motion: "nova", duration: 1.15, profile: { reach: .34 }, summary: "Sets its crystals spinning. Anyone inside the ring is cut twice." })),
       native("Crystal Resonance", "Stone", 30, 32, 7.5, quake(.60, { icon: "burst", duration: 1.35, effect: { syncDrain: 8 }, summary: "One clear note. Crystals ring out of the ground under the target and shake its Sync." })),
     ],
@@ -143,11 +143,11 @@ export const NEW_LINES = {
       strike: "a1 | a3 glide | b3.twirl | a2.lunge.blade b7.sweep.tail | b1", ram: "a1 | a3 glide | a3 | b2.fly.horn | b1",
     },
     mastery: [
-      ["prism-field", "Prism Field", "Aether", "a5 | | | a7.brace | b1", tune(15, 0, 15, 12, focus({ icon: "shield", boost: { guard: .78, left: 8 }, summary: "Raises a wall of mirrors around itself. Takes 22% less damage for 8 seconds." }))],
+      ["prism-field", "Prism Field", "Cosmic", "a5 | | | a7.brace | b1", tune(15, 0, 15, 12, focus({ icon: "shield", boost: { guard: .78, left: 8 }, summary: "Raises a wall of mirrors around itself. Takes 22% less damage for 8 seconds." }))],
       ["mirror-storm", "Mirror Storm", "Stone", "a4 | | | a2.recoil a6.recoil b6.recoil | b1", tune(28, 32, 26, 7, shot([.30, .48, .66], { motion: "feather", duration: 1.4, summary: "Three crystals, three angles, one target." }))],
       ["spectrum-collapse", "Spectrum Collapse", "Light", "a5 a4 a4 | | | b5.recoil | b1", tune(45, 43, 34, 10, shot([.58], { duration: 1.7, projectileSpeed: .85, summary: "Gathers every color in the arena and gives it back as white." }))],
     ],
-    look: { style: "crystal", muzzle: .30, home: "aether" }, feet: 2.2,
+    look: { style: "crystal", muzzle: .30, home: "cosmic" }, feet: 2.2,
     stages: [["prismaris-prime", "Prismaris Prime", "An ancient guardian behind walls of mirrored crystal. It has already seen how this ends.", 4.6]],
   },
   // The creator's own ghost-fire monkeys, partner line of Dwayne Holloway. "copies" is
@@ -329,7 +329,7 @@ export const NEW_LINES = {
   },
   // Two forms only (the creator's decision). The grown form has no drawing yet.
   glacia: {
-    name: "Glacia", elements: ["Ice", "Aether"], role: "Ice aetherling", taxonomy: "Astral", color: "#a9ebff", fx: "frost", archetype: "Special",
+    name: "Glacia", elements: ["Ice", "Cosmic"], role: "Ice aetherling", taxonomy: "Astral", color: "#a9ebff", fx: "frost", archetype: "Special",
     base: [84, 30, 46, 72, 58, 50], caps: ["Hands", "Floating", "Caster", "Aura", "Precision", "Fluid"],
     notes: "She does not chase. The cold gets there first, and she arrives when it is quiet.",
     ability: ["Cryo Divinity", { auraCost: .94 }, "Techniques consume 6% less Aura, rounded up."],
@@ -343,7 +343,7 @@ export const NEW_LINES = {
     techniques: [
       native("Frost Ribbon", "Ice", 19, 18, 3.5, shot([.46], { motion: "wave", effect: { condition: "slow", duration: 2 }, summary: "A ribbon of cold air crosses the arena at walking pace. Slows." })),
       native("Winter’s Kiss", "Ice", 23, 24, 4.8, shot([.52], { motion: "breath", duration: 1.35, summary: "Blows it off her palm. It is not meant kindly." })),
-      native("Astral Waltz", "Aether", 24, 24, 6, hold([.38, .58], { category: "Special", motion: "nova", duration: 1.2, effect: { condition: "slow", duration: 3 }, summary: "One turn, and small stars turn with her. Slows whoever came close." })),
+      native("Astral Waltz", "Cosmic", 24, 24, 6, hold([.38, .58], { category: "Special", motion: "nova", duration: 1.2, effect: { condition: "slow", duration: 3 }, summary: "One turn, and small stars turn with her. Slows whoever came close." })),
       native("Cryo Prison", "Ice", 26, 32, 9, quake(.60, { duration: 1.4, effect: { condition: "stun", duration: .9, prison: "ice" }, summary: "Spears of ice drive up out of the ground and freeze shut around the target. It can’t move until they break." })),
     ],
     tracks: {
@@ -357,7 +357,7 @@ export const NEW_LINES = {
     },
     mastery: [
       ["snow-mantle", "Snow Mantle", "Ice", "a6 | | | a7.brace | b1", tune(15, 0, 15, 12, focus({ icon: "shield", boost: { guard: .78, left: 8 }, summary: "Folds her ribbons into a cloak of snow. Takes 22% less damage for 8 seconds." }))],
-      ["aurora-verse", "Aurora Verse", "Aether", "a4 | | | b3.recoil b5.recoil b3.recoil | b1", tune(28, 32, 26, 7, shot([.32, .50, .68], { motion: "feather", duration: 1.45, summary: "Three crystals the color of a winter sky." }))],
+      ["aurora-verse", "Aurora Verse", "Cosmic", "a4 | | | b3.recoil b5.recoil b3.recoil | b1", tune(28, 32, 26, 7, shot([.32, .50, .68], { motion: "feather", duration: 1.45, summary: "Three crystals the color of a winter sky." }))],
       ["silent-kingdom", "Silent Kingdom", "Ice", "a6 a4 b7 | | | b6.rise | b8 b1", tune(45, 43, 35, 10.5, quake(.62, { duration: 1.7, effect: { condition: "slow", duration: 4 }, summary: "Everything stops making sound. Then everything stops. Slows." }))],
     ],
     look: { style: "ice", muzzle: .30, home: "ice" }, feet: 4.3, stages: [],

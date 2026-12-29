@@ -4,7 +4,7 @@
 
 438 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
 
-## Aether
+## Cosmic
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|

@@ -11,7 +11,7 @@ export const INKS = {
   fen: { sky: '#3c6a6c', ground: ['#3c7a66', '#4a8c70', '#5da07b', '#7bb88c'], under: ['#1c2350', '#272d63'], path: ['#8d7192', '#a98bab', '#c2a6c1', '#6b5473'], stone: ['#626a82', '#8790a4', '#aab3c0', '#464c65'], leaf: ['#1d2a5c', '#2d3f80', '#4560a8', '#6f8fd0', '#b3cdf5'], bark: ['#2c2444', '#473a66', '#68588a'], rock: ['#30345a', '#4a5079', '#6f78a0', '#a2abc9'], water: ['#1c2f86', '#2b4fb0', '#4f86d8', '#cfe6ff'], bank: ['#2a2745', '#403b60'], flower: ['#e8d8ff', '#b99bff', '#9fe9ff', '#ffc3f0', '#ffffff'], shade: 'rgba(14,14,54,.38)', glow: '180,150,255', cry: ['#5b21b6', '#8b5cf6', '#c4a5ff', '#f3e8ff'], air: 'firefly' },
 };
 const TREES = { violet: ['#4a1d6e', '#7a34a4', '#a856d0', '#d08bf0', '#f3c8ff'], pink: ['#7f2c5a', '#b6497c', '#e0739f', '#f7a4c0', '#ffdbe6'], ember: ['#6a1f18', '#a5361a', '#dc6420', '#f79a32', '#ffd76a'], dusk: ['#231c56', '#3b3186', '#5a50b4', '#8582dc', '#c5c6ff'] };
-export const RES = 3.4;
+export const RES = 5.2;
 const pages = new Map();
 // w, h: the size in world units. ax, ay: where the foot of the thing sits.
 function sprite(key, w, h, ax, ay, draw) { if (!pages.has(key)) { const img = document.createElement('canvas'); img.width = Math.ceil(w * RES); img.height = Math.ceil(h * RES); const c = img.getContext('2d'); c.scale(RES, RES); c.translate(ax, ay); c.lineJoin = c.lineCap = 'round'; draw(c); pages.set(key, { img, w, h, ax, ay }); } return pages.get(key); }

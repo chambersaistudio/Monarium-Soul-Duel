@@ -22,7 +22,7 @@ const ELEM_CSS: Record<string, string> = {
   fire:    '#ff6b35', water:   '#38c8ff', flora:   '#66c86d',
   wind:    '#66e7de', thunder: '#ffe65c', stone:   '#a08a6a',
   steel:   '#8899bb', light:   '#fff0b8', dark:    '#8b5cff',
-  aether:  '#d7c6ff', ice:     '#88ddff', neutral: '#9da3c7',
+  cosmic:  '#d7c6ff', ice:     '#88ddff', neutral: '#9da3c7',
   none:    '#9da3c7',
 };
 

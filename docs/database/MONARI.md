@@ -302,7 +302,7 @@
 
 ## Uvee
 
-`uvee` · Aether · Cosmic ranged attacker · Special · Astral
+`uvee` · Cosmic · Cosmic ranged attacker · Special · Astral
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
@@ -314,25 +314,25 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Star Pulse ★ | Aether | Special | Long range | 18 | 18 | 3s | Damage only. |
-| 3 | Orbital Wave ★ | Aether | Special | Long range | 26 | 26 | 4.5s | Pushes back on a clean hit |
+| 1 | Star Pulse ★ | Cosmic | Special | Long range | 18 | 18 | 3s | Damage only. |
+| 3 | Orbital Wave ★ | Cosmic | Special | Long range | 26 | 26 | 4.5s | Pushes back on a clean hit |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Mirror Veil ★ | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 10 | Halo Glide ★ | Aether | Special | Run-up | 22 | 24 | 5.5s | Damage only. |
-| 11 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 7 | Mirror Veil ★ | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 10 | Halo Glide ★ | Cosmic | Special | Run-up | 22 | 24 | 5.5s | Damage only. |
+| 11 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 14 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 17 | Starlight Mend | Aether | Status | Support | — | 22 | 14s | Restores 13% HP · Clears conditions |
-| 18 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 17 | Starlight Mend | Cosmic | Status | Support | — | 22 | 14s | Restores 13% HP · Clears conditions |
+| 18 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 20 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 23 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 23 | Orbital Push | Cosmic | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 25 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 28 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 29 | Event Horizon | Aether | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura |
-| 31 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 28 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 29 | Event Horizon | Cosmic | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura |
+| 31 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
-| 37 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 37 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 46 | Supernova | Aether | Special | Long range | 42 | 33 | 10s | Damage only. |
+| 46 | Supernova | Cosmic | Special | Long range | 42 | 33 | 10s | Damage only. |
 
 ## Sparail
 
@@ -600,7 +600,7 @@
 
 ## Nimbli
 
-`nimbli` · Aether · Spirit support · Special · Wisp
+`nimbli` · Cosmic · Spirit support · Special · Wisp
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
@@ -614,25 +614,25 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Aether Whisper ★ | Aether | Special | Support | — | 26 | 10s | Restores 15% HP |
-| 3 | Luminos Veil ★ | Aether | Special | Guard | 23 | 23 | 4.5s | Blocks for as long as it holds. |
+| 1 | Aether Whisper ★ | Cosmic | Special | Support | — | 26 | 10s | Restores 15% HP |
+| 3 | Luminos Veil ★ | Cosmic | Special | Guard | 23 | 23 | 4.5s | Blocks for as long as it holds. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Nebula Cascade ★ | Aether | Special | Long range | 26 | 28 | 6s | Damage only. |
-| 8 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 10 | Moon Orbit ★ | Aether | Special | Counter | 30 | 24 | 8s | Damage only. |
+| 7 | Nebula Cascade ★ | Cosmic | Special | Long range | 26 | 28 | 6s | Damage only. |
+| 8 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 10 | Moon Orbit ★ | Cosmic | Special | Counter | 30 | 24 | 8s | Damage only. |
 | 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 15 | Dream Dust | Aether | Special | Ground strike | 23 | 17 | 6.5s | Slow · 3s |
-| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 15 | Dream Dust | Cosmic | Special | Ground strike | 23 | 17 | 6.5s | Slow · 3s |
+| 16 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 18 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 21 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 21 | Orbital Push | Cosmic | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 24 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 27 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 28 | Wishing Star | Aether | Status | Support | — | 21 | 14s | Restores 10% HP · Damage +15% for 8s |
-| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 27 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 28 | Wishing Star | Cosmic | Status | Support | — | 21 | 14s | Restores 10% HP · Damage +15% for 8s |
+| 30 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
-| 37 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 37 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 45 | Falling Constellation | Aether | Special | Long range | 41 | 30 | 9.5s | Damage only. |
+| 45 | Falling Constellation | Cosmic | Special | Long range | 41 | 30 | 9.5s | Damage only. |
 
 ## Zapolotl
 
@@ -757,7 +757,7 @@
 
 ## Gemora
 
-`gemora` · Stone / Aether · Crystal duelist · Special · Drake
+`gemora` · Stone / Cosmic · Crystal duelist · Special · Drake
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
@@ -769,31 +769,31 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Aether Claw ★ | Aether | Special | Run-up | 19 | 18 | 3.5s | Damage only. |
-| 3 | Shard Pulse ★ | Aether | Special | Long range | 22 | 23 | 4.5s | Damage only. |
+| 1 | Aether Claw ★ | Cosmic | Special | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Shard Pulse ★ | Cosmic | Special | Long range | 22 | 23 | 4.5s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Crystal Tail ★ | Stone | Special | Counter | 25 | 25 | 6s | Damage only. |
 | 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
-| 9 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 9 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 10 | Shard Barrage ★ | Stone | Special | Long range | 29 | 31 | 7.5s | Damage only. |
 | 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 13 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 15 | Prism Skin | Aether | Status | Support | — | 15 | 12s | Damage taken −20% for 8s |
-| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 15 | Prism Skin | Cosmic | Status | Support | — | 15 | 12s | Damage taken −20% for 8s |
+| 16 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 17 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 20 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 22 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 22 | Orbital Push | Cosmic | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 24 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 26 | Gravel Wave | Stone | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 28 | Geode Slam | Stone | Special | Ground strike | 32 | 26 | 7s | Damage only. |
-| 29 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 29 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 30 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 32 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 34 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
-| 36 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 36 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 39 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 41 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 45 | Starcore Cannon | Aether | Special | Long range | 43 | 34 | 10s | Damage only. |
+| 45 | Starcore Cannon | Cosmic | Special | Long range | 43 | 34 | 10s | Damage only. |
 
 ## Fernix
 
@@ -831,7 +831,7 @@
 
 ## Prismaris
 
-`prismaris` · Aether / Stone · Prism controller · Special · Astral
+`prismaris` · Cosmic / Stone · Prism controller · Special · Astral
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
@@ -845,27 +845,27 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Crystal Rush ★ | Aether | Special | Run-up | 18 | 17 | 3.5s | Damage only. |
-| 3 | Refraction Ray ★ | Aether | Special | Long range | 23 | 23 | 4.5s | Damage only. |
+| 1 | Crystal Rush ★ | Cosmic | Special | Run-up | 18 | 17 | 3.5s | Damage only. |
+| 3 | Refraction Ray ★ | Cosmic | Special | Long range | 23 | 23 | 4.5s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Shard Orbit ★ | Stone | Special | Counter | 25 | 24 | 6s | Damage only. |
-| 8 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 8 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 9 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 10 | Crystal Resonance ★ | Stone | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync |
 | 11 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 14 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 15 | Prism Field | Aether | Status | Support | — | 14 | 12s | Damage taken −22% for 8s |
+| 14 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 15 | Prism Field | Cosmic | Status | Support | — | 14 | 12s | Damage taken −22% for 8s |
 | 16 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 18 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 20 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 20 | Orbital Push | Cosmic | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 23 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 25 | Gravel Wave | Stone | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 27 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 27 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
 | 28 | Mirror Storm | Stone | Special | Long range | 32 | 25 | 7s | Damage only. |
-| 29 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 29 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 32 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 34 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
-| 36 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 36 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 38 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 41 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Spectrum Collapse | Light | Special | Long range | 43 | 32 | 10s | Damage only. |
@@ -1060,7 +1060,7 @@
 
 ## Glacia
 
-`glacia` · Ice / Aether · Ice aetherling · Special · Astral
+`glacia` · Ice / Cosmic · Ice aetherling · Special · Astral
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
@@ -1075,25 +1075,25 @@
 | 1 | Frost Ribbon ★ | Ice | Special | Long range | 19 | 17 | 3.5s | Slow · 2s |
 | 3 | Winter’s Kiss ★ | Ice | Special | Long range | 23 | 23 | 4.8s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Astral Waltz ★ | Aether | Special | Counter | 24 | 23 | 6s | Slow · 3s |
+| 7 | Astral Waltz ★ | Cosmic | Special | Counter | 24 | 23 | 6s | Slow · 3s |
 | 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
-| 9 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 9 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 10 | Cryo Prison ★ | Ice | Special | Ground strike | 26 | 31 | 9s | Freezes · 0.9s |
 | 11 | Frost Dart | Ice | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 13 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 15 | Snow Mantle | Ice | Status | Support | — | 15 | 12s | Damage taken −22% for 8s |
-| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 16 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 17 | Twin Icicles | Ice | Special | Long range | 22 | 21 | 4.5s | Damage only. |
 | 20 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 22 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 22 | Orbital Push | Cosmic | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 24 | Sleet Wave | Ice | Special | Long range | 24 | 25 | 5s | Pushes back on a clean hit |
 | 26 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 28 | Aurora Verse | Aether | Special | Long range | 32 | 25 | 7s | Damage only. |
-| 29 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 28 | Aurora Verse | Cosmic | Special | Long range | 32 | 25 | 7s | Damage only. |
+| 29 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 30 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 32 | Frost Field | Ice | Special | Ground strike | 26 | 29 | 7s | Slow · 3s |
 | 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
-| 36 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 36 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 39 | Ice Ward | Ice | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
 | 41 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Silent Kingdom | Ice | Special | Ground strike | 43 | 33 | 10.5s | Slow · 4s |

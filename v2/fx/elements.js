@@ -198,7 +198,7 @@ export const ELEMENTS = {
       for (let i = 0; i < 7; i++) { const a = -1 + i / 3, u = (time * 1.6 + rand(i)) % 1; fade(c, 1 - u, () => diamond(c, -1.4 + Math.cos(a) * 2.5 - u * 2, Math.sin(a) * 2.4, 0, .55 * (1 - u * .4), .10, i % 2 ? p.light : p.mid)); }
     },
   },
-  aether: {
+  cosmic: {
     wave(c, p, time) {
       // The sky folds: a band of night with stars in it, and a bright edge.
       softDisc(c, -.4, 0, 3.2, p.mid, .55);
@@ -282,7 +282,7 @@ export const ACCENT = {
     const open = easeOut(q); fade(c, pulse(q) * 1.3, () => { for (let i = 0; i < 3; i++) { const a = -.9 + i * .55; at(c, x, y, a, () => { for (const [k, color] of [[1, p.mid], [.62, "#0b0612"]]) { c.beginPath(); c.moveTo(-r * 1.1 * open, 0); c.quadraticCurveTo(0, -r * .26 * k, r * 1.25 * open, 0); c.quadraticCurveTo(0, r * .10 * k, -r * 1.1 * open, 0); fillPath(c, color); } }); } });
     for (let i = 0; i < 8; i++) { const a = rand(i, 2) * TAU, d = r * (.4 + 1.1 * open), s = r * .20 * (1 - q); fade(c, .9 - q * .8, () => { disc(c, x + Math.cos(a) * d, y + Math.sin(a) * d - r * .4 * q, s * 1.15, s * 1.15, p.mid); disc(c, x + Math.cos(a) * d, y + Math.sin(a) * d - r * .4 * q, s, s, "#0b0612"); }); }
   },
-  aether(c, x, y, r, time, q, ink, p) {
+  cosmic(c, x, y, r, time, q, ink, p) {
     const open = easeOut(q); fade(c, pulse(q) * 1.3, () => { for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(x, y, r * (.55 + .75 * open), r * .26 * (.6 + open), i * 1.05 + time * 2, 0, TAU); c.strokeStyle = i % 2 ? "#fff" : p.light; c.lineWidth = r * .055; c.stroke(); } for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + time * 6; spark(c, x + Math.cos(a) * r * (.4 + .9 * open), y + Math.sin(a) * r * (.4 + .9 * open), r * .20, i % 2 ? "#fff" : p.mid); } });
   },
   stone(c, x, y, r, time, q, ink, p) {

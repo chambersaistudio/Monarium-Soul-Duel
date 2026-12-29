@@ -27,7 +27,7 @@
 
 export type ElementName =
   | 'fire' | 'water' | 'flora' | 'wind' | 'thunder' | 'stone'
-  | 'steel' | 'light' | 'dark' | 'aether' | 'ice' | 'neutral';
+  | 'steel' | 'light' | 'dark' | 'cosmic' | 'ice' | 'neutral';
 
 export const ELEMENT_MODIFIERS = {
   EFFECTIVE: 1.75,
@@ -54,10 +54,10 @@ const ELEMENT_CHART: Record<ElementName, ElementRelations> = {
   thunder: { strongAgainst: ['water', 'wind'],                      resistedBy: ['stone'] },
   stone:   { strongAgainst: ['fire', 'thunder', 'wind', 'ice'],    resistedBy: ['water', 'flora', 'steel'] },
   steel:   { strongAgainst: ['stone', 'ice'],                       resistedBy: ['fire'] },
-  light:   { strongAgainst: ['dark'],                                resistedBy: ['aether'] },
-  dark:    { strongAgainst: ['aether'],                              resistedBy: ['light'] },
-  aether:  { strongAgainst: ['light'],                               resistedBy: ['dark', 'steel'] },
-  ice:     { strongAgainst: ['flora', 'wind', 'aether'],            resistedBy: ['fire', 'stone', 'steel'] },
+  light:   { strongAgainst: ['dark'],                                resistedBy: ['cosmic'] },
+  dark:    { strongAgainst: ['cosmic'],                              resistedBy: ['light'] },
+  cosmic:  { strongAgainst: ['light'],                               resistedBy: ['dark', 'steel'] },
+  ice:     { strongAgainst: ['flora', 'wind', 'cosmic'],            resistedBy: ['fire', 'stone', 'steel'] },
   neutral: { strongAgainst: [],                                       resistedBy: [] },
 };
 
@@ -72,7 +72,7 @@ export const ELEMENT_LABELS: Record<ElementName, string> = {
   steel:   'Steel',
   light:   'Light',
   dark:    'Dark',
-  aether:  'Aether',
+  cosmic:  'Cosmic',
   ice:     'Ice',
   neutral: 'Neutral',
 };

@@ -1,7 +1,7 @@
 import {NEW_LINES,fromLines} from './new-lines.js';
 import {compatible} from '../src/data/codex/sharedBattleCatalog.ts';
 import {applyArchetypes,learnableFor} from './archetypes.js';
-export const MOVE_ELEMENTS=['Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Aether','Ice','Neutral'];
+export const MOVE_ELEMENTS=['Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Cosmic','Ice','Neutral'];
 const names={
  Fire:['Cinder Bolt','Cinder Twins','Heat Wave','Scorch Claw','Ember Palm','Magma Rush','Blazing Feather','Fire Breath','Scorched Ground','Ember Ward'],
  Water:['Tide Bolt','Twin Droplets','Tidal Push','Undertow Claw','Current Palm','Tidal Ram','Rain Feather','Pressure Spout','Undertow Field','Tide Ward'],
@@ -12,11 +12,11 @@ const names={
  Steel:['Alloy Bolt','Twin Rivets','Shrapnel Wave','Alloy Claw','Iron Palm','Alloy Ram','Steel Quill','Metal Breath','Magnet Field','Alloy Ward'],
  Light:['Gleam Bolt','Twin Gleams','Radiant Wave','Prism Claw','Lumen Palm','Halo Rush','Sun Feather','Dawn Breath','Dazzle Field','Radiant Ward'],
  Dark:['Gloom Dart','Twin Shadows','Dread Wave','Crossing Talons','Dusk Palm','Night Rush','Night Feather','Dread Breath','Veil Field','Night Ward'],
- Aether:['Astral Dart','Binary Stars','Orbital Push','Rift Claw','Astral Palm','Comet Rush','Nebula Feather','Cosmic Breath','Gravity Field','Orbit Ward'],
+ Cosmic:['Astral Dart','Binary Stars','Orbital Push','Rift Claw','Astral Palm','Comet Rush','Nebula Feather','Cosmic Breath','Gravity Field','Orbit Ward'],
  Ice:['Frost Dart','Twin Icicles','Sleet Wave','Rime Claw','Frost Palm','Glacier Rush','Rime Feather','Polar Breath','Frost Field','Ice Ward'],
  Neutral:['Aura Dart','Twin Pulses','Aura Wave','Raking Claw','Rising Palm','Body Rush','Aura Feather','Aura Breath','Pressure Field','Focus Ward'],
 };
-const conditions={Fire:{condition:'burn',duration:4},Water:{condition:'slow',duration:2.5},Flora:{condition:'poison',duration:5},Wind:{syncDrain:6},Thunder:{condition:'stun',duration:.25},Stone:{condition:'slow',duration:2.5},Steel:{auraDrain:8},Light:{syncDrain:7},Dark:{syncDrain:10},Aether:{auraDrain:10},Ice:{condition:'slow',duration:3},Neutral:{syncDrain:5}};
+const conditions={Fire:{condition:'burn',duration:4},Water:{condition:'slow',duration:2.5},Flora:{condition:'poison',duration:5},Wind:{syncDrain:6},Thunder:{condition:'stun',duration:.25},Stone:{condition:'slow',duration:2.5},Steel:{auraDrain:8},Light:{syncDrain:7},Dark:{syncDrain:10},Cosmic:{auraDrain:10},Ice:{condition:'slow',duration:3},Neutral:{syncDrain:5}};
 const rules=[[],[],[],[['Claws']],[['Hands']],[['Sturdy','Armor','Shell','Horn','Tusks']],[['Wings']],[['Mouth']],[['Aura','Caster','Roots']],[['Aura','Barrier','Armor','Shell','Roots']]];
 const choreography=[
  'Gather at the species’ established Aura origin and release a single aimed bolt.',
@@ -30,7 +30,7 @@ const choreography=[
  'Aim at the target’s ground position during startup; a visible field resolves only in that region.',
  'Brace within an elemental ward. Self guard, with ordinary Aura drain and no invulnerability.',
 ];
-const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Aether:'starlight',Ice:'frost',Neutral:'pure Aura'};
+const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Cosmic:'starlight',Ice:'frost',Neutral:'pure Aura'};
 // The same ten shapes, told to a player.
 const told=[
  e=>'Gathers Aura and fires one aimed shot of '+e+'.',

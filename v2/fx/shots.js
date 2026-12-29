@@ -10,14 +10,14 @@ import { TAU, mix, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 // A native move wears its species' flavour of the element; a learned move uses
 // the element's common look.
-const STYLE = { flarepaw: "lava", sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava", ...fromLines(line => line.look.style) };
+const STYLE = { flarepaw: "lava", sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "cosmic", nimbli: "cosmic", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava", ...fromLines(line => line.look.style) };
 // The element each Monari's own palette and shot style belong to.
-export const HOME = {uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water',...fromLines(line=>line.look.home)};
+export const HOME = {uvee:'cosmic',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'cosmic',zapolotl:'water',lambeau:'water',...fromLines(line=>line.look.home)};
 // Living crystal: their Stone and home moves are cut gems, never rocks.
 export const GEM = new Set(Object.keys(fromLines(line => line)).filter(id => fromLines(line => line.look.style)[id] === "crystal"));
-const ELEMENT = { fire: "lava", water: "water", flora: "leaf", wind: "wind", thunder: "thunder", stone: "stone", steel: "steel", light: "light", dark: "shadow", aether: "aether", ice: "ice", neutral: "aura" };
+const ELEMENT = { fire: "lava", water: "water", flora: "leaf", wind: "wind", thunder: "thunder", stone: "stone", steel: "steel", light: "light", dark: "shadow", cosmic: "cosmic", ice: "ice", neutral: "aura" };
 // Which big effects (elements.js) a style draws with, for the motions it has there.
-const FAMILY = { lava: "fire", water: "water", thunder: "thunder", ice: "ice", wind: "wind", light: "light", shadow: "dark", aether: "aether", leaf: "flora", flower: "flora", petal: "flora", storm: "water", aura: "neutral", stone: "stone", steel: "steel" };
+const FAMILY = { lava: "fire", water: "water", thunder: "thunder", ice: "ice", wind: "wind", light: "light", shadow: "dark", cosmic: "cosmic", leaf: "flora", flower: "flora", petal: "flora", storm: "water", aura: "neutral", stone: "stone", steel: "steel" };
 export const hasShotArt = id => Object.hasOwn(STYLE, id);
 
 function star(c, points, outer, inner, color, turn = 0) {
@@ -87,7 +87,7 @@ const DRAW = {
       else { const x = .55 - i * .72, r = .95 - i * .16; ringStroke(c, x, Math.sin(time * 12 + i) * .1, r * .42, r, i % 2 ? p.white : p.mid, .20, time * 15 + i * .9, time * 15 + i * .9 + 4.8); }
     }
   },
-  aether(c, p, m, time) {
+  cosmic(c, p, m, time) {
     softDisc(c, 0, 0, 2, p.mid, .55);
     if (m === "wave") { crest(c, .35, 1.75, .66, p.dark); crest(c, .45, 1.55, .48, p.mid); crest(c, .58, 1.15, .22, p.white); for (let i = 0; i < 4; i++) { c.save(); c.translate(-.5 - i * .45, Math.sin(time * 5 + i * 2) * 1); star(c, 4, .30, .08, i % 2 ? p.white : p.light, time * 3); c.restore(); } return; }
     if (m === "twins") {
