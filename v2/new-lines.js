@@ -150,7 +150,7 @@ export const NEW_LINES = {
     look: { style: "aether", muzzle: .30, home: "aether" }, feet: 2.2,
     stages: [["prismaris-prime", "Prismaris Prime", "An ancient guardian behind walls of mirrored crystal. It has already seen how this ends.", 4.6]],
   },
-  // The creator's own ghost-fire monkeys, partner line of Dwayne Vale. "copies" is
+  // The creator's own ghost-fire monkeys, partner line of Dwayne Holloway. "copies" is
   // the Playful Illusion: silhouettes that rush in with the real one (duel.js).
   wispiki: {
     name: "Wispiki", elements: ["Dark", "Fire"], role: "Ghost-fire trickster", taxonomy: "Wisp", color: "#ff2e84", fx: "ghost", archetype: "Balanced",

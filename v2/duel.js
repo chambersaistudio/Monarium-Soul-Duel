@@ -10,6 +10,7 @@ import { equippedTechniques, opponentLoadout } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { solid } from "./cinema/shots.js";
+import { sideRoom, runSlow, flySlow, placeOnScreen } from "./arena-space.js";
 import { copiesOf, drawGhost } from "./illusions.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
@@ -405,9 +406,9 @@ export class Duel {
         const target = before.get(opponent), desiredGap = act.profile.reach + bodyOf(opponent) - .008;
         const gap = (target.x - act.positionX) * act.dir;
         const remaining = Math.max(0, act.profile.travel - act.travelled);
-        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, approachSpeed(speed) * (act.profile.approachSpeed??1) * movementScale(a, this.skyType) * dt);
+        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, approachSpeed(speed) * (act.profile.approachSpeed??1) * movementScale(a, this.skyType) * dt / runSlow(this.room || 0, gap));
         act.positionX += act.dir * travel; act.travelled += travel; act.approachTime += dt;
-        if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1) act.phase = "attack";
+        if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1 + (this.room || 0) * 4) act.phase = "attack";
       } else {
         // Speed gives bounded startup advantage. Contact/recovery cels retain
         // their authored cadence; move startup still matters independently.
@@ -483,8 +484,8 @@ export class Duel {
     for (const shot of this.projectiles) {
       const old = { x: shot.x, y: shot.y }, target = shot.side === "player" ? this.e : this.p;
       const speed = Math.hypot(shot.vx, shot.vy);
-      const flightTime = Math.min(dt, Math.max(0, shot.maxDistance - shot.distance) / speed);
-      shot.x += shot.vx * flightTime; shot.y += shot.vy * flightTime; shot.life -= dt;
+      const slow = flySlow(this.room || 0), flightTime = Math.min(dt / slow, Math.max(0, shot.maxDistance - shot.distance) / speed);
+      shot.x += shot.vx * flightTime; shot.y += shot.vy * flightTime; shot.life -= dt / slow;
       shot.distance += speed * flightTime;
       if (projectileTouches(old, shot, before.get(target) ?? combatPose(target), combatPose(target), shot.radius, bodyOf(target))) {
         const mirror = target.act?.technique?.id === "uvee-mirror-veil";
@@ -632,9 +633,10 @@ export class Duel {
     const horizon = battleGroundY(w,h,groundHeight);
     const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
     const left = (w - span) / 2, size = span * .44;
-    const screenX = x => left + x * span;
+    this.room = sideRoom(w, h, span);
+    const place = placeOnScreen(this.p, this.e, this.room), screenX = x => left + place(x) * span;
     // A grown body stands a little further in, so its wings and tail stay on a phone screen.
-    const inward = actor => (actor.stage || 1) > 1 ? (actor === this.p ? 1 : -1) * size * .075 * (actor.stage - 1) : 0;
+    const inward = actor => (actor.stage || 1) > 1 && !this.room ? (actor === this.p ? 1 : -1) * size * .075 * (actor.stage - 1) : 0;
     ctx.save();
     if (this.shake > 0)
       ctx.translate(
@@ -675,7 +677,7 @@ export class Duel {
       const pos = combatPose(actor), aim = combatPose(enemy);
       return { actor, action: actor.act, x: screenX(pos.x) + inward(actor), y: horizon - (grounded(actor) ? 0 : pos.y * span), aimX: screenX(actor.act.aimX),
         targetX: screenX(aim.x) + inward(enemy), targetY: horizon - aim.y * span, targetSize: visualSize(enemy),
-        groundY: horizon, size: visualSize(actor), span, time: this.clock };
+        groundY: horizon, size: visualSize(actor), span, across: 2 * (this.room || 0), time: this.clock };
     };
     // Authored rigs may draw behind both fighters (limbs that wrap, ground shadow).
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {

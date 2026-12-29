@@ -887,7 +887,7 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
 // Presentation samples the live action, never a timer-created target position.
 // No opponent coordinate is accepted by this API: misses must look like misses.
 export function drawLiveActionFX(ctx, args) {
-  const {actor, action:a, x, y, aimX, groundY, size, span, time} = args;
+  const {actor, action:a, x, y, aimX, groundY, size, span, across = 0, time} = args;
   const p = a && ink[actor.id] ? inkFor(actor.id, a.element) : null;
   if (!p || !a || !(size > 0) || !(span > 0)) return;
   // Species with an authored rig draw their own choreography for the move.
@@ -987,7 +987,7 @@ export function drawLiveActionFX(ctx, args) {
     // Every hit is drawn as the body part that lands it. Whole-body element
     // effects that still suit the move are kept underneath.
     if(choreographed(actor.id)&&!/^move-reviewed/.test(a.animationClip||'')) {
-      const reach=(a.profile?.reach??.145)*span/size,active=a.phase==='attack';
+      const reach=((a.profile?.reach??.145)+(a.profile?.reach>.46?across:0))*span/size,active=a.phase==='attack';
       if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
       if(key==='vine-lash'&&active)leafJab(ctx,p,t,reach,hit);
       if(actor.id==='flarepaw'&&active)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);

@@ -23,10 +23,20 @@ body,
   height: 100%;
   overflow: hidden;
 }
+/* Pinned to the glass: if the page around it is measured shorter for a moment
+   (iOS does this while turning), there is nothing that can scroll. */
+html,
+body {
+  position: fixed;
+  inset: 0;
+  overscroll-behavior: none;
+}
 #app {
   height: 100dvh;
   min-height: 230px;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
   isolation: isolate;
   background: #0f2029;
   -webkit-user-select: none;

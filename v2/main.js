@@ -190,8 +190,9 @@ function openMovie(make) {
   cancelInput(); movie = next; app.dataset.movie = next.kind; return true;
 }
 function drawBattle() {
-  const cap = screen.querySelector(".battle-deck")?.getBoundingClientRect().top || height;
-  const groundCap = screen.querySelector(".dock-center .energy")?.getBoundingClientRect().top || cap;
+  // Measured from the game itself, not from the glass: after a turn iOS can leave the page scrolled.
+  const top = app.getBoundingClientRect().top, topOf = (selector, other) => { const box = screen.querySelector(selector)?.getBoundingClientRect(); return box?.height ? box.top - top : other; };
+  const cap = topOf(".battle-deck", height), groundCap = topOf(".dock-center .energy", cap);
   duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
 }
 function burstMovie(actor) {
@@ -1242,6 +1243,21 @@ function resize() {
   ctx.imageSmoothingQuality = "high";
 }
 new ResizeObserver(resize).observe(app);
+// Turning an iPhone can leave the page pushed up by the height of the notch, and
+// it settles over the next moment. Put it back until it stays there. While a name
+// is being typed the page belongs to the keyboard.
+const typing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
+function settle() {
+  if (typing()) return;
+  if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+  for (const el of [document.documentElement, document.body]) if (el.scrollTop) el.scrollTop = 0;
+  if (width !== app.clientWidth || height !== app.clientHeight) resize();
+}
+const settleSoon = () => { settle(); for (const wait of [60, 200, 450, 900, 1600]) setTimeout(settle, wait); };
+for (const name of ["orientationchange", "resize", "pageshow", "focusout"]) window.addEventListener(name, settleSoon);
+window.addEventListener("scroll", settle, { passive: true });
+window.visualViewport?.addEventListener("resize", settleSoon);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) settleSoon(); });
 // A slower phone gets a slightly softer map before it gets a jerky one.
 let fieldFrames = 0, softness = 1, pace = 16, paceAt = 0;
 function keepPace(t) {
