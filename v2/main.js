@@ -22,6 +22,8 @@ import { DEX, dexEntry } from "./rpg.js";
 import { ASCENSION, anchorStage, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
 import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
+import {DOING,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
+import {SONG,StoryTalk,chapterCard,note,sealRow} from "./story/view.js";
 import "./style.css";
 import {
   ids,
@@ -189,7 +191,7 @@ function burstMovie(actor) {
 }
 // The first meeting on the terrace is a scene; after that he keeps it short.
 async function meetErix(record) {
-  const fight = () => startBattle(save.active, "uvee", "erix", record);
+  const fight = () => startBattle(save.active, record?.id || "uvee", "erix", record);
   app.dataset.loading = "The Observation Terrace…";
   let art = null; try { art = await prepareSummit(save.avatar); } catch {}
   delete app.dataset.loading; if (mode !== "field" || movie) return;
@@ -434,6 +436,7 @@ function beginField() {
     wild: () => rivalPick(rivalPick(save.starter)),
     interact,
     encounter:offerWild,
+    task:()=>tell(beatOf(save)?.done,finishBeat),
   });
   const scene = field;
   app.dataset.loading = "Entering the field…";
@@ -444,7 +447,7 @@ function beginField() {
     warmWalker(save.avatar),
     appearanceReady.then(()=>Promise.all(partners.flatMap(id=>[...new Set([id,save.partners?.[id]?stageSkin(id,anchorStage(id,save.partners[id].level,save.anchors?.[id])):id])]).map(warmCreature))),
   ]).then(() => {
-    if (mode === "field" && field === scene) delete app.dataset.loading;
+    if (mode === "field" && field === scene) { delete app.dataset.loading; resumeStory(); scene.open = true; }
   });
 }
 // The ground is painted a square at a time, so the page never locks up.
@@ -455,7 +458,7 @@ async function warmField(scene) {
 }
 function renderFieldHUD() {
   cancelInput();
-  const o = fieldObjective(save);
+  const o = currentGoal();
   screen.innerHTML =
     '<header class="field-head"><div class="location">' +
     '<img class="field-avatar" src="' +
@@ -471,7 +474,7 @@ function renderFieldHUD() {
     '<button class="objective" data-do="follow" aria-label="Follow trail to ' +
     o[0] +
     '"><i>◆</i><span>' +
-    o[1] +
+    escapeHTML(o[1]) +
     "</span>" +
     icon("chevron") +
     "</button>" +
@@ -490,6 +493,7 @@ function renderFieldHUD() {
     "</div></div>";
 }
 function travel(map){
+  if(save.map==="verge"){hint("There is no way back from here yet");return;}
   if(!changeRegion(save,map)){hint("Complete Renzo’s field-readiness spar first");return;}
   persist();beginField();
 }
@@ -506,7 +510,52 @@ function fieldStation(){
   const reported=submitResearch(save);healTeam(save);persist();
   story("warren_ellis","Dr. Warren Ellis","Your partners are fully restored. "+(reported?reported+" new species reports submitted. ":"")+"Your journal holds "+save.seen.length+" observed species and "+save.collection.length+" registered partners. "+(save.rescued&&save.amariWins&&save.erixWins?"Both rival assessments are complete. Continue surveying, train your team, and return for stronger rematches.":save.renzoDone?"Investigate the Obelisk supply post in Soulwood Glade, then test your team against Amari and Erix. Research begins with watching how Monari live.":"Renzo’s field-readiness spar is the next step. Follow your assignment marker east."),null,"Return to fieldwork");
 }
+/* ── The story: chapters.js says what happens, this makes it happen ── */
+let talk=null,card=null;
+function tell(lines,done){
+  if(!lines?.length){done?.();return;}
+  cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
+  talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();});
+}
+// Called whenever the field is ready: picks the story up exactly where it was left.
+function resumeStory(){
+  if(mode!=="field"||panel||talk)return;
+  const beat=beatOf(save),story=storyOf(save);if(!beat)return;
+  if(story.card<beat.chapter){story.card=beat.chapter;persist();panel="talk";card=chapterCard(app,chapterOf(save),()=>{card=null;if(panel==="talk")panel="";resumeStory();});return;}
+  if(story.step===WON)tell(beat.won,finishBeat);
+}
+function finishBeat(){
+  const travelTo=beatOf(save)?.travel;nextBeat(save);
+  if(travelTo){save.map=travelTo;Object.assign(save,region(travelTo).spawn);healTeam(save);persist();beginField();return;}
+  persist();if(field)field.waitingStory=false;renderFieldHUD();resumeStory();
+}
+function runStory(){
+  const beat=beatOf(save),story=storyOf(save);if(!beat||beat.map!==save.map){hint("Follow the trail at the top of the screen");return;}
+  if(story.step===DOING)return storyTask(beat,story);
+  if(story.step===WON){resumeStory();return;}
+  // After a lost duel the talk isn't played again from the top.
+  const again=story.heard===beat.id&&beat.fight,go=()=>{
+    story.heard=beat.id;
+    if(beat.fight){const {kind,record}=storyFight(save,beat);persist();if(beat.scene==="summit"&&!again&&!calm.matches){meetErix(record);return;}startBattle(save.active,record?.id||"flarepaw",kind,record);if(duel)duel.storyBeat=beat.id;return;}
+    if(taskOf(beat)){story.step=DOING;story.got=[];persist();if(field)field.waitingStory=false;renderFieldHUD();if(beat.echo)hint("Watch the light, then touch the crystals in the same order");return;}
+    finishBeat();
+  };
+  tell(again?beat.say.filter(l=>!["fx","ask","name","seal","if"].includes(l[0])).slice(-1):beat.say,go);
+}
+function storyTask(beat,story){
+  const pick=field?.spot?.pick;if(pick===undefined)return;
+  if(beat.seek){story.got.push(pick);note(660,.25,.05,"sine");note(990,.35,.03,"sine");persist();renderFieldHUD();const all=story.got.length>=beat.seek.spots.length;tell([...(beat.seek.each[Math.min(story.got.length-1,beat.seek.each.length-1)]||[]),...(all?beat.done||[]:[])],()=>{if(all)finishBeat();});return;}
+  if(beat.echo){
+    if(story.got.length>=beat.echo.order.length)return;
+    const right=beat.echo.order[story.got.length]===pick;field.flash=pick;field.flashEnd=field.time+.7;
+    if(!right){story.got=[];note(150,.4,.07,"sawtooth");hint("That wasn’t it. Listen to the light again");field.answering=false;renderFieldHUD();return;}
+    note(SONG[pick],.6,.07,"sine");story.got.push(pick);field.answering=true;renderFieldHUD();
+    if(story.got.length>=beat.echo.order.length)setTimeout(()=>{if(mode==="field")tell(beat.done,finishBeat);},650);
+  }
+}
+const currentGoal=()=>{const goal=goalOf(save);return goal?[chapterOf(save).title,goal]:fieldObjective(save);};
 function interact(location){
+  if(location==="story"){runStory();return;}
   if(!location){hint("Approach a character, or open your journal for routes");return;}
   if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
   if(!save.active){hint("Meet Dr. Ellis and your first partner");return;}
@@ -542,8 +591,8 @@ function interact(location){
   }
 }
 function fieldJournal(){
-  const o=fieldObjective(save);
-  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div></div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
+  const o=currentGoal();
+  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div></div>'+(goalOf(save)?'<h3>Chapter '+beatOf(save).chapter+' · '+escapeHTML(o[0])+'</h3>':'')+'<p>'+escapeHTML(o[1])+'.</p>'+sealRow(save)+'<div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).filter(([id])=>id!=="verge").map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).filter(([,b])=>!b.post||storyOf(save).done).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
     if(act==="close"){startMenu();return;}
     if(act.startsWith("travel-")){if(act.slice(7)===save.map){closePanel();return;}travel(act.slice(7));return;}
     if(act==="export-save"){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-field-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save backup exported");}
@@ -671,10 +720,12 @@ function startBattle(id, enemy, kind, record=null) {
       ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[]}:{})},
   );
   duel.encounterRecord=record;
+  if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||({ridge:"ridge",fen:"fen",verge:"verge"})[save.map]||"";}
+  if(record?.title)duel.e.title=record.title;if(record?.story)duel.storyBeat=record.story;
   const encounter = duel;
   encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
   encounter.trainerName=record?.trainerName;
-  encounter.enemyBonder = record?.sprite|| (kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo");
+  encounter.enemyBonder = record?.story&&!record.sprite ? null : record?.sprite|| (kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo");
 
   encounter.loading = true;
   app.dataset.loading = "Entering the arena…";
@@ -707,7 +758,7 @@ function statusBar(f, name, side) {
     '" alt=""><div class="fighter-readout"><span class="owner">' +
     name +
     "</span><strong>" +
-    '<span id="name-' + side + '">' + stageName(monari, f.id, f.stage) + '</span>' +
+    '<span id="name-' + side + '">' + (f.title || stageName(monari, f.id, f.stage)) + '</span>' +
     elementBadges(monari[f.id],true) +
     '</strong><div class="partner-levels">Lv. ' + f.level + ' · ' +
     (["wild", "echo"].includes(duel.kind) && side === "foe" ? 'Unbonded' : 'Bond ' + f.bondLevel + '/10') +
@@ -843,7 +894,7 @@ function updateBattleHUD() {
   }
   for (const [side, f] of [["you", d.p], ["foe", d.e]]) {
     const face = portrait(stageSkin(f.id, f.stage)), image = document.getElementById("face-" + side);
-    if (image.getAttribute("src") !== face) { image.src = face; document.getElementById("name-" + side).textContent = stageName(monari, f.id, f.stage); }
+    if (image.getAttribute("src") !== face) { image.src = face; document.getElementById("name-" + side).textContent = f.title || stageName(monari, f.id, f.stage); }
   }
   screen.querySelector('[data-do="relay"]').disabled = busy || !d.bench.length || d.swapLock > 0;
   const c = document.getElementById("callout");
@@ -865,10 +916,11 @@ function updateBattleHUD() {
 function finishBattle(outcome){
   const finished=duel,{kind,p,e}=finished,won=outcome==="win";
   if(won)chime();
-  const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);persist();
+  const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
+  const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else{healTeam(save);}}persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
-  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+"").join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
+  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":chapter?won?"Your team pulled through.":"Your team is rested and ready. Take another look at your moves, then try again.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
+  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+"").join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won&&!chapter?button("recover","Rest at field station"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
     growthMoments(rewards,()=>act==="recover"?recover():beginField());
@@ -1037,6 +1089,7 @@ window.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,textarea"))
     return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (talk || card) { e.preventDefault(); if (!e.repeat) { if (talk) talk.key(k); else card(); } return; }
   if (movie) {
     if (e.repeat || (e.target.closest?.(".movie-controls button") && (k === "Enter" || k === " "))) return;
     e.preventDefault(); unlockAudio();
@@ -1147,6 +1200,8 @@ function keepPace(t) {
   if (fieldFrames > 150 && pace > 25 && softness > .5) { softness -= .17; pace = 16; fieldFrames = 0; resize(); }
 }
 function tick(t) {
+  // Asked for first, so one bad frame can never stop the game.
+  requestAnimationFrame(tick);
   const elapsed = document.hidden
     ? 0
     : Math.max(0, Math.min(0.25, (t - last) / 1000));
@@ -1177,7 +1232,7 @@ function tick(t) {
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)
-        btn.textContent = (["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
+        btn.textContent = near==="story"?(storyOf(save).step===DOING?"Touch":"Talk"):(["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
     }
     if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); keepPace(t); }
   } else if (mode === "battle" && duel) {
@@ -1185,7 +1240,6 @@ function tick(t) {
     drawBattle();
     updateBattleHUD();
   }
-  requestAnimationFrame(tick);
 }
 resize();
 title();

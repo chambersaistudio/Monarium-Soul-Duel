@@ -33,7 +33,7 @@ test('all new paths, spawn points, camps, NPCs and habitats are reachable at 30 
  for(const map of ['meadow','ridge','fen']){const s=fresh();s.map=map;assert.equal(fieldObjective(s)[2],'scout');for(const [x,y,w,h]of REGIONS[map].grass)assert.ok(canWalk(x+w/2,y+h/2,map));}
 });
 test('each bonder grows independently, adds partners at two-win intervals and stays within a four-partner team',()=>{
- const s=fresh();for(const id of Object.keys(BONDERS)){const first=bonderEncounter(s,id);assert.equal(first.team.length,1);recordBonderWin(s,id);const one=bonderEncounter(s,id);assert.equal(one.team.length,1);assert.ok(one.level>first.level);recordBonderWin(s,id);assert.equal(bonderEncounter(s,id).team.length,2);}
+ const s=fresh();for(const [id,b] of Object.entries(BONDERS) as any){if(b.post){const full=bonderEncounter(s,id);assert.equal(full.team.length,4);recordBonderWin(s,id);assert.ok(bonderEncounter(s,id).level>full.level);continue;}const first=bonderEncounter(s,id);assert.equal(first.team.length,1);recordBonderWin(s,id);const one=bonderEncounter(s,id);assert.equal(one.team.length,1);assert.ok(one.level>first.level);recordBonderWin(s,id);assert.equal(bonderEncounter(s,id).team.length,2);}
  const untouched=bonderEncounter(s,'lea');for(let i=0;i<5;i++)recordBonderWin(s,'iris');assert.deepEqual(bonderEncounter(s,'lea'),untouched);assert.equal(bonderEncounter(s,'iris').team.length,4);assert.equal(bonderEncounter(s,'amari').team.length,2);
  const loaded=migrateCampaign(s);assert.deepEqual(loaded.bonderWins,s.bonderWins);const legacy=migrateCampaign({...fresh(),trainerWins:3,bonderWins:undefined});assert.equal(bonderEncounter(legacy,'sera').wins,3);assert.equal(bonderEncounter(legacy,'niko').wins,0);
 });

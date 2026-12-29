@@ -8,13 +8,18 @@ export const BONDERS=Object.freeze({
  niko:{name:'Ridge Bonder Niko',sprite:'niko',level:13,team:['chipcub','lavyke','pangnor','sparail'],intro:'A strong charge needs good timing. Keep an eye on our wind-up.'},
  lea:{name:'Research Bonder Lea',sprite:'lea',level:15,team:['nimbli','zapolotl','duskhare','lambeau'],intro:'The fen rewards patience. Match our rhythm and make space for your next move.'},
  'ridge-renzo':{name:'Renzo',sprite:'renzo',level:12,team:['sparail','glintcub','droplet','chipcub'],intro:'You passed the first assessment. Now train against a team that changes with every rematch.'},
+ taren:{name:'Taren',sprite:'taren',level:40,team:['sproutodon','bloomfawn','chipcub','fernix'],post:true,intro:'Back again? Good. The ground missed you.'},
+ marina:{name:'Marina Vale',sprite:'marina',level:44,team:['droplet','foamlet','zapolotl','pangnor'],post:true,intro:'Lighthouse kid! I have been bored for DAYS. Get over here.'},
+ vaela:{name:'Vaela Soren',sprite:'vaela',level:42,team:['pufflet','sparail','nimbli','duskhare'],post:true,intro:'I reviewed our last duel. I found eleven mistakes. Four of them were yours.'},
+ cade:{name:'Cade',sprite:'cade',level:43,team:['lavyke','flarepaw','glintcub','gemora'],post:true,intro:'TWO arms this time. You are SO done.'},
+ zyren:{name:'Zyren',sprite:'zyren',level:43,team:['voltkit','budzap','sparail','lambeau'],post:true,intro:'I have set aside exactly fifteen minutes. I hope you will need all of them.'},
  'fen-scout':{name:'Obelisk Order scout',sprite:'obelisk_grunt',level:14,team:['duskhare','chipcub','lavyke','nimbli'],intro:'The transport may be gone, but the Order still has work here. Stay out of our way.'},
 });
 export function bonderWins(save,id){return Math.max(0,Math.floor(id==='amari'?save.amariWins||0:id==='erix'?save.erixWins||0:save.bonderWins?.[id]??(id==='sera'?save.trainerWins||0:0)));}
 export function bonderEncounter(save,id){
  const b=BONDERS[id];if(!b)return null;const wins=bonderWins(save,id),size=Math.min(b.team.length,1+Math.floor(wins/2));
  const cap=60,level=Math.min(cap,b.level+wins*3),bondLevel=Math.min(9,4+Math.floor(wins/2));
- const team=b.team.slice(0,size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel}));
+ const team=b.team.slice(0,b.post?b.team.length:size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel,...(b.post?{anchor:3}:{})}));
  return {...team[0],trainerId:id,trainerName:b.name,sprite:b.sprite,team,wins};
 }
 export function recordBonderWin(save,id){if(!Object.hasOwn(BONDERS,id))return;if(id==='amari'||id==='erix')save[id+'Wins']=(save[id+'Wins']||0)+1;else{save.bonderWins||={};save.bonderWins[id]=bonderWins(save,id)+1;if(id==='sera')save.trainerWins=save.bonderWins[id];}}

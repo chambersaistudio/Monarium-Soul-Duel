@@ -68,7 +68,17 @@ function arenaFalls(ctx, width, height, tall, t) {
     }
   }
 }
-export function drawBackdrop(ctx, width, height, time = 0, mode = "battle") {
+// The same court under the sky of wherever the duel is happening.
+const SKIES = { dusk: ["#ffd9b8", "#b8688a"], night: ["#6f7fd6", "#232a66"], storm: ["#b9c6de", "#52648f"], ridge: ["#ffd0a0", "#c8562c"], fen: ["#a9b8f4", "#4a4596"], verge: ["#7a6ae0", "#1a1446"] };
+function weather(ctx, w, h, t, sky) {
+  const tone = SKIES[sky]; if (!tone) return; const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, tone[1]); g.addColorStop(.62, tone[0]); g.addColorStop(1, tone[1]);
+  ctx.save(); ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = "lighter";
+  if (sky === "night" || sky === "verge" || sky === "fen") for (let i = 0; i < 46; i++) { ctx.globalAlpha = .25 + .55 * Math.abs(Math.sin(t * .9 + i * 1.7)); ctx.fillStyle = i % 5 ? "#dfe6ff" : "#ffe9b8"; ctx.beginPath(); ctx.arc((i * .6180339 % 1) * w, (i * .3819 % 1) * h * .42, h * .0011 + (i % 3) * h * .0006, 0, tau); ctx.fill(); }
+  if (sky === "ridge") for (let i = 0; i < 30; i++) { const k = wrap(t * .09 + i * .137); ctx.globalAlpha = Math.sin(k * Math.PI) * .9; ctx.fillStyle = i % 3 ? "#ffb648" : "#ff7a2a"; ctx.beginPath(); ctx.arc((i * .6180339 % 1) * w + Math.sin(t + i) * 9, h * (.95 - k * .9), h * .002, 0, tau); ctx.fill(); }
+  ctx.restore();
+  if (sky === "storm") { ctx.save(); ctx.strokeStyle = "rgba(220,236,255,.4)"; ctx.lineWidth = 1.2; ctx.beginPath(); for (let i = 0; i < 90; i++) { const x = wrap(i * .6180339 - t * .2) * w * 1.1, y = wrap(i * .377 + t * 1.5) * h; ctx.moveTo(x, y); ctx.lineTo(x - h * .008, y + h * .032); } ctx.stroke(); ctx.restore(); }
+}
+export function drawBackdrop(ctx, width, height, time = 0, mode = "battle", sky = "") {
   const title = mode === "title",
     tall = width < height;
   let image;
@@ -121,4 +131,5 @@ export function drawBackdrop(ctx, width, height, time = 0, mode = "battle") {
     }
   }
   ctx.restore();
+  if (sky) weather(ctx, width, height, time, sky);
 }

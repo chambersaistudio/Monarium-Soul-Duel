@@ -51,3 +51,6 @@ Read the live channel before sending a catch-up; do not duplicate another agent�
 
 ## Dec 27, 2026 · Umbrelet's filmed ultimate (Unsent)
 Preview only. Umbrelet's Soul Burst now plays a filmed 1080p clip seen from the opponent's side, after the eyes and the split screen. If a phone will not play video, the drawn movie plays as before.
+
+## Dec 29, 2026 · Maps, story mode and specials (Unsent)
+Preview only, PR #44, awaiting creator approval. Every field map is rebuilt in code with moving water, swaying trees, grass that parts and collision taken from the objects themselves. Story mode is playable from start to finish in eight chapters with the five Pillars. Every Monari and grown stage has a code-drawn special. The Monari list shows stats, abilities and moves with levels and locks. Back arrow and X on every menu. Umbrelet's filmed special is unchanged and has Amari's new voice. Eight characters use stand-in art until the creator sends designs.

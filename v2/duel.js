@@ -50,13 +50,13 @@ export class Duel {
     const extra=id=>({ability:options.abilities?.[id],anchor:options.anchors?.[id],allStages:kind==="practice"});
     this.p = fighter(player, monari[player].stats.hp, .23, partnerRecord(player, records[player],practiceDefault),extra(player));
     this.e = fighter(enemy, kind === "wild" ? Math.round(monari[enemy].stats.hp*.85) : monari[enemy].stats.hp, .77,
-      (this.practice?partnerRecord(enemy,this.practice.enemy):options.enemy) ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)),{ability:options.enemy?.ability,anchor:options.enemy?.anchor,allStages:kind==="practice"});
+      (this.practice?partnerRecord(enemy,this.practice.enemy):options.enemy) ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)),{ability:options.enemy?.ability,anchor:options.enemy?.anchor??options.enemyTeam?.[0]?.anchor,allStages:kind==="practice"||Boolean(options.enemyTeam?.[0]?.grown)});
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id],practiceDefault),extra(id)));
     for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level,options.known?.[actor.id]);
     this.e.techniques=equippedTechniques(this.e.id,opponentLoadout(this.e.id,this.e.level),this.e.level);
     if(this.practice){configurePractice(this.p,this.practice.player);configurePractice(this.e,this.practice.enemy);}
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
-    this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r),{ability:r.ability,anchor:r.anchor});a.techniques=equippedTechniques(a.id,opponentLoadout(a.id,a.level),a.level);return a;});
+    this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r),{ability:r.ability,anchor:r.anchor,allStages:Boolean(r.grown)});a.techniques=equippedTechniques(a.id,opponentLoadout(a.id,a.level),a.level);return a;});
     this.enemyTeamSize=1+this.enemyBench.length;this.defeatedEnemies=[];this.rosterRevision=0;
     this.swapLock = 0; this.guardHeld = false; this.beat = 0; this.clock = 0;
     this.ai = 1; this.started = false; this.tell = ""; this.tellLeft = 0;
@@ -609,7 +609,7 @@ export class Duel {
     ctx.stroke();
   }
   draw(ctx, w, h, arenaHeight = h, groundHeight = arenaHeight) {
-    drawBackdrop(ctx, w, h, this.clock, "battle");
+    drawBackdrop(ctx, w, h, this.clock, "battle", this.scenery);
     const horizon = battleGroundY(w,h,groundHeight);
     const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
     const left = (w - span) / 2, size = span * .44;
@@ -628,7 +628,7 @@ export class Duel {
       const behind = horizon - coachH * 0.23;
       for (const [id, px] of [
         [this.bonder, 0.088],
-        [this.kind === "wild" || this.kind === "echo" ? null : (this.enemyBonder || "renzo"), 0.912],
+        [this.kind === "wild" || this.kind === "echo" ? null : (this.enemyBonder || (this.kind === "story" ? null : "renzo")), 0.912],
       ]) {
         if (!id) continue;
         const img = personStill(id);

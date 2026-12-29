@@ -2,7 +2,9 @@ import {region,regionId,inHabitat} from "./regions.js";
 import {fieldObjective} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
-import { drawMap, footfall, warmMap } from "./maps/scene.js";
+import { TONES, drawFind, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, warmMap } from "./maps/scene.js";
+import { DOING, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
+import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
 import { BATTLE_SIZE_GUIDE } from "./battle-scale.js";
@@ -93,8 +95,21 @@ export class Field {
     this.footTime = 0;
     this.stepped = 0;
     this.exitWait = 1.2;
+    this.tale();
+    this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
+    this.runner = null;
+  }
+  // What the story wants on this map right now.
+  tale() {
+    if (!this.save.campaignRevision || !this.save.story) return null;
+    const beat = beatOf(this.save), story = storyOf(this.save);
+    this.spot = beat ? spotOf(this.save, this.pos) : null;
+    if (this.spot && story.step === DOING && beat.chase && this.runner) this.spot = { x: this.runner.x, y: this.runner.y };
+    this.landmarks = { ...this.region.landmarks, ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}) };
+    return beat;
   }
   target() {
+    if (this.save.campaignRevision && this.save.story) { const beat = beatOf(this.save); if (beat) return beat.map === this.map ? "story" : wayTo(this.map, beat.map) || "town"; }
     return this.save.campaignRevision?fieldObjective(this.save)[2]:objectives[this.save.stage][2];
   }
   goto(name) {
@@ -216,8 +231,9 @@ export class Field {
       const at = this.landmarks[name], past = way === "up" ? at.y - this.pos.y : way === "down" ? this.pos.y - at.y : way === "left" ? at.x - this.pos.x : this.pos.x - at.x, aside = way === "up" || way === "down" ? Math.abs(this.pos.x - at.x) : Math.abs(this.pos.y - at.y);
       if (past > 4 && aside < 44) { this.exitWait = 2.5; this.events.interact(name); break; }
     }
+    this.live(dt, traveled);
     const places=this.save.campaignRevision?Object.keys(this.landmarks):["camp","shrine","arena",...(this.save.stage>=3?["erix"]:[])];
-    this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34).sort((a,b)=>distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
+    this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34).sort((a,b)=>(b==="story")-(a==="story")||distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
     if(this.save.campaignRevision&&this.save.renzoDone&&traveled>0&&this.encounterGrace===0&&inHabitat(this.map,this.pos.x,this.pos.y)&&!this.encounterPending){
       this.encounterDistance+=traveled;
       if(this.encounterDistance>=this.encounterThreshold){this.encounterDistance=0;this.encounterPending=true;this.events.encounter?.();}
@@ -226,8 +242,32 @@ export class Field {
   }
   // Everyone standing in this region right now.
   people() {
-    if (!this.folk || this.folk.rescued !== this.save.rescued) this.folk = { rescued: this.save.rescued, list: this.save.campaignRevision ? this.region.npcs.filter(([id]) => id !== "obelisk_grunt" || this.map !== "forest" || !this.save.rescued).map(([id, spot]) => ({ id, spot, ...this.landmarks[spot] })) : [{ id: "warren_ellis", spot: "camp", ...LANDMARKS.camp }, { id: "renzo", spot: "arena", ...LANDMARKS.arena }, ...(this.save.stage >= 3 ? [{ id: "erix", spot: "erix", ...LANDMARKS.erix }] : [])] };
+    const key = [this.save.rescued, this.save.story?.at, this.save.story?.step].join();
+    if (!this.folk || this.folk.key !== key) this.folk = { key, list: this.save.campaignRevision ? this.region.npcs.filter(([id]) => id !== "obelisk_grunt" || this.map !== "forest" || !this.save.rescued)
+      .map(([id, spot]) => ({ id, spot, ...this.landmarks[spot] })).filter(p => !this.absent(p)).concat(this.save.story ? castOf(this.save) : []) : [{ id: "warren_ellis", spot: "camp", ...LANDMARKS.camp }, { id: "renzo", spot: "arena", ...LANDMARKS.arena }, ...(this.save.stage >= 3 ? [{ id: "erix", spot: "erix", ...LANDMARKS.erix }] : [])] };
     return this.folk.list;
+  }
+  // Someone the story has elsewhere, or close by, is not also at their usual place.
+  absent(p) { if (!this.save.story) return false; const beat = beatOf(this.save); if (["siege", "station", "lucian", "five"].includes(beat?.id)) return true; return castOf(this.save).some(c => c.id === p.id || distance(c, p) < 16); }
+  // The light, whoever is running from you, and the places that start by themselves.
+  live(dt, traveled) {
+    if (!this.save.campaignRevision || !this.save.story) return;
+    if (this.save.rescued !== this.freed) { this.freed = this.save.rescued; for (const o of mapOf(this.map).objects) if (o.type === "cage") o.open = Boolean(this.freed); }
+    const beat = this.tale(), story = this.save.story, task = beat && story.step === DOING && beat.map === this.map ? taskOf(beat) : null;
+    const wantX = this.pos.x + (this.dir === "left" ? 13 : -13), wantY = this.pos.y - 43 + Math.sin(this.time * 2) * 3, pull = Math.min(1, dt * 4.2);
+    this.glow.x += (wantX - this.glow.x) * pull; this.glow.y += (wantY - this.glow.y) * pull;
+    if (task && beat.chase) {
+      const path = beat.chase.path, leg = Math.min(story.got.length, path.length - 1), [gx, gy] = path[leg]; this.runner ||= { x: gx, y: gy };
+      const away = Math.hypot(gx - this.runner.x, gy - this.runner.y);
+      if (away > 2) { const step = Math.min(away, dt * 235); this.runner.x += (gx - this.runner.x) / away * step; this.runner.y += (gy - this.runner.y) / away * step; }
+      else if (distance(this.pos, this.runner) < 58) { story.got.push(leg); note(720, .18, .03, "sine"); if (story.got.length >= path.length) { this.runner = null; this.events.task?.(); return; } }
+      this.near = ""; this.landmarks.story = { ...this.runner };
+    } else this.runner = null;
+    // It sings the tune over and over until the crystals answer.
+    this.sing = "";
+    if (task && beat.echo && !this.answering) { const k = (this.time * 1.7) % (beat.echo.order.length + 2.4), n = Math.floor(k); if (n < beat.echo.order.length) { this.sing = TONES[beat.echo.order[n]]; if (this.sung !== n && distance(this.pos, this.spot || this.pos) < 420) note(SONG[beat.echo.order[n]], .34, .045, "sine"); this.sung = n; } else this.sung = -1; }
+    const auto = this.open && beat && beat.map === this.map && !task && story.step === 0 && beat.auto;
+    if (auto && distance(this.pos, this.spot) < auto && this.time > .5 && !this.waitingStory) { this.waitingStory = true; this.cancelRoute(); this.events.interact("story"); }
   }
   // Nobody is walked through.
   stepAround() {
@@ -237,6 +277,14 @@ export class Field {
       const x = p.x + (this.pos.x - p.x) / gap * 13, y = p.y + (this.pos.y - p.y) / gap * 13;
       if (this.walkable(x, y)) this.pos = { x, y };
     }
+  }
+  // Things the story puts on the map: crystals to touch, lights to wake, machines.
+  stagecraft() {
+    if (!this.save.campaignRevision || !this.save.story) return []; const beat = beatOf(this.save); if (!beat || beat.map !== this.map) return [];
+    const story = this.save.story, task = story.step === DOING ? taskOf(beat) : null, t = this.time, out = (beat.props || []).map(([type, x, y]) => ({ x, y, paint: (c, a, b) => drawProp(c, type, a, b, t, this.map) }));
+    if (task?.spots) task.spots.forEach(([x, y], i) => { if (beat.seek && story.got.includes(i)) return; out.push({ x, y, paint: (c, a, b) => beat.seek?.look === "pylon" ? drawProp(c, "pylon", a, b, t, this.map) : drawFind(c, beat.echo ? "note" : beat.seek.look, a, b, t, i, beat.echo && (this.flash === i && this.time < this.flashEnd || this.sing === TONES[i])) }); });
+    if (this.runner) out.push({ x: this.runner.x, y: this.runner.y, paint: (c, a, b) => { c.globalAlpha = .55 + .3 * Math.sin(t * 6); drawCel(c, personStill(beat.chase.who), BONDER_FRAME, a, b, 49, 1); c.globalAlpha = 1; } });
+    return out;
   }
   view(w, h) {
     const map = mapOf(this.map), scale = clamp(w < h ? Math.max(w / 202, h / map.height) : Math.min(w / 330, h / 236), 1.2, 3);
@@ -249,7 +297,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people()];
+    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people(), ...this.stagecraft()];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {
@@ -289,6 +337,7 @@ export class Field {
       });
     // The map calls back for each of them in its turn, so a tree can stand in front.
     const drawOne = (c, sx, sy) => {
+      if (c.paint) { c.paint(ctx, sx, sy); return; }
       if (c.mon) {
         const direction = c.follower ? this.buddyDir : "right";
         const walking = c.follower && this.time - this.lastBuddyStep < 0.09;
@@ -327,12 +376,19 @@ export class Field {
           ? walk[Math.floor(this.stride * walk.length) % walk.length]
           : 0;
         const img = c.player ? person(c.id, dir, frame, gait) || person(c.id, dir, 0) : personStill(c.id);
-        const height = c.id === "warren_ellis" ? 52 : 49;
+        const height = c.id === "warren_ellis" ? 52 : 50;
         shadow(ctx, sx, sy, height * 0.16);
         drawCel(ctx, img, BONDER_FRAME, sx, sy, height, c.id === "amari" && dir === "left" ? -1 : 1);
       }
     };
     drawMap(ctx, this.map, { x, y, w: vw, h: vh }, this.time, chars.map(c => ({ x: c.x, y: c.y, draw: (_, px, py) => drawOne(c, px, py) })), [{ ...this.pos, moving: this.moving }, ...(this.save.active ? [{ ...this.buddy, moving: this.moving }] : [])]);
+    const beat = this.save.campaignRevision && this.save.story ? beatOf(this.save) : null, here = beat?.map === this.map, story = this.save.story;
+    if (beat || story) {
+      ctx.save(); ctx.translate(-x, -y);
+      if (here || beat?.mood === "night" && ["siege"].includes(beat.id)) drawMood(ctx, { x, y, w: vw, h: vh }, this.time, { mood: here ? beat.mood : null, red: here && beat.red, shades: this.lamps ||= lampsOf(this.map) }, this.pos);
+      if (story && hasLight(this.save)) drawLight(ctx, this.glow.x, this.glow.y, this.time, this.sing);
+      ctx.restore();
+    }
     if (this.save.campaignRevision && this.landmarks.scout) { const s = this.landmarks.scout; diamond(ctx, s.x - x, s.y - y - 15 + Math.sin(this.time * 2.4), 1, "#bdde7c"); }
     const dest = this.landmarks[this.target()]||this.region.spawn;
     diamond(

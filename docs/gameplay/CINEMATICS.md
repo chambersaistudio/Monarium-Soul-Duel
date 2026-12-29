@@ -16,3 +16,7 @@ Rules: drawn movies stay under six seconds, filmed ultimates under nine with the
 Hits do not flash the whole screen; keep full-screen light and dark changes to three a second at most.
 Bonders with a call drawing: player, Amari, Erix. Others cut straight from the eyes to the Monari.
 Voices are placeholders until the creator picks them. Amari's voice is the creator's pick, "Amari Chill B" (Dec 27): a designed adult voice, chill and low-key, raised to about 203 Hz (`pitch 203, formant 1.05` in Praat's Change gender). New lines need the same raise.
+
+## Specials for everyone
+
+`v2/cinema/quick.js` draws a special for every line that has no hand-made one: the eyes, the call, the hero shot and a finish chosen per line (rush, drop, rise, beam, storm, bloom, slash or wave). Grown stages use their own pictures in `v2/assets/cinema/quick/<stage>`, made by `tools/hd-art/cinema/quick.py`. These are placeholders until a filmed special is approved.
