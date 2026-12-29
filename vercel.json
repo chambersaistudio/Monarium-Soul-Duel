@@ -44,6 +44,14 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/admin/database",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/database/",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/admin/monari-intake",
       "destination": "/classic.html"
     },

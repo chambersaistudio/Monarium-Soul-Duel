@@ -1,0 +1,22 @@
+# Cinematics
+
+Scenes are drawn key frames moved by code on the game canvas. Ultimates are filmed clips.
+
+- `v2/cinema/shots.js` shared shots: eyes, the bonder's call (split screen), titles, breaking the picture open
+- `v2/cinema/bursts.js` one entry per Monari: colours, title words, hero shot, finisher, and how it opens onto the battle
+- `v2/cinema/film.js` filmed ultimates, seen through the opponent's eyes. One clip per Monari; plays after the eyes and the bonder's call. If a device will not play it, the drawn movie in `bursts.js` plays instead.
+- `v2/cinema/summit.js` the terrace scene, as beats; a beat with a line waits for a tap
+- `v2/cinema/face.js` lip-sync, blinks and expression patches; `warp.js` wind for hair, coats and tails
+- `v2/cinema/talk.js` dialogue box, microphone and answers; `player.js` loading, clock, sound and taps
+- `tools/hd-art/cinema/` picture and sound preparation. `sound.py` rewrites `voices.js`, so a new voice brings its own lip-sync.
+
+Making an ultimate: Director OS, project Monarium, the game workflow. Kling 4.5 at 480p from the Monari's Element, then Topaz (Gaia CG) to 1080p. Kling can hold the reference picture at the start: trim it. The game copy is H.264, no sound, under 4 MB in `v2/assets/cinema/film/`; its sound is `sound/film-<id>.mp3`.
+
+Rules: drawn movies stay under six seconds, filmed ultimates under nine with the call, and all can be skipped. A device set to reduced motion skips them.
+Hits do not flash the whole screen; keep full-screen light and dark changes to three a second at most.
+Bonders with a call drawing: player, Amari, Erix. Others cut straight from the eyes to the Monari.
+Voices are placeholders until the creator picks them. Amari's voice is the creator's pick, "Amari Chill B" (Dec 27): a designed adult voice, chill and low-key, raised to about 203 Hz (`pitch 203, formant 1.05` in Praat's Change gender). New lines need the same raise.
+
+## Specials for everyone
+
+`v2/cinema/quick.js` draws a special for every line that has no hand-made one: the eyes, the call, the hero shot and a finish chosen per line (rush, drop, rise, beam, storm, bloom, slash or wave). Grown stages use their own pictures in `v2/assets/cinema/quick/<stage>`, made by `tools/hd-art/cinema/quick.py`. These are placeholders until a filmed special is approved.

@@ -2,7 +2,10 @@ import sharp from 'sharp';
 import {createHash} from 'node:crypto';
 sharp.concurrency(1);
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises';
-import {monari,ids} from '../../../v2/data.js';
+import {monari,ids as everyone} from '../../../v2/data.js';
+import {newLineIds} from '../../../v2/new-lines.js';
+// The newest lines are battle poses only; they have no everyday clips to derive.
+const ids=everyone.filter(id=>!newLineIds.includes(id));
 import {LIBRARY_MOTIONS} from '../../../v2/technique-motion.js';
 import {TECHNIQUE_RECIPES,baseClip} from '../../../v2/technique-recipes.js';
 const keysRoot='tools/hd-art/techniques/keys';

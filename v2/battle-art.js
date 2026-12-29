@@ -1,5 +1,7 @@
+import { drawQuake } from "./fx/quake.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
+import {fromLines} from './new-lines.js';
 import { drawRigFX, drawRigImpact } from "./fx/index.js";
 import { drawStrikes } from "./fx/strikes.js";
 import { drawShot, hasShotArt } from "./fx/shots.js";
@@ -43,7 +45,7 @@ const ink = {
     white: "#f1ffb7",
   },
 };
-const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],aether:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
+const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],aether:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
 for(const [id,m]of Object.entries(surveyMonari)){const [deep,dark,mid,light]=surveyPalette[m.fx];ink[id]={deep,dark,mid,light,white:'#ffffff'};}
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a));
@@ -885,7 +887,7 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
 // Presentation samples the live action, never a timer-created target position.
 // No opponent coordinate is accepted by this API: misses must look like misses.
 export function drawLiveActionFX(ctx, args) {
-  const {actor, action:a, x, y, aimX, groundY, size, span, time} = args;
+  const {actor, action:a, x, y, aimX, groundY, size, span, across = 0, time} = args;
   const p = a && ink[actor.id] ? inkFor(actor.id, a.element) : null;
   if (!p || !a || !(size > 0) || !(span > 0)) return;
   // Species with an authored rig draw their own choreography for the move.
@@ -899,7 +901,8 @@ export function drawLiveActionFX(ctx, args) {
     const radius = .115 * span / size;
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
-    if (actor.id === 'sproutodon') {
+    if (a.technique?.mastery) drawQuake(ctx, a.element, radius, t, hit, time, elementInk(a.element), a.technique.look);
+    else if (actor.id === 'sproutodon') {
       const grow = burst(phase(t, hit - .20, hit));
       const fade = 1 - phase(t, Math.max(hit + .1, .78), 1);
       ctx.globalAlpha *= fade;
@@ -984,7 +987,7 @@ export function drawLiveActionFX(ctx, args) {
     // Every hit is drawn as the body part that lands it. Whole-body element
     // effects that still suit the move are kept underneath.
     if(choreographed(actor.id)&&!/^move-reviewed/.test(a.animationClip||'')) {
-      const reach=(a.profile?.reach??.145)*span/size,active=a.phase==='attack';
+      const reach=((a.profile?.reach??.145)+(a.profile?.reach>.46?across:0))*span/size,active=a.phase==='attack';
       if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
       if(key==='vine-lash'&&active)leafJab(ctx,p,t,reach,hit);
       if(actor.id==='flarepaw'&&active)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
@@ -1106,7 +1109,7 @@ const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b
 // A fighter's own palette is for its own element. Any other element, and every
 // Neutral body blow, wears that element's colours, so a Thunder move from a
 // steel bird is yellow and a plain bite never looks like fire.
-const HOME={uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water'};
+const HOME={uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water',...fromLines(line=>line.look.home)};
 const elementInks=new Map();
 export function inkFor(id,element){const key=String(element||HOME[id]||'neutral').toLowerCase();if(!HOME[id]||key===HOME[id])return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
 function elementInk(element){const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}

@@ -5,6 +5,12 @@ import { unzipSync } from "fflate";
 import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
 import {speciesClips} from './technique-motion.js';
 import {choreographed,sheetsUsed} from './choreo.js';
+import {STAGE_BASE} from './stages.js';
+import {newLineIds} from './new-lines.js';
+// Grown stages and the newest lines are drawn as battle poses only. Asked for an
+// everyday clip, they answer with the pose that means the same thing.
+export const poseOnly=id=>newLineIds.includes(id)||Object.hasOwn(STAGE_BASE,id);
+const POSE_FOR={hurt:['pose-a',7],guard:['pose-a',6]};
 
 const archives = new Map();
 const clips = new Map();
@@ -12,7 +18,8 @@ const stills = new Map();
 // Six Amari movement clips plus follower/duel clips. Left mirrors right,
 // avoiding duplicate decoded textures. GPU textures are disposable,
 // compressed WebP bytes are kept for quick re-entry and repeated moves.
-const maxClips = 18;
+// A stage change adds the grown form's own sheets.
+const maxClips = 22;
 function archive(name) {
   if (!archives.has(name)) {
     const read = fetch("/v2/art/" + name + ".zip")
@@ -97,13 +104,15 @@ function creatureClip(id, clip) {
   return animation(id, clip, creatureGroup(id, clip), 8, 1);
 }
 export function creature(id, clip = "idle", frame = 0) {
+  if (poseOnly(id) && !clip.startsWith("pose-")) [clip, frame] = POSE_FOR[clip] || ["pose-b", 0];
   const { images } = creatureClip(id, clip);
   return images[timelineFrame(frame,images.length)] || images[0] || null;
 }
 export function warmCreature(id) {
-  return creatureClip(id, "idle").ready;
+  return creatureClip(id, poseOnly(id) ? "pose-b" : "idle").ready;
 }
-export const warmAction=(id,clip)=>creatureClip(id,clip).ready;
+export const warmAction=(id,clip)=>poseOnly(id)&&!clip.startsWith("pose-")?warmCreature(id):creatureClip(id,clip).ready;
+export const warmStage=(skin,techniques=[])=>Promise.all(sheetsUsed(skin,techniques).map(clip=>warmAction(skin,clip)));
 export async function warmDuel(id,techniques=[]) {
   // Prefetch compressed native actions, but decode only idle/basic now. A pair
   // of fighters must not eagerly allocate every 512px technique on a phone.

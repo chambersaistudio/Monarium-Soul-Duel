@@ -15,7 +15,7 @@ let Duel:any,Field:any,canWalk:any,drawLiveProjectile:any,drawLiveActionFX:any;
 before(async()=>{({Duel}=await import('../v2/duel.js'));({Field}=await import('../v2/field.js'));({canWalk}=await import('../v2/world-art.js'));({drawLiveProjectile,drawLiveActionFX}=await import('../v2/battle-art.js'));});
 const events={hint(){},finish(){}},fresh=()=>{const s=createCampaign();selectStarter(s,'flarepaw');s.renzoDone=true;return s;};
 test('ten Codex source names, first stages and elements honor draft entries and the creator’s first-stage correction',async()=>{
- const entries=JSON.parse(await readFile('data/monari-intake/batches/batch_001.json','utf8')).entries;assert.equal(surveyIds.length,10);assert.equal(ids.length,19);assert.equal(new Set(ids).size,19);
+ const entries=JSON.parse(await readFile('data/monari-intake/batches/batch_001.json','utf8')).entries;assert.equal(surveyIds.length,10);assert.equal(ids.length,29);assert.equal(new Set(ids).size,29);
  for(const id of surveyIds){const source=entries.find(e=>e.slug===id),m=monari[id];assert.equal(m.name,source.approved_name);assert.equal(source.stage_number,1);assert.deepEqual(m.elements,id==='lavyke'?['Fire']:[source.element_1,source.element_2].filter(Boolean));assert.equal(m.ability.name,source.ability_name);assert.ok(Object.values(m.stats).every(Number.isFinite));assert.equal(new Set(m.techniques.map(t=>t.id)).size,4);assert.ok(m.techniques.every(t=>t.level<=10&&t.cost>0&&t.cooldown>0));}
  assert.ok(monari.chipcub.stats.defense>monari.budzap.stats.defense);assert.ok(monari.glintcub.stats.speed>monari.lambeau.stats.speed);assert.ok(monari.nimbli.stats.specialAttack>monari.nimbli.stats.attack);
 });
@@ -33,7 +33,7 @@ test('all new paths, spawn points, camps, NPCs and habitats are reachable at 30 
  for(const map of ['meadow','ridge','fen']){const s=fresh();s.map=map;assert.equal(fieldObjective(s)[2],'scout');for(const [x,y,w,h]of REGIONS[map].grass)assert.ok(canWalk(x+w/2,y+h/2,map));}
 });
 test('each bonder grows independently, adds partners at two-win intervals and stays within a four-partner team',()=>{
- const s=fresh();for(const id of Object.keys(BONDERS)){const first=bonderEncounter(s,id);assert.equal(first.team.length,1);recordBonderWin(s,id);const one=bonderEncounter(s,id);assert.equal(one.team.length,1);assert.ok(one.level>first.level);recordBonderWin(s,id);assert.equal(bonderEncounter(s,id).team.length,2);}
+ const s=fresh();for(const [id,b] of Object.entries(BONDERS) as any){if(b.post){const full=bonderEncounter(s,id);assert.equal(full.team.length,4);recordBonderWin(s,id);assert.ok(bonderEncounter(s,id).level>full.level);continue;}const first=bonderEncounter(s,id);assert.equal(first.team.length,1);recordBonderWin(s,id);const one=bonderEncounter(s,id);assert.equal(one.team.length,1);assert.ok(one.level>first.level);recordBonderWin(s,id);assert.equal(bonderEncounter(s,id).team.length,2);}
  const untouched=bonderEncounter(s,'lea');for(let i=0;i<5;i++)recordBonderWin(s,'iris');assert.deepEqual(bonderEncounter(s,'lea'),untouched);assert.equal(bonderEncounter(s,'iris').team.length,4);assert.equal(bonderEncounter(s,'amari').team.length,2);
  const loaded=migrateCampaign(s);assert.deepEqual(loaded.bonderWins,s.bonderWins);const legacy=migrateCampaign({...fresh(),trainerWins:3,bonderWins:undefined});assert.equal(bonderEncounter(legacy,'sera').wins,3);assert.equal(bonderEncounter(legacy,'niko').wins,0);
 });
@@ -67,6 +67,6 @@ test('all new projectile and melee presentations produce finite geometry rather 
 });
 
 test('rival rosters respect their level cap and new Soul Bursts use their declared ranges',()=>{
- const s=fresh();s.amariWins=99;s.erixWins=99;for(const id of ['amari','erix'])assert.ok(bonderEncounter(s,id).team.every(r=>r.level<=30));
+ const s=fresh();s.amariWins=99;s.erixWins=99;for(const id of ['amari','erix'])assert.ok(bonderEncounter(s,id).team.every(r=>r.level<=60));
  for(const id of surveyIds){const d=new Duel(id,'droplet','practice',events);d.ai=Infinity;d.sync=100;assert.ok(d.move('signature'));for(let n=0;n<240;n++)d.update(1/60);assert.ok(d.e.hp<d.e.max,id+' signature must make contact');}
 });

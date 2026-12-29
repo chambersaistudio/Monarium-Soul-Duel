@@ -5,18 +5,28 @@ import {ARCHETYPE_LABEL} from './archetypes.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {conditionLabels} from './conditions.js';
+import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
+import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
+import {loadNames} from "./monari-names.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
 import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique} from "./loadouts.js";
-import {teamView,partnerView,movePickerView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
+import {teamView,partnerView,movePickerView,teachView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
-import {createCampaign,readCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,PARTY_LIMIT} from "./campaign.js";
-import {REGIONS,region,rollEncounter} from "./regions.js";
+import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
+import { abilitiesOf } from "./abilities.js";
+import { equipTechnique as equip } from "./loadouts.js";
+import { DEX, dexEntry } from "./rpg.js";
+import { ASCENSION, anchorStage, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
+import { WEATHER } from "./weather.js";
+import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
+import {DOING,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
+import {SONG,StoryTalk,chapterCard,note,sealRow} from "./story/view.js";
 import "./style.css";
 import {
   ids,
@@ -36,14 +46,18 @@ import {
   warmCreature,
   warmWalker,
   warmDuel,
+  warmStage,
 } from "./media.js";
-import { prepareArena, prepareWorld } from "./world-art.js";
+import { prepareArena } from "./world-art.js";
 import { Field } from "./field.js";
 import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
+import { creature, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
+import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
+import { MOVIES } from "./cinema/bursts.js";
 
-const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames()]);
+const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames()]);
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
 let codexState={search:"",filter:"all"};
@@ -54,9 +68,12 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.2";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
+  up: '<path d="m5 13 7-9 7 9M5 20l7-9 7 9"/>',
+  down: '<path d="m5 8 7 9 7-9"/>',
   crest: '<path d="m12 1 9 11-9 11L3 12Z M12 6l5 6-5 6-5-6Z"/>',
   play: '<path d="m8 5 11 7-11 7z" fill="currentColor" stroke-width="0"/>',
   book: '<path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-6 0-9 2-3-2-5-3-9-2z M12 6v14"/>',
@@ -66,6 +83,7 @@ const paths = {
   mute: '<path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6 M22 9l-6 6"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',
   chevron: '<path d="m9 5 7 7-7 7"/>',
+  arrow: '<path d="M20 12H5 M11 5l-7 7 7 7"/>',
   back: '<path d="m14 5-7 7 7 7"/>',
   pause: '<path d="M8 5v14 M16 5v14" stroke-width="4"/>',
   close: '<path d="m5 5 14 14 M19 5 5 19"/>',
@@ -111,7 +129,8 @@ const round = (id, label, glyph) =>
   icon(glyph) +
   "</button>";
 function fresh() {return createCampaign();}
-function load() {try{return readCampaign(localStorage);}catch{return null;}}
+let slot = 1; try { slot = lastSlot(localStorage); } catch {}
+function load() {try{return readSlot(localStorage, slot);}catch{return null;}}
 let save = load(),
   field = null,
   duel = null,
@@ -125,8 +144,17 @@ let save = load(),
   height = 1,
   last = 0,
   lastHud = "",
+  movie = null,
+  metErix = false,
   noticeTimer;
-const commitSave=createCampaignWriter({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},save);
+const disk = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: k => localStorage.removeItem(k) };
+const writerFor = (n, first) => createCampaignWriter(slotStorage(disk, n), first);
+let commitSave = writerFor(slot, save), playedSince = 0;
+// Every slot is its own game. Changing slot first puts the current one away.
+function openSlot(n, next = readSlot(disk, n)) {
+  persist(); slot = n; save = next; commitSave = writerFor(n, null); playedSince = 0;
+  if (next) commitSave = writerFor(n, next);
+}
 const hint = (msg) => {
   notice.textContent = msg;
   notice.classList.add("show");
@@ -134,8 +162,8 @@ const hint = (msg) => {
   noticeTimer = setTimeout(() => notice.classList.remove("show"), 2100);
 };
 function persist() {
-  if(!save)return;
-  try{commitSave(save);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
+  if(!save||!commitSave)return;
+  try{if(commitSave(save)||playedSince>30){touchSlot(disk,slot,playedSince);playedSince=0;}rememberSlot(disk,slot);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
 }
 function paintStick() {
   const el = screen.querySelector("[data-joystick]");
@@ -155,15 +183,60 @@ function cancelInput() {
   document.querySelectorAll(".held").forEach((e) => e.classList.remove("held"));
   screen.querySelector("[data-run]")?.setAttribute("aria-pressed", "false");
 }
+// The movies flash and cut quickly, so a device set to reduced motion skips them.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function openMovie(make) {
+  const next = make(() => { movie = null; delete app.dataset.movie; last = performance.now(); });
+  if (!next) return false;
+  cancelInput(); movie = next; app.dataset.movie = next.kind; return true;
+}
+function drawBattle() {
+  // Measured from the game itself, not from the glass: after a turn iOS can leave the page scrolled.
+  const top = app.getBoundingClientRect().top, topOf = (selector, other) => { const box = screen.querySelector(selector)?.getBoundingClientRect(); return box?.height ? box.top - top : other; };
+  const cap = topOf(".battle-deck", height), groundCap = topOf(".dock-center .energy", cap);
+  duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
+}
+function burstMovie(actor) {
+  if (!moviesEnabled() || calm.matches || movie || !duel) return false;
+  const fight = duel, mine = actor === fight.p, foe = mine ? fight.e : fight.p;
+  return openMovie(end => BurstMovie.start(app, { id: actor.id, skin: stageSkin(actor.id, actor.stage), bonder: mine ? fight.bonder : fight.enemyBonder, foe: creature(stageSkin(foe.id, foe.stage)), battle: drawBattle, done: end }));
+}
+// The first meeting on the terrace is a scene; after that he keeps it short.
+async function meetErix(record) {
+  const fight = () => startBattle(save.active, record?.id || "uvee", "erix", record);
+  app.dataset.loading = "The Observation Terrace…";
+  let art = null; try { art = await prepareSummit(save.avatar); } catch {}
+  delete app.dataset.loading; if (mode !== "field" || movie) return;
+  if (!art) { story("erix", "Erix", "You climbed all this way just to stare? Uvee, take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
+  metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
+}
+function scenes() {
+  const shows = DEX.filter(e => hasMovie(e.id));
+  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div></div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="codex-grid">' + shows.map(e => '<button type="button" class="codex-card" data-do="scene-' + e.key + '"><img src="' + portrait(e.key) + '" alt="" loading="lazy"><strong>' + e.name + '</strong><small>' + monari[e.id].moves[3] + '</small></button>').join("") + "</div>", async act => {
+    const key = act.slice(6), entry = dexEntry(key), id = entry?.id || key, skin = entry?.key || key, back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
+    const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
+    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareWholeBurst(id, bonder, skin), warmCreature(rival)]); } catch {}
+    delete app.dataset.loading; if (mode !== "title" || movie) return;
+    const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, skin, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
+    if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
+  }, {});
+}
+// Every menu carries the same two signs in its top left corner: an arrow back to
+// the screen before, and an X that leaves the menus altogether.
+let onNav = null;
+const exitMenus = () => { closePanel(); if (mode === "field") renderFieldHUD(); };
+const navBar = nav => '<nav class="sheet-nav" aria-label="Menu navigation">' + (nav.back ? round("nav-back", nav.backLabel || "Back", "arrow") : "") + round("nav-close", nav.closeLabel || "Close", "close") + '</nav>';
 function closePanel() {
   panel = "";
   onModal = null;
+  onNav = null;
   overlay.replaceChildren();
   overlay.className = "";
   cancelInput();
 }
-function modal(name, html, callback) {
+function modal(name, html, callback, nav = null) {
   cancelInput();
+  onNav = nav;
   panel = name;
   onModal = callback;
   overlay.className = "open " + name;
@@ -173,10 +246,12 @@ function modal(name, html, callback) {
       pick: "Choose a Monari",
       "practice-settings": "Practice settings",
       guide: "Battle field guide",
-      codex: "Monarium Codex",
+      codex: "Monari list",
       partner: "Monari summary",
       moves: "Monari techniques",
       bag: "Bag",
+      slots: "Save slots",
+      erase: "Are you sure?",
       menu: "Start menu",
       avatar: "Choose your Bonder",
       pause: "Pause menu",
@@ -185,6 +260,7 @@ function modal(name, html, callback) {
       team: "Bonded team",
     }[name] || "Monarium") +
     '">' +
+    (nav ? navBar(nav) : "") +
     html +
     "</section>";
   overlay.querySelector("button")?.focus({ preventScroll: true });
@@ -217,13 +293,49 @@ function title() {
     "</header>" +
     '<main class="cover-menu"><div class="chapter"><i></i> FIELD BETA <i></i></div><h1>Monarium</h1><div class="subtitle"><i></i> SOUL DUEL <i></i></div>' +
     '<h2>The First Rift</h2><div class="cover-actions">' +
-    button("start", save ? "Continue game" : "Start game", "gold", "play") +
+    button("start", save ? "Continue" : "Start game", "gold", "play") +
+    (save ? '<p class="cover-slot">Slot ' + slot + ' · ' + escapeHTML(chapterLine(save)) + '</p>' : "") +
     '<div class="sub-actions">' +
+    (anySave(disk) ? button("load-game", "Load game", "ghost", "book") + button("new-game", "New game", "ghost", "crest") : "") +
     button("practice", "Practice duel", "ghost", "swords") +
-    button("codex", "Monarium Codex", "ghost", "book") +
+    button("codex", "Monari list", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
+    button("scenes", "Watch scenes", "ghost", "play") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.8</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>' + BUILD + '</span></footer>';
+}
+// Load, start and delete games. `fresh` lists the same slots with starting over in mind.
+function slotScreen(starting = false) {
+  const slots = listSlots(disk), full = slots.every(s => s.save);
+  modal("slots", '<div class="sheet-head"><div><div class="kicker">' + (starting ? "New game" : "Your games") + '</div><h2>' + (starting ? "Where should it go?" : "Load game") + '</h2></div></div><p class="slot-tip">' + (starting ? full ? "All " + SLOTS + " slots are in use. Pick one to start over in, or go back and delete one." : "Pick an empty slot. Your other games stay as they are." : "Each slot is its own adventure. The game saves by itself while you play.") + '</p>' + slotList(slots, { current: slot }), act => {
+    const n = Number(act.split("-")[1]), chosen = slots[n - 1]; if (!chosen) return;
+    if (act.startsWith("erase-")) { confirmErase(n, () => slotScreen(starting)); return; }
+    if (!chosen.save) { openSlot(n, null); beginAssignment(); return; }
+    if (starting) { confirmErase(n, () => slotScreen(true), () => { openSlot(n, null); beginAssignment(); }); return; }
+    openSlot(n); if (save) beginField(); else beginAssignment();
+  }, { closeLabel: "Back to the title screen", close: () => { closePanel(); title(); } });
+}
+function confirmErase(n, back, then) {
+  const s = listSlots(disk)[n - 1];
+  modal("erase", '<div class="sheet-head"><h2>' + (then ? "Start over in slot " : "Delete slot ") + n + '?</h2></div><p>' + escapeHTML(chapterLine(s.save)) + ', ' + s.save.collection.length + ' partner' + (s.save.collection.length === 1 ? "" : "s") + '. This game will be gone for good.</p><div class="menu-stack">' + button("no", "Keep it", "gold") + button("yes", then ? "Erase it and start over" : "Delete it", "secondary danger") + '</div>', act => {
+    if (act !== "yes") { back(); return; }
+    if (n === slot) { save = null; commitSave = null; }
+    eraseSlot(disk, n);
+    if (then) { commitSave = writerFor(n, null); then(); return; }
+    if (n === slot) { slot = lastSlot(disk); save = load(); commitSave = writerFor(slot, save); }
+    back();
+  }, { back });
+}
+// From the field: put a copy of this game into another slot and play on here.
+function saveScreen() {
+  persist(); touchSlot(disk, slot, playedSince); playedSince = 0;
+  const slots = listSlots(disk);
+  modal("slots", '<div class="sheet-head"><div><div class="kicker">Saved</div><h2>Save game</h2></div></div><p class="slot-tip">Slot ' + slot + ' is saved, and keeps saving by itself. Tap another slot to keep a copy of this moment there.</p>' + slotList(slots, { current: slot, mode: "save" }), act => {
+    const n = Number(act.split("-")[1]); if (!n || n === slot) return;
+    const put = () => { try { copySlot(disk, slot, n, save); hint("A copy is in slot " + n); } catch { hint("There was no room to save a copy"); } saveScreen(); };
+    if (!slots[n - 1].save) { put(); return; }
+    modal("erase", '<div class="sheet-head"><h2>Replace the game in slot ' + n + '?</h2></div><p>' + escapeHTML(chapterLine(slots[n - 1].save)) + ' is in there now. It will be gone for good.</p><div class="menu-stack">' + button("no", "Keep it", "gold") + button("yes", "Replace it", "secondary danger") + '</div>', choice => choice === "yes" ? put() : saveScreen(), { back: saveScreen });
+  }, { back: startMenu, backLabel: "Back to Start menu" });
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -232,8 +344,7 @@ function beginAssignment() {
 function confirmStarter(id){
   const introductions={flarepaw:"Flarepaw steps forward, sparks dancing around its paws. It watches your hand, then offers its own.",droplet:"Droplet circles you curiously, balancing a little bubble above its palm. It waits for you to reach back.",sproutodon:"Sproutodon stands quietly at your side. When a Soul Sprite drifts past, it shifts to shelter it, then looks up at you."};
   story("warren_ellis",monari[id].name,introductions[id]+" Government support starts the assignment; trust is something you will build together.",()=>{
-    if(!selectStarter(save,id))return;persist();renderFieldHUD();
-    story("warren_ellis","Dr. Warren Ellis",monari[id].name+" accepts your offer. Renzo is waiting at the eastern training field for your field-readiness spar. After that, the forest and coast are yours to explore.",null,"Meet Renzo");
+    if(!selectStarter(save,id))return;persist();renderFieldHUD();warmCreature(id);resumeStory();
   },"Offer a partnership");
 }
 function story(id, speaker, text, done, cta = "Continue") {
@@ -247,8 +358,10 @@ function story(id, speaker, text, done, cta = "Continue") {
       text +
       "</p>" +
       button("next", cta, "gold small", "chevron") +
+      (cta === "Continue" ? "" : button("later", "Not now", "secondary small")) +
       "</div>",
     (act) => {
+      if (act === "later") closePanel();
       if (act === "next") {
         closePanel();
         done?.();
@@ -263,7 +376,7 @@ const otherThan=id=>{const pool=ids.filter(other=>other!==id);return pool[Math.f
 function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
  warmDuel(player,monari[player].techniques);warmDuel(enemy,monari[enemy].techniques);
  const view=matchupView(player,enemy);
- modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+round('close','Close','close')+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
+ modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
   if(act==='close'){closePanel();return;}
   if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
   practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
@@ -271,7 +384,7 @@ function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
   if(act==='random'){practiceSetup(player,otherThan(player),during);return;}
   if(act==='finish-practice'){closePanel();finishBattle('practice');return;}
   if(act==='start'){closePanel();startBattle(player,enemy,'practice');}
- });
+ },{back:during?()=>{closePanel();pause();}:()=>pick('practice'),backLabel:during?'Back to pause':'Back to fighters'});
  if(open)overlay.querySelector('.practice-options').open=true;
  mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids,value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
 }
@@ -284,7 +397,6 @@ function pick(kind) {
       "</div><h2>" +
       (kind === "bond" ? "Choose your partner" : "Choose your fighter") +
       "</h2></div>" +
-      round("close", "Back", "close") +
       '</div><div class="pick-list">' +
       (kind === "bond" ? starterIds : ids)
         .map((id) => {
@@ -320,6 +432,7 @@ function pick(kind) {
       }
       closePanel();confirmStarter(id);
     },
+    {},
   );
 }
 function guide() {
@@ -328,7 +441,6 @@ function guide() {
   modal(
     "guide",
     '<div class="sheet-head"><div><div class="kicker">Monari collection</div><h2>Field guide</h2></div>' +
-      round("close", "Close field guide", "close") +
       '</div><div class="specimen" style="--element:' +
       m.color +
       '"><img src="' +
@@ -363,6 +475,7 @@ function guide() {
         guide();
       }
     },
+    {},
   );
 }
 function beginField() {
@@ -373,22 +486,29 @@ function beginField() {
     wild: () => rivalPick(rivalPick(save.starter)),
     interact,
     encounter:offerWild,
+    task:()=>tell(beatOf(save)?.done,finishBeat),
   });
   const scene = field;
   app.dataset.loading = "Entering the field…";
   renderFieldHUD();
   const partners = save.active ? [save.active] : ids;
   Promise.all([
-    prepareWorld(save.map),
+    warmField(scene),
     warmWalker(save.avatar),
-    appearanceReady.then(()=>Promise.all(partners.map(warmCreature))),
+    appearanceReady.then(()=>Promise.all(partners.flatMap(id=>[...new Set([id,save.partners?.[id]?stageSkin(id,anchorStage(id,save.partners[id].level,save.anchors?.[id])):id])]).map(warmCreature))),
   ]).then(() => {
-    if (mode === "field" && field === scene) delete app.dataset.loading;
+    if (mode === "field" && field === scene) { delete app.dataset.loading; resumeStory(); scene.open = true; }
   });
+}
+// The ground is painted a square at a time, so the page never locks up.
+async function warmField(scene) {
+  await new Promise(done => setTimeout(done, 30));
+  while (field === scene && scene.warm(width, height) > 0) await new Promise(done => setTimeout(done, 0));
+  scene.ready = true;
 }
 function renderFieldHUD() {
   cancelInput();
-  const o = fieldObjective(save);
+  const o = currentGoal();
   screen.innerHTML =
     '<header class="field-head"><div class="location">' +
     '<img class="field-avatar" src="' +
@@ -404,7 +524,7 @@ function renderFieldHUD() {
     '<button class="objective" data-do="follow" aria-label="Follow trail to ' +
     o[0] +
     '"><i>◆</i><span>' +
-    o[1] +
+    escapeHTML(o[1]) +
     "</span>" +
     icon("chevron") +
     "</button>" +
@@ -423,13 +543,15 @@ function renderFieldHUD() {
     "</div></div>";
 }
 function travel(map){
+  if(save.map==="verge"){hint("There is no way back from here yet");return;}
   if(!changeRegion(save,map)){hint("Complete Renzo’s field-readiness spar first");return;}
   persist();beginField();
 }
 function recover(){save.map="town";Object.assign(save,REGIONS.town.landmarks.camp);healTeam(save);persist();beginField();hint("Field station · every partner fully restored");}
 function offerWild(){
   if(panel||!save.renzoDone||save.map==="town")return;
-  const record=rollEncounter(save.map);if(!record)return;
+  const record=rollEncounter(save.map,Math.random,!beatOf(save));if(!record)return;
+  record.level=wildLevel(save.map,record.level,save.partners[save.active].level);
   if(!save.seen.includes(record.id))save.seen.push(record.id);persist();
   const leave=()=>{if(field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}closePanel();};
   modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><div class="kicker">'+region(save.map).name+' · Wild encounter</div><h2>'+monari[record.id].name+'</h2>'+elementBadges(monari[record.id])+'<p>Level '+record.level+'. Approach carefully. A settled Monari may accept your offer of partnership.</p><div class="result-actions">'+button("engage","Approach","gold","paw")+button("leave","Leave it in peace")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
@@ -438,7 +560,52 @@ function fieldStation(){
   const reported=submitResearch(save);healTeam(save);persist();
   story("warren_ellis","Dr. Warren Ellis","Your partners are fully restored. "+(reported?reported+" new species reports submitted. ":"")+"Your journal holds "+save.seen.length+" observed species and "+save.collection.length+" registered partners. "+(save.rescued&&save.amariWins&&save.erixWins?"Both rival assessments are complete. Continue surveying, train your team, and return for stronger rematches.":save.renzoDone?"Investigate the Obelisk supply post in Soulwood Glade, then test your team against Amari and Erix. Research begins with watching how Monari live.":"Renzo’s field-readiness spar is the next step. Follow your assignment marker east."),null,"Return to fieldwork");
 }
+/* ── The story: chapters.js says what happens, this makes it happen ── */
+let talk=null,card=null;
+function tell(lines,done){
+  if(!lines?.length){done?.();return;}
+  cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
+  talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();});
+}
+// Called whenever the field is ready: picks the story up exactly where it was left.
+function resumeStory(){
+  if(mode!=="field"||panel||talk)return;
+  const beat=beatOf(save),story=storyOf(save);if(!beat)return;
+  if(story.card<beat.chapter){story.card=beat.chapter;persist();panel="talk";card=chapterCard(app,chapterOf(save),()=>{card=null;if(panel==="talk")panel="";resumeStory();});return;}
+  if(story.step===WON)tell(beat.won,finishBeat);
+}
+function finishBeat(){
+  const travelTo=beatOf(save)?.travel;nextBeat(save);
+  if(travelTo){save.map=travelTo;Object.assign(save,region(travelTo).spawn);healTeam(save);persist();beginField();return;}
+  persist();if(field)field.waitingStory=false;renderFieldHUD();resumeStory();
+}
+function runStory(){
+  const beat=beatOf(save),story=storyOf(save);if(!beat||beat.map!==save.map){hint("Follow the trail at the top of the screen");return;}
+  if(story.step===DOING)return storyTask(beat,story);
+  if(story.step===WON){resumeStory();return;}
+  // After a lost duel the talk isn't played again from the top.
+  const again=story.heard===beat.id&&beat.fight,go=()=>{
+    story.heard=beat.id;
+    if(beat.fight){const {kind,record}=storyFight(save,beat);persist();if(beat.scene==="summit"&&!again&&!calm.matches){meetErix(record);return;}startBattle(save.active,record?.id||"flarepaw",kind,record);if(duel)duel.storyBeat=beat.id;return;}
+    if(taskOf(beat)){story.step=DOING;story.got=[];persist();if(field)field.waitingStory=false;renderFieldHUD();if(beat.echo)hint("Watch the light, then touch the crystals in the same order");return;}
+    finishBeat();
+  };
+  tell(again?beat.say.filter(l=>!["fx","ask","name","seal","if"].includes(l[0])).slice(-1):beat.say,go);
+}
+function storyTask(beat,story){
+  const pick=field?.spot?.pick;if(pick===undefined)return;
+  if(beat.seek){story.got.push(pick);note(660,.25,.05,"sine");note(990,.35,.03,"sine");persist();renderFieldHUD();const all=story.got.length>=beat.seek.spots.length;tell([...(beat.seek.each[Math.min(story.got.length-1,beat.seek.each.length-1)]||[]),...(all?beat.done||[]:[])],()=>{if(all)finishBeat();});return;}
+  if(beat.echo){
+    if(story.got.length>=beat.echo.order.length)return;
+    const right=beat.echo.order[story.got.length]===pick;field.flash=pick;field.flashEnd=field.time+.7;
+    if(!right){story.got=[];note(150,.4,.07,"sawtooth");hint("That wasn’t it. Listen to the light again");field.answering=false;renderFieldHUD();return;}
+    note(SONG[pick],.6,.07,"sine");story.got.push(pick);field.answering=true;renderFieldHUD();
+    if(story.got.length>=beat.echo.order.length)setTimeout(()=>{if(mode==="field")tell(beat.done,finishBeat);},650);
+  }
+}
+const currentGoal=()=>{const goal=goalOf(save);return goal?[chapterOf(save).title,goal]:fieldObjective(save);};
 function interact(location){
+  if(location==="story"){runStory();return;}
   if(!location){hint("Approach a character, or open your journal for routes");return;}
   if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
   if(!save.active){hint("Meet Dr. Ellis and your first partner");return;}
@@ -447,7 +614,7 @@ function interact(location){
   if(location==="scout"){offerWild();return;}
   if(Object.hasOwn(BONDERS,location)&&!['amari','erix'].includes(location)){
     const b=BONDERS[location],record=bonderEncounter(save,location);
-    story(b.sprite,b.name,b.intro+' '+(record.wins?'Rematch '+(record.wins+1)+'. ':'')+'Team: '+record.team.map(r=>monari[r.id].name+' Lv. '+r.level).join(', ')+'.',()=>startBattle(save.active,record.id,'trainer',record),'Challenge · '+record.team.length+' Monari');return;
+    story(b.sprite,b.name,(b.after&&storyOf(save).done?b.after:b.intro)+' '+(record.wins?'Rematch '+(record.wins+1)+'. ':'')+'Team: '+record.team.map(r=>monari[r.id].name+' Lv. '+r.level).join(', ')+'.',()=>startBattle(save.active,record.id,'trainer',record),'Challenge · '+record.team.length+' Monari');return;
   }
   if(location==="arena"){
     const record=encounterOptions(save,"renzo");
@@ -460,7 +627,8 @@ function interact(location){
   }
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
-    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"A government appointment is a beginning, not proof of ability. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level+" · "+record.team.length+" Monari");return;
+    if(!save.erixWins&&!metErix&&!calm.matches){meetErix(record);return;}
+    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"Back again. I don’t work for anyone, and I don’t need an audience. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level+" · "+record.team.length+" Monari");return;
   }
   if(location==="grunt"){
     if(save.rescued){story("obelisk_grunt","Abandoned supply post","The transport cages are open. The freed SoulSprites have returned to the glade. Amari is waiting by the old stone terrace.");return;}
@@ -469,20 +637,20 @@ function interact(location){
   }
   if(location==="sera"){
     const record=encounterOptions(save,"trainer");
-    story("sera","Field Bonder Sera","The coast’s wild partners fight differently from the forest’s. I can help you test your team before Erix’s assessment.",()=>startBattle(save.active,record.id,"trainer",record),"Spar with Sera · Lv. "+record.level);
+    story("sera","Field Bonder Sera","The coast’s wild partners fight differently from the forest’s. I can help you test your team before you face Erix. He trains alone up on the terrace.",()=>startBattle(save.active,record.id,"trainer",record),"Spar with Sera · Lv. "+record.level);
   }
 }
 function fieldJournal(){
-  const o=fieldObjective(save);
-  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div>'+round("close","Close","close")+'</div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
+  const o=currentGoal();
+  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div></div>'+(goalOf(save)?'<h3>Chapter '+beatOf(save).chapter+' · '+escapeHTML(o[0])+'</h3>':'')+'<p>'+escapeHTML(o[1])+'.</p>'+sealRow(save)+'<div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).filter(([id])=>id!=="verge").map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).filter(([,b])=>!b.post||storyOf(save).done).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
     if(act==="close"){startMenu();return;}
     if(act.startsWith("travel-")){if(act.slice(7)===save.map){closePanel();return;}travel(act.slice(7));return;}
     if(act==="export-save"){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-field-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save backup exported");}
     if(act==="import-save"){
       const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.hidden=true;document.body.append(input);input.oncancel=()=>input.remove();
-      input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{const next=decodeCampaign(await file.text());modal("import",'<div class="sheet-head"><h2>Load this field save?</h2></div><p>'+monari[next.starter].name+' · '+next.collection.length+' partners · '+region(next.map).name+'. Your current local save will be backed up.</p>'+button("confirm-import","Load save","gold")+button("cancel","Cancel"),choice=>{if(choice==="confirm-import"){save=next;persist();beginField();}else fieldJournal();});}catch(error){hint(error.message);}};input.click();
+      input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{const next=decodeCampaign(await file.text());modal("import",'<div class="sheet-head"><h2>Load this field save?</h2></div><p>'+monari[next.starter].name+' · '+next.collection.length+' partners · '+region(next.map).name+'. Your current local save will be backed up.</p>'+button("confirm-import","Load save","gold")+button("cancel","Cancel"),choice=>{if(choice==="confirm-import"){save=next;persist();beginField();}else fieldJournal();},{back:fieldJournal,backLabel:"Back to the journal"});}catch(error){hint(error.message);}};input.click();
     }
-  });
+  },{back:startMenu,backLabel:"Back to Start menu"});
 }
 function partnerSummary(id) {
   const p = partnerRecord(id, save.partners?.[id], { bondLevel: id === save.starter ? 3 : 1 });
@@ -497,22 +665,48 @@ function team(){
     if(act.startsWith("inspect-")){partnerPanel(act.slice(8));return;}
     if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){save.active=act.slice(5);warmCreature(save.active);persist();team();return;}
     if(act.startsWith("party-")){const error=toggleParty(save,act.slice(6));if(error)hint(error);else{persist();team();}}
-  });
+  },{back:startMenu,backLabel:"Back to Start menu"});
 }
 function partnerPanel(id,tab="stats"){
   if(!save?.collection.includes(id))return;
   modal("partner",partnerView(save,id,tab),act=>{
     if(act==="team"){team();return;}
-    if(act==="stats"||act==="moves"){partnerPanel(id,act);return;}
+    if(act==="stats"||act==="moves"||act==="stages"){partnerPanel(id,act);return;}
+    if(act.startsWith("teach-")){teach(id,act.slice(6));return;}
+    if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();partnerPanel(id,"stats");overlay.querySelector(".ability-card.is-active")?.scrollIntoView({block:"center"});}return;}
+    if(act.startsWith("anchor-")){const stage=Number(act.slice(7)),error=reanchor(save,id,stage);if(error)hint(error);else{persist();chime();hint("Soul Anchor · "+stageName(monari,id,stage));partnerPanel(id,"stages");}return;}
     if(act.startsWith("slot-")){movePicker(id,Number(act.slice(5)));return;}
-    if(act.startsWith("codex-"))codexEntry(id);
-  });
+    if(act.startsWith("codex-"))codexEntry(id,"stats",()=>partnerPanel(id,tab));
+  },{back:team,backLabel:"Back to your Monari"});
+}
+function teach(id,key,{fresh=false,done=()=>partnerPanel(id,"moves")}={}){
+  modal("moves",teachView(save,id,key,{fresh}),act=>{
+    if(act==="moves-back"||act==="keep"){done();return;}
+    if(act.startsWith("into-")){const error=equip(save,id,Number(act.slice(5)),key);if(error)hint(error);else{persist();chime();}done();}
+  },fresh?null:{back:done,backLabel:"Back to moves"});
+}
+// What a level brought: new moves to teach, a new ability, a new stage. One at a
+// time, then back to the field.
+function growthMoments(rewards,done){
+  const steps=rewards.flatMap(r=>[...(r.stage?[{r,kind:"stage"}]:[]),...(r.ability?[{r,kind:"ability"}]:[]),...(r.lessons||[]).map(key=>({r,kind:"move",key}))]);
+  const next=()=>{
+    const step=steps.shift();if(!step){done();return;}
+    const {r,kind,key}=step,name=monari[r.id].name;
+    if(kind==="move"){teach(r.id,key,{fresh:true,done:next});return;}
+    if(kind==="stage"){
+      const form=stageOf(r.id,r.stage);chime();
+      modal("result",'<div class="result-art evolve"><img class="evolve-from" src="'+portrait(stageSkin(r.id,r.stage-1))+'" alt=""><img class="evolve-to" src="'+portrait(form.id)+'" alt=""></div><div class="kicker">Stage '+r.stage+' is open</div><h2>'+name+' can become '+form.name+'</h2><p>'+form.summary+' '+name+' chooses when: press <b>Ascend</b> in a duel to step up, for as long as Sync lasts.</p><p>Or make '+form.name+' the Soul Anchor, and that is who starts every duel.</p><div class="result-actions">'+button("ascend-ok","Stay "+(r.stage>2?"as now":name),"gold","crest")+button("anchor","Anchor as "+form.name)+'</div>',act=>{if(act==="anchor"){reanchor(save,r.id,r.stage);persist();}next();});return;
+    }
+    const ability=abilitiesOf(monari,r.id).find(a=>a.id===r.ability);
+    modal("result",'<div class="result-art"><img src="'+portrait(r.id)+'" alt=""></div><div class="kicker">New ability</div><h2>'+name+': '+ability.name+'</h2><p>'+ability.description+'</p><p class="progression-help">One ability is active at a time. You can change it on the summary screen.</p><div class="result-actions">'+button("use","Use "+ability.name,"gold","crest")+button("keep","Keep the current one")+'</div>',act=>{if(act==="use"){chooseAbility(save,r.id,r.ability);persist();}next();});
+  };
+  next();
 }
 function movePicker(id,slot){
   modal("moves",movePickerView(save,id,slot),act=>{
     if(act==="moves-back"){partnerPanel(id,"moves");return;}
     if(act.startsWith("equip-")){const error=equipTechnique(save,id,slot,act.slice(6));if(error)hint(error);else{persist();hint("Technique equipped");partnerPanel(id,"moves");}}
-  });
+  },{back:()=>partnerPanel(id,"moves"),backLabel:"Back to moves"});
 }
 function codex(){
   modal("codex",codexView(save,codexState,mode==="field"),act=>{
@@ -520,29 +714,40 @@ function codex(){
     if(act==="close"){closePanel();return;}
     if(act.startsWith("entry-")){codexEntry(act.slice(6));return;}
     if(act.startsWith("filter-")){codexState.filter=act.slice(7);codex();}
-  });
+  },mode==="field"?{back:startMenu,backLabel:"Back to Start menu"}:{});
   overlay.querySelector("#codex-search").addEventListener("input",event=>{
     codexState.search=event.target.value;
     overlay.querySelector("#codex-results").innerHTML=codexCards(save,codexState);
   });
 }
-function codexEntry(id){
-  if(!ids.includes(id))return;
-  modal("codex",codexEntryView(save,id,mode==="field"),act=>{if(act==="codex-back")codex();else if(act.startsWith("partner-"))partnerPanel(id);});
+function codexEntry(key,tab="stats",back=null){
+  const entry=dexEntry(key);if(!entry)return;
+  const {id,stage}=entry,order=codexOrder(save,codexState,id),at=order.indexOf(id),go=(next,view=tab)=>{codexEntry(next,view,back);};
+  const keep=view=>{const sheet=overlay.querySelector(".sheet"),top=sheet.scrollTop;go(key,view);overlay.querySelector(".sheet").scrollTop=Math.min(top,overlay.querySelector(".rpg-tabs").offsetTop-70);};
+  modal("codex",codexEntryView(save,id,{tab,stage,manage:mode==="field",place:order.length>1}),act=>{
+    if(act.startsWith("tab-"))keep(act.slice(4));
+    else if(act.startsWith("stage-"))go(DEX.find(e=>e.id===id&&e.stage===Number(act.slice(6))).key);
+    else if(act==="entry-prev")go(order[(at+order.length-1)%order.length]);
+    else if(act==="entry-next")go(order[(at+1)%order.length]);
+    else if(act.startsWith("partner-"))partnerPanel(id);
+  },{back:back||codex,backLabel:back?"Back to the summary":"Back to the list"});
 }
-function bag(){modal("bag",bagView(),()=>startMenu());}
+function bag(){modal("bag",bagView(),()=>{},{back:startMenu,backLabel:"Back to Start menu"});}
 function startMenu(){
   if(mode!=="field")return;
   const lead=save.active;
-  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div>'+round("resume","Return to field","close")+'</div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monarium Codex","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("title","Title screen","secondary","back")+'</div>',act=>{
+  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div></div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monari list","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("save","Save game","secondary","book")+button("title","Title screen","secondary","back")+'</div><p class="build-tag">'+BUILD+'</p>',act=>{
     if(act==="team"){team();return;}
     if(act==="codex"){codex();return;}
     if(act==="bag"){bag();return;}
     if(act==="journal"){fieldJournal();return;}
     if(act==="sound"){setSound(!soundEnabled());startMenu();return;}
+    if(act==="voices"){setVoices(!voicesEnabled());startMenu();return;}
+    if(act==="movies"){setMovies(!moviesEnabled());startMenu();return;}
+    if(act==="save"){saveScreen();return;}
     if(act==="title"){persist();title();return;}
     closePanel();renderFieldHUD();
-  });
+  },{closeLabel:"Return to field"});
 }
 function startBattle(id, enemy, kind, record=null) {
   if(kind!=="practice"){
@@ -558,18 +763,20 @@ function startBattle(id, enemy, kind, record=null) {
     id,
     enemy,
     kind,
-    { hint, finish: finishBattle },
+    { hint, finish: finishBattle, burst: burstMovie },
     kind === "practice" ? [] : save.team,
     {partners:kind==="practice"?{}:save.partners,
       ...(kind==="practice"?{practice:practiceConfig}:{}),
-      ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts}:{}),
+      ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts,known:save.known,abilities:save.abilities,anchors:save.anchors}:{}),
       ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[]}:{})},
   );
   duel.encounterRecord=record;
+  if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||({ridge:"ridge",fen:"fen",verge:"verge"})[save.map]||"";}
+  if(record?.title)duel.e.title=record.title;if(record?.story)duel.storyBeat=record.story;
   const encounter = duel;
   encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
   encounter.trainerName=record?.trainerName;
-  encounter.enemyBonder = record?.sprite|| (kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo");
+  encounter.enemyBonder = record?.story&&!record.sprite ? null : record?.sprite|| (kind==="amari"?"amari":kind==="grunt"?"obelisk_grunt":kind==="trainer"?"sera":enemy==="uvee"?"erix":["wild","echo"].includes(kind)?null:"renzo");
 
   encounter.loading = true;
   app.dataset.loading = "Entering the arena…";
@@ -580,10 +787,11 @@ function startBattle(id, enemy, kind, record=null) {
     (deck?.getBoundingClientRect().top || height) + 12,
   );
   Promise.all([
-    appearanceReady.then(()=>Promise.all([warmDuel(id,encounter.p.techniques),warmDuel(enemy,encounter.e.techniques),...(record?.team||[]).slice(1).map(r=>warmDuel(r.id))])),
+    appearanceReady.then(()=>Promise.all([warmFighter(encounter.p),warmFighter(encounter.e),...(record?.team||[]).slice(1).map(r=>warmDuel(r.id))])),
     prepareArena(width < viewHeight),
   ]).then(() => {
     if (duel !== encounter) return;
+    readyMovies();
     encounter.loading = false;
     delete app.dataset.loading;
     lastHud = "";
@@ -596,12 +804,12 @@ function statusBar(f, name, side) {
     side +
     '" style="--element:' +
     monari[f.id].color +
-    '"><img class="fighter-portrait" src="' +
-    portrait(f.id) +
+    '"><img class="fighter-portrait" id="face-' + side + '" src="' +
+    portrait(stageSkin(f.id, f.stage)) +
     '" alt=""><div class="fighter-readout"><span class="owner">' +
     name +
     "</span><strong>" +
-    monari[f.id].name +
+    '<span id="name-' + side + '">' + (f.title || stageName(monari, f.id, f.stage)) + '</span>' +
     elementBadges(monari[f.id],true) +
     '</strong><div class="partner-levels">Lv. ' + f.level + ' · ' +
     (["wild", "echo"].includes(duel.kind) && side === "foe" ? 'Unbonded' : 'Bond ' + f.bondLevel + '/10') +
@@ -645,7 +853,8 @@ function renderBattleHUD() {
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
-    '<div class="relay-controls"' + (duel.bench.length ? '' : ' style="visibility:hidden"') + '><button class="battle-circle relay" data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
+    '<div class="relay-controls">' + (duel.p.topStage > 1 ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
+    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (duel.p.topStage > 1 ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
 
 }
 // The tell says what is coming and what beats it, so timing can be learned.
@@ -653,8 +862,17 @@ function tellAdvice(d) {
   const foe = monari[d.e.id], type = d.tell.startsWith("tech") ? moveType(foe, d.e.techniques[Number(d.tell.slice(4))]) : slotType(foe, d.tell);
   return MOVE_TYPES[type].label + ({ rush: " · Counter, guard or step", long: " · Guard or step", ground: " · Step away", mid: " · Guard or step", stand: " · Don’t run in", guard: "", heal: " · Attack now" })[type];
 }
+// Fetch a Soul Burst movie while the meter is still filling.
+function readyMovies() {
+  if (!moviesEnabled() || calm.matches) return;
+  for (const [f, bonder] of [[duel.p, duel.bonder], [duel.e, duel.enemyBonder]]) prepareBurst(f.id, bonder, stageSkin(f.id, f.stage));
+}
+// Bonuses a move or an ability has put on a fighter, short enough for the bar.
+const boostLabels = f => (f.boosts || []).map(b => b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
+// The sheets for the stages this fighter can step into, so a change never waits.
+const warmFighter = f => Promise.all([warmDuel(f.id, f.techniques), ...Array.from({ length: f.topStage - 1 }, (_, i) => warmStage(stageSkin(f.id, i + 2), f.techniques))]);
 function updateBattleHUD() {
-  if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";}
+  if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";readyMovies();}
   const d = duel,
     values = [
       d.p.hp,
@@ -667,6 +885,7 @@ function updateBattleHUD() {
       d.started,
       d.charging && d.charge >= 0.43,
       d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
+      d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", boostLabels(d.p).join(), boostLabels(d.e).join(),
       !!d.p.act, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
     ];
   const sig = values.join("|");
@@ -681,7 +900,7 @@ function updateBattleHUD() {
     document.getElementById("health-" + side).textContent =
       f.hp + " / " + f.max + " HP";
     const rhythm = document.getElementById("rhythm-" + side);
-    const conditions=conditionLabels(f);
+    const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
     rhythm.textContent = f.formTime > 0 ? "Astral Bloom · " + Math.ceil(f.formTime) + "s" : "Sync " + Math.round(f.rhythm) + "%" + (conditions.length ? "" : " · " + Math.floor(f.aura) + " Aura");
     if(conditions.length)rhythm.textContent+=" · "+conditions.join(" · ");
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
@@ -714,6 +933,20 @@ function updateBattleHUD() {
     el.disabled = busy || left > 0 || d.aura < t.cost || d.p.level < t.level;
     el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : left > 0 ? left.toFixed(1) + "s" : t.cost + " Aura";
   });
+  const up = screen.querySelector('[data-do="ascend"]');
+  if (up) {
+    const why = whyNotAscend(d.p), above = stepsAbove(d.p), next = Math.min(d.p.stage + 1, d.p.topStage), back = screen.querySelector('[data-do="revert"]');
+    const top = d.p.stage >= d.p.topStage, wait = Math.ceil(Math.max(d.p.stageLock, d.p.exhausted));
+    up.disabled = busy || (top ? d.p.stageLock > 0 : Boolean(why)); up.classList.toggle("ready", !top && !why && !busy); up.classList.toggle("holding", above > 0); up.classList.toggle("down", top);
+    up.querySelector("strong").textContent = top ? "Step back" : stageName(monari, d.p.id, next);
+    up.querySelector("small").textContent = d.p.exhausted > 0 ? "Tired " + wait + "s" : wait > 0 && d.p.stageLock > 0 ? wait + "s" : top ? (above ? "Holding" : "Stage " + d.p.stage) : d.p.rhythm < ASCENSION.minSync ? "Low Sync" : ASCENSION.cost + " Aura";
+    up.setAttribute("aria-label", top ? "Step back to a lower stage" : "Ascend to " + stageName(monari, d.p.id, next));
+    back.hidden = d.p.stage <= 1 || top; back.disabled = busy || d.p.stageLock > 0;
+  }
+  for (const [side, f] of [["you", d.p], ["foe", d.e]]) {
+    const face = portrait(stageSkin(f.id, f.stage)), image = document.getElementById("face-" + side);
+    if (image.getAttribute("src") !== face) { image.src = face; document.getElementById("name-" + side).textContent = f.title || stageName(monari, f.id, f.stage); }
+  }
   screen.querySelector('[data-do="relay"]').disabled = busy || !d.bench.length || d.swapLock > 0;
   const c = document.getElementById("callout");
   c.className = d.tell ? "warning" : "";
@@ -734,14 +967,14 @@ function updateBattleHUD() {
 function finishBattle(outcome){
   const finished=duel,{kind,p,e}=finished,won=outcome==="win";
   if(won)chime();
-  const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);persist();
+  const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
+  const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else{healTeam(save);}}persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
-  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+(r.learned?.length?"<br>New techniques: "+r.learned.map(escapeHTML).join(", "):"")).join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won?button("recover","Rest at field station"):""))+'</div>',act=>{
+  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":chapter?won?"Your team pulled through.":"Your team is rested and ready. Take another look at your moves, then try again.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
+  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+"").join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won&&!chapter?button("recover","Rest at field station"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
-    if(act==="recover"){recover();return;}
-    beginField();
+    growthMoments(rewards,()=>act==="recover"?recover():beginField());
   });
 }
 function pause() {
@@ -751,7 +984,6 @@ function pause() {
   modal(
     "pause",
     '<div class="sheet-head"><div><div class="kicker">Monarium · Soul Duel</div><h2>Paused</h2></div>' +
-      round("close", "Resume", "close") +
       '</div><div class="menu-stack">' +
       button("resume", "Resume", "gold", "play") +
       (duel?.kind==="practice"?button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
@@ -791,12 +1023,15 @@ function pause() {
       }
       closePanel();
     },
+    { closeLabel: "Resume" },
   );
 }
 function doAction(act) {
   unlockAudio();
   if (panel) {
-    onModal?.(act);
+    if (onNav && act === "nav-back") (onNav.back || onNav.close || exitMenus)();
+    else if (onNav && act === "nav-close") (onNav.close || exitMenus)();
+    else onModal?.(act);
     return;
   }
   if (act === "sound") {
@@ -805,14 +1040,22 @@ function doAction(act) {
     else if (mode === "title") title();
     return;
   }
+  if (act === "load-game" || act === "new-game") { slotScreen(act === "new-game"); return; }
   if (act === "start") {
     if (save) beginField();
     else beginAssignment();
     return;
   }
+  if ((act === "ascend" || act === "revert") && duel) {
+    // At the top there is only one way to go, so the same button steps back.
+    const down = act === "revert" || duel.p.stage >= duel.p.topStage;
+    if (down ? duel.revert() : duel.ascend()) lastHud = "";
+    else hint(duel.p.act ? "Finish the current action first" : down ? "Ready in " + Math.ceil(duel.p.stageLock) + "s" : whyNotAscend(duel.p));
+    return;
+  }
   if (act === "relay" && duel) {
     if (duel.relay()) {
-      warmDuel(duel.p.id,duel.p.techniques);
+      warmFighter(duel.p);
       lastHud = "";
       renderBattleHUD();
     } else hint("Finish the current action before relaying");
@@ -820,6 +1063,7 @@ function doAction(act) {
   }
   if (act === "practice") pick("practice");
   else if (act === "erix-test") pick("erix-test");
+  else if (act === "scenes") scenes();
   else if (act === "guide") guide();
   else if (act === "codex") codex();
   else if (act === "pause") pause();
@@ -833,7 +1077,7 @@ document.addEventListener("click", (e) => {
   if (el) doAction(el.dataset.do);
 });
 screen.addEventListener("pointerdown", (e) => {
-  if (panel || e.button !== 0) return;
+  if (movie || panel || e.button !== 0) return;
   const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   if (!el) return;
   e.preventDefault();
@@ -897,6 +1141,13 @@ window.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches("input,textarea"))
     return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (talk || card) { e.preventDefault(); if (!e.repeat) { if (talk) talk.key(k); else card(); } return; }
+  if (movie) {
+    if (e.repeat || (e.target.closest?.(".movie-controls button") && (k === "Enter" || k === " "))) return;
+    e.preventDefault(); unlockAudio();
+    if (k === "Escape") movie.finish(); else if (k === "m") movie.toggleVoice?.(); else if (k === "1" || k === "2") movie.answer?.(Number(k) - 1); else if (["Enter", " ", "e", "a", "j"].includes(k)) movie.tap();
+    return;
+  }
   if (k === "Escape") {
     if (e.repeat) return;
     if (panel) {
@@ -904,7 +1155,7 @@ window.addEventListener("keydown", (e) => {
         if(panel==="encounter"&&field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}
         closePanel();
         if(mode==="field")renderFieldHUD();
-      }
+      } else if (onNav) (onNav.close || exitMenus)();
     } else if (mode !== "title") pause();
     return;
   }
@@ -940,6 +1191,8 @@ window.addEventListener("keydown", (e) => {
       i: "step",
       " ": "strike",
     }[k];
+    if (k === "o") { e.preventDefault(); duel.ascend(); return; }
+    if (k === "p") { e.preventDefault(); duel.revert(); return; }
     if (!move) return;
     e.preventDefault();
     unlockAudio();
@@ -960,13 +1213,13 @@ window.addEventListener("keyup", (e) => {
 });
 window.addEventListener("blur", () => {
   cancelInput();
-  if (mode === "battle" && !panel && !duel?.over) pause();
+  if (mode === "battle" && !panel && !movie && !duel?.over) pause();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     persist();
     cancelInput();
-    if (mode === "battle" && !panel && !duel?.over) pause();
+    if (mode === "battle" && !panel && !movie && !duel?.over) pause();
   }
 });
 window.addEventListener("pagehide", persist);
@@ -978,7 +1231,7 @@ function resize() {
   width = app.clientWidth;
   height = app.clientHeight;
   // Match a phone's native pixel density, with a budget for large tablets.
-  const dpr = Math.min(
+  const dpr = softness * Math.min(
     window.devicePixelRatio || 1,
     3,
     2880 / Math.max(width, height),
@@ -991,14 +1244,42 @@ function resize() {
   ctx.imageSmoothingQuality = "high";
 }
 new ResizeObserver(resize).observe(app);
+// Turning an iPhone can leave the page pushed up by the height of the notch, and
+// it settles over the next moment. Put it back until it stays there. While a name
+// is being typed the page belongs to the keyboard.
+const typing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
+function settle() {
+  if (typing()) return;
+  if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+  for (const el of [document.documentElement, document.body]) if (el.scrollTop) el.scrollTop = 0;
+  if (width !== app.clientWidth || height !== app.clientHeight) resize();
+}
+const settleSoon = () => { settle(); for (const wait of [60, 200, 450, 900, 1600]) setTimeout(settle, wait); };
+for (const name of ["orientationchange", "resize", "pageshow", "focusout"]) window.addEventListener(name, settleSoon);
+window.addEventListener("scroll", settle, { passive: true });
+window.visualViewport?.addEventListener("resize", settleSoon);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) settleSoon(); });
+// A slower phone gets a slightly softer map before it gets a jerky one.
+let fieldFrames = 0, softness = 1, pace = 16, paceAt = 0;
+function keepPace(t) {
+  if (paceAt && t - paceAt < 250) pace += (t - paceAt - pace) * .04;
+  paceAt = t;
+  if (fieldFrames > 150 && pace > 25 && softness > .5) { softness -= .17; pace = 16; fieldFrames = 0; resize(); }
+}
 function tick(t) {
+  // Asked for first, so one bad frame can never stop the game.
+  requestAnimationFrame(tick);
   const elapsed = document.hidden
     ? 0
     : Math.max(0, Math.min(0.25, (t - last) / 1000));
   const steps = Math.max(1, Math.ceil(elapsed * 60));
   const dt = elapsed / steps;
   last = t;
-  if (mode === "field" && field) {
+  if (mode === "field" || mode === "battle") playedSince += elapsed;
+  if (movie) {
+    movie.update(elapsed);
+    if (movie) movie.draw(ctx, width, height);
+  } else if (mode === "field" && field) {
     if (!panel) {
       const dx = stick.id !== null ? stick.x : Number(keys.has("right")) - Number(keys.has("left"));
       const dy = stick.id !== null ? stick.y : Number(keys.has("down")) - Number(keys.has("up"));
@@ -1015,23 +1296,18 @@ function tick(t) {
         );
       const near = field.near;
       const where = screen.querySelector(".location strong");
-      const area = region(save.map).name + (Object.hasOwn(REGIONS,near)?" → "+region(near).name:near==="amari"?" · Amari":near==="erix"?" · Erix":Object.hasOwn(BONDERS,near)?" · "+BONDERS[near].name:"");
+      const area = Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)
-        btn.textContent = (["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
+        btn.textContent = near==="story"?(storyOf(save).step===DOING?"Touch":"Talk"):(["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
     }
-    field.draw(ctx, width, height);
+    if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); keepPace(t); }
   } else if (mode === "battle" && duel) {
-    for (let i = 0; i < steps && !panel; i++) duel.update(dt);
-    const cap =
-      screen.querySelector(".battle-deck")?.getBoundingClientRect().top ||
-      height;
-    const groundCap = screen.querySelector(".dock-center .energy")?.getBoundingClientRect().top || cap;
-    duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
+    for (let i = 0; i < steps && !panel && !movie; i++) duel.update(dt);
+    drawBattle();
     updateBattleHUD();
   }
-  requestAnimationFrame(tick);
 }
 resize();
 title();

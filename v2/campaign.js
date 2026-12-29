@@ -1,14 +1,20 @@
+import {abilitiesOf,abilityUnlocked,activeAbility,unlockText} from './abilities.js';
+import {anchorStage,openStage} from './stages.js';
 import {BONDERS,bonderEncounter,recordBonderWin} from './bonders.js';
 import {ids,monari,starterIds} from './data.js';
 import {partnerRecord,levelHealth,migratePartners,awardExperience} from './progression.js';
 import {REGIONS,region,regionId} from './regions.js';
-import {normalizeLoadout,moveLibrary} from './loadouts.js';
+import {arrival,walkable} from './maps/build.js';
+import {createStory,migrateStory} from './story/engine.js';
+import {normalizeLoadout,moveLibrary,opponentLoadout} from './loadouts.js';
+// Which version of the learnsets a save was made with.
+export const LESSONS=2;
 export const PARTY_LIMIT=4;
 export const SAVE_KEY='monarium:first-rift:2';
 const valid=id=>ids.includes(id);
 const count=n=>Number.isFinite(Number(n))?Math.max(0,Math.min(9999,Math.floor(Number(n)))):0;
 const list=value=>Array.isArray(value)?[...new Set(value.filter(valid))]:[];
-export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:2,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},renzoDone:false,rescued:false,...REGIONS.town.spawn};}
+export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},known:{},abilities:{},anchors:{},lessons:LESSONS,renzoDone:false,rescued:false,story:createStory(),...REGIONS.town.spawn};}
 export function migrateCampaign(source){
  if(!source||source.version!==2||typeof source!=='object')return null;
  const next=createCampaign(),starter=valid(source.starter)?source.starter:null;
@@ -17,17 +23,27 @@ export function migrateCampaign(source){
  const map=source.campaignRevision===1?regionId(source.map):'town';
  const renzoDone=source.campaignRevision===1?Boolean(source.renzoDone):source.stage>=3;
  const partners=migratePartners(collection,starter,source.partners);
+ const known=knownMoves(collection,partners,source);
  const health=Object.fromEntries(collection.map(id=>{const max=levelHealth(monari[id].stats.hp,partners[id].level),hp=source.health?.[id];return[id,Number.isFinite(hp)?Math.max(0,Math.min(max,Math.floor(hp))):max]}));
- return {...next,starter,collection,team,partners,loadouts:Object.fromEntries(collection.map(id=>[id,normalizeLoadout(id,source.loadouts?.[id],partners[id].level)])),health,map,renzoDone,stage:starter?(renzoDone?2:1):0,active:team.includes(source.active)?source.active:team[0]||null,seen:[...new Set([...list(source.seen),...collection])],researched:list(source.researched),wins:count(source.wins),erixWins:count(source.erixWins),amariWins:count(source.amariWins),trainerWins:count(source.trainerWins),bonderWins:Object.fromEntries(Object.keys(BONDERS).filter(id=>!['amari','erix'].includes(id)&&(Object.hasOwn(source.bonderWins||{},id)||(id==='sera'&&count(source.trainerWins)>0))).map(id=>[id,count(source.bonderWins?.[id]??(id==='sera'?source.trainerWins:0))])),rescued:Boolean(source.rescued),x:Number.isFinite(source.x)&&source.campaignRevision===1?source.x:region(map).spawn.x,y:Number.isFinite(source.y)&&source.campaignRevision===1?source.y:region(map).spawn.y};
+ return {...next,starter,collection,team,partners,known,loadouts:Object.fromEntries(collection.map(id=>[id,normalizeLoadout(id,source.loadouts?.[id],partners[id].level,known[id])])),abilities:pickAbilities(collection,partners,source.abilities),anchors:Object.fromEntries(collection.map(id=>[id,anchorStage(id,partners[id].level,source.anchors?.[id])])),lessons:LESSONS,health,map,renzoDone,stage:starter?(renzoDone?2:1):0,active:team.includes(source.active)?source.active:team[0]||null,seen:[...new Set([...list(source.seen),...collection])],researched:list(source.researched),wins:count(source.wins),erixWins:count(source.erixWins),amariWins:count(source.amariWins),trainerWins:count(source.trainerWins),bonderWins:Object.fromEntries(Object.keys(BONDERS).filter(id=>!['amari','erix'].includes(id)&&(Object.hasOwn(source.bonderWins||{},id)||(id==='sera'&&count(source.trainerWins)>0))).map(id=>[id,count(source.bonderWins?.[id]??(id==='sera'?source.trainerWins:0))])),rescued:Boolean(source.rescued),story:migrateStory(source.story),...(source.worldRevision===3&&walkable(map,source.x,source.y)?{x:source.x,y:source.y}:region(map).spawn)};
 }
+// Moves got new levels when the learnsets were spread out to level 50. Whatever a
+// partner had already learned by then, it still knows.
+function knownMoves(collection,partners,source){return Object.fromEntries(collection.map(id=>{const library=moveLibrary(id),valid=list=>[...new Set(Array.isArray(list)?list:[])].filter(key=>library.some(t=>t.id===key&&t.available));
+ return[id,source.lessons===LESSONS?valid(source.known?.[id]):library.filter(t=>t.available&&t.firstLevel&&t.firstLevel<=partners[id].level&&t.level>partners[id].level).map(t=>t.id)];}));}
+const pickAbilities=(collection,partners,chosen)=>Object.fromEntries(collection.map(id=>[id,activeAbility(monari,id,partners[id],chosen?.[id]).id]));
+export function chooseAbility(save,id,key){const ability=save.collection.includes(id)&&abilitiesOf(monari,id).find(a=>a.id===key);if(!ability)return 'Unknown ability.';if(!abilityUnlocked(ability,save.partners[id]))return ability.name+': '+unlockText(ability)+'.';(save.abilities||={})[id]=key;return '';}
+export function reanchor(save,id,stage){if(!save.collection.includes(id)||anchorStage(id,save.partners[id].level,stage)!==stage)return 'This stage is not open yet.';(save.anchors||={})[id]=stage;return '';}
 export function maximumHP(save,id){return levelHealth(monari[id].stats.hp,save.partners[id].level);}
 export function healTeam(save){for(const id of save.collection)save.health[id]=maximumHP(save,id);}
 export function submitResearch(save){const newSpecies=save.seen.filter(id=>!save.researched.includes(id));save.researched.push(...newSpecies);return newSpecies.length;}
-export function selectStarter(save,id){if(save.starter||!starterIds.includes(id))return false;save.starter=save.active=id;save.team=[id];save.collection=[id];save.partners[id]=partnerRecord(id,{}, {level:5,bondLevel:3});save.loadouts[id]=normalizeLoadout(id,null,5);save.seen=[id];save.stage=1;healTeam(save);return true;}
-export function joinPartner(save,id,level){if(!valid(id)||save.collection.includes(id))return false;save.collection.push(id);save.loadouts[id]=normalizeLoadout(id,null,level);save.partners[id]=partnerRecord(id,{}, {level,bondLevel:1});if(save.team.length<PARTY_LIMIT)save.team.push(id);save.health[id]=maximumHP(save,id);if(!save.seen.includes(id))save.seen.push(id);return true;}
+const settle=(save,id)=>{(save.known||={})[id]=[];(save.abilities||={})[id]=monari[id].ability.id;(save.anchors||={})[id]=1;};
+export function selectStarter(save,id){if(save.starter||!starterIds.includes(id))return false;save.starter=save.active=id;save.team=[id];save.collection=[id];save.partners[id]=partnerRecord(id,{}, {level:5,bondLevel:3});save.loadouts[id]=normalizeLoadout(id,null,5);settle(save,id);save.seen=[id];save.stage=1;healTeam(save);return true;}
+export function joinPartner(save,id,level){if(!valid(id)||save.collection.includes(id))return false;save.collection.push(id);settle(save,id);save.loadouts[id]=normalizeLoadout(id,opponentLoadout(id,level),level);save.partners[id]=partnerRecord(id,{}, {level,bondLevel:1});if(save.team.length<PARTY_LIMIT)save.team.push(id);save.health[id]=maximumHP(save,id);if(!save.seen.includes(id))save.seen.push(id);return true;}
 export function toggleParty(save,id){if(!save.collection.includes(id))return 'Unknown partner';if(save.team.includes(id)){if(save.team.length===1)return 'Keep at least one field partner';save.team=save.team.filter(other=>other!==id);if(save.active===id)save.active=save.team[0];return '';}if(save.team.length>=PARTY_LIMIT)return 'Four field partners maximum. Move one to reserve first.';save.team.push(id);return '';}
-export function changeRegion(save,map){if(!Object.hasOwn(REGIONS,map)||(!save.renzoDone&&map!=='town'))return false;save.map=map;Object.assign(save,region(map).spawn);return true;}
+export function changeRegion(save,map){if(!Object.hasOwn(REGIONS,map)||(!save.renzoDone&&map!=='town'))return false;const from=regionId(save.map);save.map=map;Object.assign(save,arrival(map,from));return true;}
 export function encounterOptions(save,kind,record){
+ if(record?.story)return record;
  if(kind==='amari'||kind==='erix')return bonderEncounter(save,kind);
  if(record?.trainerId&&Object.hasOwn(BONDERS,record.trainerId))return bonderEncounter(save,record.trainerId);
  if(kind==='renzo')return {id:save.starter==='flarepaw'?'droplet':save.starter==='droplet'?'sproutodon':'flarepaw',level:Math.max(5,Math.min(12,save.partners[save.active].level)),bondLevel:2};
@@ -42,13 +58,13 @@ export function applyBattleResult(save,duel,outcome){
  for(const fighter of [duel.p,...duel.bench]){
   if(!save.partners[fighter.id])continue;
   const prior=save.partners[fighter.id],oldMax=maximumHP(save,fighter.id);
-  const reward=awardExperience(prior,{won,enemyLevel:duel.e.level,contribution:fighter.contribution,kind:duel.kind,opponents:duel.enemyTeamSize||1});
+  const reward=awardExperience(prior,{won,enemyLevel:Math.round(duel.e.level),contribution:fighter.contribution,kind:duel.kind,opponents:duel.enemyTeamSize||1,boost:duel.encounterRecord?.story?3:1});
   save.partners[fighter.id]=reward.record;
   save.health[fighter.id]=fighter.hp<=0?0:Math.min(maximumHP(save,fighter.id),fighter.hp+maximumHP(save,fighter.id)-oldMax);
-  if(reward.xp||reward.bondXP)rewards.push({id:fighter.id,...reward,leveled:reward.record.level>prior.level,learned:moveLibrary(fighter.id).filter(t=>t.available&&t.level>prior.level&&t.level<=reward.record.level).map(t=>t.name)});
+  if(reward.xp||reward.bondXP)rewards.push({id:fighter.id,...reward,leveled:reward.record.level>prior.level,learned:moveLibrary(fighter.id).filter(t=>t.available&&t.level>prior.level&&t.level<=reward.record.level).map(t=>t.name),lessons:moveLibrary(fighter.id).filter(t=>t.available&&t.level>prior.level&&t.level<=reward.record.level&&!save.known?.[fighter.id]?.includes(t.id)).map(t=>t.id),stage:openStage(fighter.id,reward.record.level)>openStage(fighter.id,prior.level)?openStage(fighter.id,reward.record.level):0,ability:abilitiesOf(monari,fighter.id).find(a=>abilityUnlocked(a,reward.record)&&!abilityUnlocked(a,prior))?.id||''});
  }
  if(!save.seen.includes(duel.e.id))save.seen.push(duel.e.id);
- if(won){save.wins++;if(duel.kind==='renzo'){save.renzoDone=true;save.stage=2;healTeam(save);}if(duel.encounterRecord?.trainerId)recordBonderWin(save,duel.encounterRecord.trainerId);else if(duel.kind==='amari'||duel.kind==='erix')recordBonderWin(save,duel.kind);else if(duel.kind==='trainer')recordBonderWin(save,'sera');if(duel.kind==='grunt')save.rescued=true;}
+ if(won){save.wins++;if(duel.kind==='renzo'){save.renzoDone=true;save.stage=2;healTeam(save);}if(duel.encounterRecord?.trainerId)recordBonderWin(save,duel.encounterRecord.trainerId);else if(duel.kind==='amari'||duel.kind==='erix')recordBonderWin(save,duel.kind);else if(duel.kind==='trainer')recordBonderWin(save,'sera');if(duel.kind==='grunt')save.rescued=true;if(duel.encounterRecord?.story&&!duel.encounterRecord.noRest)healTeam(save);}
  return rewards;
 }
 export function fieldObjective(save){

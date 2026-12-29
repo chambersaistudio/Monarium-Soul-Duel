@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from cut import KEYS, figures, place
+from cut import KEYS, figures, ink, missing_line, place
 
 SHEETS = {"one": "a1 a2 a3 a4 a5 a6 a7 b1", "two": "b2 b6 c6 c7 c8"}
 for sheet, codes in SHEETS.items():
@@ -18,6 +18,7 @@ for sheet, codes in SHEETS.items():
     paths = [KEYS / "sproutodon" / f"pose-{c[0]}" / f"0{c[1]}.webp" for c in codes.split()]
     mass = lambda a: np.sqrt((a[..., 3] > 127).sum())
     scale = np.median([mass(np.asarray(Image.open(p).convert("RGBA"))) / mass(c) for p, c in zip(paths, cels)])
+    line = missing_line("sproutodon", cels, scale)[0]
     for path, cel in zip(paths, cels):
-        place(cel, scale)[0].save(path, "WEBP", quality=92, alpha_quality=100, method=4)
+        place(ink(cel, line), scale)[0].save(path, "WEBP", quality=92, alpha_quality=100, method=4)
     print(sheet, round(float(scale), 3))

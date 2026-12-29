@@ -1,0 +1,130 @@
+"""Cut the clean character and Monari drawings into the pictures the game shows.
+
+    python3 tools/hd-art/portraits/cut.py people <folder> [name ...]
+    python3 tools/hd-art/portraits/cut.py monari <folder> [id ...]
+    python3 tools/hd-art/portraits/cut.py poses  <masters>          every other Monari
+
+A master is one wide transparent picture with the whole body on the left and a
+large portrait on the right. Made with GPT Image 2.6 Sunburst from the creator's
+own sheets, always drawn alone. Never crop a portrait out of a sheet: ask for a
+clean drawing of it instead.
+
+people -> v2/assets/hd/bonders/<name>/portrait.webp and down/00.webp
+monari -> tools/hd-art/battle-poses/keys/<id>/portrait.webp and art.webp
+poses  -> art.webp (and a portrait where there is none) from the ready pose
+"""
+import sys
+from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/hd-art/battle-poses"))
+from cut import KEYS, WISPY, figures, ink  # noqa: E402
+
+PEOPLE = ROOT / "v2/assets/hd/bonders"
+# Height on the map, out of a 480 frame. A grown man is about 450.
+TALL = dict(marina=418, cade=436, zyren=432, taren=430, vaela=432, lucian=442, marcel=440, moon=414, amir=404, amari=382, erix=404, renzo=386,
+            barrage=458, vaelor=456, blackhawk=436, dwayne=446, damon=446, kai=374, caleb=368, windbro=366, nibbleguy=404, flameboy=364,
+            purple=430, ninja=390, runes=388)
+SHARP = 1.5  # file pixels per unit of the frame
+
+
+def tidy(image):
+    a = np.array(image)
+    a[a[..., 3] < 24] = 0
+    solid = a[..., 3] > 60
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(solid.astype(np.uint8), np.ones((3, 3), np.uint8)), connectivity=8)
+    speck = stats[:, cv2.CC_STAT_AREA] < 60  # what the drawing left behind
+    speck[0] = False
+    a[speck[labels]] = 0
+    ys, xs = np.where(a[..., 3] > 60)
+    return a[max(0, ys.min() - 2):ys.max() + 3, max(0, xs.min() - 2):xs.max() + 3]
+
+
+def halves(path):
+    image = Image.open(path).convert("RGBA")
+    used = (np.array(image)[..., 3] > 40).sum(0) > 2
+    xs = np.where(used)[0]
+    gaps, start = [], None
+    for x in range(xs[0], xs[-1] + 1):
+        if not used[x]:
+            start = x if start is None else start
+        elif start is not None:
+            gaps.append((x - start, (x + start) // 2)); start = None
+    if not gaps:
+        return tidy(image), None
+    middle = max(gaps)[1]
+    return tidy(image.crop((0, 0, middle, image.height))), tidy(image.crop((middle, 0, image.width, image.height)))
+
+
+def fit(cel, width, height, box, floor):
+    """Largest size inside box, standing on floor (or centred when floor is None)."""
+    k = min(box[0] / cel.shape[1], box[1] / cel.shape[0])
+    rgba = cel.astype(np.float32); rgba[..., :3] *= rgba[..., 3:] / 255
+    small = cv2.resize(rgba, (max(1, round(cel.shape[1] * k)), max(1, round(cel.shape[0] * k))), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC).clip(0, 255)
+    small[..., :3] = np.where(small[..., 3:] > 0, small[..., :3] / np.maximum(small[..., 3:], 1) * 255, 0).clip(0, 255)
+    out = Image.new("RGBA", (width, height))
+    out.paste(Image.fromarray(small.round().astype(np.uint8), "RGBA"), ((width - small.shape[1]) // 2, floor - small.shape[0] if floor else (height - small.shape[0]) // 2))
+    return out
+
+
+def save(image, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path, "WEBP", quality=92, alpha_quality=100, method=4)
+
+
+def people(folder, names):
+    for path in sorted(folder.glob("*.png")):
+        name = path.stem
+        if names and name not in names:
+            continue
+        body, bust = halves(path)
+        if bust is None:
+            body, bust = None, body
+        save(fit(bust, 768, 768, (756, 752), 768), PEOPLE / name / "portrait.webp")
+        # Amari and the player have their own walk cycles.
+        if body is not None and name not in ("amari", "player"):
+            w, h = round(320 * SHARP), round(480 * SHARP)
+            save(fit(body, w, h, (w - 6, TALL[name] * SHARP), round(456 * SHARP)), PEOPLE / name / "down/00.webp")
+        print(name)
+
+
+def monari(folder, names):
+    for path in sorted(folder.glob("*.png")):
+        name = path.stem
+        if names and name not in names:
+            continue
+        body, bust = halves(path)
+        if name in ("wispiki", "vexmaki", "malakuro", "aegarthund"):  # one big drawing each: the head is cut from it
+            x, y, side = HEADS[name]
+            whole = Image.open(path).convert("RGBA")
+            body, bust = tidy(whole), np.array(whole.crop((x, y, x + side, y + side)))
+            bust[bust[..., 3] < 24] = 0
+            save(Image.fromarray(bust, "RGBA").resize((512, 512), Image.LANCZOS), KEYS / name / "portrait.webp")
+        else:
+            save(fit(bust, 512, 512, (500, 500), None), KEYS / name / "portrait.webp")
+        save(fit(body, 768, 768, (752, 752), None), KEYS / name / "art.webp")
+        print(name)
+
+
+HEADS = dict(wispiki=(430, 40, 1260), vexmaki=(500, 20, 1180), malakuro=(640, 0, 1060), aegarthund=(980, 130, 1040))
+
+
+def poses(masters):
+    for path in sorted((masters / "b").glob("*.png")):
+        name = path.stem
+        if (KEYS / name / "art.webp").exists():
+            continue
+        cel = list(figures(Image.open(path).convert("RGBA"), name in WISPY))[0]
+        cel = ink(cel, 2.0)
+        save(fit(cel, 768, 768, (720, 720), None), KEYS / name / "art.webp")
+        if name in ("mirox", "galefang", "noxvane"):
+            save(fit(cel, 512, 512, (500, 500), None), KEYS / name / "portrait.webp")
+        print(name, "from its ready pose", cel.shape)
+
+
+if __name__ == "__main__":
+    kind, folder, *names = sys.argv[1:]
+    dict(people=people, monari=monari, poses=lambda f, _: poses(f))[kind](Path(folder), names)

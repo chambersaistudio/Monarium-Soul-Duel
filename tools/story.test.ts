@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import test from "node:test";
+// @ts-ignore
+import { BEATS, CHAPTERS } from "../v2/story/chapters.js";
+// @ts-ignore
+import { CAST, PILLARS } from "../v2/story/cast.js";
+// @ts-ignore
+import * as engine from "../v2/story/engine.js";
+// @ts-ignore
+import { mapOf, route, walkable } from "../v2/maps/build.js";
+// @ts-ignore
+import { createCampaign, migrateCampaign, selectStarter } from "../v2/campaign.js";
+// @ts-ignore
+import { REGIONS } from "../v2/regions.js";
+// @ts-ignore
+import { monari } from "../v2/data.js";
+const walk = (lines: any[], visit: (l: any) => void) => { for (const l of lines || []) { visit(l); if (l[0] === "ask") for (const [, more] of l[1]) walk(more, visit); if (l[0] === "if") walk(l[2], visit); } };
+const every = (visit: (l: any, b: any) => void) => BEATS.forEach((b: any) => [b.say, b.won, b.done, ...(b.seek?.each || [])].forEach((x: any) => walk(x, l => visit(l, b))));
+const start = () => { const s = createCampaign(); selectStarter(s, "sproutodon"); return s; };
+
+test("every line has a speaker with art, and every choice that is looked up later was offered earlier", () => {
+  const offered = new Set<string>(); every((l, b) => { if (["fx", "ask", "name", "seal", "end", "if", ""].includes(l[0])) { if (l[0] === "ask") l[1].forEach((a: any) => { assert.ok(a[0] && a[1].length); if (a[2]) offered.add(a[2]); }); if (l[0] === "if") assert.ok(offered.has(l[1]), `${b.id}: ${l[1]}`); return; } const c = CAST[l[0]]; assert.ok(c, `${b.id}: ${l[0]}`); assert.ok(typeof l[1] === "string" && l[1].length < 230, l[1]); });
+  for (const c of Object.values(CAST) as any[]) if (c.sprite) for (const f of ["portrait.webp", "down/00.webp"]) assert.ok(existsSync(`v2/assets/hd/bonders/${c.sprite}/${f}`), c.sprite + "/" + f);
+  assert.deepEqual(CHAPTERS.map((c: any) => c.n), [1, 2, 3, 4, 5, 6, 7, 8]); assert.equal(new Set(BEATS.map((b: any) => b.id)).size, BEATS.length);
+});
+test("every place the story sends you can be walked to, and you can touch what is there", () => {
+  for (const b of BEATS) { const map = mapOf(b.map), go = ([x, y]: number[], within: number, what: string) => { const end = route(b.map, map.spawn, { x, y }).at(-1); assert.ok(Math.hypot(end.x - x, end.y - y) < within, `${b.id} ${what} at ${x},${y}: closest ${Math.round(end.x)},${Math.round(end.y)}`); };
+    go(b.at, b.auto ? Math.max(28, b.auto - 6) : 26, "spot"); for (const p of (b.seek || b.echo)?.spots || []) go(p, 28, "find"); for (const p of b.chase?.path || []) go(p, 50, "runner"); for (const [who, x, y] of b.cast || []) assert.ok(x > 0 && y > 0 && x < map.width && y < map.height, who); }
+  for (const b of BEATS) if (b.map !== "verge") for (const from of Object.keys(REGIONS)) if (from !== b.map && from !== "verge") assert.ok(engine.wayTo(from, b.map), `${from} to ${b.map}`);
+});
+test("the whole story plays through in order, and opponents keep pace with the player", () => {
+  const s = start(); engine.storyOf(s).light = "Wick"; const seen: string[] = [];
+  for (let n = 0; n < 60 && engine.beatOf(s); n++) { const b = engine.beatOf(s); seen.push(b.id); s.map = b.map; assert.ok(engine.goalOf(s) && !engine.goalOf(s).includes("{")); const spot = engine.spotOf(s); assert.ok(spot, b.id);
+    for (const lead of [5, 14, 30, 60]) { s.partners[s.active].level = lead; const f = engine.storyFight(s); if (!f?.record) continue; assert.ok(f.record.team.length <= 4); for (const r of f.record.team) { assert.ok(monari[r.id], r.id); assert.ok(r.level >= 3 && r.level <= 60); } }
+    for (const l of b.won || []) if (l[0] === "seal") engine.earnSeal(s, l[1]); if (b.id === "spar") s.renzoDone = true; if (b.id === "cages") s.rescued = true; engine.next(s); }
+  assert.equal(seen.length, BEATS.length); assert.ok(s.story.done); assert.equal(s.story.seals.length, 5); assert.equal(engine.goalOf(s), null); s.map = "forest"; assert.ok(engine.castOf(s).some((c: any) => c.id === "taren"));
+});
+test("the place in the story survives a save, and an older save starts it without repeating finished duels", () => {
+  const s = start(); s.story.at = 6; s.story.step = 1; s.story.got = [2]; s.story.light = "Nova"; s.story.flags.letSleep = true; s.story.seals = ["terrain"]; assert.deepEqual(migrateCampaign(JSON.parse(JSON.stringify(s))).story, s.story);
+  const old: any = start(); delete old.story; old.renzoDone = true; const next = migrateCampaign(JSON.parse(JSON.stringify(old))); assert.equal(engine.beatOf(next).id, "hello"); engine.next(next); assert.equal(engine.beatOf(next).id, "gate"); assert.equal(engine.cleanName("<b>Zed</b> the 3rd!!"), "bZedb the 3r");
+});
+test("following the trail across maps always leads to the current step", () => { const s = start(); s.story.at = BEATS.findIndex((b: any) => b.map === "ridge"); s.map = "town"; const steps = []; for (let i = 0; i < 6 && s.map !== "ridge"; i++) { s.map = engine.wayTo(s.map, "ridge"); steps.push(s.map); } assert.deepEqual(steps, ["forest", "meadow", "ridge"]); });

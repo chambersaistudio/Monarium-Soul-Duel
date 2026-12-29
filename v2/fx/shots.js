@@ -4,11 +4,12 @@
 // personal is the body that throws it (choreo-tracks.js), not the effect.
 // Drawn at the collision-owned position; 1 unit is the blast's own radius and
 // +x is the way it flies.
+import { fromLines } from "../new-lines.js";
 import { TAU, mix, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 // A native move wears its species' flavour of the element; a learned move uses
 // the element's common look.
-const STYLE = { sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava" };
+const STYLE = { sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava", ...fromLines(line => line.look.style) };
 const ELEMENT = { fire: "lava", water: "water", flora: "leaf", wind: "wind", thunder: "thunder", stone: "stone", steel: "steel", light: "light", dark: "shadow", aether: "aether", ice: "ice", neutral: "aura" };
 export const hasShotArt = id => Object.hasOwn(STYLE, id);
 
@@ -30,7 +31,25 @@ function zigzag(c, x0, y0, x1, y1, seed, width, color, sway = .28) {
 }
 function trail(c, p, time, count, draw) { for (let i = count; i >= 1; i--) { c.save(); c.globalAlpha *= 1 - i / (count + 1.5); c.translate(-i * .62, Math.sin(time * 13 + i * 1.7) * .22); draw(i); c.restore(); } }
 
+// Ghost fire is always the same hot pink, and every flame has a face.
+function wisp(c, x, y, r, time, grin = true) {
+  const sway = Math.sin(time * 15 + x) * .16;
+  c.save(); c.translate(x, y); c.lineJoin = "round";
+  for (const [k, color] of [[1.18, "#3a0a2c"], [1, "#ff2e84"], [.62, "#ff8fc0"]]) {
+    c.beginPath(); c.moveTo(r * .95 * k, 0); c.bezierCurveTo(r * .9 * k, -r * .95 * k, -r * .5 * k, -r * k, -r * 1.1 * k, -r * (.45 + sway) * k); c.quadraticCurveTo(-r * 1.7 * k, -r * (.2 - sway) * k, -r * 2.2 * k, r * sway * 2 * k);
+    c.quadraticCurveTo(-r * 1.4 * k, r * .15 * k, -r * 1.25 * k, r * .5 * k); c.bezierCurveTo(-r * .5 * k, r * k, r * .9 * k, r * .95 * k, r * .95 * k, 0); c.fillStyle = color; c.fill();
+  }
+  if (grin) { c.fillStyle = "#fff"; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(r * (.05 + s * .12), -r * .42); c.lineTo(r * (.18 + s * .34), -r * .22); c.quadraticCurveTo(r * (.12 + s * .30), r * .10, r * (.10 + s * .14), -r * .06); c.closePath(); c.fill(); }
+    c.beginPath(); c.arc(r * .16, r * .12, r * .34, .15, Math.PI - .15); c.closePath(); c.fill(); }
+  c.restore();
+}
 const DRAW = {
+  wisp(c, p, m, time) {
+    softDisc(c, 0, 0, 2, "#ff2e84", .5);
+    if (m === "wave") { crest(c, .30, 1.7, .60, "#3a0a2c"); crest(c, .42, 1.5, .44, "#ff2e84"); for (let i = 0; i < 3; i++) wisp(c, .55 - Math.abs(i - 1) * .35, (i - 1) * .95, .46, time + i); return; }
+    for (let i = 3; i >= 1; i--) { c.save(); c.globalAlpha *= .8 - i * .18; wisp(c, -i * .75, Math.sin(time * 13 + i * 1.6) * .28, .5 - i * .10, time + i, false); c.restore(); }
+    wisp(c, 0, 0, m === "twins" ? .92 : 1.12, time);
+  },
   thunder(c, p, m, time) {
     const beat = Math.floor(time * 24);
     softDisc(c, 0, 0, 2.1, p.mid, .55);
@@ -205,6 +224,6 @@ export function drawShot(c, id, action, p, time, tools, flown = 9) {
 }
 // Where a blast visibly leaves the body, as a share of the arena's body unit.
 // The path eases onto the collision line, so what you see is what can hit.
-export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33, droplet: .345, miko: .28, umbrelette: .30 };
+export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33, droplet: .345, miko: .28, umbrelette: .30, ...fromLines(line => line.look.muzzle) };
 // How far past the body the blast first shows, for a fist held at full stretch.
 export const REACH = { droplet: .055 };

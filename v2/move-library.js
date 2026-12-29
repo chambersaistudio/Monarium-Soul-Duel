@@ -1,3 +1,4 @@
+import {NEW_LINES,fromLines} from './new-lines.js';
 import {compatible} from '../src/data/codex/sharedBattleCatalog.ts';
 import {applyArchetypes,learnableFor} from './archetypes.js';
 export const MOVE_ELEMENTS=['Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Aether','Ice','Neutral'];
@@ -29,10 +30,24 @@ const choreography=[
  'Aim at the target’s ground position during startup; a visible field resolves only in that region.',
  'Brace within an elemental ward. Self guard, with ordinary Aura drain and no invulnerability.',
 ];
+const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Aether:'starlight',Ice:'frost',Neutral:'pure Aura'};
+// The same ten shapes, told to a player.
+const told=[
+ e=>'Gathers Aura and fires one aimed shot of '+e+'.',
+ e=>'Two quick shots of '+e+', one after the other. Each carries half the power.',
+ e=>'A wide wave of '+e+' that shoves the target back.',
+ e=>'Two crossing claw cuts lined with '+e+'.',
+ e=>'One rising palm strike charged with '+e+'.',
+ e=>'Lowers its whole body and charges, wrapped in '+e+'. Light hits can’t stop it.',
+ e=>'Flares a wing and throws one sharp feather of '+e+'.',
+ e=>'One deep breath in, one long breath of '+e+' out.',
+ e=>'Marks the ground under the target, then fills it with '+e+'.',
+ e=>'Braces inside a shell of '+e+'.',
+];
 export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((name,i)=>{
  const physical=[3,4,5].includes(i),guard=i===9,area=i===8;
  const kind=guard?'defense':area?'area':physical?'melee':'projectile',clip=guard?'guard':i===5?'heavy':physical?'strike':'cast';
- const technique={id:'library-'+element.toLowerCase()+'-'+i,name,element,category:guard?'Status':physical?'Physical':'Special',level:[6,9,11,8,10,7,12,13,16,18][i],power:[18,22,24,22,24,27,24,28,26,0][i],cost:[16,22,26,22,24,28,24,28,30,20][i],cooldown:[3.2,4.5,5,4,4.5,5.5,4.5,6,7,7][i],accuracy:1,clip,kind,icon:guard?'shield':element==='Fire'?'fire':element==='Water'?'water':element==='Flora'?'leaf':physical?'paw':'burst',motion:['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'][i],compatibility:{...(element==='Neutral'?{}:{elements:[element]}),...(rules[i].length?{requires:rules[i]}:{})},choreography:choreography[i],summary:choreography[i],available:true,shared:true};
+ const technique={id:'library-'+element.toLowerCase()+'-'+i,name,element,category:guard?'Status':physical?'Physical':'Special',level:[6,9,11,8,10,7,12,13,16,18][i],power:[18,22,24,22,24,27,24,28,26,0][i],cost:[16,22,26,22,24,28,24,28,30,20][i],cooldown:[3.2,4.5,5,4,4.5,5.5,4.5,6,7,7][i],accuracy:1,clip,kind,icon:guard?'shield':element==='Fire'?'fire':element==='Water'?'water':element==='Flora'?'leaf':physical?'paw':'burst',motion:['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'][i],compatibility:{...(element==='Neutral'?{}:{elements:[element]}),...(rules[i].length?{requires:rules[i]}:{})},choreography:choreography[i],summary:told[i](stuff[element]),available:true,shared:true};
  if(i===1)Object.assign(technique,{shots:[.30,.54],duration:1.2});
  if(i===3)Object.assign(technique,{contacts:[.44,.62],duration:1.05});
  if(i===2)Object.assign(technique,{push:.07});
@@ -44,7 +59,11 @@ export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((
 }));
 export const compatibleLibrary=profile=>UNIVERSAL_MOVES.filter(t=>learnableFor(profile.archetype,t)&&compatible(t.element==='Ice'&&profile.elements.includes('Water')&&profile.capabilities.includes('Frost')?{...profile,elements:[...profile.elements,'Ice']}:profile,t.compatibility));
 export const CONDITION_RULES=Object.freeze({burn:{name:'Burn',duration:4,dps:.008},poison:{name:'Poison',duration:5,dps:.01},slow:{name:'Slow',duration:3,speed:.78},stun:{name:'Stun',duration:.25,immunity:4}});
-export function effectDescription(t){if(t.specialGuard)return 'Reduces Special damage while guarding.';const e=t.effect;if(!e)return t.push?'Pushes back on a clean hit.':'Damage only.';return [e.condition?CONDITION_RULES[e.condition].name+' · '+e.duration+'s':'',e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean).join(' · ');}
+// Everything a move does besides its damage, in plain words.
+export function effectDescription(t){if(t.specialGuard)return 'Reduces Special damage while guarding.';const e=t.effect||{},pct=n=>Math.round(Math.abs(n)*100)+'%';const all=[
+ t.heal?'Restores '+pct(t.heal)+' HP'+(t.sunHeal?' ('+pct(t.sunHeal)+' in sunlight)':''):'',t.cleanse?'Clears conditions':'',t.aura?'+'+t.aura+' Aura':'',t.sync?'+'+t.sync+' Sync':'',
+ t.boost?.decoys?'Leaves '+t.boost.decoys+' illusions for '+t.boost.left+'s. Each takes one whole attack':t.boost?[t.boost.power?'Damage +'+pct(t.boost.power-1):'',t.boost.guard?'Damage taken −'+pct(1-t.boost.guard):'',t.boost.speed?'Speed +'+pct(t.boost.speed-1):'',t.boost.regen?'Aura recovery +'+pct(t.boost.regen-1):''].filter(Boolean).join(', ')+' for '+t.boost.left+'s':'',
+ t.drain?'Heals for '+pct(t.drain)+' of the damage':'',e.weaken?'Target takes '+pct(e.weaken.guard-1)+' more damage for '+e.weaken.left+'s':'',t.weather?(t.weather==='rain'?'Brings rain':'Brings sunlight')+' for 12s':'',t.push?'Pushes back on a clean hit':'',e.condition?CONDITION_RULES[e.condition].name+' · '+e.duration+'s':'',e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean);return all.length?all.join(' · '):t.kind==='defense'||t.clip==='guard'?'Blocks for as long as it holds.':'Damage only.';}
 const basicDefinitions={
  flarepaw:{name:'Flare Palm',contacts:[.42,.62],duration:1.0,motion:'palm',summary:'Two alternating open-palm strikes. One basic damage budget.'},
  miko:{name:'Aura Three-Piece',contacts:[.30,.47,.66],duration:1.05,motion:'combo',summary:'Jab, cross and roundhouse, carrying white Neutral Aura.'},
@@ -54,14 +73,15 @@ const basicDefinitions={
  chipcub:{name:'Tusk Bump',contacts:[.56],motion:'ram',summary:'A planted low tusk/body bump with no automatic armor.'},
  pangnor:{name:'Horn Jab',contacts:[.56],motion:'ram',summary:'A deliberate horn-first impact. Armor remains a heavy-technique property.'},
  lambeau:{name:'Wool Bump',contacts:[.54],motion:'ram',summary:'A compact shoulder/body bump, with a slow recovery.'},
+ ...fromLines(line=>line.basic),
  nimbli:{name:'Mote Pair',shots:[.30,.56],duration:1.2,motion:'twins',kind:'projectile',category:'Special',summary:'Two drifting Aether motes instead of imaginary punches.'},
 };
 export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
  if(id==='miko')m.profile.capabilities.push('Feet');
  m.basic=basicDefinitions[id]||{name:m.moves[0],contacts:[.54],motion:m.profile.capabilities.includes('Claws')?'claws':m.profile.capabilities.includes('Paws')?'paw':'ram',summary:m.profile.capabilities.includes('Claws')?'A quick claw swipe.':'A compact species-specific contact.'};m.moves[0]=m.basic.name;
- m.techniques=m.techniques.map((t,i)=>({...t,level:[1,3,7,10][i],animationClip:'tech-'+i,summary:t.summary||t.name+' · '+(t.kind==='support'?'A restorative stance.':t.clip==='guard'?'A braced defensive stance.':t.clip==='cast'?'Gather, release and recover.':'Approach, make contact, then recover.'),motion:t.clip==='guard'?'ward':t.kind==='support'?'field':t.clip==='heavy'?'ram':t.clip==='cast'?(i===3?'twins':i===2?'wave':'bolt'):'claws'}));
+ m.techniques=m.techniques.map((t,i)=>({...t,level:[1,3,7,10][i],animationClip:'tech-'+i,summary:t.summary||t.name+' · '+(t.kind==='support'?'A restorative stance.':t.clip==='guard'?'A braced defensive stance.':t.clip==='cast'?'Gather, release and recover.':'Approach, make contact, then recover.'),motion:NEW_LINES[id]&&t.motion?t.motion:t.clip==='guard'?'ward':t.kind==='support'?'field':t.clip==='heavy'?'ram':t.clip==='cast'?(i===3?'twins':i===2?'wave':'bolt'):'claws'}));
  }
- for(const m of Object.values(roster))for(const t of m.techniques){if(t.motion==='twins'&&t.clip==='cast')Object.assign(t,{shots:[.30,.54]});}
+ for(const m of Object.values(roster))for(const t of m.techniques){if(t.motion==='twins'&&t.clip==='cast')Object.assign(t,{shots:t.shots||[.30,.54]});}
  const d=roster.duskhare;d.moves[3]='Eclipse Pursuit';d.techniques=[
  {...d.techniques[0],name:'Crescent Cross',clip:'strike',kind:'melee',category:'Physical',contacts:[.40,.62],duration:1.1,motion:'claws',summary:'Two crossing claw cuts; total power is split across both hits.'},
  {...d.techniques[1],name:'Shadow Pulse',clip:'cast',kind:'projectile',motion:'bolt',summary:'Gather Dark Aura at the hip, then release one aimed pulse.'},

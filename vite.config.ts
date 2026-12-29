@@ -34,8 +34,15 @@ function localIntakeData(): Plugin {
   };
 }
 
+// What the title screen and the Start menu call this build, so a preview is never
+// mistaken for the live game. Vercel sets these while it builds.
+const release = JSON.parse(readFileSync(resolve(__dirname, "package.json"), "utf8")).version.split(".").slice(0, 2).join(".");
+const commit = (process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 4).toUpperCase();
+const place = process.env.VERCEL_ENV === "production" ? "" : process.env.VERCEL_ENV === "preview" ? " · PREVIEW " + commit : " · LOCAL";
+
 export default defineConfig({
   base: "/",
+  define: { __BUILD__: JSON.stringify("VERSION " + release + place) },
   plugins: [
     {name:"monarium-official-vocabulary", async buildStart(){await assertPlayerVocabulary();}},
     localIntakeData(),
@@ -43,7 +50,7 @@ export default defineConfig({
       name: "monarium-field-assets",
       async buildStart(){await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();await installBattlePoses();},
       async closeBundle() {
-        for (const directory of ["title", "audio", "hd", "elements"]) {
+        for (const directory of ["title", "audio", "hd", "elements", "cinema", "fonts"]) {
           cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
             recursive: true,
           });
@@ -66,7 +73,7 @@ export default defineConfig({
           }
         });
         server.middlewares.use((request, _response, next) => {
-          if (/^\/admin(?:\/(?:appearance|frames|moves|animator))?\/?(?:\?|$)/.test(request.url ?? "")) request.url="/admin.html";
+          if (/^\/admin(?:\/(?:appearance|frames|moves|animator|database))?\/?(?:\?|$)/.test(request.url ?? "")) request.url="/admin.html";
           if (/^\/admin\/monari-intake\/?(?:\?|$)/.test(request.url ?? ""))
             request.url = "/classic.html";
           next();

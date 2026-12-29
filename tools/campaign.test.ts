@@ -32,8 +32,8 @@ test('field results retain HP for active and bench, fainted partners stay fainte
  const d=new Duel(s.active,'voltkit','wild',events,s.team,{partners:s.partners,health:s.health});assert.equal(d.bench.find((p:any)=>p.id==='miko').hp,0);d.p.hp=23;d.p.contribution=3;d.bench.find((p:any)=>p.id==='pufflet').hp=35;applyBattleResult(s,d,'win');assert.equal(s.health.droplet,23);assert.equal(s.health.miko,0);assert.equal(s.health.pufflet,35);
  const before=structuredClone(s);d.kind='practice';applyBattleResult(s,d,'win');assert.deepEqual(s,before);healTeam(s);for(const id of s.collection)assert.equal(s.health[id],maximumHP(s,id));
 });
-test('forest and coast encounter tables cover seven catchable species at habitat levels',()=>{
- const all=new Set();for(const map of ['forest','coast']){const r=REGIONS[map];const seen=new Set();for(let n=0;n<100;n++){let i=0;const rolls=[n/100,n%2?0:.9999],rec=rollEncounter(map,()=>rolls[i++]);assert.ok(rec.level>=r.levels[0]&&rec.level<=r.levels[1]);assert.ok(r.encounters.some(([id])=>id===rec.id));seen.add(rec.id);all.add(rec.id);}assert.equal(seen.size,r.encounters.length);}assert.equal(all.size,7);assert.ok(!all.has('uvee')&&!all.has('umbrelette'));assert.equal(rollEncounter('town'),null);
+test('forest and coast encounter tables cover nine catchable species at habitat levels',()=>{
+ const all=new Set();for(const map of ['forest','coast']){const r=REGIONS[map];const seen=new Set();for(let n=0;n<100;n++){let i=0;const rolls=[n/100,n%2?0:.9999],rec=rollEncounter(map,()=>rolls[i++]);assert.ok(rec.level>=r.levels[0]&&rec.level<=r.levels[1]);assert.ok(r.encounters.some(([id])=>id===rec.id));seen.add(rec.id);all.add(rec.id);}assert.equal(seen.size,r.encounters.length);}assert.equal(all.size,9);assert.ok(!all.has('uvee')&&!all.has('umbrelette'));assert.equal(rollEncounter('town'),null);
 });
 test('all region landmarks are reachable from each other at mobile simulation rates',()=>{
  for(const map of ['town','forest','coast'])for(const fps of [30,60])for(const origin of [REGIONS[map].spawn,...Object.values(REGIONS[map].landmarks)])for(const goal of Object.keys(REGIONS[map].landmarks)){
@@ -42,18 +42,19 @@ test('all region landmarks are reachable from each other at mobile simulation ra
  }
 });
 test('grass encounters require movement, have an entry grace and do not retrigger while pending',()=>{
- const s=fresh();s.map='forest';s.renzoDone=true;Object.assign(s,{x:400,y:280});let encounters=0;const f=new Field(s,{save(){},interact(){},encounter(){encounters++}});f.encounterThreshold=5;
+ const s=fresh();s.map='forest';s.renzoDone=true;Object.assign(s,{x:430,y:640});let encounters=0;const f=new Field(s,{save(){},interact(){},encounter(){encounters++}});f.encounterThreshold=5;
  for(let n=0;n<60;n++)f.update(1/60,1,0);assert.equal(encounters,0);f.encounterGrace=0;f.update(1,0,0);assert.equal(encounters,0);for(let n=0;n<50;n++)f.update(1/60,-1,0);assert.equal(encounters,1);for(let n=0;n<20;n++)f.update(1/60,1,0);assert.equal(encounters,1);
 });
 test('full assignment persists partner growth, rescue, rival escalation and research across save recovery',()=>{
  const s=fresh();result(s,'renzo');changeRegion(s,'forest');joinPartner(s,'miko',6);result(s,'grunt');assert.ok(s.rescued);result(s,'amari');assert.equal(encounterOptions(s,'amari').level,13);changeRegion(s,'coast');joinPartner(s,'pangnor',9);result(s,'erix');assert.equal(encounterOptions(s,'erix').level,13);assert.ok(submitResearch(s)>0);assert.equal(submitResearch(s),0);
  const map=new Map(),storage={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>map.set(k,v)};writeCampaign(storage,s);s.health.droplet=17;writeCampaign(storage,s);const restored=readCampaign(storage);assert.deepEqual(restored,s);assert.deepEqual(decodeCampaign(JSON.stringify(s)),s);map.set(SAVE_KEY,'broken');assert.equal(readCampaign(storage).amariWins,1);assert.equal(readCampaign(storage).map,'coast');assert.throws(()=>decodeCampaign('{bad'));assert.throws(()=>decodeCampaign('{"version":1}'));assert.throws(()=>decodeCampaign(JSON.stringify(createCampaign())));
- for(let n=0;n<20;n++)result(s,'erix');assert.equal(encounterOptions(s,'erix').level,30);
+ for(let n=0;n<20;n++)result(s,'erix');assert.equal(encounterOptions(s,'erix').level,60);
 });
-test('only reviewed thin-outline designs receive an additional stroke, including alternate-form safety',()=>{
- for(const id of ['sproutodon','pangnor'])assert.equal(outlineWidthFor(id),3);
- for(const id of ['umbrelette','miko','uvee','uvee-astral','flarepaw','droplet','voltkit','pufflet','future-design','bonders/erix'])assert.equal(outlineWidthFor(id),0);
- const original={width:512,height:512};assert.equal(outlineCel(original),original);assert.equal(outlineCel(original,outlineWidthFor('uvee')),original);
+test('drawings with a thin or coloured outline are brought up to the shared black line, and nothing else is touched',()=>{
+ for(const id of ['sproutodon','pangnor','uvee','uvee-astral','nimbli'])assert.equal(outlineWidthFor(id),3);
+ for(const id of ['pufflet','voltkit','bloomfawn','budzap','glintcub','lavyke'])assert.equal(outlineWidthFor(id),2);
+ for(const id of ['umbrelette','miko','flarepaw','droplet','sparail','duskhare','future-design','bonders/erix'])assert.equal(outlineWidthFor(id),0);
+ const original={width:512,height:512};assert.equal(outlineCel(original),original);assert.equal(outlineCel(original,outlineWidthFor('miko')),original);
 });
 test('new habitat and Bonder assets have the runtime dimensions and transparent backgrounds',async()=>{
  for(const name of ['soulwood','prism-coast']){const m=await sharp('v2/assets/hd/world/'+name+'.webp').metadata();assert.equal(m.width,1536);assert.equal(m.height,1024);}

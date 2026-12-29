@@ -7,6 +7,7 @@ import {createCampaign,selectStarter,joinPartner,migrateCampaign,writeCampaign,r
 import {equipTechnique,moveLibrary,defaultLoadout,normalizeLoadout,equippedTechniques} from '../v2/loadouts.js';
 import {orderedPartners,partnerDetails,codexEntries} from '../v2/rpg.js';
 import {teamView,partnerView,codexEntryView,codexView} from '../v2/rpg-views.js';
+import {ids} from '../v2/data.js';
 import {canonicalText,normalizeDisplayTree,protectDisplayVocabulary} from '../v2/vocabulary.js';
 import {assertPlayerVocabulary} from './player-vocabulary.mjs';
 Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
@@ -40,7 +41,7 @@ test('reordered Uvee Mirror Veil retains its defensive behavior and correct Aura
  const s=fresh();joinPartner(s,'uvee',8);assert.equal(equipTechnique(s,'uvee',0,'uvee-mirror-veil'),'');const d=new Duel('uvee','flarepaw','wild',events,s.team,{partners:s.partners,loadouts:s.loadouts});d.ai=Infinity;const before=d.aura;assert.ok(d.move('tech0'));assert.equal(d.p.act.technique.id,'uvee-mirror-veil');assert.equal(d.p.act.kind,'defense');assert.equal(d.p.act.move,'guard');assert.equal(d.aura,before-20);assert.equal(d.p.cooldowns.filter((n:number)=>n>0).length,1);
 });
 test('Codex supports species search and research/partner filters without inventing evolution lines',()=>{
- const s=fresh();s.seen.push('uvee');assert.equal(codexEntries(s).length,19);assert.equal(codexEntries(s,{filter:'partners'}).length,1);assert.equal(codexEntries(s,{filter:'observed'}).length,2);assert.ok(codexEntries(s,{search:'aether'}).some(m=>m.id==='uvee'));assert.equal(codexEntries(s,{search:'Astral'})[0].id,'uvee');assert.equal(codexEntries(s,{search:'no such species'}).length,0);
+ const s=fresh();s.seen.push('uvee');assert.equal(codexEntries(s).length,ids.length);assert.equal(codexEntries(s,{filter:'partners'}).length,1);assert.equal(codexEntries(s,{filter:'observed'}).length,2);assert.ok(codexEntries(s,{search:'aether'}).some(m=>m.id==='uvee'));assert.equal(codexEntries(s,{search:'Astral'}).some(m=>m.id==='uvee'),true);assert.equal(codexEntries(s,{search:'no such species'}).length,0);
  const html=codexEntryView(s,'uvee');assert.match(html,/Astral Bloom is a temporary battle form/);assert.match(html,/Evolution records are not yet documented/);assert.match(html,/Aether/);assert.match(codexView(null,{search:'"<script>',filter:'all'},false),/&quot;&lt;script&gt;/);
 });
 function element(tag:string,attrs:Record<string,string>={},children:any[]=[]){return {nodeType:1,childNodes:children,matches:()=>['script','style','textarea'].includes(tag),getAttribute:(n:string)=>attrs[n]??null,setAttribute:(n:string,v:string)=>{attrs[n]=v}};}
@@ -52,7 +53,7 @@ test('production vocabulary guard catches a future spelling regression before de
  const root=await mkdtemp(join(tmpdir(),'monarium-vocabulary-'));try{await writeFile(join(root,'dialog.js'),'export const text="Free the Monari"');await assertPlayerVocabulary(root);await writeFile(join(root,'dialog.js'),'export const text="Free the Minari"');await assert.rejects(()=>assertPlayerVocabulary(root),/Official spelling is Monari/);}finally{await rm(root,{recursive:true,force:true});}
 });
 test('additional supported techniques execute contact and damage using the equipped move element',()=>{
- for(const [id,key,level] of [['droplet','pulse-drive',8],['flarepaw','pulse-paw',8],['pufflet','gale-shear',8],['voltkit','spark-knuckle',8],['uvee','prism-bolt',12]]){
+ for(const [id,key,level] of [['droplet','pulse-drive',8],['flarepaw','pulse-paw',50],['pufflet','gale-shear',50],['voltkit','spark-knuckle',50],['uvee','prism-bolt',50]]){
   const s=fresh();if(id!=='droplet')joinPartner(s,id,Number(level));else s.partners.droplet.level=8;
   assert.equal(equipTechnique(s,id,0,key),'');const d=new Duel(id,'flarepaw','wild',events,[id],{partners:s.partners,loadouts:s.loadouts,random:()=>.5});d.ai=Infinity;const before=d.e.hp;assert.ok(d.move('tech0'));assert.equal(d.p.act.technique.id,key);assert.equal(d.p.act.element,d.p.techniques[0].element.toLowerCase());for(let n=0;n<360;n++)d.update(1/120);assert.ok(d.e.hp<before,id+'/'+key+' reaches contact');assert.ok(Number.isFinite(d.e.hp));
  }

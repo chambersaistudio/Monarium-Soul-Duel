@@ -1,0 +1,116 @@
+"""Key frames for the Soul Bursts that are drawn in code from battle poses.
+
+    python3 tools/hd-art/cinema/quick.py <masters> [skin ...]
+    python3 tools/hd-art/cinema/quick.py ghosts <folder> [skin ...]
+
+`ghosts` cuts a sheet of six silhouettes (grin, laugh, run, gather, leap, claw)
+into g1.webp to g6.webp for a skin whose Soul Burst uses copies of itself.
+
+Takes the same eight-pose masters as battle-poses/cut.py and saves, for every
+skin, its close-up (`eyes`), its power pose (`hero`) and its finishing pose
+(`strike`) at full drawing size into v2/assets/cinema/quick/<skin>/.
+"""
+import sys
+from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/hd-art/battle-poses"))
+import cut  # noqa: E402
+OUT = ROOT / "v2/assets/cinema/quick"
+# The pose each line shows for power, and the one it finishes with. Grown stages use the same two.
+LINES = {
+    "voltkit": ("b2", "a5"), "pangnor": ("a4", "a5"), "pufflet": ("a2", "a7"), "sparail": ("b2", "a3"), "budzap": ("b6", "b5"),
+    "bloomfawn": ("a6", "b5"), "duskhare": ("b6", "a4"), "chipcub": ("a4", "b6"), "glintcub": ("b5", "b7"), "lavyke": ("b4", "a6"),
+    "nimbli": ("a4", "b4"), "zapolotl": ("b4", "b5"), "lambeau": ("b2", "b5"), "foamlet": ("b8", "b6"), "gemora": ("b6", "b5"),
+    "fernix": ("a4", "b7"), "prismaris": ("b4", "a6"), "miko": ("b4", "a7"), "wispiki": ("b6", "a2"),
+    "shadynt": ("b6", "a2"), "voltigra": ("a6", "b5"), "vivix-fire": ("b6", "b3"), "vivix-light": ("b6", "a4"), "glacia": ("b6", "b3"),
+}
+STAGES = {"miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "shadynt": ["shadrift", "shadereave"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
+          "chipcub": ["riftsnout", "riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
+          "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"]}
+SKINS = {skin: line for line in LINES for skin in ([] if line == "miko" else [line]) + STAGES.get(line, [])}
+# Head box on the ready stance: left, top, side, as shares of the figure's longer edge.
+HEAD = {"voltkit": (180, 10, 160), "pangnor": (195, 30, 145), "pufflet": (135, 0, 205), "sparail": (130, 0, 210), "budzap": (95, 70, 187), "bloomfawn": (0, 10, 187),
+        "duskhare": (20, 30, 140), "chipcub": (130, 10, 210), "glintcub": (130, 5, 194), "lavyke": (175, 95, 165), "nimbli": (70, 50, 210), "zapolotl": (125, 30, 215), "lambeau": (80, 0, 230),
+        "wispiki": (62, 70, 155), "vexmaki": (102, 51, 126), "malakuro": (102, 54, 116),
+        "shadynt": (55, 80, 170), "shadrift": (70, 25, 108), "shadereave": (85, 28, 78), "voltigra": (85, 15, 95), "vivix-fire": (105, 35, 125), "vivix-light": (100, 30, 125), "glacia": (95, 20, 80)}
+
+# The same for grown stages, measured on a 512 px battle canvas.
+PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212),
+            "aegarthund": (270, 175, 195), "aqualume": (225, 30, 150), "bloomhart": (125, 25, 300), "crestwave": (200, 120, 185), "fernix": (205, 25, 205),
+            "foamlet": (165, 40, 235), "gemora": (160, 30, 230), "gleamfang": (250, 112, 170), "prismaris": (133, 50, 235), "prismaris-prime": (165, 25, 190),
+            "railshrike": (255, 145, 175), "rambuoy": (145, 38, 230), "reefflash": (290, 58, 180), "riftsnout": (255, 150, 225), "riftusk": (255, 130, 225),
+            "stormpetal": (245, 88, 185), "tidaltor": (180, 50, 215), "veilumi": (155, 25, 200), "voltrike": (235, 85, 185)}
+
+
+def pose(masters, skin, key):
+    sheet, n = key[0], int(key[1])
+    cels = list(cut.figures(Image.open(masters / sheet / f"{skin}.png").convert("RGBA"), skin in cut.WISPY))
+    cel = cels[n - 1]
+    return cel[:, ::-1] if (skin, sheet, n) in cut.MIRROR else cel
+
+
+def bigger(rgba, side):
+    """Enlarge clean cel art: smooth the flats, keep the ink lines hard."""
+    a = rgba.astype(np.float32); alpha = a[..., 3:] / 255; a[..., :3] = a[..., :3] * alpha + 0
+    size = (side, round(side * rgba.shape[0] / rgba.shape[1]))
+    big = cv2.resize(a, size, interpolation=cv2.INTER_LANCZOS4)
+    al = np.clip(big[..., 3:], 1, 255)
+    rgb = np.clip(big[..., :3] / al * 255, 0, 255).astype(np.uint8)
+    k = side / rgba.shape[1]
+    for _ in range(2): rgb = cv2.bilateralFilter(rgb, 7, 26, 1.6 * k)
+    soft = cv2.GaussianBlur(rgb.astype(np.float32), (0, 0), .8 * k)
+    rgb = np.clip(rgb + 1.1 * (rgb - soft), 0, 255)
+    edge = np.clip((big[..., 3:] / 255 - .5) * 2.2 + .5, 0, 1) * 255
+    return np.dstack([rgb, edge]).astype(np.uint8)
+
+
+def head(masters, skin):
+    cel = pose(masters, skin, "b1"); h, w = cel.shape[:2]
+    if skin in HEAD:
+        k = max(w, h) / 340; x, y, side = (v * k for v in HEAD[skin])
+    else:  # the portrait's crop, carried back onto the master
+        scale = cut.stage_scales(masters, skin, "ab")["b"]; _, _, top = cut.place(cel, scale)
+        mass = cv2.resize(cel, (round(w * scale), round(h * scale)))[..., 3] > 127
+        left = round(cut.FOOT_X - np.where(mass)[1].mean()); left = min(max(left, 4), cut.SIZE - 4 - round(w * scale))
+        px, py, ps = (v * cut.CEL for v in PORTRAIT[skin]); x, y, side = (px - left) / scale, (py - top) / scale, ps / scale
+    x, y, side = round(x), round(y), round(side)
+    canvas = np.zeros((side, side, 4), np.uint8)
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(w, x + side), min(h, y + side)
+    canvas[y0 - y:y1 - y, x0 - x:x1 - x] = cel[y0:y1, x0:x1]
+    return bigger(canvas, 900)
+
+
+def ghosts(folder, only):
+    for path in sorted(folder.glob("*.png")):
+        if only and path.stem not in only: continue
+        data = np.asarray(Image.open(path).convert("RGBA")).copy(); alpha = data[..., 3]; h, w = alpha.shape
+        # The soft glow in the picture is noise; the game lights them itself.
+        solid = cv2.dilate((alpha > 150).astype(np.uint8), np.ones((3, 3), np.uint8)); data[..., 3] = np.where(solid > 0, np.clip((alpha.astype(np.float32) - 90) * 255 / 130, 0, 255), 0)
+        count, labels, stats, mid = cv2.connectedComponentsWithStats((data[..., 3] > 60).astype(np.uint8), connectivity=8)
+        big = sorted(range(1, count), key=lambda n: -stats[n, cv2.CC_STAT_AREA])[:6]; order = sorted(big, key=lambda n: (mid[n][1] > h / 2, mid[n][0])); owner = {n: n for n in big}
+        for n in range(1, count):
+            if n not in owner and stats[n, cv2.CC_STAT_AREA] > 250:
+                x, y = mid[n]; owner[n] = min(big, key=lambda b: max(stats[b, 0] - x, 0, x - stats[b, 0] - stats[b, 2]) + max(stats[b, 1] - y, 0, y - stats[b, 1] - stats[b, 3]))
+        out = OUT / path.stem; out.mkdir(parents=True, exist_ok=True)
+        for i, n in enumerate(order, 1):
+            cel = data.copy(); cel[~np.isin(labels, [k for k, v in owner.items() if v == n])] = 0; ys, xs = np.where(cel[..., 3] > 40)
+            art = Image.fromarray(cel[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA"); art.thumbnail((620, 620), Image.LANCZOS); art.save(out / f"g{i}.webp", "WEBP", quality=88, method=5)
+        print(path.stem, [Image.open(out / f"g{i}.webp").size for i in range(1, 7)])
+
+
+def main():
+    if sys.argv[1] == "ghosts": return ghosts(Path(sys.argv[2]), sys.argv[3:])
+    masters = Path(sys.argv[1]); only = sys.argv[2:]
+    for skin, line in SKINS.items():
+        if only and skin not in only: continue
+        out = OUT / skin; out.mkdir(parents=True, exist_ok=True)
+        for name, art in [("eyes", head(masters, skin)), ("hero", pose(masters, skin, LINES[line][0])), ("strike", pose(masters, skin, LINES[line][1]))]:
+            Image.fromarray(art, "RGBA").save(out / f"{name}.webp", "WEBP", quality=86, alpha_quality=90, method=5)
+        print(skin, sum(f.stat().st_size for f in out.iterdir()) // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()

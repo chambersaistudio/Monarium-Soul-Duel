@@ -9,7 +9,7 @@ import { MOVE_TYPES, moveType, slotType, deliveryOf } from "./move-type.js";
 import { moveClassification } from "./move-badge.js";
 import { SHARED_MOVES } from "../src/data/codex/sharedBattleCatalog.ts";
 
-export const POOL_SOURCES = ["Basic", "Charged", "Native", "Signature", "Shared library", "Codex catalog", "Soul Burst"];
+export const POOL_SOURCES = ["Basic", "Charged", "Native", "Signature", "Mastery", "Shared library", "Codex catalog", "Soul Burst"];
 export const POOL_CATEGORIES = ["Physical", "Special", "Status"];
 const BASIC_POWER = { strike: 11, heavy: 19, signature: 35 };
 const elementName = value => MOVE_ELEMENTS.find(e => e.toLowerCase() === String(value || "").toLowerCase()) || "Neutral";
@@ -51,7 +51,7 @@ export function buildMovePool() {
     addLearner(pool, "burst:" + id, () => entry("burst:" + id, burst, { source: "Soul Burst", category: m.burstCategory, owner: id }), who(1), id, null, "signature");
     const natives = new Set(m.techniques.map(t => t.id)), equipped = new Set(defaultLoadout(id));
     for (const move of moveLibrary(id)) {
-      const source = move.shared ? "Shared library" : natives.has(move.id) ? "Native" : move.compatibility ? "Codex catalog" : "Signature";
+      const source = move.shared ? "Shared library" : natives.has(move.id) ? "Native" : move.mastery ? "Mastery" : move.compatibility ? "Codex catalog" : "Signature";
       addLearner(pool, move.id, () => entry(move.id, move, { source, owner: source === "Shared library" || source === "Codex catalog" ? null : id }),
         { id, name: m.name, level: move.level, cost: move.cost, equipped: equipped.has(move.id) }, id, move, move.clip);
     }

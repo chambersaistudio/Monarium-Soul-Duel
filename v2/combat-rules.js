@@ -22,7 +22,7 @@ const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
 export function attackElement(monari, action) {
   // Miko's starting martial arts carry Neutral Aura; Light Sword is a later move.
-  if (monari.profile?.slug === "pangnor" && ["cast", "signature"].includes(action?.move)) return "thunder";
+  if (monari.profile?.slug === "pangnor" && !action?.technique?.mastery && ["cast", "signature"].includes(action?.move)) return "thunder";
   const spec = action?.move === "signature" ? BURST_SPEC[monari.profile?.slug] : null;
   return (action?.technique?.element ?? action?.basic?.element ?? spec?.element ?? monari.profile?.elements?.[0] ?? monari.element ?? "neutral").toLowerCase();
 }
@@ -66,18 +66,20 @@ export function combatPose(actor) {
   }
   return { x: clamp(x, .04, .96), y };
 }
+// A grown stage is a bigger target.
+export const bodyOf = actor => COMBAT.bodyX * (actor?.body ?? 1);
 export function meleeTouches(actor, target, action) {
   const p = combatPose(actor), q = combatPose(target);
   const forward = (q.x - p.x) * action.dir;
-  return forward >= -.025 && forward <= (action.profile?.reach ?? COMBAT.meleeReach) + COMBAT.bodyX + .003 && Math.abs(p.y - q.y) < .17;
+  return forward >= -.025 && forward <= (action.profile?.reach ?? COMBAT.meleeReach) + bodyOf(target) + .003 && Math.abs(p.y - q.y) < .17;
 }
 export function areaTouches(target, action) {
   const p = combatPose(target);
-  return Math.abs(p.x - action.aimX) <= .115 + COMBAT.bodyX && p.y < .035;
+  return Math.abs(p.x - action.aimX) <= .115 + bodyOf(target) && p.y < .035;
 }
 // Swept relative segment avoids tunnelling when either projectile OR target moves.
-export function projectileTouches(previous, next, oldTarget, target, radius = COMBAT.projectileRadius) {
-  const rx = COMBAT.bodyX + radius, ry = COMBAT.bodyY + radius;
+export function projectileTouches(previous, next, oldTarget, target, radius = COMBAT.projectileRadius, body = COMBAT.bodyX) {
+  const rx = body + radius, ry = COMBAT.bodyY + radius;
   const ax = (previous.x - oldTarget.x) / rx;
   const ay = (previous.y - oldTarget.y - COMBAT.bodyCenter) / ry;
   const bx = (next.x - target.x) / rx;
@@ -90,11 +92,11 @@ export function projectileTouches(previous, next, oldTarget, target, radius = CO
 // Fast martial fighters sustain four basics; heavier fighters sustain three.
 // This limits continuous pressure, independently of technique/defense readiness.
 export function basicLimit(id) {
-  return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "zapolotl"].includes(id) ? 4 : 3;
+  return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "zapolotl", "foamlet", "fernix"].includes(id) ? 4 : 3;
 }
 export function basicRecoveryFor(id,speedFactor=1){
  // Ranged Aether basics leave a real opening after the third attack.
- return ['uvee','nimbli'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
+ return ['uvee','nimbli','prismaris'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
 }
 export function projectileRadiusFor(id, technique) {
   if (id === 'droplet' && techniqueIdentity(technique) === 'aqua-splash') return .042;

@@ -99,7 +99,7 @@ function render() {
   slot = move.slot;
   history.replaceState(null, '', location.pathname + '?id=' + id + '&move=' + encodeURIComponent(slot));
   if (!app.querySelector('.anim-page')) {
-    app.innerHTML = '<header class="studio-header"><a class="brand" href="/admin">◆ <span>MONARIUM <b>STUDIO</b></span></a><nav><a href="/admin/appearance">Appearance</a><a href="/admin/frames">Frame editor</a><a class="active" href="/admin/animator">Move animator</a><a href="/admin/moves">Move pool</a><a href="/admin/monari-intake">Review queue & Codex</a><a href="/" target="_blank" rel="noopener">Play test game ↗</a></nav></header>' +
+    app.innerHTML = '<header class="studio-header"><a class="brand" href="/admin">◆ <span>MONARIUM <b>STUDIO</b></span></a><nav><a href="/admin/appearance">Appearance</a><a href="/admin/frames">Frame editor</a><a class="active" href="/admin/animator">Move animator</a><a href="/admin/moves">Move pool</a><a href="/admin/database">Database</a><a href="/admin/monari-intake">Review queue & Codex</a><a href="/" target="_blank" rel="noopener">Play test game ↗</a></nav></header>' +
       '<main class="anim-page"><h1>Move animator</h1><p class="anim-intro">Pick a move, play it slowly, then tap any pose to swap it or × to take it out.</p><div class="anim-pickers"></div><div class="anim-stage"><canvas width="900" height="480"></canvas><div class="anim-controls"></div></div><p id="anim-status" role="status"></p><div class="anim-strip"></div><div class="anim-swap"></div><div class="anim-foot"></div></main>';
   }
   const option = (value, label, now) => '<option value="' + esc(value) + '"' + (value === now ? ' selected' : '') + '>' + esc(label) + '</option>';

@@ -6,12 +6,19 @@
 has sheets a and b. Some have more: c (extra poses), r (run cycle), s (sword), t (tentacle conducting).
 Figures are separated by connected shape, never by slicing along a grid, so a
 tail or ear that crosses a cell line stays with its body. Every cel lands on
-the shared 512 x 512 canvas with the feet on y = 450 and the body mass centred
-on x = 256, at one scale per species matched to that species' idle art.
+one shared square canvas with the feet at the same height and the body mass
+centred, at one scale per species matched to that species' idle art. The game
+places cels on a 512-unit frame; the files hold 768 pixels for it (CEL), so a
+fighter stays sharp on a phone's screen.
+
+Outlines: some designs come with a bold black line, some with a thin or a
+coloured one. ink() measures the line a drawing already has and adds what is
+missing, so every fighter stands on the field with the same weight of line.
 
 Output: tools/hd-art/battle-poses/keys/<id>/pose-<sheet>/01.webp ... 08.webp
 (versioned). See docs/gameplay/BATTLE_POSES.md for what each pose is.
 """
+import re
 import sys
 from pathlib import Path
 import cv2
@@ -21,14 +28,32 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[3]
 KEYS = ROOT / "tools/hd-art/battle-poses/keys"
 HD = ROOT / "v2/assets/hd"
-SIZE, FOOT_X, FOOT_Y = 512, 256, 450
+CEL = 1.5  # file pixels per unit of the 512-unit frame
+SIZE, FOOT_X, FOOT_Y = round(512 * CEL), 256 * CEL, round(450 * CEL)
+LINE = 2.9        # wanted line weight in a duel, in units of the 512 frame
+MOST = 2.4        # and the most that is ever added
+INK = (12, 13, 18)
+SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
+         re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
-SCALE = {}
+SCALE = {("mirox", "s"): 1.17}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
-MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6)}
+MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
+          ("bloomhart", "b", 2), ("aegarthund", "b", 4), ("riftusk", "a", 4), ("riftusk", "a", 6), ("riftusk", "a", 7),
+          ("riftsnout", "a", 1), ("riftsnout", "a", 6), ("riftsnout", "a", 7), ("reefflash", "a", 4), ("reefflash", "a", 8),
+          ("shadynt", "a", 6), ("shadynt", "a", 8), ("shadynt", "b", 1), ("shadynt", "b", 8), ("shadrift", "b", 1),
+          ("shadereave", "a", 8), ("shadereave", "b", 1), ("shadereave", "b", 8)}
+# Evolved stages (v2/stages.js). They have no idle clip to be measured against, so
+# the biggest pose fills the canvas and battle-scale.js sets the size in a duel.
+STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
+          "voltrike", "railshrike", "stormpetal", "bloomhart", "aegarthund", "riftsnout", "riftusk", "gleamfang",
+          "veilumi", "reefflash", "rambuoy", "tidaltor", "crestwave", "aqualume", "prismaris-prime",
+          # First stages that joined after the idle clips were retired: poses are all they have.
+          "foamlet", "gemora", "fernix", "prismaris", "wispiki", "vexmaki", "malakuro",
+          "shadynt", "shadrift", "shadereave", "voltigra", "vivix-fire", "vivix-light", "glacia"}
 # These two trail loose ribbon wisps that belong to the drawing.
-WISPY = {"uvee", "uvee-astral", "nimbli"}
+WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia"}
 
 
 # The master drew Flarepaw's black coat as dark brown. Bring the darkest tones
@@ -82,13 +107,48 @@ def figures(sheet, wispy):
         yield cel[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
+def own_line(cels):
+    """Thickness in master pixels of the near-black line the drawing already has."""
+    runs = []
+    for cel in cels:
+        rgb, solid = cel[..., :3].astype(np.float32), (np.pad(cel[..., 3], 2) > 200).astype(np.uint8)
+        lum = np.pad(rgb @ np.array([.299, .587, .114], np.float32), 2)
+        depth = cv2.distanceTransform(solid, cv2.DIST_L2, 5)
+        runs.append([((lum < 72) & (depth > d) & (depth <= d + 1)).sum() / max(1, ((depth > d) & (depth <= d + 1)).sum()) for d in range(7)])
+    share = np.median(runs, axis=0)
+    # A dark coat is dark all the way in; that is body, not line.
+    return float(np.clip((share - share[-1] * .999) / max(.05, 1 - share[-1]), 0, 1).sum()) if share[-1] < .75 else 4.0
+
+
+def missing_line(name, cels, scale):
+    """Master pixels of ink to add so the line reaches LINE at this fighter's size."""
+    size = SIZES.get(name, 1)
+    have = own_line(cels) * scale / CEL * size
+    return min(MOST, max(0, LINE - have)) / size * CEL / scale, have
+
+
+def ink(cel, radius):
+    """A smooth near-black line of this many pixels round the solid drawing."""
+    if radius < .35:
+        return cel
+    pad = int(np.ceil(radius)) + 3
+    rgba = np.pad(cel, ((pad, pad), (pad, pad), (0, 0))).astype(np.float32)
+    alpha = rgba[..., 3:] / 255
+    outside = cv2.distanceTransform((rgba[..., 3] < 150).astype(np.uint8), cv2.DIST_L2, 5)
+    line = np.clip(radius + .5 - outside, 0, 1)[..., None]
+    cover = alpha + line * (1 - alpha)
+    rgba[..., :3] = np.where(cover > 0, (rgba[..., :3] * alpha + np.array(INK, np.float32) * line * (1 - alpha)) / np.maximum(cover, 1e-4), 0)
+    rgba[..., 3:] = cover * 255
+    return rgba.round().clip(0, 255).astype(np.uint8)
+
+
 def place(cel, scale):
     # Premultiply before resizing so edges never pick up a pale fringe.
     rgba = cel.astype(np.float32)
     rgba[..., :3] *= rgba[..., 3:] / 255
     h, w = cel.shape[:2]
     size = (max(1, round(w * scale)), max(1, round(h * scale)))
-    small = cv2.resize(rgba, size, interpolation=cv2.INTER_AREA)
+    small = cv2.resize(rgba, size, interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC).clip(0, 255)
     alpha = small[..., 3:]
     small[..., :3] = np.where(alpha > 0, small[..., :3] / np.maximum(alpha, 1) * 255, 0).clip(0, 255)
     mass = small[..., 3] > 127
@@ -101,32 +161,65 @@ def place(cel, scale):
     return canvas, size, y
 
 
+def solid_size(cels):
+    return np.median([np.sqrt((c[..., 3] > 127).sum()) for c in cels])
+
+
+def stage_scales(folder, name, wanted):
+    """One body size across all of a stage's sheets, as large as the canvas allows."""
+    sheets = {s: list(figures(Image.open(folder / s / f"{name}.png").convert("RGBA"), name in WISPY)) for s in wanted if (folder / s / f"{name}.png").exists()}
+    body = solid_size(sheets["b"])
+    ratio = {s: body / solid_size(c) if s in "ab" else SCALE.get((name, s), 1) for s, c in sheets.items()}
+    fit = min(min(490 * CEL / (c.shape[1] * ratio[s]), 434 * CEL / (c.shape[0] * ratio[s])) for s, cels in sheets.items() for c in cels)
+    return {s: ratio[s] * fit for s in sheets}
+
+
+# Poses the creator wants from the original set instead of the new sheets.
+KEPT = {("sproutodon", "b", 7): "guard/04.webp"}
+
+
+def kept(name, sheet, n, line):
+    """The original 512 px drawing at battle size, with the same outline as the rest."""
+    old = np.asarray(Image.open(HD / name / KEPT[name, sheet, n]).convert("RGBA")).astype(np.float32)
+    old[..., :3] *= old[..., 3:] / 255
+    big = cv2.resize(old, (SIZE, SIZE), interpolation=cv2.INTER_LANCZOS4).clip(0, 255); alpha = np.maximum(big[..., 3:], 1)
+    rgb = (big[..., :3] / alpha * 255).clip(0, 255).astype(np.uint8); rgb = cv2.bilateralFilter(rgb, 5, 18, 2).astype(np.float32)
+    rgb = (rgb + .9 * (rgb - cv2.GaussianBlur(rgb, (0, 0), 1.3))).clip(0, 255)
+    edge = ((big[..., 3:] / 255 - .5) * 1.8 + .5).clip(0, 1) * 255
+    cel = ink(np.dstack([rgb, edge]).astype(np.uint8), line); pad = (cel.shape[0] - SIZE) // 2
+    return Image.fromarray(cel[pad:pad + SIZE, pad:pad + SIZE], "RGBA")
+
+
 def main():
     folder = Path(sys.argv[1])
     only = [a for a in sys.argv[2:] if a.startswith("--sheet=")]
     ids = [a for a in sys.argv[2:] if not a.startswith("--")] or sorted(p.stem for p in (folder / "a").glob("*.png"))
     wanted = only[0][8:] if only else SHEETS
     for name in ids:
-        idle = silhouette(HD / name / "idle/01.webp")
+        staged = stage_scales(folder, name, wanted) if name in STAGES else None
+        idle = None if staged else silhouette(HD / name / "idle/01.webp")
         for sheet in wanted:
             if not (folder / sheet / f"{name}.png").exists():
                 continue
             cels = list(figures(Image.open(folder / sheet / f"{name}.png").convert("RGBA"), name in WISPY))
-            area = np.median([np.sqrt((c[..., 3] > 127).sum()) for c in cels])
-            scale = idle / area * SCALE.get((name, sheet), 1)
+            scale = staged[sheet] if staged else idle * CEL / solid_size(cels) * SCALE.get((name, sheet), 1)
+            line, have = missing_line(name, cels, scale)
             out = KEYS / name / f"pose-{sheet}"
             out.mkdir(parents=True, exist_ok=True)
             notes = []
             for n, cel in enumerate(cels, 1):
+                if (name, sheet, n) in KEPT:
+                    kept(name, sheet, n, line * scale).save(out / f"{n:02d}.webp", "WEBP", quality=92, alpha_quality=100, method=4)
+                    continue
                 if (name, sheet, n) in MIRROR:
                     cel = cel[:, ::-1]
                 if name in INKED:
                     cel = ink_blacks(cel.copy())
-                canvas, size, top = place(cel, scale)
+                canvas, size, top = place(ink(cel, line), scale)
                 if size[0] > SIZE - 8 or top < 0:
                     notes.append(f"{n}:{size}")
                 canvas.save(out / f"{n:02d}.webp", "WEBP", quality=92, alpha_quality=100, method=4)
-            print(f"{name:11s} {sheet} scale {scale:.3f}", "too large " + " ".join(notes) if notes else "")
+            print(f"{name:15s} {sheet} scale {scale:.3f}  line {have:.2f} + {line * scale / CEL * SIZES.get(name, 1):.2f}", "too large " + " ".join(notes) if notes else "")
 
 
 if __name__ == "__main__":

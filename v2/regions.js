@@ -1,16 +1,26 @@
+import {PLANS} from './maps/plans.js';
+import {tallGrass,walkable} from './maps/build.js';
 // Beta region names/layouts are original demo material, not franchise canon.
+// The layout of each region lives in maps/plans.js; this is what lives there.
+const point=([x,y])=>Object.freeze({x,y});
+const place=(id,name,more={})=>{const p=PLANS[id];return{name,spawn:point(p.spawn),landmarks:Object.fromEntries(Object.entries(p.marks).map(([k,at])=>[k,point(at)])),exits:p.exits,npcs:p.npcs,grass:p.grass.map(([x,y,rx,ry])=>[x-rx,y-ry,rx*2,ry*2]),...more};};
 export const REGIONS = Object.freeze({
- town:{name:'Starter Town',spawn:{x:151,y:299},landmarks:{camp:{x:178,y:274},arena:{x:650,y:337},forest:{x:596,y:140},coast:{x:414,y:288},amari:{x:369,y:288}},npcs:[['warren_ellis','camp'],['renzo','arena'],['amari','amari']],grass:[]},
- forest:{name:'Soulwood Glade',art:'soulwood.webp',spawn:{x:384,y:430},landmarks:{town:{x:384,y:450},meadow:{x:384,y:100},rest:{x:300,y:380},scout:{x:400,y:285},grunt:{x:550,y:270},amari:{x:250,y:185}},npcs:[['obelisk_grunt','grunt'],['amari','amari']],grass:[[175,225,150,100],[350,175,145,150]],territory:[[300,478],[430,478],[470,425],[575,380],[645,310],[655,220],[570,180],[555,105],[410,60],[300,90],[225,170],[115,215],[105,330],[175,400],[280,425]],solids:[[[530,185],[640,185],[640,245],[530,245]],[[248,340],[293,340],[293,365],[248,365]]],encounters:[['sproutodon',28],['pufflet',27],['miko',20],['voltkit',15],['flarepaw',10]],levels:[5,9]},
- coast:{name:'Prism Coast',art:'prism-coast.webp',spawn:{x:180,y:420},landmarks:{town:{x:170,y:450},fen:{x:390,y:100},rest:{x:240,y:365},scout:{x:390,y:270},erix:{x:485,y:170},sera:{x:250,y:220}},npcs:[['erix','erix'],['sera','sera']],grass:[[320,205,230,130]],territory:[[105,478],[230,455],[290,430],[410,420],[520,360],[585,320],[600,215],[570,165],[570,110],[465,90],[440,60],[290,65],[165,90],[85,180],[75,350]],solids:[[[173,310],[233,310],[233,345],[173,345]]],encounters:[['droplet',35],['pangnor',28],['voltkit',22],['pufflet',15]],levels:[7,11]},
- meadow:{name:'Sunpetal Meadow',art:'sunpetal-meadow.webp',spawn:{x:384,y:434},landmarks:{forest:{x:384,y:450},ridge:{x:384,y:90},rest:{x:180,y:376},scout:{x:420,y:283},iris:{x:290,y:210},sera:{x:530,y:240}},npcs:[['iris','iris'],['sera','sera']],grass:[[170,150,130,70],[400,145,160,80],[170,260,125,80],[420,265,160,70]],territory:[[310,475],[430,475],[475,430],[625,380],[670,290],[660,170],[585,100],[430,65],[320,65],[180,100],[100,210],[95,325],[160,400],[290,435]],solids:[],encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14]],levels:[9,13]},
- ridge:{name:'Cinder Ridge',art:'cinder-ridge.webp',spawn:{x:384,y:434},landmarks:{meadow:{x:384,y:450},fen:{x:384,y:90},rest:{x:185,y:380},scout:{x:420,y:285},niko:{x:530,y:215},'ridge-renzo':{x:285,y:190}},npcs:[['niko','niko'],['renzo','ridge-renzo']],grass:[[170,150,145,70],[400,145,160,80],[170,260,140,75],[420,260,160,75]],territory:[[310,475],[430,475],[475,430],[625,380],[670,290],[660,170],[585,100],[430,65],[320,65],[180,100],[100,210],[95,325],[160,400],[290,435]],solids:[],encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10]],levels:[12,17]},
- fen:{name:'Aether Fen',art:'aether-fen.webp',spawn:{x:384,y:434},landmarks:{coast:{x:384,y:450},ridge:{x:384,y:90},rest:{x:180,y:376},scout:{x:430,y:285},lea:{x:530,y:215},'fen-scout':{x:280,y:190}},npcs:[['lea','lea'],['obelisk_grunt','fen-scout']],grass:[[170,150,140,70],[400,145,160,80],[170,260,140,75],[420,260,160,75]],territory:[[310,475],[430,475],[475,430],[625,380],[670,290],[660,170],[585,100],[430,65],[320,65],[180,100],[100,210],[95,325],[160,400],[290,435]],solids:[],encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8]],levels:[14,19]},
-
+ town:place('town','Starter Town'),
+ forest:place('forest','Soulwood Glade',{encounters:[['sproutodon',28],['pufflet',27],['miko',20],['voltkit',15],['flarepaw',10],['fernix',9]],levels:[5,9]}),
+ coast:place('coast','Prism Coast',{encounters:[['droplet',35],['pangnor',28],['voltkit',22],['pufflet',15],['foamlet',24]],levels:[7,11]}),
+ meadow:place('meadow','Sunpetal Meadow',{encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14],['fernix',16],['voltigra',8],['vivix-light',2,'legend']],levels:[9,13]}),
+ ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12],['vivix-fire',5]],levels:[12,17]}),
+ fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['glacia',2,'legend']],levels:[14,19]}),
+ verge:place('verge','Quiet Between'),
 });
 export const regionId=id=>Object.hasOwn(REGIONS,id)?id:'town';
 export const region=id=>REGIONS[regionId(id)];
-export function polygonContains(x,y,points){let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [a,b]=points[i],[c,d]=points[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)yes=!yes;}return yes;}
-export function regionWalkable(map,x,y){const r=region(map);return Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x<768&&y<512&&polygonContains(x,y,r.territory)&&!(r.solids||[]).some(p=>polygonContains(x,y,p));}
-export function inHabitat(map,x,y){return region(map).grass.some(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);}
-export function rollEncounter(map,random=Math.random){const r=region(map);if(!r.encounters)return null;const total=r.encounters.reduce((n,[,w])=>n+w,0);let pick=Math.max(0,Math.min(.999999,random()))*total;let id=r.encounters.at(-1)[0];for(const [candidate,w]of r.encounters){pick-=w;if(pick<0){id=candidate;break;}}return {id,level:r.levels[0]+Math.floor(Math.max(0,Math.min(.999999,random()))*(r.levels[1]-r.levels[0]+1)),bondLevel:1,map:regionId(map)};}
+export const regionWalkable=(map,x,y)=>walkable(regionId(map),x,y);
+// Wild Monari live in the tall grass you can see, and nowhere else.
+export const inHabitat=(map,x,y)=>tallGrass(regionId(map),x,y);
+// A habitat keeps pace with whoever explores it, up to its own limit, so there is
+// always a fair fight nearby and the far regions stay the wild ones.
+const WILD_LIMIT={forest:26,coast:30,meadow:36,ridge:46,fen:58};
+export const wildLevel=(map,rolled,lead)=>Math.max(rolled,Math.min(WILD_LIMIT[map]||20,lead-2+rolled%4));
+// A third value of 'legend' keeps a Monari out of the grass until the story is finished.
+export function rollEncounter(map,random=Math.random,legends=false){const r=region(map);if(!r.encounters)return null;const wild=r.encounters.filter(([,,when])=>!when||legends);const total=wild.reduce((n,[,w])=>n+w,0);let pick=Math.max(0,Math.min(.999999,random()))*total;let id=wild.at(-1)[0];for(const [candidate,w]of wild){pick-=w;if(pick<0){id=candidate;break;}}return {id,level:r.levels[0]+Math.floor(Math.max(0,Math.min(.999999,random()))*(r.levels[1]-r.levels[0]+1)),bondLevel:1,map:regionId(map)};}
