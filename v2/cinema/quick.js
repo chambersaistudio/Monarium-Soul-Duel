@@ -18,6 +18,7 @@ const PALETTE = {
   light: { ink: "#1a1003", deep: "#5c3b06", mid: "#d49a1c", hot: "#ffe07a", rgb: "255,235,150", flash: "#fffae0", spark: ["#ffffff", "#ffe07a", "#ffc23c"] },
   fire: { ink: "#1a0503", deep: "#5a0d04", mid: "#c7340a", hot: "#ff8a1f", rgb: "255,150,50", flash: "#ffe0ac", spark: ["#ffd36b", "#ff7a1a", "#ff3d0a"] },
   aether: { ink: "#07041a", deep: "#1f1255", mid: "#6a49d8", hot: "#c9a6ff", rgb: "200,165,255", flash: "#f3ebff", spark: ["#ffffff", "#c9a6ff", "#8fe6ff"] },
+  ice: { ink: "#03101f", deep: "#0b3560", mid: "#4aa3e0", hot: "#bdefff", rgb: "190,240,255", flash: "#f0fcff", spark: ["#ffffff", "#bdefff", "#b9a4ff"] },
   water: { ink: "#020c24", deep: "#06286b", mid: "#1c74e8", hot: "#7fd4ff", rgb: "130,215,255", flash: "#d9f6ff", spark: ["#ffffff", "#7fd4ff", "#2f8dff"] },
 };
 // One piece of the element, pointing right, `s` long.
@@ -188,6 +189,8 @@ const LINES = {
   nimbli: line("bloom", "aether", ["star"], ["NEBULA", "CASCADE"]), zapolotl: line("drop", "water", ["drop", "bolt"], ["REEF", "STORM"]), lambeau: line("drop", "water", ["drop"], ["TIDAL", "CRASH"]),
   foamlet: line("wave", "water", ["drop"], ["SONG OF", "THE SEA"]), gemora: line("beam", "aether", ["crystal"], ["GEODE", "NOVA"], [.94, .10]), fernix: line("rush", "leaf", ["leaf"], ["EMERALD", "CYCLONE"]), prismaris: line("storm", "aether", ["crystal"], ["INFINITE", "FACETS"]),
   wispiki: line("illusion", "ghost", ["flame"], ["PLAYFUL", "ILLUSION"]),
+  shadynt: line("slash", "ghost", ["flame"], ["DESTINY", "HEIST"]), voltigra: line("rush", "thunder", ["bolt"], ["HUNDRED", "VOLT KATA"]), "vivix-fire": line("storm", "fire", ["flame"], ["HEART OF", "EMBERS"]),
+  "vivix-light": line("bloom", "light", ["star"], ["FIRST", "DAWN"]), glacia: line("storm", "ice", ["crystal"], ["ABSOLUTE", "ZERO"]),
   // Only for Miko's grown stage; Miko himself has his own movie.
   miko: line("rush", "light", ["star"], ["LIGHT SWORD", "BARRAGE"]),
 };
@@ -198,6 +201,7 @@ const EYES = {
   glintcub: [[.51, .735], [.79, .72]], gleamfang: [[.60, .49], [.78, .48], 1.6], lavyke: [[.605, .645], [.91, .67]], volkrax: [[.665, .295], 1.8], volkarax: [[.735, .27], 1.9], nimbli: [[.545, .505], [.77, .495]], veilumi: [[.63, .655], [.79, .655], 1.4],
   zapolotl: [[.405, .605], [.775, .595]], reefflash: [[.715, .48], 1.5], lambeau: [[.575, .59], [.88, .59]], rambuoy: [[.48, .51], [.70, .51], 1.3], tidaltor: [[.48, .495], [.69, .49], 1.3], foamlet: [[.45, .61], [.81, .605]], crestwave: [[.64, .445], [.83, .455], 1.4], aqualume: [[.57, .475], 1.6],
   gemora: [[.44, .665], [.77, .705]], fernix: [[.495, .70], [.77, .69]], prismaris: [[.49, .765], [.785, .775]], "prismaris-prime": [[.49, .665], [.665, .655], 1.4], mirox: [[.46, .445], [.64, .44], 1.7], wispiki: [[.49, .66], [.755, .62]], vexmaki: [[.54, .62], [.74, .61], 1.2], malakuro: [[.44, .59], [.59, .59], 1.5],
+  shadynt: [[.585, .48]], shadrift: [[.62, .68], 1.2], shadereave: [[.705, .57], 1.4], voltigra: [[.56, .63], [.82, .64]], "vivix-fire": [[.52, .55], [.775, .55]], "vivix-light": [[.465, .56], [.777, .56]], glacia: [[.515, .545], [.785, .595]],
 };
 export const quickSkins = Object.keys(EYES);
 const made = new Map();

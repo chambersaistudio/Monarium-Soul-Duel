@@ -8,7 +8,7 @@ import {ART_IDS as SERVER_IDS,DEFAULT_OUTLINES as SERVER_DEFAULTS,validateOutlin
 import {createGameArtRouter} from '../server/src/routes/gameArt.ts';
 const requireServer=createRequire(process.cwd()+'/server/package.json'),express=requireServer('express');
 test('client and server register the same independent forms and reviewed defaults including Miko',()=>{
- assert.deepEqual(SERVER_IDS,[...ART_IDS]);assert.deepEqual(SERVER_DEFAULTS,{...DEFAULT_OUTLINES});assert.equal(DEFAULT_OUTLINES.miko,3);assert.equal(DEFAULT_OUTLINES.uvee,0);assert.equal(DEFAULT_OUTLINES['uvee-astral'],0);assert.equal(getOutlineWidth('future-species'),0);assert.equal(getOutlineWidth('bonders/erix'),0);
+ assert.deepEqual(SERVER_IDS,[...ART_IDS]);assert.deepEqual(SERVER_DEFAULTS,{...DEFAULT_OUTLINES});assert.equal(DEFAULT_OUTLINES.miko,0);assert.equal(DEFAULT_OUTLINES.uvee,3);assert.equal(DEFAULT_OUTLINES['uvee-astral'],3);assert.equal(getOutlineWidth('future-species'),0);assert.equal(getOutlineWidth('bonders/erix'),0);
 });
 test('outlines reject invalid widths, unknown asset IDs, partial invalid objects and prototype keys',()=>{
  for(const value of [null,[],{miko:-1},{miko:7},{miko:2.5},{miko:'3'},{future:3},JSON.parse('{"__proto__":3}'),{miko:3,uvee:Infinity}]){assert.throws(()=>validateOutlines(value));assert.throws(()=>validateOutlinePatch(value));}assert.deepEqual(validateOutlines({miko:4,'uvee-astral':0}),{miko:4,'uvee-astral':0});
@@ -26,12 +26,12 @@ test('appearance API reads public settings, authenticates writes, validates valu
  const authorize=(req:any,res:any,next:any)=>req.header('x-admin-secret')==='test-only-admin-key'?next():res.status(401).json({error:'Unauthorized'});
  const app=express();app.use(express.json());app.use('/api/game-art',createGameArtRouter(store,authorize));const server=createServer(app);await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));const address=server.address() as any,base='http://127.0.0.1:'+address.port+'/api/game-art';
  try{
-  const read=await fetch(base+'/settings');assert.equal(read.status,200);assert.equal((await read.json()).outlines.miko,3);assert.equal(read.headers.get('cache-control'),'no-store');assert.equal(read.headers.get('access-control-allow-origin'),'*');assert.equal((await fetch(base+'/admin')).status,401);
+  const read=await fetch(base+'/settings');assert.equal(read.status,200);assert.equal((await read.json()).outlines.uvee,3);assert.equal(read.headers.get('cache-control'),'no-store');assert.equal(read.headers.get('access-control-allow-origin'),'*');assert.equal((await fetch(base+'/admin')).status,401);
   const patch=(body:any,key?:string)=>fetch(base+'/settings',{method:'PATCH',headers:{'content-type':'application/json',...(key?{'x-admin-secret':key}:{})},body:JSON.stringify(body)});
   assert.equal((await patch({revision:0,outlines:{miko:5}})).status,401);assert.equal(updates,0);
   assert.equal((await patch({revision:0,outlines:{miko:9}},'test-only-admin-key')).status,400);assert.equal(updates,0);
-  const saved=await patch({revision:0,outlines:{miko:4,'uvee-astral':0}},'test-only-admin-key');assert.equal(saved.status,200);const current=await saved.json();assert.equal(current.revision,1);assert.equal(current.outlines.miko,4);assert.equal(current.outlines.uvee,0);assert.equal(current.outlines.pangnor,3);
-  assert.equal((await patch({revision:0,outlines:{uvee:6}},'test-only-admin-key')).status,409);assert.equal(record.outlines.uvee,0);assert.equal((await fetch(base+'/admin',{headers:{'x-admin-secret':'test-only-admin-key'}})).status,200);
+  const saved=await patch({revision:0,outlines:{miko:4,'uvee-astral':0}},'test-only-admin-key');assert.equal(saved.status,200);const current=await saved.json();assert.equal(current.revision,1);assert.equal(current.outlines.miko,4);assert.equal(current.outlines.uvee,3);assert.equal(current.outlines.pangnor,3);
+  assert.equal((await patch({revision:0,outlines:{uvee:6}},'test-only-admin-key')).status,409);assert.equal(record.outlines.uvee,3);assert.equal((await fetch(base+'/admin',{headers:{'x-admin-secret':'test-only-admin-key'}})).status,200);
  }finally{await new Promise<void>((resolve,reject)=>server.close(error=>error?reject(error):resolve()));}
 });
 

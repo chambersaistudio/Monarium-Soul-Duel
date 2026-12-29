@@ -17,10 +17,10 @@ export const BONDERS=Object.freeze({
  kai:{name:'Kai',sprite:'kai',level:9,team:['zapolotl','droplet','foamlet','lambeau'],intro:'The waves are perfect right now, so this has to be quick. Unless you’re good. Then the waves can wait.'},
  windbro:{name:'Kit Soren',sprite:'windbro',level:11,team:['pufflet','sparail','nimbli','voltkit'],intro:'Kit Soren, hero of the wind! My sister’s Vaela, the PILLAR, so basically I’m the hero of this meadow. Prepare to be saved! I mean beaten!'},
  amir:{name:'Amir',sprite:'amir',level:14,team:['miko','glintcub','prismaris','voltkit'],intro:'Miko doesn’t like loud rooms or slow hands. Show me yours are fast.'},
- damon:{name:'Damon',sprite:'damon',level:17,team:['flarepaw','lavyke','duskhare','pangnor'],intro:'You’re standing in my training spot. That’s fine. You can be the training.'},
- blackhawk:{name:'Blackhawk',sprite:'blackhawk',level:22,team:['gemora','duskhare','sparail','voltkit'],intro:'I work alone and I bill by the hour. You have my attention for about four minutes.'},
+ damon:{name:'Damon',sprite:'damon',level:17,team:['flarepaw','lavyke','vivix-fire','duskhare'],intro:'You’re standing in my training spot. That’s fine. You can be the training.'},
+ blackhawk:{name:'Blackhawk',sprite:'blackhawk',level:22,team:['gemora','voltigra','sparail','duskhare'],intro:'I work alone and I bill by the hour. You have my attention for about four minutes.'},
  nibbleguy:{name:'Riven',sprite:'nibbleguy',level:19,team:['nimbli','duskhare','prismaris','gemora'],intro:'You can’t hurt what you can’t touch. Go ahead, everybody tries. Nebul’s sitting this one out. You haven’t earned him yet.'},
- dwayne:{name:'Dwayne Holloway',sprite:'dwayne',level:45,team:['wispiki','duskhare','gemora','prismaris'],post:true,intro:'You were looking for me. You found one of me.'},
+ dwayne:{name:'Dwayne Holloway',sprite:'dwayne',level:45,team:['wispiki','shadynt','gemora','prismaris'],post:true,intro:'You were looking for me. You found one of me.'},
  'fen-scout':{name:'Obelisk Order scout',sprite:'obelisk_grunt',level:14,team:['duskhare','chipcub','lavyke','nimbli'],intro:'The transport may be gone, but the Order still has work here. Stay out of our way.'},
 });
 export function bonderWins(save,id){return Math.max(0,Math.floor(id==='amari'?save.amariWins||0:id==='erix'?save.erixWins||0:save.bonderWins?.[id]??(id==='sera'?save.trainerWins||0:0)));}

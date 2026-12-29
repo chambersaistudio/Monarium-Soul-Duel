@@ -49,6 +49,13 @@ tools/hd-art/expansion/takes/
 /v2/assets/hd/wispiki/
 /v2/assets/hd/vexmaki/
 /v2/assets/hd/malakuro/
+/v2/assets/hd/shadynt/
+/v2/assets/hd/shadrift/
+/v2/assets/hd/shadereave/
+/v2/assets/hd/voltigra/
+/v2/assets/hd/vivix-fire/
+/v2/assets/hd/vivix-light/
+/v2/assets/hd/glacia/
 
 # Individually editable technique cels are built from versioned pose keys.
 /v2/assets/hd/*/basic/

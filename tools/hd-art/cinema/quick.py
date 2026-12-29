@@ -25,15 +25,17 @@ LINES = {
     "bloomfawn": ("a6", "b5"), "duskhare": ("b6", "a4"), "chipcub": ("a4", "b6"), "glintcub": ("b5", "b7"), "lavyke": ("b4", "a6"),
     "nimbli": ("a4", "b4"), "zapolotl": ("b4", "b5"), "lambeau": ("b2", "b5"), "foamlet": ("b8", "b6"), "gemora": ("b6", "b5"),
     "fernix": ("a4", "b7"), "prismaris": ("b4", "a6"), "miko": ("b4", "a7"), "wispiki": ("b6", "a2"),
+    "shadynt": ("b6", "a2"), "voltigra": ("a6", "b5"), "vivix-fire": ("b6", "b3"), "vivix-light": ("b6", "a4"), "glacia": ("b6", "b3"),
 }
-STAGES = {"miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
+STAGES = {"miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "shadynt": ["shadrift", "shadereave"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
           "chipcub": ["riftsnout", "riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
           "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"]}
 SKINS = {skin: line for line in LINES for skin in ([] if line == "miko" else [line]) + STAGES.get(line, [])}
 # Head box on the ready stance: left, top, side, as shares of the figure's longer edge.
 HEAD = {"voltkit": (180, 10, 160), "pangnor": (195, 30, 145), "pufflet": (135, 0, 205), "sparail": (130, 0, 210), "budzap": (95, 70, 187), "bloomfawn": (0, 10, 187),
         "duskhare": (20, 30, 140), "chipcub": (130, 10, 210), "glintcub": (130, 5, 194), "lavyke": (175, 95, 165), "nimbli": (70, 50, 210), "zapolotl": (125, 30, 215), "lambeau": (80, 0, 230),
-        "wispiki": (62, 70, 155), "vexmaki": (102, 51, 126), "malakuro": (102, 54, 116)}
+        "wispiki": (62, 70, 155), "vexmaki": (102, 51, 126), "malakuro": (102, 54, 116),
+        "shadynt": (55, 80, 170), "shadrift": (70, 25, 108), "shadereave": (85, 28, 78), "voltigra": (85, 15, 95), "vivix-fire": (105, 35, 125), "vivix-light": (100, 30, 125), "glacia": (95, 20, 80)}
 
 # The same for grown stages, measured on a 512 px battle canvas.
 PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212),

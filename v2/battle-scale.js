@@ -27,6 +27,11 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'fernix':{feet:3,sourceHeight:423,basis:'Upright leaf lizard'},
  'prismaris':{feet:2.5,sourceHeight:395,basis:'Small floating crystal'},
  'wispiki':{feet:2.5,sourceHeight:420,basis:'Small ghost-fire monkey on all fours'},
+ 'shadynt':{feet:2.3,sourceHeight:433,basis:'Tiny floating one-eyed imp'},
+ 'voltigra':{feet:3.6,sourceHeight:383,basis:'Lean upright tiger-cat martial artist'},
+ 'vivix-fire':{feet:2.8,sourceHeight:420,basis:'Small upright fire fox'},
+ 'vivix-light':{feet:2.8,sourceHeight:420,basis:'Small upright light fox'},
+ 'glacia':{feet:4.3,sourceHeight:423,basis:'Tall floating ice crystal queen'},
  // Grown stages. Bigger than their young, and still small enough for a phone.
  mirox:{feet:4.5,sourceHeight:367,basis:'Tall adult martial artist'},
  volkrax:{feet:4.1,sourceHeight:347,basis:'Long-necked young drake'},
@@ -50,6 +55,8 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'voltrike':{feet:3.1,sourceHeight:365,basis:'Running rail raptor'},
  'vexmaki':{feet:3.5,sourceHeight:420,basis:'Lean crouching ghost-fire monkey'},
  'malakuro':{feet:4.9,sourceHeight:420,basis:'Tall phantom-flame master with a staff'},
+ 'shadrift':{feet:3.5,sourceHeight:414,basis:'Lanky floating shade'},
+ 'shadereave':{feet:4.9,sourceHeight:372,basis:'Giant clawed shade with a ring tail'},
  'prismaris-prime':{feet:4.7,sourceHeight:422,basis:'Tall crystal guardian'},
 });
 export function battleVisualScale(id){const rule=BATTLE_SIZE_GUIDE[id];return rule?rule.feet/3*350/rule.sourceHeight:1;}

@@ -10,6 +10,7 @@ import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
+import {loadNames} from "./monari-names.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
 import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
@@ -56,7 +57,7 @@ import { creature, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./
 import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { MOVIES } from "./cinema/bursts.js";
 
-const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames()]);
+const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames()]);
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
 let codexState={search:"",filter:"all"};
@@ -67,7 +68,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.1";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.2";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -549,7 +550,7 @@ function travel(map){
 function recover(){save.map="town";Object.assign(save,REGIONS.town.landmarks.camp);healTeam(save);persist();beginField();hint("Field station · every partner fully restored");}
 function offerWild(){
   if(panel||!save.renzoDone||save.map==="town")return;
-  const record=rollEncounter(save.map);if(!record)return;
+  const record=rollEncounter(save.map,Math.random,!beatOf(save));if(!record)return;
   record.level=wildLevel(save.map,record.level,save.partners[save.active].level);
   if(!save.seen.includes(record.id))save.seen.push(record.id);persist();
   const leave=()=>{if(field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}closePanel();};

@@ -1,4 +1,4 @@
-import {fromLines} from './new-lines.js';
+import {NEW_LINES,fromLines} from './new-lines.js';
 import {compatible} from '../src/data/codex/sharedBattleCatalog.ts';
 import {applyArchetypes,learnableFor} from './archetypes.js';
 export const MOVE_ELEMENTS=['Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Aether','Ice','Neutral'];
@@ -79,9 +79,9 @@ const basicDefinitions={
 export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
  if(id==='miko')m.profile.capabilities.push('Feet');
  m.basic=basicDefinitions[id]||{name:m.moves[0],contacts:[.54],motion:m.profile.capabilities.includes('Claws')?'claws':m.profile.capabilities.includes('Paws')?'paw':'ram',summary:m.profile.capabilities.includes('Claws')?'A quick claw swipe.':'A compact species-specific contact.'};m.moves[0]=m.basic.name;
- m.techniques=m.techniques.map((t,i)=>({...t,level:[1,3,7,10][i],animationClip:'tech-'+i,summary:t.summary||t.name+' · '+(t.kind==='support'?'A restorative stance.':t.clip==='guard'?'A braced defensive stance.':t.clip==='cast'?'Gather, release and recover.':'Approach, make contact, then recover.'),motion:t.clip==='guard'?'ward':t.kind==='support'?'field':t.clip==='heavy'?'ram':t.clip==='cast'?(i===3?'twins':i===2?'wave':'bolt'):'claws'}));
+ m.techniques=m.techniques.map((t,i)=>({...t,level:[1,3,7,10][i],animationClip:'tech-'+i,summary:t.summary||t.name+' · '+(t.kind==='support'?'A restorative stance.':t.clip==='guard'?'A braced defensive stance.':t.clip==='cast'?'Gather, release and recover.':'Approach, make contact, then recover.'),motion:NEW_LINES[id]&&t.motion?t.motion:t.clip==='guard'?'ward':t.kind==='support'?'field':t.clip==='heavy'?'ram':t.clip==='cast'?(i===3?'twins':i===2?'wave':'bolt'):'claws'}));
  }
- for(const m of Object.values(roster))for(const t of m.techniques){if(t.motion==='twins'&&t.clip==='cast')Object.assign(t,{shots:[.30,.54]});}
+ for(const m of Object.values(roster))for(const t of m.techniques){if(t.motion==='twins'&&t.clip==='cast')Object.assign(t,{shots:t.shots||[.30,.54]});}
  const d=roster.duskhare;d.moves[3]='Eclipse Pursuit';d.techniques=[
  {...d.techniques[0],name:'Crescent Cross',clip:'strike',kind:'melee',category:'Physical',contacts:[.40,.62],duration:1.1,motion:'claws',summary:'Two crossing claw cuts; total power is split across both hits.'},
  {...d.techniques[1],name:'Shadow Pulse',clip:'cast',kind:'projectile',motion:'bolt',summary:'Gather Dark Aura at the hip, then release one aimed pulse.'},

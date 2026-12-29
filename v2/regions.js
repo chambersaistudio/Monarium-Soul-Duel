@@ -8,9 +8,9 @@ export const REGIONS = Object.freeze({
  town:place('town','Starter Town'),
  forest:place('forest','Soulwood Glade',{encounters:[['sproutodon',28],['pufflet',27],['miko',20],['voltkit',15],['flarepaw',10],['fernix',9]],levels:[5,9]}),
  coast:place('coast','Prism Coast',{encounters:[['droplet',35],['pangnor',28],['voltkit',22],['pufflet',15],['foamlet',24]],levels:[7,11]}),
- meadow:place('meadow','Sunpetal Meadow',{encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14],['fernix',16]],levels:[9,13]}),
- ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12]],levels:[12,17]}),
- fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5]],levels:[14,19]}),
+ meadow:place('meadow','Sunpetal Meadow',{encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14],['fernix',16],['voltigra',8],['vivix-light',2,'legend']],levels:[9,13]}),
+ ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12],['vivix-fire',5]],levels:[12,17]}),
+ fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['glacia',2,'legend']],levels:[14,19]}),
  verge:place('verge','Quiet Between'),
 });
 export const regionId=id=>Object.hasOwn(REGIONS,id)?id:'town';
@@ -22,4 +22,5 @@ export const inHabitat=(map,x,y)=>tallGrass(regionId(map),x,y);
 // always a fair fight nearby and the far regions stay the wild ones.
 const WILD_LIMIT={forest:26,coast:30,meadow:36,ridge:46,fen:58};
 export const wildLevel=(map,rolled,lead)=>Math.max(rolled,Math.min(WILD_LIMIT[map]||20,lead-2+rolled%4));
-export function rollEncounter(map,random=Math.random){const r=region(map);if(!r.encounters)return null;const total=r.encounters.reduce((n,[,w])=>n+w,0);let pick=Math.max(0,Math.min(.999999,random()))*total;let id=r.encounters.at(-1)[0];for(const [candidate,w]of r.encounters){pick-=w;if(pick<0){id=candidate;break;}}return {id,level:r.levels[0]+Math.floor(Math.max(0,Math.min(.999999,random()))*(r.levels[1]-r.levels[0]+1)),bondLevel:1,map:regionId(map)};}
+// A third value of 'legend' keeps a Monari out of the grass until the story is finished.
+export function rollEncounter(map,random=Math.random,legends=false){const r=region(map);if(!r.encounters)return null;const wild=r.encounters.filter(([,,when])=>!when||legends);const total=wild.reduce((n,[,w])=>n+w,0);let pick=Math.max(0,Math.min(.999999,random()))*total;let id=wild.at(-1)[0];for(const [candidate,w]of wild){pick-=w;if(pick<0){id=candidate;break;}}return {id,level:r.levels[0]+Math.floor(Math.max(0,Math.min(.999999,random()))*(r.levels[1]-r.levels[0]+1)),bondLevel:1,map:regionId(map)};}

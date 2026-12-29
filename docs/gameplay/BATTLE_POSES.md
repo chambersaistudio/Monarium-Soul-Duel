@@ -69,3 +69,13 @@ A stage needs the same sheets as its young form, in the same order. Draw them fr
 ## Playful Illusion
 
 Wispiki, Vexmaki and Malakuro have six ghost drawings each (`v2/assets/cinema/quick/<skin>/g1-g6.webp`: grin, laugh, run, gather, leap, claw), cut with `quick.py ghosts <folder>`. The Soul Burst movie is `illusion` in `v2/cinema/quick.js`. In the fight, `copies: n` on a move or `burstSpec` makes silhouettes rush in with the real one, and a boost with `decoys: n` leaves illusions that each take one whole attack (`v2/illusions.js` draws, `duel.js` decides). Soul Bursts and ground attacks are never fooled.
+
+## Redrawing an older design (Dec 29)
+
+The creator's older designs have no bold outline and sometimes washed-out colour. The order that worked for Shadynt, Voltigra, Vivix and Glacia:
+
+1. One Sunburst picture from the original: whole body left, large bust right, vivid colour, near-black outline. For a sheet with several stages, one picture per stage.
+2. Two Nano Banana 3 pose sheets from that picture, not from the original.
+3. Everyone faces right. A pose drawn facing left goes in `MIRROR` in `cut.py`; a whole picture facing left is flipped before `portraits/cut.py`.
+4. Body, tail and limb count are written out in every prompt (Shadynt has one eye and no arms, his grown forms have two arms and no legs).
+

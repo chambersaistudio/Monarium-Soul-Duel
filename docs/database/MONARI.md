@@ -908,4 +908,183 @@
 | 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Silent Inferno | Fire | Special | Run-up | 42 | 34 | 10s | Damage only. |
 
+## Shadynt
+
+`shadynt` · Dark · Trickster shade · Balanced · Wisp
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 78 | 52 | 35 | 60 | 42 | 68 |
+
+**Abilities:** Sticky Fingers (from the start), Shiny Things (wakes up at Lv. 12), Gone Already (opens at Bond 6)
+
+**Stages:** Shadynt → Shadrift (Lv. 20) → Shadereave (Lv. 40)
+
+**Always has:** Basic: Snatch (Run-up) · Charged: Pounce From Nowhere (Run-up) · Soul Burst: Destiny Heist (Run-up)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Shade Bite ★ | Dark | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Evil Eye ★ | Dark | Special | Long range | 22 | 23 | 4.5s | Disrupts 6 Sync |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Tail Flicker ★ | Fire | Physical | Counter | 23 | 23 | 5.5s | Damage only. |
+| 8 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 10 | Light Fingers ★ | Dark | Special | Run-up | 27 | 29 | 7.5s | Drains 10 Aura |
+| 11 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
+| 13 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Pocket Dark | Dark | Status | Support | — | 14 | 13s | Leaves 1 illusions for 6s. Each takes one whole attack |
+| 16 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 19 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 21 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
+| 24 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 27 | Dread Breath | Dark | Special | Long range | 28 | 28 | 6s | Disrupts 10 Sync |
+| 28 | Borrowed Light | Dark | Special | Long range | 30 | 26 | 7s | Heals for 30% of the damage |
+| 29 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
+| 32 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
+| 35 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 38 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Thousand Pockets | Dark | Special | Run-up | 42 | 33 | 10s | Drains 14 Aura |
+
+## Voltigra
+
+`voltigra` · Thunder · Lightning-fist master · Physical · Feral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 84 | 66 | 40 | 34 | 38 | 73 |
+
+**Abilities:** First Strike (from the start), Thunder Stance (wakes up at Lv. 12), One Breath (opens at Bond 6)
+
+**Always has:** Basic: Volt Kata (Run-up) · Charged: Heaven’s Heel (Run-up) · Soul Burst: Hundred-Volt Kata (Run-up)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Spark Fist ★ | Thunder | Physical | Run-up | 19 | 18 | 3.4s | Damage only. |
+| 3 | Static Palm ★ | Thunder | Physical | Long range | 22 | 22 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Lightning Roundhouse ★ | Thunder | Physical | Counter | 25 | 24 | 5.8s | Stun · 0.25s |
+| 10 | Flash Kick ★ | Thunder | Physical | Run-up | 30 | 29 | 7s | Damage only. |
+| 11 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 14 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Storm Breath | Thunder | Status | Support | — | 14 | 12s | Damage +15%, Speed +15% for 7s |
+| 18 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 22 | Spark Knuckle | Thunder | Physical | Run-up | 24 | 24 | 4s | Damage only. |
+| 27 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 28 | Skyfall Point | Thunder | Special | Ground strike | 32 | 26 | 7s | Damage only. |
+| 31 | Thunder Palm | Thunder | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 35 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 39 | Grounding Ward | Thunder | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Eight Claps of Thunder | Thunder | Physical | Run-up | 43 | 33 | 9.5s | Damage only. |
+
+## Fire Vivix
+
+`vivix-fire` · Fire · Ember brawler · Balanced · Feral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 83 | 61 | 38 | 56 | 40 | 60 |
+
+**Abilities:** Awakened Ember (from the start), Hot Temper (wakes up at Lv. 12), Same Heartbeat (opens at Bond 6)
+
+**Always has:** Basic: Scrap (Run-up) · Charged: Cinder Heel (Run-up) · Soul Burst: Heart of Embers (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Ember Knuckle ★ | Fire | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Cinder Toss ★ | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Flare Tail ★ | Fire | Physical | Counter | 25 | 24 | 6s | Burn · 3s |
+| 10 | Furnace Howl ★ | Fire | Special | Long range | 28 | 30 | 7.5s | Burn · 3s |
+| 11 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 14 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Feed the Fire | Fire | Status | Support | — | 15 | 13s | Damage +20% for 7s |
+| 17 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 21 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 24 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 26 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 28 | Wildfire Ring | Fire | Special | Ground strike | 32 | 26 | 7s | Burn · 3s |
+| 29 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 31 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 33 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 36 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | Burn · 4s |
+| 38 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 45 | Last Ember | Fire | Physical | Run-up | 43 | 34 | 10s | Damage only. |
+
+## Light Vivix
+
+`vivix-light` · Light · Dawn guardian · Balanced · Feral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 88 | 50 | 41 | 58 | 48 | 55 |
+
+**Abilities:** First Light (from the start), Warm Hands (wakes up at Lv. 12), Never Alone (opens at Bond 6)
+
+**Always has:** Basic: Sunny Paws (Run-up) · Charged: Sunrise Kick (Run-up) · Soul Burst: First Dawn (Ground strike)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Glow Punch ★ | Light | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Daybeam ★ | Light | Special | Long range | 23 | 23 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Halo Tail ★ | Light | Special | Counter | 24 | 24 | 6s | Pushes back on a clean hit |
+| 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 10 | Kindle ★ | Light | Special | Ground strike | 26 | 30 | 8s | Heals for 40% of the damage |
+| 11 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 12 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Good Morning | Light | Status | Support | — | 17 | 14s | Restores 7% HP · Brings sunlight for 12s |
+| 16 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 18 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 20 | Lumen Palm | Light | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 23 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 25 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 28 | Comet Hug | Light | Special | Run-up | 32 | 26 | 7s | Damage only. |
+| 29 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 30 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 33 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 35 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 38 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Dawn Chorus | Light | Special | Long range | 42 | 34 | 10s | Damage only. |
+
+## Glacia
+
+`glacia` · Ice / Aether · Ice aetherling · Special · Astral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 84 | 30 | 46 | 72 | 58 | 50 |
+
+**Abilities:** Cryo Divinity (from the start), Absolute Zero Aura (wakes up at Lv. 12), Deep Winter (opens at Bond 6)
+
+**Always has:** Basic: Rime Touch (Long range) · Charged: Glacier Step (Run-up) · Soul Burst: Absolute Zero (Ground strike)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Frost Ribbon ★ | Ice | Special | Long range | 19 | 17 | 3.5s | Slow · 2s |
+| 3 | Winter’s Kiss ★ | Ice | Special | Long range | 23 | 23 | 4.8s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Crystal Waltz ★ | Ice | Special | Counter | 24 | 23 | 6s | Slow · 3s |
+| 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 9 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 10 | Cryo Prison ★ | Ice | Special | Ground strike | 30 | 31 | 8s | Stun · 0.25s |
+| 11 | Frost Dart | Ice | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 13 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Snow Mantle | Ice | Status | Support | — | 15 | 12s | Damage taken −22% for 8s |
+| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 17 | Twin Icicles | Ice | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 20 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 22 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 24 | Sleet Wave | Ice | Special | Long range | 24 | 25 | 5s | Pushes back on a clean hit |
+| 26 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 28 | Aurora Verse | Aether | Special | Long range | 32 | 25 | 7s | Damage only. |
+| 29 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 32 | Frost Field | Ice | Special | Ground strike | 26 | 29 | 7s | Slow · 3s |
+| 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 36 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 39 | Ice Ward | Ice | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 41 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Silent Kingdom | Ice | Special | Ground strike | 43 | 33 | 10.5s | Slow · 4s |
+
 ★ part of the starting four.
