@@ -1805,3 +1805,6 @@ button:active,
 .dex-facts{align-items:center}.dex-facts>span:has(.element-icon){padding:0;background:none}
 /* A long place name never slides under the objective. */
 .location{min-width:0}.location>div,.location>span{min-width:0}.location strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Sideways on a phone the button is small, so its name sits inside it. */
+@media (orientation:landscape) and (max-height:480px){.action-circle{gap:0;line-height:1}.action-circle span{font-size:11px;margin-top:2px}}

@@ -351,7 +351,7 @@ test("old saves resume on walkable ground near their previous landmark", async (
     assert.ok(canWalk(position.x, position.y));
     assert.ok(Math.hypot(position.x - point.x, position.y - point.y) < 15);
     assert.deepEqual(
-      savedPosition({ ...position, worldRevision: 2 }),
+      savedPosition({ ...position, worldRevision: 3 }),
       position,
     );
   }

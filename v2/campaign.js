@@ -4,6 +4,7 @@ import {BONDERS,bonderEncounter,recordBonderWin} from './bonders.js';
 import {ids,monari,starterIds} from './data.js';
 import {partnerRecord,levelHealth,migratePartners,awardExperience} from './progression.js';
 import {REGIONS,region,regionId} from './regions.js';
+import {arrival,walkable} from './maps/build.js';
 import {normalizeLoadout,moveLibrary,opponentLoadout} from './loadouts.js';
 // Which version of the learnsets a save was made with.
 export const LESSONS=2;
@@ -12,7 +13,7 @@ export const SAVE_KEY='monarium:first-rift:2';
 const valid=id=>ids.includes(id);
 const count=n=>Number.isFinite(Number(n))?Math.max(0,Math.min(9999,Math.floor(Number(n)))):0;
 const list=value=>Array.isArray(value)?[...new Set(value.filter(valid))]:[];
-export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:2,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},known:{},abilities:{},anchors:{},lessons:LESSONS,renzoDone:false,rescued:false,...REGIONS.town.spawn};}
+export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},known:{},abilities:{},anchors:{},lessons:LESSONS,renzoDone:false,rescued:false,...REGIONS.town.spawn};}
 export function migrateCampaign(source){
  if(!source||source.version!==2||typeof source!=='object')return null;
  const next=createCampaign(),starter=valid(source.starter)?source.starter:null;
@@ -23,7 +24,7 @@ export function migrateCampaign(source){
  const partners=migratePartners(collection,starter,source.partners);
  const known=knownMoves(collection,partners,source);
  const health=Object.fromEntries(collection.map(id=>{const max=levelHealth(monari[id].stats.hp,partners[id].level),hp=source.health?.[id];return[id,Number.isFinite(hp)?Math.max(0,Math.min(max,Math.floor(hp))):max]}));
- return {...next,starter,collection,team,partners,known,loadouts:Object.fromEntries(collection.map(id=>[id,normalizeLoadout(id,source.loadouts?.[id],partners[id].level,known[id])])),abilities:pickAbilities(collection,partners,source.abilities),anchors:Object.fromEntries(collection.map(id=>[id,anchorStage(id,partners[id].level,source.anchors?.[id])])),lessons:LESSONS,health,map,renzoDone,stage:starter?(renzoDone?2:1):0,active:team.includes(source.active)?source.active:team[0]||null,seen:[...new Set([...list(source.seen),...collection])],researched:list(source.researched),wins:count(source.wins),erixWins:count(source.erixWins),amariWins:count(source.amariWins),trainerWins:count(source.trainerWins),bonderWins:Object.fromEntries(Object.keys(BONDERS).filter(id=>!['amari','erix'].includes(id)&&(Object.hasOwn(source.bonderWins||{},id)||(id==='sera'&&count(source.trainerWins)>0))).map(id=>[id,count(source.bonderWins?.[id]??(id==='sera'?source.trainerWins:0))])),rescued:Boolean(source.rescued),x:Number.isFinite(source.x)&&source.campaignRevision===1?source.x:region(map).spawn.x,y:Number.isFinite(source.y)&&source.campaignRevision===1?source.y:region(map).spawn.y};
+ return {...next,starter,collection,team,partners,known,loadouts:Object.fromEntries(collection.map(id=>[id,normalizeLoadout(id,source.loadouts?.[id],partners[id].level,known[id])])),abilities:pickAbilities(collection,partners,source.abilities),anchors:Object.fromEntries(collection.map(id=>[id,anchorStage(id,partners[id].level,source.anchors?.[id])])),lessons:LESSONS,health,map,renzoDone,stage:starter?(renzoDone?2:1):0,active:team.includes(source.active)?source.active:team[0]||null,seen:[...new Set([...list(source.seen),...collection])],researched:list(source.researched),wins:count(source.wins),erixWins:count(source.erixWins),amariWins:count(source.amariWins),trainerWins:count(source.trainerWins),bonderWins:Object.fromEntries(Object.keys(BONDERS).filter(id=>!['amari','erix'].includes(id)&&(Object.hasOwn(source.bonderWins||{},id)||(id==='sera'&&count(source.trainerWins)>0))).map(id=>[id,count(source.bonderWins?.[id]??(id==='sera'?source.trainerWins:0))])),rescued:Boolean(source.rescued),...(source.worldRevision===3&&walkable(map,source.x,source.y)?{x:source.x,y:source.y}:region(map).spawn)};
 }
 // Moves got new levels when the learnsets were spread out to level 50. Whatever a
 // partner had already learned by then, it still knows.
@@ -39,7 +40,7 @@ const settle=(save,id)=>{(save.known||={})[id]=[];(save.abilities||={})[id]=mona
 export function selectStarter(save,id){if(save.starter||!starterIds.includes(id))return false;save.starter=save.active=id;save.team=[id];save.collection=[id];save.partners[id]=partnerRecord(id,{}, {level:5,bondLevel:3});save.loadouts[id]=normalizeLoadout(id,null,5);settle(save,id);save.seen=[id];save.stage=1;healTeam(save);return true;}
 export function joinPartner(save,id,level){if(!valid(id)||save.collection.includes(id))return false;save.collection.push(id);settle(save,id);save.loadouts[id]=normalizeLoadout(id,opponentLoadout(id,level),level);save.partners[id]=partnerRecord(id,{}, {level,bondLevel:1});if(save.team.length<PARTY_LIMIT)save.team.push(id);save.health[id]=maximumHP(save,id);if(!save.seen.includes(id))save.seen.push(id);return true;}
 export function toggleParty(save,id){if(!save.collection.includes(id))return 'Unknown partner';if(save.team.includes(id)){if(save.team.length===1)return 'Keep at least one field partner';save.team=save.team.filter(other=>other!==id);if(save.active===id)save.active=save.team[0];return '';}if(save.team.length>=PARTY_LIMIT)return 'Four field partners maximum. Move one to reserve first.';save.team.push(id);return '';}
-export function changeRegion(save,map){if(!Object.hasOwn(REGIONS,map)||(!save.renzoDone&&map!=='town'))return false;save.map=map;Object.assign(save,region(map).spawn);return true;}
+export function changeRegion(save,map){if(!Object.hasOwn(REGIONS,map)||(!save.renzoDone&&map!=='town'))return false;const from=regionId(save.map);save.map=map;Object.assign(save,arrival(map,from));return true;}
 export function encounterOptions(save,kind,record){
  if(kind==='amari'||kind==='erix')return bonderEncounter(save,kind);
  if(record?.trainerId&&Object.hasOwn(BONDERS,record.trainerId))return bonderEncounter(save,record.trainerId);

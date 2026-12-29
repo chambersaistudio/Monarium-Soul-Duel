@@ -42,7 +42,7 @@ test('all region landmarks are reachable from each other at mobile simulation ra
  }
 });
 test('grass encounters require movement, have an entry grace and do not retrigger while pending',()=>{
- const s=fresh();s.map='forest';s.renzoDone=true;Object.assign(s,{x:400,y:280});let encounters=0;const f=new Field(s,{save(){},interact(){},encounter(){encounters++}});f.encounterThreshold=5;
+ const s=fresh();s.map='forest';s.renzoDone=true;Object.assign(s,{x:430,y:640});let encounters=0;const f=new Field(s,{save(){},interact(){},encounter(){encounters++}});f.encounterThreshold=5;
  for(let n=0;n<60;n++)f.update(1/60,1,0);assert.equal(encounters,0);f.encounterGrace=0;f.update(1,0,0);assert.equal(encounters,0);for(let n=0;n<50;n++)f.update(1/60,-1,0);assert.equal(encounters,1);for(let n=0;n<20;n++)f.update(1/60,1,0);assert.equal(encounters,1);
 });
 test('full assignment persists partner growth, rescue, rival escalation and research across save recovery',()=>{

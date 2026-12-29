@@ -43,7 +43,7 @@ import {
   warmDuel,
   warmStage,
 } from "./media.js";
-import { prepareArena, prepareWorld } from "./world-art.js";
+import { prepareArena } from "./world-art.js";
 import { Field } from "./field.js";
 import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
@@ -440,12 +440,18 @@ function beginField() {
   renderFieldHUD();
   const partners = save.active ? [save.active] : ids;
   Promise.all([
-    prepareWorld(save.map),
+    warmField(scene),
     warmWalker(save.avatar),
     appearanceReady.then(()=>Promise.all(partners.flatMap(id=>[...new Set([id,save.partners?.[id]?stageSkin(id,anchorStage(id,save.partners[id].level,save.anchors?.[id])):id])]).map(warmCreature))),
   ]).then(() => {
     if (mode === "field" && field === scene) delete app.dataset.loading;
   });
+}
+// The ground is painted a square at a time, so the page never locks up.
+async function warmField(scene) {
+  await new Promise(done => setTimeout(done, 30));
+  while (field === scene && scene.warm(width, height) > 0) await new Promise(done => setTimeout(done, 0));
+  scene.ready = true;
 }
 function renderFieldHUD() {
   cancelInput();
@@ -1120,7 +1126,7 @@ function resize() {
   width = app.clientWidth;
   height = app.clientHeight;
   // Match a phone's native pixel density, with a budget for large tablets.
-  const dpr = Math.min(
+  const dpr = softness * Math.min(
     window.devicePixelRatio || 1,
     3,
     2880 / Math.max(width, height),
@@ -1133,6 +1139,13 @@ function resize() {
   ctx.imageSmoothingQuality = "high";
 }
 new ResizeObserver(resize).observe(app);
+// A slower phone gets a slightly softer map before it gets a jerky one.
+let fieldFrames = 0, softness = 1, pace = 16, paceAt = 0;
+function keepPace(t) {
+  if (paceAt && t - paceAt < 250) pace += (t - paceAt - pace) * .04;
+  paceAt = t;
+  if (fieldFrames > 150 && pace > 25 && softness > .5) { softness -= .17; pace = 16; fieldFrames = 0; resize(); }
+}
 function tick(t) {
   const elapsed = document.hidden
     ? 0
@@ -1166,7 +1179,7 @@ function tick(t) {
       if (btn)
         btn.textContent = (["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
     }
-    field.draw(ctx, width, height);
+    if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); keepPace(t); }
   } else if (mode === "battle" && duel) {
     for (let i = 0; i < steps && !panel && !movie; i++) duel.update(dt);
     drawBattle();
