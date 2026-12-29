@@ -63,3 +63,6 @@ Preview only, PR #44. In landscape both fighters stand further back and the grou
 
 ## Dec 29, 2026 · Five new lines, rename and evolution editor (Unsent)
 Preview only, PR #44, version 3.2, awaiting creator approval. Redrawn from the creator's "Monari" folder with vivid colour and the shared black outline, each with 16 battle poses, moves, abilities and a Soul Burst: Shadynt → Shadrift → Shadereave (Aether Fen), Voltigra (Sunpetal Meadow), Fire Vivix (Cinder Ridge), and two Mythic ones that only appear once the story is finished: Light Vivix and Glacia. Working names, the creator will rename: Shadrift, Shadereave, Voltigra. `/admin/database` can now rename any Monari or stage (typed or suggested), mark a stage approved, needs work or placeholder, and draw a stage with a chosen image model and a default prompt. Names and reviews work on one device now; publishing them and drawing need the server update (migrations 009 and 010) that goes out with production. Fixed: moves of the newer lines all used the same four stock effects; each now plays its own.
+
+## Dec 29, 2026 · Amir and Amari (Unsent)
+Preview only, PR #44. The creator decided how Amir and Amari are connected, and it is now in the story: one new scene in chapter 4 and a longer last scene. Saves from before continue at the right place.

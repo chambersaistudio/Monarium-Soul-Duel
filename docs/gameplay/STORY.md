@@ -11,6 +11,6 @@ Character art: everyone is redrawn from the creator's own pictures (his Drive fo
 
 Names (Dec 29): Dwayne is Dwayne "Wayne" Holloway, no relation to Marina Vale. Vaela's little brother is Kit Soren (id `windbro`). The boy in black is Riven (id `nibbleguy`) and his ghost partner is Nebul, who has no game art yet, so Riven says he is sitting out. The ids stay as they are for saves.
 
-Undecided, so left open in the game: how Amir and Amari are connected.
+Amir (the creator's decision, Dec 29): he is the son of Dr. Kaelen Voss, the partner of Amari's father. Both boys were marked the same night. Amari's anger came out as fights and drew Umbrelet to him; Amir knows part of the truth and turned it into helping people home. The beat `amir` (chapter 4) and the end of `home` carry this. What exactly happened that night is left for Dr. Voss to tell in the series. Erix is an Aurelin, so nobody else is called Voss.
 
-A new beat in the middle of the list moves every saved place after it. Add it to `migrateStory` with a new version number, the way `dwayne` (v2) is.
+A new beat in the middle of the list moves every saved place after it. Add it to `ADDED` in `engine.js` with the next version number, the way `dwayne` (v2) and `amir` (v3) are.

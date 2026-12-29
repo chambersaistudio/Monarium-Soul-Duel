@@ -614,7 +614,7 @@ function interact(location){
   if(location==="scout"){offerWild();return;}
   if(Object.hasOwn(BONDERS,location)&&!['amari','erix'].includes(location)){
     const b=BONDERS[location],record=bonderEncounter(save,location);
-    story(b.sprite,b.name,b.intro+' '+(record.wins?'Rematch '+(record.wins+1)+'. ':'')+'Team: '+record.team.map(r=>monari[r.id].name+' Lv. '+r.level).join(', ')+'.',()=>startBattle(save.active,record.id,'trainer',record),'Challenge · '+record.team.length+' Monari');return;
+    story(b.sprite,b.name,(b.after&&storyOf(save).done?b.after:b.intro)+' '+(record.wins?'Rematch '+(record.wins+1)+'. ':'')+'Team: '+record.team.map(r=>monari[r.id].name+' Lv. '+r.level).join(', ')+'.',()=>startBattle(save.active,record.id,'trainer',record),'Challenge · '+record.team.length+' Monari');return;
   }
   if(location==="arena"){
     const record=encounterOptions(save,"renzo");

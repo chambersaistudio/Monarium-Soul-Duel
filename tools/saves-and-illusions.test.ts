@@ -19,10 +19,11 @@ test('slots never touch each other: play, copy, delete',()=>{
  eraseSlot(b,1);assert.equal(readSlot(b,1),null);assert.equal(anySave(b),true);
 });
 test('a story saved before Dwayne walked in goes on from the same scene',()=>{
- const met=BEATS.findIndex((b:any)=>b.id==='dwayne');
- assert.equal(migrateStory({at:met-1,step:1}).at,met-1);assert.equal(BEATS[migrateStory({at:met,step:0}).at].id,'dwayne');
- assert.equal(BEATS[migrateStory({at:met,step:2}).at].id,'moon');assert.equal(BEATS[migrateStory({at:met+1,step:0}).at].id,'zyren');
- assert.equal(migrateStory({v:2,at:met+1,step:0}).at,met+1);
+ // Every save, from either older version, still points at the beat it was on.
+ for(const [v,later] of [[1,['dwayne','amir']],[2,['amir']],[3,[]]] as [number,string[]][]){const then=BEATS.map((b:any)=>b.id).filter((id:string)=>!later.includes(id));
+  then.forEach((id:string,at:number)=>{const mid=migrateStory({v,at,step:1}),fresh=migrateStory({v,at,step:0});assert.equal(BEATS[mid.at].id,id);const waiting=BEATS[BEATS.findIndex((b:any)=>b.id===id)-1]?.id;assert.equal(BEATS[fresh.at].id,later.includes(waiting)?waiting:id);assert.equal(mid.v,3);});
+  assert.equal(migrateStory({v,at:then.length,step:0,done:true}).at,BEATS.length);}
+ assert.equal(migrateStory({at:4,step:1}).at,4);
 });
 test('everyone who speaks or challenges you has a portrait and a figure',()=>{
  for(const id of new Set([...Object.values(CAST).map((c:any)=>c.sprite),...Object.values(BONDERS).map((b:any)=>b.sprite)].filter(Boolean)))for(const f of ['portrait.webp','down/00.webp'])assert.ok(existsSync('v2/assets/hd/bonders/'+id+'/'+f),id+' '+f);

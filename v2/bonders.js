@@ -16,7 +16,7 @@ export const BONDERS=Object.freeze({
  caleb:{name:'Caleb',sprite:'caleb',level:7,team:['lambeau','droplet','foamlet','bloomfawn'],intro:'Lambeau says hi! Well, she says baa. It means let’s battle! …I’m pretty sure it does.'},
  kai:{name:'Kai',sprite:'kai',level:9,team:['zapolotl','droplet','foamlet','lambeau'],intro:'The waves are perfect right now, so this has to be quick. Unless you’re good. Then the waves can wait.'},
  windbro:{name:'Kit Soren',sprite:'windbro',level:11,team:['pufflet','sparail','nimbli','voltkit'],intro:'Kit Soren, hero of the wind! My sister’s Vaela, the PILLAR, so basically I’m the hero of this meadow. Prepare to be saved! I mean beaten!'},
- amir:{name:'Amir',sprite:'amir',level:14,team:['miko','glintcub','prismaris','voltkit'],intro:'Miko doesn’t like loud rooms or slow hands. Show me yours are fast.'},
+ amir:{name:'Amir',sprite:'amir',level:14,team:['miko','glintcub','prismaris','voltkit'],intro:'Miko doesn’t like loud rooms or slow hands. Show me yours are fast.',after:'Amari and I go out together now. He’s loud. Turns out lost people like that, they can hear us coming. …Okay. Timing. Show me.'},
  damon:{name:'Damon',sprite:'damon',level:17,team:['flarepaw','lavyke','vivix-fire','duskhare'],intro:'You’re standing in my training spot. That’s fine. You can be the training.'},
  blackhawk:{name:'Blackhawk',sprite:'blackhawk',level:22,team:['gemora','voltigra','sparail','duskhare'],intro:'I work alone and I bill by the hour. You have my attention for about four minutes.'},
  nibbleguy:{name:'Riven',sprite:'nibbleguy',level:19,team:['nimbli','duskhare','prismaris','gemora'],intro:'You can’t hurt what you can’t touch. Go ahead, everybody tries. Nebul’s sitting this one out. You haven’t earned him yet.'},

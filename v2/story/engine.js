@@ -4,12 +4,14 @@ import { CAST, PILLARS } from './cast.js';
 import { REGIONS } from '../regions.js';
 import { bonderEncounter } from '../bonders.js';
 export const SAY = 0, DOING = 1, WON = 2;
-export const createStory = () => ({ v: 2, at: 0, step: SAY, got: [], flags: {}, light: '', seals: [], card: 0, heard: '', done: false });
+const ADDED = [{ v: 2, id: 'dwayne' }, { v: 3, id: 'amir' }], STORY = ADDED.at(-1).v;
+export const createStory = () => ({ v: STORY, at: 0, step: SAY, got: [], flags: {}, light: '', seals: [], card: 0, heard: '', done: false });
 export function migrateStory(source) { const next = createStory(); if (!source || typeof source !== 'object') return next; const n = v => Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0; 
-  // Dwayne walked into chapter 6 later on (v2). A save from before that is moved
-  // along by one, unless it is standing right where he waits.
-  const met = BEATS.findIndex(b => b.id === 'dwayne'), late = !(source.v >= 2) && (n(source.at) > met || (n(source.at) === met && n(source.step) > SAY)) ? 1 : 0;
-  return { v: 2, at: Math.min(BEATS.length, n(source.at) + late), step: Math.min(WON, n(source.step)), got: Array.isArray(source.got) ? source.got.map(n).slice(0, 12) : [], flags: Object.fromEntries(Object.entries(source.flags || {}).filter(([, v]) => v === true)), light: cleanName(source.light || ''), seals: Array.isArray(source.seals) ? source.seals.filter(s => Object.values(PILLARS).some(p => p.seal === s)) : [], card: n(source.card), heard: typeof source.heard === 'string' ? source.heard.slice(0, 24) : '', done: Boolean(source.done) }; }
+  // Beats added in the middle later on. A save from before one is moved along by
+  // one, unless it is standing right where that beat waits.
+  const from = Math.max(1, n(source.v)); let at = n(source.at);
+  for (const added of ADDED) if (added.v > from) { const met = BEATS.filter(b => !ADDED.some(a => a.v > added.v && a.id === b.id)).findIndex(b => b.id === added.id); if (at > met || (at === met && n(source.step) > SAY)) at++; }
+  return { v: STORY, at: Math.min(BEATS.length, at), step: Math.min(WON, n(source.step)), got: Array.isArray(source.got) ? source.got.map(n).slice(0, 12) : [], flags: Object.fromEntries(Object.entries(source.flags || {}).filter(([, v]) => v === true)), light: cleanName(source.light || ''), seals: Array.isArray(source.seals) ? source.seals.filter(s => Object.values(PILLARS).some(p => p.seal === s)) : [], card: n(source.card), heard: typeof source.heard === 'string' ? source.heard.slice(0, 24) : '', done: Boolean(source.done) }; }
 export const cleanName = text => String(text).replace(/[^\p{L}\p{N} '’-]/gu, '').trim().slice(0, 12);
 export const storyOf = save => (save.story ||= createStory());
 // The beat the player is on. Things already done in an older save are passed over.
