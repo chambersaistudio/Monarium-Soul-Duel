@@ -295,8 +295,7 @@ function beginAssignment() {
 function confirmStarter(id){
   const introductions={flarepaw:"Flarepaw steps forward, sparks dancing around its paws. It watches your hand, then offers its own.",droplet:"Droplet circles you curiously, balancing a little bubble above its palm. It waits for you to reach back.",sproutodon:"Sproutodon stands quietly at your side. When a Soul Sprite drifts past, it shifts to shelter it, then looks up at you."};
   story("warren_ellis",monari[id].name,introductions[id]+" Government support starts the assignment; trust is something you will build together.",()=>{
-    if(!selectStarter(save,id))return;persist();renderFieldHUD();
-    story("warren_ellis","Dr. Warren Ellis",monari[id].name+" accepts your offer. Renzo is waiting at the eastern training field for your field-readiness spar. After that, the forest and coast are yours to explore.",null,"Meet Renzo");
+    if(!selectStarter(save,id))return;persist();renderFieldHUD();warmCreature(id);resumeStory();
   },"Offer a partnership");
 }
 function story(id, speaker, text, done, cta = "Continue") {
