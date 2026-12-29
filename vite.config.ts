@@ -34,8 +34,15 @@ function localIntakeData(): Plugin {
   };
 }
 
+// What the title screen and the Start menu call this build, so a preview is never
+// mistaken for the live game. Vercel sets these while it builds.
+const release = JSON.parse(readFileSync(resolve(__dirname, "package.json"), "utf8")).version.split(".").slice(0, 2).join(".");
+const commit = (process.env.VERCEL_GIT_COMMIT_SHA || "").slice(0, 4).toUpperCase();
+const place = process.env.VERCEL_ENV === "production" ? "" : process.env.VERCEL_ENV === "preview" ? " · PREVIEW " + commit : " · LOCAL";
+
 export default defineConfig({
   base: "/",
+  define: { __BUILD__: JSON.stringify("VERSION " + release + place) },
   plugins: [
     {name:"monarium-official-vocabulary", async buildStart(){await assertPlayerVocabulary();}},
     localIntakeData(),

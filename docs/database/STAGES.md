@@ -7,18 +7,20 @@
 | Monari | Stage 2 | Stage 3 |
 |---|---|---|
 | Miko | Mirox · Lv. 20 | — |
-| Pangnor | Aegarthund · Lv. 20 · art to come | — |
+| Pangnor | Aegarthund · Lv. 20 | — |
 | Pufflet | Galefang · Lv. 20 | Tempestik · Lv. 40 |
-| Sparail | Voltrike · Lv. 20 · art to come | Railshrike · Lv. 40 · art to come |
-| Budzap | Stormpetal · Lv. 20 · art to come | — |
-| Bloomfawn | Bloomhart · Lv. 20 · art to come | — |
+| Sparail | Voltrike · Lv. 20 | Railshrike · Lv. 40 |
+| Budzap | Stormpetal · Lv. 20 | — |
+| Bloomfawn | Bloomhart · Lv. 20 | — |
 | Duskhare | Noxvane · Lv. 20 | — |
-| Chipcub | Riftsnout · Lv. 20 · art to come | Riftusk · Lv. 40 · art to come |
-| Glintcub | Gleamfang · Lv. 20 · art to come | — |
+| Chipcub | Riftsnout · Lv. 20 | Riftusk · Lv. 40 |
+| Glintcub | Gleamfang · Lv. 20 | — |
 | Lavyke | Volkrax · Lv. 20 | Volkarax · Lv. 40 |
-| Nimbli | Veilumi · Lv. 20 · art to come | — |
-| Zapolotl | Reefflash · Lv. 20 · art to come | — |
-| Lambeau | Rambuoy · Lv. 20 · art to come | Tidaltor · Lv. 40 · art to come |
+| Nimbli | Veilumi · Lv. 20 | — |
+| Zapolotl | Reefflash · Lv. 20 | — |
+| Lambeau | Rambuoy · Lv. 20 | Tidaltor · Lv. 40 |
+| Foamlet | Crestwave · Lv. 20 | Aqualume · Lv. 40 |
+| Prismaris | Prismaris Prime · Lv. 20 | — |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|

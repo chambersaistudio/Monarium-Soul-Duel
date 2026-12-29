@@ -1211,7 +1211,7 @@
      "name": "Aegarthund",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -1763,14 +1763,14 @@
      "name": "Voltrike",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     },
     {
      "id": "railshrike",
      "name": "Railshrike",
      "stage": 3,
      "level": 40,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -1929,7 +1929,7 @@
      "name": "Stormpetal",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -2165,7 +2165,7 @@
      "name": "Bloomhart",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -2541,14 +2541,14 @@
      "name": "Riftsnout",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     },
     {
      "id": "riftusk",
      "name": "Riftusk",
      "stage": 3,
      "level": 40,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -2706,7 +2706,7 @@
      "name": "Gleamfang",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -3131,7 +3131,7 @@
      "name": "Veilumi",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -3314,7 +3314,7 @@
      "name": "Reefflash",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -3550,14 +3550,14 @@
      "name": "Rambuoy",
      "stage": 2,
      "level": 20,
-     "playable": false
+     "playable": true
     },
     {
      "id": "tidaltor",
      "name": "Tidaltor",
      "stage": 3,
      "level": 40,
-     "playable": false
+     "playable": true
     }
    ],
    "always": [
@@ -3669,6 +3669,781 @@
      "level": 46,
      "id": "lambeau-tsunami-stampede",
      "name": "Tsunami Stampede",
+     "start": false
+    }
+   ]
+  },
+  {
+   "id": "foamlet",
+   "name": "Foamlet",
+   "elements": [
+    "Water",
+    "Wind"
+   ],
+   "taxonomy": [
+    "Sylph"
+   ],
+   "role": "Water bird chick",
+   "fights": "Special",
+   "stats": {
+    "hp": 92,
+    "attack": 37,
+    "defense": 36,
+    "specialAttack": 61,
+    "specialDefense": 47,
+    "speed": 63
+   },
+   "abilities": [
+    {
+     "id": "foamlet-passive",
+     "name": "Sea Breeze",
+     "unlock": "From the start"
+    },
+    {
+     "id": "bubble-coat",
+     "name": "Bubble Coat",
+     "unlock": "Wakes up at Lv. 12"
+    },
+    {
+     "id": "following-wind",
+     "name": "Following Wind",
+     "unlock": "Opens at Bond 6"
+    }
+   ],
+   "stages": [
+    {
+     "id": "crestwave",
+     "name": "Crestwave",
+     "stage": 2,
+     "level": 20,
+     "playable": true
+    },
+    {
+     "id": "aqualume",
+     "name": "Aqualume",
+     "stage": 3,
+     "level": 40,
+     "playable": true
+    }
+   ],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:foamlet",
+     "name": "Splash Peck",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:foamlet",
+     "name": "Wing Slap",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:foamlet",
+     "name": "Song of the Sea",
+     "delivery": "Long range"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "foamlet-0",
+     "name": "Aqua Wing",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "foamlet-1",
+     "name": "Bubble Volley",
+     "start": true
+    },
+    {
+     "level": 5,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 7,
+     "id": "foamlet-2",
+     "name": "Torrent Glide",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "foamlet-3",
+     "name": "Foam Burst",
+     "start": true
+    },
+    {
+     "level": 11,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
+     "level": 12,
+     "id": "library-water-0",
+     "name": "Tide Bolt",
+     "start": false
+    },
+    {
+     "level": 13,
+     "id": "library-wind-0",
+     "name": "Gust Bolt",
+     "start": false
+    },
+    {
+     "level": 14,
+     "id": "gale-shear",
+     "name": "Gale Shear",
+     "start": false
+    },
+    {
+     "level": 15,
+     "id": "foamlet-rain-song",
+     "name": "Rain Song",
+     "start": false
+    },
+    {
+     "level": 16,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 18,
+     "id": "library-water-1",
+     "name": "Twin Droplets",
+     "start": false
+    },
+    {
+     "level": 19,
+     "id": "library-wind-1",
+     "name": "Twin Gusts",
+     "start": false
+    },
+    {
+     "level": 21,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 23,
+     "id": "library-water-2",
+     "name": "Tidal Push",
+     "start": false
+    },
+    {
+     "level": 24,
+     "id": "library-wind-2",
+     "name": "Crosswind",
+     "start": false
+    },
+    {
+     "level": 26,
+     "id": "library-neutral-6",
+     "name": "Aura Feather",
+     "start": false
+    },
+    {
+     "level": 28,
+     "id": "foamlet-whirlpool",
+     "name": "Whirlpool",
+     "start": false
+    },
+    {
+     "level": 29,
+     "id": "library-water-6",
+     "name": "Rain Feather",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-wind-6",
+     "name": "Razor Feather",
+     "start": false
+    },
+    {
+     "level": 31,
+     "id": "library-neutral-8",
+     "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 33,
+     "id": "library-water-8",
+     "name": "Undertow Field",
+     "start": false
+    },
+    {
+     "level": 34,
+     "id": "library-wind-8",
+     "name": "Cyclone Field",
+     "start": false
+    },
+    {
+     "level": 36,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 38,
+     "id": "library-water-9",
+     "name": "Tide Ward",
+     "start": false
+    },
+    {
+     "level": 39,
+     "id": "library-wind-9",
+     "name": "Wind Ward",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "foamlet-tidal-aria",
+     "name": "Tidal Aria",
+     "start": false
+    }
+   ]
+  },
+  {
+   "id": "gemora",
+   "name": "Gemora",
+   "elements": [
+    "Aether"
+   ],
+   "taxonomy": [
+    "Drake"
+   ],
+   "role": "Crystal duelist",
+   "fights": "Special",
+   "stats": {
+    "hp": 86,
+    "attack": 43,
+    "defense": 38,
+    "specialAttack": 62,
+    "specialDefense": 46,
+    "speed": 57
+   },
+   "abilities": [
+    {
+     "id": "gemora-passive",
+     "name": "Facet Eye",
+     "unlock": "From the start"
+    },
+    {
+     "id": "overcharge",
+     "name": "Overcharge",
+     "unlock": "Wakes up at Lv. 12"
+    },
+    {
+     "id": "shatterpoint",
+     "name": "Shatterpoint",
+     "unlock": "Opens at Bond 6"
+    }
+   ],
+   "stages": [],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:gemora",
+     "name": "Shard Claws",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:gemora",
+     "name": "Crystal Lash",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:gemora",
+     "name": "Geode Nova",
+     "delivery": "Long range"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "gemora-0",
+     "name": "Aether Claw",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "gemora-1",
+     "name": "Shard Pulse",
+     "start": true
+    },
+    {
+     "level": 5,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 7,
+     "id": "gemora-2",
+     "name": "Crystal Tail",
+     "start": true
+    },
+    {
+     "level": 8,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 10,
+     "id": "gemora-3",
+     "name": "Shard Barrage",
+     "start": true
+    },
+    {
+     "level": 11,
+     "id": "library-aether-0",
+     "name": "Astral Dart",
+     "start": false
+    },
+    {
+     "level": 14,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
+     "level": 15,
+     "id": "gemora-prism-skin",
+     "name": "Prism Skin",
+     "start": false
+    },
+    {
+     "level": 17,
+     "id": "library-aether-1",
+     "name": "Binary Stars",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 23,
+     "id": "library-aether-2",
+     "name": "Orbital Push",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 28,
+     "id": "gemora-geode-slam",
+     "name": "Geode Slam",
+     "start": false
+    },
+    {
+     "level": 29,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
+     "start": false
+    },
+    {
+     "level": 31,
+     "id": "library-aether-8",
+     "name": "Gravity Field",
+     "start": false
+    },
+    {
+     "level": 34,
+     "id": "library-neutral-8",
+     "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 37,
+     "id": "library-aether-9",
+     "name": "Orbit Ward",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "gemora-starcore-cannon",
+     "name": "Starcore Cannon",
+     "start": false
+    }
+   ]
+  },
+  {
+   "id": "fernix",
+   "name": "Fernix",
+   "elements": [
+    "Flora",
+    "Wind"
+   ],
+   "taxonomy": [
+    "Feral"
+   ],
+   "role": "Canopy striker",
+   "fights": "Physical",
+   "stats": {
+    "hp": 90,
+    "attack": 60,
+    "defense": 41,
+    "specialAttack": 38,
+    "specialDefense": 42,
+    "speed": 66
+   },
+   "abilities": [
+    {
+     "id": "fernix-passive",
+     "name": "Canopy Runner",
+     "unlock": "From the start"
+    },
+    {
+     "id": "tailwind",
+     "name": "Tailwind",
+     "unlock": "Wakes up at Lv. 12"
+    },
+    {
+     "id": "sunlit-heart",
+     "name": "Sunlit Heart",
+     "unlock": "Opens at Bond 6"
+    }
+   ],
+   "stages": [],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:fernix",
+     "name": "Vine Jabs",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:fernix",
+     "name": "Frond Whirl",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:fernix",
+     "name": "Emerald Cyclone",
+     "delivery": "Run-up"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "fernix-0",
+     "name": "Vine Rush",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "fernix-1",
+     "name": "Razor Frond",
+     "start": true
+    },
+    {
+     "level": 5,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 7,
+     "id": "fernix-2",
+     "name": "Frond Sweep",
+     "start": true
+    },
+    {
+     "level": 8,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 10,
+     "id": "fernix-3",
+     "name": "Canopy Kick",
+     "start": true
+    },
+    {
+     "level": 11,
+     "id": "library-flora-0",
+     "name": "Seed Dart",
+     "start": false
+    },
+    {
+     "level": 14,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
+     "level": 15,
+     "id": "fernix-sun-greeting",
+     "name": "Sun Greeting",
+     "start": false
+    },
+    {
+     "level": 17,
+     "id": "library-wind-0",
+     "name": "Gust Bolt",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "gale-shear",
+     "name": "Gale Shear",
+     "start": false
+    },
+    {
+     "level": 23,
+     "id": "library-flora-4",
+     "name": "Bloom Palm",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-neutral-4",
+     "name": "Rising Palm",
+     "start": false
+    },
+    {
+     "level": 28,
+     "id": "fernix-cyclone-frond",
+     "name": "Cyclone Frond",
+     "start": false
+    },
+    {
+     "level": 29,
+     "id": "library-wind-4",
+     "name": "Air Palm",
+     "start": false
+    },
+    {
+     "level": 31,
+     "id": "library-flora-9",
+     "name": "Canopy Ward",
+     "start": false
+    },
+    {
+     "level": 34,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 37,
+     "id": "library-wind-9",
+     "name": "Wind Ward",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "fernix-forest-fury",
+     "name": "Forest Fury",
+     "start": false
+    }
+   ]
+  },
+  {
+   "id": "prismaris",
+   "name": "Prismaris",
+   "elements": [
+    "Aether"
+   ],
+   "taxonomy": [
+    "Astral"
+   ],
+   "role": "Prism controller",
+   "fights": "Special",
+   "stats": {
+    "hp": 80,
+    "attack": 31,
+    "defense": 43,
+    "specialAttack": 66,
+    "specialDefense": 57,
+    "speed": 56
+   },
+   "abilities": [
+    {
+     "id": "prismaris-passive",
+     "name": "Refraction",
+     "unlock": "From the start"
+    },
+    {
+     "id": "mirror-mind",
+     "name": "Mirror Mind",
+     "unlock": "Wakes up at Lv. 12"
+    },
+    {
+     "id": "total-reflection",
+     "name": "Total Reflection",
+     "unlock": "Opens at Bond 6"
+    }
+   ],
+   "stages": [
+    {
+     "id": "prismaris-prime",
+     "name": "Prismaris Prime",
+     "stage": 2,
+     "level": 20,
+     "playable": true
+    }
+   ],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:prismaris",
+     "name": "Shard Flick",
+     "delivery": "Long range"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:prismaris",
+     "name": "Crown Strike",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:prismaris",
+     "name": "Infinite Facets",
+     "delivery": "Long range"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "prismaris-0",
+     "name": "Crystal Rush",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "prismaris-1",
+     "name": "Refraction Ray",
+     "start": true
+    },
+    {
+     "level": 5,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 7,
+     "id": "prismaris-2",
+     "name": "Shard Orbit",
+     "start": true
+    },
+    {
+     "level": 8,
+     "id": "library-aether-0",
+     "name": "Astral Dart",
+     "start": false
+    },
+    {
+     "level": 10,
+     "id": "prismaris-3",
+     "name": "Crystal Resonance",
+     "start": true
+    },
+    {
+     "level": 11,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
+     "level": 15,
+     "id": "prismaris-prism-field",
+     "name": "Prism Field",
+     "start": false
+    },
+    {
+     "level": 16,
+     "id": "library-aether-1",
+     "name": "Binary Stars",
+     "start": false
+    },
+    {
+     "level": 18,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 21,
+     "id": "library-aether-2",
+     "name": "Orbital Push",
+     "start": false
+    },
+    {
+     "level": 24,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 27,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
+     "start": false
+    },
+    {
+     "level": 28,
+     "id": "prismaris-mirror-storm",
+     "name": "Mirror Storm",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-aether-8",
+     "name": "Gravity Field",
+     "start": false
+    },
+    {
+     "level": 34,
+     "id": "library-neutral-8",
+     "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 37,
+     "id": "library-aether-9",
+     "name": "Orbit Ward",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "prismaris-spectrum-collapse",
+     "name": "Spectrum Collapse",
      "start": false
     }
    ]
@@ -3831,8 +4606,23 @@
      "level": 5
     },
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 5
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
+     "level": 5
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 5
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
      "level": 5
     },
     {
@@ -3863,6 +4653,11 @@
     {
      "id": "pangnor",
      "name": "Pangnor",
+     "level": 5
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 5
     },
     {
@@ -3965,8 +4760,18 @@
      "level": 9
     },
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 8
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
+     "level": 8
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
      "level": 8
     },
     {
@@ -4096,9 +4901,24 @@
      "level": 19
     },
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 14
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 11
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 11
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 14
     },
     {
      "id": "glintcub",
@@ -4129,6 +4949,11 @@
      "id": "pangnor",
      "name": "Pangnor",
      "level": 9
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 11
     },
     {
      "id": "pufflet",
@@ -4247,6 +5072,16 @@
      "level": 16
     },
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 16
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 20
+    },
+    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 24
@@ -4259,6 +5094,11 @@
     {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 18
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 18
     },
     {
@@ -4341,6 +5181,11 @@
      "level": 33
     },
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 25
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 20
@@ -4415,6 +5260,16 @@
      "level": 25
     },
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 21
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 25
+    },
+    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 29
@@ -4427,6 +5282,11 @@
     {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 24
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 24
     },
     {
@@ -4615,6 +5475,16 @@
      "level": 34
     },
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 31
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 34
+    },
+    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 35
@@ -4627,6 +5497,11 @@
     {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 34
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 34
     },
     {
@@ -4724,9 +5599,24 @@
      "level": 40
     },
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 34
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 38
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 36
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 40
     },
     {
      "id": "glintcub",
@@ -4757,6 +5647,11 @@
      "id": "pangnor",
      "name": "Pangnor",
      "level": 32
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 40
     },
     {
      "id": "pufflet",
@@ -4931,6 +5826,11 @@
      "level": 1
     },
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 6
+    },
+    {
      "id": "lambeau",
      "name": "Lambeau",
      "level": 9
@@ -5010,6 +5910,11 @@
      "id": "droplet",
      "name": "Droplet",
      "level": 7
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 8
     },
     {
      "id": "lambeau",
@@ -5108,6 +6013,11 @@
      "id": "droplet",
      "name": "Droplet",
      "level": 18
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 12
     },
     {
      "id": "lambeau",
@@ -5302,6 +6212,11 @@
      "id": "droplet",
      "name": "Droplet",
      "level": 40
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 41
     },
     {
      "id": "lambeau",
@@ -5515,6 +6430,11 @@
      "id": "budzap",
      "name": "Budzap",
      "level": 8
+    },
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 11
     },
     {
      "id": "sproutodon",
@@ -5733,6 +6653,11 @@
      "level": 36
     },
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 31
+    },
+    {
      "id": "sproutodon",
      "name": "Sproutodon",
      "level": 35
@@ -5763,6 +6688,11 @@
      "id": "budzap",
      "name": "Budzap",
      "level": 41
+    },
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 40
     },
     {
      "id": "sproutodon",
@@ -7697,6 +8627,16 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 17
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 13
+    },
+    {
      "id": "pufflet",
      "name": "Pufflet",
      "level": 12
@@ -7741,6 +8681,16 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 20
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 14
+    },
+    {
      "id": "pufflet",
      "name": "Pufflet",
      "level": 16
@@ -7763,6 +8713,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 19
+    },
+    {
      "id": "pufflet",
      "name": "Pufflet",
      "level": 20
@@ -7784,6 +8739,11 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 24
+    },
     {
      "id": "pufflet",
      "name": "Pufflet",
@@ -7851,6 +8811,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 34
+    },
+    {
      "id": "pufflet",
      "name": "Pufflet",
      "level": 35
@@ -7872,6 +8837,16 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 37
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 39
+    },
     {
      "id": "pufflet",
      "name": "Pufflet",
@@ -8071,8 +9046,18 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 11
+    },
+    {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 8
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 8
     },
     {
@@ -8120,8 +9105,18 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 17
+    },
+    {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 16
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 16
     },
     {
@@ -8147,8 +9142,18 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 23
+    },
+    {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 21
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 21
     },
     {
@@ -8174,8 +9179,18 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 29
+    },
+    {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 27
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 27
     },
     {
@@ -8223,8 +9238,18 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 31
+    },
+    {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 30
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 30
     },
     {
@@ -8250,8 +9275,18 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 37
+    },
+    {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 37
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
      "level": 37
     },
     {
@@ -10213,6 +11248,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 26
+    },
+    {
      "id": "lavyke",
      "name": "Lavyke",
      "level": 29
@@ -10653,6 +11693,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 18
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 20
@@ -10674,6 +11719,11 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 23
+    },
     {
      "id": "zapolotl",
      "name": "Zapolotl",
@@ -10741,6 +11791,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 33
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 35
@@ -10762,6 +11817,11 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 38
+    },
     {
      "id": "lambeau",
      "name": "Lambeau",
@@ -11039,6 +12099,974 @@
    ]
   },
   {
+   "id": "basic:foamlet",
+   "name": "Splash Peck",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "A wet little peck, a kick or a slap of the wing.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:foamlet",
+   "name": "Wing Slap",
+   "element": "Water",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:foamlet",
+   "name": "Song of the Sea",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "foamlet-0",
+   "name": "Aqua Wing",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 18,
+   "aura": 18,
+   "cooldown": 3.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Darts in and slaps the target twice with dripping wings.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "foamlet-1",
+   "name": "Bubble Volley",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two fat bubbles that burst much harder than they look.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "foamlet-2",
+   "name": "Torrent Glide",
+   "element": "Wind",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 26,
+   "aura": 28,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Beats both wings forward and sends a wall of wet wind. Pushes back on a clean hit.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "foamlet-3",
+   "name": "Foam Burst",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Counter",
+   "power": 25,
+   "aura": 25,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Slow · 3s",
+   "description": "Spins on the spot in a burst of foam. Anyone running in is hit and Slowed.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "foamlet-rain-song",
+   "name": "Rain Song",
+   "element": "Water",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 17,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Brings rain for 12s",
+   "description": "Sings until the sky answers. Rain for 12 seconds: Water moves hit 25% harder, Fire moves 30% softer.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "foamlet-whirlpool",
+   "name": "Whirlpool",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 31,
+   "aura": 25,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Slow · 3s",
+   "description": "Stirs the air into water. A whirlpool opens where the target stands. Slows.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 28
+    }
+   ]
+  },
+  {
+   "id": "library-water-6",
+   "name": "Rain Feather",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 24,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Flares a wing and throws one sharp feather of water.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 29
+    }
+   ]
+  },
+  {
+   "id": "library-wind-6",
+   "name": "Razor Feather",
+   "element": "Wind",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 24,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Flares a wing and throws one sharp feather of wind.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 30
+    }
+   ]
+  },
+  {
+   "id": "foamlet-tidal-aria",
+   "name": "Tidal Aria",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 42,
+   "aura": 33,
+   "cooldown": 10,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "One long note, one enormous wave. Slow, and pushes back everything it touches.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "basic:gemora",
+   "name": "Shard Claws",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two quick swipes with claws lit from inside.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:gemora",
+   "name": "Crystal Lash",
+   "element": "Aether",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:gemora",
+   "name": "Geode Nova",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "gemora-0",
+   "name": "Aether Claw",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 18,
+   "cooldown": 3.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Dashes in, swipes across and rips upward.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "gemora-1",
+   "name": "Shard Pulse",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 23,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Cups Aether in both hands and thrusts it forward.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "gemora-2",
+   "name": "Crystal Tail",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Counter",
+   "power": 25,
+   "aura": 25,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Turns on its heel and swings a tail full of shards at whoever is close.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "gemora-3",
+   "name": "Shard Barrage",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 29,
+   "aura": 31,
+   "cooldown": 7.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Aims its tail over its shoulder and fires three shards in a row.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "gemora-prism-skin",
+   "name": "Prism Skin",
+   "element": "Aether",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 15,
+   "cooldown": 12,
+   "hits": 1,
+   "effect": "Damage taken −20% for 8s",
+   "description": "Crystal closes over its scales. Takes 20% less damage for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "gemora-geode-slam",
+   "name": "Geode Slam",
+   "element": "Stone",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 32,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Jumps and drives a claw into the floor. A geode splits open under the target.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 28
+    }
+   ]
+  },
+  {
+   "id": "gemora-starcore-cannon",
+   "name": "Starcore Cannon",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 43,
+   "aura": 34,
+   "cooldown": 10,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Everything the tail has stored, out of one shard, all at once.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "basic:fernix",
+   "name": "Vine Jabs",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Left, right and a side kick. Vines around the knuckles.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:fernix",
+   "name": "Frond Whirl",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:fernix",
+   "name": "Emerald Cyclone",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "fernix-0",
+   "name": "Vine Rush",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 18,
+   "cooldown": 3.5,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Punch, punch, kick, faster than it takes to say so.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "fernix-1",
+   "name": "Razor Frond",
+   "element": "Wind",
+   "category": "Physical",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Swings its fern tail and lets a sharp green gust fly off the end.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "fernix-2",
+   "name": "Frond Sweep",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 25,
+   "aura": 24,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Spins on the spot with the tail out. Anyone running in runs into it.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "fernix-3",
+   "name": "Canopy Kick",
+   "element": "Wind",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 30,
+   "aura": 29,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "A flying kick from one end of the arena to the other.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "fernix-sun-greeting",
+   "name": "Sun Greeting",
+   "element": "Flora",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 16,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Restores 6% HP · Brings sunlight for 12s",
+   "description": "Arms up, face to the sky. Restores 6% HP and brings sunlight for 12 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "library-flora-4",
+   "name": "Bloom Palm",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 24,
+   "aura": 24,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "One rising palm strike charged with leaves.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 23
+    }
+   ]
+  },
+  {
+   "id": "fernix-cyclone-frond",
+   "name": "Cyclone Frond",
+   "element": "Wind",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 31,
+   "aura": 25,
+   "cooldown": 6.5,
+   "hits": 2,
+   "effect": "Pushes back on a clean hit",
+   "description": "Two full turns with the tail out. The second one throws the target back.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 28
+    }
+   ]
+  },
+  {
+   "id": "library-wind-4",
+   "name": "Air Palm",
+   "element": "Wind",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 24,
+   "aura": 24,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "One rising palm strike charged with wind.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 29
+    }
+   ]
+  },
+  {
+   "id": "fernix-forest-fury",
+   "name": "Forest Fury",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 42,
+   "aura": 33,
+   "cooldown": 9.5,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Fist, fist, tail, kick. The whole forest, one after another.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "basic:prismaris",
+   "name": "Shard Flick",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Points, and two small crystals go where it pointed.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:prismaris",
+   "name": "Crown Strike",
+   "element": "Aether",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:prismaris",
+   "name": "Infinite Facets",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "prismaris-0",
+   "name": "Crystal Rush",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 18,
+   "aura": 17,
+   "cooldown": 3.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Glides in behind its own crystals and cuts straight through.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "prismaris-1",
+   "name": "Refraction Ray",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 23,
+   "aura": 23,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Focuses light through the forehead gem into one long beam.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "prismaris-2",
+   "name": "Shard Orbit",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Counter",
+   "power": 25,
+   "aura": 24,
+   "cooldown": 6,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Sets its crystals spinning. Anyone inside the ring is cut twice.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "prismaris-3",
+   "name": "Crystal Resonance",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 30,
+   "aura": 30,
+   "cooldown": 7.5,
+   "hits": 2,
+   "effect": "Disrupts 8 Sync",
+   "description": "One clear note. Crystals ring out of the ground under the target and shake its Sync.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "prismaris-prism-field",
+   "name": "Prism Field",
+   "element": "Aether",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 14,
+   "cooldown": 12,
+   "hits": 1,
+   "effect": "Damage taken −22% for 8s",
+   "description": "Raises a wall of mirrors around itself. Takes 22% less damage for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "prismaris-mirror-storm",
+   "name": "Mirror Storm",
+   "element": "Aether",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 32,
+   "aura": 25,
+   "cooldown": 7,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Three crystals, three angles, one target.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 28
+    }
+   ]
+  },
+  {
+   "id": "prismaris-spectrum-collapse",
+   "name": "Spectrum Collapse",
+   "element": "Light",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 43,
+   "aura": 32,
+   "cooldown": 10,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Gathers every color in the arena and gives it back as white.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 45
+    }
+   ]
+  },
+  {
    "id": "library-water-3",
    "name": "Undertow Claw",
    "element": "Water",
@@ -11055,22 +13083,6 @@
    "learnedBy": []
   },
   {
-   "id": "library-water-6",
-   "name": "Rain Feather",
-   "element": "Water",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 24,
-   "cooldown": 4.5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "Flares a wing and throws one sharp feather of water.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
    "id": "library-flora-3",
    "name": "Bramble Claw",
    "element": "Flora",
@@ -11082,22 +13094,6 @@
    "hits": 2,
    "effect": "Damage only.",
    "description": "Two crossing claw cuts lined with leaves.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
-   "id": "library-flora-4",
-   "name": "Bloom Palm",
-   "element": "Flora",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 24,
-   "aura": 24,
-   "cooldown": 4.5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "One rising palm strike charged with leaves.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": []
@@ -11135,22 +13131,6 @@
    "learnedBy": []
   },
   {
-   "id": "library-wind-4",
-   "name": "Air Palm",
-   "element": "Wind",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 24,
-   "aura": 24,
-   "cooldown": 4.5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "One rising palm strike charged with wind.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
    "id": "library-wind-5",
    "name": "Slipstream Rush",
    "element": "Wind",
@@ -11162,22 +13142,6 @@
    "hits": 1,
    "effect": "Damage only.",
    "description": "Lowers its whole body and charges, wrapped in wind. Light hits can’t stop it.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
-   "id": "library-wind-6",
-   "name": "Razor Feather",
-   "element": "Wind",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 24,
-   "cooldown": 4.5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "Flares a wing and throws one sharp feather of wind.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": []
@@ -11821,6 +13785,21 @@
    ]
   },
   {
+   "id": "bubble-coat",
+   "name": "Bubble Coat",
+   "description": "A film of bubbles takes the sting out. Special hits hurt 12% less.",
+   "rules": [
+    "Always: Special damage taken −12%"
+   ],
+   "usedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "unlock": "Wakes up at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "bulwark",
    "name": "Bulwark",
    "description": "A perfect guard stores the blow: the next hit is 35% stronger.",
@@ -11832,6 +13811,21 @@
      "id": "pangnor",
      "name": "Pangnor",
      "unlock": "Wakes up at Lv. 12"
+    }
+   ]
+  },
+  {
+   "id": "fernix-passive",
+   "name": "Canopy Runner",
+   "description": "Techniques recover 7% faster.",
+   "rules": [
+    "Always: technique cooldowns −7%"
+   ],
+   "usedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "unlock": "From the start"
     }
    ]
   },
@@ -11925,6 +13919,21 @@
    ]
   },
   {
+   "id": "gemora-passive",
+   "name": "Facet Eye",
+   "description": "Adds 3 percentage points of critical chance, within the 20% cap.",
+   "rules": [
+    "Always: critical chance +3 points"
+   ],
+   "usedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "featherweight",
    "name": "Featherweight",
    "description": "Slipping past an attack with Aura Step gives back 12 Aura.",
@@ -11971,6 +13980,21 @@
      "id": "voltkit",
      "name": "Voltkit",
      "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "following-wind",
+   "name": "Following Wind",
+   "description": "Every Wind attack that lands makes the next Water attack 20% stronger.",
+   "rules": [
+    "On landing an attack (Wind): Water attacks +20% (next hit) for 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "unlock": "Opens at Bond 6"
     }
    ]
   },
@@ -12126,6 +14150,21 @@
    ]
   },
   {
+   "id": "mirror-mind",
+   "name": "Mirror Mind",
+   "description": "A perfect guard gives back 10 Aura and makes the next Special attack 20% stronger.",
+   "rules": [
+    "On a perfect guard: +10 Aura, damage +20% (next hit) for 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "unlock": "Wakes up at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "molten-blood",
    "name": "Molten Blood",
    "description": "Biting a volcano has consequences. A physical hit against it burns the attacker, at most every 8 seconds.",
@@ -12201,6 +14240,21 @@
    ]
   },
   {
+   "id": "overcharge",
+   "name": "Overcharge",
+   "description": "While Aura is 70 or higher, Special attacks hit 12% harder.",
+   "rules": [
+    "While at 70+ Aura: Special attacks +12%"
+   ],
+   "usedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "unlock": "Wakes up at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "quick-bloom",
    "name": "Quick Bloom",
    "description": "Wakes up ready. Starts every duel with 15 more Aura and 20 more Soul.",
@@ -12261,6 +14315,21 @@
    ]
   },
   {
+   "id": "prismaris-passive",
+   "name": "Refraction",
+   "description": "Techniques consume 7% less Aura, rounded up.",
+   "rules": [
+    "Always: technique Aura cost −7%"
+   ],
+   "usedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "chipcub-passive",
    "name": "Rift Runner",
    "description": "Braced guard takes 20% less chip damage. Armor belongs to declared heavy moves.",
@@ -12307,6 +14376,21 @@
    ]
   },
   {
+   "id": "foamlet-passive",
+   "name": "Sea Breeze",
+   "description": "Passive recovery toward starting Sync is 25% faster.",
+   "rules": [
+    "Always: Sync recovery +25%"
+   ],
+   "usedBy": [
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "second-wind",
    "name": "Second Wind",
    "description": "Passive recovery toward starting Sync is 25% faster.",
@@ -12318,6 +14402,21 @@
      "id": "pufflet",
      "name": "Pufflet",
      "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "shatterpoint",
+   "name": "Shatterpoint",
+   "description": "Every critical hit makes the next hit 30% stronger.",
+   "rules": [
+    "On a critical hit: damage +30% (next hit) for 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "unlock": "Opens at Bond 6"
     }
    ]
   },
@@ -12473,6 +14572,21 @@
    ]
   },
   {
+   "id": "sunlit-heart",
+   "name": "Sunlit Heart",
+   "description": "In sunlight it moves 15% faster and slowly heals.",
+   "rules": [
+    "While in sunlight: speed +15%, heals 0.7% HP a second"
+   ],
+   "usedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "unlock": "Opens at Bond 6"
+    }
+   ]
+  },
+  {
    "id": "glintcub-passive",
    "name": "Sunlit Step",
    "description": "Techniques recover 8% faster.",
@@ -12484,6 +14598,21 @@
      "id": "glintcub",
      "name": "Glintcub",
      "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "tailwind",
+   "name": "Tailwind",
+   "description": "Landing a run-up attack makes it 20% faster for 4 seconds.",
+   "rules": [
+    "On landing an attack (run-up): speed +20% for 4s"
+   ],
+   "usedBy": [
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "unlock": "Wakes up at Lv. 12"
     }
    ]
   },
@@ -12529,6 +14658,21 @@
      "id": "lambeau",
      "name": "Lambeau",
      "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "total-reflection",
+   "name": "Total Reflection",
+   "description": "Above 60% HP, Special hits hurt 18% less.",
+   "rules": [
+    "While above 60% HP: Special damage taken −18%"
+   ],
+   "usedBy": [
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "unlock": "Opens at Bond 6"
     }
    ]
   },

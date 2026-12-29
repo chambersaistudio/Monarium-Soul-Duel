@@ -8,6 +8,9 @@ import {
   drawWorldFront,
 } from "./world-art.js";
 import { objectives } from "./data.js";
+import { poseOnly } from "./frame-cache.js";
+import { BATTLE_SIZE_GUIDE } from "./battle-scale.js";
+import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, creature } from "./media.js";
 
 import { drawCel, MONARI_FRAME, BONDER_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
@@ -23,6 +26,9 @@ const oldLandmarks = [
   ["shrine", 534, 172],
   ["arena", 641, 338],
 ];
+// A partner walks in the stage it is anchored in.
+export const partnerSkin = (save, id) => stageSkin(id, anchorStage(id, save.partners?.[id]?.level || 1, save.anchors?.[id]));
+const followerScale = (skin, id) => 310 / BATTLE_SIZE_GUIDE[skin].sourceHeight * (skin === id ? 1 : Math.min(1.5, BATTLE_SIZE_GUIDE[skin].feet / BATTLE_SIZE_GUIDE[id].feet));
 export function savedPosition(save) {
   if (!Number.isFinite(save.x) || !Number.isFinite(save.y))
     return LANDMARKS.spawn;
@@ -321,6 +327,7 @@ export class Field {
     if (this.save.active)
       chars.push({
         id: this.save.active,
+        skin: partnerSkin(this.save, this.save.active),
         ...this.buddy,
         mon: true,
         follower: true,
@@ -351,15 +358,18 @@ export class Field {
           : clip === "idle"
             ? Math.floor(this.time * 6) % 8
             : 0;
-        const img = creature(c.id, clip, frame) || creature(c.id);
-        const height = c.wild ? 37 : 32;
+        const skin = c.skin || c.id;
+        const img = creature(skin, clip, frame) || creature(skin) || creature(c.id);
+        // Pose-only bodies fill more of their canvas, and a grown partner stands taller.
+        const still = poseOnly(skin), height = (c.wild ? 37 : 32) * (still ? followerScale(skin, c.id) : 1);
+        const lift = still ? (walking ? Math.abs(Math.sin(this.buddyStride * .8)) * 2.4 : Math.sin(this.time * 2.6) * .5 + .5) : 0;
         shadow(ctx, sx, sy, height * 0.23);
         drawCel(
           ctx,
           img,
           MONARI_FRAME,
           sx,
-          sy,
+          sy - lift,
           height,
           direction === "left" || c.wild ? -1 : 1,
         );

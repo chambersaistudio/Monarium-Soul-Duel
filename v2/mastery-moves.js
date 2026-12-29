@@ -3,6 +3,7 @@
 // rules, words and the body poses that perform it (choreo-tracks.js notation).
 // Read-only data. Adding a row here puts the move in the learnset, the battle,
 // the move list screen, the admin move pool and the database.
+import { fromLines } from "./new-lines.js";
 const run = (contacts, rest) => ({ clip: "strike", kind: "melee", category: "Physical", icon: "swords", motion: "combo", contacts, ...rest, profile: { range: "Close", reach: .16, travel: .58, ...rest.profile } });
 const hold = (contacts, rest) => ({ clip: "heavy", kind: "melee", category: "Physical", icon: "shield", motion: "slam", contacts, ...rest, profile: { range: "Close", reach: .32, travel: 0, ...rest.profile } });
 const shot = (shots, rest) => ({ clip: "cast", kind: "projectile", category: "Special", icon: "burst", motion: shots.length > 1 ? "twins" : "bolt", shots, ...rest, profile: { range: "Long", travel: 0, ...rest.profile } });
@@ -13,6 +14,7 @@ const focus = rest => ({ clip: "cast", kind: "support", category: "Status", icon
 const tune = (level, power, cost, cooldown, move) => ({ level, power, cost, cooldown, accuracy: 1, available: true, mastery: true, duration: 1.2, ...move });
 
 const ROWS = {
+  ...fromLines(line => line.mastery),
   flarepaw: [
     ["ignition-kata", "Ignition Kata", "Fire", "a7 b5.twirl | | | a5.rise | b1",
       tune(15, 0, 16, 12, focus({ boost: { power: 1.2, left: 8 }, summary: "Breathes in, turns once and lights both palms. Everything hits 20% harder for 8 seconds." }))],

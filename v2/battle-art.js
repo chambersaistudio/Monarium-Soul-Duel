@@ -1,6 +1,7 @@
 import { drawQuake } from "./fx/quake.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
+import {fromLines} from './new-lines.js';
 import { drawRigFX, drawRigImpact } from "./fx/index.js";
 import { drawStrikes } from "./fx/strikes.js";
 import { drawShot, hasShotArt } from "./fx/shots.js";
@@ -1108,7 +1109,7 @@ const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b
 // A fighter's own palette is for its own element. Any other element, and every
 // Neutral body blow, wears that element's colours, so a Thunder move from a
 // steel bird is yellow and a plain bite never looks like fire.
-const HOME={uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water'};
+const HOME={uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water',...fromLines(line=>line.look.home)};
 const elementInks=new Map();
 export function inkFor(id,element){const key=String(element||HOME[id]||'neutral').toLowerCase();if(!HOME[id]||key===HOME[id])return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
 function elementInk(element){const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}

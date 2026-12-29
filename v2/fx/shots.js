@@ -4,11 +4,12 @@
 // personal is the body that throws it (choreo-tracks.js), not the effect.
 // Drawn at the collision-owned position; 1 unit is the blast's own radius and
 // +x is the way it flies.
+import { fromLines } from "../new-lines.js";
 import { TAU, mix, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 // A native move wears its species' flavour of the element; a learned move uses
 // the element's common look.
-const STYLE = { sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava" };
+const STYLE = { sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava", ...fromLines(line => line.look.style) };
 const ELEMENT = { fire: "lava", water: "water", flora: "leaf", wind: "wind", thunder: "thunder", stone: "stone", steel: "steel", light: "light", dark: "shadow", aether: "aether", ice: "ice", neutral: "aura" };
 export const hasShotArt = id => Object.hasOwn(STYLE, id);
 
@@ -205,6 +206,6 @@ export function drawShot(c, id, action, p, time, tools, flown = 9) {
 }
 // Where a blast visibly leaves the body, as a share of the arena's body unit.
 // The path eases onto the collision line, so what you see is what can hit.
-export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33, droplet: .345, miko: .28, umbrelette: .30 };
+export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33, droplet: .345, miko: .28, umbrelette: .30, ...fromLines(line => line.look.muzzle) };
 // How far past the body the blast first shows, for a fist held at full stretch.
 export const REACH = { droplet: .055 };

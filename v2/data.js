@@ -1,12 +1,13 @@
 import {refineRoster} from './move-library.js';
 import {surveyIds,surveyMonari} from './survey-species.js';
+import {newLineIds} from './new-lines.js';
 import { uvee } from "./uvee-data.js";
 import { STARTER_PROFILES, MOVE_BY_ID, ABILITY_BY_ID } from "../src/data/codex/sharedBattleCatalog.ts";
 import { STORY_MONARI, renzoCounterPick } from "../src/data/storyMonari.ts";
 import { expansionIds, expansionMonari } from "./expansion-data.js";
 
 export const starterIds = Object.keys(STORY_MONARI);
-export const ids = [...starterIds, ...expansionIds, "uvee", ...surveyIds];
+export const ids = [...starterIds, ...expansionIds, "uvee", ...surveyIds, ...newLineIds];
 export const rivalPick = id => ({ umbrelette: "miko", miko: "pangnor", voltkit: "sproutodon", pangnor: "droplet", pufflet: "voltkit", uvee: "umbrelette" })[id] ?? (starterIds.includes(id)?renzoCounterPick(id):"droplet");
 const kits = {
   flarepaw: {

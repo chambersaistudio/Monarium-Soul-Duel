@@ -1,5 +1,6 @@
 import {surveyIds} from '../../v2/survey-species.js';
 import {STAGE_BASE} from '../../v2/stages.js';
+import {newLineIds} from '../../v2/new-lines.js';
 import {sheetsFor} from '../../v2/choreo.js';
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -48,8 +49,8 @@ for (const id of [...combatMonari, ...combatSkins]) {
     frame: MONARI_FRAME,
   });
 }
-// Grown stages only have pose sheets.
-for (const id of Object.keys(STAGE_BASE)) for (const sheet of sheetsFor(id)) groups.set(id + "-pose-" + sheet, { id, root: id, clips: ["pose-" + sheet], count: 8, first: 1, frame: MONARI_FRAME });
+// Grown stages and the newest lines only have pose sheets.
+for (const id of [...Object.keys(STAGE_BASE), ...newLineIds]) for (const sheet of sheetsFor(id)) groups.set(id + "-pose-" + sheet, { id, root: id, clips: ["pose-" + sheet], count: 8, first: 1, frame: MONARI_FRAME });
 for (const id of playableBonders) {
   groups.set(id + "-bonder", {
     id,

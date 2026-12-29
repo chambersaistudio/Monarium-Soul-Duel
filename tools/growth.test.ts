@@ -28,7 +28,7 @@ test('abilities change the numbers they promise',()=>{
  const l=duel('lavyke',{ability:'molten-blood'});l.attack(l.e,'strike');l.damage(l.e,l.p,'strike',l.e.act);assert.ok(l.e.conditions.burn);
 });
 test('stages open by level, need art, and every drawn stage has all the poses its young form uses',()=>{
- assert.equal(openStage('lavyke',19),1);assert.equal(openStage('lavyke',20),2);assert.equal(openStage('lavyke',40),3);assert.equal(openStage('chipcub',90),1);assert.equal(openStage('flarepaw',90),1);
+ assert.equal(openStage('lavyke',19),1);assert.equal(openStage('lavyke',20),2);assert.equal(openStage('lavyke',40),3);assert.equal(openStage('chipcub',90),3);assert.equal(openStage('foamlet',40),3);assert.equal(openStage('gemora',90),1);assert.equal(openStage('flarepaw',90),1);
  for(const [base,forms] of Object.entries(STAGES) as any)for(const f of forms.filter((x:any)=>x.art)){assert.equal(sheetsFor(f.id),sheetsFor(base));for(const pose of posesUsed(base))assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/pose-'+pose[0]+'/0'+pose[1]+'.webp'),f.id+' '+pose);assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/portrait.webp'));}
 });
 test('Ascension costs Aura, hits harder, drains Sync and ends in exhaustion if it is held too long',()=>{

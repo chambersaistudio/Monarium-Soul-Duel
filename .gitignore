@@ -27,6 +27,25 @@ tools/hd-art/expansion/takes/
 /v2/assets/hd/galefang/
 /v2/assets/hd/tempestik/
 /v2/assets/hd/noxvane/
+/v2/assets/hd/aegarthund/
+/v2/assets/hd/aqualume/
+/v2/assets/hd/bloomhart/
+/v2/assets/hd/crestwave/
+/v2/assets/hd/fernix/
+/v2/assets/hd/foamlet/
+/v2/assets/hd/gemora/
+/v2/assets/hd/gleamfang/
+/v2/assets/hd/prismaris/
+/v2/assets/hd/prismaris-prime/
+/v2/assets/hd/railshrike/
+/v2/assets/hd/rambuoy/
+/v2/assets/hd/reefflash/
+/v2/assets/hd/riftsnout/
+/v2/assets/hd/riftusk/
+/v2/assets/hd/stormpetal/
+/v2/assets/hd/tidaltor/
+/v2/assets/hd/veilumi/
+/v2/assets/hd/voltrike/
 
 # Individually editable technique cels are built from versioned pose keys.
 /v2/assets/hd/*/basic/

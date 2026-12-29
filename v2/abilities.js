@@ -9,6 +9,7 @@
 // The duel calls the functions at the bottom. effectLines() turns the same data
 // into words, so a description can never promise something the rules don't do.
 import { shiftSync } from "./progression.js";
+import { NEW_LINES, fromLines } from "./new-lines.js";
 
 export const SECOND_ABILITY_LEVEL = 12;
 export const BOND_ABILITY_LEVEL = 6;
@@ -96,6 +97,7 @@ export const NEW_ABILITIES = [
     { while: [{ against: { heavy: true }, guard: .82 }] }),
   A("rebound", "Rebound", "Guarding a hit stores the bounce: the next hit is 18% stronger.",
     { on: [{ event: "guard", do: { boost: { power: 1.18, left: 5, hits: 1 } } }] }),
+  ...Object.values(NEW_LINES).flatMap(line => line.abilities.map(row => A(...row))),
 ];
 const NEW = Object.fromEntries(NEW_ABILITIES.map(a => [a.id, a]));
 // [at level 12, at Bond 6]
@@ -106,6 +108,7 @@ const GROWS_INTO = {
   sparail: ["momentum", "conductor"], budzap: ["spore-socket", "quick-bloom"], bloomfawn: ["healing-step", "kind-soul"],
   duskhare: ["ambusher", "hunters-moon"], chipcub: ["thick-hide", "stubborn"], glintcub: ["solar-charge", "bright-spirit"],
   lavyke: ["molten-blood", "dragon-pride"], nimbli: ["lucky-mote", "moonrest"], zapolotl: ["rain-dancer", "wet-wire"], lambeau: ["cushion", "rebound"],
+  ...fromLines(line => line.abilities.map(([key]) => key)),
 };
 // Every ability a species can use, with how it is earned.
 export function abilitiesOf(monari, id) {

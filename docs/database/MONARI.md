@@ -237,7 +237,7 @@
 
 **Abilities:** Shell Stance (from the start), Bulwark (wakes up at Lv. 12), Last Wall (opens at Bond 6)
 
-**Stages:** Pangnor → Aegarthund (Lv. 20, art to come)
+**Stages:** Pangnor → Aegarthund (Lv. 20)
 
 **Always has:** Basic: Horn Jab (Run-up) · Charged: Alloy Bash (Run-up) · Soul Burst: Iron Thunder (Ground strike)
 
@@ -344,7 +344,7 @@
 
 **Abilities:** Rail Charge (from the start), Momentum (wakes up at Lv. 12), Conductor (opens at Bond 6)
 
-**Stages:** Sparail → Voltrike (Lv. 20, art to come) → Railshrike (Lv. 40, art to come)
+**Stages:** Sparail → Voltrike (Lv. 20) → Railshrike (Lv. 40)
 
 **Always has:** Basic: Beak Jab (Run-up) · Charged: Beak Lance (Run-up) · Soul Burst: Thunder Slicer (Run-up)
 
@@ -376,7 +376,7 @@
 
 **Abilities:** Static Bloom (from the start), Spore Socket (wakes up at Lv. 12), Quick Bloom (opens at Bond 6)
 
-**Stages:** Budzap → Stormpetal (Lv. 20, art to come)
+**Stages:** Budzap → Stormpetal (Lv. 20)
 
 **Always has:** Basic: Leaf Nip (Run-up) · Charged: Tail Crack (Run-up) · Soul Burst: Storm Bloom (Long range)
 
@@ -421,7 +421,7 @@
 
 **Abilities:** Forest Heart (from the start), Healing Step (wakes up at Lv. 12), Kind Soul (opens at Bond 6)
 
-**Stages:** Bloomfawn → Bloomhart (Lv. 20, art to come)
+**Stages:** Bloomfawn → Bloomhart (Lv. 20)
 
 **Always has:** Basic: Petal Tap (Run-up) · Charged: Blossom Kick (Counter) · Soul Burst: Blooming Sanctuary (Long range)
 
@@ -495,7 +495,7 @@
 
 **Abilities:** Rift Runner (from the start), Thick Hide (wakes up at Lv. 12), Stubborn (opens at Bond 6)
 
-**Stages:** Chipcub → Riftsnout (Lv. 20, art to come) → Riftusk (Lv. 40, art to come)
+**Stages:** Chipcub → Riftsnout (Lv. 20) → Riftusk (Lv. 40)
 
 **Always has:** Basic: Tusk Bump (Run-up) · Charged: Shoulder Quake (Run-up) · Soul Burst: Rift Upheaval (Run-up)
 
@@ -527,7 +527,7 @@
 
 **Abilities:** Sunlit Step (from the start), Solar Charge (wakes up at Lv. 12), Bright Spirit (opens at Bond 6)
 
-**Stages:** Glintcub → Gleamfang (Lv. 20, art to come)
+**Stages:** Glintcub → Gleamfang (Lv. 20)
 
 **Always has:** Basic: Cub Swipe (Run-up) · Charged: Daybreak Pounce (Run-up) · Soul Burst: Solar Fang (Long range)
 
@@ -608,7 +608,7 @@
 
 **Abilities:** Aether Flow (from the start), Lucky Mote (wakes up at Lv. 12), Moonrest (opens at Bond 6)
 
-**Stages:** Nimbli → Veilumi (Lv. 20, art to come)
+**Stages:** Nimbli → Veilumi (Lv. 20)
 
 **Always has:** Basic: Mote Pair (Long range) · Charged: Ribbon Flick (Run-up) · Soul Burst: Nebula Cascade (Long range)
 
@@ -644,7 +644,7 @@
 
 **Abilities:** Current Surge (from the start), Rain Dancer (wakes up at Lv. 12), Wet Wire (opens at Bond 6)
 
-**Stages:** Zapolotl → Reefflash (Lv. 20, art to come)
+**Stages:** Zapolotl → Reefflash (Lv. 20)
 
 **Always has:** Basic: Gill Tap (Run-up) · Charged: Belly Splash (Counter) · Soul Burst: Reef Storm (Long range)
 
@@ -689,7 +689,7 @@
 
 **Abilities:** Tidal Wool (from the start), Cushion (wakes up at Lv. 12), Rebound (opens at Bond 6)
 
-**Stages:** Lambeau → Rambuoy (Lv. 20, art to come) → Tidaltor (Lv. 40, art to come)
+**Stages:** Lambeau → Rambuoy (Lv. 20) → Tidaltor (Lv. 40)
 
 **Always has:** Basic: Wool Bump (Run-up) · Charged: Leaping Headbutt (Run-up) · Soul Burst: Tidal Crash (Run-up)
 
@@ -710,5 +710,154 @@
 | 34 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 36 | Tide Ward | Water | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 46 | Tsunami Stampede | Water | Physical | Run-up | 42 | 33 | 10s | Pushes back on a clean hit |
+
+## Foamlet
+
+`foamlet` · Water / Wind · Water bird chick · Special · Sylph
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 92 | 37 | 36 | 61 | 47 | 63 |
+
+**Abilities:** Sea Breeze (from the start), Bubble Coat (wakes up at Lv. 12), Following Wind (opens at Bond 6)
+
+**Stages:** Foamlet → Crestwave (Lv. 20) → Aqualume (Lv. 40)
+
+**Always has:** Basic: Splash Peck (Run-up) · Charged: Wing Slap (Run-up) · Soul Burst: Song of the Sea (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Aqua Wing ★ | Water | Special | Run-up | 18 | 18 | 3.5s | Damage only. |
+| 3 | Bubble Volley ★ | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Torrent Glide ★ | Wind | Special | Long range | 26 | 28 | 6s | Pushes back on a clean hit |
+| 10 | Foam Burst ★ | Water | Special | Counter | 25 | 25 | 7s | Slow · 3s |
+| 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 12 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 13 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 14 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
+| 15 | Rain Song | Water | Status | Support | — | 17 | 14s | Brings rain for 12s |
+| 16 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 18 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 19 | Twin Gusts | Wind | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 21 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 23 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 24 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 26 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 28 | Whirlpool | Water | Special | Ground strike | 31 | 25 | 7s | Slow · 3s |
+| 29 | Rain Feather | Water | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 30 | Razor Feather | Wind | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 31 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 33 | Undertow Field | Water | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
+| 34 | Cyclone Field | Wind | Special | Ground strike | 26 | 30 | 7s | Disrupts 6 Sync |
+| 36 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 38 | Tide Ward | Water | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 39 | Wind Ward | Wind | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Tidal Aria | Water | Special | Long range | 42 | 33 | 10s | Pushes back on a clean hit |
+
+## Gemora
+
+`gemora` · Aether · Crystal duelist · Special · Drake
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 86 | 43 | 38 | 62 | 46 | 57 |
+
+**Abilities:** Facet Eye (from the start), Overcharge (wakes up at Lv. 12), Shatterpoint (opens at Bond 6)
+
+**Always has:** Basic: Shard Claws (Run-up) · Charged: Crystal Lash (Run-up) · Soul Burst: Geode Nova (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Aether Claw ★ | Aether | Special | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Shard Pulse ★ | Aether | Special | Long range | 22 | 23 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Crystal Tail ★ | Aether | Special | Counter | 25 | 25 | 6s | Damage only. |
+| 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 10 | Shard Barrage ★ | Aether | Special | Long range | 29 | 31 | 7.5s | Damage only. |
+| 11 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 14 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Prism Skin | Aether | Status | Support | — | 15 | 12s | Damage taken −20% for 8s |
+| 17 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 20 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 23 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 25 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 28 | Geode Slam | Stone | Special | Ground strike | 32 | 26 | 7s | Damage only. |
+| 29 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 31 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 37 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Starcore Cannon | Aether | Special | Long range | 43 | 34 | 10s | Damage only. |
+
+## Fernix
+
+`fernix` · Flora / Wind · Canopy striker · Physical · Feral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 90 | 60 | 41 | 38 | 42 | 66 |
+
+**Abilities:** Canopy Runner (from the start), Tailwind (wakes up at Lv. 12), Sunlit Heart (opens at Bond 6)
+
+**Always has:** Basic: Vine Jabs (Run-up) · Charged: Frond Whirl (Run-up) · Soul Burst: Emerald Cyclone (Run-up)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Vine Rush ★ | Flora | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Razor Frond ★ | Wind | Physical | Long range | 22 | 22 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Frond Sweep ★ | Flora | Physical | Counter | 25 | 24 | 6s | Damage only. |
+| 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 10 | Canopy Kick ★ | Wind | Physical | Run-up | 30 | 29 | 7s | Damage only. |
+| 11 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 14 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Sun Greeting | Flora | Status | Support | — | 16 | 14s | Restores 6% HP · Brings sunlight for 12s |
+| 17 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
+| 23 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 25 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 28 | Cyclone Frond | Wind | Physical | Counter | 31 | 25 | 6.5s | Pushes back on a clean hit |
+| 29 | Air Palm | Wind | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 31 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 34 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 37 | Wind Ward | Wind | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Forest Fury | Flora | Physical | Run-up | 42 | 33 | 9.5s | Damage only. |
+
+## Prismaris
+
+`prismaris` · Aether · Prism controller · Special · Astral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 80 | 31 | 43 | 66 | 57 | 56 |
+
+**Abilities:** Refraction (from the start), Mirror Mind (wakes up at Lv. 12), Total Reflection (opens at Bond 6)
+
+**Stages:** Prismaris → Prismaris Prime (Lv. 20)
+
+**Always has:** Basic: Shard Flick (Long range) · Charged: Crown Strike (Run-up) · Soul Burst: Infinite Facets (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Crystal Rush ★ | Aether | Special | Run-up | 18 | 17 | 3.5s | Damage only. |
+| 3 | Refraction Ray ★ | Aether | Special | Long range | 23 | 23 | 4.5s | Damage only. |
+| 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Shard Orbit ★ | Aether | Special | Counter | 25 | 24 | 6s | Damage only. |
+| 8 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 10 | Crystal Resonance ★ | Aether | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync |
+| 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Prism Field | Aether | Status | Support | — | 14 | 12s | Damage taken −22% for 8s |
+| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 18 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 21 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 24 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 27 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
+| 28 | Mirror Storm | Aether | Special | Long range | 32 | 25 | 7s | Damage only. |
+| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 37 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Spectrum Collapse | Light | Special | Long range | 43 | 32 | 10s | Damage only. |
 
 ★ part of the starting four.

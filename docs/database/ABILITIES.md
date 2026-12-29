@@ -11,16 +11,20 @@ Every Monari has three and uses one at a time.
 | Ambusher | The first attack it lands in a duel hits 50% harder. | At the start of a duel: damage +50% (next hit) | Duskhare (wakes up at Lv. 12) |
 | Aura Thrift | Techniques consume 8% less Aura, rounded up. | Always: technique Aura cost −8% | Umbrelet (from the start) |
 | Bright Spirit | Every critical hit gives 8 Sync and 10 Soul. | On a critical hit: +8 Sync, +10 Soul | Glintcub (opens at Bond 6) |
+| Bubble Coat | A film of bubbles takes the sting out. Special hits hurt 12% less. | Always: Special damage taken −12% | Foamlet (wakes up at Lv. 12) |
 | Bulwark | A perfect guard stores the blow: the next hit is 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Pangnor (wakes up at Lv. 12) |
+| Canopy Runner | Techniques recover 7% faster. | Always: technique cooldowns −7% | Fernix (from the start) |
 | Conductor | Landing a Thunder attack makes it 20% faster for 4 seconds. | On landing an attack (Thunder): speed +20% for 4s | Sparail (opens at Bond 6) |
 | Cosmic Resonance | Soul Burst activates Astral Bloom for 8 seconds: special attacks deal 15% more damage. Remains Aether; no healing or invulnerability. | See description | Uvee (from the start) |
 | Counter Rhythm | He fights on the off-beat. Landing a counter gives 12 Aura and makes the next hit 20% stronger. | On a counter: +12 Aura, damage +20% (next hit) for 5s | Miko (wakes up at Lv. 12) |
 | Current Surge | Passive recovery toward starting Sync is 25% faster. | Always: Sync recovery +25% | Zapolotl (from the start) |
 | Cushion | All that wool. Charged attacks and Soul Bursts hurt 18% less. | Always: charged and Soul Burst damage taken −18% | Lambeau (wakes up at Lv. 12) |
 | Dragon Pride | Above 60% HP it fights like the dragon it will be: every attack hits 8% harder. While ascended, 12% more. | While above 60% HP: damage +8%; While ascended: damage +12% | Lavyke (opens at Bond 6) |
+| Facet Eye | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Gemora (from the start) |
 | Featherweight | Slipping past an attack with Aura Step gives back 12 Aura. | On slipping past an attack: +12 Aura | Pufflet (wakes up at Lv. 12) |
 | Flare Step | Slipping past an attack with Aura Step lights his heels: the next hit is 25% stronger and he moves 20% faster for 4 seconds. | On slipping past an attack: damage +25%, speed +20% (next hit) for 4s | Flarepaw (opens at Bond 6) |
 | Flow State | Technique cooldowns are 8% shorter. Does not speed up the visible animation. | Always: technique cooldowns −8% | Flarepaw (from the start), Voltkit (from the start) |
+| Following Wind | Every Wind attack that lands makes the next Water attack 20% stronger. | On landing an attack (Wind): Water attacks +20% (next hit) for 6s | Foamlet (opens at Bond 6) |
 | Forest Heart | Restorative techniques heal 15% more HP, capped at maximum health. | Always: healing +15% | Bloomfawn (from the start) |
 | Gravity Well | Everything leans toward it. Each attack that lands pulls 3 Aura out of the target. | On landing an attack: target loses 3 Aura | Uvee (wakes up at Lv. 12) |
 | Healing Step | Slipping past an attack with Aura Step restores 4% HP. | On slipping past an attack: heals 4% HP | Bloomfawn (wakes up at Lv. 12) |
@@ -31,19 +35,24 @@ Every Monari has three and uses one at a time.
 | Lucky Mote | A little star is always on its side. Critical hits are 5 percentage points more likely, within the 20% cap. | Always: critical chance +5 points | Nimbli (wakes up at Lv. 12) |
 | Lumen Focus | Light-aligned precision fighters gain 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Miko (from the start) |
 | Magma Core | Guard takes 15% less chip damage. | Always: guard chip damage −15% | Lavyke (from the start) |
+| Mirror Mind | A perfect guard gives back 10 Aura and makes the next Special attack 20% stronger. | On a perfect guard: +10 Aura, damage +20% (next hit) for 6s | Prismaris (wakes up at Lv. 12) |
 | Molten Blood | Biting a volcano has consequences. A physical hit against it burns the attacker, at most every 8 seconds. | When hit (Physical): attacker gets burn, at most every 8s | Lavyke (wakes up at Lv. 12) |
 | Momentum | What starts moving keeps moving. Run-up attacks hit 12% harder. | Always: run-up attacks +12% | Sparail (wakes up at Lv. 12) |
 | Moonrest | Never really in a hurry. Aura returns 25% faster. | Always: Aura recovery +25% | Nimbli (opens at Bond 6) |
 | Night Feeder | Every critical hit gives back 5% HP and 8 Aura. | On a critical hit: heals 5% HP, +8 Aura | Umbrelet (wakes up at Lv. 12) |
 | Night Veil | Incoming Sync disruption is reduced by 15%. | Always: Sync loss −15% | Duskhare (from the start) |
+| Overcharge | While Aura is 70 or higher, Special attacks hit 12% harder. | While at 70+ Aura: Special attacks +12% | Gemora (wakes up at Lv. 12) |
 | Quick Bloom | Wakes up ready. Starts every duel with 15 more Aura and 20 more Soul. | At the start of a duel: +15 Aura, +20 Soul | Budzap (opens at Bond 6) |
 | Rail Charge | Techniques recover 8% faster. | Always: technique cooldowns −8% | Sparail (from the start) |
 | Rain Dancer | In the rain it moves 25% faster and slowly heals. | While in the rain: speed +25%, heals 0.6% HP a second | Zapolotl (wakes up at Lv. 12) |
 | Rebound | Guarding a hit stores the bounce: the next hit is 18% stronger. | On guarding a hit: damage +18% (next hit) for 5s | Lambeau (opens at Bond 6) |
+| Refraction | Techniques consume 7% less Aura, rounded up. | Always: technique Aura cost −7% | Prismaris (from the start) |
 | Rift Runner | Braced guard takes 20% less chip damage. Armor belongs to declared heavy moves. | Always: guard chip damage −20% | Chipcub (from the start) |
 | Riptide | Water gives way. Physical hits hurt 10% less, and being hit makes the next Water attack 15% stronger. | Always: Physical damage taken −10%; When hit: Water attacks +15% (next hit) for 6s | Droplet (wakes up at Lv. 12) |
 | Rooted Resolve | Guard takes 20% less chip damage. Guard still costs Aura. | Always: guard chip damage −20% | Sproutodon (from the start) |
+| Sea Breeze | Passive recovery toward starting Sync is 25% faster. | Always: Sync recovery +25% | Foamlet (from the start) |
 | Second Wind | Passive recovery toward starting Sync is 25% faster. | Always: Sync recovery +25% | Pufflet (from the start) |
+| Shatterpoint | Every critical hit makes the next hit 30% stronger. | On a critical hit: damage +30% (next hit) for 6s | Gemora (opens at Bond 6) |
 | Shell Stance | A shell or natural armor reduces guard chip damage by 20%. | Always: guard chip damage −20% | Pangnor (from the start) |
 | Solar Bloom | In sunlight, Special attacks hit 10% harder, hits hurt 10% less and he slowly heals. | While in sunlight: Special attacks +10%; While in sunlight: damage taken −10%, heals 0.6% HP a second | Sproutodon (opens at Bond 6) |
 | Solar Charge | In sunlight, every attack hits 15% harder. | While in sunlight: damage +15% | Glintcub (wakes up at Lv. 12) |
@@ -54,10 +63,13 @@ Every Monari has three and uses one at a time.
 | Steady Heart | Incoming Sync disruption is reduced by 15%. | Always: Sync loss −15% | Droplet (from the start) |
 | Storm Heart | While Aura is 70 or higher, Thunder attacks hit 14% harder. | While at 70+ Aura: Thunder attacks +14% | Voltkit (opens at Bond 6) |
 | Stubborn | Once per duel, a hit that should have knocked it out leaves it standing with 1 HP. | On a knockout blow above 15% HP: stays up with 1 HP, once per duel | Chipcub (opens at Bond 6) |
+| Sunlit Heart | In sunlight it moves 15% faster and slowly heals. | While in sunlight: speed +15%, heals 0.7% HP a second | Fernix (opens at Bond 6) |
 | Sunlit Step | Techniques recover 8% faster. | Always: technique cooldowns −8% | Glintcub (from the start) |
+| Tailwind | Landing a run-up attack makes it 20% faster for 4 seconds. | On landing an attack (run-up): speed +20% for 4s | Fernix (wakes up at Lv. 12) |
 | Thick Hide | Physical hits hurt 12% less. | Always: Physical damage taken −12% | Chipcub (wakes up at Lv. 12) |
 | Tidal Fury | Once per duel, dropping below a third of his health makes the next Water attack 80% stronger. It costs him 10% of the damage and leaves him 20% more open for 5 seconds. | When hit below 34% HP: Water attacks +80% (next hit) for 12s, 10% recoil, damage taken +20% for 5s, once per duel | Droplet (opens at Bond 6) |
 | Tidal Wool | Guard takes 20% less chip damage. | Always: guard chip damage −20% | Lambeau (from the start) |
+| Total Reflection | Above 60% HP, Special hits hurt 18% less. | While above 60% HP: Special damage taken −18% | Prismaris (opens at Bond 6) |
 | Unwavering | While Sync is 80 or higher, every attack hits 10% harder. | While at 80+ Sync: damage +10% | Miko (opens at Bond 6) |
 | Updraft | Above 70% HP it floats a little higher and moves 12% faster, and Wind attacks hit 8% harder. | While above 70% HP: speed +12%; While above 70% HP: Wind attacks +8% | Pufflet (opens at Bond 6) |
 | Verdant Veins | Below a third of his health, bark closes over the wounds: he heals 5% HP once and takes 12% less damage. | While below 34% HP: damage taken −12%; When hit below 34% HP: heals 5% HP, once per duel | Sproutodon (wakes up at Lv. 12) |

@@ -17,7 +17,9 @@
 //
 // Rule of the house: only use body parts the creature has.
 import { MASTERY_TRACKS } from "./mastery-moves.js";
+import { fromLines, lineTracks } from "./new-lines.js";
 export const TRACKS = {
+  ...fromLines((line, id) => lineTracks(id, line)),
   // Kung fu mouse: closed fists and long kicks, never an open palm.
   miko: {
     sheets: "abcs", ready: "b1", guard: "b7", hurt: "a8", win: "b8", dodge: "c1", charge: "b2", tempo: 4.4,

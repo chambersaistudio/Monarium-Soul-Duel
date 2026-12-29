@@ -2,40 +2,58 @@
 
 > Written by `npm run codex:database` from the live game data. Do not edit by hand.
 
-338 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
+378 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
 
 ## Aether
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
+| Aether Claw | Special | Run-up | 19 | 18 | 3.5s | Damage only. | Dashes in, swipes across and rips upward. | Gemora 1 |
 | Aether Whisper | Special | Support | — | 26 | 10s | Restores 15% HP | Whispers to the Aether and restores its own health. | Nimbli 1 |
 | Astral Bloom | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Uvee |
-| Astral Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of starlight. | Nimbli 8, Uvee 11 |
+| Astral Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of starlight. | Gemora 11, Nimbli 8, Prismaris 8, Uvee 11 |
 | Astral Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with starlight. | — |
 | Binary Pulse | Special | Long range | 11 | — | — | Damage only. | Two small Aether blasts. Each has its own flight and half the total basic power. | Uvee |
-| Binary Stars | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of starlight, one after the other. Each carries half the power. | Nimbli 16, Uvee 18 |
+| Binary Stars | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of starlight, one after the other. Each carries half the power. | Gemora 17, Nimbli 16, Prismaris 16, Uvee 18 |
 | Comet Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in starlight. Light hits can’t stop it. | — |
 | Cosmic Breath | Special | Long range | 28 | 28 | 6s | Drains 10 Aura | One deep breath in, one long breath of starlight out. | — |
+| Crown Strike | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Prismaris |
+| Crystal Lash | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Gemora |
+| Crystal Resonance | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync | One clear note. Crystals ring out of the ground under the target and shake its Sync. | Prismaris 10 |
+| Crystal Rush | Special | Run-up | 18 | 17 | 3.5s | Damage only. | Glides in behind its own crystals and cuts straight through. | Prismaris 1 |
+| Crystal Tail | Special | Counter | 25 | 25 | 6s | Damage only. | Turns on its heel and swings a tail full of shards at whoever is close. | Gemora 7 |
 | Dream Dust | Special | Ground strike | 23 | 17 | 6.5s | Slow · 3s | A pinch of sleep where the target stands. Slows. | Nimbli 15 |
 | Event Horizon | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura | Opens a tiny black hole under the target. Pulls away 12 Aura. | Uvee 29 |
 | Falling Constellation | Special | Long range | 41 | 30 | 9.5s | Damage only. | Four stars come loose from the sky, one by one. | Nimbli 45 |
-| Gravity Field | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura | Marks the ground under the target, then fills it with starlight. | Nimbli 30, Uvee 31 |
+| Geode Nova | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Gemora |
+| Gravity Field | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura | Marks the ground under the target, then fills it with starlight. | Gemora 31, Nimbli 30, Prismaris 30, Uvee 31 |
 | Halo Glide | Special | Run-up | 22 | 24 | 5.5s | Damage only. | Spins inside a ring of its own ribbons and glides through the target as pure Aether. | Uvee 10 |
+| Infinite Facets | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Prismaris |
 | Luminos Veil | Special | Guard | 23 | 23 | 4.5s | Blocks for as long as it holds. | Wraps itself in its ear-wings. | Nimbli 3 |
+| Mirror Storm | Special | Long range | 32 | 25 | 7s | Damage only. | Three crystals, three angles, one target. | Prismaris 28 |
 | Mirror Veil | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Raises both hands behind a ribbon mirror. Well-timed, it sends a blast back. | Uvee 7 |
 | Moon Orbit | Special | Counter | 30 | 24 | 8s | Damage only. | Twirls while two little moons circle it. Anyone inside the orbit is hit twice. | Nimbli 10 |
 | Mote Pair | Special | Long range | 11 | — | — | Damage only. | Two drifting Aether motes instead of imaginary punches. | Nimbli |
 | Nebula Cascade | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Nimbli |
 | Nebula Cascade | Special | Long range | 26 | 28 | 6s | Damage only. | Sweeps both ear-wings down and sends a tall wave of starlight. | Nimbli 7 |
 | Nebula Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of starlight. | — |
-| Orbit Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of starlight. | Nimbli 37, Uvee 37 |
-| Orbital Push | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of starlight that shoves the target back. | Nimbli 21, Uvee 23 |
+| Orbit Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of starlight. | Gemora 37, Nimbli 37, Prismaris 37, Uvee 37 |
+| Orbital Push | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of starlight that shoves the target back. | Gemora 23, Nimbli 21, Prismaris 21, Uvee 23 |
 | Orbital Wave | Special | Long range | 26 | 26 | 4.5s | Pushes back on a clean hit | Sweeps an arm and sends a tall crescent. Pushes back on a clean hit. | Uvee 3 |
-| Prism Bolt | Special | Long range | 28 | 28 | 5s | Damage only. | A beam of light bent through a prism. | Nimbli 27, Uvee 28 |
+| Prism Bolt | Special | Long range | 28 | 28 | 5s | Damage only. | A beam of light bent through a prism. | Gemora 29, Nimbli 27, Prismaris 27, Uvee 28 |
+| Prism Field | Status | Support | — | 14 | 12s | Damage taken −22% for 8s | Raises a wall of mirrors around itself. Takes 22% less damage for 8 seconds. | Prismaris 15 |
+| Prism Skin | Status | Support | — | 15 | 12s | Damage taken −20% for 8s | Crystal closes over its scales. Takes 20% less damage for 8 seconds. | Gemora 15 |
+| Refraction Ray | Special | Long range | 23 | 23 | 4.5s | Damage only. | Focuses light through the forehead gem into one long beam. | Prismaris 3 |
 | Ribbon Flick | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Nimbli |
 | Ribbon Whip | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Uvee |
 | Rift Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two crossing claw cuts lined with starlight. | — |
+| Shard Barrage | Special | Long range | 29 | 31 | 7.5s | Damage only. | Aims its tail over its shoulder and fires three shards in a row. | Gemora 10 |
+| Shard Claws | Special | Run-up | 11 | — | — | Damage only. | Two quick swipes with claws lit from inside. | Gemora |
+| Shard Flick | Special | Long range | 11 | — | — | Damage only. | Points, and two small crystals go where it pointed. | Prismaris |
+| Shard Orbit | Special | Counter | 25 | 24 | 6s | Damage only. | Sets its crystals spinning. Anyone inside the ring is cut twice. | Prismaris 7 |
+| Shard Pulse | Special | Long range | 22 | 23 | 4.5s | Damage only. | Cups Aether in both hands and thrusts it forward. | Gemora 3 |
 | Star Pulse | Special | Long range | 18 | 18 | 3s | Damage only. | Gathers starlight at the chest and pushes it out. | Uvee 1 |
+| Starcore Cannon | Special | Long range | 43 | 34 | 10s | Damage only. | Everything the tail has stored, out of one shard, all at once. | Gemora 45 |
 | Starlight Mend | Status | Support | — | 22 | 14s | Restores 13% HP · Clears conditions | Folds starlight over the wound. Restores 13% HP and clears conditions. | Uvee 17 |
 | Supernova | Special | Long range | 42 | 33 | 10s | Damage only. | Three stars, born and thrown one after another. | Uvee 46 |
 | Wishing Star | Status | Support | — | 21 | 14s | Restores 10% HP · Damage +15% for 8s | Makes a wish and means it. Restores 10% HP and hits 15% harder for 8 seconds. | Nimbli 28 |
@@ -122,17 +140,21 @@
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
-| Bloom Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with leaves. | — |
+| Bloom Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with leaves. | Fernix 23 |
 | Blooming Sanctuary | Special | Long range | 26 | 30 | 6s | Damage only. | Calls up a wave of blossoms and sweeps it forward. | Bloomfawn 7 |
 | Blooming Sanctuary | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Bloomfawn |
 | Blossom Kick | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Bloomfawn |
 | Bramble Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two crossing claw cuts lined with leaves. | — |
 | Bud Lash | Special | Counter | 23 | 18 | 4.5s | Damage only. | Cracks its flower-bud tail like a whip and discharges on contact. | Budzap 3 |
-| Canopy Burst (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | Spiral leaves and seeds converge into one burst. | Bloomfawn 40, Budzap 41, Sproutodon 40 |
-| Canopy Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of leaves. | Bloomfawn 34, Budzap 36, Sproutodon 35 |
+| Canopy Burst (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | Spiral leaves and seeds converge into one burst. | Bloomfawn 40, Budzap 41, Fernix 40, Sproutodon 40 |
+| Canopy Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of leaves. | Bloomfawn 34, Budzap 36, Fernix 31, Sproutodon 35 |
 | Dew Blessing | Status | Support | — | 14 | 12s | Clears conditions · Damage taken −18% for 8s | Morning dew washes conditions away and softens every hit by 18% for 8 seconds. | Bloomfawn 14 |
+| Emerald Cyclone | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Fernix |
 | Eternal Spring | Status | Support | — | 33 | 18s | Restores 28% HP · +10 Sync | The whole meadow blooms for one friend. Restores 28% HP and 10 Sync. | Bloomfawn 46 |
 | Forest Blessing | Special | Support | — | 32 | 10s | Restores 20% HP | Kneels, prays and restores its own health. | Bloomfawn 3 |
+| Forest Fury | Physical | Run-up | 42 | 33 | 9.5s | Damage only. | Fist, fist, tail, kick. The whole forest, one after another. | Fernix 45 |
+| Frond Sweep | Physical | Counter | 25 | 24 | 6s | Damage only. | Spins on the spot with the tail out. Anyone running in runs into it. | Fernix 7 |
+| Frond Whirl | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Fernix |
 | Leaf Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of leaves. | — |
 | Leaf Guard | Special | Guard | 18 | 18 | 3.5s | Blocks for as long as it holds. | Folds its ears into a leafy shield. | Bloomfawn 1 |
 | Leaf Nip | Special | Run-up | 11 | — | — | Damage only. | A compact species-specific contact. | Budzap |
@@ -144,7 +166,7 @@
 | Pollen Cloud | Special | Ground strike | 24 | 19 | 6.5s | Poison · 5s | Shakes out a cloud that settles where the target stands. Poisons. | Budzap 15 |
 | Root Socket | Special | Long range | 29 | 23 | 7s | Heals for 35% of the damage | Plugs a root into the target and charges itself: recovers 35% of the damage. | Budzap 29 |
 | Rootbreaker Stomp | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Sproutodon |
-| Seed Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of leaves. | Bloomfawn 11, Budzap 8, Sproutodon 8 |
+| Seed Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of leaves. | Bloomfawn 11, Budzap 8, Fernix 11, Sproutodon 8 |
 | Seed Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Fills his cheeks and spits one heavy seed. | Sproutodon 3 |
 | Seed Shot · Variant | Special | Long range | 22 | 22 | 4s | Damage only. | Fills his cheeks and spits one heavy seed. | Sproutodon 3 |
 | Solar Core | Special | Long range | 42 | 33 | 10s | Brings sunlight for 12s | Grows a tiny sun in his mouth and fires it. The sky stays bright for 12 seconds afterwards. | Sproutodon 45 |
@@ -153,12 +175,15 @@
 | Static Petal | Special | Long range | 30 | 34 | 8s | Damage only. | Two charged leaf wheels, one from the tail and one from a whip crack. | Budzap 10 |
 | Storm Bloom | Special | Long range | 26 | 30 | 6s | Damage only. | Spins, blooms and releases a wall of static petals. | Budzap 7 |
 | Storm Bloom | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Budzap |
+| Sun Greeting | Status | Support | — | 16 | 14s | Restores 6% HP · Brings sunlight for 12s | Arms up, face to the sky. Restores 6% HP and brings sunlight for 12 seconds. | Fernix 15 |
 | Tail Crack | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Budzap |
 | Thorn Cage | Special | Ground strike | 32 | 26 | 7s | Target takes 18% more damage for 6s | Roots lock shut around the target. It takes 18% more damage for 6 seconds. | Sproutodon 29 |
 | Thorn Waltz | Special | Counter | 32 | 26 | 7s | Damage only. | A slow, pretty dance that nobody should walk into. Three hits up close. | Bloomfawn 28 |
 | Timber Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in leaves. Light hits can’t stop it. | Sproutodon 13 |
 | Twin Seeds | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of leaves, one after the other. Each carries half the power. | Bloomfawn 17, Budzap 16, Sproutodon 19 |
+| Vine Jabs | Physical | Run-up | 11 | — | — | Damage only. | Left, right and a side kick. Vines around the knuckles. | Fernix |
 | Vine Lash | Physical | Counter | 18 | 14 | 3s | Damage only. | Whips his head and cracks a vine across the space in front of him. | Sproutodon 1 |
+| Vine Rush | Physical | Run-up | 19 | 18 | 3.5s | Damage only. | Punch, punch, kick, faster than it takes to say so. | Fernix 1 |
 | Vine Snare | Special | Ground strike | 26 | 28 | 5s | Slow · 2.5s | Smashes both fists into the ground. Vines burst up under the target and hold on. | Sproutodon 7 |
 | Wildwood Eruption | Special | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Sproutodon |
 
@@ -202,6 +227,7 @@
 | Radiant Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of light that shoves the target back. | Glintcub 27 |
 | Solar Fang | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Glintcub |
 | Solar Fang | Physical | Run-up | 26 | 30 | 6s | Damage only. | A pounce that ends in a sun-bright bite. | Glintcub 7 |
+| Spectrum Collapse | Special | Long range | 43 | 32 | 10s | Damage only. | Gathers every color in the arena and gives it back as white. | Prismaris 45 |
 | Sun Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of light. | — |
 | Sun Spark | Special | Long range | 23 | 24 | 4.5s | Damage only. | Soaks up sunlight and flicks a star off its tail. | Glintcub 3 |
 | Sunbathe | Status | Support | — | 17 | 14s | Restores 6% HP · Brings sunlight for 12s | Stretches, yawns and the clouds open. Recovers 6% HP and brings 12 seconds of sunlight. | Glintcub 15 |
@@ -213,34 +239,34 @@
 |---|---|---|---|---|---|---|---|---|
 | Aura Breath | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync | One deep breath in, one long breath of pure Aura out. | Budzap 27, Flarepaw 29, Lavyke 32, Pufflet 29, Voltkit 29, Zapolotl 27 |
 | Aura Combination | Physical | Run-up | 18 | 18 | 3s | Damage only. | Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits. | Miko 1 |
-| Aura Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of pure Aura. | Bloomfawn 15, Budzap 11, Chipcub 11, Droplet 16, Duskhare 19, Flarepaw 11, Glintcub 13, Lambeau 19, Lavyke 12, Miko 18, Nimbli 11, Pangnor 9, Pufflet 11, Sparail 11, Sproutodon 11, Umbrelet 12, Uvee 14, Voltkit 9, Zapolotl 11 |
-| Aura Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of pure Aura. | Lavyke 29 |
+| Aura Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of pure Aura. | Bloomfawn 15, Budzap 11, Chipcub 11, Droplet 16, Duskhare 19, Fernix 14, Flarepaw 11, Foamlet 11, Gemora 14, Glintcub 13, Lambeau 19, Lavyke 12, Miko 18, Nimbli 11, Pangnor 9, Prismaris 11, Pufflet 11, Sparail 11, Sproutodon 11, Umbrelet 12, Uvee 14, Voltkit 9, Zapolotl 11 |
+| Aura Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of pure Aura. | Foamlet 26, Lavyke 29 |
 | Aura Roundhouse | Physical | Run-up | 26 | 28 | 5s | Damage only. | Turns its back, then whips a high roundhouse kick through the target. | Miko 7 |
 | Aura Three-Piece | Physical | Run-up | 11 | — | — | Damage only. | Jab, cross and roundhouse, carrying white Neutral Aura. | Miko |
-| Aura Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of pure Aura that shoves the target back. | Bloomfawn 25, Budzap 22, Flarepaw 25, Glintcub 29, Lavyke 25, Nimbli 24, Pufflet 23, Sproutodon 27, Umbrelet 32, Uvee 25, Voltkit 25, Zapolotl 22 |
+| Aura Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of pure Aura that shoves the target back. | Bloomfawn 25, Budzap 22, Flarepaw 25, Foamlet 21, Gemora 25, Glintcub 29, Lavyke 25, Nimbli 24, Prismaris 24, Pufflet 23, Sproutodon 27, Umbrelet 32, Uvee 25, Voltkit 25, Zapolotl 22 |
 | Beak Jab | Physical | Run-up | 11 | — | — | Damage only. | A quick beak-first dash, then talons, wing or tail. Pure bird, no Aura. | Sparail |
 | Body Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in pure Aura. Light hits can’t stop it. | Chipcub 20, Droplet 24, Lambeau 26, Lavyke 16, Pangnor 21, Sproutodon 16 |
 | Comet Kick | Physical | Run-up | 30 | 32 | 6s | Damage only. | A long flying kick that crosses the arena feet first. | Miko 10 |
 | Crescent Heel | Physical | Run-up | 33 | 26 | 7s | Target takes 15% more damage for 6s | Leaps in and drops a heel like an axe. The target takes 15% more damage for 6 seconds. | Miko 28 |
 | Cub Swipe | Physical | Run-up | 11 | — | — | Damage only. | Quick paws and a sharp little bite. | Glintcub |
 | Drake Claws | Physical | Run-up | 11 | — | — | Damage only. | Claw, claw, bite, tail. What any young dragon does. | Lavyke |
-| Focus Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of pure Aura. | Bloomfawn 37, Budzap 37, Chipcub 34, Duskhare 40, Flarepaw 38, Glintcub 40, Lambeau 34, Lavyke 39, Miko 35, Nimbli 40, Pangnor 32, Pufflet 38, Sparail 28, Sproutodon 38, Umbrelet 40, Uvee 40, Voltkit 38, Zapolotl 36 |
+| Focus Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of pure Aura. | Bloomfawn 37, Budzap 37, Chipcub 34, Duskhare 40, Fernix 34, Flarepaw 38, Foamlet 36, Gemora 40, Glintcub 40, Lambeau 34, Lavyke 39, Miko 35, Nimbli 40, Pangnor 32, Prismaris 40, Pufflet 38, Sparail 28, Sproutodon 38, Umbrelet 40, Uvee 40, Voltkit 38, Zapolotl 36 |
 | Horn Jab | Physical | Run-up | 11 | — | — | Damage only. | A deliberate horn-first impact. Armor remains a heavy-technique property. | Pangnor |
 | Inner Stillness | Status | Support | — | 14 | 12s | Clears conditions · +15 Sync · Damage +15% for 8s | Closes his eyes for one heartbeat. Shakes off conditions, restores 15 Sync and hits 15% harder for 8 seconds. | Miko 15 |
 | Low Sweep | Physical | Counter | 22 | 18 | 4s | Slow · 2.5s | Drops where he stands and sweeps the ground around him. Anyone running in is tripped and Slowed. | Miko 3 |
 | Lynx Claws | Physical | Run-up | 11 | — | — | Damage only. | Quick claws and a pounce. | Voltkit |
 | Monkey Fists | Physical | Run-up | 14 | — | — | Damage only. | Swipe, straight punch, dropkick. | Droplet |
-| Pressure Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync | Marks the ground under the target, then fills it with pure Aura. | Bloomfawn 31, Budzap 32, Flarepaw 34, Glintcub 35, Lavyke 36, Nimbli 34, Pufflet 33, Sproutodon 32, Umbrelet 36, Uvee 34, Voltkit 34, Zapolotl 31 |
-| Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A short, heavy shove with the whole body. | Bloomfawn 5, Budzap 5, Chipcub 6, Droplet 5, Duskhare 5, Flarepaw 5, Glintcub 5, Lambeau 5, Lavyke 5, Miko 5, Nimbli 5, Pangnor 5, Pufflet 5, Sparail 6, Sproutodon 5, Umbrelet 5, Uvee 5, Voltkit 5, Zapolotl 5 |
-| Pulse Paw | Physical | Run-up | 18 | 18 | 3.2s | Damage only. | Three quick paw strikes that share their power. | Bloomfawn 8, Budzap 6, Droplet 8, Duskhare 9, Flarepaw 8, Glintcub 8, Miko 11, Pufflet 8, Umbrelet 8, Uvee 8, Voltkit 8, Zapolotl 8 |
+| Pressure Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync | Marks the ground under the target, then fills it with pure Aura. | Bloomfawn 31, Budzap 32, Flarepaw 34, Foamlet 31, Gemora 34, Glintcub 35, Lavyke 36, Nimbli 34, Prismaris 34, Pufflet 33, Sproutodon 32, Umbrelet 36, Uvee 34, Voltkit 34, Zapolotl 31 |
+| Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A short, heavy shove with the whole body. | Bloomfawn 5, Budzap 5, Chipcub 6, Droplet 5, Duskhare 5, Fernix 5, Flarepaw 5, Foamlet 5, Gemora 5, Glintcub 5, Lambeau 5, Lavyke 5, Miko 5, Nimbli 5, Pangnor 5, Prismaris 5, Pufflet 5, Sparail 6, Sproutodon 5, Umbrelet 5, Uvee 5, Voltkit 5, Zapolotl 5 |
+| Pulse Paw | Physical | Run-up | 18 | 18 | 3.2s | Damage only. | Three quick paw strikes that share their power. | Bloomfawn 8, Budzap 6, Droplet 8, Duskhare 9, Fernix 8, Flarepaw 8, Gemora 8, Glintcub 8, Miko 11, Pufflet 8, Umbrelet 8, Uvee 8, Voltkit 8, Zapolotl 8 |
 | Quickstep Combination | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two quick punches into a snapping kick. Total power is shared across three contacts. | Miko 3 |
 | Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two crossing claw cuts lined with pure Aura. | Duskhare 26, Glintcub 19, Lavyke 18, Umbrelet 18, Voltkit 14 |
 | Raking Pair | Physical | Run-up | 11 | — | — | Damage only. | Two crossing claw cuts; quick entry and a readable recovery. | Duskhare |
-| Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with pure Aura. | Droplet 34, Duskhare 33, Flarepaw 20, Miko 27, Umbrelet 26 |
+| Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with pure Aura. | Droplet 34, Duskhare 33, Fernix 25, Flarepaw 20, Miko 27, Umbrelet 26 |
 | Rising Uppercut | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Miko |
 | Snap and Swipe | Physical | Run-up | 11 | — | — | Damage only. | A bite, a tail swipe or a headbutt. | Sproutodon |
 | Tusk Bump | Physical | Run-up | 11 | — | — | Damage only. | A planted low tusk/body bump with no automatic armor. | Chipcub |
-| Twin Pulses | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of pure Aura, one after the other. Each carries half the power. | Bloomfawn 20, Budzap 17, Flarepaw 16, Glintcub 24, Lavyke 22, Nimbli 18, Pufflet 18, Sproutodon 21, Umbrelet 21, Uvee 20, Voltkit 20, Zapolotl 17 |
+| Twin Pulses | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of pure Aura, one after the other. Each carries half the power. | Bloomfawn 20, Budzap 17, Flarepaw 16, Foamlet 16, Gemora 20, Glintcub 24, Lavyke 22, Nimbli 18, Prismaris 18, Pufflet 18, Sproutodon 21, Umbrelet 21, Uvee 20, Voltkit 20, Zapolotl 17 |
 | Wool Bump | Physical | Run-up | 11 | — | — | Damage only. | A compact shoulder/body bump, with a slow recovery. | Lambeau |
 
 ## Steel
@@ -285,6 +311,7 @@
 | Dig In | Status | Support | — | 13 | 13s | Restores 5% HP · Damage taken −22% for 8s | Plants itself in the ground. Takes 22% less damage for 8 seconds and recovers 5% HP. | Chipcub 13 |
 | Fault Crash (not playable yet) | Physical | Run-up | 28 | 28 | — | Damage only. | Heavy body impact cracks the ground. | Chipcub 29 |
 | Fault Field | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s | Marks the ground under the target, then fills it with stone. | — |
+| Geode Slam | Special | Ground strike | 32 | 26 | 7s | Damage only. | Jumps and drives a claw into the floor. A geode splits open under the target. | Gemora 28 |
 | Granite Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with stone. | — |
 | Gravel Breath | Special | Long range | 28 | 28 | 6s | Slow · 2.5s | One deep breath in, one long breath of stone out. | — |
 | Gravel Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of stone that shoves the target back. | — |
@@ -339,14 +366,17 @@
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
 | Abyssal Hammer | Physical | Run-up | 42 | 33 | 9.5s | Pushes back on a clean hit | Cartwheels across the arena and brings both fists down with the weight of the deep sea. Throws the target back. | Droplet 45 |
-| Aqua Bullet | Physical | Long range | 18 | 18 | 3s | Damage only. | A committed punch fires one fist-sized pressurized water bullet. Uses Attack against Defense. | Droplet 1, Lambeau 9, Zapolotl 6 |
+| Aqua Bullet | Physical | Long range | 18 | 18 | 3s | Damage only. | A committed punch fires one fist-sized pressurized water bullet. Uses Attack against Defense. | Droplet 1, Foamlet 6, Lambeau 9, Zapolotl 6 |
+| Aqua Wing | Special | Run-up | 18 | 18 | 3.5s | Damage only. | Darts in and slaps the target twice with dripping wings. | Foamlet 1 |
 | Belly Splash | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Zapolotl |
 | Bounce House | Physical | Run-up | 34 | 27 | 7s | Damage only. | Lands on you. Lands on you again. Leaves by way of you. | Lambeau 33 |
 | Breaker Ram | Physical | Run-up | 22 | 22 | 4s | Damage only. | Lowers a shoulder and charges behind a spinning water wheel. | Droplet 3, Lambeau 12 |
-| Bubble Dance | Special | Long range | 26 | 28 | 5s | Damage only. | Twirls on one foot and flicks a cluster of bubbles. | Droplet 7, Lambeau 16, Zapolotl 9 |
+| Bubble Dance | Special | Long range | 26 | 28 | 5s | Damage only. | Twirls on one foot and flicks a cluster of bubbles. | Droplet 7, Foamlet 8, Lambeau 16, Zapolotl 9 |
+| Bubble Volley | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two fat bubbles that burst much harder than they look. | Foamlet 3 |
 | Current Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with water. | Droplet 37 |
 | Flash Current | Special | Run-up | 23 | 24 | 4.5s | Damage only. | Corkscrews forward through an electrified current. | Zapolotl 3 |
 | Fluff Up | Status | Support | — | 13 | 13s | Damage taken −25% for 8s | Twice the wool, half the worry. Takes 25% less damage for 8 seconds. | Lambeau 13 |
+| Foam Burst | Special | Counter | 25 | 25 | 7s | Slow · 3s | Spins on the spot in a burst of foam. Anyone running in is hit and Slowed. | Foamlet 10 |
 | Foam Cannon | Physical | Long range | 28 | 22 | 6s | Pushes back on a clean hit | Holds its breath, then doesn’t. A ball of packed foam that shoves the target back. | Lambeau 21 |
 | Foam Quake | Physical | Ground strike | 30 | 34 | 8s | Damage only. | Rears up and stamps both hooves. Foam erupts from the ground where the target stood. | Lambeau 10 |
 | Gill Tap | Special | Run-up | 11 | — | — | Damage only. | A compact species-specific contact. | Zapolotl |
@@ -354,50 +384,60 @@
 | Leaping Headbutt | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lambeau |
 | Nature’s Cry | Status | Support | — | 17 | 14s | Brings rain for 12s | Calls the rain for 12 seconds. Water moves hit 25% harder, Fire moves 30% softer. | Droplet 15 |
 | Pressure Spout | Special | Long range | 28 | 28 | 6s | Slow · 2.5s | One deep breath in, one long breath of water out. | Zapolotl 30 |
-| Rain Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of water. | — |
+| Rain Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of water. | Foamlet 29 |
+| Rain Song | Status | Support | — | 17 | 14s | Brings rain for 12s | Sings until the sky answers. Rain for 12 seconds: Water moves hit 25% harder, Fire moves 30% softer. | Foamlet 15 |
 | Reef Storm | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Zapolotl |
 | Reef Storm | Special | Long range | 26 | 30 | 6s | Damage only. | Whips its tail and throws a charged wave. | Zapolotl 7 |
 | Slipskin | Status | Support | — | 13 | 12s | Clears conditions · Speed +25% for 8s | Sheds everything that stuck. Clears conditions and moves 25% faster for 8 seconds. | Zapolotl 15 |
+| Song of the Sea | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Foamlet |
+| Splash Peck | Special | Run-up | 11 | — | — | Damage only. | A wet little peck, a kick or a slap of the wing. | Foamlet |
 | Surge Orb | Special | Long range | 30 | 34 | 8s | Damage only. | Two crackling orbs, from the tail and then the mouth. | Zapolotl 10 |
+| Tidal Aria | Special | Long range | 42 | 33 | 10s | Pushes back on a clean hit | One long note, one enormous wave. Slow, and pushes back everything it touches. | Foamlet 45 |
 | Tidal Crash | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Lambeau |
 | Tidal Crash | Physical | Counter | 26 | 23 | 6s | Pushes back on a clean hit | Puffs up huge, bounces on the spot and belly-flops on anyone who came too close. | Lambeau 7 |
 | Tidal Fists | Physical | Run-up | 22 | 22 | 4s | Damage only. | A quick close-range punching combination. Total power is shared across three contacts. | Droplet 3 |
-| Tidal Push | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of water that shoves the target back. | Zapolotl 25 |
+| Tidal Push | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of water that shoves the target back. | Foamlet 23, Zapolotl 25 |
 | Tidal Ram | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in water. Light hits can’t stop it. | Droplet 27, Lambeau 29 |
-| Tide Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of water. | Droplet 18, Lambeau 22, Zapolotl 14 |
-| Tide Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of water. | Lambeau 36, Zapolotl 39 |
+| Tide Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of water. | Droplet 18, Foamlet 12, Lambeau 22, Zapolotl 14 |
+| Tide Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of water. | Foamlet 38, Lambeau 36, Zapolotl 39 |
 | Tsunami Stampede | Physical | Run-up | 42 | 33 | 10s | Pushes back on a clean hit | One lamb, the whole ocean behind it. Light hits cannot stop it, and it throws the target back. | Lambeau 46 |
-| Twin Droplets | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of water, one after the other. Each carries half the power. | Zapolotl 20 |
+| Twin Droplets | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of water, one after the other. Each carries half the power. | Foamlet 18, Zapolotl 20 |
 | Typhoon Kicks | Physical | Run-up | 32 | 26 | 6.5s | Damage only. | Swipe, punch, dropkick, hammer. Four hits that share one big budget. | Droplet 28 |
 | Undertow Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two crossing claw cuts lined with water. | — |
-| Undertow Field | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s | Marks the ground under the target, then fills it with water. | Zapolotl 35 |
-| Undertow Wheel (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | A spinning wave rolls along the ground. | Droplet 40, Lambeau 40, Zapolotl 41 |
+| Undertow Field | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s | Marks the ground under the target, then fills it with water. | Foamlet 33, Zapolotl 35 |
+| Undertow Wheel (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | A spinning wave rolls along the ground. | Droplet 40, Foamlet 41, Lambeau 40, Zapolotl 41 |
 | Water Ram | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Gallops in for a square headbutt. | Lambeau 1 |
 | Water Wheel Smash | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Droplet |
+| Whirlpool | Special | Ground strike | 31 | 25 | 7s | Slow · 3s | Stirs the air into water. A whirlpool opens where the target stands. Slows. | Foamlet 28 |
+| Wing Slap | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Foamlet |
 | Wool Roller | Physical | Run-up | 23 | 24 | 4.5s | Damage only. | Tucks in its legs and bowls forward as one big ball of wool. | Lambeau 3 |
 
 ## Wind
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
-| Air Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with wind. | — |
+| Air Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with wind. | Fernix 29 |
 | Breeze Swipe | Special | Run-up | 11 | — | — | Damage only. | A compact species-specific contact. | Pufflet |
-| Crosswind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of wind that shoves the target back. | Pufflet 25 |
-| Cyclone Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 6 Sync | Marks the ground under the target, then fills it with wind. | Pufflet 35 |
+| Canopy Kick | Physical | Run-up | 30 | 29 | 7s | Damage only. | A flying kick from one end of the arena to the other. | Fernix 10 |
+| Crosswind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of wind that shoves the target back. | Foamlet 24, Pufflet 25 |
+| Cyclone Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 6 Sync | Marks the ground under the target, then fills it with wind. | Foamlet 34, Pufflet 35 |
+| Cyclone Frond | Physical | Counter | 31 | 25 | 6.5s | Pushes back on a clean hit | Two full turns with the tail out. The second one throws the target back. | Fernix 28 |
 | Cyclone Tumble | Special | Run-up | 26 | 28 | 5s | Damage only. | Somersaults inside its own spinning gale and tumbles into the target. | Pufflet 7 |
 | Eye of the Storm | Special | Counter | 41 | 32 | 9.5s | Pushes back on a clean hit | Becomes the calm middle of a hurricane. Anyone close is hit three times and thrown back. | Pufflet 45 |
 | Gale Breath | Special | Long range | 28 | 28 | 6s | Disrupts 6 Sync | One deep breath in, one long breath of wind out. | Pufflet 30 |
 | Gale Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two crossing claw cuts lined with wind. | — |
-| Gale Shear | Special | Long range | 24 | 24 | 4s | Damage only. | A thin, fast blade of wind. | Pufflet 16 |
-| Gust Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of wind. | Pufflet 12 |
+| Gale Shear | Special | Long range | 24 | 24 | 4s | Damage only. | A thin, fast blade of wind. | Fernix 20, Foamlet 14, Pufflet 16 |
+| Gust Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of wind. | Fernix 17, Foamlet 13, Pufflet 12 |
 | Gust Tackle | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Pufflet |
-| Razor Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of wind. | — |
+| Razor Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of wind. | Foamlet 30 |
+| Razor Frond | Physical | Long range | 22 | 22 | 4.5s | Damage only. | Swings its fern tail and lets a sharp green gust fly off the end. | Fernix 3 |
 | Slipstream Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in wind. Light hits can’t stop it. | — |
 | Spiral Gale | Special | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Pufflet |
 | Tail Fan | Special | Long range | 18 | 18 | 3s | Pushes back on a clean hit | Whirls around and fans a wall of wind off its tail. Pushes back on a clean hit. | Pufflet 1 |
 | Tailwind | Status | Support | — | 13 | 12s | Speed +35%, Aura recovery +30% for 8s | The wind picks a side. 35% faster with 30% quicker Aura recovery for 8 seconds. | Pufflet 15 |
-| Twin Gusts | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of wind, one after the other. Each carries half the power. | Pufflet 20 |
+| Torrent Glide | Special | Long range | 26 | 28 | 6s | Pushes back on a clean hit | Beats both wings forward and sends a wall of wet wind. Pushes back on a clean hit. | Foamlet 7 |
+| Twin Gusts | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of wind, one after the other. Each carries half the power. | Foamlet 19, Pufflet 20 |
 | Vacuum Breath | Special | Long range | 30 | 24 | 7s | Disrupts 10 Sync | Steals the air right out of the arena. Shakes the target’s Sync by 10. | Pufflet 28 |
 | Whirlwind | Special | Counter | 30 | 25 | 6s | Pushes back on a clean hit | Spins on the spot until the air around it becomes a whirlwind. Throws back anyone who ran in. | Pufflet 10 |
 | Wind Puff | Special | Long range | 22 | 22 | 4s | Damage only. | One huge breath in, one hard gust out. | Pufflet 3 |
-| Wind Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of wind. | Pufflet 40 |
+| Wind Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of wind. | Fernix 37, Foamlet 39, Pufflet 40 |

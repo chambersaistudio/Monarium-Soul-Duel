@@ -12,13 +12,14 @@ import {protectDisplayVocabulary} from "./vocabulary.js";
 import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique} from "./loadouts.js";
-import {teamView,partnerView,movePickerView,teachView,codexView,codexCards,codexEntryView,bagView,escapeHTML} from "./rpg-views.js";
+import {teamView,partnerView,movePickerView,teachView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
 import {createCampaign,readCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
 import { abilitiesOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
-import { ASCENSION, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
+import { DEX, dexEntry } from "./rpg.js";
+import { ASCENSION, anchorStage, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
 import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
 import "./style.css";
@@ -62,6 +63,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 2.9";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -76,6 +78,7 @@ const paths = {
   mute: '<path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6 M22 9l-6 6"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',
   chevron: '<path d="m9 5 7 7-7 7"/>',
+  arrow: '<path d="M20 12H5 M11 5l-7 7 7 7"/>',
   back: '<path d="m14 5-7 7 7 7"/>',
   pause: '<path d="M8 5v14 M16 5v14" stroke-width="4"/>',
   close: '<path d="m5 5 14 14 M19 5 5 19"/>',
@@ -194,7 +197,7 @@ async function meetErix(record) {
   metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
 }
 function scenes() {
-  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div>' + round("close", "Close", "close") + '</div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="start-grid">' + Object.entries(MOVIES).map(([id, m]) => button("scene-" + id, monari[id].name + " · " + m.words.join(" ").toLowerCase().replace(/\b\w/g, l => l.toUpperCase()), "secondary", "burst")).join("") + "</div>", async act => {
+  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div>' + '</div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="start-grid">' + Object.entries(MOVIES).map(([id, m]) => button("scene-" + id, monari[id].name + " · " + m.words.join(" ").toLowerCase().replace(/\b\w/g, l => l.toUpperCase()), "secondary", "burst")).join("") + "</div>", async act => {
     if (act === "close") { closePanel(); return; }
     const id = act.slice(6), back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
     const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
@@ -202,17 +205,24 @@ function scenes() {
     delete app.dataset.loading; if (mode !== "title" || movie) return;
     const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
     if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
-  });
+  }, {});
 }
+// Every menu carries the same two signs in its top left corner: an arrow back to
+// the screen before, and an X that leaves the menus altogether.
+let onNav = null;
+const exitMenus = () => { closePanel(); if (mode === "field") renderFieldHUD(); };
+const navBar = nav => '<nav class="sheet-nav" aria-label="Menu navigation">' + (nav.back ? round("nav-back", nav.backLabel || "Back", "arrow") : "") + round("nav-close", nav.closeLabel || "Close", "close") + '</nav>';
 function closePanel() {
   panel = "";
   onModal = null;
+  onNav = null;
   overlay.replaceChildren();
   overlay.className = "";
   cancelInput();
 }
-function modal(name, html, callback) {
+function modal(name, html, callback, nav = null) {
   cancelInput();
+  onNav = nav;
   panel = name;
   onModal = callback;
   overlay.className = "open " + name;
@@ -222,7 +232,7 @@ function modal(name, html, callback) {
       pick: "Choose a Monari",
       "practice-settings": "Practice settings",
       guide: "Battle field guide",
-      codex: "Monarium Codex",
+      codex: "Monari list",
       partner: "Monari summary",
       moves: "Monari techniques",
       bag: "Bag",
@@ -234,6 +244,7 @@ function modal(name, html, callback) {
       team: "Bonded team",
     }[name] || "Monarium") +
     '">' +
+    (nav ? navBar(nav) : "") +
     html +
     "</section>";
   overlay.querySelector("button")?.focus({ preventScroll: true });
@@ -269,11 +280,11 @@ function title() {
     button("start", save ? "Continue game" : "Start game", "gold", "play") +
     '<div class="sub-actions">' +
     button("practice", "Practice duel", "ghost", "swords") +
-    button("codex", "Monarium Codex", "ghost", "book") +
+    button("codex", "Monari list", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     button("scenes", "Watch scenes", "ghost", "play") +
     "</div></div></main>" +
-    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>VERSION 2.8</span></footer>';
+    '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>' + BUILD + '</span></footer>';
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -313,7 +324,7 @@ const otherThan=id=>{const pool=ids.filter(other=>other!==id);return pool[Math.f
 function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
  warmDuel(player,monari[player].techniques);warmDuel(enemy,monari[enemy].techniques);
  const view=matchupView(player,enemy);
- modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+round('close','Close','close')+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
+ modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
   if(act==='close'){closePanel();return;}
   if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
   practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
@@ -321,7 +332,7 @@ function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
   if(act==='random'){practiceSetup(player,otherThan(player),during);return;}
   if(act==='finish-practice'){closePanel();finishBattle('practice');return;}
   if(act==='start'){closePanel();startBattle(player,enemy,'practice');}
- });
+ },{back:during?()=>{closePanel();pause();}:()=>pick('practice'),backLabel:during?'Back to pause':'Back to fighters'});
  if(open)overlay.querySelector('.practice-options').open=true;
  mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids,value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
 }
@@ -334,7 +345,6 @@ function pick(kind) {
       "</div><h2>" +
       (kind === "bond" ? "Choose your partner" : "Choose your fighter") +
       "</h2></div>" +
-      round("close", "Back", "close") +
       '</div><div class="pick-list">' +
       (kind === "bond" ? starterIds : ids)
         .map((id) => {
@@ -370,6 +380,7 @@ function pick(kind) {
       }
       closePanel();confirmStarter(id);
     },
+    {},
   );
 }
 function guide() {
@@ -378,7 +389,6 @@ function guide() {
   modal(
     "guide",
     '<div class="sheet-head"><div><div class="kicker">Monari collection</div><h2>Field guide</h2></div>' +
-      round("close", "Close field guide", "close") +
       '</div><div class="specimen" style="--element:' +
       m.color +
       '"><img src="' +
@@ -413,6 +423,7 @@ function guide() {
         guide();
       }
     },
+    {},
   );
 }
 function beginField() {
@@ -431,7 +442,7 @@ function beginField() {
   Promise.all([
     prepareWorld(save.map),
     warmWalker(save.avatar),
-    appearanceReady.then(()=>Promise.all(partners.map(warmCreature))),
+    appearanceReady.then(()=>Promise.all(partners.flatMap(id=>[...new Set([id,save.partners?.[id]?stageSkin(id,anchorStage(id,save.partners[id].level,save.anchors?.[id])):id])]).map(warmCreature))),
   ]).then(() => {
     if (mode === "field" && field === scene) delete app.dataset.loading;
   });
@@ -526,15 +537,15 @@ function interact(location){
 }
 function fieldJournal(){
   const o=fieldObjective(save);
-  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div>'+round("close","Close","close")+'</div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
+  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div></div><p>'+o[1]+'.</p><div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
     if(act==="close"){startMenu();return;}
     if(act.startsWith("travel-")){if(act.slice(7)===save.map){closePanel();return;}travel(act.slice(7));return;}
     if(act==="export-save"){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-field-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save backup exported");}
     if(act==="import-save"){
       const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.hidden=true;document.body.append(input);input.oncancel=()=>input.remove();
-      input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{const next=decodeCampaign(await file.text());modal("import",'<div class="sheet-head"><h2>Load this field save?</h2></div><p>'+monari[next.starter].name+' · '+next.collection.length+' partners · '+region(next.map).name+'. Your current local save will be backed up.</p>'+button("confirm-import","Load save","gold")+button("cancel","Cancel"),choice=>{if(choice==="confirm-import"){save=next;persist();beginField();}else fieldJournal();});}catch(error){hint(error.message);}};input.click();
+      input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{const next=decodeCampaign(await file.text());modal("import",'<div class="sheet-head"><h2>Load this field save?</h2></div><p>'+monari[next.starter].name+' · '+next.collection.length+' partners · '+region(next.map).name+'. Your current local save will be backed up.</p>'+button("confirm-import","Load save","gold")+button("cancel","Cancel"),choice=>{if(choice==="confirm-import"){save=next;persist();beginField();}else fieldJournal();},{back:fieldJournal,backLabel:"Back to the journal"});}catch(error){hint(error.message);}};input.click();
     }
-  });
+  },{back:startMenu,backLabel:"Back to Start menu"});
 }
 function partnerSummary(id) {
   const p = partnerRecord(id, save.partners?.[id], { bondLevel: id === save.starter ? 3 : 1 });
@@ -549,7 +560,7 @@ function team(){
     if(act.startsWith("inspect-")){partnerPanel(act.slice(8));return;}
     if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){save.active=act.slice(5);warmCreature(save.active);persist();team();return;}
     if(act.startsWith("party-")){const error=toggleParty(save,act.slice(6));if(error)hint(error);else{persist();team();}}
-  });
+  },{back:startMenu,backLabel:"Back to Start menu"});
 }
 function partnerPanel(id,tab="stats"){
   if(!save?.collection.includes(id))return;
@@ -560,14 +571,14 @@ function partnerPanel(id,tab="stats"){
     if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();partnerPanel(id,"stats");overlay.querySelector(".ability-card.is-active")?.scrollIntoView({block:"center"});}return;}
     if(act.startsWith("anchor-")){const stage=Number(act.slice(7)),error=reanchor(save,id,stage);if(error)hint(error);else{persist();chime();hint("Soul Anchor · "+stageName(monari,id,stage));partnerPanel(id,"stages");}return;}
     if(act.startsWith("slot-")){movePicker(id,Number(act.slice(5)));return;}
-    if(act.startsWith("codex-"))codexEntry(id);
-  });
+    if(act.startsWith("codex-"))codexEntry(id,"stats",()=>partnerPanel(id,tab));
+  },{back:team,backLabel:"Back to your Monari"});
 }
 function teach(id,key,{fresh=false,done=()=>partnerPanel(id,"moves")}={}){
   modal("moves",teachView(save,id,key,{fresh}),act=>{
     if(act==="moves-back"||act==="keep"){done();return;}
     if(act.startsWith("into-")){const error=equip(save,id,Number(act.slice(5)),key);if(error)hint(error);else{persist();chime();}done();}
-  });
+  },fresh?null:{back:done,backLabel:"Back to moves"});
 }
 // What a level brought: new moves to teach, a new ability, a new stage. One at a
 // time, then back to the field.
@@ -590,7 +601,7 @@ function movePicker(id,slot){
   modal("moves",movePickerView(save,id,slot),act=>{
     if(act==="moves-back"){partnerPanel(id,"moves");return;}
     if(act.startsWith("equip-")){const error=equipTechnique(save,id,slot,act.slice(6));if(error)hint(error);else{persist();hint("Technique equipped");partnerPanel(id,"moves");}}
-  });
+  },{back:()=>partnerPanel(id,"moves"),backLabel:"Back to moves"});
 }
 function codex(){
   modal("codex",codexView(save,codexState,mode==="field"),act=>{
@@ -598,21 +609,29 @@ function codex(){
     if(act==="close"){closePanel();return;}
     if(act.startsWith("entry-")){codexEntry(act.slice(6));return;}
     if(act.startsWith("filter-")){codexState.filter=act.slice(7);codex();}
-  });
+  },mode==="field"?{back:startMenu,backLabel:"Back to Start menu"}:{});
   overlay.querySelector("#codex-search").addEventListener("input",event=>{
     codexState.search=event.target.value;
     overlay.querySelector("#codex-results").innerHTML=codexCards(save,codexState);
   });
 }
-function codexEntry(id){
-  if(!ids.includes(id))return;
-  modal("codex",codexEntryView(save,id,mode==="field"),act=>{if(act==="codex-back")codex();else if(act.startsWith("partner-"))partnerPanel(id);});
+function codexEntry(key,tab="stats",back=null){
+  const entry=dexEntry(key);if(!entry)return;
+  const {id,stage}=entry,order=codexOrder(save,codexState,id),at=order.indexOf(id),go=(next,view=tab)=>{codexEntry(next,view,back);};
+  const keep=view=>{const sheet=overlay.querySelector(".sheet"),top=sheet.scrollTop;go(key,view);overlay.querySelector(".sheet").scrollTop=Math.min(top,overlay.querySelector(".rpg-tabs").offsetTop-70);};
+  modal("codex",codexEntryView(save,id,{tab,stage,manage:mode==="field",place:order.length>1}),act=>{
+    if(act.startsWith("tab-"))keep(act.slice(4));
+    else if(act.startsWith("stage-"))go(DEX.find(e=>e.id===id&&e.stage===Number(act.slice(6))).key);
+    else if(act==="entry-prev")go(order[(at+order.length-1)%order.length]);
+    else if(act==="entry-next")go(order[(at+1)%order.length]);
+    else if(act.startsWith("partner-"))partnerPanel(id);
+  },{back:back||codex,backLabel:back?"Back to the summary":"Back to the list"});
 }
-function bag(){modal("bag",bagView(),()=>startMenu());}
+function bag(){modal("bag",bagView(),()=>{},{back:startMenu,backLabel:"Back to Start menu"});}
 function startMenu(){
   if(mode!=="field")return;
   const lead=save.active;
-  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div>'+round("resume","Return to field","close")+'</div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monarium Codex","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("title","Title screen","secondary","back")+'</div>',act=>{
+  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div></div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monari list","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("title","Title screen","secondary","back")+'</div><p class="build-tag">'+BUILD+'</p>',act=>{
     if(act==="team"){team();return;}
     if(act==="codex"){codex();return;}
     if(act==="bag"){bag();return;}
@@ -622,7 +641,7 @@ function startMenu(){
     if(act==="movies"){setMovies(!moviesEnabled());startMenu();return;}
     if(act==="title"){persist();title();return;}
     closePanel();renderFieldHUD();
-  });
+  },{closeLabel:"Return to field"});
 }
 function startBattle(id, enemy, kind, record=null) {
   if(kind!=="practice"){
@@ -856,7 +875,6 @@ function pause() {
   modal(
     "pause",
     '<div class="sheet-head"><div><div class="kicker">Monarium · Soul Duel</div><h2>Paused</h2></div>' +
-      round("close", "Resume", "close") +
       '</div><div class="menu-stack">' +
       button("resume", "Resume", "gold", "play") +
       (duel?.kind==="practice"?button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
@@ -896,12 +914,15 @@ function pause() {
       }
       closePanel();
     },
+    { closeLabel: "Resume" },
   );
 }
 function doAction(act) {
   unlockAudio();
   if (panel) {
-    onModal?.(act);
+    if (onNav && act === "nav-back") (onNav.back || onNav.close || exitMenus)();
+    else if (onNav && act === "nav-close") (onNav.close || exitMenus)();
+    else onModal?.(act);
     return;
   }
   if (act === "sound") {
@@ -1023,7 +1044,7 @@ window.addEventListener("keydown", (e) => {
         if(panel==="encounter"&&field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}
         closePanel();
         if(mode==="field")renderFieldHUD();
-      }
+      } else if (onNav) (onNav.close || exitMenus)();
     } else if (mode !== "title") pause();
     return;
   }

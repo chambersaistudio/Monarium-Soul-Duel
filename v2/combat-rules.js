@@ -92,11 +92,11 @@ export function projectileTouches(previous, next, oldTarget, target, radius = CO
 // Fast martial fighters sustain four basics; heavier fighters sustain three.
 // This limits continuous pressure, independently of technique/defense readiness.
 export function basicLimit(id) {
-  return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "zapolotl"].includes(id) ? 4 : 3;
+  return ["flarepaw", "miko", "voltkit", "pufflet", "sparail", "budzap", "duskhare", "glintcub", "zapolotl", "foamlet", "fernix"].includes(id) ? 4 : 3;
 }
 export function basicRecoveryFor(id,speedFactor=1){
  // Ranged Aether basics leave a real opening after the third attack.
- return ['uvee','nimbli'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
+ return ['uvee','nimbli','prismaris'].includes(id)?Math.max(5,5*speedFactor):COMBAT.basicRecovery*speedFactor;
 }
 export function projectileRadiusFor(id, technique) {
   if (id === 'droplet' && techniqueIdentity(technique) === 'aqua-splash') return .042;

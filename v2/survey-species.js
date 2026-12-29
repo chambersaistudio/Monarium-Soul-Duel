@@ -1,6 +1,7 @@
 // First-stage designs from the Batch 001 Codex drafts, selected by creator
 // authorization. These are First Rift balance kits, not a change to approval
 // status, evolution canon, or the original Codex source statistics.
+import {NEW_LINES,lineMonari} from './new-lines.js';
 const rows=[
  ['sparail','Sparail',['Steel','Thunder'],'Rail chick','Sylph','#c7d7ef',[88,54,38,46,41,65],'Rail Charge',{cooldown:.92},'Techniques recover 8% faster.','blade',['Beak Tap','Rail Dash','Steel Feather','Thunder Slicer']],
  ['budzap','Budzap',['Flora','Thunder'],'Static sprinter','Feral','#e6ef85',[86,43,35,57,42,67],'Static Bloom',{critical:.03},'Adds 3 percentage points of critical chance, within the 20% cap.','petal',['Leaf Nip','Petal Volt','Bud Lash','Storm Bloom']],
@@ -26,11 +27,12 @@ function native(id,m,n,slot){
  if((id==='bloomfawn'&&slot===1)||(id==='nimbli'&&slot===0))Object.assign(t,{kind:'support',heal:id==='bloomfawn'?.20:.15,power:0,cost:id==='bloomfawn'?32:26,cooldown:10,profile:{range:'Self',travel:0}});
  return t;
 }
+// The ten with generated everyday clips. The newer lines are poses only.
 export const surveyIds=rows.map(r=>r[0]);
-export const surveyMonari=Object.fromEntries(rows.map(([id,name,elements,role,taxonomy,color,base,abilityName,modifiers,abilityDescription,fx,moves])=>{
+export const surveyMonari=Object.fromEntries([...rows.map(([id,name,elements,role,taxonomy,color,base,abilityName,modifiers,abilityDescription,fx,moves])=>{
  const [hp,attack,defense,specialAttack,specialDefense,speed]=base;
  const ability={id:id+'-passive',name:abilityName,description:abilityDescription,modifiers};
  const m={id,name,elements,element:elements[0].toLowerCase(),elementLabel:elements.join(' / '),color,code:elements[0],className:role,role,fx,moves,ability,recovery:speed>=60?.88:speed<40?1.05:.97,affinity:abilityName,notes:descriptions[id],description:descriptions[id],profile:{slug:id,elements,taxonomies:[taxonomy],capabilities:caps[id]},stats:{hp,attack,defense,specialAttack,specialDefense,speed,aura:60,soulSync:70,level:7}};
  m.techniques=[moves[1],moves[2],moves[3],({sparail:'Needle Arc',budzap:'Static Petal',bloomfawn:'Petal Spiral',duskhare:'Gloom Disc',chipcub:'Crag Burst',glintcub:'Prism Flare',lavyke:'Molten Shard',nimbli:'Astral Mote',zapolotl:'Surge Orb',lambeau:'Foam Guardbreak'})[id]].map((n,i)=>native(id,m,n,i));
  return [id,m];
-}));
+}),...Object.entries(NEW_LINES).map(([id,line])=>[id,lineMonari(id,line)])]);

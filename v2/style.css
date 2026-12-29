@@ -1779,3 +1779,29 @@ button:active,
 .partner .sheet h3,.moves .sheet h3{margin:22px 0 10px;line-height:1.25}.move-slots article strong{display:block;margin-bottom:6px}.partner .partner-hero .lead-badge{margin-right:8px}
 @media(min-width:760px){.lesson-list,.ability-list,.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .moves .result-art{display:grid;place-items:center;margin:0 auto}.moves .sheet>.kicker,.moves .result-art~h2{text-align:center}.evolve .evolve-to,.stage-card:not(:first-child) img{border-radius:20px}
+
+/* The way out is always in the same corner: back one screen, or close. */
+.sheet:has(>.sheet-nav){padding-top:0}
+.sheet-nav{position:sticky;top:0;z-index:6;display:flex;gap:12px;margin:0 calc(-1*clamp(18px,3vw,36px)) 10px;padding:12px clamp(18px,3vw,36px) 10px;background:linear-gradient(#1e3a3e 72%,#1e3a3e00)}
+.sheet-nav .round{width:48px;height:48px;background:#0b1b26;border:2px solid #f2cf7b;color:#ffe9b4;box-shadow:0 3px 10px #02101566}
+.sheet-nav .round svg{width:24px;height:24px;stroke-width:2.6}.sheet-nav .round:active{transform:scale(.93);background:#2b3a35}
+.sheet-nav .round:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.build-tag{font-size:11px!important;letter-spacing:.12em;text-align:center;opacity:.65;margin:14px 0 0!important}
+.lock{width:14px;height:14px;color:#f2cf7b;vertical-align:-2px;margin-right:5px}.lock.open{color:#9fe0a8}
+.move-level .lock{display:block;width:16px;height:16px;margin:5px auto 0}.kicker .lock{color:inherit}
+.codex-card{position:relative;padding:10px 5px 12px}.codex-card strong{font-size:14px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.codex-card .dex-number{color:#a9c3bb;font-size:11px;letter-spacing:.06em}.codex-card small{font-size:11px}.codex-card.is-owned{border-color:#f2cf7b;background:#24383a}
+.codex-card .element{font-size:11px}
+.dex-hero{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;border-radius:16px;margin:4px 0 12px;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--element) 34%,#152d36),#10222a 72%);border:1px solid #9cb7a640}
+.dex-hero>img{grid-column:2;width:100%;height:min(46vw,230px);object-fit:contain;filter:drop-shadow(0 8px 8px #02101588)}.dex-step{width:44px;height:44px;border:0;background:#0b1b2688}.dex-step svg{width:24px;height:24px}
+.dex-step:first-child{margin-left:4px}.dex-step:last-child{margin-left:-4px}
+.dex-line{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:0 0 12px}.dex-line>span{align-self:center;color:#f2cf7b;font-size:22px}
+.dex-stage{position:relative;flex:1 1 0;max-width:150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;background:#152d36;border:1px solid #9cb7a65c;border-radius:12px;color:#e9eee1}.dex-stage.is-on{border:2px solid #f2cf7b;background:#2b3a35}
+.dex-stage img{width:58px;height:58px;object-fit:contain}.dex-stage strong{font-size:13px;overflow-wrap:anywhere;text-align:center}.dex-stage small{font-size:11px;color:#a9c3bb}.dex-stage>.lock{position:absolute;right:6px;top:6px;margin:0}
+.dex-facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.dex-facts>span{font-size:12px;padding:5px 10px;border-radius:20px;background:#0f2430;color:#d5e6df}.dex-facts>.dex-rarity{color:#ffe0a1}
+.sheet .dex-notes{font-size:15px;line-height:1.5;margin:10px 0 14px}.dex-rule{font-size:13px!important;margin:10px 0!important}
+.stat-bars{display:grid;gap:9px;margin:10px 0 6px}.stat-bars>div{display:grid;grid-template-columns:92px 36px minmax(0,1fr);align-items:center;gap:8px;font-size:13px}.stat-bars b{text-align:right;font-size:16px;color:#ffedbd;font-variant-numeric:tabular-nums}.stat-bars i{height:9px;border-radius:9px;background:#0b1d27;overflow:hidden}.stat-bars em{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7fd8a4,#dbe58a)}
+.codex .sheet h3{font-size:22px;margin:18px 0 4px}.codex .rpg-tabs{margin:6px 0 12px}
+@media(orientation:landscape) and (max-height:520px){.sheet-nav{padding:8px 20px 6px;margin:0 -20px 4px}.sheet-nav .round{width:42px;height:42px}.dex-hero>img{height:150px}}
+.dex-facts{align-items:center}.dex-facts>span:has(.element-icon){padding:0;background:none}
+/* A long place name never slides under the objective. */
+.location{min-width:0}.location>div,.location>span{min-width:0}.location strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

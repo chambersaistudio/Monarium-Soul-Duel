@@ -26,12 +26,18 @@ SIZE, FOOT_X, FOOT_Y = 512, 256, 450
 SCALE = {("mirox", "s"): 1.17}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
-MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6)}
+MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
+          ("bloomhart", "b", 2), ("aegarthund", "b", 4), ("riftusk", "a", 4), ("riftusk", "a", 6), ("riftusk", "a", 7),
+          ("riftsnout", "a", 1), ("riftsnout", "a", 6), ("riftsnout", "a", 7), ("reefflash", "a", 4), ("reefflash", "a", 8)}
 # Evolved stages (v2/stages.js). They have no idle clip to be measured against, so
 # the biggest pose fills the canvas and battle-scale.js sets the size in a duel.
-STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane"}
+STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
+          "voltrike", "railshrike", "stormpetal", "bloomhart", "aegarthund", "riftsnout", "riftusk", "gleamfang",
+          "veilumi", "reefflash", "rambuoy", "tidaltor", "crestwave", "aqualume", "prismaris-prime",
+          # First stages that joined after the idle clips were retired: poses are all they have.
+          "foamlet", "gemora", "fernix", "prismaris"}
 # These two trail loose ribbon wisps that belong to the drawing.
-WISPY = {"uvee", "uvee-astral", "nimbli"}
+WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume"}
 
 
 # The master drew Flarepaw's black coat as dark brown. Bring the darkest tones
@@ -110,7 +116,7 @@ def solid_size(cels):
 
 def stage_scales(folder, name, wanted):
     """One body size across all of a stage's sheets, as large as the canvas allows."""
-    sheets = {s: list(figures(Image.open(folder / s / f"{name}.png").convert("RGBA"), False)) for s in wanted if (folder / s / f"{name}.png").exists()}
+    sheets = {s: list(figures(Image.open(folder / s / f"{name}.png").convert("RGBA"), name in WISPY)) for s in wanted if (folder / s / f"{name}.png").exists()}
     body = solid_size(sheets["b"])
     ratio = {s: body / solid_size(c) if s in "ab" else SCALE.get((name, s), 1) for s, c in sheets.items()}
     fit = min(min(500 / (c.shape[1] * ratio[s]), 440 / (c.shape[0] * ratio[s])) for s, cels in sheets.items() for c in cels)
@@ -118,7 +124,11 @@ def stage_scales(folder, name, wanted):
 
 
 # Head and shoulders of the ready stance: left, top and side of the crop on the 512 canvas.
-PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212)}
+PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212),
+            "aegarthund": (270, 175, 195), "aqualume": (225, 30, 150), "bloomhart": (125, 25, 300), "crestwave": (200, 120, 185), "fernix": (205, 25, 205),
+            "foamlet": (165, 40, 235), "gemora": (160, 30, 230), "gleamfang": (250, 112, 170), "prismaris": (133, 50, 235), "prismaris-prime": (165, 25, 190),
+            "railshrike": (255, 145, 175), "rambuoy": (145, 38, 230), "reefflash": (290, 58, 180), "riftsnout": (255, 150, 225), "riftusk": (255, 130, 225),
+            "stormpetal": (245, 88, 185), "tidaltor": (180, 50, 215), "veilumi": (155, 25, 200), "voltrike": (235, 85, 185)}
 
 
 def portrait(name):

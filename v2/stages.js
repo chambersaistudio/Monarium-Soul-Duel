@@ -12,15 +12,17 @@
 // here are First Rift balance; names come from the creator's evolution sheets
 // (data/monari-intake). `art: false` means the stage is known but has no battle
 // drawings yet: it is listed, and it cannot be entered.
+import { fromLines } from "./new-lines.js";
 export const STAGE_LEVEL = Object.freeze({ 2: 20, 3: 40 });
 const LINES = {
   miko: [["mirox", "Mirox", true, "Tall, calm and exact. The same kung fu with twice the reach."]],
   lavyke: [["volkrax", "Volkrax", true, "A lean young drake in cooling rock. His temper is a weather event."], ["volkarax", "Volkarax", true, "The volcano finally stood up. Slow, enormous and proud."]],
   pufflet: [["galefang", "Galefang", true, "All legs and no patience. The streamer on its back steers the wind."], ["tempestik", "Tempestik", true, "The storm with a face. It never seems to hurry and always arrives first."]],
   duskhare: [["noxvane", "Noxvane", true, "He stopped hiding in the dark and started wearing it."]],
-  sparail: [["voltrike", "Voltrike", false], ["railshrike", "Railshrike", false]], budzap: [["stormpetal", "Stormpetal", false]],
-  bloomfawn: [["bloomhart", "Bloomhart", false]], pangnor: [["aegarthund", "Aegarthund", false]], chipcub: [["riftsnout", "Riftsnout", false], ["riftusk", "Riftusk", false]],
-  glintcub: [["gleamfang", "Gleamfang", false]], nimbli: [["veilumi", "Veilumi", false]], zapolotl: [["reefflash", "Reefflash", false]], lambeau: [["rambuoy", "Rambuoy", false], ["tidaltor", "Tidaltor", false]],
+  sparail: [["voltrike", "Voltrike", true, "Built like a railgun with legs. It is already past you."], ["railshrike", "Railshrike", true, "Every feather is a blade. It leaves thunder where it was standing."]], budzap: [["stormpetal", "Stormpetal", true, "The bud finally opened. It only blooms when the sky turns black."]],
+  bloomfawn: [["bloomhart", "Bloomhart", true, "Spring in the shape of a deer. The antlers are for healing. Mostly."]], pangnor: [["aegarthund", "Aegarthund", true, "A fortress with two thunder towers. Nobody has found the door."]], chipcub: [["riftsnout", "Riftsnout", true, "It digs faster than most things run, and it steers with its tusks."], ["riftusk", "Riftusk", true, "The ground opens where it walks. It considers that polite."]],
+  glintcub: [["gleamfang", "Gleamfang", true, "Sunlight with a heartbeat. You see the flash first and the claws second."]], nimbli: [["veilumi", "Veilumi", true, "It guides lost souls with a gentle light. It is less gentle with whoever lost them."]], zapolotl: [["reefflash", "Reefflash", true, "It outgrew its legs and never looked back. The storm swims behind it."]], lambeau: [["rambuoy", "Rambuoy", true, "The lamb stood up, found his fists and liked them."], ["tidaltor", "Tidaltor", true, "High tide with horns. He asks you once to move."]],
+  ...fromLines(line => line.stages.map(([id, name, summary]) => [id, name, true, summary])),
 };
 export const STAGES = Object.freeze(Object.fromEntries(Object.entries(LINES).map(([base, forms]) =>
   [base, forms.map(([id, name, art, summary = ""], n) => ({ id, name, art, summary, base, stage: n + 2, level: STAGE_LEVEL[n + 2] }))])));

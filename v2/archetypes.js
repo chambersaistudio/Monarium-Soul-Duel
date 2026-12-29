@@ -1,3 +1,4 @@
+import { fromLines } from "./new-lines.js";
 import { SPECIES_TECHNIQUES, NATIVE_KITS } from "./signature-techniques.js";
 // Who fights how. Like the creator's rule: nobody carries both kinds of attack
 // just to have them. A physical fighter's natural moves are physical, a special
@@ -7,6 +8,7 @@ export const ARCHETYPE = Object.freeze({
   miko: "Physical", droplet: "Physical", pangnor: "Physical", sparail: "Physical", chipcub: "Physical", duskhare: "Physical", lambeau: "Physical",
   sproutodon: "Special", pufflet: "Special", uvee: "Special", budzap: "Special", bloomfawn: "Special", nimbli: "Special", zapolotl: "Special",
   flarepaw: "Balanced", umbrelette: "Balanced", voltkit: "Balanced", glintcub: "Balanced", lavyke: "Balanced",
+  ...fromLines(line => line.archetype),
 });
 export const archetypeOf = id => ARCHETYPE[id] || "Balanced";
 export const ARCHETYPE_LABEL = Object.freeze({ Physical: "Physical attacker", Special: "Special attacker", Balanced: "Balanced attacker" });
@@ -114,6 +116,7 @@ export const BURST_SPEC = {
   miko: { kind: "projectile", shots: [.30, .47, .66], motion: "slash", element: "Light", duration: 2.2, profile: { range: "Long", travel: 0 } },
   // Umbrelet runs in behind the Dark Blade.
   umbrelette: { contacts: [.36, .52, .70], motion: "sword", duration: 2.2, profile: { range: "Mid", reach: .29, travel: .6 } },
+  ...fromLines(line => line.burstSpec),
 };
 // A quick tap is what the body does by itself, with no Aura behind it: a bite,
 // a claw, a horn. It is Neutral. The exceptions are bodies whose nature is
@@ -153,6 +156,7 @@ const SPECIAL_BASICS = ["pufflet", "budzap", "bloomfawn", "zapolotl"];
 const CHARGED = {
   droplet: "Hammer Smash", voltkit: "Lynx Rush", uvee: "Ribbon Whip", sparail: "Beak Lance", budzap: "Tail Crack", bloomfawn: "Blossom Kick", duskhare: "Falling Talons",
   chipcub: "Shoulder Quake", glintcub: "Daybreak Pounce", lavyke: "Ember Tail", nimbli: "Ribbon Flick", zapolotl: "Belly Splash", lambeau: "Leaping Headbutt",
+  ...fromLines(line => line.charged),
 };
 
 export function applyArchetypes(roster) {

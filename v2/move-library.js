@@ -1,3 +1,4 @@
+import {fromLines} from './new-lines.js';
 import {compatible} from '../src/data/codex/sharedBattleCatalog.ts';
 import {applyArchetypes,learnableFor} from './archetypes.js';
 export const MOVE_ELEMENTS=['Fire','Water','Flora','Wind','Thunder','Stone','Steel','Light','Dark','Aether','Ice','Neutral'];
@@ -72,6 +73,7 @@ const basicDefinitions={
  chipcub:{name:'Tusk Bump',contacts:[.56],motion:'ram',summary:'A planted low tusk/body bump with no automatic armor.'},
  pangnor:{name:'Horn Jab',contacts:[.56],motion:'ram',summary:'A deliberate horn-first impact. Armor remains a heavy-technique property.'},
  lambeau:{name:'Wool Bump',contacts:[.54],motion:'ram',summary:'A compact shoulder/body bump, with a slow recovery.'},
+ ...fromLines(line=>line.basic),
  nimbli:{name:'Mote Pair',shots:[.30,.56],duration:1.2,motion:'twins',kind:'projectile',category:'Special',summary:'Two drifting Aether motes instead of imaginary punches.'},
 };
 export function refineRoster(roster){for(const [id,m]of Object.entries(roster)){
