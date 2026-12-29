@@ -41,7 +41,7 @@ const KITS = {
   miko: {
     moves: { 1: "Rising Uppercut", 2: "Low Sweep", 3: "Light Sword Barrage" },
     1: stand([.40], { name: "Low Sweep", icon: "step", motion: "kick", duration: .95, cost: 18, effect: { condition: "slow", duration: 2.5 }, summary: "Drops where he stands and sweeps the ground around him. Anyone running in is tripped and Slowed." }),
-    3: melee([.5], { name: "Comet Kick", icon: "step", motion: "kick", duration: 1.1, profile: { range: "Close", reach: .16, travel: .62, approachSpeed: 1.35 }, summary: "A long flying kick that crosses the arena feet first." }),
+    3: melee([.5], { name: "Comet Kick", element: "Light", icon: "step", motion: "kick", duration: 1.1, profile: { range: "Close", reach: .16, travel: .62, approachSpeed: 1.35 }, summary: "A long flying kick that crosses the arena feet first, with light streaming off the heel." }),
   },
   droplet: {
     3: stand([.42], { name: "Frost Punch", element: "Ice", icon: "paw", motion: "punch", duration: 1.1, cost: 27, profile: { reach: .32 }, effect: { condition: "slow", duration: 3 }, summary: "Freezes his fist solid, plants his feet and throws one straight punch. A clean hit leaves the target Slowed." }),
@@ -65,7 +65,7 @@ const KITS = {
     0: { name: "Horn Hook", summary: "Gallops in and hooks upward with its horn." },
     1: { name: "Shock Stomp", category: "Physical", motion: "stomp", summary: "Rears up and brings both front feet down. The shock runs through the ground to where the target stood." },
     2: melee([.56], { name: "Iron Roll", icon: "shield", motion: "roll", duration: 1.15, profile: { armor: 2, reach: .15, travel: .6, approachSpeed: 1.25 }, summary: "Curls into a ball of steel plates and rolls straight through." }),
-    3: stand([.42], { name: "Tail Hammer", element: "Steel", icon: "swords", motion: "tail", duration: 1.15, cost: 25, profile: { reach: .34, armor: 2 }, summary: "Turns its armored back and swings the plated tail like a hammer at whoever is close." }),
+    3: stand([.42], { name: "Tail Hammer", element: "Thunder", icon: "swords", motion: "tail", duration: 1.15, cost: 25, profile: { reach: .34, armor: 2 }, summary: "Turns its armored back and swings the plated tail like a hammer. Thunder goes off where it lands." }),
   },
   sparail: {
     1: { category: "Physical", summary: "Snaps both wings forward and throws hardened steel feathers." },

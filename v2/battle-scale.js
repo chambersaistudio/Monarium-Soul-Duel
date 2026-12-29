@@ -29,7 +29,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'wispiki':{feet:2.5,sourceHeight:420,basis:'Small ghost-fire monkey on all fours'},
  'shadynt':{feet:2.3,sourceHeight:433,basis:'Tiny floating one-eyed imp'},
  'voltigra':{feet:3.6,sourceHeight:383,basis:'Lean upright tiger-cat martial artist'},
- 'vivix-fire':{feet:2.8,sourceHeight:420,basis:'Small upright fire fox'},
+ 'vivix-dark':{feet:2.8,sourceHeight:420,basis:'Small upright fire fox'},
  'vivix-light':{feet:2.8,sourceHeight:420,basis:'Small upright light fox'},
  'glacia':{feet:4.3,sourceHeight:423,basis:'Tall floating ice crystal queen'},
  // Grown stages. Bigger than their young, and still small enough for a phone.

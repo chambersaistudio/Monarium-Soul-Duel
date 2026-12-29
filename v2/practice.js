@@ -9,7 +9,7 @@ export function practiceActor(raw={}){
 export function practiceSettings(raw={}){return {player:practiceActor(raw.player),enemy:practiceActor(raw.enemy),behavior:['normal','idle','guard'].includes(raw.behavior)?raw.behavior:'normal',speed:number(raw.speed,1,.25,1.5),noConditions:raw.noConditions===true};}
 export function maintainPractice(actor,settings){
  if(!settings)return;
- if(settings.infiniteAura)actor.aura=100;
+ if(settings.infiniteAura)actor.aura=actor.auraMax??100;
  if(settings.infiniteBurst)actor.burst=100;
  if(settings.infiniteHP)actor.hp=actor.max;
  if(settings.lockSync)actor.rhythm=settings.sync;
@@ -18,6 +18,6 @@ export function maintainPractice(actor,settings){
 export function configurePractice(actor,settings){
  actor.stats={...actor.stats,...settings.stats};
  actor.max=Math.max(30,Math.round(actor.stats.hp+(actor.level-7)*3));actor.hp=actor.max;
- actor.aura=settings.aura;actor.burst=settings.burst;actor.rhythm=settings.sync;
+ actor.aura=Math.round(settings.aura/100*(actor.auraMax??100));actor.burst=settings.burst;actor.rhythm=settings.sync;
  actor.practice=settings;maintainPractice(actor,settings);
 }

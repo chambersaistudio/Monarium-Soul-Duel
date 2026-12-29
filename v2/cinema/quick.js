@@ -15,6 +15,7 @@ const PALETTE = {
   dark: { ink: "#07030d", deep: "#1a0833", mid: "#5b1fae", hot: "#b06bff", rgb: "190,120,255", flash: "#e8ccff", spark: ["#e2bcff", "#a855f7", "#5b1fae"] },
   stone: { ink: "#120a05", deep: "#3e2614", mid: "#9a6334", hot: "#ffb45c", rgb: "255,190,120", flash: "#fff0dc", spark: ["#ffe0b8", "#ffb45c", "#9a6334"] },
   ghost: { ink: "#0d0416", deep: "#2a0c3c", mid: "#8a1a68", hot: "#ff2e84", rgb: "255,60,140", flash: "#ffd6e8", spark: ["#ffd6e8", "#ff2e84", "#8a1a68"] },
+  crimson: { ink: "#0a0205", deep: "#2c060d", mid: "#8f1320", hot: "#ff3b3b", rgb: "255,60,60", flash: "#ffd9d4", spark: ["#ffd0c8", "#ff3b3b", "#7d0f1c"] },
   light: { ink: "#1a1003", deep: "#5c3b06", mid: "#d49a1c", hot: "#ffe07a", rgb: "255,235,150", flash: "#fffae0", spark: ["#ffffff", "#ffe07a", "#ffc23c"] },
   fire: { ink: "#1a0503", deep: "#5a0d04", mid: "#c7340a", hot: "#ff8a1f", rgb: "255,150,50", flash: "#ffe0ac", spark: ["#ffd36b", "#ff7a1a", "#ff3d0a"] },
   aether: { ink: "#07041a", deep: "#1f1255", mid: "#6a49d8", hot: "#c9a6ff", rgb: "200,165,255", flash: "#f3ebff", spark: ["#ffffff", "#c9a6ff", "#8fe6ff"] },
@@ -31,6 +32,8 @@ const SHAPES = {
   star(c, s, p) { c.beginPath(); for (let j = 0; j < 8; j++) { const a = j / 8 * TAU, r = j % 2 ? s * .10 : s * .5; c[j ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fillStyle = WHITE; c.fill(); c.lineWidth = s * .035; c.strokeStyle = p.hot; c.stroke(); },
   flame(c, s, p) { for (const [color, k] of [[p.mid, 1], [p.hot, .72], ["#fff0b0", .40]]) { c.beginPath(); c.moveTo(s * .5 * k, 0); c.bezierCurveTo(s * .3 * k, -s * .36 * k, -s * .1, -s * .26 * k, -s * .5 * k, -s * .05); c.bezierCurveTo(-s * .2 * k, s * .02, -s * .3 * k, s * .22 * k, 0, s * .26 * k); c.quadraticCurveTo(s * .42 * k, s * .22 * k, s * .5 * k, 0); c.fillStyle = color; c.fill(); } },
   drop(c, s, p) { c.beginPath(); c.moveTo(-s * .5, 0); c.quadraticCurveTo(0, -s * .30, s * .22, -s * .22); c.arc(s * .24, 0, s * .23, -Math.PI / 2, Math.PI / 2); c.quadraticCurveTo(0, s * .30, -s * .5, 0); c.fillStyle = p.mid; c.fill(); c.lineWidth = s * .05; c.strokeStyle = WHITE; c.stroke(); c.beginPath(); c.arc(s * .30, -s * .07, s * .06, 0, TAU); c.fillStyle = WHITE; c.fill(); },
+  // A talon of night with a burning edge.
+  shade(c, s, p) { c.beginPath(); c.moveTo(-s * .5, s * .06); c.quadraticCurveTo(-s * .10, -s * .30, s * .55, -s * .04); c.quadraticCurveTo(s * .05, -s * .02, -s * .5, s * .06); c.closePath(); c.fillStyle = "#0b0306"; c.fill(); c.lineWidth = s * .045; c.strokeStyle = p.hot; c.stroke(); },
   gust(c, s, p) { c.beginPath(); c.arc(-s * .3, 0, s * .75, -.62, .62); c.arc(-s * .52, 0, s * .82, .52, -.52, true); c.closePath(); c.fillStyle = p.hot; c.fill(); c.lineWidth = s * .03; c.strokeStyle = WHITE; c.stroke(); },
   crystal(c, s, p, i) { const h = s * .19; for (const [y0, y1, color] of [[-h, 0, ["#e9f4ff", "#cfe0ff", "#ffd9f6"][i % 3]], [0, h, ["#8fb2ff", "#b48cff", "#7fd9ff"][i % 3]]]) { c.beginPath(); c.moveTo(-s * .5, 0); c.lineTo(-s * .12, y0 || y1); c.lineTo(s * .5, 0); c.closePath(); c.fillStyle = color; c.fill(); } c.beginPath(); c.moveTo(-s * .5, 0); c.lineTo(-s * .12, -h); c.lineTo(s * .5, 0); c.lineTo(-s * .12, h); c.closePath(); c.lineWidth = s * .03; c.strokeStyle = p.ink; c.stroke(); },
 };
@@ -187,9 +190,9 @@ const LINES = {
   sparail: line("rush", "steel", ["feather", "bolt"], ["THUNDER", "SLICER"]), budzap: line("storm", "storm", ["petal", "bolt"], ["STORM", "BLOOM"]), bloomfawn: line("bloom", "petal", ["petal"], ["BLOOMING", "SANCTUARY"]),
   duskhare: line("slash", "dark", ["gust"], ["ECLIPSE", "PURSUIT"]), chipcub: line("rise", "stone", ["rock"], ["RIFT", "UPHEAVAL"]), glintcub: line("beam", "light", ["star"], ["SOLAR", "FANG"], [.95, .27]), lavyke: line("beam", "fire", ["flame"], ["LAVA", "WING"], [.97, .42]),
   nimbli: line("bloom", "aether", ["star"], ["NEBULA", "CASCADE"]), zapolotl: line("drop", "water", ["drop", "bolt"], ["REEF", "STORM"]), lambeau: line("drop", "water", ["drop"], ["TIDAL", "CRASH"]),
-  foamlet: line("wave", "water", ["drop"], ["SONG OF", "THE SEA"]), gemora: line("beam", "aether", ["crystal"], ["GEODE", "NOVA"], [.94, .10]), fernix: line("rush", "leaf", ["leaf"], ["EMERALD", "CYCLONE"]), prismaris: line("storm", "aether", ["crystal"], ["INFINITE", "FACETS"]),
+  foamlet: line("wave", "water", ["drop"], ["SONG OF", "THE SEA"]), gemora: line("beam", "aether", ["crystal"], ["GEODE", "NOVA"], [.94, .10]), fernix: line("rush", "leaf", ["leaf", "gust"], ["EMERALD", "CYCLONE"]), prismaris: line("storm", "aether", ["crystal"], ["INFINITE", "FACETS"]),
   wispiki: line("illusion", "ghost", ["flame"], ["PLAYFUL", "ILLUSION"]),
-  shadynt: line("slash", "ghost", ["flame"], ["DESTINY", "HEIST"]), voltigra: line("rush", "thunder", ["bolt"], ["HUNDRED", "VOLT KATA"]), "vivix-fire": line("storm", "fire", ["flame"], ["HEART OF", "EMBERS"]),
+  shadynt: line("slash", "ghost", ["flame"], ["DESTINY", "HEIST"]), voltigra: line("rush", "thunder", ["bolt"], ["HUNDRED", "VOLT KATA"]), "vivix-dark": line("storm", "crimson", ["shade"], ["LAST", "DUSK"]),
   "vivix-light": line("bloom", "light", ["star"], ["FIRST", "DAWN"]), glacia: line("storm", "ice", ["crystal"], ["ABSOLUTE", "ZERO"]),
   // Only for Miko's grown stage; Miko himself has his own movie.
   miko: line("rush", "light", ["star"], ["LIGHT SWORD", "BARRAGE"]),
@@ -201,7 +204,7 @@ const EYES = {
   glintcub: [[.51, .735], [.79, .72]], gleamfang: [[.60, .49], [.78, .48], 1.6], lavyke: [[.605, .645], [.91, .67]], volkrax: [[.665, .295], 1.8], volkarax: [[.735, .27], 1.9], nimbli: [[.545, .505], [.77, .495]], veilumi: [[.63, .655], [.79, .655], 1.4],
   zapolotl: [[.405, .605], [.775, .595]], reefflash: [[.715, .48], 1.5], lambeau: [[.575, .59], [.88, .59]], rambuoy: [[.48, .51], [.70, .51], 1.3], tidaltor: [[.48, .495], [.69, .49], 1.3], foamlet: [[.45, .61], [.81, .605]], crestwave: [[.64, .445], [.83, .455], 1.4], aqualume: [[.57, .475], 1.6],
   gemora: [[.44, .665], [.77, .705]], fernix: [[.495, .70], [.77, .69]], prismaris: [[.49, .765], [.785, .775]], "prismaris-prime": [[.49, .665], [.665, .655], 1.4], mirox: [[.46, .445], [.64, .44], 1.7], wispiki: [[.49, .66], [.755, .62]], vexmaki: [[.54, .62], [.74, .61], 1.2], malakuro: [[.44, .59], [.59, .59], 1.5],
-  shadynt: [[.585, .48]], shadrift: [[.62, .68], 1.2], shadereave: [[.705, .57], 1.4], voltigra: [[.56, .63], [.82, .64]], "vivix-fire": [[.52, .55], [.775, .55]], "vivix-light": [[.465, .56], [.777, .56]], glacia: [[.515, .545], [.785, .595]],
+  shadynt: [[.585, .48]], shadrift: [[.62, .68], 1.2], shadereave: [[.705, .57], 1.4], voltigra: [[.56, .63], [.82, .64]], "vivix-dark": [[.52, .55], [.775, .55]], "vivix-light": [[.465, .56], [.777, .56]], glacia: [[.515, .545], [.785, .595]],
 };
 export const quickSkins = Object.keys(EYES);
 const made = new Map();

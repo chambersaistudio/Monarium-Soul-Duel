@@ -14,9 +14,18 @@ export const SAVE_KEY='monarium:first-rift:2';
 const valid=id=>ids.includes(id);
 const count=n=>Number.isFinite(Number(n))?Math.max(0,Math.min(9999,Math.floor(Number(n)))):0;
 const list=value=>Array.isArray(value)?[...new Set(value.filter(valid))]:[];
-export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},known:{},abilities:{},anchors:{},lessons:LESSONS,renzoDone:false,rescued:false,story:createStory(),...REGIONS.town.spawn};}
+export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},known:{},abilities:{},anchors:{},lessons:LESSONS,ids:IDS,renzoDone:false,rescued:false,story:createStory(),...REGIONS.town.spawn};}
+// Dark Vivix shipped for a few hours as "Fire Vivix". Saves from then keep him,
+// and his old ID stays free for the real Fire Vivix.
+export const IDS=2;
+function rename(source){
+ const swap=key=>key==='vivix-fire'?'vivix-dark':key;
+ const text=JSON.stringify(source,(key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).map(([k,v])=>[swap(k),v])):typeof value==='string'?value.replace(/(^|:)vivix-fire(?=$|-)/,'$1vivix-dark'):value);
+ return JSON.parse(text);
+}
 export function migrateCampaign(source){
  if(!source||source.version!==2||typeof source!=='object')return null;
+ if(source.ids!==IDS)source=rename(source);
  const next=createCampaign(),starter=valid(source.starter)?source.starter:null;
  const collection=[...new Set([...(starter?[starter]:[]),...list(source.collection),...list(source.team)])];
  let team=list(source.team).filter(id=>collection.includes(id)).slice(0,PARTY_LIMIT);if(!team.length&&starter)team=[starter];

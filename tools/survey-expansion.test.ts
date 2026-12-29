@@ -70,3 +70,11 @@ test('rival rosters respect their level cap and new Soul Bursts use their declar
  const s=fresh();s.amariWins=99;s.erixWins=99;for(const id of ['amari','erix'])assert.ok(bonderEncounter(s,id).team.every(r=>r.level<=60));
  for(const id of surveyIds){const d=new Duel(id,'droplet','practice',events);d.ai=Infinity;d.sync=100;assert.ok(d.move('signature'));for(let n=0;n<240;n++)d.update(1/60);assert.ok(d.e.hp<d.e.max,id+' signature must make contact');}
 });
+test('a dual type starts with both of its elements and can learn at least five moves of each',async()=>{
+ const {moveLibrary}=await import('../v2/loadouts.js');const {monari:all}=await import('../v2/data.js') as any;
+ for(const [id,m] of Object.entries(all) as any){if(m.profile.elements.length<2)continue;for(const element of m.profile.elements){assert.ok(m.techniques.some((t:any)=>t.element===element),id+' starts without '+element);assert.ok(moveLibrary(id).filter((t:any)=>t.available&&t.element===element).length>=5,id+' learns too little '+element);}}
+});
+test('a save that knew Dark Vivix by his first name keeps him, and the old name stays free',async()=>{
+ const {migrateCampaign,createCampaign,joinPartner,selectStarter}=await import('../v2/campaign.js') as any;const save=createCampaign();selectStarter(save,'flarepaw');joinPartner(save,'vivix-dark',12);
+ const old=JSON.parse(JSON.stringify(save).replaceAll('vivix-dark','vivix-fire'));delete old.ids;const back=migrateCampaign(old);assert.ok(back.collection.includes('vivix-dark'));assert.ok(back.team.includes('vivix-dark'));assert.equal(back.partners['vivix-dark'].level,12);assert.deepEqual(back.loadouts['vivix-dark'],['vivix-dark-0','vivix-dark-1','vivix-dark-2','vivix-dark-3']);assert.equal(JSON.stringify(back).includes('vivix-fire'),false);
+});

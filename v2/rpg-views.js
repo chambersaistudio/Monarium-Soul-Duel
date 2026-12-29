@@ -14,7 +14,7 @@ const head=(title,sub)=>'<div class="sheet-head"><div><div class="kicker">'+esca
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Locked"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const OPEN='<svg class="lock open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Learned"><path d="m5 12 5 5L20 7"/></svg>';
 const meter=(value,max,label)=>'<div class="rpg-meter"><span>'+escapeHTML(label)+'</span><b>'+value+' / '+max+'</b><i><em style="width:'+Math.max(0,Math.min(100,value/max*100))+'%"></em></i></div>';
-const stats=(s)=>'<dl class="species-stats">'+[['HP',s.hp],['Attack',s.attack],['Defense',s.defense],['Special Attack',s.specialAttack],['Special Defense',s.specialDefense],['Speed',s.speed]].map(([name,n])=>'<div><dt>'+name+'</dt><dd>'+n+'</dd></div>').join('')+'</dl>';
+const stats=(s)=>'<dl class="species-stats">'+[['HP',s.hp],['Attack',s.attack],['Defense',s.defense],['Special Attack',s.specialAttack],['Special Defense',s.specialDefense],['Speed',s.speed],['Aura',s.aura]].map(([name,n])=>'<div><dt>'+name+'</dt><dd>'+n+'</dd></div>').join('')+'</dl>';
 export function teamView(save){
  const order=orderedPartners(save);
  return head('Your Monari',save.team.length+'/4 field partners · '+save.collection.length+' registered')+'<p class="progression-help">Your lead travels first. Inspect a partner to view stats, ability and techniques.</p><div class="pick-list">'+order.map(id=>{
@@ -69,8 +69,8 @@ export function codexView(save,state,field){
 }
 // A grown stage fights with the same training, scaled by the stage rules, so its
 // numbers are the young form's numbers with those rules applied.
-export function stageStats(id,stage,base=monari[id].stats){const r=STAGE_RULES[stage];return {hp:base.hp,attack:Math.round(base.attack*r.power),defense:Math.round(base.defense/r.guard),specialAttack:Math.round(base.specialAttack*r.power),specialDefense:Math.round(base.specialDefense/r.guard),speed:Math.round(base.speed*r.speed)};}
-const bars=s=>'<div class="stat-bars">'+[['HP',s.hp,140],['Attack',s.attack,100],['Defense',s.defense,100],['Sp. Attack',s.specialAttack,100],['Sp. Defense',s.specialDefense,100],['Speed',s.speed,100]].map(([name,n,max])=>'<div><span>'+name+'</span><b>'+n+'</b><i><em style="width:'+Math.min(100,n/max*100).toFixed(0)+'%"></em></i></div>').join('')+'</div>';
+export function stageStats(id,stage,base=monari[id].stats){const r=STAGE_RULES[stage];return {hp:base.hp,attack:Math.round(base.attack*r.power),defense:Math.round(base.defense/r.guard),specialAttack:Math.round(base.specialAttack*r.power),specialDefense:Math.round(base.specialDefense/r.guard),speed:Math.round(base.speed*r.speed),aura:base.aura};}
+const bars=s=>'<div class="stat-bars">'+[['HP',s.hp,140],['Attack',s.attack,100],['Defense',s.defense,100],['Sp. Attack',s.specialAttack,100],['Sp. Defense',s.specialDefense,100],['Speed',s.speed,100],['Aura',s.aura,150]].map(([name,n,max])=>'<div><span>'+name+'</span><b>'+n+'</b><i><em style="width:'+Math.min(100,n/max*100).toFixed(0)+'%"></em></i></div>').join('')+'</div>';
 export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=null}={}){
  const m=monari[id],owned=Boolean(save?.collection.includes(id)),seen=save?.seen.includes(id),partner=owned?save.partners[id]:null,known=save?.known?.[id]||[];
  const forms=DEX.filter(entry=>entry.id===id),form=forms.find(entry=>entry.stage===stage)||forms[0],top=owned?openStage(id,partner.level):0;

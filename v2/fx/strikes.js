@@ -3,6 +3,8 @@
 // Units follow kit.js: feet at the origin, +x forward, 1 = on-screen size.
 import { TAU, clamp01, mix, phase, smooth, easeOut, pulse, rand, drawSlash, drawBurst, diamond, ringStroke, softDisc } from "./kit.js";
 import { hitCues } from "../choreo.js";
+import { GEM } from "./shots.js";
+import { ACCENT } from "./elements.js";
 
 const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
 // How long each effect stays, in seconds, around its contact.
@@ -55,13 +57,27 @@ function arcs(c, x, y, r, time, q, ink, count = 5) {
   }
   c.restore();
 }
+// A blow that carries Wind drags the air round with it: three loose turns of
+// gust that open as they go, and a few torn streaks.
+function gusts(c, x, y, r, time, q, ink) {
+  const open = easeOut(clamp01(q)); c.save(); c.globalAlpha *= pulse(clamp01(q)); c.lineCap = "round";
+  for (let i = 0; i < 4; i++) { const k = (.45 + .28 * i) * (.55 + .65 * open), a = time * 17 + i * 1.7; ringStroke(c, x - i * r * .22, y + (i - 1.5) * r * .10, r * k * .52, r * k, i % 2 ? ink.white : ink.rim, .030 - i * .004, a, a + 4.1); }
+  for (let i = 0; i < 6; i++) { const u = clamp01(open * 1.1 - rand(i, 4) * .2); diamond(c, x - r * (1.5 - u * 1.9) , y + (rand(i, 8) - .5) * r * 1.7, 0, r * .42, .010, i % 2 ? ink.white : ink.body); }
+  c.restore();
+}
 // Everything lets go at once, all around the body.
-function nova(c, q, ink, { element, time }) {
+function nova(c, q, ink, { element, time, gem }) {
   const grow = easeOut(phase(q, 0, .55)), fade = 1 - smooth(phase(q, .55, 1)), cy = -.30;
   c.save(); c.globalAlpha *= fade;
   softDisc(c, 0, cy, .20 + .34 * grow, ink.rim, .20);
   for (let i = 0; i < 2; i++) { const r = (.16 + .40 * grow) * (1 - i * .24); ringStroke(c, 0, cy, r, r * .92, i ? ink.white : ink.rim, (.045 - i * .022) * (1 - q * .5)); }
-  if (element === "thunder") { arcs(c, 0, cy, .22 + .42 * grow, time, .5, ink, 9); }
+  if (gem) for (let i = 0; i < 9; i++) {
+    // Its own crystals, thrown into a wide orbit: near ones pass in front, larger.
+    const a = i * TAU / 9 + time * 9, near = (Math.sin(a) + 1) / 2, r = .16 + .40 * grow, x = Math.cos(a) * r, y = cy + Math.sin(a) * r * .42, s = mix(.10, .17, near);
+    c.save(); c.translate(x, y); c.rotate(-Math.PI / 2 + Math.cos(a) * .5); c.globalAlpha *= mix(.65, 1, near);
+    diamond(c, 0, 0, 0, s + .018, s * .40 + .014, "#2a1f4d"); diamond(c, 0, 0, 0, s, s * .40, ["#8fb0ff", "#b78cff", "#74d6ff"][i % 3]); diamond(c, .01, -s * .10, 0, s * .82, s * .17, "#f4f9ff"); c.restore();
+  }
+  else if (element === "thunder") { arcs(c, 0, cy, .22 + .42 * grow, time, .5, ink, 9); }
   else if (element === "wind") for (let i = 0; i < 6; i++) { const y = -.04 - i * .115, r = (.16 + i * .055) * (.5 + .75 * grow); ringStroke(c, Math.sin(time * 15 + i) * .03, y, r, r * .24, i % 2 ? ink.white : ink.rim, .034, time * 16 + i, time * 16 + i + 4.4); }
   else if (element === "light") for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + time * .6; diamond(c, Math.cos(a) * (.14 + .30 * grow), cy + Math.sin(a) * (.14 + .30 * grow), a, (i % 2 ? .13 : .24) * grow, i % 2 ? .014 : .026, i % 2 ? ink.body : ink.white); }
   else if (element === "aether") for (let i = 0; i < 2; i++) { const a = time * 9 + i * Math.PI, x = Math.cos(a) * (.18 + .34 * grow), y = cy + Math.sin(a) * (.10 + .15 * grow); ringStroke(c, 0, cy, .18 + .34 * grow, .10 + .15 * grow, ink.body, .012); softDisc(c, x, y, .11, ink.rim, .7); c.beginPath(); c.arc(x, y, .058, 0, TAU); c.fillStyle = ink.body; c.fill(); c.beginPath(); c.arc(x + .016, y - .016, .030, 0, TAU); c.fillStyle = ink.white; c.fill(); }
@@ -160,9 +176,9 @@ export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
   if (!cues) return false;
   // Umbrelet's edge is black with a violet rim, like the blade itself.
   const ink = actor.id === "umbrelette" && action.element === "dark" ? SHADOW : paint(p), d = action.duration, t = clamp01(action.t / d);
-  const element = action.element || "neutral", thunder = element === "thunder";
+  const element = action.element || "neutral", thunder = element === "thunder", wind = element === "wind";
   if (action.kind === "melee" && action.phase === "startup") return true;
-  if (action.phase === "approach") { travel(c, action, cues.track.run?.gait, ink, time); if (thunder) arcs(c, 0, -.28, .40, time, .5, ink, 6); return true; }
+  if (action.phase === "approach") { travel(c, action, cues.track.run?.gait, ink, time); if (thunder) arcs(c, 0, -.28, .40, time, .5, ink, 6); if (wind) gusts(c, -.06, -.28, .40, time, .5, ink); return true; }
   const x = Math.min(.52, Math.max(.30, reach * .62 + .12));
   cues.hits.forEach((hit, n) => {
     const draw = DRAW[hit.effect]; if (!draw) return;
@@ -170,8 +186,11 @@ export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
     const q = (since + life * .15) / life;
     if (q > 0 && q < 1) {
       const y = hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : hit.motion === "slam" ? -.24 : -.31;
-      c.save(); draw(c, q, ink, { x, y, n, tools, p, element, time, motion: hit.motion, low: hit.motion === "low" }); c.restore();
+      c.save(); draw(c, q, ink, { x, y, n, tools, p, element, time, gem: GEM.has(actor.id), motion: hit.motion, low: hit.motion === "low" }); c.restore();
       if (thunder && hit.effect !== "nova") arcs(c, x, y, .30, time, q, ink, 6);
+      const accent = ACCENT[GEM.has(actor.id) && element === "stone" ? "ice" : element];
+      if (accent && hit.effect !== "nova") accent(c, x + .03, y, hit.effect === "punch" || hit.effect === "claw" ? .13 : .17, time, q, ink, p, tools);
+      if (wind && hit.effect !== "nova") gusts(c, x + .02, y, .32, time, q, ink);
     }
     if (action.landed) garnish(c, x + .04, -.30, since / .42, p, THEME[element], tools, n + 1);
   });

@@ -21,6 +21,8 @@ function native(id,m,n,slot){
  const type={sparail:[['heavy','Physical',primary],['cast','Special',primary],['cast','Special',secondary]],budzap:[['cast','Special',secondary],['strike','Physical',primary],['cast','Special',primary]],bloomfawn:[['guard','Special',primary],['cast','Special',primary],['cast','Special',primary]],duskhare:[['strike','Physical',primary],['cast','Special',primary],['heavy','Physical',primary]],chipcub:[['heavy','Physical',primary],['cast','Physical',primary],['heavy','Physical',primary]],glintcub:[['heavy','Physical',primary],['cast','Special',primary],['cast','Special',primary]],lavyke:[['heavy','Physical',primary],['cast','Special',primary],['cast','Special',primary]],nimbli:[['cast','Special',primary],['guard','Special',primary],['cast','Special',primary]],zapolotl:[['cast','Special',secondary],['heavy','Physical',primary],['cast','Special',primary]],lambeau:[['heavy','Physical',primary],['cast','Special',primary],['heavy','Physical',primary]]}[id];
  const [clip,category,element]=type[Math.min(slot,2)];
  const t={id:id+'-'+slot,name:n,clip,category,element,icon:clip==='guard'?'shield':m.fx==='flora'||m.fx==='petal'?'leaf':m.fx==='wool'||m.fx==='current'?'water':m.fx==='lava'?'fire':'burst',level:[1,3,5,7][slot],cost:Math.ceil([18,24,30,34][slot]*(m.ability.modifiers.auraCost??1)),power:[18,23,26,30][slot],accuracy:.94,cooldown:[3.5,4.5,6,8][slot]};
+ // Both elements are in the starting four of a dual type, half and half.
+ if((id==='budzap'||id==='zapolotl')&&slot===3)t.element=secondary;
  if(['chipcub','lambeau','lavyke'].includes(id)&&clip==='heavy')t.profile={armor:2};
  if(clip==='guard')Object.assign(t,{guardReduction:.65,duration:1.2});
  if(id==='budzap'&&slot===1)t.profile={range:'Mid',reach:.30,travel:0};

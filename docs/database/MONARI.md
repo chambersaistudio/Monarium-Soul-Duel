@@ -6,9 +6,9 @@
 
 `flarepaw` · Fire · Palm striker · Balanced · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 97 | 51 | 36 | 57 | 35 | 47 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 97 | 51 | 36 | 57 | 35 | 47 | 90 |
 
 **Abilities:** Flow State (from the start), Inner Ignition (wakes up at Lv. 12), Flare Step (opens at Bond 6)
 
@@ -44,9 +44,9 @@
 
 `droplet` · Water · Tidal bruiser · Physical · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 98 | 61 | 51 | 45 | 34 | 44 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 98 | 61 | 51 | 45 | 34 | 44 | 100 |
 
 **Abilities:** Steady Heart (from the start), Riptide (wakes up at Lv. 12), Tidal Fury (opens at Bond 6)
 
@@ -78,9 +78,9 @@
 
 `sproutodon` · Flora · Flora guardian · Special · Chitin
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 108 | 36 | 58 | 44 | 60 | 30 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 108 | 36 | 58 | 44 | 60 | 30 | 150 |
 
 **Abilities:** Rooted Resolve (from the start), Verdant Veins (wakes up at Lv. 12), Solar Bloom (opens at Bond 6)
 
@@ -114,9 +114,9 @@
 
 `umbrelette` · Dark · Shadow skirmisher · Balanced · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 96 | 54 | 39 | 58 | 42 | 53 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 96 | 54 | 39 | 58 | 42 | 53 | 105 |
 
 **Abilities:** Aura Thrift (from the start), Night Feeder (wakes up at Lv. 12), Abyss Nerve (opens at Bond 6)
 
@@ -157,9 +157,9 @@
 
 `miko` · Neutral / Light · Aura martial artist · Physical · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 90 | 68 | 38 | 37 | 44 | 60 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 90 | 68 | 38 | 37 | 44 | 60 | 85 |
 
 **Abilities:** Lumen Focus (from the start), Counter Rhythm (wakes up at Lv. 12), Unwavering (opens at Bond 6)
 
@@ -174,7 +174,7 @@
 | 3 | Quickstep Combination | Neutral | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Aura Roundhouse ★ | Neutral | Physical | Run-up | 26 | 28 | 5s | Damage only. |
-| 10 | Comet Kick ★ | Neutral | Physical | Run-up | 30 | 32 | 6s | Damage only. |
+| 10 | Comet Kick ★ | Light | Physical | Run-up | 30 | 32 | 6s | Damage only. |
 | 10 | Lumen Slash | Light | Physical | Long range | 26 | 28 | 5.5s | Damage only. |
 | 11 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 14 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
@@ -192,9 +192,9 @@
 
 `voltkit` · Thunder · Lightning pouncer · Balanced · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 90 | 56 | 36 | 53 | 37 | 65 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 90 | 56 | 36 | 53 | 37 | 65 | 95 |
 
 **Abilities:** Flow State (from the start), Static Coat (wakes up at Lv. 12), Storm Heart (opens at Bond 6)
 
@@ -231,9 +231,9 @@
 
 `pangnor` · Steel / Thunder · Armored defender · Physical · Golem / Brute
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 112 | 57 | 64 | 32 | 49 | 28 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 112 | 57 | 64 | 32 | 49 | 28 | 90 |
 
 **Abilities:** Shell Stance (from the start), Bulwark (wakes up at Lv. 12), Last Wall (opens at Bond 6)
 
@@ -248,7 +248,7 @@
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Iron Roll ★ | Steel | Physical | Run-up | 26 | 28 | 5s | Damage only. |
 | 9 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 10 | Tail Hammer ★ | Steel | Physical | Counter | 30 | 25 | 6s | Damage only. |
+| 10 | Tail Hammer ★ | Thunder | Physical | Counter | 30 | 25 | 6s | Damage only. |
 | 13 | Alloy Bolt | Steel | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 15 | Lightning Rod | Thunder | Status | Support | — | 12 | 13s | +18 Aura · Damage taken −20% for 8s |
 | 17 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
@@ -265,9 +265,9 @@
 
 `pufflet` · Wind · Wind scout · Special · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 88 | 34 | 36 | 67 | 44 | 67 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 88 | 34 | 36 | 67 | 44 | 67 | 110 |
 
 **Abilities:** Second Wind (from the start), Featherweight (wakes up at Lv. 12), Updraft (opens at Bond 6)
 
@@ -304,9 +304,9 @@
 
 `uvee` · Aether · Cosmic ranged attacker · Special · Astral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 92 | 32 | 35 | 78 | 58 | 62 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 92 | 32 | 35 | 78 | 58 | 62 | 135 |
 
 **Abilities:** Cosmic Resonance (from the start), Gravity Well (wakes up at Lv. 12), Starlit Calm (opens at Bond 6)
 
@@ -338,9 +338,9 @@
 
 `sparail` · Steel / Thunder · Rail chick · Physical · Sylph
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 88 | 63 | 38 | 37 | 41 | 65 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 88 | 63 | 38 | 37 | 41 | 65 | 90 |
 
 **Abilities:** Rail Charge (from the start), Momentum (wakes up at Lv. 12), Conductor (opens at Bond 6)
 
@@ -370,9 +370,9 @@
 
 `budzap` · Flora / Thunder · Static sprinter · Special · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 86 | 36 | 35 | 64 | 42 | 67 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 86 | 36 | 35 | 64 | 42 | 67 | 110 |
 
 **Abilities:** Static Bloom (from the start), Spore Socket (wakes up at Lv. 12), Quick Bloom (opens at Bond 6)
 
@@ -388,7 +388,7 @@
 | 6 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 7 | Storm Bloom ★ | Flora | Special | Long range | 26 | 30 | 6s | Damage only. |
 | 8 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 10 | Static Petal ★ | Flora | Special | Long range | 30 | 34 | 8s | Damage only. |
+| 10 | Static Petal ★ | Thunder | Special | Long range | 30 | 34 | 8s | Damage only. |
 | 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 12 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 13 | Spark Knuckle | Thunder | Physical | Run-up | 24 | 24 | 4s | Damage only. |
@@ -415,9 +415,9 @@
 
 `bloomfawn` · Flora · Floral support · Special · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 100 | 32 | 48 | 52 | 59 | 40 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 100 | 32 | 48 | 52 | 59 | 40 | 145 |
 
 **Abilities:** Forest Heart (from the start), Healing Step (wakes up at Lv. 12), Kind Soul (opens at Bond 6)
 
@@ -451,9 +451,9 @@
 
 `duskhare` · Dark · Ambush duelist · Physical · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 91 | 60 | 37 | 49 | 45 | 62 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 91 | 60 | 37 | 49 | 45 | 62 | 85 |
 
 **Abilities:** Night Veil (from the start), Ambusher (wakes up at Lv. 12), Hunter’s Moon (opens at Bond 6)
 
@@ -489,9 +489,9 @@
 
 `chipcub` · Stone · Stone bruiser · Physical · Brute
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 109 | 58 | 60 | 33 | 43 | 34 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 109 | 58 | 60 | 33 | 43 | 34 | 85 |
 
 **Abilities:** Rift Runner (from the start), Thick Hide (wakes up at Lv. 12), Stubborn (opens at Bond 6)
 
@@ -521,9 +521,9 @@
 
 `glintcub` · Light · Light scout · Balanced · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 87 | 50 | 35 | 51 | 44 | 66 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 87 | 50 | 35 | 51 | 44 | 66 | 95 |
 
 **Abilities:** Sunlit Step (from the start), Solar Charge (wakes up at Lv. 12), Bright Spirit (opens at Bond 6)
 
@@ -559,9 +559,9 @@
 
 `lavyke` · Fire · Volcanic drake · Balanced · Drake
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 102 | 61 | 48 | 55 | 42 | 43 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 102 | 61 | 48 | 55 | 42 | 43 | 100 |
 
 **Abilities:** Magma Core (from the start), Molten Blood (wakes up at Lv. 12), Dragon Pride (opens at Bond 6)
 
@@ -602,9 +602,9 @@
 
 `nimbli` · Aether · Spirit support · Special · Wisp
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 87 | 32 | 39 | 62 | 60 | 61 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 87 | 32 | 39 | 62 | 60 | 61 | 140 |
 
 **Abilities:** Aether Flow (from the start), Lucky Mote (wakes up at Lv. 12), Moonrest (opens at Bond 6)
 
@@ -638,9 +638,9 @@
 
 `zapolotl` · Water / Thunder · Current caster · Special · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 94 | 35 | 40 | 63 | 45 | 60 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 94 | 35 | 40 | 63 | 45 | 60 | 115 |
 
 **Abilities:** Current Surge (from the start), Rain Dancer (wakes up at Lv. 12), Wet Wire (opens at Bond 6)
 
@@ -655,7 +655,7 @@
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Reef Storm ★ | Water | Special | Long range | 26 | 30 | 6s | Damage only. |
 | 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
-| 10 | Surge Orb ★ | Water | Special | Long range | 30 | 34 | 8s | Damage only. |
+| 10 | Surge Orb ★ | Thunder | Special | Long range | 30 | 34 | 8s | Damage only. |
 | 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 12 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 14 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
@@ -683,9 +683,9 @@
 
 `lambeau` · Water · Wool defender · Physical · Brute
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 108 | 57 | 56 | 35 | 49 | 35 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 108 | 57 | 56 | 35 | 49 | 35 | 115 |
 
 **Abilities:** Tidal Wool (from the start), Cushion (wakes up at Lv. 12), Rebound (opens at Bond 6)
 
@@ -715,9 +715,9 @@
 
 `foamlet` · Water / Wind · Water bird chick · Special · Sylph
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 92 | 37 | 36 | 61 | 47 | 63 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 92 | 37 | 36 | 61 | 47 | 63 | 115 |
 
 **Abilities:** Sea Breeze (from the start), Bubble Coat (wakes up at Lv. 12), Following Wind (opens at Bond 6)
 
@@ -731,7 +731,7 @@
 | 3 | Bubble Volley ★ | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Torrent Glide ★ | Wind | Special | Long range | 26 | 28 | 6s | Pushes back on a clean hit |
-| 10 | Foam Burst ★ | Water | Special | Counter | 25 | 25 | 7s | Slow · 3s |
+| 10 | Sea Squall ★ | Wind | Special | Counter | 25 | 25 | 7s | Slow · 3s |
 | 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 12 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 13 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
@@ -757,11 +757,11 @@
 
 ## Gemora
 
-`gemora` · Aether · Crystal duelist · Special · Drake
+`gemora` · Stone / Aether · Crystal duelist · Special · Drake
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 86 | 43 | 38 | 62 | 46 | 57 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 86 | 43 | 38 | 62 | 46 | 57 | 120 |
 
 **Abilities:** Facet Eye (from the start), Overcharge (wakes up at Lv. 12), Shatterpoint (opens at Bond 6)
 
@@ -772,31 +772,36 @@
 | 1 | Aether Claw ★ | Aether | Special | Run-up | 19 | 18 | 3.5s | Damage only. |
 | 3 | Shard Pulse ★ | Aether | Special | Long range | 22 | 23 | 4.5s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Crystal Tail ★ | Aether | Special | Counter | 25 | 25 | 6s | Damage only. |
+| 7 | Crystal Tail ★ | Stone | Special | Counter | 25 | 25 | 6s | Damage only. |
 | 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
-| 10 | Shard Barrage ★ | Aether | Special | Long range | 29 | 31 | 7.5s | Damage only. |
-| 11 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 14 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 9 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 10 | Shard Barrage ★ | Stone | Special | Long range | 29 | 31 | 7.5s | Damage only. |
+| 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 13 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 15 | Prism Skin | Aether | Status | Support | — | 15 | 12s | Damage taken −20% for 8s |
-| 17 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 20 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 23 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 25 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 17 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 20 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 22 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 24 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 26 | Gravel Wave | Stone | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 28 | Geode Slam | Stone | Special | Ground strike | 32 | 26 | 7s | Damage only. |
 | 29 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 31 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
-| 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
-| 37 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 32 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 34 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
+| 36 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 39 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 41 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Starcore Cannon | Aether | Special | Long range | 43 | 34 | 10s | Damage only. |
 
 ## Fernix
 
 `fernix` · Flora / Wind · Canopy striker · Physical · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 90 | 60 | 41 | 38 | 42 | 66 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 90 | 60 | 41 | 38 | 42 | 66 | 90 |
 
 **Abilities:** Canopy Runner (from the start), Tailwind (wakes up at Lv. 12), Sunlit Heart (opens at Bond 6)
 
@@ -805,7 +810,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Vine Rush ★ | Flora | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
-| 3 | Razor Frond ★ | Wind | Physical | Long range | 22 | 22 | 4.5s | Damage only. |
+| 3 | Canopy Gust ★ | Wind | Physical | Long range | 22 | 22 | 4.5s | Pushes back on a clean hit |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 7 | Frond Sweep ★ | Flora | Physical | Counter | 25 | 24 | 6s | Damage only. |
 | 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
@@ -826,11 +831,11 @@
 
 ## Prismaris
 
-`prismaris` · Aether · Prism controller · Special · Astral
+`prismaris` · Aether / Stone · Prism controller · Special · Astral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 80 | 31 | 43 | 66 | 57 | 56 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 80 | 31 | 43 | 66 | 57 | 56 | 135 |
 
 **Abilities:** Refraction (from the start), Mirror Mind (wakes up at Lv. 12), Total Reflection (opens at Bond 6)
 
@@ -843,30 +848,35 @@
 | 1 | Crystal Rush ★ | Aether | Special | Run-up | 18 | 17 | 3.5s | Damage only. |
 | 3 | Refraction Ray ★ | Aether | Special | Long range | 23 | 23 | 4.5s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Shard Orbit ★ | Aether | Special | Counter | 25 | 24 | 6s | Damage only. |
+| 7 | Shard Orbit ★ | Stone | Special | Counter | 25 | 24 | 6s | Damage only. |
 | 8 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 10 | Crystal Resonance ★ | Aether | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync |
-| 11 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 9 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 10 | Crystal Resonance ★ | Stone | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync |
+| 11 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 14 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 15 | Prism Field | Aether | Status | Support | — | 14 | 12s | Damage taken −22% for 8s |
-| 16 | Binary Stars | Aether | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 18 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 21 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 24 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 16 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 18 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 20 | Orbital Push | Aether | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 23 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 25 | Gravel Wave | Stone | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 27 | Prism Bolt | Aether | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 28 | Mirror Storm | Aether | Special | Long range | 32 | 25 | 7s | Damage only. |
-| 30 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
-| 34 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
-| 37 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 28 | Mirror Storm | Stone | Special | Long range | 32 | 25 | 7s | Damage only. |
+| 29 | Gravity Field | Aether | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 32 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 34 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
+| 36 | Orbit Ward | Aether | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 38 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 41 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Spectrum Collapse | Light | Special | Long range | 43 | 32 | 10s | Damage only. |
 
 ## Wispiki
 
 `wispiki` · Dark / Fire · Ghost-fire trickster · Balanced · Wisp
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 80 | 48 | 36 | 62 | 43 | 65 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 80 | 48 | 36 | 62 | 43 | 65 | 115 |
 
 **Abilities:** Ghost Fire (from the start), Left Behind (wakes up at Lv. 12), Last Laugh (opens at Bond 6)
 
@@ -912,9 +922,9 @@
 
 `shadynt` · Dark · Trickster shade · Balanced · Wisp
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 78 | 52 | 35 | 60 | 42 | 68 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 78 | 52 | 35 | 60 | 42 | 68 | 90 |
 
 **Abilities:** Sticky Fingers (from the start), Shiny Things (wakes up at Lv. 12), Gone Already (opens at Bond 6)
 
@@ -950,9 +960,9 @@
 
 `voltigra` · Thunder · Lightning-fist master · Physical · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 84 | 66 | 40 | 34 | 38 | 73 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 84 | 66 | 40 | 34 | 38 | 73 | 80 |
 
 **Abilities:** First Strike (from the start), Thunder Stance (wakes up at Lv. 12), One Breath (opens at Bond 6)
 
@@ -977,47 +987,48 @@
 | 39 | Grounding Ward | Thunder | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Eight Claps of Thunder | Thunder | Physical | Run-up | 43 | 33 | 9.5s | Damage only. |
 
-## Fire Vivix
+## Dark Vivix
 
-`vivix-fire` · Fire · Ember brawler · Balanced · Feral
+`vivix-dark` · Dark · Night brawler · Balanced · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 83 | 61 | 38 | 56 | 40 | 60 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 83 | 61 | 38 | 56 | 40 | 60 | 95 |
 
-**Abilities:** Awakened Ember (from the start), Hot Temper (wakes up at Lv. 12), Same Heartbeat (opens at Bond 6)
+**Abilities:** Awakened Dark (from the start), Grudge (wakes up at Lv. 12), Same Heartbeat (opens at Bond 6)
 
-**Always has:** Basic: Scrap (Run-up) · Charged: Cinder Heel (Run-up) · Soul Burst: Heart of Embers (Long range)
+**Always has:** Basic: Scrap (Run-up) · Charged: Midnight Heel (Run-up) · Soul Burst: Last Dusk (Long range)
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Ember Knuckle ★ | Fire | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
-| 3 | Cinder Toss ★ | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 1 | Shade Knuckle ★ | Dark | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Night Toss ★ | Dark | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Flare Tail ★ | Fire | Physical | Counter | 25 | 24 | 6s | Burn · 3s |
-| 10 | Furnace Howl ★ | Fire | Special | Long range | 28 | 30 | 7.5s | Burn · 3s |
-| 11 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
-| 14 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 15 | Feed the Fire | Fire | Status | Support | — | 15 | 13s | Damage +20% for 7s |
+| 7 | Dusk Tail ★ | Dark | Physical | Counter | 25 | 24 | 6s | Disrupts 10 Sync |
+| 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 10 | Hollow Howl ★ | Dark | Special | Long range | 28 | 30 | 7.5s | Disrupts 12 Sync |
+| 11 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 14 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
+| 15 | Feed the Dark | Dark | Status | Support | — | 15 | 13s | Damage +20% for 7s |
 | 17 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 21 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 24 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 26 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 28 | Wildfire Ring | Fire | Special | Ground strike | 32 | 26 | 7s | Burn · 3s |
+| 20 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 23 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 25 | Dusk Palm | Dark | Physical | Run-up | 24 | 23 | 4.5s | Damage only. |
+| 28 | Black Ring | Dark | Special | Ground strike | 32 | 26 | 7s | Slow · 3s |
 | 29 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 31 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 33 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 36 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | Burn · 4s |
-| 38 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
-| 45 | Last Ember | Fire | Physical | Run-up | 43 | 34 | 10s | Damage only. |
+| 31 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
+| 34 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 37 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
+| 40 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 45 | Lights Out | Dark | Physical | Run-up | 43 | 34 | 10s | Damage only. |
 
 ## Light Vivix
 
 `vivix-light` · Light · Dawn guardian · Balanced · Feral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 88 | 50 | 41 | 58 | 48 | 55 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 88 | 50 | 41 | 58 | 48 | 55 | 120 |
 
 **Abilities:** First Light (from the start), Warm Hands (wakes up at Lv. 12), Never Alone (opens at Bond 6)
 
@@ -1051,23 +1062,23 @@
 
 `glacia` · Ice / Aether · Ice aetherling · Special · Astral
 
-| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
-|---|---|---|---|---|---|
-| 84 | 30 | 46 | 72 | 58 | 50 |
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 84 | 30 | 46 | 72 | 58 | 50 | 130 |
 
 **Abilities:** Cryo Divinity (from the start), Absolute Zero Aura (wakes up at Lv. 12), Deep Winter (opens at Bond 6)
 
-**Always has:** Basic: Rime Touch (Long range) · Charged: Glacier Step (Run-up) · Soul Burst: Absolute Zero (Ground strike)
+**Always has:** Basic: Crown Dive (Run-up) · Charged: Glacier Step (Run-up) · Soul Burst: Absolute Zero (Ground strike)
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Frost Ribbon ★ | Ice | Special | Long range | 19 | 17 | 3.5s | Slow · 2s |
 | 3 | Winter’s Kiss ★ | Ice | Special | Long range | 23 | 23 | 4.8s | Damage only. |
 | 5 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 7 | Crystal Waltz ★ | Ice | Special | Counter | 24 | 23 | 6s | Slow · 3s |
+| 7 | Astral Waltz ★ | Aether | Special | Counter | 24 | 23 | 6s | Slow · 3s |
 | 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 9 | Astral Dart | Aether | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 10 | Cryo Prison ★ | Ice | Special | Ground strike | 30 | 31 | 8s | Stun · 0.25s |
+| 10 | Cryo Prison ★ | Ice | Special | Ground strike | 26 | 31 | 9s | Freezes · 0.9s |
 | 11 | Frost Dart | Ice | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 13 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 15 | Snow Mantle | Ice | Status | Support | — | 15 | 12s | Damage taken −22% for 8s |

@@ -17,7 +17,8 @@
     "defense": 36,
     "specialAttack": 57,
     "specialDefense": 35,
-    "speed": 47
+    "speed": 47,
+    "aura": 90
    },
    "abilities": [
     {
@@ -215,7 +216,8 @@
     "defense": 51,
     "specialAttack": 45,
     "specialDefense": 34,
-    "speed": 44
+    "speed": 44,
+    "aura": 100
    },
    "abilities": [
     {
@@ -389,7 +391,8 @@
     "defense": 58,
     "specialAttack": 44,
     "specialDefense": 60,
-    "speed": 30
+    "speed": 30,
+    "aura": 150
    },
    "abilities": [
     {
@@ -575,7 +578,8 @@
     "defense": 39,
     "specialAttack": 58,
     "specialDefense": 42,
-    "speed": 53
+    "speed": 53,
+    "aura": 105
    },
    "abilities": [
     {
@@ -804,7 +808,8 @@
     "defense": 38,
     "specialAttack": 37,
     "specialDefense": 44,
-    "speed": 60
+    "speed": 60,
+    "aura": 85
    },
    "abilities": [
     {
@@ -980,7 +985,8 @@
     "defense": 36,
     "specialAttack": 53,
     "specialDefense": 37,
-    "speed": 65
+    "speed": 65,
+    "aura": 95
    },
    "abilities": [
     {
@@ -1186,7 +1192,8 @@
     "defense": 64,
     "specialAttack": 32,
     "specialDefense": 49,
-    "speed": 28
+    "speed": 28,
+    "aura": 90
    },
    "abilities": [
     {
@@ -1356,7 +1363,8 @@
     "defense": 36,
     "specialAttack": 67,
     "specialDefense": 44,
-    "speed": 67
+    "speed": 67,
+    "aura": 110
    },
    "abilities": [
     {
@@ -1563,7 +1571,8 @@
     "defense": 35,
     "specialAttack": 78,
     "specialDefense": 58,
-    "speed": 62
+    "speed": 62,
+    "aura": 135
    },
    "abilities": [
     {
@@ -1738,7 +1747,8 @@
     "defense": 38,
     "specialAttack": 37,
     "specialDefense": 41,
-    "speed": 65
+    "speed": 65,
+    "aura": 90
    },
    "abilities": [
     {
@@ -1904,7 +1914,8 @@
     "defense": 35,
     "specialAttack": 64,
     "specialDefense": 42,
-    "speed": 67
+    "speed": 67,
+    "aura": 110
    },
    "abilities": [
     {
@@ -2140,7 +2151,8 @@
     "defense": 48,
     "specialAttack": 52,
     "specialDefense": 59,
-    "speed": 40
+    "speed": 40,
+    "aura": 145
    },
    "abilities": [
     {
@@ -2322,7 +2334,8 @@
     "defense": 37,
     "specialAttack": 49,
     "specialDefense": 45,
-    "speed": 62
+    "speed": 62,
+    "aura": 85
    },
    "abilities": [
     {
@@ -2516,7 +2529,8 @@
     "defense": 60,
     "specialAttack": 33,
     "specialDefense": 43,
-    "speed": 34
+    "speed": 34,
+    "aura": 85
    },
    "abilities": [
     {
@@ -2681,7 +2695,8 @@
     "defense": 35,
     "specialAttack": 51,
     "specialDefense": 44,
-    "speed": 66
+    "speed": 66,
+    "aura": 95
    },
    "abilities": [
     {
@@ -2875,7 +2890,8 @@
     "defense": 48,
     "specialAttack": 55,
     "specialDefense": 42,
-    "speed": 43
+    "speed": 43,
+    "aura": 100
    },
    "abilities": [
     {
@@ -3106,7 +3122,8 @@
     "defense": 39,
     "specialAttack": 62,
     "specialDefense": 60,
-    "speed": 61
+    "speed": 61,
+    "aura": 140
    },
    "abilities": [
     {
@@ -3289,7 +3306,8 @@
     "defense": 40,
     "specialAttack": 63,
     "specialDefense": 45,
-    "speed": 60
+    "speed": 60,
+    "aura": 115
    },
    "abilities": [
     {
@@ -3525,7 +3543,8 @@
     "defense": 56,
     "specialAttack": 35,
     "specialDefense": 49,
-    "speed": 35
+    "speed": 35,
+    "aura": 115
    },
    "abilities": [
     {
@@ -3691,7 +3710,8 @@
     "defense": 36,
     "specialAttack": 61,
     "specialDefense": 47,
-    "speed": 63
+    "speed": 63,
+    "aura": 115
    },
    "abilities": [
     {
@@ -3774,7 +3794,7 @@
     {
      "level": 10,
      "id": "foamlet-3",
-     "name": "Foam Burst",
+     "name": "Sea Squall",
      "start": true
     },
     {
@@ -3915,6 +3935,7 @@
    "id": "gemora",
    "name": "Gemora",
    "elements": [
+    "Stone",
     "Aether"
    ],
    "taxonomy": [
@@ -3928,7 +3949,8 @@
     "defense": 38,
     "specialAttack": 62,
     "specialDefense": 46,
-    "speed": 57
+    "speed": 57,
+    "aura": 120
    },
    "abilities": [
     {
@@ -4000,6 +4022,12 @@
      "start": false
     },
     {
+     "level": 9,
+     "id": "library-aether-0",
+     "name": "Astral Dart",
+     "start": false
+    },
+    {
      "level": 10,
      "id": "gemora-3",
      "name": "Shard Barrage",
@@ -4007,14 +4035,14 @@
     },
     {
      "level": 11,
-     "id": "library-aether-0",
-     "name": "Astral Dart",
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
      "start": false
     },
     {
-     "level": 14,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "level": 13,
+     "id": "library-stone-0",
+     "name": "Stone Dart",
      "start": false
     },
     {
@@ -4024,27 +4052,39 @@
      "start": false
     },
     {
-     "level": 17,
+     "level": 16,
      "id": "library-aether-1",
      "name": "Binary Stars",
      "start": false
     },
     {
-     "level": 20,
+     "level": 17,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
      "start": false
     },
     {
-     "level": 23,
+     "level": 20,
+     "id": "library-stone-1",
+     "name": "Twin Pebbles",
+     "start": false
+    },
+    {
+     "level": 22,
      "id": "library-aether-2",
      "name": "Orbital Push",
      "start": false
     },
     {
-     "level": 25,
+     "level": 24,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 26,
+     "id": "library-stone-2",
+     "name": "Gravel Wave",
      "start": false
     },
     {
@@ -4060,27 +4100,39 @@
      "start": false
     },
     {
-     "level": 31,
+     "level": 30,
      "id": "library-aether-8",
      "name": "Gravity Field",
      "start": false
     },
     {
-     "level": 34,
+     "level": 32,
      "id": "library-neutral-8",
      "name": "Pressure Field",
      "start": false
     },
     {
-     "level": 37,
+     "level": 34,
+     "id": "library-stone-8",
+     "name": "Fault Field",
+     "start": false
+    },
+    {
+     "level": 36,
      "id": "library-aether-9",
      "name": "Orbit Ward",
      "start": false
     },
     {
-     "level": 40,
+     "level": 39,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 41,
+     "id": "library-stone-9",
+     "name": "Stone Ward",
      "start": false
     },
     {
@@ -4109,7 +4161,8 @@
     "defense": 41,
     "specialAttack": 38,
     "specialDefense": 42,
-    "speed": 66
+    "speed": 66,
+    "aura": 90
    },
    "abilities": [
     {
@@ -4159,7 +4212,7 @@
     {
      "level": 3,
      "id": "fernix-1",
-     "name": "Razor Frond",
+     "name": "Canopy Gust",
      "start": true
     },
     {
@@ -4270,7 +4323,8 @@
    "id": "prismaris",
    "name": "Prismaris",
    "elements": [
-    "Aether"
+    "Aether",
+    "Stone"
    ],
    "taxonomy": [
     "Astral"
@@ -4283,7 +4337,8 @@
     "defense": 43,
     "specialAttack": 66,
     "specialDefense": 57,
-    "speed": 56
+    "speed": 56,
+    "aura": 135
    },
    "abilities": [
     {
@@ -4363,6 +4418,12 @@
      "start": false
     },
     {
+     "level": 9,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
      "level": 10,
      "id": "prismaris-3",
      "name": "Crystal Resonance",
@@ -4370,8 +4431,14 @@
     },
     {
      "level": 11,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-stone-0",
+     "name": "Stone Dart",
+     "start": false
+    },
+    {
+     "level": 14,
+     "id": "library-aether-1",
+     "name": "Binary Stars",
      "start": false
     },
     {
@@ -4382,26 +4449,32 @@
     },
     {
      "level": 16,
-     "id": "library-aether-1",
-     "name": "Binary Stars",
-     "start": false
-    },
-    {
-     "level": 18,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
      "start": false
     },
     {
-     "level": 21,
+     "level": 18,
+     "id": "library-stone-1",
+     "name": "Twin Pebbles",
+     "start": false
+    },
+    {
+     "level": 20,
      "id": "library-aether-2",
      "name": "Orbital Push",
      "start": false
     },
     {
-     "level": 24,
+     "level": 23,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-stone-2",
+     "name": "Gravel Wave",
      "start": false
     },
     {
@@ -4417,27 +4490,39 @@
      "start": false
     },
     {
-     "level": 30,
+     "level": 29,
      "id": "library-aether-8",
      "name": "Gravity Field",
      "start": false
     },
     {
-     "level": 34,
+     "level": 32,
      "id": "library-neutral-8",
      "name": "Pressure Field",
      "start": false
     },
     {
-     "level": 37,
+     "level": 34,
+     "id": "library-stone-8",
+     "name": "Fault Field",
+     "start": false
+    },
+    {
+     "level": 36,
      "id": "library-aether-9",
      "name": "Orbit Ward",
      "start": false
     },
     {
-     "level": 40,
+     "level": 38,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 41,
+     "id": "library-stone-9",
+     "name": "Stone Ward",
      "start": false
     },
     {
@@ -4466,7 +4551,8 @@
     "defense": 36,
     "specialAttack": 62,
     "specialDefense": 43,
-    "speed": 65
+    "speed": 65,
+    "aura": 115
    },
    "abilities": [
     {
@@ -4727,7 +4813,8 @@
     "defense": 35,
     "specialAttack": 60,
     "specialDefense": 42,
-    "speed": 68
+    "speed": 68,
+    "aura": 90
    },
    "abilities": [
     {
@@ -4928,7 +5015,8 @@
     "defense": 40,
     "specialAttack": 34,
     "specialDefense": 38,
-    "speed": 73
+    "speed": 73,
+    "aura": 80
    },
    "abilities": [
     {
@@ -5068,15 +5156,15 @@
    ]
   },
   {
-   "id": "vivix-fire",
-   "name": "Fire Vivix",
+   "id": "vivix-dark",
+   "name": "Dark Vivix",
    "elements": [
-    "Fire"
+    "Dark"
    ],
    "taxonomy": [
     "Feral"
    ],
-   "role": "Ember brawler",
+   "role": "Night brawler",
    "fights": "Balanced",
    "stats": {
     "hp": 83,
@@ -5084,17 +5172,18 @@
     "defense": 38,
     "specialAttack": 56,
     "specialDefense": 40,
-    "speed": 60
+    "speed": 60,
+    "aura": 95
    },
    "abilities": [
     {
-     "id": "vivix-fire-passive",
-     "name": "Awakened Ember",
+     "id": "vivix-dark-passive",
+     "name": "Awakened Dark",
      "unlock": "From the start"
     },
     {
-     "id": "hot-temper",
-     "name": "Hot Temper",
+     "id": "grudge",
+     "name": "Grudge",
      "unlock": "Wakes up at Lv. 12"
     },
     {
@@ -5107,34 +5196,34 @@
    "always": [
     {
      "kind": "Basic",
-     "id": "basic:vivix-fire",
+     "id": "basic:vivix-dark",
      "name": "Scrap",
      "delivery": "Run-up"
     },
     {
      "kind": "Charged",
-     "id": "charged:vivix-fire",
-     "name": "Cinder Heel",
+     "id": "charged:vivix-dark",
+     "name": "Midnight Heel",
      "delivery": "Run-up"
     },
     {
      "kind": "Soul Burst",
-     "id": "burst:vivix-fire",
-     "name": "Heart of Embers",
+     "id": "burst:vivix-dark",
+     "name": "Last Dusk",
      "delivery": "Long range"
     }
    ],
    "learnset": [
     {
      "level": 1,
-     "id": "vivix-fire-0",
-     "name": "Ember Knuckle",
+     "id": "vivix-dark-0",
+     "name": "Shade Knuckle",
      "start": true
     },
     {
      "level": 3,
-     "id": "vivix-fire-1",
-     "name": "Cinder Toss",
+     "id": "vivix-dark-1",
+     "name": "Night Toss",
      "start": true
     },
     {
@@ -5145,32 +5234,38 @@
     },
     {
      "level": 7,
-     "id": "vivix-fire-2",
-     "name": "Flare Tail",
+     "id": "vivix-dark-2",
+     "name": "Dusk Tail",
      "start": true
     },
     {
-     "level": 10,
-     "id": "vivix-fire-3",
-     "name": "Furnace Howl",
-     "start": true
-    },
-    {
-     "level": 11,
+     "level": 8,
      "id": "pulse-paw",
      "name": "Pulse Paw",
      "start": false
     },
     {
+     "level": 10,
+     "id": "vivix-dark-3",
+     "name": "Hollow Howl",
+     "start": true
+    },
+    {
+     "level": 11,
+     "id": "gloom-pulse",
+     "name": "Gloom Pulse",
+     "start": false
+    },
+    {
      "level": 14,
-     "id": "library-fire-0",
-     "name": "Cinder Bolt",
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
      "start": false
     },
     {
      "level": 15,
-     "id": "vivix-fire-feed-the-fire",
-     "name": "Feed the Fire",
+     "id": "vivix-dark-feed-the-dark",
+     "name": "Feed the Dark",
      "start": false
     },
     {
@@ -5180,27 +5275,27 @@
      "start": false
     },
     {
-     "level": 21,
-     "id": "library-fire-1",
-     "name": "Cinder Twins",
+     "level": 20,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
      "start": false
     },
     {
-     "level": 24,
+     "level": 23,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
      "start": false
     },
     {
-     "level": 26,
-     "id": "library-fire-4",
-     "name": "Ember Palm",
+     "level": 25,
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
      "start": false
     },
     {
      "level": 28,
-     "id": "vivix-fire-wildfire-ring",
-     "name": "Wildfire Ring",
+     "id": "vivix-dark-black-ring",
+     "name": "Black Ring",
      "start": false
     },
     {
@@ -5211,32 +5306,32 @@
     },
     {
      "level": 31,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
+     "id": "library-dark-2",
+     "name": "Dread Wave",
      "start": false
     },
     {
-     "level": 33,
+     "level": 34,
      "id": "library-neutral-2",
      "name": "Aura Wave",
      "start": false
     },
     {
-     "level": 36,
-     "id": "library-fire-8",
-     "name": "Scorched Ground",
+     "level": 37,
+     "id": "library-dark-8",
+     "name": "Veil Field",
      "start": false
     },
     {
-     "level": 38,
+     "level": 40,
      "id": "library-neutral-8",
      "name": "Pressure Field",
      "start": false
     },
     {
      "level": 45,
-     "id": "vivix-fire-last-ember",
-     "name": "Last Ember",
+     "id": "vivix-dark-lights-out",
+     "name": "Lights Out",
      "start": false
     }
    ]
@@ -5258,7 +5353,8 @@
     "defense": 41,
     "specialAttack": 58,
     "specialDefense": 48,
-    "speed": 55
+    "speed": 55,
+    "aura": 120
    },
    "abilities": [
     {
@@ -5445,7 +5541,8 @@
     "defense": 46,
     "specialAttack": 72,
     "specialDefense": 58,
-    "speed": 50
+    "speed": 50,
+    "aura": 130
    },
    "abilities": [
     {
@@ -5469,8 +5566,8 @@
     {
      "kind": "Basic",
      "id": "basic:glacia",
-     "name": "Rime Touch",
-     "delivery": "Long range"
+     "name": "Crown Dive",
+     "delivery": "Run-up"
     },
     {
      "kind": "Charged",
@@ -5507,7 +5604,7 @@
     {
      "level": 7,
      "id": "glacia-2",
-     "name": "Crystal Waltz",
+     "name": "Astral Waltz",
      "start": true
     },
     {
@@ -5722,11 +5819,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 8
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 1
@@ -5753,11 +5845,6 @@
    "source": "Native",
    "playable": true,
    "learnedBy": [
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 12
-    },
     {
      "id": "flarepaw",
      "name": "Flarepaw",
@@ -5806,6 +5893,11 @@
      "level": 6
     },
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 5
+    },
+    {
      "id": "droplet",
      "name": "Droplet",
      "level": 5
@@ -5818,11 +5910,6 @@
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 5
-    },
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
      "level": 5
     },
     {
@@ -5990,6 +6077,11 @@
      "level": 6
     },
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 8
+    },
+    {
      "id": "droplet",
      "name": "Droplet",
      "level": 8
@@ -6003,11 +6095,6 @@
      "id": "fernix",
      "name": "Fernix",
      "level": 8
-    },
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 11
     },
     {
      "id": "flarepaw",
@@ -6092,11 +6179,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 14
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 9
@@ -6128,11 +6210,6 @@
    "source": "Native",
    "playable": true,
    "learnedBy": [
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 19
-    },
     {
      "id": "flarepaw",
      "name": "Flarepaw",
@@ -6176,6 +6253,11 @@
      "level": 11
     },
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 17
+    },
+    {
      "id": "droplet",
      "name": "Droplet",
      "level": 16
@@ -6191,11 +6273,6 @@
      "level": 14
     },
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 17
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 11
@@ -6208,7 +6285,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 14
+     "level": 11
     },
     {
      "id": "glacia",
@@ -6253,7 +6330,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 11
+     "level": 9
     },
     {
      "id": "pufflet",
@@ -6323,11 +6400,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 21
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 14
@@ -6392,9 +6464,9 @@
      "level": 17
     },
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 24
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 23
     },
     {
      "id": "flarepaw",
@@ -6409,7 +6481,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 20
+     "level": 17
     },
     {
      "id": "glacia",
@@ -6439,7 +6511,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 18
+     "level": 16
     },
     {
      "id": "pufflet",
@@ -6499,11 +6571,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 26
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 18
@@ -6531,6 +6598,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 29
+    },
+    {
      "id": "droplet",
      "name": "Droplet",
      "level": 34
@@ -6544,11 +6616,6 @@
      "id": "fernix",
      "name": "Fernix",
      "level": 25
-    },
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 29
     },
     {
      "id": "flarepaw",
@@ -6598,11 +6665,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 31
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 23
@@ -6645,9 +6707,9 @@
      "level": 22
     },
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 33
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 34
     },
     {
      "id": "flarepaw",
@@ -6662,7 +6724,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 25
+     "level": 24
     },
     {
      "id": "glacia",
@@ -6692,7 +6754,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 24
+     "level": 23
     },
     {
      "id": "pufflet",
@@ -6853,11 +6915,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 36
-    },
-    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 32
@@ -6900,9 +6957,9 @@
      "level": 32
     },
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 38
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 40
     },
     {
      "id": "flarepaw",
@@ -6917,7 +6974,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 34
+     "level": 32
     },
     {
      "id": "glacia",
@@ -6947,7 +7004,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 34
+     "level": 32
     },
     {
      "id": "pufflet",
@@ -7076,7 +7133,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 40
+     "level": 39
     },
     {
      "id": "glacia",
@@ -7121,7 +7178,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 40
+     "level": 38
     },
     {
      "id": "pufflet",
@@ -7190,11 +7247,6 @@
    "source": "Codex catalog",
    "playable": false,
    "learnedBy": [
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
-     "level": 40
-    },
     {
      "id": "flarepaw",
      "name": "Flarepaw",
@@ -8481,6 +8533,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 14
+    },
+    {
      "id": "duskhare",
      "name": "Duskhare",
      "level": 16
@@ -8619,6 +8676,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 20
+    },
+    {
      "id": "shadynt",
      "name": "Shadynt",
      "level": 16
@@ -8673,6 +8735,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 25
+    },
+    {
      "id": "duskhare",
      "name": "Duskhare",
      "level": 29
@@ -8704,6 +8771,11 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 31
+    },
     {
      "id": "shadynt",
      "name": "Shadynt",
@@ -8758,6 +8830,11 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 37
+    },
     {
      "id": "shadynt",
      "name": "Shadynt",
@@ -8991,7 +9068,7 @@
   {
    "id": "miko-3",
    "name": "Comet Kick",
-   "element": "Neutral",
+   "element": "Light",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 30,
@@ -8999,7 +9076,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "A long flying kick that crosses the arena feet first.",
+   "description": "A long flying kick that crosses the arena feet first, with light streaming off the heel.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -9874,7 +9951,7 @@
   {
    "id": "pangnor-3",
    "name": "Tail Hammer",
-   "element": "Steel",
+   "element": "Thunder",
    "category": "Physical",
    "delivery": "Counter",
    "power": 30,
@@ -9882,7 +9959,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Turns its armored back and swings the plated tail like a hammer at whoever is close.",
+   "description": "Turns its armored back and swings the plated tail like a hammer. Thunder goes off where it lands.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -10648,7 +10725,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 11
+     "level": 9
     },
     {
      "id": "glacia",
@@ -10712,7 +10789,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 17
+     "level": 16
     },
     {
      "id": "glacia",
@@ -10727,7 +10804,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 16
+     "level": 14
     },
     {
      "id": "uvee",
@@ -10754,7 +10831,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 23
+     "level": 22
     },
     {
      "id": "glacia",
@@ -10769,7 +10846,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 21
+     "level": 20
     },
     {
      "id": "uvee",
@@ -10860,7 +10937,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 31
+     "level": 30
     },
     {
      "id": "glacia",
@@ -10875,7 +10952,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 30
+     "level": 29
     },
     {
      "id": "uvee",
@@ -10902,7 +10979,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 37
+     "level": 36
     },
     {
      "id": "glacia",
@@ -10917,7 +10994,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 37
+     "level": 36
     },
     {
      "id": "uvee",
@@ -11325,7 +11402,7 @@
   {
    "id": "budzap-3",
    "name": "Static Petal",
-   "element": "Flora",
+   "element": "Thunder",
    "category": "Special",
    "delivery": "Long range",
    "power": 30,
@@ -11888,6 +11965,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 11
+    },
+    {
      "id": "duskhare",
      "name": "Duskhare",
      "level": 12
@@ -12165,6 +12247,16 @@
      "id": "chipcub",
      "name": "Chipcub",
      "level": 15
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 13
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 11
     }
    ]
   },
@@ -12275,6 +12367,16 @@
      "id": "chipcub",
      "name": "Chipcub",
      "level": 39
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 41
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 41
     }
    ]
   },
@@ -13296,7 +13398,7 @@
   {
    "id": "zapolotl-3",
    "name": "Surge Orb",
-   "element": "Water",
+   "element": "Thunder",
    "category": "Special",
    "delivery": "Long range",
    "power": 30,
@@ -13892,8 +13994,8 @@
   },
   {
    "id": "foamlet-3",
-   "name": "Foam Burst",
-   "element": "Water",
+   "name": "Sea Squall",
+   "element": "Wind",
    "category": "Special",
    "delivery": "Counter",
    "power": 25,
@@ -13901,7 +14003,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Slow · 3s",
-   "description": "Spins on the spot in a burst of foam. Anyone running in is hit and Slowed.",
+   "description": "Spins on the spot until the wind picks up. Anyone running in is hit and Slowed.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -14025,7 +14127,7 @@
   {
    "id": "basic:gemora",
    "name": "Shard Claws",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -14033,7 +14135,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Two quick swipes with claws lit from inside.",
+   "description": "Two quick swipes with claws of living crystal.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -14047,7 +14149,7 @@
   {
    "id": "charged:gemora",
    "name": "Crystal Lash",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 19,
@@ -14069,7 +14171,7 @@
   {
    "id": "burst:gemora",
    "name": "Geode Nova",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 35,
@@ -14135,7 +14237,7 @@
   {
    "id": "gemora-2",
    "name": "Crystal Tail",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Counter",
    "power": 25,
@@ -14157,7 +14259,7 @@
   {
    "id": "gemora-3",
    "name": "Shard Barrage",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 29,
@@ -14199,6 +14301,60 @@
    ]
   },
   {
+   "id": "library-stone-1",
+   "name": "Twin Pebbles",
+   "element": "Stone",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two quick shots of stone, one after the other. Each carries half the power.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 20
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 18
+    }
+   ]
+  },
+  {
+   "id": "library-stone-2",
+   "name": "Gravel Wave",
+   "element": "Stone",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 26,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "A wide wave of stone that shoves the target back.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 26
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 25
+    }
+   ]
+  },
+  {
    "id": "gemora-geode-slam",
    "name": "Geode Slam",
    "element": "Stone",
@@ -14217,6 +14373,33 @@
      "id": "gemora",
      "name": "Gemora",
      "level": 28
+    }
+   ]
+  },
+  {
+   "id": "library-stone-8",
+   "name": "Fault Field",
+   "element": "Stone",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 26,
+   "aura": 30,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Slow · 2.5s",
+   "description": "Marks the ground under the target, then fills it with stone.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 34
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 34
     }
    ]
   },
@@ -14289,7 +14472,7 @@
   {
    "id": "burst:fernix",
    "name": "Emerald Cyclone",
-   "element": "Flora",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 35,
@@ -14332,7 +14515,7 @@
   },
   {
    "id": "fernix-1",
-   "name": "Razor Frond",
+   "name": "Canopy Gust",
    "element": "Wind",
    "category": "Physical",
    "delivery": "Long range",
@@ -14340,8 +14523,8 @@
    "aura": 22,
    "cooldown": 4.5,
    "hits": 1,
-   "effect": "Damage only.",
-   "description": "Swings its fern tail and lets a sharp green gust fly off the end.",
+   "effect": "Pushes back on a clean hit",
+   "description": "Beats both wings at once and sends a wall of wind across the arena. Pushes back on a clean hit.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -14385,7 +14568,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "A flying kick from one end of the arena to the other.",
+   "description": "Rides its own tailwind from one end of the arena to the other, foot first.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -14509,7 +14692,7 @@
   {
    "id": "basic:prismaris",
    "name": "Shard Flick",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 11,
@@ -14553,7 +14736,7 @@
   {
    "id": "burst:prismaris",
    "name": "Infinite Facets",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 35,
@@ -14619,7 +14802,7 @@
   {
    "id": "prismaris-2",
    "name": "Shard Orbit",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Counter",
    "power": 25,
@@ -14641,7 +14824,7 @@
   {
    "id": "prismaris-3",
    "name": "Crystal Resonance",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Ground strike",
    "power": 30,
@@ -14685,7 +14868,7 @@
   {
    "id": "prismaris-mirror-storm",
    "name": "Mirror Storm",
-   "element": "Aether",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 32,
@@ -15431,9 +15614,9 @@
    ]
   },
   {
-   "id": "basic:vivix-fire",
+   "id": "basic:vivix-dark",
    "name": "Scrap",
-   "element": "Fire",
+   "element": "Dark",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -15446,16 +15629,16 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 1
     }
    ]
   },
   {
-   "id": "charged:vivix-fire",
-   "name": "Cinder Heel",
-   "element": "Fire",
+   "id": "charged:vivix-dark",
+   "name": "Midnight Heel",
+   "element": "Dark",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 19,
@@ -15468,16 +15651,16 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 1
     }
    ]
   },
   {
-   "id": "burst:vivix-fire",
-   "name": "Heart of Embers",
-   "element": "Fire",
+   "id": "burst:vivix-dark",
+   "name": "Last Dusk",
+   "element": "Dark",
    "category": "Physical",
    "delivery": "Long range",
    "power": 35,
@@ -15490,16 +15673,16 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 1
     }
    ]
   },
   {
-   "id": "vivix-fire-0",
-   "name": "Ember Knuckle",
-   "element": "Fire",
+   "id": "vivix-dark-0",
+   "name": "Shade Knuckle",
+   "element": "Dark",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 19,
@@ -15507,21 +15690,21 @@
    "cooldown": 3.5,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "A straight and an uppercut. Both leave a mark that glows for a while.",
+   "description": "A straight and an uppercut. Both leave a red mark that takes its time to fade.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 1
     }
    ]
   },
   {
-   "id": "vivix-fire-1",
-   "name": "Cinder Toss",
-   "element": "Fire",
+   "id": "vivix-dark-1",
+   "name": "Night Toss",
+   "element": "Dark",
    "category": "Special",
    "delivery": "Long range",
    "power": 22,
@@ -15529,65 +15712,65 @@
    "cooldown": 4.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Scoops a handful of embers off its own ruff and throws it.",
+   "description": "Pulls a handful of night off its own ruff and throws it.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 3
     }
    ]
   },
   {
-   "id": "vivix-fire-2",
-   "name": "Flare Tail",
-   "element": "Fire",
+   "id": "vivix-dark-2",
+   "name": "Dusk Tail",
+   "element": "Dark",
    "category": "Physical",
    "delivery": "Counter",
    "power": 25,
    "aura": 24,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Burn · 3s",
-   "description": "Turns its back on purpose. The tail is the dangerous end. Burns.",
+   "effect": "Disrupts 10 Sync",
+   "description": "Turns its back on purpose. The tail is the dangerous end. Disrupts Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 7
     }
    ]
   },
   {
-   "id": "vivix-fire-3",
-   "name": "Furnace Howl",
-   "element": "Fire",
+   "id": "vivix-dark-3",
+   "name": "Hollow Howl",
+   "element": "Dark",
    "category": "Special",
    "delivery": "Long range",
    "power": 28,
    "aura": 30,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Burn · 3s",
-   "description": "Everything it is angry about, in one breath. Burns.",
+   "effect": "Disrupts 12 Sync",
+   "description": "Everything it is angry about, in one breath. Disrupts Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 10
     }
    ]
   },
   {
-   "id": "vivix-fire-feed-the-fire",
-   "name": "Feed the Fire",
-   "element": "Fire",
+   "id": "vivix-dark-feed-the-dark",
+   "name": "Feed the Dark",
+   "element": "Dark",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -15595,43 +15778,43 @@
    "cooldown": 13,
    "hits": 1,
    "effect": "Damage +20% for 7s",
-   "description": "Roars until the ruff catches. Hits 20% harder for 7 seconds.",
+   "description": "Roars until every shadow in the arena leans its way. Hits 20% harder for 7 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 15
     }
    ]
   },
   {
-   "id": "vivix-fire-wildfire-ring",
-   "name": "Wildfire Ring",
-   "element": "Fire",
+   "id": "vivix-dark-black-ring",
+   "name": "Black Ring",
+   "element": "Dark",
    "category": "Special",
    "delivery": "Ground strike",
    "power": 32,
    "aura": 26,
    "cooldown": 7,
    "hits": 1,
-   "effect": "Burn · 3s",
-   "description": "A ring of fire closes round the target’s feet. Burns.",
+   "effect": "Slow · 3s",
+   "description": "A ring of shadow closes round the target’s feet and holds on. Slows.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 28
     }
    ]
   },
   {
-   "id": "vivix-fire-last-ember",
-   "name": "Last Ember",
-   "element": "Fire",
+   "id": "vivix-dark-lights-out",
+   "name": "Lights Out",
+   "element": "Dark",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 43,
@@ -15639,13 +15822,13 @@
    "cooldown": 10,
    "hits": 4,
    "effect": "Damage only.",
-   "description": "It never saves the last one. Fist, tail, fist, heel, all of it burning.",
+   "description": "Fist, tail, fist, heel. By the last one nobody can see what is hitting them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "level": 45
     }
    ]
@@ -15793,7 +15976,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Heals for 40% of the damage",
-   "description": "Light grows under the target and comes home warm. Heals for 40% of the damage.",
+   "description": "Morning breaks through the floor under the target, then comes home warm. Heals for 40% of the damage.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -15872,16 +16055,16 @@
   },
   {
    "id": "basic:glacia",
-   "name": "Rime Touch",
+   "name": "Crown Dive",
    "element": "Ice",
    "category": "Special",
-   "delivery": "Long range",
+   "delivery": "Run-up",
    "power": 11,
    "aura": 0,
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "An open hand, and two small stars of ice that know where to go.",
+   "description": "Glides in and drives the crystals of her crown straight through, then the tail comes round.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -15982,8 +16165,8 @@
   },
   {
    "id": "glacia-2",
-   "name": "Crystal Waltz",
-   "element": "Ice",
+   "name": "Astral Waltz",
+   "element": "Aether",
    "category": "Special",
    "delivery": "Counter",
    "power": 24,
@@ -15991,7 +16174,7 @@
    "cooldown": 6,
    "hits": 2,
    "effect": "Slow · 3s",
-   "description": "One turn. Every ribbon has an edge. Slows whoever came close.",
+   "description": "One turn, and small stars turn with her. Slows whoever came close.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -16008,12 +16191,12 @@
    "element": "Ice",
    "category": "Special",
    "delivery": "Ground strike",
-   "power": 30,
+   "power": 26,
    "aura": 31,
-   "cooldown": 8,
+   "cooldown": 9,
    "hits": 1,
-   "effect": "Stun · 0.25s",
-   "description": "Ice closes round the target from the ground up. It holds for a moment. A moment is enough.",
+   "effect": "Freezes · 0.9s",
+   "description": "Spears of ice drive up out of the ground and freeze shut around the target. It can’t move until they break.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -16275,38 +16458,6 @@
    "learnedBy": []
   },
   {
-   "id": "library-stone-1",
-   "name": "Twin Pebbles",
-   "element": "Stone",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 22,
-   "aura": 22,
-   "cooldown": 4.5,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Two quick shots of stone, one after the other. Each carries half the power.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
-   "id": "library-stone-2",
-   "name": "Gravel Wave",
-   "element": "Stone",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 26,
-   "cooldown": 5,
-   "hits": 1,
-   "effect": "Pushes back on a clean hit",
-   "description": "A wide wave of stone that shoves the target back.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
    "id": "library-stone-3",
    "name": "Crag Claw",
    "element": "Stone",
@@ -16366,22 +16517,6 @@
    "hits": 1,
    "effect": "Slow · 2.5s",
    "description": "One deep breath in, one long breath of stone out.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": []
-  },
-  {
-   "id": "library-stone-8",
-   "name": "Fault Field",
-   "element": "Stone",
-   "category": "Special",
-   "delivery": "Ground strike",
-   "power": 26,
-   "aura": 30,
-   "cooldown": 7,
-   "hits": 1,
-   "effect": "Slow · 2.5s",
-   "description": "Marks the ground under the target, then fills it with stone.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": []
@@ -16802,16 +16937,16 @@
    ]
   },
   {
-   "id": "vivix-fire-passive",
-   "name": "Awakened Ember",
+   "id": "vivix-dark-passive",
+   "name": "Awakened Dark",
    "description": "Techniques recover 7% faster.",
    "rules": [
     "Always: technique cooldowns −7%"
    ],
    "usedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "unlock": "From the start"
     }
    ]
@@ -17166,6 +17301,21 @@
    ]
   },
   {
+   "id": "grudge",
+   "name": "Grudge",
+   "description": "Every hit it takes makes its next Dark attack 15% stronger.",
+   "rules": [
+    "When hit: Dark attacks +15% (next hit) for 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "unlock": "Wakes up at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "healing-step",
    "name": "Healing Step",
    "description": "Slipping past an attack with Aura Step restores 4% HP.",
@@ -17176,21 +17326,6 @@
     {
      "id": "bloomfawn",
      "name": "Bloomfawn",
-     "unlock": "Wakes up at Lv. 12"
-    }
-   ]
-  },
-  {
-   "id": "hot-temper",
-   "name": "Hot Temper",
-   "description": "Every hit it takes makes its next Fire attack 15% stronger.",
-   "rules": [
-    "When hit: Fire attacks +15% (next hit) for 6s"
-   ],
-   "usedBy": [
-    {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
      "unlock": "Wakes up at Lv. 12"
     }
    ]
@@ -17597,8 +17732,8 @@
    ],
    "usedBy": [
     {
-     "id": "vivix-fire",
-     "name": "Fire Vivix",
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
      "unlock": "Opens at Bond 6"
     }
    ]

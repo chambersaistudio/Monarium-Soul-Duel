@@ -19,7 +19,7 @@ export function buildDatabase() {
     const m = monari[id], abilities = abilitiesOf(monari, id);
     for (const a of abilities) { if (!owners.has(a.id)) owners.set(a.id, { id: a.id, name: a.name, description: a.description, rules: effectLines(a), usedBy: [] }); owners.get(a.id).usedBy.push({ id, name: m.name, unlock: unlockText(a) }); }
     const kit = defaultLoadout(id);
-    return { id, name: m.name, elements: m.profile.elements, taxonomy: m.profile.taxonomies, role: m.className, fights: m.archetype, stats: Object.fromEntries(["hp", "attack", "defense", "specialAttack", "specialDefense", "speed"].map(k => [k, m.stats[k]])),
+    return { id, name: m.name, elements: m.profile.elements, taxonomy: m.profile.taxonomies, role: m.className, fights: m.archetype, stats: Object.fromEntries(["hp", "attack", "defense", "specialAttack", "specialDefense", "speed", "aura"].map(k => [k, m.stats[k]])),
       abilities: abilities.map(a => ({ id: a.id, name: a.name, unlock: unlockText(a) })),
       stages: stagesOf(id).map(s => ({ id: s.id, name: s.name, stage: s.stage, level: s.level, playable: s.art })),
       always: [["Basic", "strike", "basic"], ["Charged", "heavy", "charged"], ["Soul Burst", "signature", "burst"]].map(([kind, slot, key]) => ({ kind, id: key + ":" + id, name: byId[key + ":" + id].name, delivery: MOVE_TYPES[slotType(m, slot)].label })),
@@ -36,7 +36,7 @@ export function databaseFiles(db = buildDatabase()) {
   const move = Object.fromEntries(db.moves.map(m => [m.id, m]));
   const line = m => [m.element, m.category, m.delivery, m.power || "—", m.aura || "—", m.cooldown ? m.cooldown + "s" : "—", m.effect];
   const monariPage = "# Monari" + NOTE + "\n" + db.monari.map(m => "## " + m.name + "\n\n`" + m.id + "` · " + m.elements.join(" / ") + " · " + m.role + " · " + m.fights + " · " + m.taxonomy.join(" / ") + "\n\n" +
-    table(["HP", "Attack", "Defense", "Sp. Attack", "Sp. Defense", "Speed"], [Object.values(m.stats)]) + "\n\n**Abilities:** " + m.abilities.map(a => a.name + " (" + low(a.unlock) + ")").join(", ") +
+    table(["HP", "Attack", "Defense", "Sp. Attack", "Sp. Defense", "Speed", "Aura"], [Object.values(m.stats)]) + "\n\n**Abilities:** " + m.abilities.map(a => a.name + " (" + low(a.unlock) + ")").join(", ") +
     (m.stages.length ? "\n\n**Stages:** " + [m.name, ...m.stages.map(s => s.name + " (Lv. " + s.level + (s.playable ? "" : ", art to come") + ")")].join(" → ") : "") +
     "\n\n**Always has:** " + m.always.map(a => a.kind + ": " + a.name + " (" + a.delivery + ")").join(" · ") + "\n\n" +
     table(["Lv.", "Move", "Element", "Kind", "Delivery", "Power", "Aura", "Cooldown", "Effect"], m.learnset.map(l => [l.level, l.name + (l.start ? " ★" : ""), ...line(move[l.id])]))).join("\n\n") + "\n\n★ part of the starting four.\n";

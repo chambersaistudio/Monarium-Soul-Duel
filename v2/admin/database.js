@@ -18,7 +18,7 @@ let db = enabled ? buildDatabase() : null; const moves = db ? Object.fromEntries
 const params = new URLSearchParams(location.search);
 const state = { tab: params.get('tab') || 'monari', id: params.get('monari') || db?.monari[0].id, query: params.get('q') || '' };
 const face = id => '/v2/assets/hd/' + id + '/portrait.webp';
-const STAT = { hp: 'HP', attack: 'Attack', defense: 'Defense', specialAttack: 'Sp. Attack', specialDefense: 'Sp. Defense', speed: 'Speed' };
+const STAT = { hp: 'HP', attack: 'Attack', defense: 'Defense', specialAttack: 'Sp. Attack', specialDefense: 'Sp. Defense', speed: 'Speed', aura: 'Aura' };
 const hit = (...text) => !state.query || text.join(' ').toLowerCase().includes(state.query.toLowerCase());
 
 const moveRow = (level, m, start) => '<tr style="--chip:' + ELEMENT_COLORS[m.element] + '"><td class="db-level">' + level + '</td><td><b>' + esc(m.name) + '</b>' + (start ? ' <i class="db-start">starting four</i>' : '') + '<small>' + esc(m.description) + '</small></td><td>' + elementIcon(m.element) + '<span>' + m.element + '</span></td><td>' + m.category + '</td><td>' + m.delivery + '</td><td>' + (m.power || '—') + '</td><td>' + (m.aura || '—') + '</td><td>' + (m.cooldown ? m.cooldown + 's' : '—') + '</td><td>' + esc(m.effect) + '</td></tr>';

@@ -11,7 +11,7 @@ Every Monari has three and uses one at a time.
 | Aether Flow | Techniques consume 8% less Aura, rounded up. | Always: technique Aura cost −8% | Nimbli (from the start) |
 | Ambusher | The first attack it lands in a duel hits 50% harder. | At the start of a duel: damage +50% (next hit) | Duskhare (wakes up at Lv. 12) |
 | Aura Thrift | Techniques consume 8% less Aura, rounded up. | Always: technique Aura cost −8% | Umbrelet (from the start) |
-| Awakened Ember | Techniques recover 7% faster. | Always: technique cooldowns −7% | Fire Vivix (from the start) |
+| Awakened Dark | Techniques recover 7% faster. | Always: technique cooldowns −7% | Dark Vivix (from the start) |
 | Bright Spirit | Every critical hit gives 8 Sync and 10 Soul. | On a critical hit: +8 Sync, +10 Soul | Glintcub (opens at Bond 6) |
 | Bubble Coat | A film of bubbles takes the sting out. Special hits hurt 12% less. | Always: Special damage taken −12% | Foamlet (wakes up at Lv. 12) |
 | Bulwark | A perfect guard stores the blow: the next hit is 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Pangnor (wakes up at Lv. 12) |
@@ -35,8 +35,8 @@ Every Monari has three and uses one at a time.
 | Ghost Fire | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Wispiki (from the start) |
 | Gone Already | Slipping past an attack makes it 25% faster and its next hit 25% stronger for 4 seconds. | On slipping past an attack: damage +25%, speed +25% (next hit) for 4s | Shadynt (opens at Bond 6) |
 | Gravity Well | Everything leans toward it. Each attack that lands pulls 3 Aura out of the target. | On landing an attack: target loses 3 Aura | Uvee (wakes up at Lv. 12) |
+| Grudge | Every hit it takes makes its next Dark attack 15% stronger. | When hit: Dark attacks +15% (next hit) for 6s | Dark Vivix (wakes up at Lv. 12) |
 | Healing Step | Slipping past an attack with Aura Step restores 4% HP. | On slipping past an attack: heals 4% HP | Bloomfawn (wakes up at Lv. 12) |
-| Hot Temper | Every hit it takes makes its next Fire attack 15% stronger. | When hit: Fire attacks +15% (next hit) for 6s | Fire Vivix (wakes up at Lv. 12) |
 | Hunter’s Moon | It smells weakness. Targets below 40% HP take 15% more damage. | While the target is below 40% HP: damage +15% | Duskhare (opens at Bond 6) |
 | Inner Ignition | The lower his health, the hotter he burns. Below 40% HP, Fire attacks hit 20% harder. | While below 40% HP: Fire attacks +20% | Flarepaw (wakes up at Lv. 12) |
 | Kind Soul | Hard to rattle. Sync is lost 30% more slowly, and every guarded hit gives 5 Aura back. | Always: Sync loss −30%; On guarding a hit: +5 Aura | Bloomfawn (opens at Bond 6) |
@@ -63,7 +63,7 @@ Every Monari has three and uses one at a time.
 | Rift Runner | Braced guard takes 20% less chip damage. Armor belongs to declared heavy moves. | Always: guard chip damage −20% | Chipcub (from the start) |
 | Riptide | Water gives way. Physical hits hurt 10% less, and being hit makes the next Water attack 15% stronger. | Always: Physical damage taken −10%; When hit: Water attacks +15% (next hit) for 6s | Droplet (wakes up at Lv. 12) |
 | Rooted Resolve | Guard takes 20% less chip damage. Guard still costs Aura. | Always: guard chip damage −20% | Sproutodon (from the start) |
-| Same Heartbeat | It feels what its bonder feels. While Sync is 85 or higher, everything hits 12% harder. | While at 85+ Sync: damage +12% | Fire Vivix (opens at Bond 6) |
+| Same Heartbeat | It feels what its bonder feels. While Sync is 85 or higher, everything hits 12% harder. | While at 85+ Sync: damage +12% | Dark Vivix (opens at Bond 6) |
 | Sea Breeze | Passive recovery toward starting Sync is 25% faster. | Always: Sync recovery +25% | Foamlet (from the start) |
 | Second Wind | Passive recovery toward starting Sync is 25% faster. | Always: Sync recovery +25% | Pufflet (from the start) |
 | Shatterpoint | Every critical hit makes the next hit 30% stronger. | On a critical hit: damage +30% (next hit) for 6s | Gemora (opens at Bond 6) |

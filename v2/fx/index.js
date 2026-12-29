@@ -13,7 +13,7 @@ export function drawRigImpact(ctx, hit, x, y, span) {
   const rig = RIGS[hit.id];
   return rig?.impact ? rig.impact(ctx, hit, x, y, span) : false;
 }
-export const rigImpactLife = (id, action) => RIGS[id]?.impactLife?.(action) ?? .2;
+export const rigImpactLife = (id, action) => RIGS[id]?.impactLife?.(action) ?? (action?.kind === "projectile" ? .34 : .2);
 export const rigAfterimage = actor => RIGS[actor.id]?.afterimage?.(actor.act) ?? 0;
 // Presentation-only lift of a target that the attacker is holding. Collision
 // and position stay owned by the simulation.

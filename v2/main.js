@@ -1,6 +1,7 @@
 import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
 import {practiceView,readPracticeView,matchupView} from './practice-view.js';
+import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {ARCHETYPE_LABEL} from './archetypes.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
@@ -68,7 +69,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.2";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.3";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -245,6 +246,7 @@ function modal(name, html, callback, nav = null) {
     ({
       pick: "Choose a Monari",
       "practice-settings": "Practice settings",
+      "practice-moves": "Change practice moves",
       guide: "Battle field guide",
       codex: "Monari list",
       partner: "Monari summary",
@@ -373,13 +375,32 @@ const PRACTICE_KEY='monarium:first-rift:practice-settings';
 let practiceConfig;try{practiceConfig=practiceSettings(JSON.parse(localStorage.getItem(PRACTICE_KEY)||'{}'));}catch{practiceConfig=practiceSettings();}
 let practiceMatch=null;
 const otherThan=id=>{const pool=ids.filter(other=>other!==id);return pool[Math.floor(Math.random()*pool.length)];};
+const practiceChoice=id=>({loadouts:{[id]:practiceLoadout(id,localStorage)},known:{[id]:practiceKnown(id)}});
+// Swap moves before a practice duel, or in the middle of one without a restart.
+function practiceMoves(id,slot=0,filter="All",back=closePanel,backLabel="Back to the duel",scroll=0){
+ modal("practice-moves",'<div class="sheet-head"><div><div class="kicker">'+monari[id].name+'</div><h2>Change moves</h2></div></div>'+practiceMovesView(id,slot,filter,localStorage)+'<div class="menu-stack">'+(isDefault(id,localStorage)?"":button("reset-moves","Back to starting moves","secondary"))+button("done",backLabel,"gold")+'</div>',act=>{
+  const at=overlay.querySelector(".sheet").scrollTop;
+  if(act==="done"){back();return;}
+  if(act==="reset-moves")resetPracticeMoves(id,localStorage);
+  else if(act.startsWith("slot-")){practiceMoves(id,Number(act.slice(5)),filter,back,backLabel,at);return;}
+  else if(act.startsWith("show-")){practiceMoves(id,slot,act.slice(5),back,backLabel,at);return;}
+  else if(act.startsWith("use-"))setPracticeMove(id,slot,act.slice(4),localStorage);
+  else return;
+  if(mode==="battle"&&duel?.kind==="practice"&&duel.p.id===id){duel.setMoves(practiceLoadout(id,localStorage),practiceKnown(id));warmFighter(duel.p);}
+  else warmDuel(id,practiceTechniques(id,localStorage));
+  practiceMoves(id,slot,filter,back,backLabel,at);
+ },{back,backLabel});
+ overlay.querySelector(".sheet").scrollTop=scroll;
+}
 function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
- warmDuel(player,monari[player].techniques);warmDuel(enemy,monari[enemy].techniques);
- const view=matchupView(player,enemy);
- modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
+ const mine=practiceTechniques(player,localStorage);
+ warmDuel(player,mine);warmDuel(enemy,monari[enemy].techniques);
+ const view=matchupView(player,enemy,mine);
+ modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+practiceSlots(player,localStorage)+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
   if(act==='close'){closePanel();return;}
   if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
   practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
+  if(act.startsWith('slot-')){practiceMoves(player,Number(act.slice(5)),'All',()=>practiceSetup(player,enemy,during),during?'Back':'Back to the match');return;}
   if(act==='pick'){pick('practice');return;}
   if(act==='random'){practiceSetup(player,otherThan(player),during);return;}
   if(act==='finish-practice'){closePanel();finishBattle('practice');return;}
@@ -452,13 +473,13 @@ function guide() {
       "</h3><p>" +
       m.notes +
       '</p><p><b>' + m.ability.name + '</b> · ' + m.ability.description + '</p></div></div><dl class="species-stats" aria-label="Species stats at level 7">' +
-      [["HP", "hp"], ["Attack", "attack"], ["Defense", "defense"], ["Sp. Attack", "specialAttack"], ["Sp. Defense", "specialDefense"], ["Speed", "speed"]]
+      [["HP", "hp"], ["Attack", "attack"], ["Defense", "defense"], ["Sp. Attack", "specialAttack"], ["Sp. Defense", "specialDefense"], ["Speed", "speed"], ["Aura", "aura"]]
         .map(([label, key]) => '<div><dt>' + label + '</dt><dd>' + m.stats[key] + '</dd></div>').join("") +
-      '</dl><p class="progression-help">Species baseline at level 7. Attack and Sp. Attack scale physical and special damage against the matching defense. Speed affects approach movement, startup, cooldowns and recovery.</p><div class="move-list">' +
+      '</dl><p class="progression-help">Species baseline at level 7. Attack and Sp. Attack scale physical and special damage against the matching defense. Speed affects approach movement, startup, cooldowns and recovery. Aura is how much it can hold: a deeper reserve pays for more moves and refills faster.</p><div class="move-list">' +
       [["Basic", m.moves[0]], ...m.techniques.map(t => { const p = moveProfile(id, t.clip, t); return [t.element + " · " + t.cost + " Aura · " + p.weight + " / " + p.range + (p.armor ? " · Timed armor" : ""), t.name]; }), ["Soul Burst", m.moves[3]]]
         .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
         .join("") +
-      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves strength and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>Open Start → Your Monari → Summary → Techniques to manage your partner’s four slots. Learned battle techniques can be equipped; later Codex records remain documented until available.</small></details><details class="learnset"><summary>Battle rules &amp; elements</summary><p>Basic attacks cost no Aura. Fast fighters can chain four; sturdy fighters three, then basics recover briefly. Pause for 0.9 seconds to reset the chain. Each attack must finish before another starts. Techniques have individual cooldowns and can follow a finished move immediately, with enough Aura. Hold Basic for a charged strike. Hits require contact; attacks can miss a moving target.</p><p>Guard costs 8 Aura plus 14 per second, lasts up to 2 seconds plus its release, and can break. A guard timed in the first 0.16 seconds takes less chip damage. Aura Step costs no Aura and has its own cooldown: evade during its middle, not its startup or landing. Both sides follow the same rules.</p><p>Close attacks approach using Speed. Mid-range Vine Lash stays planted and can miss distant targets. Long projectiles have limited travel. Light hits can interrupt wind-up; simultaneous contacts trade. A gold glow marks a move’s active armor window: light hits still deal damage but cannot stop it. Heavy hits can break armor. Startup and recovery remain vulnerable.</p><p>Fire beats Flora. Flora beats Water. Water beats Fire. Super-effective moves deal 1.75× damage; resisted moves deal 0.75×. Dual-type defenses average the two matchups. Each move uses its listed element.</p></details><div class="page-nav">' +
+      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves strength and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><p class="progression-help"><b>What stops what:</b> any clean hit stops a tapped basic. Charged attacks and moves only stop for a charged attack, a heavy move or a timed counter. Nothing stops a Soul Burst: guard it or step away.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>Open Start → Your Monari → Summary → Techniques to manage your partner’s four slots. Learned battle techniques can be equipped; later Codex records remain documented until available.</small></details><details class="learnset"><summary>Battle rules &amp; elements</summary><p>Basic attacks cost no Aura. Fast fighters can chain four; sturdy fighters three, then basics recover briefly. Pause for 0.9 seconds to reset the chain. Each attack must finish before another starts. Techniques have individual cooldowns and can follow a finished move immediately, with enough Aura. Hold Basic for a charged strike. Hits require contact; attacks can miss a moving target.</p><p>Guard costs 8 Aura plus 14 per second, lasts up to 2 seconds plus its release, and can break. A guard timed in the first 0.16 seconds takes less chip damage. Aura Step costs no Aura and has its own cooldown: evade during its middle, not its startup or landing. Both sides follow the same rules.</p><p>Close attacks approach using Speed. Mid-range Vine Lash stays planted and can miss distant targets. Long projectiles have limited travel. Light hits can interrupt wind-up; simultaneous contacts trade. A gold glow marks a move’s active armor window: light hits still deal damage but cannot stop it. Heavy hits can break armor. Startup and recovery remain vulnerable.</p><p>Fire beats Flora. Flora beats Water. Water beats Fire. Super-effective moves deal 1.75× damage; resisted moves deal 0.75×. Dual-type defenses average the two matchups. Each move uses its listed element.</p></details><div class="page-nav">' +
       round("prev", "Previous Monari", "left") +
       "<span>" +
       (guideIndex + 1) +
@@ -766,7 +787,7 @@ function startBattle(id, enemy, kind, record=null) {
     { hint, finish: finishBattle, burst: burstMovie },
     kind === "practice" ? [] : save.team,
     {partners:kind==="practice"?{}:save.partners,
-      ...(kind==="practice"?{practice:practiceConfig}:{}),
+      ...(kind==="practice"?{practice:practiceConfig,...practiceChoice(id)}:{}),
       ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts,known:save.known,abilities:save.abilities,anchors:save.anchors}:{}),
       ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[]}:{})},
   );
@@ -824,9 +845,9 @@ function renderBattleHUD() {
   const m = monari[duel.p.id];
   screen.dataset.rosterRevision=String(duel.rosterRevision||0);
   screen.innerHTML =
-    '<div class="battle-head">' +
+    '<div class="battle-head' + (duel.kind === "practice" ? " training" : "") + '">' +
     statusBar(duel.p, "YOUR PARTNER", "you") +
-    round("pause", "Pause duel", "pause") +
+    '<div class="head-buttons">' + round("pause", "Pause duel", "pause") + (duel.kind === "practice" ? '<button class="moves-pill" data-do="practice-moves">' + icon("swords") + "Moves</button>" : "") + "</div>" +
     statusBar(
       duel.e,
       duel.trainerName ? duel.trainerName.toUpperCase()+" · "+(duel.defeatedEnemies.length+1)+"/"+duel.enemyTeamSize : duel.enemyBonder === "erix"
@@ -905,8 +926,8 @@ function updateBattleHUD() {
     if(conditions.length)rhythm.textContent+=" · "+conditions.join(" · ");
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
-  document.getElementById("aura").style.width = d.aura + "%";
-  document.getElementById("aura-number").textContent = Math.floor(d.aura) + " / 100";
+  document.getElementById("aura").style.width = d.aura / d.p.auraMax * 100 + "%";
+  document.getElementById("aura-number").textContent = Math.floor(d.aura) + " / " + d.p.auraMax;
   document.getElementById("sync").style.width = d.sync + "%";
   document.getElementById("sync-number").textContent =
     d.sync >= 100 ? "READY" : Math.floor(d.sync) + " / 100";
@@ -986,7 +1007,7 @@ function pause() {
     '<div class="sheet-head"><div><div class="kicker">Monarium · Soul Duel</div><h2>Paused</h2></div>' +
       '</div><div class="menu-stack">' +
       button("resume", "Resume", "gold", "play") +
-      (duel?.kind==="practice"?button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
+      (duel?.kind==="practice"?button("practice-moves","Change moves","secondary","swords")+button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
       (inField && save.active
         ? button("team", "Your partners", "secondary", "paw")
         : "") +
@@ -1000,6 +1021,7 @@ function pause() {
       button("title", "Title screen", "secondary", "back") +
       "</div>",
     (act) => {
+      if(act==="practice-moves"){practiceMoves(duel.p.id);return;}
       if(act==="practice-settings"){practiceSetup(practiceMatch.player,practiceMatch.enemy,true);return;}
       if(act==="finish-practice"){closePanel();finishBattle("practice");return;}
       if (act === "sound") {
@@ -1067,6 +1089,7 @@ function doAction(act) {
   else if (act === "guide") guide();
   else if (act === "codex") codex();
   else if (act === "pause") pause();
+  else if (act === "practice-moves" && duel?.kind === "practice" && !duel.over) practiceMoves(duel.p.id);
   else if (act === "team") team();
   else if (act === "journal") fieldJournal();
   else if (act === "follow") field.goto(field.target());

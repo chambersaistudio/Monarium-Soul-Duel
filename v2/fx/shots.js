@@ -5,12 +5,19 @@
 // Drawn at the collision-owned position; 1 unit is the blast's own radius and
 // +x is the way it flies.
 import { fromLines } from "../new-lines.js";
+import { ELEMENTS, zigzag as bolts } from "./elements.js";
 import { TAU, mix, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 // A native move wears its species' flavour of the element; a learned move uses
 // the element's common look.
-const STYLE = { sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava", ...fromLines(line => line.look.style) };
+const STYLE = { flarepaw: "lava", sproutodon: "leaf", droplet: "water",  voltkit: "thunder", pangnor: "thunder", pufflet: "wind", uvee: "aether", nimbli: "aether", glintcub: "light", sparail: "steel", zapolotl: "storm", budzap: "petal", bloomfawn: "flower", duskhare: "shadow", lavyke: "lava", ...fromLines(line => line.look.style) };
+// The element each Monari's own palette and shot style belong to.
+export const HOME = {uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water',...fromLines(line=>line.look.home)};
+// Living crystal: their Stone and home moves are cut gems, never rocks.
+export const GEM = new Set(Object.keys(fromLines(line => line)).filter(id => fromLines(line => line.look.style)[id] === "crystal"));
 const ELEMENT = { fire: "lava", water: "water", flora: "leaf", wind: "wind", thunder: "thunder", stone: "stone", steel: "steel", light: "light", dark: "shadow", aether: "aether", ice: "ice", neutral: "aura" };
+// Which big effects (elements.js) a style draws with, for the motions it has there.
+const FAMILY = { lava: "fire", water: "water", thunder: "thunder", ice: "ice", wind: "wind", light: "light", shadow: "dark", aether: "aether", leaf: "flora", flower: "flora", petal: "flora", storm: "water", aura: "neutral", stone: "stone", steel: "steel" };
 export const hasShotArt = id => Object.hasOwn(STYLE, id);
 
 function star(c, points, outer, inner, color, turn = 0) {
@@ -64,7 +71,14 @@ const DRAW = {
     for (const [k, color] of [[1.18, p.dark], [1, p.mid], [.58, p.white]]) { c.beginPath(); for (const [x, y] of [[1.55, 0], [.15, -.62], [.28, -.20], [-1.25, -.42], [-.10, .16], [-.25, .60]]) c.lineTo(x * k, y * k); c.closePath(); c.fillStyle = color; c.fill(); }
   },
   wind(c, p, m, time) {
-    if (m === "wave") { for (let i = 2; i >= 0; i--) { c.save(); c.globalAlpha *= 1 - i * .25; crest(c, .55 - i * .72, 1.75 - i * .28, .62, i % 2 ? p.light : p.mid); crest(c, .66 - i * .72, 1.3 - i * .22, .26, p.white); c.restore(); } return; }
+    if (m === "wave") {
+      // A gale front: a tall curved wall, curls rolling off both ends, and long torn streaks behind it.
+      softDisc(c, -.3, 0, 2.7, p.light, .40);
+      for (let i = 0; i < 9; i++) { const y = -1.9 + i * .475, u = (time * 2.6 + rand(i, 5)) % 1; c.save(); c.globalAlpha *= .85 * (1 - u); diamond(c, -.6 - u * 2.6, y, 0, 1.05, .055, i % 2 ? p.white : p.mid); c.restore(); }
+      for (let i = 2; i >= 0; i--) { c.save(); c.globalAlpha *= 1 - i * .25; crest(c, .60 - i * .78, 2.35 - i * .34, .80, i % 2 ? p.light : p.mid); crest(c, .74 - i * .78, 1.8 - i * .30, .34, p.white); c.restore(); }
+      for (const s of [-1, 1]) for (let i = 0; i < 2; i++) ringStroke(c, -.35 - i * .85, s * (1.75 - i * .45), .46 - i * .10, .46 - i * .10, i ? p.light : p.white, .15, s * time * 13 + i, s * time * 13 + i + 4.3);
+      return;
+    }
     const small = m === "twins";
     softDisc(c, 0, 0, 1.6, p.light, .5);
     for (let i = 0; i < (small ? 5 : 4); i++) {
@@ -84,6 +98,21 @@ const DRAW = {
     }
     trail(c, p, time, 4, i => star(c, 4, .52 - i * .07, .13, i % 2 ? p.light : p.mid, time * 2 + i));
     star(c, 4, 1.45, .36, p.mid, Math.sin(time * 5) * .10); star(c, 4, .95, .26, p.white, Math.sin(time * 5) * .10);
+  },
+  // Cut crystal: long two-tone facets that catch a different colour as they turn.
+  crystal(c, p, m, time) {
+    const TOP = ["#f4f9ff", "#ffe0f7", "#d8f3ff"], LOW = ["#8fb0ff", "#b78cff", "#74d6ff"];
+    const gem = (x, y, l, w, turn, i) => {
+      const n = (i + Math.floor(time * 9)) % 3; c.save(); c.translate(x, y); c.rotate(turn); c.lineJoin = "round";
+      c.beginPath(); c.moveTo(l, 0); c.lineTo(l * .30, -w); c.lineTo(-l, 0); c.lineTo(l * .30, w); c.closePath(); c.strokeStyle = p.deep; c.lineWidth = .26 * w + .06; c.stroke();
+      for (const [side, color] of [[-1, TOP[n]], [1, LOW[n]]]) { c.beginPath(); c.moveTo(l, 0); c.lineTo(l * .30, w * side); c.lineTo(-l, 0); c.closePath(); c.fillStyle = color; c.fill(); }
+      c.beginPath(); c.moveTo(l, 0); c.lineTo(l * .22, w * .34); c.lineTo(-l, 0); c.lineTo(l * .22, -w * .40); c.closePath(); c.fillStyle = "#ffffffb8"; c.fill(); c.restore();
+    };
+    softDisc(c, .1, 0, 1.9, p.mid, .45);
+    if (m === "wave") { for (let i = 0; i < 7; i++) gem(-Math.abs(i - 3) * .24, (i - 3) * .52, .95, .22, (i - 3) * .10, i); return; }
+    if (m === "twins") { gem(-1.35, Math.sin(time * 12) * .30, .40, .13, 0, 1); gem(.15, 0, 1.15, .42, Math.sin(time * 9) * .08, 0); return; }
+    for (let i = 0; i < 4; i++) gem(-1.1 - i * .55, Math.sin(time * 11 + i * 1.9) * .46, .42 - i * .06, .14, Math.sin(time * 8 + i) * .3, i + 1);
+    gem(-.35, -.46, .75, .20, .07, 2); gem(-.35, .46, .75, .20, -.07, 1); gem(.35, 0, 1.45, .46, 0, 0);
   },
   light(c, p, m, time) {
     softDisc(c, 0, 0, 2.2, p.light, .65);
@@ -205,13 +234,27 @@ function bullet(c, p, time) {
   c.beginPath(); c.ellipse(.30, .10, .78, .70, 0, -1.1, 1.1); c.strokeStyle = p.light; c.lineWidth = .11; c.stroke();
 }
 // A move without its own motion (a Soul Burst) flies as the grandest shape.
+const elementOf = action => String(action.element || "neutral").toLowerCase();
+const common = (id, action, element) => action.technique?.shared || (HOME[id] && element !== HOME[id] && !(element === "stone" && GEM.has(id)) && !(element === "fire" && STYLE[id] === "wisp"));
+const styleOf = (id, action) => { const element = elementOf(action); return common(id, action, element) ? ELEMENT[element] || "aura" : STYLE[id]; };
+const motionOf = (id, action) => action.technique?.motion || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
+// Whether a shot is drawn by elements.js.
+export const bigShot = (id, action) => action.motion !== "slash" && Boolean(ELEMENTS[FAMILY[styleOf(id, action)]]?.[motionOf(id, action)]);
 export function drawShot(c, id, action, p, time, tools, flown = 9) {
   if (action.motion === "slash") { if (action.move === "signature") c.scale(1.25, 1.25); slash(c, p, time); return true; }
   if (action.technique && (action.technique.variantOf || action.technique.id) === "aqua-splash") { bullet(c, p, time); return true; }
-  const shared = action.technique?.shared, style = shared ? ELEMENT[String(action.element || "neutral").toLowerCase()] || "aura" : STYLE[id];
-  const draw = DRAW[style]; if (!draw) return false;
-  const motion = action.technique?.motion || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
+  // A move of the second element looks like that element: Fernix throws leaves
+  // with Flora and real gusts with Wind.
+  const element = elementOf(action), shared = common(id, action, element), style = styleOf(id, action);
+  const draw = DRAW[style], big = ELEMENTS[FAMILY[style]]; if (!draw) return false;
+  const motion = motionOf(id, action);
   if (action.move === "signature") c.scale(1.45, 1.45);
+  if (big?.[motion]) {
+    const far = action.move === "signature" ? flown / 1.45 : flown; big[motion](c, p, time, far, tools);
+    // Storm water carries a live current.
+    if (style === "storm") { const beat = Math.floor(time * 24); for (let i = 0; i < 5; i++) { const x = .9 - rand(i, beat) * 3, y = (rand(i, beat + 2) - .5) * 2.4; bolts(c, x, y, x - .9, y + (rand(i, beat + 4) - .5) * 1.6, beat + i, .13, i % 2 ? "#fff" : "#ffe552", .3, 5); } }
+    return true;
+  }
   // A breath without its own stream is a run of that element's blasts.
   if (motion === "breath" && style !== "lava") {
     const length = Math.min(3.6, flown + .2);

@@ -1,10 +1,10 @@
 import { drawQuake } from "./fx/quake.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
-import {fromLines} from './new-lines.js';
 import { drawRigFX, drawRigImpact } from "./fx/index.js";
 import { drawStrikes } from "./fx/strikes.js";
-import { drawShot, hasShotArt } from "./fx/shots.js";
+import { drawShot, bigShot, hasShotArt, HOME, GEM } from "./fx/shots.js";
+import { ACCENT } from "./fx/elements.js";
 import { choreographed } from "./choreo.js";
 // Effects use one creature-height as a drawing unit. All animation is sampled
 // from normalized action time, so pausing, mirroring, and hitstop stay in sync.
@@ -45,7 +45,7 @@ const ink = {
     white: "#f1ffb7",
   },
 };
-const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],aether:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
+const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],crimson:['#14060b','#7d0f1c','#f0303a','#ff9a8c'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],aether:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
 for(const [id,m]of Object.entries(surveyMonari)){const [deep,dark,mid,light]=surveyPalette[m.fx];ink[id]={deep,dark,mid,light,white:'#ffffff'};}
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a));
@@ -808,8 +808,9 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
   ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius);
   // A trail grows out of the muzzle; it never reaches back through the body.
   if (shot.action.technique?.motion !== "breath" && shot.actor.id !== "lavyke" && Number.isFinite(shot.distance) && shot.radius > 0 && shot.distance < shot.radius * 6) {
-    const back = shot.distance / shot.radius + .7, facing = Math.sign(shot.vx) || 1;
-    ctx.beginPath(); ctx.rect(facing > 0 ? -back : -9, -9, back + 9, 18); ctx.clip();
+    // The big effects swell out of the hand; the older ones are cut at it.
+    if (bigShot(shot.actor.id, shot.action)) { const grow = .42 + .58 * Math.sin(Math.PI / 2 * clamp(shot.distance / (shot.radius * 4.5))); ctx.scale(grow, grow); }
+    else { const back = shot.distance / shot.radius + .7, facing = Math.sign(shot.vx) || 1; ctx.beginPath(); ctx.rect(facing > 0 ? -back : -9, -9, back + 9, 18); ctx.clip(); }
   }
   const own = shot.actor.id === "sproutodon" ? shot.action.technique?.motion === "wave" : shot.actor.id === "droplet" ? techniqueIdentity(shot.action.technique) === "aqua-splash" : hasShotArt(shot.actor.id);
   if(shot.action.technique?.shared||own||shot.action.motion==="slash"){ctx.scale(Math.sign(shot.vx)||1,1);drawShot(ctx,shot.actor.id,shot.action,p,time,{leaf,bubble,flame},Number.isFinite(shot.distance)?shot.distance/(shot.radius||1):9);}
@@ -901,17 +902,18 @@ export function drawLiveActionFX(ctx, args) {
     const radius = .115 * span / size;
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
-    if (a.technique?.mastery) drawQuake(ctx, a.element, radius, t, hit, time, elementInk(a.element), a.technique.look);
+    const forest = actor.id === 'sproutodon' && !a.technique?.shared && !a.technique?.mastery;
+    if (!forest) drawQuake(ctx, a.element, radius, t, hit, time, GEM.has(actor.id) || HOME[actor.id] === a.element ? p : elementInk(a.element), a.technique?.look || (a.technique?.shared && a.element === "fire" ? "tornado" : "") || (GEM.has(actor.id) && ["stone", "aether"].includes(a.element) ? "crystal" : ""));
     else if (actor.id === 'sproutodon') {
       const grow = burst(phase(t, hit - .20, hit));
       const fade = 1 - phase(t, Math.max(hit + .1, .78), 1);
       ctx.globalAlpha *= fade;
-      const forest = a.move === 'signature';
+      const burstMove = a.move === 'signature';
       const roots = key === 'root-pulse';
-      const count = forest ? 5 : roots ? 4 : 3;
+      const count = burstMove ? 5 : roots ? 4 : 3;
       for (let i=0;i<count;i++) {
         const q = count === 1 ? 0 : i/(count-1)*2-1;
-        const h = (forest ? .85 : roots ? .40 : .69) * (1 - Math.abs(q)*.18) * grow;
+        const h = (burstMove ? .85 : roots ? .40 : .69) * (1 - Math.abs(q)*.18) * grow;
         const base = q * radius * .64;
         vine(ctx, base, -.015, h, -q * .09, time*3+i*1.4, p, roots ? .075 : .055);
         if (roots && grow > .3) shard(ctx, base, -.07, -1.57+q*.25, .15*grow, .07, p.light);
@@ -920,22 +922,9 @@ export function drawLiveActionFX(ctx, args) {
         const wave=phase(t, hit-.05, hit+.27);
         if (wave>0&&wave<1) {ctx.globalAlpha *= 1-wave;ring(ctx,0,-.04,radius*burst(wave),radius*.22*burst(wave),p.light,.04);}
       }
-      for(let i=0;i<(forest?12:6);i++){
+      for(let i=0;i<(burstMove?12:6);i++){
         const u=phase(t,hit-.1+i*.008,hit+.32+i*.008);
-        if(u>0&&u<1)leaf(ctx, Math.sin(i*2.4)*radius*.8, -.1-u*(forest?.9:.45), .10*(1-u),time*4+i,p);
-      }
-    } else if(!a.technique?.shared&&actor.id!=='pangnor') {
-      // Rock slabs heave up for a digger; a foam geyser for the wool-bearer.
-      const grow=burst(phase(t,hit-.05,hit+.07)),fade=1-phase(t,hit+.16,hit+.36);ctx.globalAlpha*=fade;
-      if(a.element==='stone')for(let n=0;n<7;n++){const u=(n-3)/3,h=(.62-Math.abs(u)*.30)*grow,x=u*radius*.95;for(const [k,color]of [[1,p.deep],[.82,p.dark],[.60,p.mid]]){ctx.beginPath();ctx.moveTo(x-.085*k,0);ctx.lineTo(x-.05*k+u*.05,-h*k*.72);ctx.lineTo(x+u*.14,-h*k);ctx.lineTo(x+.075*k+u*.05,-h*k*.60);ctx.lineTo(x+.09*k,0);ctx.closePath();ctx.fillStyle=color;ctx.fill();}}
-      else for(let n=0;n<22;n++){const lane=(n%5-2)/2,u=((n*.37+time*1.9)%1);bubble(ctx,lane*radius*(.5+.5*u),-.04-u*(.80-Math.abs(lane)*.25)*grow,(.085-.05*u)*grow,p);}
-    } else if(a.technique?.shared||actor.id!=='pangnor'){const q=elementInk(a.element),growth=Math.sin(Math.PI*phase(t,hit-.2,hit+.3));ctx.globalAlpha*=growth;for(let n=0;n<5;n++){const u=(n-2)/2;ring(ctx,u*radius*.7,-.30,.09,.27*growth,q.light,.018,time*3+n,time*3+n+4);shard(ctx,u*radius*.7,-.08-growth*(.30-Math.abs(u)*.12),-1.57,.22,.07,q.mid);shard(ctx,u*radius*.7,-.08-growth*(.30-Math.abs(u)*.12),-1.57,.13,.03,q.white);}} else if(actor.id==='pangnor') {
-      const u=phase(t,hit-.2,hit+.2), fade=Math.sin(Math.PI*u);
-      ctx.globalAlpha*=fade;
-      for(let branch=0;branch<5;branch++){
-        const q=(branch-2)/2;ctx.beginPath();ctx.moveTo(q*radius,-.02);
-        for(let n=1;n<6;n++)ctx.lineTo(q*radius+(n%2?.04:-.04),-.02-n*.085*fade);
-        ctx.strokeStyle=branch%2?p.mid:p.white;ctx.lineWidth=branch%2?.035:.016;ctx.stroke();
+        if(u>0&&u<1)leaf(ctx, Math.sin(i*2.4)*radius*.8, -.1-u*(burstMove?.9:.45), .10*(1-u),time*4+i,p);
       }
     }
     ctx.restore(); return;
@@ -1058,6 +1047,7 @@ export function drawLiveBackFX(ctx, args) {
   }
 }
 
+const time0=hit=>hit.x*7+1-hit.life;
 // Only collision-earned impacts get a flash; no effect can invent a hit.
 export function drawLiveImpact(ctx, hit, x, y, span) {
   const p=ink[hit.id]&&inkFor(hit.id,hit.element);if(!p)return;
@@ -1065,12 +1055,12 @@ export function drawLiveImpact(ctx, hit, x, y, span) {
   const u=clamp(1-hit.life/(hit.duration||.2)),r=span*(.02+.07*burst(u));
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-u;
   const plain=hit.element==='neutral'||hit.element==='ice';
-  if(hit.id==='droplet'&&!plain){
+  const accent=ACCENT[GEM.has(hit.id)&&hit.element==='stone'?'ice':hit.element==='wind'?'':hit.element];
+  if(hit.kind!=='melee'&&accent){ctx.globalAlpha=1;accent(ctx,0,0,span*.085,time0(hit),u,{white:'#fff'},p,{leaf});}
+  else if(hit.id==='droplet'&&!plain){
     for(let i=0;i<8;i++){const angle=i*TAU/8; bubble(ctx,Math.cos(angle)*r,Math.sin(angle)*r,r*(i%2?.17:.25),p);}
   }else if(hit.id==='sproutodon'&&!plain){
     for(let i=0;i<7;i++){const angle=i*2.4;leaf(ctx,Math.cos(angle)*r,Math.sin(angle)*r,r*.65,angle+u*2,p);}
-  }else if(hit.id==='flarepaw'&&!plain){
-    for(let i=0;i<7;i++){const angle=i*TAU/7;flame(ctx,Math.cos(angle)*r*.6,Math.sin(angle)*r*.6,r*.7,angle,p,u*2);}
   }else{
     ring(ctx,0,0,r,r,p.light,Math.max(1,span*.003));
     for(let i=0;i<5;i++)shard(ctx,Math.cos(i*2.4)*r,Math.sin(i*2.4)*r,i*2.4,r*.6,r*.17,p.white);
@@ -1109,7 +1099,6 @@ const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b
 // A fighter's own palette is for its own element. Any other element, and every
 // Neutral body blow, wears that element's colours, so a Thunder move from a
 // steel bird is yellow and a plain bite never looks like fire.
-const HOME={uvee:'aether',umbrelette:'dark',miko:'neutral',voltkit:'thunder',pangnor:'steel',pufflet:'wind',flarepaw:'fire',droplet:'water',sproutodon:'flora',sparail:'steel',budzap:'flora',bloomfawn:'flora',duskhare:'dark',chipcub:'stone',glintcub:'light',lavyke:'fire',nimbli:'aether',zapolotl:'water',lambeau:'water',...fromLines(line=>line.look.home)};
 const elementInks=new Map();
-export function inkFor(id,element){const key=String(element||HOME[id]||'neutral').toLowerCase();if(!HOME[id]||key===HOME[id])return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
+export function inkFor(id,element){const key=String(element||HOME[id]||'neutral').toLowerCase();if(!HOME[id]||key===HOME[id]||(key==='stone'&&GEM.has(id)))return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
 function elementInk(element){const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}

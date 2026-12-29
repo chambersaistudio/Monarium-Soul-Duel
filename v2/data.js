@@ -1,4 +1,5 @@
 import {refineRoster} from './move-library.js';
+import { reserveOf } from './aura.js';
 import {surveyIds,surveyMonari} from './survey-species.js';
 import {newLineIds} from './new-lines.js';
 import { uvee } from "./uvee-data.js";
@@ -82,6 +83,7 @@ export const monari = Object.fromEntries(
 );
 Object.assign(monari, expansionMonari, {uvee}, surveyMonari);
 refineRoster(monari);
+for (const [id, m] of Object.entries(monari)) m.stats.aura = reserveOf(id);
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
   ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],

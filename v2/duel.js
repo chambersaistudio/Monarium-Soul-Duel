@@ -20,9 +20,11 @@ import { drawBackdrop } from "./world-art.js";
 import { poseFrame } from "./release-sync.js";
 import { MUZZLE, REACH } from "./fx/shots.js";
 import { actionPose, restPose, choreographed, trackFor } from "./choreo.js";
+import { reserveOf, auraRegen, startingAura } from "./aura.js";
+import { drawPrison } from "./fx/quake.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { MOVE_TYPES, moveType, slotType } from "./move-type.js";
-import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
+import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 // Long enough to see the fall and the winner celebrate.
@@ -32,7 +34,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function fighter(id, hp, x, record, extra = {}) {
   hp = levelHealth(hp, record.level);
   const actor={ stats:{...monari[id].stats}, ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
-    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, id, hp, max: hp, x, homeX: x, aura: 85, burst: 38,
+    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, id, hp, max: hp, x, homeX: x, auraMax: reserveOf(id), aura: startingAura(reserveOf(id)), burst: 38,
     formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
   initializeConditions(actor);
@@ -95,6 +97,10 @@ export class Duel {
     const special = action.basic?.category === "Special" || technique?.category === "Special" || (!technique && (action.move === "cast" || (action.move === "signature" && m.burstCategory !== "Physical")));
     return { element: action.element ?? attackElement(m, action), category: special ? "Special" : "Physical", contact: action.kind === "melee",
       heavy: !technique && ["heavy", "signature"].includes(action.move), delivery: technique ? moveType(m, technique) : slotType(m, action.move === "cast" ? "signature" : action.move) };
+  }
+  // New moves in the middle of a practice duel: ready at once, no restart.
+  setMoves(loadout, known) {
+    this.p.techniques = equippedTechniques(this.p.id, loadout, this.p.level, known); this.p.cooldowns = [0, 0, 0, 0]; this.rosterRevision++;
   }
   // Ascension (stages.js): step up a stage, or back down, whenever it is ready.
   ascend(actor = this.p) {
@@ -242,8 +248,9 @@ export class Duel {
       return false;
     }
     const counter = planted(action) && !action.throwing && runningIn(target.act);
-    const interruptible = canInterrupt(target, action) || counter;
-    const armored = armorActive(target.act);
+    const firm = holdsFirm(target, action, counter);
+    const interruptible = !firm && (canInterrupt(target, action) || counter);
+    const armored = firm || armorActive(target.act);
     const mine = actor === this.p;
     let blocked = target.act?.move === "guard";
     const perfect = blocked && target.act.t <= COMBAT.perfectGuard;
@@ -283,7 +290,7 @@ export class Duel {
         if (!action.guardRewarded) {
           action.guardRewarded = true; target.contribution++; shiftSync(target, perfect ? 7 : 3);
           target.burst = clamp(target.burst + (perfect ? 12 : 5), 0, 100);
-          if (perfect) target.aura = clamp(target.aura + 4, 0, 100);
+          if (perfect) target.aura = clamp(target.aura + 4, 0, target.auraMax);
           this.react(target, perfect ? "perfectGuard" : "guard", actor, action);
           if (perfect) this.react(target, "guard", actor, action);
         }
@@ -298,6 +305,8 @@ export class Duel {
     action.landed = true;
     // A clean (unguarded) contact is what lets a grab keep hold of its target.
     if (!blocked && !guardBreak) action.clean = true;
+    // A training dummy shows what the hit would have done, and loses nothing.
+    const shown=value;
     if(target.practice?.infiniteHP)value=0;
     if (value >= target.hp && target.hp > 0 && this.react(target, "faint", actor, action).survive) value = target.hp - 1;
     target.hp = Math.max(0, target.hp - value);
@@ -311,13 +320,13 @@ export class Duel {
       if (critical && !action.criticalTold) { action.criticalTold = true; this.react(actor, "critical", target, action); }
       if (counter && !action.counterTold) { action.counterTold = true; this.react(actor, "counter", target, action); }
     }
-    if(!blocked&&value>0){for(const text of (this.practice?.noConditions?[]:applyMoveEffect(actor,target,action)))this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
+    if(!blocked&&shown>0){for(const text of (this.practice?.noConditions?[]:applyMoveEffect(actor,target,action,firm)))this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
       if(target.conditions?.stun?.left>0){this.interrupt(target,target.conditions.stun.left);}
       if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;const from=clamp(combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.04,.96);this.interrupt(target,.22);target.returning={from,t:0};}
     } target.hurt = blocked ? 0 : .25; target.flash = .12;
     const pos = combatPose(target);
-    const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : "ARMORED") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : counter ? "COUNTER!" : critical ? "CRITICAL" : "";
-    this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + value, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
+    const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : armorActive(target.act) ? "ARMORED" : "HELD FIRM") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : counter ? "COUNTER!" : critical ? "CRITICAL" : "";
+    this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + shown, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
     const impactLife = rigImpactLife(actor.id, action);
     this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, element: action.element,
@@ -384,7 +393,7 @@ export class Duel {
       a.pinned = Math.max(0, (a.pinned || 0) - dt);
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
-      if (!a.act || a.act.move !== "guard") a.aura = Math.min(100, a.aura + dt * 4 * stageRegen(a) * steadyBonus(a, "regen", this.skyType));
+      if (!a.act || a.act.move !== "guard") a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(a.auraMax) * stageRegen(a) * steadyBonus(a, "regen", this.skyType));
       const mending = a.hp > 0 && (a === this.p || a === this.e) ? steadyBonus(a, "mend", this.skyType) : 0;
       if (mending) { a.mend += a.max * mending * dt; const n = Math.floor(a.mend); a.mend -= n; a.hp = Math.min(a.max, a.hp + n); }
       const above = stepsAbove(a);
@@ -401,6 +410,7 @@ export class Duel {
       const act = a.act;
       const speed = a.stats.speed;
       if (act.kind === "melee" && act.phase === "startup" && act.t / act.duration >= .18) act.phase = "approach";
+      const pace = act.move === "signature" ? "signature" : act.technique ? "technique" : act.move === "heavy" ? "heavy" : "";
       if (act.kind === "melee" && act.phase === "approach") {
         const opponent = a === this.p ? this.e : this.p;
         const target = before.get(opponent), desiredGap = act.profile.reach + bodyOf(opponent) - .008;
@@ -408,11 +418,19 @@ export class Duel {
         const remaining = Math.max(0, act.profile.travel - act.travelled);
         const travel = Math.min(Math.max(0, gap - desiredGap), remaining, approachSpeed(speed) * (act.profile.approachSpeed??1) * movementScale(a, this.skyType) * dt / runSlow(this.room || 0, gap));
         act.positionX += act.dir * travel; act.travelled += travel; act.approachTime += dt;
-        if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1 + (this.room || 0) * 4) act.phase = "attack";
+        if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1 + (this.room || 0) * 4) {
+          act.phase = "attack";
+          // It is there, so it strikes: no pause on the doorstep.
+          if (pace) act.t = Math.max(act.t, act.contact * act.duration - COMBAT.arrival[pace]);
+        }
       } else {
         // Speed gives bounded startup advantage. Contact/recovery cels retain
         // their authored cadence; move startup still matters independently.
-        act.t += dt * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1);
+        // Planted moves keep their own timing: the wait is the point of them. A
+        // charged strike has already done its waiting.
+        const rush = pace && !(act.technique && planted(act)) && act.kind !== "support" && act.kind !== "defense" ? COMBAT.windup[pace === "technique" && act.kind === "area" ? "area" : pace] : 1;
+        const first = act.kind === "projectile" ? act.shots[0] : act.contact;
+        act.t += dt * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1) * (act.t / act.duration < first ? rush : 1);
       }
       if (act.move === "guard") {
         act.heldTime = (act.heldTime ?? 0) + dt;
@@ -427,6 +445,8 @@ export class Duel {
       for (const [actor, x] of [[this.p, middle - .075], [this.e, middle + .075]]) {
         if (actor.act?.kind === "melee" && actor.act.phase === "approach") {
           actor.act.positionX = x; actor.act.phase = "attack";
+          const a = actor.act, lead = a.move === "signature" ? COMBAT.arrival.signature : a.technique ? COMBAT.arrival.technique : a.move === "heavy" ? COMBAT.arrival.heavy : 0;
+          if (lead) a.t = Math.max(a.t, a.contact * a.duration - lead);
         }
       }
     }
@@ -438,7 +458,7 @@ export class Duel {
         const say=(text,n)=>this.pop.push({x:combatPose(a).x,text,life:.9-n*.1,color:'#b9f5be'});
         a.hp+=heal;if(heal>0){a.contribution++;say('+'+heal+' HP',0);}else if(share&&!help.boost&&!help.weather&&!help.cleanse)say('HP FULL',2);
         if(help.cleanse&&cleanse(a))say('CLEANSED',1);
-        if(help.aura)a.aura=Math.min(100,a.aura+help.aura);
+        if(help.aura)a.aura=Math.min(a.auraMax,a.aura+help.aura);
         if(help.sync)shiftSync(a,help.sync);
         if(help.boost){addBoost(a,{...help.boost},help.name);say(help.name.toUpperCase(),1);}
         if(help.weather)this.setSky(help.weather);
@@ -581,7 +601,7 @@ export class Duel {
       if (enemy.hp <= 0 && since > .3) return restPose(actor.id, { clock: this.clock, won: since - .3, side });
     }
     if (actor.act) return actionPose(actor.id, actor.act, actor.basicCount);
-    return restPose(actor.id, { clock: this.clock, side, hurt: actor.hurt, reeling: actor.returning ? actor.returning.t : -1,
+    return restPose(actor.id, { clock: this.clock, side, hurt: actor.conditions?.stun?.prison ? .2 : actor.hurt, reeling: actor.returning ? actor.returning.t : -1,
       charging: actor === this.p && this.charging ? this.charge : -1 });
   }
   drawPose(ctx, image, pose, { actor, x, y, dir, tilt, size, ground }) {
@@ -762,6 +782,11 @@ export class Duel {
     // Detailed motifs decorate actual reach, aimed regions and live projectiles.
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
       if (actor.act && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
+    }
+    for (const actor of [this.p, this.e]) {
+      const held = actor.conditions?.stun; if (!held?.prison || actor.hp <= 0) continue;
+      const tall = size * battleVisualScale(skinOf(actor));
+      ctx.save(); ctx.translate(screenX(combatPose(actor).x) + inward(actor), horizon); ctx.scale(tall, tall); drawPrison(ctx, held.prison, held.left, held.full, this.clock); ctx.restore();
     }
     for (const shot of this.projectiles) {
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;

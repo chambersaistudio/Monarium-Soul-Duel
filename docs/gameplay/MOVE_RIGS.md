@@ -70,3 +70,6 @@ A projectile leaves at its shot time (30% into most casts), but several cast cli
 Launch cels were read from the art: Umbrelet 5, Miko 6, Droplet 4, Sproutodon 4, Voltkit 3, Pangnor 4, Pufflet 4, plus Duskhare's Shadow Pulse (6) and the Sproutodon and Duskhare reviewed variants (3). Species whose cast pose starts on cel 2 already matched. Flarepaw keeps its own palm-hold rule. Add a species to `CAST_LAUNCH` when its cast clip is redrawn.
 
 Miko's cast cel 7 was drawn 100 px left of the shared foot anchor, so Miko jumped backward on release. The cel is re-anchored; the drawing is unchanged.
+
+## Elemental effects (3.3)
+`v2/fx/elements.js` holds one hand for every element: a bolt, a pair, a wave, a breath that runs from the mouth to the front, and the accent a fist, tail or claw leaves in the air. `v2/fx/shots.js` picks the element of the *move*, so a second element looks like itself; crystal Monari (`look.style: "crystal"`) throw cut gems for Stone and their home element. `v2/fx/quake.js` is every ground strike: fire pillar or tornado, geyser, twister, lightning, rock slabs, thorn vines, shafts of light, shadow hands, black hole, ice or crystal spears. No element shares another's drawing.

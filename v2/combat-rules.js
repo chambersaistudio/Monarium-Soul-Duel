@@ -14,6 +14,12 @@ export const COMBAT = Object.freeze({
   // Everything hits a little softer, so a duel has room for reading and timing.
   pace: .78,
   counterWindow: .30, counterDamage: 1.35,
+  // Seconds between arriving and the first hit. A tap keeps its short beat, so it
+  // can be read; anything the player committed to strikes on arrival.
+  arrival: { heavy: .07, technique: .10, signature: .07 },
+  // How much faster a committed move gets going than its drawings were timed for.
+  // Ground strikes don't hurry: the mark on the floor has to leave time to step off.
+  windup: { heavy: 1.7, technique: 1.35, area: 1, signature: 1.6 },
   stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
   guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
 });
@@ -135,8 +141,23 @@ export function armorActive(action) {
   const t = action.t / action.duration;
   return t >= action.profile.armorStart && t <= action.profile.armorEnd;
 }
+// How hard an attack has to be hit before it stops: 1 any clean hit, 2 only a
+// charged attack, a heavy move or a timed counter, 3 nothing at all.
+//   Basic 1 · Charged and the four moves 2 · Soul Burst 3
+// Healing and other support moves stay at 1, so they need a safe moment.
+export function poiseOf(action) {
+  if (!action || !["melee", "projectile", "area"].includes(action.kind)) return 1;
+  return action.move === "signature" ? 3 : action.technique || action.move === "heavy" ? 2 : 1;
+}
+// Committed: there is still a hit or a shot to come, and this blow can't stop it.
+export function holdsFirm(target, incoming, counter = false) {
+  const a = target.act, poise = poiseOf(a);
+  if (poise < 2 || (a.kind === "projectile" ? a.shotIndex >= a.shots.length : a.contactIndex >= a.contacts.length)) return false;
+  return poise > (counter ? 2 : incoming?.profile?.impact ?? 1);
+}
 export function canInterrupt(target, incoming) {
   const a = target.act;
+  if (holdsFirm(target, incoming)) return false;
   if (!a || a.kind === "defense" || a.released || a.contactIndex > 0 || target.staggerImmune > 0) return false;
   return !armorActive(a) || (incoming.profile?.impact ?? 1) >= a.profile.armor;
 }

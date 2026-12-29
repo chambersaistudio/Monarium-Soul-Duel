@@ -184,7 +184,7 @@ export function trigger(actor, event, { foe = null, action = {}, weather = "", i
     const give = rule.do;
     if (give.survive) survive = true;
     if (give.heal && actor.hp > 0) { const n = Math.min(actor.max - actor.hp, Math.round(actor.max * give.heal)); actor.hp += n; }
-    if (give.aura) actor.aura = Math.min(100, actor.aura + give.aura);
+    if (give.aura) actor.aura = Math.min(actor.auraMax ?? 100, actor.aura + give.aura);
     if (give.burst) actor.burst = Math.min(100, actor.burst + give.burst);
     if (give.sync) shiftSync(actor, give.sync);
     if (give.boost) addBoost(actor, { ...give.boost }, actor.trait.name);

@@ -66,3 +66,6 @@ Preview only, PR #44, version 3.2, awaiting creator approval. Redrawn from the c
 
 ## Dec 29, 2026 · Amir and Amari (Unsent)
 Preview only, PR #44. The creator decided how Amir and Amari are connected, and it is now in the story: one new scene in chapter 4 and a longer last scene. Saves from before continue at the right place.
+
+## Dec 29, 2026 · Version 3.3: elements, practice moves, Aura reserves (Unsent)
+Live on production at the creator's word ("you can push to main"). New effects for every element, one ground strike each instead of the shared bubbles, and Cryo Prison really freezes the target. Charged attacks and moves strike on arrival and only stop for something heavy; Soul Bursts can't be stopped. Practice duels: four move slots with every move open to swap, before or during the fight. Aura is a stat. Fire Vivix is now Dark Vivix (Dark, new moves and Soul Burst; `vivix-dark`), and the old ID is free for the real Fire Vivix. Every dual type starts with both elements. Prismaris is Aether / Stone and Gemora Stone / Aether, with crystal effects. Fernix has gusts. Open with the creator: a name for the crystal group, whether Aether gets a clearer name, Sproutodon's evolution line, and a picture of Voltigra's first stage.

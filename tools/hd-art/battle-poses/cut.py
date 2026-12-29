@@ -51,7 +51,7 @@ STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
           "veilumi", "reefflash", "rambuoy", "tidaltor", "crestwave", "aqualume", "prismaris-prime",
           # First stages that joined after the idle clips were retired: poses are all they have.
           "foamlet", "gemora", "fernix", "prismaris", "wispiki", "vexmaki", "malakuro",
-          "shadynt", "shadrift", "shadereave", "voltigra", "vivix-fire", "vivix-light", "glacia"}
+          "shadynt", "shadrift", "shadereave", "voltigra", "vivix-dark", "vivix-light", "glacia"}
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia"}
 

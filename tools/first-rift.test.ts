@@ -205,7 +205,7 @@ test("all starters finish a duel using their live moves, including a charged bas
     advance(2);
     assert.ok(d.e.hp < d.e.max);
     assert.ok(d.move("cast"));
-    assert.ok(d.aura < 85);
+    assert.ok(d.aura < d.p.auraMax);
     advance(2.3);
     for (let n = 0; n < 16 && !result; n++) {
       d.move("strike");

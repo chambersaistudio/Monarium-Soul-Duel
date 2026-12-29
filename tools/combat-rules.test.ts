@@ -240,7 +240,7 @@ test('light contact interrupts light wind-up symmetrically; same-tick contacts t
   advance(trade, 2); assert.ok(trade.p.hp < trade.p.max); assert.ok(trade.e.hp < trade.e.max);
 });
 
-test('armor is move-specific and timed: light deals damage, heavy breaks it, startup remains interruptible', () => {
+test('armor is move-specific and timed: light deals damage, heavy breaks it, and a charged attack holds firm', () => {
   const protectedDuel = duel('flarepaw', 'pangnor');
   protectedDuel.attack(protectedDuel.p, 'strike'); protectedDuel.attack(protectedDuel.e, 'heavy');
   protectedDuel.e.act.t = protectedDuel.e.act.duration * .3;
@@ -252,11 +252,23 @@ test('armor is move-specific and timed: light deals damage, heavy breaks it, sta
   breaker.e.act.t = breaker.e.act.duration * .3; breaker.damage(breaker.p, breaker.e, 'heavy');
   assert.equal(breaker.e.act, null); assert.ok(breaker.pop.some((p: any) => p.text.includes('ARMOR BREAK')));
   const startup = duel('flarepaw', 'pangnor'); startup.attack(startup.p, 'strike'); startup.attack(startup.e, 'heavy');
-  assert.equal(armorActive(startup.e.act), false); startup.damage(startup.p, startup.e, 'strike'); assert.equal(startup.e.act, null);
+  assert.equal(armorActive(startup.e.act), false); const wound = startup.e.act; startup.damage(startup.p, startup.e, 'strike'); assert.equal(startup.e.act, wound, 'a tap never stops a charged attack');
+  assert.ok(startup.e.hp < startup.e.max, 'it still hurts'); assert.ok(startup.pop.some((p: any) => p.text.includes('HELD FIRM')));
   assert.equal(moveProfile('pangnor', 'strike').armor, 0, 'bulk alone does not armor every move');
   assert.equal(moveProfile('flarepaw', 'heavy').armor, 0, 'heavy alone does not imply armor');
 });
 
+test('the four moves stop only for something heavy, a Soul Burst for nothing, and a basic for anything', () => {
+  const hit = (blow: string, target: string) => { const d = duel('flarepaw', 'miko'); d.p.burst = d.e.burst = 100; d.p.aura = d.e.aura = 100; d.startAction(d.e, target); const act = d.e.act; d.attack(d.p, blow); d.damage(d.p, d.e, blow); assert.ok(d.e.hp < d.e.max); return d.e.act === act; };
+  assert.equal(hit('strike', 'strike'), false); assert.equal(hit('strike', 'tech0'), true); assert.equal(hit('strike', 'signature'), true);
+  assert.equal(hit('heavy', 'tech0'), false); assert.equal(hit('heavy', 'heavy'), false); assert.equal(hit('heavy', 'signature'), true); assert.equal(hit('signature', 'tech0'), false);
+  // A planted counter still beats whoever runs into it.
+  const d = duel('miko', 'flarepaw'); d.startAction(d.e, 'tech0'); advance(d, .3); const run = d.e.act; assert.ok(run); d.attack(d.p, 'strike', { ...d.p.techniques[1], kind: 'melee', profile: { travel: 0 } }); d.damage(d.p, d.e, 'strike'); assert.equal(d.e.act, null, 'countered on the way in');
+});
+test('a committed run-up strikes on arrival; a tap keeps its readable beat', () => {
+  const wait = (input: string) => { const d = duel('droplet', 'miko'); d.p.burst = 100; d.p.aura = 100; d.move(input); let arrived = -1; for (let i = 0; i < 360 && d.p.act; i++) { if (arrived < 0 && d.p.act.phase === 'attack') arrived = i; if (d.p.act.contactIndex > 0) return (i - arrived) / 120; advance(d, 1 / 120); } return 9; };
+  assert.ok(wait('heavy') <= .09, 'charged ' + wait('heavy')); assert.ok(wait('tech1') <= .13, 'move ' + wait('tech1')); assert.ok(wait('strike') >= .10, 'tap ' + wait('strike'));
+});
 test('projectiles can interrupt approach; released shots survive caster interruption', () => {
   const d = duel('flarepaw', 'pangnor');
   d.move('tech1'); advance(d, .46); assert.ok(d.projectiles.length);

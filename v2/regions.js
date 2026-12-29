@@ -9,8 +9,8 @@ export const REGIONS = Object.freeze({
  forest:place('forest','Soulwood Glade',{encounters:[['sproutodon',28],['pufflet',27],['miko',20],['voltkit',15],['flarepaw',10],['fernix',9]],levels:[5,9]}),
  coast:place('coast','Prism Coast',{encounters:[['droplet',35],['pangnor',28],['voltkit',22],['pufflet',15],['foamlet',24]],levels:[7,11]}),
  meadow:place('meadow','Sunpetal Meadow',{encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14],['fernix',16],['voltigra',8],['vivix-light',2,'legend']],levels:[9,13]}),
- ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12],['vivix-fire',5]],levels:[12,17]}),
- fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['glacia',2,'legend']],levels:[14,19]}),
+ ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12]],levels:[12,17]}),
+ fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['vivix-dark',5],['glacia',2,'legend']],levels:[14,19]}),
  verge:place('verge','Quiet Between'),
 });
 export const regionId=id=>Object.hasOwn(REGIONS,id)?id:'town';
