@@ -7,4 +7,8 @@
 - `engine.js`: the player's place in the story, saved as `save.story`. Opponents keep pace with the player's active partner within a range per chapter. Losing restores the team and lets the player try again on the spot.
 - `view.js`: dialogue, choices, seals and chapter cards.
 
-Stand-in art: Marina, Cade, Zyren, Taren, Vaela, Lucian, Darcel and Moon were drawn from the Bible's descriptions (Nano Banana 3) until the creator sends their designs. Replace `v2/assets/hd/bonders/<name>/portrait.webp` (512 x 512) and `down/00.webp` (320 x 480, feet at y 456). The Pillars' own partners (Aquari, Tidelash, Seraphox, Ignirith, Cubrillion and the rest) and Luminox have no game art yet; existing Monari stand in for them.
+Character art: everyone is redrawn from the creator's own pictures (his Drive folder "Characters") with GPT Image 2.6 Sunburst, solo, as WebP. `tools/hd-art/portraits/cut.py people <masters>` makes `portrait.webp` (768 x 768) and `down/00.webp` (480 x 720, the same proportions as 320 x 480). Darcel is now called Marcel. The Pillars' own partners (Aquari, Tidelash, Seraphox, Ignirith, Cubrillion and the rest) and Luminox have no game art yet; existing Monari stand in for them.
+
+Undecided, so left open in the game: how Amir and Amari are related, the name of the boy in black (`nibbleguy`, shown as "???"), and the name of Vaela's little brother (`windbro`).
+
+A new beat in the middle of the list moves every saved place after it. Add it to `migrateStory` with a new version number, the way `dwayne` (v2) is.

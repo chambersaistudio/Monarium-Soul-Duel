@@ -150,6 +150,44 @@ export const NEW_LINES = {
     look: { style: "aether", muzzle: .30, home: "aether" }, feet: 2.2,
     stages: [["prismaris-prime", "Prismaris Prime", "An ancient guardian behind walls of mirrored crystal. It has already seen how this ends.", 4.6]],
   },
+  // The creator's own ghost-fire monkeys, partner line of Dwayne Vale. "copies" is
+  // the Playful Illusion: silhouettes that rush in with the real one (duel.js).
+  wispiki: {
+    name: "Wispiki", elements: ["Dark", "Fire"], role: "Ghost-fire trickster", taxonomy: "Wisp", color: "#ff2e84", fx: "ghost", archetype: "Balanced",
+    base: [80, 48, 36, 62, 43, 65], caps: ["Hands", "Claws", "Agile", "Caster", "Aura"],
+    notes: "WISS-pee-kee. A ghost-fire monkey who thinks everything is hilarious. The laugh comes from six directions. Only one of them is him.",
+    ability: ["Ghost Fire", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
+    abilities: [
+      ["left-behind", "Left Behind", "Slipping past an attack leaves an illusion standing there. The next attack hits it instead.", { on: [{ event: "dodge", every: 10, do: { boost: { decoys: 1, left: 6 } } }] }],
+      ["last-laugh", "Last Laugh", "Attacks hit 20% harder while the target is below a third of its HP.", { while: [{ when: { foeHpBelow: .34 }, power: 1.2 }] }],
+    ],
+    basic: { name: "Pickpocket Claws", contacts: [.42, .62], duration: 1, motion: "claws", category: "Physical", summary: "Two quick swipes, a tail or a kick. Whatever is funniest." },
+    charged: "Ambush Drop", burst: "Playful Illusion",
+    burstSpec: { contacts: [.62], motion: "claws", element: "Dark", duration: 2.2, copies: 5, profile: { range: "Mid", reach: .24, travel: .62 } },
+    techniques: [
+      native("Wisp Claw", "Dark", 19, 18, 3.5, run([.40, .60], { icon: "paw", motion: "claws", duration: 1.1, summary: "Skitters in, swipes across and rips upward, grinning the whole time." })),
+      native("Ghost Flame", "Fire", 22, 22, 4.5, shot([.50], { icon: "fire", summary: "Cups a pink flame in both hands and tosses it. It laughs on the way over." })),
+      native("Soul Snatch", "Dark", 24, 25, 6.5, hold([.42], { category: "Special", icon: "burst", motion: "claws", duration: 1.05, drain: .35, profile: { reach: .33 }, summary: "Waits for someone to come close, then grabs at the light inside them. He keeps 35% as health." })),
+      native("Wisp Parade", "Fire", 28, 30, 7.5, shot([.32, .48, .64], { icon: "fire", duration: 1.4, summary: "Spins and lets three giggling wisps go, one after another." })),
+    ],
+    tracks: {
+      ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "b4", charge: "a1", tempo: 4.2,
+      basic: ["a1 | a3 dash | b1 | a2.jab.claw b2.rise.claw | b1", "a1 | a3 dash | b1 | b2.rise.claw a5.sweep.tail | b1", "a1 | a3 leap | a4.hop | b7.slam.claw a2.jab.claw | b1"],
+      charged: "a1 a1 | a4 leap | a4.hop | b7.slam.claw | b1",
+      moves: ["a1 | a3 dash | b4.twirl | b2.rise.claw a2.lunge.claw | b6 b1", "a6 a6 | | | b3.recoil | b1", "a1 a1 | | a1 | a2.lunge.claw | b6 b1", "b4.twirl | | | b3.recoil a2.recoil b3.recoil | b6 b1"],
+      burst: "b6 b6 | a3 dash | a4.hop | b7.lunge.claw | b6 b8 b1",
+      shoot: "a6 | | | b3.recoil a2.recoil | b1", breath: "a6 a6 | | | b5.brace | b1", field: "a6 | | | b6.rise | b1", wave: "b4.twirl | | | b3.recoil | b1",
+      strike: "a1 | a3 dash | b1 | a2.jab.claw b2.rise.claw | b1", ram: "a1 | a4 leap | a4.hop | b7.slam.claw | b1",
+    },
+    mastery: [
+      ["playful-copies", "Playful Copies", "Dark", "b4.twirl | | | b6.rise | b6 b1", tune(15, 0, 20, 14, focus({ icon: "step", boost: { decoys: 2, left: 9 }, summary: "Now there are three of him. The next two attacks hit an illusion and do nothing. Soul Bursts and attacks through the ground still find the real one." }))],
+      ["creepy-chorus", "Creepy Chorus", "Dark", "b6 | | | b6.rise | b1", tune(28, 30, 26, 7, quake(.56, { icon: "burst", effect: { syncDrain: 10 }, summary: "One laugh, out of the floor, the walls and right behind the target. Shakes its Sync badly." }))],
+      ["silent-inferno", "Silent Inferno", "Fire", "a1 a1 | a3 dash | b4.twirl | a2.jab.claw b2.rise.claw a5.sweep.tail b7.fly.claw | b1", tune(45, 42, 34, 10, run([.30, .44, .58, .76], { icon: "fire", category: "Special", motion: "claws", duration: 1.6, copies: 2, summary: "No laugh this time. Four hits from three shadows, and the fire arrives after." }))],
+    ],
+    look: { style: "wisp", muzzle: .28, home: "dark" }, feet: 2.5,
+    stages: [["vexmaki", "Vexmaki", "VEKS-mah-kee. The jokes got meaner and the arms got longer. It still laughs before you do.", 3.5],
+      ["malakuro", "Malakuro", "MAH-lah-koo-roh. Keeper of the pink flame. It has not needed to raise its voice in years.", 4.9]],
+  },
 };
 export const newLineIds = Object.keys(NEW_LINES);
 export const fromLines = pick => Object.fromEntries(Object.entries(NEW_LINES).map(([id, line]) => [id, pick(line, id)]));

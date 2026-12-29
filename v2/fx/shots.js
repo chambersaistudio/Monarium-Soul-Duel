@@ -31,7 +31,25 @@ function zigzag(c, x0, y0, x1, y1, seed, width, color, sway = .28) {
 }
 function trail(c, p, time, count, draw) { for (let i = count; i >= 1; i--) { c.save(); c.globalAlpha *= 1 - i / (count + 1.5); c.translate(-i * .62, Math.sin(time * 13 + i * 1.7) * .22); draw(i); c.restore(); } }
 
+// Ghost fire is always the same hot pink, and every flame has a face.
+function wisp(c, x, y, r, time, grin = true) {
+  const sway = Math.sin(time * 15 + x) * .16;
+  c.save(); c.translate(x, y); c.lineJoin = "round";
+  for (const [k, color] of [[1.18, "#3a0a2c"], [1, "#ff2e84"], [.62, "#ff8fc0"]]) {
+    c.beginPath(); c.moveTo(r * .95 * k, 0); c.bezierCurveTo(r * .9 * k, -r * .95 * k, -r * .5 * k, -r * k, -r * 1.1 * k, -r * (.45 + sway) * k); c.quadraticCurveTo(-r * 1.7 * k, -r * (.2 - sway) * k, -r * 2.2 * k, r * sway * 2 * k);
+    c.quadraticCurveTo(-r * 1.4 * k, r * .15 * k, -r * 1.25 * k, r * .5 * k); c.bezierCurveTo(-r * .5 * k, r * k, r * .9 * k, r * .95 * k, r * .95 * k, 0); c.fillStyle = color; c.fill();
+  }
+  if (grin) { c.fillStyle = "#fff"; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(r * (.05 + s * .12), -r * .42); c.lineTo(r * (.18 + s * .34), -r * .22); c.quadraticCurveTo(r * (.12 + s * .30), r * .10, r * (.10 + s * .14), -r * .06); c.closePath(); c.fill(); }
+    c.beginPath(); c.arc(r * .16, r * .12, r * .34, .15, Math.PI - .15); c.closePath(); c.fill(); }
+  c.restore();
+}
 const DRAW = {
+  wisp(c, p, m, time) {
+    softDisc(c, 0, 0, 2, "#ff2e84", .5);
+    if (m === "wave") { crest(c, .30, 1.7, .60, "#3a0a2c"); crest(c, .42, 1.5, .44, "#ff2e84"); for (let i = 0; i < 3; i++) wisp(c, .55 - Math.abs(i - 1) * .35, (i - 1) * .95, .46, time + i); return; }
+    for (let i = 3; i >= 1; i--) { c.save(); c.globalAlpha *= .8 - i * .18; wisp(c, -i * .75, Math.sin(time * 13 + i * 1.6) * .28, .5 - i * .10, time + i, false); c.restore(); }
+    wisp(c, 0, 0, m === "twins" ? .92 : 1.12, time);
+  },
   thunder(c, p, m, time) {
     const beat = Math.floor(time * 24);
     softDisc(c, 0, 0, 2.1, p.mid, .55);

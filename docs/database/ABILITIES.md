@@ -26,12 +26,15 @@ Every Monari has three and uses one at a time.
 | Flow State | Technique cooldowns are 8% shorter. Does not speed up the visible animation. | Always: technique cooldowns −8% | Flarepaw (from the start), Voltkit (from the start) |
 | Following Wind | Every Wind attack that lands makes the next Water attack 20% stronger. | On landing an attack (Wind): Water attacks +20% (next hit) for 6s | Foamlet (opens at Bond 6) |
 | Forest Heart | Restorative techniques heal 15% more HP, capped at maximum health. | Always: healing +15% | Bloomfawn (from the start) |
+| Ghost Fire | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Wispiki (from the start) |
 | Gravity Well | Everything leans toward it. Each attack that lands pulls 3 Aura out of the target. | On landing an attack: target loses 3 Aura | Uvee (wakes up at Lv. 12) |
 | Healing Step | Slipping past an attack with Aura Step restores 4% HP. | On slipping past an attack: heals 4% HP | Bloomfawn (wakes up at Lv. 12) |
 | Hunter’s Moon | It smells weakness. Targets below 40% HP take 15% more damage. | While the target is below 40% HP: damage +15% | Duskhare (opens at Bond 6) |
 | Inner Ignition | The lower his health, the hotter he burns. Below 40% HP, Fire attacks hit 20% harder. | While below 40% HP: Fire attacks +20% | Flarepaw (wakes up at Lv. 12) |
 | Kind Soul | Hard to rattle. Sync is lost 30% more slowly, and every guarded hit gives 5 Aura back. | Always: Sync loss −30%; On guarding a hit: +5 Aura | Bloomfawn (opens at Bond 6) |
+| Last Laugh | Attacks hit 20% harder while the target is below a third of its HP. | While the target is below 34% HP: damage +20% | Wispiki (opens at Bond 6) |
 | Last Wall | Below a third of its health the plates lock. It takes 25% less damage. | While below 34% HP: damage taken −25% | Pangnor (opens at Bond 6) |
+| Left Behind | Slipping past an attack leaves an illusion standing there. The next attack hits it instead. | On slipping past an attack: an illusion takes the next attack for 6s, at most every 10s | Wispiki (wakes up at Lv. 12) |
 | Lucky Mote | A little star is always on its side. Critical hits are 5 percentage points more likely, within the 20% cap. | Always: critical chance +5 points | Nimbli (wakes up at Lv. 12) |
 | Lumen Focus | Light-aligned precision fighters gain 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Miko (from the start) |
 | Magma Core | Guard takes 15% less chip damage. | Always: guard chip damage −15% | Lavyke (from the start) |

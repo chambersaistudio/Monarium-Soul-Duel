@@ -4,8 +4,12 @@ import { CAST, PILLARS } from './cast.js';
 import { REGIONS } from '../regions.js';
 import { bonderEncounter } from '../bonders.js';
 export const SAY = 0, DOING = 1, WON = 2;
-export const createStory = () => ({ at: 0, step: SAY, got: [], flags: {}, light: '', seals: [], card: 0, heard: '', done: false });
-export function migrateStory(source) { const next = createStory(); if (!source || typeof source !== 'object') return next; const n = v => Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0; return { at: Math.min(BEATS.length, n(source.at)), step: Math.min(WON, n(source.step)), got: Array.isArray(source.got) ? source.got.map(n).slice(0, 12) : [], flags: Object.fromEntries(Object.entries(source.flags || {}).filter(([, v]) => v === true)), light: cleanName(source.light || ''), seals: Array.isArray(source.seals) ? source.seals.filter(s => Object.values(PILLARS).some(p => p.seal === s)) : [], card: n(source.card), heard: typeof source.heard === 'string' ? source.heard.slice(0, 24) : '', done: Boolean(source.done) }; }
+export const createStory = () => ({ v: 2, at: 0, step: SAY, got: [], flags: {}, light: '', seals: [], card: 0, heard: '', done: false });
+export function migrateStory(source) { const next = createStory(); if (!source || typeof source !== 'object') return next; const n = v => Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0; 
+  // Dwayne walked into chapter 6 later on (v2). A save from before that is moved
+  // along by one, unless it is standing right where he waits.
+  const met = BEATS.findIndex(b => b.id === 'dwayne'), late = !(source.v >= 2) && (n(source.at) > met || (n(source.at) === met && n(source.step) > SAY)) ? 1 : 0;
+  return { v: 2, at: Math.min(BEATS.length, n(source.at) + late), step: Math.min(WON, n(source.step)), got: Array.isArray(source.got) ? source.got.map(n).slice(0, 12) : [], flags: Object.fromEntries(Object.entries(source.flags || {}).filter(([, v]) => v === true)), light: cleanName(source.light || ''), seals: Array.isArray(source.seals) ? source.seals.filter(s => Object.values(PILLARS).some(p => p.seal === s)) : [], card: n(source.card), heard: typeof source.heard === 'string' ? source.heard.slice(0, 24) : '', done: Boolean(source.done) }; }
 export const cleanName = text => String(text).replace(/[^\p{L}\p{N} '’-]/gu, '').trim().slice(0, 12);
 export const storyOf = save => (save.story ||= createStory());
 // The beat the player is on. Things already done in an older save are passed over.
@@ -38,7 +42,7 @@ export function storyFight(save, beat = beatOf(save)) {
   return { kind: f.wild ? f.boss ? 'story' : 'wild' : f.kind || 'story', record: { ...team[0], ...common, team, trainerName: f.wild ? '' : who.name, title: f.wild ? f.name : '', sprite: f.wild ? null : who.sprite } };
 }
 // After the credits the Pillars can be found again, and fought again.
-export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254]] });
+export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254], ['dwayne', 660, 330]] });
 export function castOf(save) {
   const story = storyOf(save), beat = beatOf(save), out = [];
   if (beat && beat.map === save.map) { const busy = story.step === DOING && taskOf(beat); if (!(busy && beat.fight)) for (const [who, x, y] of beat.cast || []) if (CAST[who].sprite) out.push({ id: CAST[who].sprite, spot: 'story', x, y }); if (beat.friend) out.push({ id: story.flags.withErix ? 'erix' : 'amari', spot: 'friend', x: beat.friend[0], y: beat.friend[1] }); }

@@ -5,6 +5,8 @@ import {ARCHETYPE_LABEL} from './archetypes.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {conditionLabels} from './conditions.js';
+import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
+import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
 import {loadPublishedFrames} from "./frame-settings.js";
 import {loadPublishedAppearance} from "./art-settings.js";
@@ -15,7 +17,7 @@ import {equipTechnique} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,teachView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
 import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded } from "./progression.js";
-import {createCampaign,readCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
+import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
 import { abilitiesOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
 import { DEX, dexEntry } from "./rpg.js";
@@ -65,7 +67,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 2.9";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.1";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -126,7 +128,8 @@ const round = (id, label, glyph) =>
   icon(glyph) +
   "</button>";
 function fresh() {return createCampaign();}
-function load() {try{return readCampaign(localStorage);}catch{return null;}}
+let slot = 1; try { slot = lastSlot(localStorage); } catch {}
+function load() {try{return readSlot(localStorage, slot);}catch{return null;}}
 let save = load(),
   field = null,
   duel = null,
@@ -143,7 +146,14 @@ let save = load(),
   movie = null,
   metErix = false,
   noticeTimer;
-const commitSave=createCampaignWriter({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},save);
+const disk = { getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v), removeItem: k => localStorage.removeItem(k) };
+const writerFor = (n, first) => createCampaignWriter(slotStorage(disk, n), first);
+let commitSave = writerFor(slot, save), playedSince = 0;
+// Every slot is its own game. Changing slot first puts the current one away.
+function openSlot(n, next = readSlot(disk, n)) {
+  persist(); slot = n; save = next; commitSave = writerFor(n, null); playedSince = 0;
+  if (next) commitSave = writerFor(n, next);
+}
 const hint = (msg) => {
   notice.textContent = msg;
   notice.classList.add("show");
@@ -151,8 +161,8 @@ const hint = (msg) => {
   noticeTimer = setTimeout(() => notice.classList.remove("show"), 2100);
 };
 function persist() {
-  if(!save)return;
-  try{commitSave(save);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
+  if(!save||!commitSave)return;
+  try{if(commitSave(save)||playedSince>30){touchSlot(disk,slot,playedSince);playedSince=0;}rememberSlot(disk,slot);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
 }
 function paintStick() {
   const el = screen.querySelector("[data-joystick]");
@@ -238,6 +248,8 @@ function modal(name, html, callback, nav = null) {
       partner: "Monari summary",
       moves: "Monari techniques",
       bag: "Bag",
+      slots: "Save slots",
+      erase: "Are you sure?",
       menu: "Start menu",
       avatar: "Choose your Bonder",
       pause: "Pause menu",
@@ -279,14 +291,49 @@ function title() {
     "</header>" +
     '<main class="cover-menu"><div class="chapter"><i></i> FIELD BETA <i></i></div><h1>Monarium</h1><div class="subtitle"><i></i> SOUL DUEL <i></i></div>' +
     '<h2>The First Rift</h2><div class="cover-actions">' +
-    button("start", save ? "Continue game" : "Start game", "gold", "play") +
+    button("start", save ? "Continue" : "Start game", "gold", "play") +
+    (save ? '<p class="cover-slot">Slot ' + slot + ' · ' + escapeHTML(chapterLine(save)) + '</p>' : "") +
     '<div class="sub-actions">' +
+    (anySave(disk) ? button("load-game", "Load game", "ghost", "book") + button("new-game", "New game", "ghost", "crest") : "") +
     button("practice", "Practice duel", "ghost", "swords") +
     button("codex", "Monari list", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     button("scenes", "Watch scenes", "ghost", "play") +
     "</div></div></main>" +
     '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>' + BUILD + '</span></footer>';
+}
+// Load, start and delete games. `fresh` lists the same slots with starting over in mind.
+function slotScreen(starting = false) {
+  const slots = listSlots(disk), full = slots.every(s => s.save);
+  modal("slots", '<div class="sheet-head"><div><div class="kicker">' + (starting ? "New game" : "Your games") + '</div><h2>' + (starting ? "Where should it go?" : "Load game") + '</h2></div></div><p class="slot-tip">' + (starting ? full ? "All " + SLOTS + " slots are in use. Pick one to start over in, or go back and delete one." : "Pick an empty slot. Your other games stay as they are." : "Each slot is its own adventure. The game saves by itself while you play.") + '</p>' + slotList(slots, { current: slot }), act => {
+    const n = Number(act.split("-")[1]), chosen = slots[n - 1]; if (!chosen) return;
+    if (act.startsWith("erase-")) { confirmErase(n, () => slotScreen(starting)); return; }
+    if (!chosen.save) { openSlot(n, null); beginAssignment(); return; }
+    if (starting) { confirmErase(n, () => slotScreen(true), () => { openSlot(n, null); beginAssignment(); }); return; }
+    openSlot(n); if (save) beginField(); else beginAssignment();
+  }, { closeLabel: "Back to the title screen", close: () => { closePanel(); title(); } });
+}
+function confirmErase(n, back, then) {
+  const s = listSlots(disk)[n - 1];
+  modal("erase", '<div class="sheet-head"><h2>' + (then ? "Start over in slot " : "Delete slot ") + n + '?</h2></div><p>' + escapeHTML(chapterLine(s.save)) + ', ' + s.save.collection.length + ' partner' + (s.save.collection.length === 1 ? "" : "s") + '. This game will be gone for good.</p><div class="menu-stack">' + button("no", "Keep it", "gold") + button("yes", then ? "Erase it and start over" : "Delete it", "secondary danger") + '</div>', act => {
+    if (act !== "yes") { back(); return; }
+    if (n === slot) { save = null; commitSave = null; }
+    eraseSlot(disk, n);
+    if (then) { commitSave = writerFor(n, null); then(); return; }
+    if (n === slot) { slot = lastSlot(disk); save = load(); commitSave = writerFor(slot, save); }
+    back();
+  }, { back });
+}
+// From the field: put a copy of this game into another slot and play on here.
+function saveScreen() {
+  persist(); touchSlot(disk, slot, playedSince); playedSince = 0;
+  const slots = listSlots(disk);
+  modal("slots", '<div class="sheet-head"><div><div class="kicker">Saved</div><h2>Save game</h2></div></div><p class="slot-tip">Slot ' + slot + ' is saved, and keeps saving by itself. Tap another slot to keep a copy of this moment there.</p>' + slotList(slots, { current: slot, mode: "save" }), act => {
+    const n = Number(act.split("-")[1]); if (!n || n === slot) return;
+    const put = () => { try { copySlot(disk, slot, n, save); hint("A copy is in slot " + n); } catch { hint("There was no room to save a copy"); } saveScreen(); };
+    if (!slots[n - 1].save) { put(); return; }
+    modal("erase", '<div class="sheet-head"><h2>Replace the game in slot ' + n + '?</h2></div><p>' + escapeHTML(chapterLine(slots[n - 1].save)) + ' is in there now. It will be gone for good.</p><div class="menu-stack">' + button("no", "Keep it", "gold") + button("yes", "Replace it", "secondary danger") + '</div>', choice => choice === "yes" ? put() : saveScreen(), { back: saveScreen });
+  }, { back: startMenu, backLabel: "Back to Start menu" });
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
@@ -309,8 +356,10 @@ function story(id, speaker, text, done, cta = "Continue") {
       text +
       "</p>" +
       button("next", cta, "gold small", "chevron") +
+      (cta === "Continue" ? "" : button("later", "Not now", "secondary small")) +
       "</div>",
     (act) => {
+      if (act === "later") closePanel();
       if (act === "next") {
         closePanel();
         done?.();
@@ -685,7 +734,7 @@ function bag(){modal("bag",bagView(),()=>{},{back:startMenu,backLabel:"Back to S
 function startMenu(){
   if(mode!=="field")return;
   const lead=save.active;
-  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div></div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monari list","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("title","Title screen","secondary","back")+'</div><p class="build-tag">'+BUILD+'</p>',act=>{
+  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div></div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monari list","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("save","Save game","secondary","book")+button("title","Title screen","secondary","back")+'</div><p class="build-tag">'+BUILD+'</p>',act=>{
     if(act==="team"){team();return;}
     if(act==="codex"){codex();return;}
     if(act==="bag"){bag();return;}
@@ -693,6 +742,7 @@ function startMenu(){
     if(act==="sound"){setSound(!soundEnabled());startMenu();return;}
     if(act==="voices"){setVoices(!voicesEnabled());startMenu();return;}
     if(act==="movies"){setMovies(!moviesEnabled());startMenu();return;}
+    if(act==="save"){saveScreen();return;}
     if(act==="title"){persist();title();return;}
     closePanel();renderFieldHUD();
   },{closeLabel:"Return to field"});
@@ -988,6 +1038,7 @@ function doAction(act) {
     else if (mode === "title") title();
     return;
   }
+  if (act === "load-game" || act === "new-game") { slotScreen(act === "new-game"); return; }
   if (act === "start") {
     if (save) beginField();
     else beginAssignment();
@@ -1207,6 +1258,7 @@ function tick(t) {
   const steps = Math.max(1, Math.ceil(elapsed * 60));
   const dt = elapsed / steps;
   last = t;
+  if (mode === "field" || mode === "battle") playedSince += elapsed;
   if (movie) {
     movie.update(elapsed);
     if (movie) movie.draw(ctx, width, height);
@@ -1227,7 +1279,7 @@ function tick(t) {
         );
       const near = field.near;
       const where = screen.querySelector(".location strong");
-      const area = region(save.map).name + (Object.hasOwn(REGIONS,near)?" → "+region(near).name:near==="amari"?" · Amari":near==="erix"?" · Erix":Object.hasOwn(BONDERS,near)?" · "+BONDERS[near].name:"");
+      const area = Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)

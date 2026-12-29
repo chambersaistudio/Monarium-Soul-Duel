@@ -2,7 +2,7 @@
 
 > Written by `npm run codex:database` from the live game data. Do not edit by hand.
 
-23 Monari, 333 playable moves, 68 abilities.
+24 Monari, 343 playable moves, 71 abilities.
 
 - [Monari](MONARI.md): stats, abilities, stages and the full move list with levels
 - [Moves](MOVES.md): every move, what it does and who learns it

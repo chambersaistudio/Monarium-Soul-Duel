@@ -4447,6 +4447,268 @@
      "start": false
     }
    ]
+  },
+  {
+   "id": "wispiki",
+   "name": "Wispiki",
+   "elements": [
+    "Dark",
+    "Fire"
+   ],
+   "taxonomy": [
+    "Wisp"
+   ],
+   "role": "Ghost-fire trickster",
+   "fights": "Balanced",
+   "stats": {
+    "hp": 80,
+    "attack": 48,
+    "defense": 36,
+    "specialAttack": 62,
+    "specialDefense": 43,
+    "speed": 65
+   },
+   "abilities": [
+    {
+     "id": "wispiki-passive",
+     "name": "Ghost Fire",
+     "unlock": "From the start"
+    },
+    {
+     "id": "left-behind",
+     "name": "Left Behind",
+     "unlock": "Wakes up at Lv. 12"
+    },
+    {
+     "id": "last-laugh",
+     "name": "Last Laugh",
+     "unlock": "Opens at Bond 6"
+    }
+   ],
+   "stages": [
+    {
+     "id": "vexmaki",
+     "name": "Vexmaki",
+     "stage": 2,
+     "level": 20,
+     "playable": true
+    },
+    {
+     "id": "malakuro",
+     "name": "Malakuro",
+     "stage": 3,
+     "level": 40,
+     "playable": true
+    }
+   ],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:wispiki",
+     "name": "Pickpocket Claws",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:wispiki",
+     "name": "Ambush Drop",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:wispiki",
+     "name": "Playful Illusion",
+     "delivery": "Run-up"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "wispiki-0",
+     "name": "Wisp Claw",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "wispiki-1",
+     "name": "Ghost Flame",
+     "start": true
+    },
+    {
+     "level": 4,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 7,
+     "id": "wispiki-2",
+     "name": "Soul Snatch",
+     "start": true
+    },
+    {
+     "level": 8,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 10,
+     "id": "wispiki-3",
+     "name": "Wisp Parade",
+     "start": true
+    },
+    {
+     "level": 11,
+     "id": "gloom-pulse",
+     "name": "Gloom Pulse",
+     "start": false
+    },
+    {
+     "level": 12,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
+     "start": false
+    },
+    {
+     "level": 13,
+     "id": "library-fire-0",
+     "name": "Cinder Bolt",
+     "start": false
+    },
+    {
+     "level": 14,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
+     "level": 15,
+     "id": "wispiki-playful-copies",
+     "name": "Playful Copies",
+     "start": false
+    },
+    {
+     "level": 17,
+     "id": "library-dark-3",
+     "name": "Crossing Talons",
+     "start": false
+    },
+    {
+     "level": 18,
+     "id": "library-fire-3",
+     "name": "Scorch Claw",
+     "start": false
+    },
+    {
+     "level": 19,
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 21,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
+     "start": false
+    },
+    {
+     "level": 22,
+     "id": "library-fire-1",
+     "name": "Cinder Twins",
+     "start": false
+    },
+    {
+     "level": 23,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
+     "start": false
+    },
+    {
+     "level": 26,
+     "id": "library-fire-4",
+     "name": "Ember Palm",
+     "start": false
+    },
+    {
+     "level": 28,
+     "id": "wispiki-creepy-chorus",
+     "name": "Creepy Chorus",
+     "start": false
+    },
+    {
+     "level": 29,
+     "id": "library-neutral-4",
+     "name": "Rising Palm",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-dark-2",
+     "name": "Dread Wave",
+     "start": false
+    },
+    {
+     "level": 31,
+     "id": "library-fire-2",
+     "name": "Heat Wave",
+     "start": false
+    },
+    {
+     "level": 32,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 33,
+     "id": "library-dark-8",
+     "name": "Veil Field",
+     "start": false
+    },
+    {
+     "level": 34,
+     "id": "library-fire-8",
+     "name": "Scorched Ground",
+     "start": false
+    },
+    {
+     "level": 36,
+     "id": "library-neutral-8",
+     "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 37,
+     "id": "library-dark-9",
+     "name": "Night Ward",
+     "start": false
+    },
+    {
+     "level": 38,
+     "id": "library-fire-9",
+     "name": "Ember Ward",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "wispiki-silent-inferno",
+     "name": "Silent Inferno",
+     "start": false
+    }
+   ]
   }
  ],
  "moves": [
@@ -4535,6 +4797,11 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 1
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 6
     }
    ]
   },
@@ -4562,6 +4829,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 6
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 9
     }
    ]
   },
@@ -4691,6 +4963,11 @@
      "level": 5
     },
     {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 4
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 5
@@ -4805,6 +5082,11 @@
      "level": 8
     },
     {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 8
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 8
@@ -4835,6 +5117,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 11
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 13
     }
    ]
   },
@@ -4857,6 +5144,11 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 10
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 16
     }
    ]
   },
@@ -4986,6 +5278,11 @@
      "level": 9
     },
     {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 14
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 11
@@ -5016,6 +5313,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 20
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 22
     }
    ]
   },
@@ -5127,6 +5429,11 @@
      "level": 20
     },
     {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 23
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 17
@@ -5152,6 +5459,11 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 18
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 26
     }
    ]
   },
@@ -5199,6 +5511,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 26
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 29
     }
    ]
   },
@@ -5226,6 +5543,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 24
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 31
     }
    ]
   },
@@ -5313,6 +5635,11 @@
      "id": "voltkit",
      "name": "Voltkit",
      "level": 25
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 32
     },
     {
      "id": "zapolotl",
@@ -5441,6 +5768,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 34
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 34
     }
    ]
   },
@@ -5530,6 +5862,11 @@
      "level": 34
     },
     {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 36
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 31
@@ -5560,6 +5897,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 37
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 38
     }
    ]
   },
@@ -5684,6 +6026,11 @@
      "level": 38
     },
     {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 40
+    },
+    {
      "id": "zapolotl",
      "name": "Zapolotl",
      "level": 36
@@ -5713,6 +6060,11 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
+     "level": 41
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
      "level": 41
     }
    ]
@@ -6989,6 +7341,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 11
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 12
     }
    ]
   },
@@ -7016,6 +7373,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 14
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 17
     }
    ]
   },
@@ -7080,6 +7442,11 @@
      "id": "voltkit",
      "name": "Voltkit",
      "level": 14
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 19
     }
    ]
   },
@@ -7102,6 +7469,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 19
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 21
     }
    ]
   },
@@ -7151,6 +7523,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 25
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 25
     }
    ]
   },
@@ -7173,6 +7550,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 29
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 30
     }
    ]
   },
@@ -7217,6 +7599,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 33
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 33
     }
    ]
   },
@@ -7244,6 +7631,11 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 38
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 37
     }
    ]
   },
@@ -10261,6 +10653,11 @@
      "id": "duskhare",
      "name": "Duskhare",
      "level": 12
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 11
     }
    ]
   },
@@ -11185,6 +11582,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 17
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 18
     }
    ]
   },
@@ -13067,6 +13469,226 @@
    ]
   },
   {
+   "id": "basic:wispiki",
+   "name": "Pickpocket Claws",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two quick swipes, a tail or a kick. Whatever is funniest.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:wispiki",
+   "name": "Ambush Drop",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:wispiki",
+   "name": "Playful Illusion",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "wispiki-0",
+   "name": "Wisp Claw",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 18,
+   "cooldown": 3.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Skitters in, swipes across and rips upward, grinning the whole time.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "wispiki-1",
+   "name": "Ghost Flame",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Cups a pink flame in both hands and tosses it. It laughs on the way over.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "wispiki-2",
+   "name": "Soul Snatch",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Counter",
+   "power": 24,
+   "aura": 25,
+   "cooldown": 6.5,
+   "hits": 1,
+   "effect": "Heals for 35% of the damage",
+   "description": "Waits for someone to come close, then grabs at the light inside them. He keeps 35% as health.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "wispiki-3",
+   "name": "Wisp Parade",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 28,
+   "aura": 30,
+   "cooldown": 7.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Spins and lets three giggling wisps go, one after another.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "wispiki-playful-copies",
+   "name": "Playful Copies",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 20,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Leaves 2 illusions for 9s. Each takes one whole attack",
+   "description": "Now there are three of him. The next two attacks hit an illusion and do nothing. Soul Bursts and attacks through the ground still find the real one.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "wispiki-creepy-chorus",
+   "name": "Creepy Chorus",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 30,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Disrupts 10 Sync",
+   "description": "One laugh, out of the floor, the walls and right behind the target. Shakes its Sync badly.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 28
+    }
+   ]
+  },
+  {
+   "id": "wispiki-silent-inferno",
+   "name": "Silent Inferno",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 42,
+   "aura": 34,
+   "cooldown": 10,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "No laugh this time. Four hits from three shadows, and the fire arrives after.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 45
+    }
+   ]
+  },
+  {
    "id": "library-water-3",
    "name": "Undertow Claw",
    "element": "Water",
@@ -14014,6 +14636,21 @@
    ]
   },
   {
+   "id": "wispiki-passive",
+   "name": "Ghost Fire",
+   "description": "Adds 3 percentage points of critical chance, within the 20% cap.",
+   "rules": [
+    "Always: critical chance +3 points"
+   ],
+   "usedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "gravity-well",
    "name": "Gravity Well",
    "description": "Everything leans toward it. Each attack that lands pulls 3 Aura out of the target.",
@@ -14090,6 +14727,21 @@
    ]
   },
   {
+   "id": "last-laugh",
+   "name": "Last Laugh",
+   "description": "Attacks hit 20% harder while the target is below a third of its HP.",
+   "rules": [
+    "While the target is below 34% HP: damage +20%"
+   ],
+   "usedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "unlock": "Opens at Bond 6"
+    }
+   ]
+  },
+  {
    "id": "last-wall",
    "name": "Last Wall",
    "description": "Below a third of its health the plates lock. It takes 25% less damage.",
@@ -14101,6 +14753,21 @@
      "id": "pangnor",
      "name": "Pangnor",
      "unlock": "Opens at Bond 6"
+    }
+   ]
+  },
+  {
+   "id": "left-behind",
+   "name": "Left Behind",
+   "description": "Slipping past an attack leaves an illusion standing there. The next attack hits it instead.",
+   "rules": [
+    "On slipping past an attack: an illusion takes the next attack for 6s, at most every 10s"
+   ],
+   "usedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "unlock": "Wakes up at Lv. 12"
     }
    ]
   },

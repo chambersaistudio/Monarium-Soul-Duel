@@ -2,7 +2,7 @@
 
 > Written by `npm run codex:database` from the live game data. Do not edit by hand.
 
-378 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
+388 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
 
 ## Aether
 
@@ -62,21 +62,23 @@
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
+| Ambush Drop | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Wispiki |
+| Creepy Chorus | Special | Ground strike | 30 | 26 | 7s | Disrupts 10 Sync | One laugh, out of the floor, the walls and right behind the target. Shakes its Sync badly. | Wispiki 28 |
 | Crescent Cross | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Two crossing claw cuts; total power is split across both hits. | Duskhare 1 |
 | Crescent Cross · Variant | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Two crossing claw cuts; total power is split across both hits. | Duskhare 1 |
-| Crossing Talons | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two crossing claw cuts lined with shadow. | Duskhare 22, Umbrelet 14 |
+| Crossing Talons | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two crossing claw cuts lined with shadow. | Duskhare 22, Umbrelet 14, Wispiki 17 |
 | Dark Blade | Physical | Run-up | 32 | 30 | 6.5s | Damage only. | Runs in behind the dark blade: one flat cut, then a leaping cleave. Total power is split between both. | Umbrelet 17 |
 | Dread Breath | Special | Long range | 28 | 28 | 6s | Disrupts 10 Sync | One deep breath in, one long breath of shadow out. | — |
-| Dread Wave | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit | A wide wave of shadow that shoves the target back. | Umbrelet 29 |
-| Dusk Palm | Physical | Run-up | 24 | 23 | 4.5s | Damage only. | One rising palm strike charged with shadow. | Duskhare 29, Umbrelet 25 |
+| Dread Wave | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit | A wide wave of shadow that shoves the target back. | Umbrelet 29, Wispiki 30 |
+| Dusk Palm | Physical | Run-up | 24 | 23 | 4.5s | Damage only. | One rising palm strike charged with shadow. | Duskhare 29, Umbrelet 25, Wispiki 25 |
 | Dusk Reversal | Physical | Counter | 30 | 34 | 8s | Pushes back on a clean hit | A planted rising countercut and backhand. Intercepts nearby approaches and misses at long range. | Duskhare 10 |
 | Dusk Reversal · Variant | Physical | Counter | 30 | 34 | 8s | Pushes back on a clean hit | A planted rising countercut and backhand. Intercepts nearby approaches and misses at long range. | Duskhare 10 |
 | Eclipse Pursuit | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Duskhare |
 | Eclipse Rend | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Umbrelet |
 | Eclipse Veil | Status | Support | — | 16 | 13s | Damage +12%, Speed +25% for 8s | Pulls the dark in close. Moves 25% faster and hits 12% harder for 8 seconds. | Umbrelet 31 |
 | Falling Talons | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Duskhare |
-| Gloom Dart | Special | Long range | 18 | 15 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of shadow. | Duskhare 16, Umbrelet 11 |
-| Gloom Pulse | Special | Long range | 22 | 22 | 4s | Damage only. | A round pulse of shadow, pushed out from the chest. | Duskhare 12 |
+| Gloom Dart | Special | Long range | 18 | 15 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of shadow. | Duskhare 16, Umbrelet 11, Wispiki 12 |
+| Gloom Pulse | Special | Long range | 22 | 22 | 4s | Damage only. | A round pulse of shadow, pushed out from the chest. | Duskhare 12, Wispiki 11 |
 | Gloom Pulse | Special | Long range | 22 | 21 | 4s | Damage only. | Gloom Pulse · Gather, release and recover. | Umbrelet 3 |
 | Last Shadow | Physical | Run-up | 43 | 34 | 10s | Disrupts 10 Sync | One cut, from nowhere. Shakes the target’s Sync by 10. | Duskhare 45 |
 | Midnight Pounce | Physical | Run-up | 26 | 26 | 5s | Damage only. | Leaps the gap and drops on the target with both sets of talons. | Umbrelet 7 |
@@ -84,8 +86,11 @@
 | Moonlit Reaper | Physical | Run-up | 29 | 23 | 7s | Heals for 35% of the damage | Two reaping cuts. He keeps 35% of the damage as health. | Duskhare 28 |
 | Night Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of shadow. | — |
 | Night Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in shadow. Light hits can’t stop it. | — |
-| Night Ward | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. | Braces inside a shell of shadow. | Duskhare 36, Umbrelet 38 |
+| Night Ward | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. | Braces inside a shell of shadow. | Duskhare 36, Umbrelet 38, Wispiki 37 |
 | Nightfall Rake | Physical | Run-up | 26 | 30 | 6s | Disrupts 8 Sync | Four claw contacts alternating cross and rising cuts. No free armor. | Duskhare 7 |
+| Pickpocket Claws | Physical | Run-up | 11 | — | — | Damage only. | Two quick swipes, a tail or a kick. Whatever is funniest. | Wispiki |
+| Playful Copies | Status | Support | — | 20 | 14s | Leaves 2 illusions for 9s. Each takes one whole attack | Now there are three of him. The next two attacks hit an illusion and do nothing. Soul Bursts and attacks through the ground still find the real one. | Wispiki 15 |
+| Playful Illusion | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Wispiki |
 | Rising Crescent | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Umbrelet |
 | Savage Claw Combination | Physical | Run-up | 22 | 21 | 4s | Damage only. | Rake, backhand and a rising claw. Total power is shared across three contacts. | Umbrelet 3 |
 | Shade Claw | Physical | Run-up | 11 | — | — | Damage only. | A quick claw swipe. | Umbrelet |
@@ -94,36 +99,39 @@
 | Shadow Pulse · Variant | Special | Long range | 23 | 24 | 4.5s | Damage only. | Gather Dark Aura at the hip, then release one aimed pulse. | Duskhare 3 |
 | Shadow Step | Status | Support | — | 13 | 12s | Damage +8%, Speed +35% for 7s | Half of him is already behind you. 35% faster for 7 seconds. | Duskhare 15 |
 | Soul Siphon | Special | Long range | 26 | 20 | 6.5s | Heals for 40% of the damage | A hungry orb of shadow. He gets back 40% of the damage it does as health. | Umbrelet 24 |
+| Soul Snatch | Special | Counter | 24 | 25 | 6.5s | Heals for 35% of the damage | Waits for someone to come close, then grabs at the light inside them. He keeps 35% as health. | Wispiki 7 |
 | Thousand Talons | Physical | Run-up | 42 | 31 | 9.5s | Damage only. | Five savage claw strikes in one breath, ending from the air. | Umbrelet 46 |
-| Twin Shadows | Special | Long range | 22 | 21 | 4.5s | Damage only. | Two quick shots of shadow, one after the other. Each carries half the power. | Umbrelet 19 |
+| Twin Shadows | Special | Long range | 22 | 21 | 4.5s | Damage only. | Two quick shots of shadow, one after the other. Each carries half the power. | Umbrelet 19, Wispiki 21 |
 | Umbra Barrage | Physical | Mid-range | 26 | 24 | 5.5s | Damage only. | Stands still and sends the six Umbra Tails across the arena in pairs: left, right, then all together. Power is shared across the three strikes. | Umbrelet 1 |
 | Umbra Cocoon | Status | Guard | — | 23 | 8s | Reduces Special damage while guarding. | Blocks for 1.2 seconds behind all six Umbra Tails. Special hits do half the usual guarded damage. | Umbrelet 10 |
 | Umbra Throw | Physical | Counter | 34 | 26 | 7s | Slow · 2.5s | Grabs whoever comes close, lifts them overhead and throws them back. Time it as they run in. | Umbrelet 7 |
-| Veil Field | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync | Marks the ground under the target, then fills it with shadow. | Umbrelet 33 |
+| Veil Field | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync | Marks the ground under the target, then fills it with shadow. | Umbrelet 33, Wispiki 33 |
+| Wisp Claw | Physical | Run-up | 19 | 18 | 3.5s | Damage only. | Skitters in, swipes across and rips upward, grinning the whole time. | Wispiki 1 |
 
 ## Fire
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
 | Blazing Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of fire. | Lavyke 27 |
-| Blazing Palm Chain | Physical | Run-up | 30 | 32 | 6s | Damage only. | Spins in and lands three heavy flaming palms, the last from the air. | Flarepaw 10 |
+| Blazing Palm Chain | Physical | Run-up | 30 | 32 | 6s | Damage only. | Spins in and lands three heavy flaming palms, the last from the air. | Flarepaw 10, Wispiki 16 |
 | Caldera | Special | Ground strike | 42 | 33 | 10s | Burn · 4s | Breathes into the ground until it gives. A volcano opens under the target. Burns. | Lavyke 45 |
-| Cinder Arc (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | A curved fire projectile; distinct gather, release and recovery. | Flarepaw 41, Lavyke 41 |
-| Cinder Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of fire. | Flarepaw 9, Lavyke 11 |
+| Cinder Arc (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | A curved fire projectile; distinct gather, release and recovery. | Flarepaw 41, Lavyke 41, Wispiki 41 |
+| Cinder Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of fire. | Flarepaw 9, Lavyke 11, Wispiki 13 |
 | Cinder Dive | Physical | Run-up | 33 | 26 | 7s | Burn · 4s | Takes off, folds both wings and comes down like a meteor. Burns. | Lavyke 28 |
-| Cinder Twins | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of fire, one after the other. Each carries half the power. | Flarepaw 14, Lavyke 20 |
-| Ember Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with fire. | Flarepaw 18 |
-| Ember Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Cups fire at the hip and pushes it out with both palms. | Flarepaw 3, Lavyke 6 |
+| Cinder Twins | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of fire, one after the other. Each carries half the power. | Flarepaw 14, Lavyke 20, Wispiki 22 |
+| Ember Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with fire. | Flarepaw 18, Wispiki 26 |
+| Ember Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Cups fire at the hip and pushes it out with both palms. | Flarepaw 3, Lavyke 6, Wispiki 9 |
 | Ember Tail | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lavyke |
-| Ember Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of fire. | Flarepaw 36, Lavyke 37 |
+| Ember Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of fire. | Flarepaw 36, Lavyke 37, Wispiki 38 |
 | Fire Breath | Special | Long range | 28 | 28 | 6s | Burn · 4s | One deep breath in, one long breath of fire out. | Flarepaw 27, Lavyke 31 |
 | Flame Paw Barrage | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Flarepaw |
 | Flame Rush | Physical | Run-up | 23 | 18 | 5s | Damage only. | Drop to all fours and burst forward in a shoulder-led flame tackle. One physical Fire impact, then brace and recover. | Lavyke 1 |
 | Flame Vortex | Special | Long range | 26 | 28 | 5s | Damage only. | Takes a deep breath and roars out a spiral of flame. | Flarepaw 7, Lavyke 8 |
-| Flaming Paw Combo | Physical | Run-up | 18 | 18 | 3s | Damage only. | Three burning palm strikes in the rhythm of a gentle-fist form. | Flarepaw 1 |
+| Flaming Paw Combo | Physical | Run-up | 18 | 18 | 3s | Damage only. | Three burning palm strikes in the rhythm of a gentle-fist form. | Flarepaw 1, Wispiki 6 |
 | Flare Palm | Physical | Run-up | 11 | — | — | Damage only. | Two alternating open-palm strikes. One basic damage budget. | Flarepaw |
 | Furnace Palm | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Flarepaw |
-| Heat Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of fire that shoves the target back. | Flarepaw 23, Lavyke 24 |
+| Ghost Flame | Special | Long range | 22 | 22 | 4.5s | Damage only. | Cups a pink flame in both hands and tosses it. It laughs on the way over. | Wispiki 3 |
+| Heat Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of fire that shoves the target back. | Flarepaw 23, Lavyke 24, Wispiki 31 |
 | Ignition Kata | Status | Support | — | 16 | 12s | Damage +20% for 8s | Breathes in, turns once and lights both palms. Everything hits 20% harder for 8 seconds. | Flarepaw 15 |
 | Lava Breath | Special | Long range | 23 | 24 | 4.5s | Damage only. | Swells its chest and breathes a stream of lava fire. | Lavyke 3 |
 | Lava Wing | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Lavyke |
@@ -132,9 +140,11 @@
 | Magma Skin | Status | Support | — | 14 | 13s | Damage +8%, Damage taken −18% for 8s | Lets the lava rise to the surface. Takes 18% less damage and hits 8% harder for 8 seconds. | Lavyke 15 |
 | Molten Shard | Special | Long range | 30 | 34 | 8s | Damage only. | Spits two chunks of burning rock. | Lavyke 10 |
 | Phoenix Upper | Physical | Counter | 34 | 27 | 7s | Burn · 4s | Waits, turns inside the attack and drives a burning palm straight up. Burns. | Flarepaw 28 |
-| Scorch Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two crossing claw cuts lined with fire. | Lavyke 17 |
-| Scorched Ground | Special | Ground strike | 26 | 30 | 7s | Burn · 4s | Marks the ground under the target, then fills it with fire. | Flarepaw 32, Lavyke 34 |
+| Scorch Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two crossing claw cuts lined with fire. | Lavyke 17, Wispiki 18 |
+| Scorched Ground | Special | Ground strike | 26 | 30 | 7s | Burn · 4s | Marks the ground under the target, then fills it with fire. | Flarepaw 32, Lavyke 34, Wispiki 34 |
+| Silent Inferno | Special | Run-up | 42 | 34 | 10s | Damage only. | No laugh this time. Four hits from three shadows, and the fire arrives after. | Wispiki 45 |
 | Solar Furnace | Special | Long range | 42 | 33 | 10s | Burn · 4s | Packs a whole furnace between two palms and lets it go. Slow, huge and hard to stop. | Flarepaw 45 |
+| Wisp Parade | Special | Long range | 28 | 30 | 7.5s | Damage only. | Spins and lets three giggling wisps go, one after another. | Wispiki 10 |
 
 ## Flora
 
@@ -239,34 +249,34 @@
 |---|---|---|---|---|---|---|---|---|
 | Aura Breath | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync | One deep breath in, one long breath of pure Aura out. | Budzap 27, Flarepaw 29, Lavyke 32, Pufflet 29, Voltkit 29, Zapolotl 27 |
 | Aura Combination | Physical | Run-up | 18 | 18 | 3s | Damage only. | Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits. | Miko 1 |
-| Aura Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of pure Aura. | Bloomfawn 15, Budzap 11, Chipcub 11, Droplet 16, Duskhare 19, Fernix 14, Flarepaw 11, Foamlet 11, Gemora 14, Glintcub 13, Lambeau 19, Lavyke 12, Miko 18, Nimbli 11, Pangnor 9, Prismaris 11, Pufflet 11, Sparail 11, Sproutodon 11, Umbrelet 12, Uvee 14, Voltkit 9, Zapolotl 11 |
+| Aura Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Gathers Aura and fires one aimed shot of pure Aura. | Bloomfawn 15, Budzap 11, Chipcub 11, Droplet 16, Duskhare 19, Fernix 14, Flarepaw 11, Foamlet 11, Gemora 14, Glintcub 13, Lambeau 19, Lavyke 12, Miko 18, Nimbli 11, Pangnor 9, Prismaris 11, Pufflet 11, Sparail 11, Sproutodon 11, Umbrelet 12, Uvee 14, Voltkit 9, Wispiki 14, Zapolotl 11 |
 | Aura Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flares a wing and throws one sharp feather of pure Aura. | Foamlet 26, Lavyke 29 |
 | Aura Roundhouse | Physical | Run-up | 26 | 28 | 5s | Damage only. | Turns its back, then whips a high roundhouse kick through the target. | Miko 7 |
 | Aura Three-Piece | Physical | Run-up | 11 | — | — | Damage only. | Jab, cross and roundhouse, carrying white Neutral Aura. | Miko |
-| Aura Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of pure Aura that shoves the target back. | Bloomfawn 25, Budzap 22, Flarepaw 25, Foamlet 21, Gemora 25, Glintcub 29, Lavyke 25, Nimbli 24, Prismaris 24, Pufflet 23, Sproutodon 27, Umbrelet 32, Uvee 25, Voltkit 25, Zapolotl 22 |
+| Aura Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | A wide wave of pure Aura that shoves the target back. | Bloomfawn 25, Budzap 22, Flarepaw 25, Foamlet 21, Gemora 25, Glintcub 29, Lavyke 25, Nimbli 24, Prismaris 24, Pufflet 23, Sproutodon 27, Umbrelet 32, Uvee 25, Voltkit 25, Wispiki 32, Zapolotl 22 |
 | Beak Jab | Physical | Run-up | 11 | — | — | Damage only. | A quick beak-first dash, then talons, wing or tail. Pure bird, no Aura. | Sparail |
 | Body Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its whole body and charges, wrapped in pure Aura. Light hits can’t stop it. | Chipcub 20, Droplet 24, Lambeau 26, Lavyke 16, Pangnor 21, Sproutodon 16 |
 | Comet Kick | Physical | Run-up | 30 | 32 | 6s | Damage only. | A long flying kick that crosses the arena feet first. | Miko 10 |
 | Crescent Heel | Physical | Run-up | 33 | 26 | 7s | Target takes 15% more damage for 6s | Leaps in and drops a heel like an axe. The target takes 15% more damage for 6 seconds. | Miko 28 |
 | Cub Swipe | Physical | Run-up | 11 | — | — | Damage only. | Quick paws and a sharp little bite. | Glintcub |
 | Drake Claws | Physical | Run-up | 11 | — | — | Damage only. | Claw, claw, bite, tail. What any young dragon does. | Lavyke |
-| Focus Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of pure Aura. | Bloomfawn 37, Budzap 37, Chipcub 34, Duskhare 40, Fernix 34, Flarepaw 38, Foamlet 36, Gemora 40, Glintcub 40, Lambeau 34, Lavyke 39, Miko 35, Nimbli 40, Pangnor 32, Prismaris 40, Pufflet 38, Sparail 28, Sproutodon 38, Umbrelet 40, Uvee 40, Voltkit 38, Zapolotl 36 |
+| Focus Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Braces inside a shell of pure Aura. | Bloomfawn 37, Budzap 37, Chipcub 34, Duskhare 40, Fernix 34, Flarepaw 38, Foamlet 36, Gemora 40, Glintcub 40, Lambeau 34, Lavyke 39, Miko 35, Nimbli 40, Pangnor 32, Prismaris 40, Pufflet 38, Sparail 28, Sproutodon 38, Umbrelet 40, Uvee 40, Voltkit 38, Wispiki 40, Zapolotl 36 |
 | Horn Jab | Physical | Run-up | 11 | — | — | Damage only. | A deliberate horn-first impact. Armor remains a heavy-technique property. | Pangnor |
 | Inner Stillness | Status | Support | — | 14 | 12s | Clears conditions · +15 Sync · Damage +15% for 8s | Closes his eyes for one heartbeat. Shakes off conditions, restores 15 Sync and hits 15% harder for 8 seconds. | Miko 15 |
 | Low Sweep | Physical | Counter | 22 | 18 | 4s | Slow · 2.5s | Drops where he stands and sweeps the ground around him. Anyone running in is tripped and Slowed. | Miko 3 |
 | Lynx Claws | Physical | Run-up | 11 | — | — | Damage only. | Quick claws and a pounce. | Voltkit |
 | Monkey Fists | Physical | Run-up | 14 | — | — | Damage only. | Swipe, straight punch, dropkick. | Droplet |
-| Pressure Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync | Marks the ground under the target, then fills it with pure Aura. | Bloomfawn 31, Budzap 32, Flarepaw 34, Foamlet 31, Gemora 34, Glintcub 35, Lavyke 36, Nimbli 34, Prismaris 34, Pufflet 33, Sproutodon 32, Umbrelet 36, Uvee 34, Voltkit 34, Zapolotl 31 |
-| Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A short, heavy shove with the whole body. | Bloomfawn 5, Budzap 5, Chipcub 6, Droplet 5, Duskhare 5, Fernix 5, Flarepaw 5, Foamlet 5, Gemora 5, Glintcub 5, Lambeau 5, Lavyke 5, Miko 5, Nimbli 5, Pangnor 5, Prismaris 5, Pufflet 5, Sparail 6, Sproutodon 5, Umbrelet 5, Uvee 5, Voltkit 5, Zapolotl 5 |
-| Pulse Paw | Physical | Run-up | 18 | 18 | 3.2s | Damage only. | Three quick paw strikes that share their power. | Bloomfawn 8, Budzap 6, Droplet 8, Duskhare 9, Fernix 8, Flarepaw 8, Gemora 8, Glintcub 8, Miko 11, Pufflet 8, Umbrelet 8, Uvee 8, Voltkit 8, Zapolotl 8 |
+| Pressure Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync | Marks the ground under the target, then fills it with pure Aura. | Bloomfawn 31, Budzap 32, Flarepaw 34, Foamlet 31, Gemora 34, Glintcub 35, Lavyke 36, Nimbli 34, Prismaris 34, Pufflet 33, Sproutodon 32, Umbrelet 36, Uvee 34, Voltkit 34, Wispiki 36, Zapolotl 31 |
+| Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A short, heavy shove with the whole body. | Bloomfawn 5, Budzap 5, Chipcub 6, Droplet 5, Duskhare 5, Fernix 5, Flarepaw 5, Foamlet 5, Gemora 5, Glintcub 5, Lambeau 5, Lavyke 5, Miko 5, Nimbli 5, Pangnor 5, Prismaris 5, Pufflet 5, Sparail 6, Sproutodon 5, Umbrelet 5, Uvee 5, Voltkit 5, Wispiki 4, Zapolotl 5 |
+| Pulse Paw | Physical | Run-up | 18 | 18 | 3.2s | Damage only. | Three quick paw strikes that share their power. | Bloomfawn 8, Budzap 6, Droplet 8, Duskhare 9, Fernix 8, Flarepaw 8, Gemora 8, Glintcub 8, Miko 11, Pufflet 8, Umbrelet 8, Uvee 8, Voltkit 8, Wispiki 8, Zapolotl 8 |
 | Quickstep Combination | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two quick punches into a snapping kick. Total power is shared across three contacts. | Miko 3 |
-| Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two crossing claw cuts lined with pure Aura. | Duskhare 26, Glintcub 19, Lavyke 18, Umbrelet 18, Voltkit 14 |
+| Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two crossing claw cuts lined with pure Aura. | Duskhare 26, Glintcub 19, Lavyke 18, Umbrelet 18, Voltkit 14, Wispiki 19 |
 | Raking Pair | Physical | Run-up | 11 | — | — | Damage only. | Two crossing claw cuts; quick entry and a readable recovery. | Duskhare |
-| Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with pure Aura. | Droplet 34, Duskhare 33, Fernix 25, Flarepaw 20, Miko 27, Umbrelet 26 |
+| Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | One rising palm strike charged with pure Aura. | Droplet 34, Duskhare 33, Fernix 25, Flarepaw 20, Miko 27, Umbrelet 26, Wispiki 29 |
 | Rising Uppercut | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Miko |
 | Snap and Swipe | Physical | Run-up | 11 | — | — | Damage only. | A bite, a tail swipe or a headbutt. | Sproutodon |
 | Tusk Bump | Physical | Run-up | 11 | — | — | Damage only. | A planted low tusk/body bump with no automatic armor. | Chipcub |
-| Twin Pulses | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of pure Aura, one after the other. Each carries half the power. | Bloomfawn 20, Budzap 17, Flarepaw 16, Foamlet 16, Gemora 20, Glintcub 24, Lavyke 22, Nimbli 18, Prismaris 18, Pufflet 18, Sproutodon 21, Umbrelet 21, Uvee 20, Voltkit 20, Zapolotl 17 |
+| Twin Pulses | Special | Long range | 22 | 22 | 4.5s | Damage only. | Two quick shots of pure Aura, one after the other. Each carries half the power. | Bloomfawn 20, Budzap 17, Flarepaw 16, Foamlet 16, Gemora 20, Glintcub 24, Lavyke 22, Nimbli 18, Prismaris 18, Pufflet 18, Sproutodon 21, Umbrelet 21, Uvee 20, Voltkit 20, Wispiki 23, Zapolotl 17 |
 | Wool Bump | Physical | Run-up | 11 | — | — | Damage only. | A compact shoulder/body bump, with a slow recovery. | Lambeau |
 
 ## Steel

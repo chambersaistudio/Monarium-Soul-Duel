@@ -50,10 +50,11 @@ test('full assignment persists partner growth, rescue, rival escalation and rese
  const map=new Map(),storage={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>map.set(k,v)};writeCampaign(storage,s);s.health.droplet=17;writeCampaign(storage,s);const restored=readCampaign(storage);assert.deepEqual(restored,s);assert.deepEqual(decodeCampaign(JSON.stringify(s)),s);map.set(SAVE_KEY,'broken');assert.equal(readCampaign(storage).amariWins,1);assert.equal(readCampaign(storage).map,'coast');assert.throws(()=>decodeCampaign('{bad'));assert.throws(()=>decodeCampaign('{"version":1}'));assert.throws(()=>decodeCampaign(JSON.stringify(createCampaign())));
  for(let n=0;n<20;n++)result(s,'erix');assert.equal(encounterOptions(s,'erix').level,60);
 });
-test('only reviewed thin-outline designs receive an additional stroke, including alternate-form safety',()=>{
- for(const id of ['sproutodon','pangnor'])assert.equal(outlineWidthFor(id),3);
- for(const id of ['umbrelette','miko','uvee','uvee-astral','flarepaw','droplet','voltkit','pufflet','future-design','bonders/erix'])assert.equal(outlineWidthFor(id),0);
- const original={width:512,height:512};assert.equal(outlineCel(original),original);assert.equal(outlineCel(original,outlineWidthFor('uvee')),original);
+test('drawings with a thin or coloured outline are brought up to the shared black line, and nothing else is touched',()=>{
+ for(const id of ['sproutodon','pangnor','uvee','uvee-astral','nimbli'])assert.equal(outlineWidthFor(id),3);
+ for(const id of ['pufflet','voltkit','bloomfawn','budzap','glintcub','lavyke'])assert.equal(outlineWidthFor(id),2);
+ for(const id of ['umbrelette','miko','flarepaw','droplet','sparail','duskhare','future-design','bonders/erix'])assert.equal(outlineWidthFor(id),0);
+ const original={width:512,height:512};assert.equal(outlineCel(original),original);assert.equal(outlineCel(original,outlineWidthFor('miko')),original);
 });
 test('new habitat and Bonder assets have the runtime dimensions and transparent backgrounds',async()=>{
  for(const name of ['soulwood','prism-coast']){const m=await sharp('v2/assets/hd/world/'+name+'.webp').metadata();assert.equal(m.width,1536);assert.equal(m.height,1024);}

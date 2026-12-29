@@ -57,3 +57,15 @@ A pose may carry a motion and an effect: `a5.lunge.kick`. `s6.hop>s7.slam.blade`
 ## Grown stages
 
 A stage needs the same sheets as its young form, in the same order. Draw them from the grown design alone and describe the poses in words: with the young form's sheet as a second reference, the drawing keeps baby proportions. References are `refs/stage-*.jpg`. `cut.py` keeps one body size across a stage's sheets and also cuts the portrait.
+
+## Sharpness, outline and pictures (Dec 29)
+
+- Battle cels are 768 x 768 (`CEL` in `cut.py`), cut close to the size they were drawn at. The drawing code scales by proportion, so 512 and 768 both work.
+- Everyone wears the same black line. `missing_line` measures the line a drawing already has and `ink` adds only what is missing, so it comes out equal on screen for a small Wispiki and a big Volkarax. Map and starter clips get the same through `THIN` in `v2/art-settings.js`.
+- `KEPT` in `cut.py` lists poses that stay as the creator's original. Sproutodon's guard (`b7`) is his arms-up block. Run `faces.py` after `cut.py` for him.
+- `tools/hd-art/portraits/cut.py` makes `portrait.webp` (512, head) and `art.webp` (768, whole body, for the Monari list) from the clean drawings. Mirox, Galefang and Noxvane use their ready pose.
+- New drawings: GPT Image 2.6 Sunburst for portraits and single pictures, Nano Banana 3 for pose sheets, always saved as WebP.
+
+## Playful Illusion
+
+Wispiki, Vexmaki and Malakuro have six ghost drawings each (`v2/assets/cinema/quick/<skin>/g1-g6.webp`: grin, laugh, run, gather, leap, claw), cut with `quick.py ghosts <folder>`. The Soul Burst movie is `illusion` in `v2/cinema/quick.js`. In the fight, `copies: n` on a move or `burstSpec` makes silhouettes rush in with the real one, and a boost with `decoys: n` leaves illusions that each take one whole attack (`v2/illusions.js` draws, `duel.js` decides). Soul Bursts and ground attacks are never fooled.

@@ -14,6 +14,7 @@ const PALETTE = {
   leaf: { ink: "#051807", deep: "#0f431d", mid: "#36973c", hot: "#a2ea55", rgb: "200,255,130", flash: "#f1ffd6", spark: ["#ffffff", "#a2ea55", "#e9ff9a"] },
   dark: { ink: "#07030d", deep: "#1a0833", mid: "#5b1fae", hot: "#b06bff", rgb: "190,120,255", flash: "#e8ccff", spark: ["#e2bcff", "#a855f7", "#5b1fae"] },
   stone: { ink: "#120a05", deep: "#3e2614", mid: "#9a6334", hot: "#ffb45c", rgb: "255,190,120", flash: "#fff0dc", spark: ["#ffe0b8", "#ffb45c", "#9a6334"] },
+  ghost: { ink: "#0d0416", deep: "#2a0c3c", mid: "#8a1a68", hot: "#ff2e84", rgb: "255,60,140", flash: "#ffd6e8", spark: ["#ffd6e8", "#ff2e84", "#8a1a68"] },
   light: { ink: "#1a1003", deep: "#5c3b06", mid: "#d49a1c", hot: "#ffe07a", rgb: "255,235,150", flash: "#fffae0", spark: ["#ffffff", "#ffe07a", "#ffc23c"] },
   fire: { ink: "#1a0503", deep: "#5a0d04", mid: "#c7340a", hot: "#ff8a1f", rgb: "255,150,50", flash: "#ffe0ac", spark: ["#ffd36b", "#ff7a1a", "#ff3d0a"] },
   aether: { ink: "#07041a", deep: "#1f1255", mid: "#6a49d8", hot: "#c9a6ff", rgb: "200,165,255", flash: "#f3ebff", spark: ["#ffffff", "#c9a6ff", "#8fe6ff"] },
@@ -128,6 +129,49 @@ const FINISH = {
     if (after > 0) burstOf(c, L, w * .7, ground - U * .1, phase(after, 0, .8), U * 1.1, { from: Math.PI, to: TAU, count: 34, seed: 9, drop: U * .8 }); c.restore(); if (after > 0) flat(c, w, h, WHITE, 1 - phase(after, 0, .1));
     const level = easeIn(phase(f, .84, 1.28)); if (level > 0) for (const [col, lift] of [[WHITE, .055], [L.hot, .03], [L.mid, 0]]) { c.fillStyle = col; c.beginPath(); c.moveTo(0, h); for (let i = 0; i <= 24; i++) c.lineTo(w * i / 24, h - (h * 1.2 * level + h * lift) - Math.sin(i * .9 + t * 9) * U * .03); c.lineTo(w, h); c.fill(); }
   } },
+  // Playful Illusion: he grins, comes apart into a shadow with yellow eyes, and
+  // there are six of him. They all rush in laughing. Five burst into pink fire.
+  illusion: { sound: "wispiki", finish: 2.72, open: 2.16, draw(c, w, h, f, t, art, foe, L) {
+    const U = unitOf(w, h), wide = w > h, n = twos(t), cx = w * .5, cy = h * .47, tall = U * (wide ? .62 : .74), step = Math.floor(t * 11) % 2;
+    // Every ghost is drawn to one height, whatever its pose.
+    const ghost = (key, x, y, size, { flip = false, rot = 0, alpha = 1 } = {}) => { const img = art[key]; if (!img || alpha <= 0) return; const span = Math.min(size * img.width / img.height, size * 1.5); glow(c, x, y, size * .62, L.rgb, .34 * alpha); pin(c, img, .5, .5, x, y, span, { flip, rot, alpha }); };
+    const fire = (x, y, k, size, seed) => { if (k <= 0 || k >= 1) return; for (let i = 0; i < 16; i++) { const a = rand(i, seed) * TAU, r = size * easeOut(k) * mix(.25, .95, rand(i, seed + 1)); piece(c, L, i, x + Math.cos(a) * r, y + Math.sin(a) * r * .8 - size * .35 * k, size * mix(.40, .20, k) * mix(.6, 1.2, rand(i, seed + 2)), -Math.PI / 2 + (rand(i, seed + 3) - .5) * .8, 1 - k); } };
+    if (f < 1.52) {
+      fill(c, w, h, L.deep, L.ink, .5, .47); for (let i = 0; i < 9; i++) { const u = (rand(i, 3) + t * .12) % 1; glow(c, w * rand(i, 4), h * (1.1 - u * 1.2), U * .28, "138,26,104", .30 * pulse(u)); } embers(c, w, h, t, 6, L.spark, { count: 34, size: 1.2 });
+    }
+    // 1 · The body comes apart from the feet up; the ghost is what is left.
+    if (f < .46) {
+      const k = phase(f, .06, .34), size = tall * 1.15, line = cy + size * (.55 - 1.1 * k), breathe = 1 + .03 * Math.sin(t * 30) * k;
+      if (k > 0) { c.save(); c.beginPath(); c.rect(0, line, w, h); c.clip(); ghost("g1", cx, cy, size * breathe); c.restore(); }
+      if (k < 1) { c.save(); c.beginPath(); c.rect(0, 0, w, line); c.clip(); pin(c, art.hero, .5, .5, cx, cy, spanFor(art.hero, size, w * .96)); c.restore(); for (let i = 0; i < 18; i++) piece(c, L, i, cx + (rand(i, n) - .5) * size * 1.1, line + (rand(i, n + 1) - .5) * size * .10, size * mix(.10, .26, rand(i, 5)), -Math.PI / 2 + (rand(i, 6) - .5), k > 0 ? 1 : 0); }
+      flat(c, w, h, WHITE, .5 * (1 - phase(f, 0, .08))); return;
+    }
+    // 2 · One laugh, then six.
+    const seats = wide ? [[0, .02], [-.30, -.10], [.30, -.10], [-.36, .24], [.36, .24], [0, -.32]] : [[0, .0], [-.27, -.17], [.27, -.17], [-.27, .19], [.27, .19], [0, -.34]];
+    if (f < .94) {
+      const k = easeOutBack(phase(f, .50, .72)), size = mix(tall * 1.15, tall * (wide ? .56 : .50), phase(f, .50, .66));
+      seats.map((s, i) => [s, i]).sort((a, b) => a[0][1] - b[0][1]).forEach(([[sx, sy], i]) => { if (i && f < .50) return; const bob = Math.abs(Math.sin(t * 16 + i * 1.3)) * size * .06; ghost(Math.floor(t * 9 + i) % 3 ? "g2" : "g1", cx + sx * w * k, cy + sy * h * k - bob, size * (1 + .02 * Math.sin(t * 40 + i)), { flip: sx > 0, rot: Math.sin(t * 13 + i * 2) * .06 }); });
+      flat(c, w, h, L.hot, .55 * pulse(phase(f, .48, .60))); return;
+    }
+    // 3 · From every side at once: running, leaping, zigzagging. Five are nothing.
+    const RUSH = [[-1.0, .30, .94, "run"], [1.0, .26, 1.02, "zig"], [-.75, -.75, 1.09, "leap"], [.85, -.62, 1.16, "leap"], [1.0, .55, 1.22, "run"]], real = 1.52;
+    if (f < real) {
+      const hit = RUSH.filter(r => f >= r[2] + .22).length, last = hit ? f - RUSH[hit - 1][2] - .22 : 9, [sx, sy] = shake(t, U * .035 * (1 - phase(last, 0, .14)));
+      radial(c, w, h, cx, cy, n, { color: L.mid, alpha: .4, inner: .3, width: .03 }); c.save(); c.translate(sx, sy); foeShape(c, foe, cx, cy, U * .46, L.hot, { wide: w * .62 }); foeShape(c, foe, cx, cy, U * .45, L.ink, { wide: w * .61 });
+      RUSH.forEach(([dx, dy, at, way], i) => { const k = phase(f, at, at + .24), out = phase(f, at + .22, at + .58), x = cx + dx * w * .72 * (1 - k), y = cy + dy * h * .42 * (1 - k) + (way === "zig" ? Math.sin(k * 15) * U * .16 * (1 - k) : way === "leap" ? -Math.sin(Math.PI * k) * U * .20 : 0);
+        if (k > 0 && k < 1) for (const lag of [.10, .05, 0]) { const q = Math.max(0, k - lag); ghost(way === "leap" ? "g5" : step ? "g3" : "g4", cx + dx * w * .72 * (1 - q), y, tall * .72, { flip: dx > 0, alpha: lag ? .30 : 1, rot: way === "leap" ? dx * -.25 * (1 - k) : 0 }); }
+        fire(cx + dx * U * .12, cy + dy * U * .10, out, U * .52, i * 7 + 3); });
+      c.restore(); const dark = phase(f, 1.44, real); if (dark) flat(c, w, h, L.ink, dark * .85); return;
+    }
+    // 4 · And one of them has hands. The body is back for exactly one hit.
+    const q = f - real, cut = phase(q, .04, .13), [sx, sy] = shake(t, U * .07 * (1 - phase(q, .04, .4))), fx = w * (wide ? .68 : .60), fy = h * (wide ? .42 : .34), size = spanFor(art.strike, h * (wide ? .86 : .52), w * (wide ? .62 : 1.0));
+    fill(c, w, h, WHITE, L.hot, .55, .40, .8); radial(c, w, h, fx, fy, n, { color: WHITE, alpha: .7, inner: .2, width: .04 }); c.save(); c.translate(sx, sy); foeShape(c, foe, fx + U * .05 * cut, fy, U * .52, L.ink, { wide: w * .66, rot: .12 * cut });
+    const x = w * (wide ? .32 : .40) - (1 - easeOut(phase(q, 0, .07))) * w * .7 + w * .03 * q, y = h * (wide ? .60 : .70); pin(c, solid(art.strike, L.ink), .5, .5, x - U * .02, y + U * .012, size); pin(c, art.strike, .5, .5, x, y, size);
+    for (const d of [-1, 0, 1]) slash(c, w, h, fx + d * U * .11, fy + d * U * .05, -.86, cut, U * mix(.05, .016, phase(q, .10, .5)), [[L.hot, 2.1], [L.ink, 1.4], [WHITE, .8]]); burstOf(c, L, fx, fy, phase(q, .06, .6), U * .8, { seed: 13, count: 26, size: .16 }); c.restore();
+    // The other five never left.
+    const laugh = easeOutBack(phase(q, .22, .40)); if (laugh > 0) seats.slice(1).forEach(([ax, ay], i) => { const px = i < 2 ? w * (i ? .90 : .10) : i < 4 ? w * (i % 2 ? .93 : .07) : w * .5, py = i < 2 ? h * .16 : i < 4 ? h * .88 : h * .07; ghost("g2", px, py + (1 - laugh) * U * .3 - Math.abs(Math.sin(t * 16 + i)) * U * .02, tall * .34, { flip: px > cx, alpha: laugh }); });
+    flat(c, w, h, WHITE, 1 - phase(q, .04, .14));
+  } },
 };
 // The power pose, in front of its own element.
 function heroShot(c, w, h, u, t, art, L) {
@@ -143,6 +187,7 @@ const LINES = {
   duskhare: line("slash", "dark", ["gust"], ["ECLIPSE", "PURSUIT"]), chipcub: line("rise", "stone", ["rock"], ["RIFT", "UPHEAVAL"]), glintcub: line("beam", "light", ["star"], ["SOLAR", "FANG"], [.95, .27]), lavyke: line("beam", "fire", ["flame"], ["LAVA", "WING"], [.97, .42]),
   nimbli: line("bloom", "aether", ["star"], ["NEBULA", "CASCADE"]), zapolotl: line("drop", "water", ["drop", "bolt"], ["REEF", "STORM"]), lambeau: line("drop", "water", ["drop"], ["TIDAL", "CRASH"]),
   foamlet: line("wave", "water", ["drop"], ["SONG OF", "THE SEA"]), gemora: line("beam", "aether", ["crystal"], ["GEODE", "NOVA"], [.94, .10]), fernix: line("rush", "leaf", ["leaf"], ["EMERALD", "CYCLONE"]), prismaris: line("storm", "aether", ["crystal"], ["INFINITE", "FACETS"]),
+  wispiki: line("illusion", "ghost", ["flame"], ["PLAYFUL", "ILLUSION"]),
   // Only for Miko's grown stage; Miko himself has his own movie.
   miko: line("rush", "light", ["star"], ["LIGHT SWORD", "BARRAGE"]),
 };
@@ -152,7 +197,7 @@ const EYES = {
   budzap: [[.53, .73], [.80, .71]], stormpetal: [[.575, .69], [.79, .69], 1.2], bloomfawn: [[.60, .70], [.83, .69]], bloomhart: [[.59, .52], [.685, .52], 2.2], duskhare: [[.52, .655]], noxvane: [[.55, .27], 2], chipcub: [[.54, .665]], riftsnout: [[.385, .595]], riftusk: [[.41, .595]],
   glintcub: [[.51, .735], [.79, .72]], gleamfang: [[.60, .49], [.78, .48], 1.6], lavyke: [[.605, .645], [.91, .67]], volkrax: [[.665, .295], 1.8], volkarax: [[.735, .27], 1.9], nimbli: [[.545, .505], [.77, .495]], veilumi: [[.63, .655], [.79, .655], 1.4],
   zapolotl: [[.405, .605], [.775, .595]], reefflash: [[.715, .48], 1.5], lambeau: [[.575, .59], [.88, .59]], rambuoy: [[.48, .51], [.70, .51], 1.3], tidaltor: [[.48, .495], [.69, .49], 1.3], foamlet: [[.45, .61], [.81, .605]], crestwave: [[.64, .445], [.83, .455], 1.4], aqualume: [[.57, .475], 1.6],
-  gemora: [[.44, .665], [.77, .705]], fernix: [[.495, .70], [.77, .69]], prismaris: [[.49, .765], [.785, .775]], "prismaris-prime": [[.49, .665], [.665, .655], 1.4], mirox: [[.46, .445], [.64, .44], 1.7],
+  gemora: [[.44, .665], [.77, .705]], fernix: [[.495, .70], [.77, .69]], prismaris: [[.49, .765], [.785, .775]], "prismaris-prime": [[.49, .665], [.665, .655], 1.4], mirox: [[.46, .445], [.64, .44], 1.7], wispiki: [[.49, .66], [.755, .62]], vexmaki: [[.54, .62], [.74, .61], 1.2], malakuro: [[.44, .59], [.59, .59], 1.5],
 };
 export const quickSkins = Object.keys(EYES);
 const made = new Map();
@@ -166,5 +211,7 @@ export function quickMovie(id, skin = id) {
   }
   return made.get(key);
 }
-export const quickArt = skin => { const at = `/v2/assets/cinema/quick/${skin}/`; return { eyes: at + "eyes.webp", hero: at + "hero.webp", strike: at + "strike.webp" }; };
+// Skins with ghosts of their own: grin, laugh, run, gather, leap, claw.
+const GHOSTS = ["wispiki", "vexmaki", "malakuro"];
+export const quickArt = skin => { const at = `/v2/assets/cinema/quick/${skin}/`; return { eyes: at + "eyes.webp", hero: at + "hero.webp", strike: at + "strike.webp", ...(GHOSTS.includes(skin) ? Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => ["g" + n, at + "g" + n + ".webp"])) : {}) }; };
 export const quickLines = Object.keys(LINES).filter(id => id !== "miko");

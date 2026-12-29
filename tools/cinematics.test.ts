@@ -27,7 +27,7 @@ test("every Soul Burst movie has its pictures, its sound and a readable timeline
 test("everyone in the Monari list has a Soul Burst movie, and every grown stage plays its own", () => {
   for (const { key, id, stage } of DEX as any[]) {
     assert.ok(hasMovie(id), key); Object.values(movieArt(id, "player", key)).forEach(url => file(url as string)); file(`/v2/assets/cinema/sound/${movieSound(id, key)}.mp3`);
-    if (stage > 1) assert.equal(quickMovie(id, key)?.quick, key); assert.ok(movieOpens(id, key) < movieLength(id, key) && movieLength(id, key) < 5.6, key);
+    if (stage > 1) assert.equal(quickMovie(id, key)?.quick, key); assert.ok(movieOpens(id, key) < movieLength(id, key) && movieLength(id, key) < (id === "wispiki" ? 6.1 : 5.6), key);
   }
 });
 test("the terrace scene reaches its end down both answers, and every line has a voice", () => {

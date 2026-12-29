@@ -9,6 +9,8 @@ import { drawMorph, MORPH_TIME, MORPH_SWAP } from "./fx/ascend.js";
 import { equippedTechniques, opponentLoadout } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
+import { solid } from "./cinema/shots.js";
+import { copiesOf, drawGhost } from "./illusions.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
 import { creature, personStill, tone, signatureSound } from "./media.js";
@@ -228,6 +230,16 @@ export class Duel {
       }
       return false;
     }
+    // An illusion takes the whole attack. The ground is everywhere at once and a
+    // Soul Burst feels for the Soul, so neither is ever fooled.
+    const fake = action.fooled ? null : target.boosts?.find(b => b.decoys > 0);
+    if (action.fooled) return false;
+    if (fake && target.act?.move !== "guard" && move !== "signature" && this.attackFacts(actor, action).delivery !== "ground") {
+      action.fooled = true; fake.decoys--; if (!fake.decoys) target.boosts = target.boosts.filter(b => b !== fake);
+      target.vanish = .45; this.pop.push({ x: combatPose(target).x, text: "ILLUSION!", life: .9, color: "#ff8fc0" });
+      target.burst = clamp(target.burst + 6, 0, 100); target.contribution++;
+      return false;
+    }
     const counter = planted(action) && !action.throwing && runningIn(target.act);
     const interruptible = canInterrupt(target, action) || counter;
     const armored = armorActive(target.act);
@@ -346,7 +358,7 @@ export class Duel {
     this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
       this.endDelay -= dt;
-      for (const a of [this.p, this.e]) { a.flash = Math.max(0, a.flash - dt); a.hurt = Math.max(0, a.hurt - dt); }
+      for (const a of [this.p, this.e]) { a.vanish = Math.max(0, (a.vanish || 0) - dt); a.flash = Math.max(0, a.flash - dt); a.hurt = Math.max(0, a.hurt - dt); }
       if (this.endDelay <= 0 && !this.reported) { this.reported = true; this.events.finish(this.over); }
       return;
     }
@@ -367,7 +379,7 @@ export class Duel {
       if (a.basicLock <= 0 && a.basicRest >= COMBAT.basicReset) a.basicCount = 0;
       a.stepLock = Math.max(0, a.stepLock - dt); a.lock = Math.max(0, a.lock - dt);
       a.staggerImmune = Math.max(0, a.staggerImmune - dt);
-      a.hurt = Math.max(0, a.hurt - dt); a.flash = Math.max(0, a.flash - dt);
+      a.vanish = Math.max(0, (a.vanish || 0) - dt); a.hurt = Math.max(0, a.hurt - dt); a.flash = Math.max(0, a.flash - dt);
       a.pinned = Math.max(0, (a.pinned || 0) - dt);
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
@@ -596,6 +608,13 @@ export class Duel {
       drawCel(ctx, image, MONARI_FRAME, 0, 0, size, dir);
       ctx.restore();
     };
+    for (const g of copiesOf(actor, this.clock)) {
+      ctx.save(); ctx.globalAlpha *= g.alpha;
+      if (drawGhost(ctx, skinOf(actor), g, x + dir * (pose.dx + g.x) * size, y - Math.max(0, height) * .5 - g.y * size, size, dir)) { ctx.restore(); continue; }
+      drawCel(ctx, solid(image, "#ff2e84"), MONARI_FRAME, x + dir * (pose.dx + g.x) * size, y - height - g.y * size, size * g.scale * 1.05, dir * g.face);
+      drawCel(ctx, solid(image, "#1d0b2c"), MONARI_FRAME, x + dir * (pose.dx + g.x) * size, y - height - g.y * size - size * .004, size * g.scale, dir * g.face);
+      ctx.restore();
+    }
     if (pose.ghosts > .05) { stamp(.20, .16 * pose.ghosts); stamp(.10, .28 * pose.ghosts); }
     stamp(0, 1);
     if (actor.flash > 0) { ctx.globalCompositeOperation = "lighter"; stamp(0, Math.min(.55, actor.flash * 5)); }

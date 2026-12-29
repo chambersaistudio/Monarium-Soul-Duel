@@ -209,6 +209,7 @@ function bonusText(b, scope) {
   const out = [];
   if (b.power) out.push((scope ? scope + " attacks" : "damage") + " +" + percent(b.power - 1));
   if (b.guard) out.push((scope && !b.power ? scope + " " : "") + "damage taken " + (b.guard < 1 ? "−" : "+") + percent(b.guard - 1));
+  if (b.decoys) out.push("an illusion takes the next " + (b.decoys > 1 ? b.decoys + " attacks" : "attack"));
   if (b.speed) out.push("speed +" + percent(b.speed - 1));
   if (b.regen) out.push("Aura recovery +" + percent(b.regen - 1));
   if (b.mend) out.push("heals " + (b.mend * 100).toFixed(1) + "% HP a second");

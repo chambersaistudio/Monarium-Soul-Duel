@@ -57,7 +57,7 @@ export function teachView(save,id,key,{fresh=false}={}){
  return (fresh?'<div class="result-art"><img src="'+portrait(id)+'" alt=""></div><div class="kicker">Level '+level+'</div><h2>'+name+' learned '+escapeHTML(t.name)+'!</h2>':head('Use '+t.name,monari[id].name))+'<div class="teach-demo">'+moveDemo(moveType(monari[id],t))+'</div>'+moveCard(id,t,{level,known})+'<p class="progression-help">Which move should it replace? Nothing is forgotten: you can swap back any time.</p><div class="teach-slots">'+equippedTechniques(id,save.loadouts[id],level,known).map((old,slot)=>'<button type="button" class="secondary" data-do="into-'+slot+'"><small>Slot '+(slot+1)+'</small><strong>'+escapeHTML(old.name)+'</strong><small>'+(old.level>level?'Learned at Lv. '+old.level:(old.power?'Power '+old.power+' · ':'')+old.cost+' Aura')+'</small></button>').join('')+'</div>'+(fresh?'<div class="result-actions">'+btn('keep','Keep the current moves','ghost')+'</div>':'');
 }
 // Everyone stands in its own ready stance.
-const body=key=>'/v2/assets/hd/'+key+'/pose-b/01.webp';
+const body=key=>'/v2/assets/hd/'+key+'/art.webp';
 const number=n=>'No. '+String(n).padStart(3,'0');
 export const codexOrder=(save,state,id)=>{const lines=[...new Set(codexForms(save,state).map(entry=>entry.id))];return lines.includes(id)?lines:ids;};
 export function codexCards(save,state){

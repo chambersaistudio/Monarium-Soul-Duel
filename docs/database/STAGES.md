@@ -21,6 +21,7 @@
 | Lambeau | Rambuoy · Lv. 20 | Tidaltor · Lv. 40 |
 | Foamlet | Crestwave · Lv. 20 | Aqualume · Lv. 40 |
 | Prismaris | Prismaris Prime · Lv. 20 | — |
+| Wispiki | Vexmaki · Lv. 20 | Malakuro · Lv. 40 |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|

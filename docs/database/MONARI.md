@@ -860,4 +860,52 @@
 | 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 45 | Spectrum Collapse | Light | Special | Long range | 43 | 32 | 10s | Damage only. |
 
+## Wispiki
+
+`wispiki` · Dark / Fire · Ghost-fire trickster · Balanced · Wisp
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed |
+|---|---|---|---|---|---|
+| 80 | 48 | 36 | 62 | 43 | 65 |
+
+**Abilities:** Ghost Fire (from the start), Left Behind (wakes up at Lv. 12), Last Laugh (opens at Bond 6)
+
+**Stages:** Wispiki → Vexmaki (Lv. 20) → Malakuro (Lv. 40)
+
+**Always has:** Basic: Pickpocket Claws (Run-up) · Charged: Ambush Drop (Run-up) · Soul Burst: Playful Illusion (Run-up)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Wisp Claw ★ | Dark | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
+| 3 | Ghost Flame ★ | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 4 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 7 | Soul Snatch ★ | Dark | Special | Counter | 24 | 25 | 6.5s | Heals for 35% of the damage |
+| 8 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 10 | Wisp Parade ★ | Fire | Special | Long range | 28 | 30 | 7.5s | Damage only. |
+| 11 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 12 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
+| 13 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 14 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 15 | Playful Copies | Dark | Status | Support | — | 20 | 14s | Leaves 2 illusions for 9s. Each takes one whole attack |
+| 17 | Crossing Talons | Dark | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 18 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 19 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 21 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 22 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 23 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 25 | Dusk Palm | Dark | Physical | Run-up | 24 | 23 | 4.5s | Damage only. |
+| 26 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 28 | Creepy Chorus | Dark | Special | Ground strike | 30 | 26 | 7s | Disrupts 10 Sync |
+| 29 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 30 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
+| 31 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 32 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 33 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
+| 34 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | Burn · 4s |
+| 36 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 37 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 38 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 40 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 45 | Silent Inferno | Fire | Special | Run-up | 42 | 34 | 10s | Damage only. |
+
 ★ part of the starting four.
