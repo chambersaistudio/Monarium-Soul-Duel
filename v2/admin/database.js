@@ -1,12 +1,12 @@
 // Monarium Studio · Database. One page per Monari: who it is, what it can do
 // and when it learns it. Plus every ability and every stage.
+// bootstrap.js applies renamed Monari before this file reads the data.
 // The numbers are read-only; names, reviews and stage designs are edited in evolution.js.
 import './style.css';
 import './move-pool.css';
 import './database.css';
 import { ELEMENT_COLORS, elementIcon } from '../element-assets.js';
 import { buildDatabase } from '../database.js';
-import { loadNames } from '../monari-names.js';
 import { evolutionSlot, listenEvolution, mountEvolution } from './evolution.js';
 import { protectDisplayVocabulary } from '../vocabulary.js';
 
@@ -14,7 +14,6 @@ const app = document.querySelector('#admin-app'); protectDisplayVocabulary(app);
 document.title = 'Monarium Studio · Database';
 const enabled = import.meta.env.DEV || import.meta.env.VITE_ENABLE_ADMIN === 'true';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-if (enabled) await loadNames();
 let db = enabled ? buildDatabase() : null; const moves = db ? Object.fromEntries(db.moves.map(m => [m.id, m])) : {};
 const params = new URLSearchParams(location.search);
 const state = { tab: params.get('tab') || 'monari', id: params.get('monari') || db?.monari[0].id, query: params.get('q') || '' };
