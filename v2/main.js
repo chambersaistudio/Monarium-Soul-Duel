@@ -185,7 +185,7 @@ function drawBattle() {
 function burstMovie(actor) {
   if (!moviesEnabled() || calm.matches || movie || !duel) return false;
   const fight = duel, mine = actor === fight.p, foe = mine ? fight.e : fight.p;
-  return openMovie(end => BurstMovie.start(app, { id: actor.id, bonder: mine ? fight.bonder : fight.enemyBonder, foe: creature(foe.id), battle: drawBattle, done: end }));
+  return openMovie(end => BurstMovie.start(app, { id: actor.id, skin: stageSkin(actor.id, actor.stage), bonder: mine ? fight.bonder : fight.enemyBonder, foe: creature(stageSkin(foe.id, foe.stage)), battle: drawBattle, done: end }));
 }
 // The first meeting on the terrace is a scene; after that he keeps it short.
 async function meetErix(record) {
@@ -197,13 +197,13 @@ async function meetErix(record) {
   metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
 }
 function scenes() {
-  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div>' + '</div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="start-grid">' + Object.entries(MOVIES).map(([id, m]) => button("scene-" + id, monari[id].name + " · " + m.words.join(" ").toLowerCase().replace(/\b\w/g, l => l.toUpperCase()), "secondary", "burst")).join("") + "</div>", async act => {
-    if (act === "close") { closePanel(); return; }
-    const id = act.slice(6), back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
+  const shows = DEX.filter(e => hasMovie(e.id));
+  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div></div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="codex-grid">' + shows.map(e => '<button type="button" class="codex-card" data-do="scene-' + e.key + '"><img src="' + portrait(e.key) + '" alt="" loading="lazy"><strong>' + e.name + '</strong><small>' + monari[e.id].moves[3] + '</small></button>').join("") + "</div>", async act => {
+    const key = act.slice(6), entry = dexEntry(key), id = entry?.id || key, skin = entry?.key || key, back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
     const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
-    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareWholeBurst(id, bonder), warmCreature(rival)]); } catch {}
+    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareWholeBurst(id, bonder, skin), warmCreature(rival)]); } catch {}
     delete app.dataset.loading; if (mode !== "title" || movie) return;
-    const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
+    const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, skin, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
     if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
   }, {});
 }
@@ -757,7 +757,7 @@ function tellAdvice(d) {
 // Fetch a Soul Burst movie while the meter is still filling.
 function readyMovies() {
   if (!moviesEnabled() || calm.matches) return;
-  prepareBurst(duel.p.id, duel.bonder); prepareBurst(duel.e.id, duel.enemyBonder);
+  for (const [f, bonder] of [[duel.p, duel.bonder], [duel.e, duel.enemyBonder]]) prepareBurst(f.id, bonder, stageSkin(f.id, f.stage));
 }
 // Bonuses a move or an ability has put on a fighter, short enough for the bar.
 const boostLabels = f => (f.boosts || []).map(b => b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));

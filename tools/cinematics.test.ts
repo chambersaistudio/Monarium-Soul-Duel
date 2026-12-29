@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { existsSync, statSync } from "node:fs";
 import test from "node:test";
 // @ts-ignore JavaScript modules
-import { MOVIES, CUES, movieArt, movieLength, movieOpens } from "../v2/cinema/bursts.js";
+import { MOVIES, CUES, hasMovie, movieArt, movieLength, movieOpens, movieSound } from "../v2/cinema/bursts.js";
+// @ts-ignore
+import { DEX } from "../v2/rpg.js";
+// @ts-ignore
+import { quickMovie } from "../v2/cinema/quick.js";
 // @ts-ignore
 import { FILMS, filmBox, filmLength, filmOpens, filmSound, filmUrl, focusAt } from "../v2/cinema/film.js";
 // @ts-ignore
@@ -19,6 +23,12 @@ test("every Soul Burst movie has its pictures, its sound and a readable timeline
     assert.ok(movieLength(id) < 5.6, id + " stays short");
   }
   file("/v2/assets/fonts/anton-caps.woff2");
+});
+test("everyone in the Monari list has a Soul Burst movie, and every grown stage plays its own", () => {
+  for (const { key, id, stage } of DEX as any[]) {
+    assert.ok(hasMovie(id), key); Object.values(movieArt(id, "player", key)).forEach(url => file(url as string)); file(`/v2/assets/cinema/sound/${movieSound(id, key)}.mp3`);
+    if (stage > 1) assert.equal(quickMovie(id, key)?.quick, key); assert.ok(movieOpens(id, key) < movieLength(id, key) && movieLength(id, key) < 5.6, key);
+  }
 });
 test("the terrace scene reaches its end down both answers, and every line has a voice", () => {
   Object.values(summitArt()).forEach(url => file(url as string));

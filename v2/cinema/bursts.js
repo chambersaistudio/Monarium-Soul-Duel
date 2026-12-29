@@ -3,6 +3,7 @@
 import { TAU, clamp01, mix, phase, smooth, easeOut, easeIn, easeOutBack, pulse, rand, limbPath, drawLimb } from "../fx/kit.js";
 import { WHITE, twos, shake, fill, flat, glow, radial, streaks, embers, pin, solid, frozen, foeShape, eyesShot, callShot, title, hero, shatter, flowing } from "./shots.js";
 import { sway } from "./warp.js";
+import { quickArt, quickMovie } from "./quick.js";
 export const CUES = Object.freeze({ eyes: .12, call: .85, voice: .92, hero: 2.15, finish: 3.28 });
 const land = u => easeOut(phase(u, 0, .22));
 const unitOf = (w, h) => Math.min(w, h);
@@ -270,15 +271,19 @@ const umbrelette = {
 };
 
 export const MOVIES = Object.freeze({ flarepaw, droplet, sproutodon, miko, uvee, umbrelette });
-export const hasMovie = id => Object.hasOwn(MOVIES, id);
-export const movieLength = id => CUES.finish + MOVIES[id].finish;
+// Hand-made where there is one. Everyone else, and every grown stage, plays the
+// movie drawn from its own battle poses (quick.js).
+export const lookOf = (id, skin = id) => (skin === id && MOVIES[id]) || quickMovie(id, skin) || MOVIES[id];
+export const hasMovie = id => Boolean(lookOf(id));
+export const movieSound = (id, skin) => lookOf(id, skin).sound || id;
+export const movieLength = (id, skin) => CUES.finish + lookOf(id, skin).finish;
 // When the battle takes over again: the picture starts to open.
-export const movieOpens = id => CUES.finish + MOVIES[id].open;
-export const movieArt = (id, bonder) => ({ eyes: `/v2/assets/cinema/${id}/eyes.webp`, hero: `/v2/assets/cinema/${id}/hero.webp`, bonder: `/v2/assets/cinema/bonders/${bonder}.webp`, ...(id === "flarepaw" ? { palm: "/v2/assets/cinema/flarepaw/palm.webp" } : {}) });
+export const movieOpens = (id, skin) => CUES.finish + lookOf(id, skin).open;
+export const movieArt = (id, bonder, skin) => ({ ...(lookOf(id, skin).quick ? quickArt(lookOf(id, skin).quick) : { eyes: `/v2/assets/cinema/${id}/eyes.webp`, hero: `/v2/assets/cinema/${id}/hero.webp` }), bonder: `/v2/assets/cinema/bonders/${bonder}.webp`, ...(id === "flarepaw" ? { palm: "/v2/assets/cinema/flarepaw/palm.webp" } : {}) });
 
 let kept = { key: "", still: null };
-export function drawBurstMovie(c, w, h, t, { id, bonder = "player", art, foe = null, battle = null, film = null }) {
-  const look = MOVIES[id], f = t - CUES.finish, shot = { art, look, bonder }; c.save();
+export function drawBurstMovie(c, w, h, t, { id, skin = id, bonder = "player", art, foe = null, battle = null, film = null }) {
+  const look = lookOf(id, skin), f = t - CUES.finish, shot = { art, look, bonder }; c.save();
   if (t < CUES.call) eyesShot(c, w, h, t, shot);
   else if (t < CUES.hero) callShot(c, w, h, t, shot, CUES.call);
   else if (film && t < film.opens) { film.draw(c, w, h); const u = t - CUES.hero; if (u < 1.25) { c.save(); c.globalAlpha *= 1 - phase(u, 1, 1.25); title(c, w, h, u - .06, look.words, look, { step: .22 }); c.restore(); } }
@@ -289,7 +294,7 @@ export function drawBurstMovie(c, w, h, t, { id, bonder = "player", art, foe = n
   else if (f < 0) { look.hero(c, w, h, t - CUES.hero, t, art); title(c, w, h, t - CUES.hero - (id === "uvee" ? .40 : .06), look.words, look, { step: id === "umbrelette" ? .50 : .30 }); }
   else if (f < look.open) look.finisher(c, w, h, f, t, art, foe);
   else {
-    const key = [id, w, h, c.getTransform().a].join(); if (kept.key !== key) kept = { key, still: frozen(c, w, h, p => look.finisher(p, w, h, look.open - .001, CUES.finish + look.open - .001, art, foe)) };
+    const key = [id, skin, w, h, c.getTransform().a].join(); if (kept.key !== key) kept = { key, still: frozen(c, w, h, p => look.finisher(p, w, h, look.open - .001, CUES.finish + look.open - .001, art, foe)) };
     battle?.(); look.leave(c, w, h, phase(f, look.open, look.finish), kept.still, t);
   }
   // A single bright frame joins the shots.

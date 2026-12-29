@@ -2,7 +2,7 @@
 // and turns taps into "next", "skip", "voices off" and answers.
 import { clamp01 } from "../fx/kit.js";
 import { person, warmWalker, loadClip, playClip, duckMusic, voicesEnabled, setVoices, soundEnabled, setSound } from "../media.js";
-import { CUES, hasMovie, movieArt, movieLength, movieOpens, drawBurstMovie, forgetStill } from "./bursts.js";
+import { CUES, hasMovie, movieArt, movieLength, movieOpens, movieSound, drawBurstMovie, forgetStill } from "./bursts.js";
 import { FILM_LEAVE, STALL, drawFilm, filmLength, filmOpens, filmSound, hasFilm, loadFilm } from "./film.js";
 import { BEATS, FIRST, beatLength, drawSummit, gather, summitArt } from "./summit.js";
 import { drawSkip, setEdges, talkLayout } from "./talk.js";
@@ -18,20 +18,20 @@ const CALLERS = new Set(["player", "amari", "erix"]);
 const callClip = (bonder, id) => { const key = `call-${bonder}-${id}`; return SECONDS[key] ? VOICE + key + ".mp3" : null; };
 const ready = new Map();
 // Get a burst's pictures and sound in hand while the fight is still going.
-export function prepareBurst(id, bonder) {
-  if (!hasMovie(id)) return Promise.resolve(); const who = CALLERS.has(bonder) ? bonder : null, key = id + ":" + who;
-  if (!ready.has(key)) ready.set(key, { id, who, art: null }); const entry = ready.get(key); if (entry.pending) return entry.pending;
-  const files = movieArt(id, who || "player"); if (!who) delete files.bonder;
-  entry.pending = Promise.all([load(files), loadFont(), loadClip(SOUND + id + ".mp3"), who && callClip(who, id) ? loadClip(callClip(who, id)) : null]).then(([art, , sound, voice]) => {
+export function prepareBurst(id, bonder, skin = id) {
+  if (!hasMovie(id)) return Promise.resolve(); const who = CALLERS.has(bonder) ? bonder : null, key = id + ":" + who + ":" + skin;
+  if (!ready.has(key)) ready.set(key, { id, who, skin, art: null }); const entry = ready.get(key); if (entry.pending) return entry.pending;
+  const files = movieArt(id, who || "player", skin); if (!who) delete files.bonder;
+  entry.pending = Promise.all([load(files), loadFont(), loadClip(SOUND + movieSound(id, skin) + ".mp3"), who && callClip(who, id) ? loadClip(callClip(who, id)) : null]).then(([art, , sound, voice]) => {
     Object.assign(entry, { art, sound, voice });
     // The film is bigger, so it comes after; until it is here the drawn movie plays.
-    if (hasFilm(id)) entry.filming = Promise.all([loadFilm(id), loadClip(SOUND + filmSound(id) + ".mp3")]).then(([film, filmClip]) => Object.assign(entry, { film, filmClip })).catch(() => {});
+    if (hasFilm(id) && skin === id) entry.filming = Promise.all([loadFilm(id), loadClip(SOUND + filmSound(id) + ".mp3")]).then(([film, filmClip]) => Object.assign(entry, { film, filmClip })).catch(() => {});
   }).catch(() => { ready.delete(key); });
   return entry.pending;
 }
 // The scene list can wait for the film; a fight never does.
-export const prepareWholeBurst = (id, bonder) => prepareBurst(id, bonder).then(() => ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null))?.filming);
-const burstReady = (id, bonder) => { const entry = ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null)); return entry?.art ? entry : null; };
+export const prepareWholeBurst = (id, bonder, skin = id) => prepareBurst(id, bonder, skin).then(() => ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null) + ":" + skin)?.filming);
+const burstReady = (id, bonder, skin = id) => { const entry = ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null) + ":" + skin); return entry?.art ? entry : null; };
 export const prepareSummit = avatar => Promise.all([Promise.all([load(summitArt()), warmWalker(avatar)]).then(([art]) => gather({ ...art, ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => ["walk" + i, person(avatar, "up", i)])) })), loadFont(), ...Object.values(BEATS).filter(b => b.voice).map(b => loadClip(VOICE + b.voice + ".mp3")), ...["summit", "soul", "coat", "uvee-fly"].map(n => loadClip(SOUND + n + ".mp3"))]).then(([art]) => art);
 
 // The enemy's drawing, trimmed to its edges, for the shapes in the finisher.
@@ -55,9 +55,9 @@ const measureEdges = () => { const probe = document.createElement("i"); probe.st
 
 export class BurstMovie {
   // Returns null when there is nothing to play, so the fight simply carries on.
-  static start(host, { id, bonder, foe, battle, done }) { const entry = burstReady(id, bonder); if (!entry) { prepareBurst(id, bonder); return null; } return new BurstMovie(host, entry, { foe, battle, done }); }
+  static start(host, { id, skin = id, bonder, foe, battle, done }) { const entry = burstReady(id, bonder, skin); if (!entry) { prepareBurst(id, bonder, skin); return null; } return new BurstMovie(host, entry, { foe, battle, done }); }
   constructor(host, entry, { foe, battle, done }) {
-    Object.assign(this, { host, entry, battle, done, foe: cutout(foe), t: 0, stops: [] }); this.kind = "burst"; measureEdges(); this.cut = entry.who ? 0 : CUES.hero - CUES.call; this.end = movieLength(entry.id); this.opens = movieOpens(entry.id);
+    Object.assign(this, { host, entry, battle, done, foe: cutout(foe), t: 0, stops: [] }); this.kind = "burst"; measureEdges(); this.cut = entry.who ? 0 : CUES.hero - CUES.call; this.end = movieLength(entry.id, entry.skin); this.opens = movieOpens(entry.id, entry.skin);
     if (entry.film) this.startFilm();
     this.controls = new Controls(host, "Soul Burst", () => this.tap()); this.controls.button("skip", "Skip the Soul Burst movie", { x: 0, y: 0, w: 1, h: 1 }, () => this.finish()); duckMusic(.35); this.play(entry.sound, .75);
   }
@@ -67,7 +67,7 @@ export class BurstMovie {
     film.play().then(() => { if (this.over) return; if (!this.filming) { film.pause(); film.currentTime = 0; } }).catch(() => this.dropFilm());
   }
   // The device refused or the film stuck: before its cue the drawn movie takes over, after it the fight does.
-  dropFilm() { if (!this.film || this.over) return; this.film.pause(); this.film = null; if (this.filming) return this.finish(); this.end = movieLength(this.entry.id); this.opens = movieOpens(this.entry.id); }
+  dropFilm() { if (!this.film || this.over) return; this.film.pause(); this.film = null; if (this.filming) return this.finish(); this.end = movieLength(this.entry.id, this.entry.skin); this.opens = movieOpens(this.entry.id, this.entry.skin); }
   updateFilm(before, dt) {
     const film = this.film, id = this.entry.id; if (this.t < CUES.hero) return;
     if (!this.filming) { this.filming = true; this.seen = -1; this.stuck = 0; this.stops.forEach(stop => stop(.12)); this.play(this.entry.filmClip, .9); film.play().catch(() => this.dropFilm()); }
@@ -88,7 +88,7 @@ export class BurstMovie {
   finish() { if (this.over) return; this.over = true; this.film?.pause(); if (this.t < this.opens) this.stops.forEach(stop => stop(.12)); forgetStill(); duckMusic(1); this.controls.remove(); this.done?.(); }
   tap() { if (this.t > .35) this.finish(); }
   draw(c, w, h) {
-    drawBurstMovie(c, w, h, Math.min(this.t, this.end), { id: this.entry.id, bonder: this.entry.who, art: this.entry.art, foe: this.foe, battle: this.battle, film: this.film && { draw: (p, pw, ph) => drawFilm(p, pw, ph, this.entry.id, this.film, this.film.currentTime), opens: this.opens, leave: FILM_LEAVE } });
+    drawBurstMovie(c, w, h, Math.min(this.t, this.end), { id: this.entry.id, skin: this.entry.skin, bonder: this.entry.who, art: this.entry.art, foe: this.foe, battle: this.battle, film: this.film && { draw: (p, pw, ph) => drawFilm(p, pw, ph, this.entry.id, this.film, this.film.currentTime), opens: this.opens, leave: FILM_LEAVE } });
     if (this.t < this.opens) { drawSkip(c, w, h, this.t, clamp01((this.t - .3) / .3) * .8); this.controls.button("skip", "Skip the Soul Burst movie", talkLayout(w, h).skip, () => this.finish()); } else this.controls.button("skip", "Skip the Soul Burst movie", null, () => {});
   }
 }
