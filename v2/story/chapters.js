@@ -6,7 +6,8 @@
 //   seek    { spots, look, each }                             touch every one
 //   chase   { path }                                          it runs, you follow
 //   echo    { spots, order }                                  repeat what the light plays
-// Lines are [who, words]. ['ask', [[answer, lines, flag], …]] offers a choice.
+// Lines are [who, words]. ['enter', who] keeps someone out of sight until then, and walks
+// them in; anyone else who speaks from outside the picture walks in by themselves. ['ask', [[answer, lines, flag], …]] offers a choice.
 // {light} is the name the player gave the light.
 const P = (id, level) => ({ pillar: id, level });
 export const CHAPTERS = Object.freeze([
@@ -350,6 +351,7 @@ export const CHAPTERS = Object.freeze([
       ['fx', 'rift'],
       ['', 'The gate pulls them both inside and slams shut.'] ] },
     { id: 'five', map: 'town', at: [900, 312], goal: 'Talk to the Pillars', mood: 'night', auto: 400, cast: [['marina', 850, 306], ['cade', 826, 284], ['taren', 962, 306], ['vaela', 988, 284], ['zyren', 940, 270], ['amari', 878, 330], ['erix', 924, 332]], say: [
+      ['enter', 'cade'],
       ['cade', 'WHERE IS HE?! I ran all the way here from Cinder Ridge!'],
       ['vaela', 'He went through the gate, and he took {light} with him.'],
       ['marina', 'Hey, look at me. Did he take it, or did it want to go?'],
@@ -430,6 +432,7 @@ export const CHAPTERS = Object.freeze([
       ['', 'The recording cuts off.'],
       ['amari', '…That’s my dad.'],
       ['amari', 'He sounds good. He sounds really good.'],
+      ['enter', 'amir'],
       ['', 'A boy in a white jacket has stopped at the edge of the path. It’s Amir.'],
       ['amir', 'That’s my dad’s recorder.'],
       ['amir', 'My dad is Dr. Voss. He was with your dad that night, Amari. He made it home. I’ve known since I was eight.'],

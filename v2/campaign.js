@@ -9,7 +9,7 @@ import {createStory,migrateStory} from './story/engine.js';
 import {migrateMet,migrateRecords,writeRecord} from './records.js';
 import {normalizeLoadout,moveLibrary,opponentLoadout} from './loadouts.js';
 // Which version of the learnsets a save was made with.
-export const LESSONS=3;
+export const LESSONS=4;
 export const PARTY_LIMIT=4;
 export const SAVE_KEY='monarium:first-rift:2';
 const valid=id=>ids.includes(id);
@@ -42,7 +42,7 @@ export function migrateCampaign(source){
 // Moves have got new levels twice. Whatever a partner had already learned by then,
 // it still knows.
 function knownMoves(collection,partners,source){return Object.fromEntries(collection.map(id=>{const library=moveLibrary(id),valid=list=>[...new Set(Array.isArray(list)?list:[])].filter(key=>library.some(t=>t.id===key&&t.available));
- return[id,source.lessons===LESSONS?valid(source.known?.[id]):valid([...(source.known?.[id]||[]),...library.filter(t=>t.available&&t.level>partners[id].level&&(source.lessons===2?t.secondLevel:Math.min(t.firstLevel,t.secondLevel))<=partners[id].level).map(t=>t.id)])];}));}
+ return[id,source.lessons===LESSONS?valid(source.known?.[id]):valid([...(source.known?.[id]||[]),...library.filter(t=>t.available&&t.level>partners[id].level&&(source.lessons===3?t.thirdLevel:source.lessons===2?t.secondLevel:Math.min(t.firstLevel,t.secondLevel))<=partners[id].level).map(t=>t.id)])];}));}
 const pickAbilities=(collection,partners,chosen)=>Object.fromEntries(collection.map(id=>[id,activeAbility(monari,id,partners[id],chosen?.[id]).id]));
 export function chooseAbility(save,id,key){const ability=save.collection.includes(id)&&abilitiesOf(monari,id).find(a=>a.id===key);if(!ability)return 'Unknown ability.';if(!abilityUnlocked(ability,save.partners[id]))return ability.name+': '+unlockText(ability)+'.';(save.abilities||={})[id]=key;return '';}
 export function reanchor(save,id,stage){if(!save.collection.includes(id)||anchorStage(id,save.partners[id].level,stage)!==stage)return 'This stage is not open yet.';(save.anchors||={})[id]=stage;return '';}

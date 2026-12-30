@@ -3,8 +3,9 @@
 import * as umbrelet from "./umbrelet.js";
 
 const RIGS = { umbrelette: umbrelet };
-// A Neutral move is only the body: plain white marks, never the species' own colour.
-const plain = action => String(action?.element || "").toLowerCase() === "neutral";
+// A rig paints in its owner's own element. Neutral moves are only the body, in plain white,
+// and a move of another element looks like that element.
+const plain = action => Boolean((action?.technique || action)?.coverage) || String(action?.element || "").toLowerCase() === "neutral";
 const rigFor = (id, action) => plain(action) ? undefined : RIGS[id];
 
 // layer "back" is drawn before both fighters, "front" after them.

@@ -8,24 +8,43 @@ export {
   creature,
   person,
   personStill,
+  stroller,
 } from "./frame-cache.js";
 let enabled = true,
   track = null,
   trackMode = "",
   audioCtx = null,
-  cue = null;
+  cue = null,
+  ducked = false;
 try {
   enabled = localStorage.getItem("monarium-v2-sound") !== "off";
 } catch {}
 export function soundEnabled() {
   return enabled;
 }
-export function unlockAudio() {
+// Voices and effects are made by the audio context, music by a plain audio tag. An
+// iPhone treats them differently: the ring switch silences only the first, and a call,
+// a lock screen or another app can leave it "interrupted" or running on a clock that
+// no longer moves, while the music carries on. So ask for the media channel, wake it
+// from any state, and make a new one when its clock has stopped.
+let clockAt = -1, watch = 0;
+function wake() {
   try {
-    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback";
   } catch {}
-  if (enabled && track && track.paused && !document.hidden)
+  try {
+    if (audioCtx?.state === "closed") audioCtx = null;
+    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state !== "running") return audioCtx.resume().catch(() => {});
+    if (!watch) { const ctx = audioCtx; clockAt = ctx.currentTime; watch = setTimeout(() => { watch = 0; if (audioCtx === ctx && ctx.state === "running" && !document.hidden && ctx.currentTime === clockAt) { audioCtx = null; ctx.close().catch(() => {}); wake(); } }, 400); }
+  } catch {}
+  return Promise.resolve();
+}
+// The one context the whole game plays through.
+export const sharedAudio = () => { wake(); return audioCtx; };
+export function unlockAudio() {
+  wake();
+  if (enabled && track && track.paused && !ducked && !document.hidden)
     track.play().catch(() => {});
 }
 export function setSound(value) {
@@ -53,13 +72,13 @@ export function music(mode) {
   track = new Audio("/assets/audio/music/" + url);
   track.loop = true;
   track.volume = 0.23;
-  if (enabled) track.play().catch(() => {});
+  if (enabled && !ducked) track.play().catch(() => {});
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     track?.pause();
     cue?.pause();
-  } else if (enabled) track?.play().catch(() => {});
+  } else { wake(); if (enabled && !ducked) track?.play().catch(() => {}); }
 });
 // Recorded voices and movie sound, decoded ahead of time so they start on cue.
 const flag = (key, value) => { try { if (value === undefined) return localStorage.getItem(key) !== "off"; localStorage.setItem(key, value ? "on" : "off"); } catch {} return value ?? true; };
@@ -76,11 +95,23 @@ export function loadClip(url) {
 }
 // Returns a stop function. `from` starts part way through a clip.
 export function playClip(buffer, { volume = 1, loop = false, from = 0 } = {}) {
-  if (!enabled || !buffer || !audioCtx || audioCtx.state !== "running" || from >= buffer.duration) return () => {};
+  if (!enabled || !buffer || !audioCtx || from >= buffer.duration) return () => {};
+  if (audioCtx.state !== "running") {
+    // Still waking up: start as soon as it is awake, unless the moment has passed.
+    let stop = null, gone = false; const asked = performance.now();
+    wake().then(() => { const late = (performance.now() - asked) / 1000; if (!gone && late < 1.5 && audioCtx?.state === "running") stop = playClip(buffer, { volume, loop, from: loop ? from : from + (late > .3 ? late : 0) }); });
+    return fade => { gone = true; stop?.(fade); };
+  }
   const source = audioCtx.createBufferSource(), gain = audioCtx.createGain(); source.buffer = buffer; source.loop = loop; gain.gain.value = volume; source.connect(gain); gain.connect(audioCtx.destination); source.start(0, from);
   return (fade = .08) => { try { const now = audioCtx.currentTime; gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(.0001, now + fade); source.stop(now + fade + .02); } catch {} };
 }
-export function duckMusic(level = 1) { if (track) track.volume = .23 * level; }
+// An iPhone ignores the volume of an audio tag, so there the music steps aside instead.
+export function duckMusic(level = 1) {
+  const fixed = track && level < 1 && (track.volume = .5, track.volume !== .5);
+  if (track) track.volume = .23 * level;
+  const was = ducked; ducked = level === 0 || Boolean(fixed);
+  if (ducked) track?.pause(); else if (was && enabled && !document.hidden) track?.play().catch(() => {});
+}
 export function tone(
   start,
   end,

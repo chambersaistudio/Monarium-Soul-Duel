@@ -9,9 +9,10 @@ import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
 import { BATTLE_SIZE_GUIDE } from "./battle-scale.js";
 import { anchorStage, stageSkin } from "./stages.js";
-import { person, personStill, creature } from "./media.js";
+import { person, personStill, stroller, creature } from "./media.js";
+import { STROLLERS, WalkOns } from "./story/walk-on.js";
 
-import { drawCel, MONARI_FRAME, BONDER_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
+import { drawCel, MONARI_FRAME, BONDER_FRAME, STROLL_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -97,6 +98,8 @@ export class Field {
     this.footTime = 0;
     this.stepped = 0;
     this.exitWait = 1.2;
+    this.size = { w: 390, h: 844 };
+    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), player: () => this.pos, buddy: () => save.active ? this.buddy : null, people: () => this.people() });
     this.tale();
     this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
     this.runner = null;
@@ -136,6 +139,7 @@ export class Field {
     this.gait = running ? "run" : "walk";
     const speed = running ? 116 : 68;
     this.time += dt;
+    this.walkOns.update(dt);
     if (dx || dy) {
       this.cancelRoute();
     } else if (this.route.length) {
@@ -245,11 +249,16 @@ export class Field {
     }
 
   }
+  // While people talk the world goes on: water runs, and whoever is on their way walks.
+  linger(dt) { this.time += dt; this.walkOns.update(dt); }
   // Everyone standing in this region right now.
   people() {
     const key = [this.save.rescued, this.save.story?.at, this.save.story?.step].join();
-    if (!this.folk || this.folk.key !== key) this.folk = { key, list: this.save.campaignRevision ? this.region.npcs.filter(([id]) => id !== "obelisk_grunt" || this.map !== "forest" || !this.save.rescued)
+    if (!this.folk || this.folk.key !== key) { const before = this.folk?.list; this.folk = { key, list: this.save.campaignRevision ? this.region.npcs.filter(([id]) => id !== "obelisk_grunt" || this.map !== "forest" || !this.save.rescued)
       .map(([id, spot]) => ({ id, spot, ...this.landmarks[spot] })).filter(p => !this.absent(p)).concat(this.save.story ? castOf(this.save) : []) : [{ id: "warren_ellis", spot: "camp", ...LANDMARKS.camp }, { id: "renzo", spot: "arena", ...LANDMARKS.arena }, ...(this.save.stage >= 3 ? [{ id: "erix", spot: "erix", ...LANDMARKS.erix }] : [])] };
+      if (this.caught && this.caught.key === key) this.folk.list.push(this.caught.who);
+      const twice = new Set(); for (const p of this.folk.list) { if (twice.has(p.id)) p.key = p.id + ":" + p.x; twice.add(p.id); }
+      if (before) this.walkOns.leave(before, this.folk.list); }
     return this.folk.list;
   }
   // Someone the story has elsewhere, or close by, is not also at their usual place.
@@ -265,7 +274,7 @@ export class Field {
       const path = beat.chase.path, leg = Math.min(story.got.length, path.length - 1), [gx, gy] = path[leg]; this.runner ||= { x: gx, y: gy };
       const away = Math.hypot(gx - this.runner.x, gy - this.runner.y);
       if (away > 2) { const step = Math.min(away, dt * 235); this.runner.x += (gx - this.runner.x) / away * step; this.runner.y += (gy - this.runner.y) / away * step; }
-      else if (distance(this.pos, this.runner) < 58) { story.got.push(leg); note(720, .18, .03, "sine"); if (story.got.length >= path.length) { this.runner = null; this.events.task?.(); return; } }
+      else if (distance(this.pos, this.runner) < 58) { story.got.push(leg); note(720, .18, .03, "sine"); if (story.got.length >= path.length) { this.caught = { key: this.folk.key, who: { id: beat.chase.who, spot: "story", x: this.runner.x, y: this.runner.y } }; this.folk.list.push(this.caught.who); this.runner = null; this.events.task?.(); return; } }
       this.near = ""; this.landmarks.story = { ...this.runner };
     } else this.runner = null;
     // It sings the tune over and over until the crystals answer.
@@ -314,13 +323,26 @@ export class Field {
     c.save(); c.translate((this.pos.x - x) * z, (this.pos.y - y) * z); c.rotate({ up: 0, right: Math.PI / 2, down: Math.PI, left: -Math.PI / 2 }[this.dir]); c.scale(size / 100, size / 100);
     c.beginPath(); c.moveTo(0, -8); c.lineTo(6, 6); c.lineTo(0, 3); c.lineTo(-6, 6); c.closePath(); c.fillStyle = "#d9a6ff"; c.fill(); c.lineWidth = 1.8; c.strokeStyle = "#1c1038"; c.stroke(); c.restore();
   }
+  // Someone arriving or leaving: their own side walk where there is one.
+  drawGoing(ctx, c, sx, sy) {
+    const w = c.going, height = c.id === "warren_ellis" ? 52 : 50, own = c.id === "amari", steps = w.stride / (w.run ? 86 : 48) * (own ? 1 : 12), left = w.dir === "left";
+    ctx.save();
+    if (w.fade !== undefined) ctx.globalAlpha = clamp(w.fade / .6, 0, 1); else if (!w.path) ctx.globalAlpha = clamp(w.since / .4, 0, 1);
+    shadow(ctx, sx, sy, height * 0.16);
+    const walk = w.path && own ? bonderWalkSequence("amari", w.dir, w.run ? "run" : "walk") : null;
+    const img = !w.path ? null : own ? person("amari", w.dir, walk[Math.floor(steps * walk.length) % walk.length], w.run ? "run" : "walk") : STROLLERS.includes(c.id) ? stroller(c.id, Math.floor(steps)) : null;
+    if (img) drawCel(ctx, img, own ? BONDER_FRAME : STROLL_FRAME, sx, sy, height, own ? (left ? -1 : 1) : left ? 1 : -1);
+    else drawCel(ctx, personStill(c.id), BONDER_FRAME, sx, sy - (w.path ? Math.abs(Math.sin(w.stride * .2)) * 2.2 : 0), height, 1);
+    ctx.restore();
+  }
   warm(w, h, all = false) { return warmMap(this.map, this.view(w, h), all); }
   draw(ctx, w, h) {
+    this.size = { w, h };
     const view = this.view(w, h), { x, y, w: vw, h: vh, scale } = view;
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people(), ...this.stagecraft()];
+    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g })), ...this.stagecraft()];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {
@@ -377,7 +399,7 @@ export class Field {
             ? Math.floor(this.time * 6) % 8
             : 0;
         const skin = c.skin || c.id;
-        const img = creature(skin, clip, frame) || creature(skin) || creature(c.id);
+        const img = creature(skin, clip, frame) || creature(skin);
         // Pose-only bodies fill more of their canvas, and a grown partner stands taller.
         const still = poseOnly(skin), height = (c.wild ? 37 : 32) * (still ? followerScale(skin, c.id) : 1);
         const lift = still ? (walking ? Math.abs(Math.sin(this.buddyStride * .8)) * 2.4 : Math.sin(this.time * 2.6) * .5 + .5) : 0;
@@ -392,6 +414,7 @@ export class Field {
           direction === "left" || c.wild ? -1 : 1,
         );
       } else {
+        if (c.going?.path || c.going?.fade !== undefined || c.going?.since < .5) { this.drawGoing(ctx, c, sx, sy); return; }
         const dir = c.player ? this.dir : "down";
         const gait = c.player && this.moving ? this.gait : "walk";
         const walk = bonderWalkSequence(c.id, dir, gait);

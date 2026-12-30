@@ -63,6 +63,8 @@ export function drawnTrack(id, action, count = 1) {
   if (technique) {
     const own = s.moves[techniqueIdentity(technique)];
     if (own) return own;
+    // Down into the ground, along under it, and up through it.
+    if (technique.dig) { const [wind, run, , hits, end] = s.ram.split("|"), pose = words(run)[0], under = pose && pose !== "r" ? pose : words(wind)[0].split(".")[0], out = words(hits)[0].split(">").at(-1).split(".")[0]; return `${wind.trim().split(/\s+/)[0].split(".")[0]}.sink | ${under} tunnel | ${under}.sink | ${out}.rise.claw | ${end.trim()}`; }
     if (action.kind === "defense") return null;
     const role = LIBRARY[technique.motion] || { strike: "strike", heavy: "ram", cast: "shoot" }[technique.clip] || "strike";
     if (action.kind === "melee" && !["strike", "ram"].includes(role)) return s.ram;
@@ -116,6 +118,8 @@ const GAITS = {
   corkscrew: s => ({ dy: .08, rot: s * 15, ghosts: 1 }),
   roll: s => ({ dy: .03 * Math.abs(Math.sin(s * 14)), rot: s * 19, ghosts: 1 }),
   wheel: s => ({ dy: .05 * Math.abs(Math.sin(s * 9)), rot: s * 12, ghosts: .7 }),
+  // Deep enough that only a ridge of earth and the tips show.
+  tunnel: s => ({ dy: -.34 + .02 * Math.sin(s * 30), sx: 1.02, sy: .96, ghosts: 0 }),
   burrow: s => ({ dy: -.17 + .02 * Math.sin(s * 30), sx: 1.04, sy: .94, ghosts: 0 }),
 };
 // One closing-in frame: a drawn run cycle, or a single pose carried by a gait.

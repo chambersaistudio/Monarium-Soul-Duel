@@ -10,18 +10,25 @@ def write(x,p,kb):
     (np.clip(x,-1,1)*32767).astype(np.int16).tofile('/tmp/x.raw');subprocess.run(['ffmpeg','-y','-v','error','-f','s16le','-ar',str(SR),'-ac','1','-i','/tmp/x.raw','-b:a',f'{kb}k',p],check=True);print(p.split('/')[-1],round(len(x)/SR,2),os.path.getsize(p)//1024,'KB')
 # voices
 V={'erix-1':'e1','erix-2':'e2','erix-3':'e3','erix-4':'e4','erix-5':'e5','erix-6':'e6b','erix-7':'e6','call-erix-uvee':'c-erix-uvee',**{f'call-player-{m}':f'c-player-{m}' for m in ('flarepaw','droplet','sproutodon','miko','umbrelette')},'call-amari-umbrelette':'../amari'}
+# What the player answers, and what Erix says back (December 30).
+V.update({'player-light':'p-light','player-sorry':'p-sorry','player-heal':'p-heal','player-home':'p-home','player-ready':'p-ready','erix-heard':'e-light','erix-home':'e-home'})
 M={};S={}
+# --voices adds only the lines that voices.js does not know yet and stops there.
+import sys,re
+if '--voices' in sys.argv:
+    said=open(ROOT+'/v2/cinema/voices.js').read();S,M=(json.loads(re.search(n+r' = (\{.*?\});',said).group(1)) for n in ('SECONDS','MOUTHS'));V={k:n for k,n in V.items() if k not in S}
 for k,n in V.items():
     x=load(os.path.join(os.environ['CINE_RAW'],n+'.mp3'));loud=np.sqrt(np.convolve(x**2,np.ones(882)/882,'same'));on=np.where(loud>loud.max()*.03)[0];x=x[max(0,on[0]-1500):on[-1]+3500];r=np.sqrt(np.mean(np.sort(x**2)[-len(x)//2:]));x=np.tanh(x*(.30 if k[0]=='c' else .20)/r)*.95;x[:200]*=np.linspace(0,1,200);x[-1200:]*=np.linspace(1,0,1200)
     write(x,R+f'voice/{k}.mp3',80);S[k]=round(len(x)/SR,2)
-    if k.startswith('erix'):
+    if k.startswith(('erix','player')):
         h=SR//24;e=np.array([np.sqrt(np.mean(x[i:i+h]**2)) for i in range(0,len(x)-h,h)]);e/=np.percentile(e,96);t=[2 if v>.78 else 1 if v>.24 else 0 for v in e]
         for i in range(0,len(t)-1,2): t[i+1]=t[i]=max(t[i],t[i+1]) if t[i]*t[i+1]==0 else t[i]   # on twos
         # never hold one shape for longer than a sixth of a second while speaking
         for i in range(4,len(t)):
             if t[i] and all(v==t[i] for v in t[i-4:i]): t[i]=3-t[i]
         M[k]=''.join(map(str,t));print(M[k])
-open(ROOT+'/v2/cinema/voices.js','w').write('// Made by the voice step from the recordings: how long each line is, and Erix\'s\n// mouth for every twenty-fourth of a second (0 closed, 1 half, 2 open).\nexport const SECONDS = '+json.dumps(S)+';\nexport const MOUTHS = '+json.dumps(M)+';\n')
+open(ROOT+'/v2/cinema/voices.js','w').write('// Made by the voice step from the recordings: how long each line is, and the\n// speaker\'s mouth for every twenty-fourth of a second (0 closed, 1 half, 2 open).\nexport const SECONDS = '+json.dumps(S)+';\nexport const MOUTHS = '+json.dumps(M)+';\n')
+if '--voices' in sys.argv: sys.exit()
 rng=np.random.default_rng(4)
 def env(n,a,d): t=np.arange(n)/SR;return np.minimum(1,t/a)*np.exp(-np.maximum(0,t-a)/d)
 def noise(n,lo,hi):

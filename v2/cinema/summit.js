@@ -7,23 +7,34 @@ import { sway } from "./warp.js";
 import { twos, shake, flat, glow, radial, streaks, pin, solid } from "./shots.js";
 import { drawFace, mouthAt, blinking, FACE_ART } from "./face.js";
 import { drawTalk } from "./talk.js";
+import { drawCel, MONARI_FRAME } from "../cel-format.mjs";
 import { MOUTHS } from "./voices.js";
 const dir = "/v2/assets/cinema/summit/", two = n => String(n).padStart(2, "0"), eight = [1, 2, 3, 4, 5, 6, 7, 8];
 // The player's own walk frames (walk0 to walk12) are added by whoever plays the scene.
-export const summitArt = () => ({ sky: dir + "sky.webp", cliff: dir + "cliff.webp", ...Object.fromEntries(eight.map(i => ["erix" + i, dir + "erix/" + two(i) + ".webp"])), ...Object.fromEntries(eight.map(i => ["uvee" + i, dir + "uvee/" + two(i) + ".webp"])), ...Object.fromEntries(Object.entries(FACE_ART).map(([k, v]) => ["face_" + k, v])) });
-// Beats with a line wait for a tap once the line is over.
+export const summitArt = () => ({ sky: dir + "sky.webp", cliff: dir + "cliff.webp", ...Object.fromEntries(eight.map(i => ["erix" + i, dir + "erix/" + two(i) + ".webp"])), ...Object.fromEntries(eight.map(i => ["uvee" + i, dir + "uvee/" + two(i) + ".webp"])), ...Object.fromEntries(Object.entries(FACE_ART).map(([k, v]) => ["face_" + k, v])), ...Object.fromEntries(["base", "half", "open", "blink"].map(k => ["you_" + k, dir + "player/" + k + ".webp"])) });
+// Beats with a line wait for a tap once the line is over. A beat with answers offers
+// them when its line is done; the answer is then spoken by the player, close up, and
+// Erix replies to that.
 export const BEATS = {
   release: { seconds: 5.4, voice: "erix-1", say: 2.75, line: { name: "Erix", text: "Go home." }, auto: true, next: "climb" },
   climb: { seconds: 2.7, next: "turn" },
   turn: { seconds: 1.75, next: "stare" },
-  stare: { voice: "erix-2", say: .25, line: { name: "Erix", text: "You climbed all this way… just to stare?" }, next: "broken" },
+  stare: { voice: "erix-2", say: .25, line: { name: "Erix", text: "You climbed all this way… just to stare?" }, answers: ["What was that light you let go?", "Sorry. I didn’t mean to sneak up on you."], next: ["light", "sorry"] },
+  light: { voice: "player-light", say: .20, line: { name: "You", text: "Hey… what was that light you just let go?" }, auto: true, next: "broken" },
+  sorry: { voice: "player-sorry", say: .20, line: { name: "You", text: "Sorry! I didn’t mean to sneak up on you." }, auto: true, next: "heard" },
+  heard: { voice: "erix-heard", say: .25, line: { name: "Erix", text: "You didn’t. Uvee heard you ten minutes ago. You want to know about the light. Everyone does." }, next: "broken" },
   broken: { voice: "erix-3", say: .30, line: { name: "Erix", text: "It was broken. So I released it." }, next: "door" },
   door: { voice: "erix-4", say: .35, line: { name: "Erix", text: "My brother says that light is a door. I say it’s the way home." }, next: "ask" },
-  ask: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["It could have healed.", "Say nothing."], next: ["argue", "silent"] },
+  ask: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["It could have healed.", "Is somebody waiting for it at home?", "Say nothing."], next: ["heal", "waiting", "silent"] },
+  heal: { voice: "player-heal", say: .15, line: { name: "You", text: "But it could have healed. You didn’t even give it a chance." }, auto: true, next: "argue" },
+  waiting: { voice: "player-home", say: .20, line: { name: "You", text: "Is somebody waiting for it at home?" }, auto: true, next: "home" },
+  home: { voice: "erix-home", say: .45, line: { name: "Erix", text: "Everybody has somebody waiting for them. That’s why I do this. Hmph. Enough talk." }, next: "position" },
   argue: { voice: "erix-5", say: .20, line: { name: "Erix", text: "You think I’m cruel. Hmph. You’re not even worth the argument." }, next: "position" },
   silent: { voice: "erix-6", say: .20, line: { name: "Erix", text: "Nothing to say? Hmph. That’s the smartest thing I’ve heard all day." }, next: "position" },
-  position: { seconds: 2.75, voice: "erix-7", say: .10, line: { name: "Erix", text: "Uvee. Take position." }, auto: true, next: null },
+  position: { seconds: 2.75, voice: "erix-7", say: .10, line: { name: "Erix", text: "Uvee. Take position." }, auto: true, next: "ready" },
+  ready: { seconds: 3.75, voice: "player-ready", say: .35, line: { name: "You", text: "All right, partner. Let’s show them what we’ve got!" }, auto: true, next: null },
 };
+export const YOURS = new Set(["light", "sorry", "heal", "waiting", "ready"]);
 export const FIRST = "release";
 export const beatLength = (id, voiceSeconds = {}) => { const b = BEATS[id]; return b.seconds ?? (b.voice ? b.say + (voiceSeconds[b.voice] ?? b.line.text.length * .055) + .35 : .5); };
 
@@ -118,21 +129,43 @@ const shots = {
     wind(c, w, h, t, .6); const out = phase(u, 2.30, 2.75); if (out > 0) { radial(c, w, h, w * .5, h * .45, twos(t), { alpha: out, inner: mix(.5, .05, out), width: .06, count: 70 }); flat(c, w, h, "#fff", easeIn(out)); }
   },
 };
+// The player, close up: the same evening from the other side.
+const YOU_MOUTH = [520, 450, 128, 120], YOU_EYES = [384, 336, 272, 126];
+function you(c, x, y, size, t, art, { mouth = 0, blink = false }) {
+  const { you: a } = art, k = size / a.base.width; if (!a.half) { c.drawImage(a.base, x, y, size, size); return; }
+  c.drawImage(sway(a.base, t, { rigid: [.50, .44, .19, .24], amount: .009, speed: 3.4, size: 1024 }), x, y, size, size); const patch = (img, [px, py, pw, ph]) => c.drawImage(img, x + px * k, y + py * k, pw * k, ph * k);
+  if (mouth) patch(mouth === 2 ? a.open : a.half, YOU_MOUTH); if (blink) patch(a.blink, YOU_EYES);
+}
+Object.assign(shots, {
+  you(c, w, h, u, t, art, state) {
+    const wide = w > h, q = easeOut(phase(u, 0, 4)), size = (wide ? h * .98 : Math.max(h * .62, w * 1.25)) * mix(1, 1.05, q); sky(c, w, h, art, t, { fx: .24, fy: .46, zoom: mix(1.6, 1.66, q), blur: true }); glow(c, w * .86, h * .30, h * .5, "255,196,140", .30); motes(c, w, h, t, 18);
+    you(c, w * (wide ? .43 : .48) - size * .52 + w * .012 * q, (wide ? h * 1.01 : h * .80) - size + Math.sin(t * 1.5) * h * .002, size, t, art, state); wind(c, w, h, t, .35);
+    if (!wide) { const g = c.createLinearGradient(0, h * .66, 0, h * .80); g.addColorStop(0, "rgba(8,10,26,0)"); g.addColorStop(1, "rgba(8,10,26,1)"); c.fillStyle = g; c.fillRect(0, h * .66, w, h * .34); }
+  },
+  // The last word is the player's, with their partner landing beside them.
+  ready(c, w, h, u, t, art, state) {
+    const wide = w > h, q = easeOut(phase(u, 0, 3.4)), size = (wide ? h * .98 : Math.max(h * .60, w * 1.2)) * mix(1.04, 1.12, q); sky(c, w, h, art, t, { fx: .30, fy: .50, zoom: 1.6, blur: true }); if (u > 1.2) { streaks(c, w, h, t, -.05, 5, { alpha: .35, count: 34, speed: 3.4 }); } glow(c, w * .8, h * .32, h * .5, "255,206,150", .40);
+    const beside = () => { if (!art.partner) return; const k = easeOutBack(phase(u, 1.02, 1.38)); if (k <= 0) return; const tall = h * (wide ? .74 : .42), x = w * (wide ? .76 : .72) + (1 - k) * w * .5, y = h * (wide ? .72 : .73) - pulse(phase(u, 1.02, 1.38)) * h * .09; glow(c, x, y - tall * .4, tall * .55, "255,240,210", .5); drawCel(c, art.partner, MONARI_FRAME, x, y, tall, 1); };
+    you(c, w * (wide ? .34 : .34) - size * .52, (wide ? h * 1.03 : h * .80) - size, size, t, art, state); beside(); motes(c, w, h, t, 18); wind(c, w, h, t, .5);
+    if (!wide) { const g = c.createLinearGradient(0, h * .66, 0, h * .80); g.addColorStop(0, "rgba(8,10,26,0)"); g.addColorStop(1, "rgba(8,10,26,1)"); c.fillStyle = g; c.fillRect(0, h * .66, w, h * .34); }
+    const out = phase(u, 3.25, 3.75); if (out > 0) { radial(c, w, h, w * .5, h * .45, twos(t), { alpha: out, inner: mix(.5, .05, out), width: .06, count: 70 }); flat(c, w, h, "#fff", easeIn(out)); }
+  },
+});
 function radialStars(c, x, y, r, t) { c.save(); c.translate(x, y); c.rotate(t * .5); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, s = r * .07 * (1 + .4 * Math.sin(t * 8 + i)), px = Math.cos(a) * r, py = Math.sin(a) * r * .8; c.fillStyle = i % 2 ? "#fff" : "#cdb0ff"; c.beginPath(); for (let j = 0; j < 8; j++) { const b = j / 8 * TAU, q = j % 2 ? s * .2 : s; c[j ? "lineTo" : "moveTo"](px + Math.cos(b) * q, py + Math.sin(b) * q); } c.fill(); } c.restore(); }
-const SHOT = { release: "release", climb: "climb", turn: "turn", stare: "close", broken: "uvee", door: "profile", ask: "close", argue: "close", silent: "close", position: "position" };
+const SHOT = { release: "release", climb: "climb", turn: "turn", stare: "close", broken: "uvee", door: "profile", ask: "close", argue: "close", silent: "close", heard: "close", home: "close", position: "position", light: "you", sorry: "you", heal: "you", waiting: "you", ready: "ready" };
 
 // beat, u = seconds into it, t = seconds into the whole scene.
 export function drawSummit(c, w, h, beat, u, t, { art, voice = true, seconds = {}, waiting = false, picked = -1 }) {
   const b = BEATS[beat], spoken = b.quick ?? (b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : 1), said = u - (b.say ?? 0), mouth = voice || said > spoken ? mouthAt(MOUTHS[b.voice], said) : said > 0 ? [0, 1, 0, 1, 1, 0][Math.floor(said * 8) % 6] : 0;
   // His expression turns on the words.
-  const hmph = beat === "argue" ? 1.83 : beat === "silent" ? 1.42 : Infinity, look = beat === "ask" ? "keen" : u > hmph + (b.say ?? 0) ? "smirk" : beat === "stare" && u > 2.6 ? "keen" : "calm", state = { mouth, look, blink: blinking(t) || (Number.isFinite(hmph) && u > hmph - .08 && u < hmph + .28) };
+  const hmph = beat === "argue" ? 1.83 : beat === "silent" ? 1.42 : beat === "home" ? 4.12 : Infinity, look = ["ask", "heard"].includes(beat) ? "keen" : u > hmph + (b.say ?? 0) ? "smirk" : beat === "stare" && u > 2.6 ? "keen" : "calm", state = { mouth, look, blink: blinking(t) || (Number.isFinite(hmph) && u > hmph - .08 && u < hmph + .28) };
   c.save(); shots[SHOT[beat]](c, w, h, u, t, art, state); c.restore();
   // Shots meet on a soft bright frame.
-  if (["stare", "position"].includes(beat)) flat(c, w, h, "#fff6ea", .8 * (1 - phase(u, 0, .14)));
-  if (b.line && u >= (b.say ?? 0) - .15 && !(beat === "position" && u > 2.25) && !(beat === "release" && u > 4.6)) {
-    const showing = SHOT[beat] !== "close"; drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: b.answers || [], picked, appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (["broken", "door", "ask", "argue", "silent"].includes(beat) ? -.14 : .12)),
+  if (["stare", "position", "ready"].includes(beat)) flat(c, w, h, "#fff6ea", .8 * (1 - phase(u, 0, .14)));
+  if (b.line && u >= (b.say ?? 0) - .15 && !(beat === "position" && u > 2.25) && !(beat === "ready" && u > 3.35) && !(beat === "release" && u > 4.6)) {
+    const showing = !["close", "you", "ready"].includes(SHOT[beat]), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (["broken", "door", "ask", "argue", "silent", "heard", "home", ...YOURS].includes(beat) ? -.14 : .12)),
       face: showing ? (p, x, y, s) => drawFace(p, art.face, x + s * .50, y + s * .52, s * 2.35, t, { ...state, wind: 0 }) : null });
   }
 }
 // Loaded pictures come in flat; the face's patches are kept together.
-export const gather = loaded => { const face = {}; for (const [k, v] of Object.entries(loaded)) if (k.startsWith("face_")) face[k.slice(5)] = v; return { ...loaded, face }; };
+export const gather = loaded => { const face = {}, you = {}; for (const [k, v] of Object.entries(loaded)) { if (k.startsWith("face_")) face[k.slice(5)] = v; if (k.startsWith("you_")) you[k.slice(4)] = v; } return { ...loaded, face, you }; };

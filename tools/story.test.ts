@@ -20,7 +20,7 @@ const every = (visit: (l: any, b: any) => void) => BEATS.forEach((b: any) => [b.
 const start = () => { const s = createCampaign(); selectStarter(s, "sproutodon"); return s; };
 
 test("every line has a speaker with art, and every choice that is looked up later was offered earlier", () => {
-  const offered = new Set<string>(); every((l, b) => { if (["fx", "ask", "name", "seal", "end", "if", ""].includes(l[0])) { if (l[0] === "ask") l[1].forEach((a: any) => { assert.ok(a[0] && a[1].length); if (a[2]) offered.add(a[2]); }); if (l[0] === "if") assert.ok(offered.has(l[1]), `${b.id}: ${l[1]}`); return; } const c = CAST[l[0]]; assert.ok(c, `${b.id}: ${l[0]}`); assert.ok(typeof l[1] === "string" && l[1].length < 230, l[1]); });
+  const offered = new Set<string>(); every((l, b) => { if (l[0] === "enter") { assert.ok(CAST[l[1]]?.sprite && b.cast.some((c: any) => c[0] === l[1]), `${b.id}: ${l[1]} walks in`); return; } if (["fx", "ask", "name", "seal", "end", "if", ""].includes(l[0])) { if (l[0] === "ask") l[1].forEach((a: any) => { assert.ok(a[0] && a[1].length); if (a[2]) offered.add(a[2]); }); if (l[0] === "if") assert.ok(offered.has(l[1]), `${b.id}: ${l[1]}`); return; } const c = CAST[l[0]]; assert.ok(c, `${b.id}: ${l[0]}`); assert.ok(typeof l[1] === "string" && l[1].length < 230, l[1]); });
   for (const c of Object.values(CAST) as any[]) if (c.sprite) for (const f of ["portrait.webp", "down/00.webp"]) assert.ok(existsSync(`v2/assets/hd/bonders/${c.sprite}/${f}`), c.sprite + "/" + f);
   assert.deepEqual(CHAPTERS.map((c: any) => c.n), [1, 2, 3, 4, 5, 6, 7, 8]); assert.equal(new Set(BEATS.map((b: any) => b.id)).size, BEATS.length);
 });

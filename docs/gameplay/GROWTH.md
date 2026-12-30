@@ -4,8 +4,9 @@ How a Monari gets stronger in First Rift, and where each part lives. Numbers are
 
 ## Learning moves
 
-- Every Monari has its own move list, learned between levels 1 and 50 (`v2/learnsets.js`).
-- The four natives come at 1, 3, 7 and 10. Its own mastery moves come around 15, 28 and 45 (`v2/mastery-moves.js`). Shared element moves fill the levels in between.
+- Every Monari has its own move list, learned between levels 1 and 70 (`v2/learnsets.js`): the four natives, then one lesson every five levels from 15.
+- The four natives come at 1, 3, 7 and 10. Its own mastery moves always make the list (`v2/mastery-moves.js`). Three or four lessons come from other elements (`v2/coverage.js`); shared moves of its own element fill the rest.
+- The rule for other elements (the creator, Dec 29): the body must be able to do it and its nature must make sense of it. Voltkit has claws, so he digs and rakes; he never breathes fire. Like Charizard learning Dragon and Thunder Punch.
 - A new move opens a prompt after the duel: put it in one of the four slots, or keep the current moves. Nothing is ever forgotten.
 - Your Monari > Summary > Moves shows the whole list with levels, what is locked and what is equipped.
 - Saves from before the levels moved keep every move already learned (`save.known`).
@@ -15,7 +16,7 @@ How a Monari gets stronger in First Rift, and where each part lives. Numbers are
 
 ## Abilities
 
-Three per Monari, one active: from the start, at level 12, and at Bond 6 (`v2/abilities.js`). An ability is data: `modifiers` (always), `while` (as long as something is true) and `on` (when something happens). The words on screen come from the creator-facing description; `effectLines()` spells out the exact rule.
+Three per Monari, one active: from the start, at level 12, and at bond level 6 (`v2/abilities.js`). An ability is data: `modifiers` (always), `while` (as long as something is true) and `on` (when something happens). The words on screen come from the creator-facing description; `effectLines()` spells out the exact rule.
 
 ## Stages
 
@@ -33,6 +34,8 @@ A stage is drawn from its own sheets of the same poses its young form uses, so e
 Playable now: Mirox, Volkrax, Volkarax, Galefang, Tempestik, Noxvane. The other stages on the creator's evolution sheets are listed in the game as known, with battle art to come. No stage is listed that is not on a creator sheet.
 
 Astral Bloom stays what it was: a passing state of Uvee, not a stage.
+
+**Why change mid-duel at all?** A stage reached by Ascending hits harder than the same stage used as an anchor (+18% for every step above the anchor), and a small anchor keeps the fast Aura. The price is Sync: run out and the partner is tired for three seconds. A high anchor is steady and never runs out, but Aura comes back slower all duel and the body is a bigger, slower target. `evolveCompare()` shows both sides on the evolution card and the Stages tab.
 
 ## Weather
 

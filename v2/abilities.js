@@ -1,6 +1,6 @@
 // Abilities: what a Monari is, rather than what it does. Every species has
 // three and uses one at a time. The first is there from the start, the second
-// wakes up at level 12, and the third only opens to a bonder it trusts (Bond 6).
+// wakes up at level 12, and the third only opens to a bonder it trusts (bond level 6).
 //
 // An ability is data, not code. Three kinds of effect, freely combined:
 //   modifiers  always on (the same fields the duel has always read)
@@ -101,7 +101,7 @@ export const NEW_ABILITIES = [
   ...Object.values(NEW_LINES).flatMap(line => line.abilities.map(row => A(...row))),
 ];
 const NEW = Object.fromEntries(NEW_ABILITIES.map(a => [a.id, a]));
-// [at level 12, at Bond 6]
+// [at level 12, at bond level 6]
 const GROWS_INTO = {
   flarepaw: ["inner-ignition", "flare-step"], droplet: ["riptide", "tidal-fury"], sproutodon: ["verdant-veins", "solar-bloom"],
   umbrelette: ["night-feeder", "abyss-nerve"], miko: ["counter-rhythm", "unwavering"], voltkit: ["static-coat", "storm-heart"],
@@ -119,7 +119,7 @@ export function abilitiesOf(monari, id) {
     ...(bond ? [{ ...abilityWords(NEW[bond]), unlock: { bond: BOND_ABILITY_LEVEL } }] : [])];
 }
 export const abilityUnlocked = (ability, partner) => partner.level >= (ability.unlock.level || 1) && partner.bondLevel >= (ability.unlock.bond || 1);
-export const unlockText = ability => ability.unlock.bond ? "Unlocks at Bond " + ability.unlock.bond : ability.unlock.level > 1 ? "Unlocks at Lv. " + ability.unlock.level : "From the start";
+export const unlockText = ability => ability.unlock.bond ? "Unlocks at bond level " + ability.unlock.bond : ability.unlock.level > 1 ? "Unlocks at Lv. " + ability.unlock.level : "From the start";
 export function activeAbility(monari, id, partner, chosen) {
   const list = abilitiesOf(monari, id);
   return list.find(a => a.id === chosen && abilityUnlocked(a, partner)) || list[0];

@@ -19,7 +19,12 @@ const stills = new Map();
 // avoiding duplicate decoded textures. GPU textures are disposable,
 // compressed WebP bytes are kept for quick re-entry and repeated moves.
 // A stage change adds the grown form's own sheets.
-const maxClips = 22;
+// Two lines of three stages need 24 pose sheets between them.
+const maxClips = 30;
+// The standing drawing of every form seen so far. While a sheet is on its way, or has been
+// let go, a form is shown by its own body: never by an earlier stage.
+const standing = new Map();
+const stand = (id, image) => { standing.delete(id); standing.set(id, image); if (standing.size > 16) standing.delete(standing.keys().next().value); };
 // The black line round people on the map, in pixels of their 480 px drawing.
 const PEOPLE_LINE = 2;
 function archive(name) {
@@ -108,7 +113,8 @@ function creatureClip(id, clip) {
 export function creature(id, clip = "idle", frame = 0) {
   if (poseOnly(id) && !clip.startsWith("pose-")) [clip, frame] = POSE_FOR[clip] || ["pose-b", 0];
   const { images } = creatureClip(id, clip);
-  return images[timelineFrame(frame,images.length)] || images[0] || null;
+  if (images[0] && clip === (poseOnly(id) ? "pose-b" : "idle") && standing.get(id) !== images[0]) stand(id, images[0]);
+  return images[timelineFrame(frame,images.length)] || images[0] || standing.get(id) || null;
 }
 export function warmCreature(id) {
   return creatureClip(id, poseOnly(id) ? "pose-b" : "idle").ready;
@@ -144,6 +150,11 @@ export function person(id, dir = "down", frame = 0, gait = "walk") {
   return personStill(id);
 }
 
+// Someone other than the player walking by: twelve frames, drawn facing left.
+export function stroller(id, frame) {
+  const { images } = animation("bonders/" + id, "side", id + "-bonder", 12, 1);
+  return images[((frame % 12) + 12) % 12] || images[0] || null;
+}
 export function personStill(id) {
   if(!stills.has(id)){stills.set(id,null);const image=new Image();image.onload=()=>stills.set(id,outlineCel(image,PEOPLE_LINE*image.naturalHeight/480));image.src="/v2/assets/hd/bonders/"+id+"/down/00.webp";}
   return stills.get(id);

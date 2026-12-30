@@ -15,7 +15,7 @@ import {protectDisplayVocabulary} from "./vocabulary.js";
 import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique,knows,moveLibrary} from "./loadouts.js";
-import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
+import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,evolveCompare,escapeHTML} from "./rpg-views.js";
 import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView} from "./menu-views.js";
 import {bondChip,chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
@@ -54,7 +54,7 @@ import {
   warmStage,
 } from "./media.js";
 import { prepareArena } from "./world-art.js";
-import { Field } from "./field.js";
+import { Field, partnerSkin } from "./field.js";
 import { COMBAT, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
@@ -73,7 +73,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.5";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.6";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -213,7 +213,7 @@ function burstMovie(actor) {
 async function meetErix(record) {
   const fight = () => startBattle(save.active, record?.id || "uvee", "erix", record);
   app.dataset.loading = "The Observation Terrace…";
-  let art = null; try { art = await prepareSummit(save.avatar); } catch {}
+  let art = null; try { art = await prepareSummit(save.avatar, partnerSkin(save, save.active)); } catch {}
   delete app.dataset.loading; if (mode !== "field" || movie) return;
   if (!art) { story("erix", "Erix", "You climbed all this way just to stare? Uvee, take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
   metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
@@ -223,7 +223,7 @@ function scenes() {
   modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div></div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="codex-grid">' + shows.map(e => '<button type="button" class="codex-card" data-do="scene-' + e.key + '"><img src="' + portrait(e.key) + '" alt="" loading="lazy"><strong>' + e.name + '</strong><small>' + monari[e.id].moves[3] + '</small></button>').join("") + "</div>", async act => {
     const key = act.slice(6), entry = dexEntry(key), id = entry?.id || key, skin = entry?.key || key, back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
     const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
-    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player"); else await Promise.all([prepareWholeBurst(id, bonder, skin), warmCreature(rival)]); } catch {}
+    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player", save?.active ? partnerSkin(save, save.active) : "droplet"); else await Promise.all([prepareWholeBurst(id, bonder, skin), warmCreature(rival)]); } catch {}
     delete app.dataset.loading; if (mode !== "title" || movie) return;
     const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, skin, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
     if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
@@ -546,7 +546,7 @@ function offerWild(){
   modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><h2>A wild '+monari[record.id].name+'!</h2><div class="chips">'+levelChip(record.level)+elementBadges(monari[record.id])+'</div><p>Win the duel, and you can ask it to join your team.</p><div class="result-actions">'+button("engage","Duel","gold","swords")+button("leave","Leave it alone")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
 }
 function fieldStation(){
-  const reported=submitResearch(save);healTeam(save);persist();
+  const reported=submitResearch(save);healTeam(save);persist();renderFieldHUD();
   story("warren_ellis","Dr. Warren Ellis","Your whole team is healed up and ready to go. "+(reported?"Thanks for telling me about the "+(reported===1?"new Monari":reported+" new Monari")+" you found! ":"")+"You’ve met "+save.seen.length+" kind"+(save.seen.length===1?"":"s")+" of Monari so far. Keep it up!",null,"Thanks, Doc!");
 }
 /* ── The story: chapters.js says what happens, this makes it happen ── */
@@ -554,7 +554,7 @@ let talk=null,card=null;
 function tell(lines,done){
   if(!lines?.length){done?.();return;}
   cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
-  talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();});
+  talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();},mode==="field"?field?.walkOns:null);
 }
 // Called whenever the field is ready: picks the story up exactly where it was left.
 function resumeStory(){
@@ -579,7 +579,7 @@ function runStory(){
     if(taskOf(beat)){story.step=DOING;story.got=[];persist();if(field)field.waitingStory=false;renderFieldHUD();if(beat.echo)hint("Watch the light, then touch the crystals in the same order");return;}
     finishBeat();
   };
-  tell(again?beat.say.filter(l=>!["fx","ask","name","seal","if"].includes(l[0])).slice(-1):beat.say,go);
+  tell(again?beat.say.filter(l=>!["fx","ask","name","seal","if","enter"].includes(l[0])).slice(-1):beat.say,go);
 }
 function storyTask(beat,story){
   const pick=field?.spot?.pick;if(pick===undefined)return;
@@ -713,7 +713,7 @@ function growthMoments(rewards,done){
     if(kind==="move"){teach(r.id,key,{fresh:true,done:next});return;}
     if(kind==="stage"){
       const form=stageOf(r.id,r.stage);chime();
-      modal("result",'<div class="result-art evolve"><img class="evolve-from" src="'+portrait(stageSkin(r.id,r.stage-1))+'" alt=""><img class="evolve-to" src="'+portrait(form.id)+'" alt=""></div><h2>'+name+' can evolve into '+form.name+'!</h2><p>Press <b>Ascend</b> during a duel to change into '+form.name+' for a while. Or set '+form.name+' as your Soul Anchor to start every duel that way.</p><div class="result-actions">'+button("ascend-ok","Stay as "+stageName(monari,r.id,anchorStage(r.id,save.partners[r.id].level,save.anchors?.[r.id])),"gold","crest")+button("anchor","Start as "+form.name)+'</div>',act=>{if(act==="anchor"){reanchor(save,r.id,r.stage);persist();}next();});return;
+      modal("result",'<div class="result-art evolve"><img class="evolve-from" src="'+portrait(stageSkin(r.id,r.stage-1))+'" alt=""><img class="evolve-to" src="'+portrait(form.id)+'" alt=""></div><h2>'+name+' can evolve into '+form.name+'!</h2>'+evolveCompare(r.stage)+'<p class="hush">You can switch any time in '+name+'’s Stages tab.</p><div class="result-actions">'+button("ascend-ok","Stay as "+stageName(monari,r.id,anchorStage(r.id,save.partners[r.id].level,save.anchors?.[r.id])),"gold","crest")+button("anchor","Start as "+form.name)+'</div>',act=>{if(act==="anchor"){reanchor(save,r.id,r.stage);persist();}next();});return;
     }
     const ability=abilitiesOf(monari,r.id).find(a=>a.id===r.ability);
     modal("result",'<div class="result-art"><img src="'+portrait(r.id)+'" alt=""></div><h2>New ability: '+ability.name+'</h2><p>'+ability.description+'</p><p class="hush">'+name+' can only use one ability at a time. You can change it later.</p><div class="result-actions">'+button("use","Use "+ability.name,"gold","crest")+button("keep","Keep the current one")+'</div>',act=>{if(act==="use"){chooseAbility(save,r.id,r.ability);persist();}next();});
@@ -1320,6 +1320,7 @@ function tick(t) {
       if (btn)
         btn.textContent = near==="story"?(storyOf(save).step===DOING?"Touch":"Talk"):(["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
     }
+    else if (panel === "talk") field.linger(elapsed);
     if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); if (fieldFrames % 3 === 1) { const mini = screen.querySelector(".hud-map canvas"); if (mini) field.drawMini(mini); } keepPace(t); }
   } else if (mode === "battle" && duel) {
     for (let i = 0; i < steps && !panel && !movie; i++) duel.update(dt);

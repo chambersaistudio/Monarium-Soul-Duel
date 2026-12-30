@@ -5,7 +5,7 @@ Scenes are drawn key frames moved by code on the game canvas. Ultimates are film
 - `v2/cinema/shots.js` shared shots: eyes, the bonder's call (split screen), titles, breaking the picture open
 - `v2/cinema/bursts.js` one entry per Monari: colours, title words, hero shot, finisher, and how it opens onto the battle
 - `v2/cinema/film.js` filmed ultimates, seen through the opponent's eyes. One clip per Monari; plays after the eyes and the bonder's call. If a device will not play it, the drawn movie in `bursts.js` plays instead.
-- `v2/cinema/summit.js` the terrace scene, as beats; a beat with a line waits for a tap
+- `v2/cinema/summit.js` the terrace scene, as beats; a beat with a line waits for a tap. A beat with answers shows them when its line is done; the player then says the answer aloud, close up (`YOURS` beats), and Erix replies to that
 - `v2/cinema/face.js` lip-sync, blinks and expression patches; `warp.js` wind for hair, coats and tails
 - `v2/cinema/talk.js` dialogue box, microphone and answers; `player.js` loading, clock, sound and taps
 - `tools/hd-art/cinema/` picture and sound preparation. `sound.py` rewrites `voices.js`, so a new voice brings its own lip-sync.
@@ -15,6 +15,8 @@ Making an ultimate: Director OS, project Monarium, the game workflow. Kling 4.5 
 Rules: drawn movies stay under six seconds, filmed ultimates under nine with the call, and all can be skipped. A device set to reduced motion skips them.
 Hits do not flash the whole screen; keep full-screen light and dark changes to three a second at most.
 Bonders with a call drawing: player, Amari, Erix. Others cut straight from the eyes to the Monari.
+`sound.py --voices` adds only lines that `voices.js` does not have yet. ElevenLabs voices: Erix `pvz5pZH7zLQiyyZSo8yZ`, the player `P8dns5xtvcolgwsr50mm` (both eleven_v4).
+An iPhone mutes the audio context with the ring switch, can leave it "interrupted" after a call or a locked screen, and ignores the volume of an audio tag. `media.js` asks for the media channel, wakes or remakes the context, and pauses the music instead of turning it down.
 Voices are placeholders until the creator picks them. Amari's voice is the creator's pick, "Amari Chill B" (Dec 27): a designed adult voice, chill and low-key, raised to about 203 Hz (`pitch 203, formant 1.05` in Praat's Change gender). New lines need the same raise.
 
 ## Specials for everyone

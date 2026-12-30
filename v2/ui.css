@@ -216,3 +216,10 @@
 .story-skip{font:400 15px var(--display);border:2px solid #8f7df0;background:#1b1442d9}.story-ask button,.story-name button{font:400 18px/1.25 var(--display);background:linear-gradient(#45339ff2,#2a2060f2);border-color:#a897ff}
 .story-name{border-color:var(--rim);background:linear-gradient(#251c58f5,#130f2bf5)}.story-name h3,.story-seal h3{font:400 23px/1.15 var(--display)}.story-seal h3{font-size:30px}.story-name label,.story-name input,.story-seal p,.story-end p{font-family:var(--body)}.story-name .go{color:#2b1a05;background:linear-gradient(#ffe39a,#f2b63c);border-color:#fff1c4}.story-end h2{font:400 44px/1.05 var(--display)}
 .chapter-card h2{font:400 clamp(34px,9vw,58px)/1.08 var(--display)}.chapter-card small{letter-spacing:.02em;text-transform:none;font:800 18px var(--body)}
+/* Two ways to use an evolution, side by side */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px;text-align:left}
+.versus section{padding:12px;border-radius:14px;background:#17113a;border:2px solid #5a48ad}
+.versus h4{font:400 17px/1.15 var(--display);margin:0 0 8px;color:#fff}
+.versus ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.versus li{display:grid;grid-template-columns:18px 1fr;gap:7px;font:600 14px/1.35 var(--body);color:var(--ink-hi)}
+.versus svg{width:15px;height:15px;margin-top:2px;fill:currentColor}.versus .good svg{color:#7be08d}.versus .bad svg{color:#ff8d9b}.versus b{color:#fff}

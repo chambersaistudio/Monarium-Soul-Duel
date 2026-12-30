@@ -13,6 +13,8 @@ export const BONDER_FRAME = Object.freeze({
   footX: 160,
   footY: 456,
 });
+// The side walks of everyone else are cut wider: coats and long strides need the room.
+export const STROLL_FRAME = Object.freeze({ width: 420, height: 480, footX: 210, footY: 456 });
 export const starters = ["flarepaw", "droplet", "sproutodon"];
 export const combatMonari = [...starters, "umbrelette", "miko", "voltkit", "pangnor", "pufflet", "uvee", ...surveyIds];
 export const combatSkins = ["uvee-astral"];

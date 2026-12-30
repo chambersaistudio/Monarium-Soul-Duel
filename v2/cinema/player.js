@@ -1,10 +1,11 @@
 // Plays the movies inside the game: loads the pictures and sound, keeps the clock,
 // and turns taps into "next", "skip", "voices off" and answers.
 import { clamp01 } from "../fx/kit.js";
-import { person, warmWalker, loadClip, playClip, duckMusic, voicesEnabled, setVoices, soundEnabled, setSound } from "../media.js";
+import { avatar as portraitOf } from "../data.js";
+import { creature, person, warmCreature, warmWalker, loadClip, playClip, duckMusic, voicesEnabled, setVoices, soundEnabled, setSound } from "../media.js";
 import { CUES, hasMovie, movieArt, movieLength, movieOpens, movieSound, drawBurstMovie, forgetStill } from "./bursts.js";
 import { FILM_LEAVE, STALL, drawFilm, filmLength, filmOpens, filmSound, hasFilm, loadFilm } from "./film.js";
-import { BEATS, FIRST, beatLength, drawSummit, gather, summitArt } from "./summit.js";
+import { BEATS, FIRST, YOURS, beatLength, drawSummit, gather, summitArt } from "./summit.js";
 import { drawSkip, setEdges, talkLayout } from "./talk.js";
 import { SECONDS } from "./voices.js";
 const SOUND = "/v2/assets/cinema/sound/", VOICE = "/v2/assets/cinema/voice/";
@@ -32,7 +33,9 @@ export function prepareBurst(id, bonder, skin = id) {
 // The scene list can wait for the film; a fight never does.
 export const prepareWholeBurst = (id, bonder, skin = id) => prepareBurst(id, bonder, skin).then(() => ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null) + ":" + skin)?.filming);
 const burstReady = (id, bonder, skin = id) => { const entry = ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null) + ":" + skin); return entry?.art ? entry : null; };
-export const prepareSummit = avatar => Promise.all([Promise.all([load(summitArt()), warmWalker(avatar)]).then(([art]) => gather({ ...art, ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => ["walk" + i, person(avatar, "up", i)])) })), loadFont(), ...Object.values(BEATS).filter(b => b.voice).map(b => loadClip(VOICE + b.voice + ".mp3")), ...["summit", "soul", "coat", "uvee-fly"].map(n => loadClip(SOUND + n + ".mp3"))]).then(([art]) => art);
+// Another Bonder than the player's own has a portrait here and no recorded lines.
+const myArt = who => { const art = summitArt(); return who === "player" ? art : { ...Object.fromEntries(Object.entries(art).filter(([k]) => !k.startsWith("you_"))), you_base: portraitOf(who) }; };
+export const prepareSummit = (avatar, partner = null) => Promise.all([Promise.all([load(myArt(avatar)), warmWalker(avatar), partner ? warmCreature(partner).catch(() => {}) : null]).then(([art]) => gather({ ...art, mute: avatar !== "player", partner: partner && creature(partner), ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => ["walk" + i, person(avatar, "up", i)])) })), loadFont(), ...Object.values(BEATS).filter(b => b.voice).map(b => loadClip(VOICE + b.voice + ".mp3")), ...["summit", "soul", "coat", "uvee-fly"].map(n => loadClip(SOUND + n + ".mp3"))]).then(([art]) => art);
 
 // The enemy's drawing, trimmed to its edges, for the shapes in the finisher.
 export function cutout(img) {
@@ -99,26 +102,27 @@ export class SummitScene {
     Object.assign(this, { host, art, done, auto, t: 0, stops: [], picked: -1 }); this.kind = "summit"; measureEdges(); this.controls = new Controls(host, "Story scene", () => this.tap()); duckMusic(0); this.air = () => {}; loadClip(SOUND + "summit.mp3").then(b => { if (!this.over) this.air = playClip(b, { volume: .5, loop: true }); }); this.enter(FIRST);
   }
   enter(id) { this.stopVoice?.(); this.beat = id; this.u = 0; this.spoken = false; this.picked = -1; this.cues = { release: [["soul", 3.05]], turn: [["coat", .38]], position: [["uvee-fly", .45]] }[id]?.slice() || []; this.controls.say(""); }
+  get asking() { const b = BEATS[this.beat]; return Boolean(b.answers) && (b.quick !== undefined || this.waiting); }
   get waiting() { const b = BEATS[this.beat]; return Boolean(b.line) && !b.auto && this.u >= beatLength(this.beat, SECONDS); }
   sound(name, volume = .7) { loadClip(SOUND + name + ".mp3").then(b => { if (!this.over) this.stops.push(playClip(b, { volume })); }); }
   update(dt) {
     this.t += dt; this.u += dt; const b = BEATS[this.beat];
     while (this.cues.length && this.u >= this.cues[0][1]) this.sound(this.cues.shift()[0]);
-    if (b.line && !this.spoken && this.u >= (b.say ?? 0)) { this.spoken = true; this.controls.say(b.line.name + ": " + b.line.text); if (b.voice && voicesEnabled()) { const asked = this.beat; loadClip(VOICE + b.voice + ".mp3").then(clip => { if (!this.over && this.beat === asked && voicesEnabled()) this.stopVoice = playClip(clip, { volume: 1 }); }); } }
+    if (b.line && !this.spoken && this.u >= (b.say ?? 0)) { this.spoken = true; this.controls.say(b.line.name + ": " + b.line.text); if (b.voice && voicesEnabled() && !(this.art.mute && YOURS.has(this.beat))) { const asked = this.beat; loadClip(VOICE + b.voice + ".mp3").then(clip => { if (!this.over && this.beat === asked && voicesEnabled()) this.stopVoice = playClip(clip, { volume: 1 }); }); } }
     if (this.picked >= 0 && this.t >= this.pickedAt + .32) { this.enter(b.next[this.picked]); return; }
     const over = this.u >= beatLength(this.beat, SECONDS); if (over && (!b.line || b.auto)) this.next(); else if (this.auto && over && this.u >= beatLength(this.beat, SECONDS) + (b.answers ? 1.1 : .25)) b.answers ? this.answer(0) : this.next();
   }
   next() { const b = BEATS[this.beat]; if (b.answers) return; if (b.next) this.enter(b.next); else this.finish(); }
-  answer(i) { if (this.picked < 0 && BEATS[this.beat].answers) { this.picked = i; this.pickedAt = this.t; } }
+  answer(i) { if (this.picked < 0 && this.asking) { this.picked = i; this.pickedAt = this.t; } }
   // One tap shows the whole line; the next one moves on.
-  tap() { const b = BEATS[this.beat]; if (b.answers || this.t < .4) return; if (b.auto || !b.line) return; if (this.waiting) this.next(); else if (this.u > (b.say ?? 0) + .15) { this.stopVoice?.(); this.u = beatLength(this.beat, SECONDS); } }
+  tap() { const b = BEATS[this.beat]; if (this.t < .4 || !b.line) return; if (YOURS.has(this.beat) && this.u > .5) return this.next(); if (b.auto || b.answers && (this.waiting || b.quick !== undefined)) return; if (this.waiting) this.next(); else if (this.u > (b.say ?? 0) + .15) { this.stopVoice?.(); this.u = beatLength(this.beat, SECONDS); } }
   toggleVoice() { const on = !voicesEnabled() || !soundEnabled(); setVoices(on); if (on && !soundEnabled()) setSound(true); if (!on) this.stopVoice?.(); }
   finish() { if (this.over) return; this.over = true; this.stopVoice?.(.15); this.air(.4); this.stops.forEach(stop => stop(.3)); duckMusic(1); this.controls.remove(); this.done?.(); }
   draw(c, w, h) {
-    const b = BEATS[this.beat], voice = voicesEnabled() && soundEnabled(), answers = b.answers || [], place = talkLayout(w, h, answers.length), talking = b.line && this.u >= (b.say ?? 0) - .15;
+    const b = BEATS[this.beat], voice = voicesEnabled() && soundEnabled(), answers = this.asking ? b.answers : [], place = talkLayout(w, h, answers.length), talking = b.line && this.u >= (b.say ?? 0) - .15;
     drawSummit(c, w, h, this.beat, this.u, this.t, { art: this.art, voice, seconds: SECONDS, waiting: this.waiting, picked: this.picked }); drawSkip(c, w, h, this.t, clamp01((this.t - .8) / .5));
     this.controls.button("skip", "Skip the scene", place.skip, () => this.finish()); const m = place.mic, r = Math.max(m.r, 22);
     this.controls.button("voice", voice ? "Turn voices off" : "Turn voices on", talking ? { x: m.x - r, y: m.y - r, w: r * 2, h: r * 2 } : null, () => this.toggleVoice());
-    for (let i = 0; i < 2; i++) this.controls.button("answer" + i, answers[i] || "Answer", answers[i] ? place.answers[i] : null, () => this.answer(i));
+    for (let i = 0; i < 3; i++) this.controls.button("answer" + i, answers[i] || "Answer", answers[i] ? place.answers[i] : null, () => this.answer(i));
   }
 }

@@ -73,5 +73,13 @@ Live on production at the creator's word ("you can push to main"). New effects f
 ## Dec 29, 2026 · Version 3.4: closer overworld, sharper art, Cosmic (Unsent)
 Live on production. The Aether type is now called Cosmic everywhere (`cosmic`, `library-cosmic-*`); old saves move over by themselves (campaign `ids` 3), the server has migration 011, and "Aether" stays as the word for the energy itself and in Aether Fen. The overworld camera is much closer and looks a little ahead of the walker, maps are painted sharper, and people have the black outline. New overworld screen from the creator's reference: partner card, round map, Items, Monarium and Menu buttons. A phone in Low Power Mode no longer drops to half resolution. Every battle pose has a bolder true-black outline (`LINE` in `tools/hd-art/battle-poses/cut.py`). Dialogue, choices and the naming box are small, and stay clear of the camera cut-out. Flarepaw, Droplet and Sproutodon have new Sunburst pictures. The creator is designing Sproutodon's stages himself (no wings).
 
-## Dec 29, 2026 · Version 3.5: new menus, new writing, fewer lessons (Unsent)
+## Dec 29, 2026 · Version 3.5: new menus, new writing, fewer lessons (posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798602627566509)
 All story, NPC, Monari, ability and move text rewritten in plain natural language. Every menu, duel and dialogue screen redesigned with one symbol and colour system. Field cut to Interact, Run and Menu. Region map and battle records added; all Monari info now lives in the Codex. One new move every five levels, and a move already in a slot unlocks there. Player keeps one size standing, walking and running. Droplet has his own outline back and stands level with Sproutodon. Thinner outlines in the field. Umbrelet's Neutral moves are plain white. Official name: Crystal Beast. Fixed: Watch scenes on the title screen did not open.
+
+## Dec 30, 2026 · Version 3.6: voices, walk-ins, wider move lists
+
+- The terrace scene: the player speaks each chosen reply aloud, with a new close-up that talks and blinks; two new replies from Erix, one more choice, and the partner joins the last shot
+- Voices and effects no longer go silent on an iPhone after a call, a locked screen or with the ring switch off, and the music steps aside for scenes
+- Everyone who speaks is on screen first: 13 characters got a twelve-frame side walk (Cade runs), and people walk off when a scene is over
+- Every Monari learns three or four moves of other elements that fit its body (29 lists), including Burrow Break, a real dig under the arena
+- A grown Monari is never drawn as its earlier stage while its sheets load; the health bar refills the moment Dr. Ellis heals the team; "Bond level"; the evolution card shows what evolving in the duel and starting evolved each cost

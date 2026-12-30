@@ -1,0 +1,70 @@
+// People arrive before they speak and leave when they are done, on their own feet.
+// Drawing stays in field.js; this decides where they walk and where they are now.
+import { nearestOpen, route, walkable } from '../maps/build.js';
+import { playableBonders } from '../cel-format.mjs';
+// Everyone with a side walk of their own. The rest bob along in their standing picture.
+export const STROLLERS = Object.freeze(['amir', 'cade', 'dwayne', 'erix', 'lucian', 'marcel', 'marina', 'renzo', 'sera', 'taren', 'vaela', 'warren_ellis', 'zyren']);
+const RUNS = new Set(['cade']), GHOSTS = new Set(['moon']);
+export const WALK = 60, RUN = 124, LONGEST = 2.8;
+const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const along = path => path.slice(1).reduce((sum, p, i) => sum + far(path[i], p), 0);
+export const canStroll = id => STROLLERS.includes(id) || playableBonders.includes(id);
+
+export class WalkOns {
+  // stage: { map, view(), player(), buddy(), people() } as the field sees them.
+  constructor(stage) { this.stage = stage; this.at = new Map(); this.hidden = new Set(); this.gone = []; }
+  // Inside the part of the picture that the words do not cover, all of them showing.
+  seen(p, inset = 10) { const v = this.stage.view(); return p.x > v.x + inset && p.x < v.x + v.w - inset && p.y - 44 > v.y && p.y < v.y + v.h * (v.h > v.w ? .74 : .70); }
+  // Not a pixel of them in the picture.
+  away(p) { const v = this.stage.view(); return p.x < v.x - 14 || p.x > v.x + v.w + 14 || p.y < v.y - 4 || p.y - 54 > v.y + v.h; }
+  hold(ids) { for (const id of ids) this.hidden.add(id); }
+  where(p) { return this.at.get(p.key || p.id) || p; }
+  // Everyone else in sight, where they stand now or are about to stand.
+  standing(id) { return this.stage.people().filter(o => o.id !== id && !this.hidden.has(o.id)).map(o => { const w = this.where(o); return w.path?.at(-1) || w; }); }
+  spotFor(p) {
+    const me = this.stage.player(), others = this.standing(p.id), side = p.x < me.x ? -1 : 1, buddy = this.stage.buddy();
+    const free = q => walkable(this.stage.map, q.x, q.y) && this.seen(q, 14) && far(q, me) > 22 && others.every(o => far(q, o) > 19) && (!buddy || far(q, buddy) > 15);
+    if (free(p)) return { x: p.x, y: p.y };
+    for (const [dx, dy] of [[36, -4], [46, 8], [34, -20], [54, -10], [52, 20], [30, 22], [18, -30], [58, 4]]) for (const s of [side, -side]) { const q = { x: me.x + dx * s, y: me.y + dy }; if (free(q)) return q; }
+    return null;
+  }
+  // The last stretch of a way, from the first step that is out of the picture.
+  trimmed(path) { const out = [path.at(-1)]; for (let i = path.length - 2; i >= 0; i--) { const a = path[i + 1], b = path[i], n = Math.max(1, Math.ceil(far(a, b) / 4)); for (let k = 1; k <= n; k++) { const q = { x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n }; if (this.away(q)) { out.push(q); return out.reverse(); } } out.push(b); } return null; }
+  wayIn(from, to, id = '') {
+    const me = this.stage.player(), avoid = [me, ...this.standing(id).filter(o => far(o, to) > 16 && far(o, from) > 16 && this.seen(o, 0))], v = this.stage.view(), tries = [];
+    const add = start => { const path = route(this.stage.map, start, to, avoid); if (far(path.at(-1), to) > 8) return; const cut = this.trimmed([...path, to]); if (cut) tries.push(cut); };
+    if (this.away(from)) add(from);
+    if (!tries.length || along(tries[0]) > 190) for (const [x, y] of [[v.x - 26, to.y], [v.x + v.w + 26, to.y], [to.x, v.y + v.h + 66], [to.x, v.y - 14], [v.x - 26, to.y + 50], [v.x + v.w + 26, to.y + 50]]) { const open = nearestOpen(this.stage.map, x, y); if (far(open, { x, y }) < 60 && this.away(open)) add(open); }
+    return tries.sort((a, b) => along(a) - along(b))[0] || null;
+  }
+  // Someone is about to speak or be seen. Returns how long to wait for them, in seconds.
+  enter(id) {
+    const p = this.stage.people().find(o => o.id === id); if (!p) { this.hidden.delete(id); return 0; }
+    const now = this.where(p), shy = this.hidden.has(id); if (!shy && this.at.get(p.key || id)?.path) return this.left(this.at.get(p.key || id));
+    if (!shy && this.seen(now, 4)) return 0;
+    const to = this.spotFor(now) || { x: now.x, y: now.y }, path = this.wayIn(now, to, id); this.hidden.delete(id);
+    if (!path) { this.at.set(p.key || id, { x: to.x, y: to.y, dir: 'down', stride: 0, since: 0 }); return .4; }
+    const length = along(path), speed = Math.max(RUNS.has(id) ? RUN : WALK, length / LONGEST), w = { ...path[0], path: path.slice(1), speed, run: speed > 95, dir: 'down', stride: 0 };
+    this.at.set(p.key || id, w); this.turn(w); return this.left(w) + .15;
+  }
+  left(w) { return w.path ? along([w, ...w.path]) / w.speed : 0; }
+  turn(w) { const next = w.path?.[0]; if (next && Math.abs(next.x - w.x) > .5) w.dir = next.x < w.x ? 'left' : 'right'; }
+  // The scene moved on: whoever is no longer needed walks out of the picture.
+  leave(old, now) {
+    for (const p of old) {
+      const key = p.key || p.id, from = this.where(p), same = now.find(n => (n.key || n.id) === key); if (this.hidden.has(p.id) || !this.seen(from, -8)) { if (!same) this.at.delete(key); continue; }
+      if (same && far(same, from) < 16) continue; const alone = { id: p.id, x: from.x, y: from.y, dir: 'down', stride: 0 }; this.at.delete(key);
+      if (same && this.seen(same, 0)) { const path = route(this.stage.map, from, same, [this.stage.player()]); this.at.set(key, { ...alone, path: [...path.slice(1), { x: same.x, y: same.y }], speed: WALK, run: false }); this.turn(this.at.get(key)); continue; }
+      const out = canStroll(p.id) && !GHOSTS.has(p.id) && this.wayIn({ x: -9999, y: -9999 }, alone, p.id); 
+      if (out) { const path = out.reverse(), w = { ...alone, path: path.slice(1), speed: RUNS.has(p.id) ? RUN : WALK + 8, run: RUNS.has(p.id) }; this.turn(w); this.gone.push(w); } else this.gone.push({ ...alone, fade: .6 });
+    }
+    this.hidden.clear();
+  }
+  step(w, dt) {
+    let go = w.speed * dt; while (go > 0 && w.path?.length) { const next = w.path[0], gap = far(w, next), move = Math.min(gap, go); if (gap > .01) { w.x += (next.x - w.x) / gap * move; w.y += (next.y - w.y) / gap * move; w.stride += move; } go -= move; if (move >= gap - .001) { w.path.shift(); this.turn(w); } if (!move) break; }
+    if (w.path && !w.path.length) { w.path = null; w.dir = 'down'; w.stride = 0; }
+  }
+  update(dt) { for (const w of this.at.values()) { if (w.path) this.step(w, dt); if (w.since !== undefined) w.since += dt; } for (const w of this.gone) if (w.path) this.step(w, dt); else w.fade = (w.fade ?? 0) - dt; if (this.gone.length) this.gone = this.gone.filter(w => w.path ? !this.away(w) : w.fade > 0); }
+  // Skip: everyone is simply where they were going.
+  settle() { this.hidden.clear(); for (const w of this.at.values()) if (w.path) { const end = w.path.at(-1); Object.assign(w, { x: end.x, y: end.y, path: null, dir: 'down', stride: 0 }); } }
+}

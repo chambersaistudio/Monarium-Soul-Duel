@@ -17,9 +17,9 @@ test('every mastery move has poses its Monari can strike, connects or helps, and
   if(t.profile?.travel===0&&t.kind==='melee')d.startAction(d.e,'strike');run(d,t.profile?.travel===0&&t.kind==='melee'?.12:0);assert.ok(d.move('tech0'),move.id);run(d,3);
   if(t.power)assert.ok(d.e.hp<before[0],move.id+' lands');else assert.ok(d.p.hp>before[1]||d.p.boosts.length>before[2]||d.skyType!==before[3]||d.p.aura>before[4],move.id+' helps');
  }});
-test('each Monari has three distinct abilities that unlock at 1, 12 and Bond 6, with rules in words',()=>{
+test('each Monari has three distinct abilities that unlock at 1, 12 and bond level 6, with rules in words',()=>{
  for(const id of ids){const list=abilitiesOf(monari,id);assert.equal(list.length,3);assert.equal(new Set(list.map((a:any)=>a.id)).size,3);for(const a of list.slice(1)){assert.ok(effectLines(a).length,a.id);assert.ok(!/undefined|NaN/.test(effectLines(a).join()),a.id);}}
- const s:any=createCampaign();selectStarter(s,'flarepaw');assert.match(chooseAbility(s,'flarepaw','inner-ignition'),/Lv. 12/);s.partners.flarepaw.level=12;assert.equal(chooseAbility(s,'flarepaw','inner-ignition'),'');assert.match(chooseAbility(s,'flarepaw','flare-step'),/Bond 6/);
+ const s:any=createCampaign();selectStarter(s,'flarepaw');assert.match(chooseAbility(s,'flarepaw','inner-ignition'),/Lv. 12/);s.partners.flarepaw.level=12;assert.equal(chooseAbility(s,'flarepaw','inner-ignition'),'');assert.match(chooseAbility(s,'flarepaw','flare-step'),/bond level 6/);
 });
 test('abilities change the numbers they promise',()=>{
  const deal=(ability:string,setup=(d:any)=>{})=>{const d=duel('flarepaw',{ability});setup(d);const hp=d.e.hp;d.attack(d.p,'cast',d.p.techniques[1]);d.damage(d.p,d.e,'cast',d.p.act);return hp-d.e.hp;};

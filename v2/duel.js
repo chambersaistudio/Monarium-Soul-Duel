@@ -640,6 +640,8 @@ export class Duel {
     stamp(0, 1);
     if (actor.flash > 0) { ctx.globalCompositeOperation = "lighter"; stamp(0, Math.min(.55, actor.flash * 5)); }
     ctx.restore();
+    // The earth it pushes up on the way.
+    if (pose.dy < -.2) { ctx.save(); ctx.translate(x + dir * pose.dx * size, ground + size * .012); for (const [px, w, h, tone] of [[-.10, .26, .055, "#6d5236"], [.06, .24, .085, "#8a6a45"], [.02, .14, .055, "#a98659"]]) { ctx.fillStyle = tone; ctx.beginPath(); ctx.moveTo((px * dir - w / 2) * size, 0); ctx.quadraticCurveTo(px * dir * size, -h * 2.3 * size * (1 + .08 * Math.sin(this.clock * 24 + px * 9)), (px * dir + w / 2) * size, 0); ctx.fill(); } ctx.restore(); }
   }
   drawCharge(ctx, x, y, size) {
     ctx.strokeStyle = this.charge > 0.43 ? "#ffe59a" : "#cfe8ef";
@@ -742,8 +744,9 @@ export class Duel {
         if (this.charging && actor === this.p) this.drawCharge(ctx, x, y, size);
         continue;
       }
-      const actionImage = (actor===this.p?this.artFrames?.[clip]?.[f]:null) || (actor.stage>1?null:creature(skin, clip, f)) || creature(actor.id, clip, f);
-      const img = actionImage || creature(actor.id, "idle", 0);
+      const actionImage = (actor===this.p?this.artFrames?.[clip]?.[f]:null) || (actor.stage>1?null:creature(skin, clip, f));
+      // A grown form is only ever drawn as itself.
+      const img = actionImage || creature(skin, "idle", 0) || (actor.stage>1?null:creature(actor.id, clip, f));
       ctx.save();
       ctx.translate(x, horizon + actorSize * 0.009);
       ctx.scale(actorSize * 0.28, actorSize * 0.045);

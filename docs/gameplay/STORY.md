@@ -6,6 +6,7 @@
 - `cast.js`: speakers and the five Pillars' teams. To swap in a Pillar's real partner, change their row in `PILLARS`.
 - `engine.js`: the player's place in the story, saved as `save.story`. Opponents keep pace with the player's active partner within a range per chapter. Losing restores the team and lets the player try again on the spot.
 - `view.js`: dialogue, choices, seals and chapter cards.
+- `walk-on.js`: nobody speaks from outside the picture. Whoever is off camera walks in first, and people no longer needed walk off. `['enter', who]` keeps someone hidden until that line. Side walks are twelve frames in `v2/assets/hd/bonders/<id>/side/`, redrawn from Amari's cycle with Nano Banana 3 and baked by `tools/hd-art/bonders/stroll.py`; add the id to `STROLLERS`.
 
 Character art: everyone is redrawn from the creator's own pictures (his Drive folder "Characters") with GPT Image 2.6 Sunburst, solo, as WebP. `tools/hd-art/portraits/cut.py people <masters>` makes `portrait.webp` (768 x 768) and `down/00.webp` (480 x 720, the same proportions as 320 x 480). Darcel is now called Marcel. The Pillars' own partners (Aquari, Tidelash, Seraphox, Ignirith, Cubrillion and the rest) and Luminox have no game art yet; existing Monari stand in for them.
 
