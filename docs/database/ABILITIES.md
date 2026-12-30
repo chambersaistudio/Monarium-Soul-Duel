@@ -32,6 +32,7 @@ Every Monari has three and uses one at a time.
 | Cosmic Resonance | Soul Burst turns on Astral Bloom for 8 seconds. Special attacks hit 15% harder while it lasts. | See description | Uvee (from the start) |
 | Counter Rhythm | Landing a counter restores 12 Aura and makes the next hit 20% stronger. | On a counter: +12 Aura, damage +20% (next hit) for 5s | Miko (unlocks at Lv. 12) |
 | Cryo Divinity | Moves cost 6% less Aura. | Always: technique Aura cost −6% | Glacia (from the start) |
+| Crystal Core | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Luminox (from the start) |
 | Current Surge | Sync recovers 25% faster. | Always: Sync recovery +25% | Zapolotl (from the start) |
 | Cursed Doll | As a doll, close-up hits hurt it 40% less and never stop it. Every one of them curses the attacker: 6% less damage each, up to five. The fifth curse wakes the doll up, and it transforms. Hits from far away tear its stitches: they do 30% more. | While it is still a doll: close-up damage taken −40%; While it is still a doll: ranged and ground damage taken +30%; When touched as a doll: the attacker is cursed, damage −6% for each, up to 5. At 5 it transforms | Ragrin (from the start) |
 | Cushion | Charged attacks and Soul Bursts do 18% less damage. | Always: charged and Soul Burst damage taken −18% | Lambeau (unlocks at Lv. 12) |
@@ -76,7 +77,6 @@ Every Monari has three and uses one at a time.
 | Hunter’s Moon | Hits 15% harder when the target is below 40% HP. | While the target is below 40% HP: damage +15% | Duskhare (unlocks at bond level 6) |
 | Hype Train | Every critical hit makes Flareodon 25% faster for 5 seconds. | On a critical hit: speed +25% for 5s | Flareodon (unlocks at bond level 6) |
 | Inner Ignition | Below 40% HP, his Fire attacks hit 20% harder. | While below 40% HP: Fire attacks +20% | Flarepaw (unlocks at Lv. 12) |
-| Inner Light | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Luminox (from the start) |
 | Kind Air | Its own healing restores 25% more. | Always: healing +25% | Halotus (from the start) |
 | Kind Flame | Aura comes back 10% faster. | Always: Aura recovery +10% | Kitserah (from the start) |
 | Kind Heart | Below 40% health, she takes 15% less damage. | While below 40% HP: damage taken −15% | Kitserah (unlocks at bond level 6) |

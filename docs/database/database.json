@@ -142,26 +142,26 @@
     },
     {
      "level": 45,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-4",
      "name": "Air Palm",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-fire-2",
+     "name": "Heat Wave",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-fire-7",
-     "name": "Fire Breath",
+     "id": "library-stone-8",
+     "name": "Fault Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-stone-8",
-     "name": "Fault Field",
+     "id": "library-fire-7",
+     "name": "Fire Breath",
      "start": false
     },
     {
@@ -178,14 +178,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -388,26 +388,26 @@
     },
     {
      "level": 45,
-     "id": "library-ice-5",
-     "name": "Glacier Rush",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-steel-4",
      "name": "Iron Fist",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-ice-5",
+     "name": "Glacier Rush",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "droplet-typhoon-kicks",
-     "name": "Typhoon Kicks",
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-light-0",
-     "name": "Gleam Bolt",
+     "id": "droplet-typhoon-kicks",
+     "name": "Typhoon Kicks",
      "start": false
     },
     {
@@ -425,7 +425,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -603,31 +603,31 @@
     {
      "level": 40,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 45,
-     "id": "library-flora-5",
-     "name": "Timber Rush",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-light-0",
      "name": "Gleam Bolt",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-flora-5",
+     "name": "Timber Rush",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "sproutodon-thorn-cage",
-     "name": "Thorn Cage",
+     "id": "library-stone-5",
+     "name": "Boulder Rush",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-stone-5",
-     "name": "Boulder Rush",
+     "id": "sproutodon-thorn-cage",
+     "name": "Thorn Cage",
      "start": false
     },
     {
@@ -798,14 +798,14 @@
     },
     {
      "level": 45,
-     "id": "umbrelette-3",
-     "name": "Midnight Pulse",
+     "id": "library-cosmic-2",
+     "name": "Orbital Push",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-cosmic-2",
-     "name": "Orbital Push",
+     "id": "umbrelette-3",
+     "name": "Midnight Pulse",
      "start": false
     },
     {
@@ -835,7 +835,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -1058,14 +1058,14 @@
     },
     {
      "level": 45,
-     "id": "miko-inner-stillness",
-     "name": "Inner Stillness",
+     "id": "library-fire-4",
+     "name": "Ember Fist",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-fire-4",
-     "name": "Ember Fist",
+     "id": "miko-inner-stillness",
+     "name": "Inner Stillness",
      "start": false
     },
     {
@@ -1095,7 +1095,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -1245,26 +1245,26 @@
     },
     {
      "level": 45,
-     "id": "library-thunder-1",
-     "name": "Twin Sparks",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-5",
      "name": "Slipstream Rush",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-thunder-1",
+     "name": "Twin Sparks",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-thunder-2",
-     "name": "Voltage Wave",
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-thunder-2",
+     "name": "Voltage Wave",
      "start": false
     },
     {
@@ -1281,14 +1281,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -1488,14 +1488,14 @@
     },
     {
      "level": 45,
-     "id": "library-steel-2",
-     "name": "Shrapnel Wave",
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "library-steel-2",
+     "name": "Shrapnel Wave",
      "start": false
     },
     {
@@ -1525,7 +1525,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -1744,26 +1744,26 @@
     },
     {
      "level": 45,
-     "id": "library-wind-2",
-     "name": "Crosswind",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-water-1",
      "name": "Twin Droplets",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-wind-2",
+     "name": "Crosswind",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "pufflet-vacuum-breath",
-     "name": "Vacuum Breath",
+     "id": "library-ice-7",
+     "name": "Polar Breath",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-ice-7",
-     "name": "Polar Breath",
+     "id": "pufflet-vacuum-breath",
+     "name": "Vacuum Breath",
      "start": false
     },
     {
@@ -1780,14 +1780,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -1961,26 +1961,26 @@
     },
     {
      "level": 45,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-2",
      "name": "Crosswind",
      "start": false
     },
     {
+     "level": 50,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "uvee-event-horizon",
-     "name": "Event Horizon",
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
+     "id": "uvee-event-horizon",
+     "name": "Event Horizon",
      "start": false
     },
     {
@@ -1998,7 +1998,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -2160,8 +2160,8 @@
     },
     {
      "level": 25,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -2172,8 +2172,8 @@
     },
     {
      "level": 35,
-     "id": "library-wind-6",
-     "name": "Razor Feather",
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
      "start": false
     },
     {
@@ -2184,32 +2184,32 @@
     },
     {
      "level": 45,
+     "id": "library-wind-6",
+     "name": "Razor Feather",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-thunder-0",
      "name": "Spark Bolt",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-light-5",
      "name": "Halo Rush",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "sparail-railgun",
      "name": "Railgun",
      "start": false
     },
     {
-     "level": 60,
+     "level": 65,
      "id": "library-steel-9",
      "name": "Alloy Ward",
-     "start": false
-    },
-    {
-     "level": 65,
-     "id": "library-thunder-9",
-     "name": "Grounding Ward",
      "start": false
     },
     {
@@ -2221,13 +2221,19 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-9",
+     "name": "Grounding Ward",
      "start": false
     }
    ]
@@ -2342,8 +2348,8 @@
     },
     {
      "level": 25,
-     "id": "library-water-0",
-     "name": "Tide Bolt",
+     "id": "ground-thunder",
+     "name": "Static Ground",
      "start": false
     },
     {
@@ -2354,8 +2360,8 @@
     },
     {
      "level": 35,
-     "id": "library-wind-1",
-     "name": "Twin Gusts",
+     "id": "library-water-0",
+     "name": "Tide Bolt",
      "start": false
     },
     {
@@ -2366,32 +2372,32 @@
     },
     {
      "level": 45,
+     "id": "library-wind-1",
+     "name": "Twin Gusts",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-flora-2",
      "name": "Petal Gust",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-light-2",
      "name": "Radiant Wave",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "library-flora-7",
      "name": "Spore Breath",
      "start": false
     },
     {
-     "level": 60,
+     "level": 65,
      "id": "budzap-root-socket",
      "name": "Root Socket",
-     "start": false
-    },
-    {
-     "level": 65,
-     "id": "library-flora-8",
-     "name": "Spore Garden",
      "start": false
     },
     {
@@ -2402,14 +2408,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -2458,6 +2464,12 @@
      "level": 999,
      "id": "library-thunder-0",
      "name": "Spark Bolt",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-flora-8",
+     "name": "Spore Garden",
      "start": false
     },
     {
@@ -2600,8 +2612,8 @@
     },
     {
      "level": 25,
-     "id": "library-light-2",
-     "name": "Radiant Wave",
+     "id": "ground-flora",
+     "name": "Garden Ground",
      "start": false
     },
     {
@@ -2612,8 +2624,8 @@
     },
     {
      "level": 35,
-     "id": "library-water-1",
-     "name": "Twin Droplets",
+     "id": "parting-gift",
+     "name": "Parting Gift",
      "start": false
     },
     {
@@ -2624,32 +2636,32 @@
     },
     {
      "level": 45,
+     "id": "second-dawn",
+     "name": "Second Dawn",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "bloomfawn-thorn-waltz",
      "name": "Thorn Waltz",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-wind-2",
-     "name": "Crosswind",
+     "level": 55,
+     "id": "rally-song",
+     "name": "Rally Song",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "library-flora-8",
      "name": "Spore Garden",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-flora-9",
-     "name": "Canopy Ward",
+     "id": "library-light-2",
+     "name": "Radiant Wave",
      "start": false
     },
     {
@@ -2661,13 +2673,19 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-flora-9",
+     "name": "Canopy Ward",
      "start": false
     },
     {
@@ -2834,26 +2852,26 @@
     },
     {
      "level": 45,
-     "id": "duskhare-moonlit-reaper",
-     "name": "Moonlit Reaper",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-cosmic-3",
      "name": "Rift Claw",
      "start": false
     },
     {
+     "level": 50,
+     "id": "duskhare-moonlit-reaper",
+     "name": "Moonlit Reaper",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-dark-4",
-     "name": "Dusk Palm",
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
      "start": false
     },
     {
@@ -2871,7 +2889,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -3039,7 +3057,7 @@
     {
      "level": 30,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -3056,14 +3074,14 @@
     },
     {
      "level": 45,
-     "id": "chipcub-boulder-toss",
-     "name": "Boulder Toss",
+     "id": "library-steel-5",
+     "name": "Alloy Ram",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-steel-5",
-     "name": "Alloy Ram",
+     "id": "chipcub-boulder-toss",
+     "name": "Boulder Toss",
      "start": false
     },
     {
@@ -3236,26 +3254,26 @@
     },
     {
      "level": 45,
-     "id": "library-light-2",
-     "name": "Radiant Wave",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-thunder-3",
      "name": "Arc Claw",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-light-2",
+     "name": "Radiant Wave",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "glintcub-flash-fang",
-     "name": "Flash Fang",
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "glintcub-flash-fang",
+     "name": "Flash Fang",
      "start": false
     },
     {
@@ -3273,7 +3291,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -3446,8 +3464,8 @@
     },
     {
      "level": 25,
-     "id": "library-stone-3",
-     "name": "Crag Claw",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -3458,8 +3476,8 @@
     },
     {
      "level": 35,
-     "id": "fang-snap",
-     "name": "Fang Snap",
+     "id": "library-stone-3",
+     "name": "Crag Claw",
      "start": false
     },
     {
@@ -3470,32 +3488,32 @@
     },
     {
      "level": 45,
+     "id": "fang-snap",
+     "name": "Fang Snap",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-fire-1",
      "name": "Cinder Twins",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-wind-2",
      "name": "Crosswind",
      "start": false
     },
     {
-     "level": 55,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
-     "start": false
-    },
-    {
      "level": 60,
-     "id": "burrow-break",
-     "name": "Burrow Break",
+     "id": "lavyke-cinder-dive",
+     "name": "Cinder Dive",
      "start": false
     },
     {
      "level": 65,
-     "id": "lavyke-cinder-dive",
-     "name": "Cinder Dive",
+     "id": "burrow-break",
+     "name": "Burrow Break",
      "start": false
     },
     {
@@ -3506,14 +3524,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -3556,6 +3574,12 @@
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-2",
+     "name": "Heat Wave",
      "start": false
     },
     {
@@ -3698,8 +3722,8 @@
     },
     {
      "level": 25,
-     "id": "library-light-1",
-     "name": "Twin Gleams",
+     "id": "ground-cosmic",
+     "name": "Starlit Ground",
      "start": false
     },
     {
@@ -3710,8 +3734,8 @@
     },
     {
      "level": 35,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
+     "id": "parting-gift",
+     "name": "Parting Gift",
      "start": false
     },
     {
@@ -3722,32 +3746,32 @@
     },
     {
      "level": 45,
+     "id": "library-light-1",
+     "name": "Twin Gleams",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "prism-bolt",
      "name": "Prism Bolt",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-ice-2",
-     "name": "Sleet Wave",
+     "level": 55,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "nimbli-wishing-star",
      "name": "Wishing Star",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-wind-8",
-     "name": "Cyclone Field",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-cosmic-8",
-     "name": "Gravity Field",
+     "id": "library-ice-2",
+     "name": "Sleet Wave",
      "start": false
     },
     {
@@ -3759,7 +3783,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -3772,6 +3796,12 @@
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-cosmic-8",
+     "name": "Gravity Field",
      "start": false
     },
     {
@@ -3934,14 +3964,14 @@
     },
     {
      "level": 45,
-     "id": "library-thunder-2",
-     "name": "Voltage Wave",
+     "id": "library-stone-8",
+     "name": "Fault Field",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-stone-8",
-     "name": "Fault Field",
+     "id": "library-thunder-2",
+     "name": "Voltage Wave",
      "start": false
     },
     {
@@ -3970,14 +4000,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -4202,26 +4232,26 @@
     },
     {
      "level": 45,
-     "id": "library-water-5",
-     "name": "Tidal Ram",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-ice-5",
      "name": "Glacier Rush",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-water-5",
+     "name": "Tidal Ram",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "lambeau-bounce-house",
-     "name": "Bounce House",
+     "id": "library-stone-5",
+     "name": "Boulder Rush",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-stone-5",
-     "name": "Boulder Rush",
+     "id": "lambeau-bounce-house",
+     "name": "Bounce House",
      "start": false
     },
     {
@@ -4239,7 +4269,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -4377,8 +4407,8 @@
     },
     {
      "level": 25,
-     "id": "library-ice-6",
-     "name": "Rime Feather",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -4389,8 +4419,8 @@
     },
     {
      "level": 35,
-     "id": "library-light-6",
-     "name": "Sun Feather",
+     "id": "library-ice-6",
+     "name": "Rime Feather",
      "start": false
     },
     {
@@ -4401,32 +4431,32 @@
     },
     {
      "level": 45,
+     "id": "library-light-6",
+     "name": "Sun Feather",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-water-2",
      "name": "Tidal Push",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-thunder-1",
      "name": "Twin Sparks",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "foamlet-whirlpool",
      "name": "Whirlpool",
      "start": false
     },
     {
-     "level": 60,
+     "level": 65,
      "id": "library-water-6",
      "name": "Rain Feather",
-     "start": false
-    },
-    {
-     "level": 65,
-     "id": "library-water-8",
-     "name": "Undertow Field",
      "start": false
     },
     {
@@ -4438,7 +4468,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -4511,6 +4541,12 @@
      "level": 999,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-water-8",
+     "name": "Undertow Field",
      "start": false
     },
     {
@@ -4655,26 +4691,26 @@
     },
     {
      "level": 45,
-     "id": "gemora-geode-slam",
-     "name": "Geode Slam",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-steel-1",
      "name": "Twin Rivets",
      "start": false
     },
     {
+     "level": 50,
+     "id": "gemora-geode-slam",
+     "name": "Geode Slam",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
+     "id": "library-ice-1",
+     "name": "Twin Icicles",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-ice-1",
-     "name": "Twin Icicles",
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
      "start": false
     },
     {
@@ -4692,7 +4728,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -4867,8 +4903,8 @@
     },
     {
      "level": 25,
-     "id": "library-stone-4",
-     "name": "Granite Palm",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -4879,32 +4915,32 @@
     },
     {
      "level": 35,
-     "id": "library-light-5",
-     "name": "Halo Rush",
+     "id": "library-stone-4",
+     "name": "Granite Palm",
      "start": false
     },
     {
      "level": 40,
-     "id": "library-wind-0",
-     "name": "Gust Bolt",
-     "start": false
-    },
-    {
-     "level": 45,
      "id": "gale-shear",
      "name": "Gale Shear",
      "start": false
     },
     {
+     "level": 45,
+     "id": "library-light-5",
+     "name": "Halo Rush",
+     "start": false
+    },
+    {
      "level": 50,
-     "id": "library-steel-4",
-     "name": "Iron Palm",
+     "id": "library-flora-4",
+     "name": "Bloom Palm",
      "start": false
     },
     {
      "level": 55,
-     "id": "library-flora-4",
-     "name": "Bloom Palm",
+     "id": "library-steel-4",
+     "name": "Iron Palm",
      "start": false
     },
     {
@@ -4934,13 +4970,19 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-wind-0",
+     "name": "Gust Bolt",
      "start": false
     },
     {
@@ -5097,26 +5139,26 @@
     },
     {
      "level": 45,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-steel-1",
      "name": "Twin Rivets",
      "start": false
     },
     {
+     "level": 50,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "prismaris-mirror-storm",
-     "name": "Mirror Storm",
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
+     "id": "prismaris-mirror-storm",
+     "name": "Mirror Storm",
      "start": false
     },
     {
@@ -5134,7 +5176,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -5350,14 +5392,14 @@
     },
     {
      "level": 45,
-     "id": "library-dark-1",
-     "name": "Twin Shadows",
+     "id": "library-fire-2",
+     "name": "Heat Wave",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
      "start": false
     },
     {
@@ -5387,7 +5429,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -5624,14 +5666,14 @@
     },
     {
      "level": 45,
-     "id": "library-dark-2",
-     "name": "Dread Wave",
+     "id": "library-cosmic-2",
+     "name": "Orbital Push",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-cosmic-2",
-     "name": "Orbital Push",
+     "id": "library-dark-2",
+     "name": "Dread Wave",
      "start": false
     },
     {
@@ -5660,14 +5702,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -5829,26 +5871,26 @@
     },
     {
      "level": 45,
-     "id": "voltigra-skyfall-point",
-     "name": "Skyfall Point",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-stone-4",
      "name": "Granite Palm",
      "start": false
     },
     {
+     "level": 50,
+     "id": "voltigra-skyfall-point",
+     "name": "Skyfall Point",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-thunder-4",
-     "name": "Thunder Palm",
+     "id": "library-steel-4",
+     "name": "Iron Palm",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-steel-4",
-     "name": "Iron Palm",
+     "id": "library-thunder-4",
+     "name": "Thunder Palm",
      "start": false
     },
     {
@@ -5866,7 +5908,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -6010,26 +6052,26 @@
     },
     {
      "level": 45,
-     "id": "library-dark-4",
-     "name": "Dusk Palm",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-cosmic-1",
      "name": "Binary Stars",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "vivix-dark-black-ring",
-     "name": "Black Ring",
+     "id": "library-steel-4",
+     "name": "Iron Fist",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-steel-4",
-     "name": "Iron Fist",
+     "id": "vivix-dark-black-ring",
+     "name": "Black Ring",
      "start": false
     },
     {
@@ -6047,7 +6089,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -6191,8 +6233,8 @@
     },
     {
      "level": 25,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "ground-light",
+     "name": "Dawn Ground",
      "start": false
     },
     {
@@ -6203,8 +6245,8 @@
     },
     {
      "level": 35,
-     "id": "library-thunder-4",
-     "name": "Thunder Fist",
+     "id": "rally-song",
+     "name": "Rally Song",
      "start": false
     },
     {
@@ -6215,32 +6257,32 @@
     },
     {
      "level": 45,
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-light-2",
      "name": "Radiant Wave",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-cosmic-1",
-     "name": "Binary Stars",
+     "level": 55,
+     "id": "library-thunder-4",
+     "name": "Thunder Fist",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "vivix-light-comet-hug",
      "name": "Comet Hug",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-flora-2",
-     "name": "Petal Gust",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
+     "id": "library-cosmic-1",
+     "name": "Binary Stars",
      "start": false
     },
     {
@@ -6252,13 +6294,19 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
@@ -6427,26 +6475,26 @@
     },
     {
      "level": 45,
-     "id": "glacia-aurora-verse",
-     "name": "Aurora Verse",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-2",
      "name": "Crosswind",
      "start": false
     },
     {
+     "level": 50,
+     "id": "glacia-aurora-verse",
+     "name": "Aurora Verse",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
+     "id": "library-water-8",
+     "name": "Undertow Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-water-8",
-     "name": "Undertow Field",
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
      "start": false
     },
     {
@@ -6464,7 +6512,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -6675,26 +6723,26 @@
     },
     {
      "level": 45,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-2",
      "name": "Crosswind",
      "start": false
     },
     {
+     "level": 50,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-cosmic-8",
-     "name": "Gravity Field",
+     "id": "library-dark-8",
+     "name": "Veil Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-dark-8",
-     "name": "Veil Field",
+     "id": "library-cosmic-8",
+     "name": "Gravity Field",
      "start": false
     },
     {
@@ -6712,7 +6760,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -6919,8 +6967,8 @@
     },
     {
      "level": 35,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
      "start": false
     },
     {
@@ -6931,14 +6979,14 @@
     },
     {
      "level": 45,
-     "id": "library-fire-1",
-     "name": "Cinder Twins",
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-fire-1",
+     "name": "Cinder Twins",
      "start": false
     },
     {
@@ -6967,14 +7015,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -7139,8 +7187,8 @@
     },
     {
      "level": 25,
-     "id": "library-ice-7",
-     "name": "Polar Breath",
+     "id": "ground-water",
+     "name": "Tide Ground",
      "start": false
     },
     {
@@ -7151,8 +7199,8 @@
     },
     {
      "level": 35,
-     "id": "library-light-0",
-     "name": "Gleam Bolt",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -7163,32 +7211,32 @@
     },
     {
      "level": 45,
+     "id": "library-ice-7",
+     "name": "Polar Breath",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-water-2",
      "name": "Tidal Push",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-wind-2",
-     "name": "Crosswind",
+     "level": 55,
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "corali-undertow",
      "name": "Undertow",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-stone-8",
-     "name": "Fault Field",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-water-6",
-     "name": "Rain Feather",
+     "id": "library-wind-2",
+     "name": "Crosswind",
      "start": false
     },
     {
@@ -7199,14 +7247,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -7243,6 +7291,12 @@
      "level": 999,
      "id": "pulse-drive",
      "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-water-6",
+     "name": "Rain Feather",
      "start": false
     },
     {
@@ -7401,26 +7455,26 @@
     },
     {
      "level": 45,
-     "id": "voltiger-triple-bolt-rush",
-     "name": "Triple Bolt Rush",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "burrow-break",
      "name": "Burrow Break",
      "start": false
     },
     {
+     "level": 50,
+     "id": "voltiger-triple-bolt-rush",
+     "name": "Triple Bolt Rush",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-thunder-3",
-     "name": "Arc Claw",
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "library-thunder-3",
+     "name": "Arc Claw",
      "start": false
     },
     {
@@ -7438,7 +7492,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -7553,50 +7607,50 @@
     },
     {
      "level": 20,
-     "id": "pulse-drive",
-     "name": "Pulse Drive",
-     "start": false
-    },
-    {
-     "level": 25,
-     "id": "library-light-6",
-     "name": "Sun Feather",
-     "start": false
-    },
-    {
-     "level": 30,
      "id": "library-thunder-0",
      "name": "Spark Bolt",
      "start": false
     },
     {
-     "level": 35,
-     "id": "library-steel-6",
-     "name": "Steel Quill",
+     "level": 25,
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
-     "level": 40,
+     "level": 30,
      "id": "gale-shear",
      "name": "Gale Shear",
      "start": false
     },
     {
-     "level": 45,
+     "level": 35,
+     "id": "library-light-6",
+     "name": "Sun Feather",
+     "start": false
+    },
+    {
+     "level": 40,
      "id": "library-thunder-1",
      "name": "Twin Sparks",
      "start": false
     },
     {
+     "level": 45,
+     "id": "library-steel-6",
+     "name": "Steel Quill",
+     "start": false
+    },
+    {
      "level": 50,
-     "id": "library-ice-2",
-     "name": "Sleet Wave",
+     "id": "boltling-thunder-feathers",
+     "name": "Thunder Feathers",
      "start": false
     },
     {
      "level": 55,
-     "id": "boltling-thunder-feathers",
-     "name": "Thunder Feathers",
+     "id": "library-ice-2",
+     "name": "Sleet Wave",
      "start": false
     },
     {
@@ -7620,7 +7674,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -7645,6 +7699,12 @@
      "level": 999,
      "id": "library-wind-0",
      "name": "Gust Bolt",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
      "start": false
     },
     {
@@ -7777,8 +7837,8 @@
     },
     {
      "level": 25,
-     "id": "library-water-2",
-     "name": "Tidal Push",
+     "id": "ground-thunder",
+     "name": "Static Ground",
      "start": false
     },
     {
@@ -7789,8 +7849,8 @@
     },
     {
      "level": 35,
-     "id": "library-light-1",
-     "name": "Twin Gleams",
+     "id": "parting-gift",
+     "name": "Parting Gift",
      "start": false
     },
     {
@@ -7801,32 +7861,32 @@
     },
     {
      "level": 45,
+     "id": "rally-song",
+     "name": "Rally Song",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "prism-bolt",
      "name": "Prism Bolt",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-ice-0",
-     "name": "Frost Dart",
+     "level": 55,
+     "id": "library-water-2",
+     "name": "Tidal Push",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "stellison-battery-drain",
      "name": "Battery Drain",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-cosmic-8",
-     "name": "Gravity Field",
+     "id": "library-light-1",
+     "name": "Twin Gleams",
      "start": false
     },
     {
@@ -7838,7 +7898,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -7851,6 +7911,12 @@
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-cosmic-8",
+     "name": "Gravity Field",
      "start": false
     },
     {
@@ -7913,8 +7979,7 @@
    "id": "luminox",
    "name": "Luminox",
    "elements": [
-    "Stone",
-    "Light"
+    "Stone"
    ],
    "taxonomy": [
     "Golem"
@@ -7933,7 +7998,7 @@
    "abilities": [
     {
      "id": "luminox-passive",
-     "name": "Inner Light",
+     "name": "Crystal Core",
      "unlock": "From the start"
     },
     {
@@ -7978,7 +8043,7 @@
     {
      "level": 3,
      "id": "luminox-1",
-     "name": "White Ray",
+     "name": "Crystal Ray",
      "start": true
     },
     {
@@ -8001,8 +8066,8 @@
     },
     {
      "level": 20,
-     "id": "library-light-0",
-     "name": "Gleam Bolt",
+     "id": "library-stone-0",
+     "name": "Stone Dart",
      "start": false
     },
     {
@@ -8013,8 +8078,8 @@
     },
     {
      "level": 30,
-     "id": "library-light-5",
-     "name": "Halo Rush",
+     "id": "library-stone-5",
+     "name": "Boulder Rush",
      "start": false
     },
     {
@@ -8025,38 +8090,38 @@
     },
     {
      "level": 40,
-     "id": "library-light-1",
-     "name": "Twin Gleams",
+     "id": "library-stone-1",
+     "name": "Twin Pebbles",
      "start": false
     },
     {
      "level": 45,
-     "id": "library-light-2",
-     "name": "Radiant Wave",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-ice-1",
      "name": "Twin Icicles",
      "start": false
     },
     {
-     "level": 55,
+     "level": 50,
      "id": "luminox-mirror-orbs",
-     "name": "Gathering Light",
+     "name": "Orb Focus",
      "start": false
     },
     {
-     "level": 60,
+     "level": 55,
      "id": "library-steel-8",
      "name": "Magnet Field",
      "start": false
     },
     {
+     "level": 60,
+     "id": "library-stone-2",
+     "name": "Gravel Wave",
+     "start": false
+    },
+    {
      "level": 65,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
+     "id": "library-stone-8",
+     "name": "Fault Field",
      "start": false
     },
     {
@@ -8068,7 +8133,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -8085,26 +8150,8 @@
     },
     {
      "level": 999,
-     "id": "library-stone-5",
-     "name": "Boulder Rush",
-     "start": false
-    },
-    {
-     "level": 999,
-     "id": "library-stone-8",
-     "name": "Fault Field",
-     "start": false
-    },
-    {
-     "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
-     "start": false
-    },
-    {
-     "level": 999,
-     "id": "library-stone-2",
-     "name": "Gravel Wave",
      "start": false
     },
     {
@@ -8127,26 +8174,8 @@
     },
     {
      "level": 999,
-     "id": "library-light-9",
-     "name": "Radiant Ward",
-     "start": false
-    },
-    {
-     "level": 999,
-     "id": "library-stone-0",
-     "name": "Stone Dart",
-     "start": false
-    },
-    {
-     "level": 999,
      "id": "library-stone-9",
      "name": "Stone Ward",
-     "start": false
-    },
-    {
-     "level": 999,
-     "id": "library-stone-1",
-     "name": "Twin Pebbles",
      "start": false
     },
     {
@@ -8249,62 +8278,62 @@
     },
     {
      "level": 20,
-     "id": "pulse-drive",
-     "name": "Pulse Drive",
-     "start": false
-    },
-    {
-     "level": 25,
-     "id": "library-steel-4",
-     "name": "Iron Fist",
-     "start": false
-    },
-    {
-     "level": 30,
      "id": "library-stone-0",
      "name": "Stone Dart",
      "start": false
     },
     {
-     "level": 35,
-     "id": "library-light-4",
-     "name": "Lumen Fist",
+     "level": 25,
+     "id": "ground-stone",
+     "name": "Crystal Ground",
      "start": false
     },
     {
-     "level": 40,
+     "level": 30,
      "id": "library-ice-5",
      "name": "Glacier Rush",
      "start": false
     },
     {
-     "level": 45,
+     "level": 35,
+     "id": "library-steel-4",
+     "name": "Iron Fist",
+     "start": false
+    },
+    {
+     "level": 40,
      "id": "library-ice-4",
      "name": "Frost Palm",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-stone-5",
-     "name": "Boulder Rush",
+     "level": 45,
+     "id": "library-light-4",
+     "name": "Lumen Fist",
      "start": false
     },
     {
-     "level": 55,
+     "level": 50,
      "id": "quartzen-hammer-of-ice",
      "name": "Hammer of Ice",
      "start": false
     },
     {
+     "level": 55,
+     "id": "library-stone-5",
+     "name": "Boulder Rush",
+     "start": false
+    },
+    {
      "level": 60,
-     "id": "library-ice-0",
-     "name": "Frost Dart",
+     "id": "library-ice-9",
+     "name": "Ice Ward",
      "start": false
     },
     {
      "level": 65,
-     "id": "library-ice-9",
-     "name": "Ice Ward",
+     "id": "library-ice-0",
+     "name": "Frost Dart",
      "start": false
     },
     {
@@ -8316,7 +8345,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -8335,6 +8364,12 @@
      "level": 999,
      "id": "library-stone-4",
      "name": "Granite Palm",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
      "start": false
     },
     {
@@ -8455,8 +8490,8 @@
     },
     {
      "level": 25,
-     "id": "library-fire-7",
-     "name": "Fire Breath",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -8467,32 +8502,32 @@
     },
     {
      "level": 35,
-     "id": "library-steel-5",
-     "name": "Alloy Ram",
+     "id": "library-fire-7",
+     "name": "Fire Breath",
      "start": false
     },
     {
      "level": 40,
-     "id": "library-stone-0",
-     "name": "Stone Dart",
-     "start": false
-    },
-    {
-     "level": 45,
      "id": "library-stone-5",
      "name": "Boulder Rush",
      "start": false
     },
     {
+     "level": 45,
+     "id": "library-steel-5",
+     "name": "Alloy Ram",
+     "start": false
+    },
+    {
      "level": 50,
-     "id": "library-dark-3",
-     "name": "Crossing Talons",
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
      "start": false
     },
     {
      "level": 55,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-dark-3",
+     "name": "Crossing Talons",
      "start": false
     },
     {
@@ -8516,7 +8551,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -8541,6 +8576,12 @@
      "level": 999,
      "id": "library-neutral-3",
      "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-stone-0",
+     "name": "Stone Dart",
      "start": false
     },
     {
@@ -8648,8 +8689,8 @@
     },
     {
      "level": 25,
-     "id": "library-wind-6",
-     "name": "Razor Feather",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -8660,8 +8701,8 @@
     },
     {
      "level": 35,
-     "id": "library-fire-7",
-     "name": "Fire Breath",
+     "id": "library-wind-6",
+     "name": "Razor Feather",
      "start": false
     },
     {
@@ -8672,32 +8713,32 @@
     },
     {
      "level": 45,
+     "id": "library-fire-7",
+     "name": "Fire Breath",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-light-2",
      "name": "Radiant Wave",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-wind-2",
      "name": "Crosswind",
      "start": false
     },
     {
-     "level": 55,
-     "id": "library-light-6",
-     "name": "Sun Feather",
-     "start": false
-    },
-    {
      "level": 60,
-     "id": "library-cosmic-0",
-     "name": "Astral Dart",
+     "id": "solynx-camera-flash",
+     "name": "Camera Flash",
      "start": false
     },
     {
      "level": 65,
-     "id": "solynx-camera-flash",
-     "name": "Camera Flash",
+     "id": "library-cosmic-0",
+     "name": "Astral Dart",
      "start": false
     },
     {
@@ -8708,14 +8749,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -8770,6 +8811,12 @@
      "level": 999,
      "id": "library-light-9",
      "name": "Radiant Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-6",
+     "name": "Sun Feather",
      "start": false
     },
     {
@@ -8902,26 +8949,26 @@
     },
     {
      "level": 45,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-2",
      "name": "Crosswind",
      "start": false
     },
     {
+     "level": 50,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "monarum-stardust-shower",
-     "name": "Stardust Shower",
+     "id": "library-flora-8",
+     "name": "Spore Garden",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-flora-8",
-     "name": "Spore Garden",
+     "id": "monarum-stardust-shower",
+     "name": "Stardust Shower",
      "start": false
     },
     {
@@ -8939,7 +8986,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -9142,26 +9189,26 @@
     },
     {
      "level": 45,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "burrow-break",
      "name": "Burrow Break",
      "start": false
     },
     {
+     "level": 50,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "flareodon-meteor-pounce",
-     "name": "Meteor Pounce",
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "flareodon-meteor-pounce",
+     "name": "Meteor Pounce",
      "start": false
     },
     {
@@ -9318,26 +9365,26 @@
     },
     {
      "level": 45,
-     "id": "pyrumew-mind-crush",
-     "name": "Mind Crush",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-wind-4",
      "name": "Air Palm",
      "start": false
     },
     {
+     "level": 50,
+     "id": "pyrumew-mind-crush",
+     "name": "Mind Crush",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
+     "id": "library-dark-8",
+     "name": "Veil Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-dark-8",
-     "name": "Veil Field",
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
      "start": false
     },
     {
@@ -9355,7 +9402,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -9566,26 +9613,26 @@
     },
     {
      "level": 45,
-     "id": "kitserah-cleansing-fire",
-     "name": "Cleansing Fire",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-cosmic-0",
      "name": "Astral Dart",
      "start": false
     },
     {
+     "level": 50,
+     "id": "kitserah-cleansing-fire",
+     "name": "Cleansing Fire",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-fire-7",
-     "name": "Fire Breath",
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
+     "id": "library-fire-7",
+     "name": "Fire Breath",
      "start": false
     },
     {
@@ -9602,14 +9649,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -9813,31 +9860,31 @@
     {
      "level": 40,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 45,
-     "id": "lunyx-hunter-chain",
-     "name": "Hunter’s Chain",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-ice-3",
      "name": "Rime Claw",
      "start": false
     },
     {
+     "level": 50,
+     "id": "lunyx-hunter-chain",
+     "name": "Hunter’s Chain",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-neutral-3",
-     "name": "Raking Claw",
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-wind-5",
-     "name": "Slipstream Rush",
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
      "start": false
     },
     {
@@ -9969,8 +10016,8 @@
     },
     {
      "level": 25,
-     "id": "library-cosmic-1",
-     "name": "Binary Stars",
+     "id": "ground-cosmic",
+     "name": "Starlit Ground",
      "start": false
     },
     {
@@ -9981,8 +10028,8 @@
     },
     {
      "level": 35,
-     "id": "library-ice-7",
-     "name": "Polar Breath",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -9993,32 +10040,32 @@
     },
     {
      "level": 45,
+     "id": "library-cosmic-1",
+     "name": "Binary Stars",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-dark-3",
      "name": "Crossing Talons",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-wind-2",
-     "name": "Crosswind",
-     "start": false
-    },
-    {
      "level": 55,
-     "id": "library-dark-1",
-     "name": "Twin Shadows",
+     "id": "library-ice-7",
+     "name": "Polar Breath",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-cosmic-8",
-     "name": "Gravity Field",
+     "id": "lunepi-moondrop",
+     "name": "Moondrop",
      "start": false
     },
     {
      "level": 65,
-     "id": "lunepi-moondrop",
-     "name": "Moondrop",
+     "id": "library-wind-2",
+     "name": "Crosswind",
      "start": false
     },
     {
@@ -10029,14 +10076,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -10163,6 +10210,12 @@
      "level": 999,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
      "start": false
     },
     {
@@ -10294,8 +10347,8 @@
     },
     {
      "level": 25,
-     "id": "library-cosmic-1",
-     "name": "Binary Stars",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -10306,8 +10359,8 @@
     },
     {
      "level": 35,
-     "id": "library-wind-2",
-     "name": "Crosswind",
+     "id": "library-cosmic-1",
+     "name": "Binary Stars",
      "start": false
     },
     {
@@ -10318,32 +10371,32 @@
     },
     {
      "level": 45,
+     "id": "library-wind-2",
+     "name": "Crosswind",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-light-6",
      "name": "Sun Feather",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-flora-8",
      "name": "Spore Garden",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "aurelle-forgiveness",
      "name": "Forgiveness",
      "start": false
     },
     {
-     "level": 60,
+     "level": 65,
      "id": "library-water-1",
      "name": "Twin Droplets",
-     "start": false
-    },
-    {
-     "level": 65,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
      "start": false
     },
     {
@@ -10355,7 +10408,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -10368,6 +10421,12 @@
      "level": 999,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
@@ -10518,31 +10577,31 @@
     {
      "level": 40,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 45,
-     "id": "vivix-ten-count",
-     "name": "Ten Count",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-ice-4",
      "name": "Frost Fist",
      "start": false
     },
     {
+     "level": 50,
+     "id": "vivix-ten-count",
+     "name": "Ten Count",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-neutral-4",
-     "name": "Rising Palm",
+     "id": "library-light-4",
+     "name": "Lumen Fist",
      "start": false
     },
     {
      "level": 60,
-     "id": "library-light-4",
-     "name": "Lumen Fist",
+     "id": "library-neutral-4",
+     "name": "Rising Palm",
      "start": false
     },
     {
@@ -10674,8 +10733,8 @@
     },
     {
      "level": 25,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-wind-3",
+     "name": "Gale Claw",
      "start": false
     },
     {
@@ -10698,26 +10757,26 @@
     },
     {
      "level": 45,
-     "id": "inferx-infernal-reap",
-     "name": "Infernal Reap",
-     "start": false
-    },
-    {
-     "level": 50,
      "id": "library-fire-3",
      "name": "Scorch Claw",
      "start": false
     },
     {
+     "level": 50,
+     "id": "inferx-infernal-reap",
+     "name": "Infernal Reap",
+     "start": false
+    },
+    {
      "level": 55,
-     "id": "library-dark-3",
-     "name": "Crossing Talons",
+     "id": "burrow-break",
+     "name": "Burrow Break",
      "start": false
     },
     {
      "level": 60,
-     "id": "burrow-break",
-     "name": "Burrow Break",
+     "id": "library-dark-3",
+     "name": "Crossing Talons",
      "start": false
     },
     {
@@ -10735,7 +10794,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -10909,19 +10968,19 @@
     {
      "level": 40,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 45,
-     "id": "library-water-0",
-     "name": "Tide Bolt",
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-water-0",
+     "name": "Tide Bolt",
      "start": false
     },
     {
@@ -11052,50 +11111,50 @@
     },
     {
      "level": 20,
-     "id": "pulse-drive",
-     "name": "Pulse Drive",
-     "start": false
-    },
-    {
-     "level": 25,
-     "id": "library-ice-0",
-     "name": "Frost Dart",
-     "start": false
-    },
-    {
-     "level": 30,
      "id": "library-water-0",
      "name": "Tide Bolt",
      "start": false
     },
     {
-     "level": 35,
-     "id": "library-light-2",
-     "name": "Radiant Wave",
+     "level": 25,
+     "id": "ground-water",
+     "name": "Tide Ground",
      "start": false
     },
     {
-     "level": 40,
+     "level": 30,
      "id": "library-water-1",
      "name": "Twin Droplets",
      "start": false
     },
     {
-     "level": 45,
+     "level": 35,
+     "id": "parting-gift",
+     "name": "Parting Gift",
+     "start": false
+    },
+    {
+     "level": 40,
      "id": "aquari-pearl-volley",
      "name": "Pearl Volley",
      "start": false
     },
     {
+     "level": 45,
+     "id": "library-ice-0",
+     "name": "Frost Dart",
+     "start": false
+    },
+    {
      "level": 50,
-     "id": "library-ice-8",
-     "name": "Frost Field",
+     "id": "library-water-2",
+     "name": "Tidal Push",
      "start": false
     },
     {
      "level": 55,
-     "id": "library-water-2",
-     "name": "Tidal Push",
+     "id": "library-light-2",
+     "name": "Radiant Wave",
      "start": false
     },
     {
@@ -11106,8 +11165,8 @@
     },
     {
      "level": 65,
-     "id": "library-water-9",
-     "name": "Tide Ward",
+     "id": "library-ice-8",
+     "name": "Frost Field",
      "start": false
     },
     {
@@ -11119,7 +11178,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -11142,8 +11201,20 @@
     },
     {
      "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "pulse-paw",
      "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-water-9",
+     "name": "Tide Ward",
      "start": false
     },
     {
@@ -11252,8 +11323,8 @@
     },
     {
      "level": 25,
-     "id": "library-wind-2",
-     "name": "Crosswind",
+     "id": "rally-song",
+     "name": "Rally Song",
      "start": false
     },
     {
@@ -11264,8 +11335,8 @@
     },
     {
      "level": 35,
-     "id": "library-cosmic-0",
-     "name": "Astral Dart",
+     "id": "parting-gift",
+     "name": "Parting Gift",
      "start": false
     },
     {
@@ -11276,32 +11347,32 @@
     },
     {
      "level": 45,
+     "id": "take-flight",
+     "name": "Take Flight",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-light-6",
      "name": "Sun Feather",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-ice-1",
-     "name": "Twin Icicles",
+     "level": 55,
+     "id": "library-wind-2",
+     "name": "Crosswind",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "celphin-echo-chorus",
      "name": "Echo Chorus",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-light-9",
-     "name": "Radiant Ward",
+     "id": "library-cosmic-0",
+     "name": "Astral Dart",
      "start": false
     },
     {
@@ -11313,7 +11384,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -11326,6 +11397,12 @@
      "level": 999,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
@@ -11344,6 +11421,12 @@
      "level": 999,
      "id": "pulse-drive",
      "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-9",
+     "name": "Radiant Ward",
      "start": false
     },
     {
@@ -11511,14 +11594,14 @@
     },
     {
      "level": 45,
-     "id": "serpentide-whirlpool-grave",
-     "name": "Sunken Spiral",
+     "id": "fang-snap",
+     "name": "Fang Snap",
      "start": false
     },
     {
      "level": 50,
-     "id": "fang-snap",
-     "name": "Fang Snap",
+     "id": "serpentide-whirlpool-grave",
+     "name": "Sunken Spiral",
      "start": false
     },
     {
@@ -11547,14 +11630,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -11734,14 +11817,14 @@
     },
     {
      "level": 45,
-     "id": "library-flora-5",
-     "name": "Timber Rush",
+     "id": "library-steel-5",
+     "name": "Alloy Ram",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-steel-5",
-     "name": "Alloy Ram",
+     "id": "library-flora-5",
+     "name": "Timber Rush",
      "start": false
     },
     {
@@ -11771,7 +11854,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -11916,8 +11999,8 @@
     },
     {
      "level": 25,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
+     "id": "ground-dark",
+     "name": "Shadow Ground",
      "start": false
     },
     {
@@ -11928,8 +12011,8 @@
     },
     {
      "level": 35,
-     "id": "library-steel-1",
-     "name": "Twin Rivets",
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
      "start": false
     },
     {
@@ -11940,32 +12023,32 @@
     },
     {
      "level": 45,
+     "id": "library-steel-1",
+     "name": "Twin Rivets",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "noctyst-shard-choir",
      "name": "Shard Choir",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-dark-8",
      "name": "Veil Field",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "prism-bolt",
      "name": "Prism Bolt",
      "start": false
     },
     {
-     "level": 60,
+     "level": 65,
      "id": "library-cosmic-8",
      "name": "Gravity Field",
-     "start": false
-    },
-    {
-     "level": 65,
-     "id": "library-cosmic-9",
-     "name": "Orbit Ward",
      "start": false
     },
     {
@@ -11977,7 +12060,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -12002,6 +12085,12 @@
      "level": 999,
      "id": "library-stone-2",
      "name": "Gravel Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-cosmic-9",
+     "name": "Orbit Ward",
      "start": false
     },
     {
@@ -12139,62 +12228,62 @@
     },
     {
      "level": 20,
-     "id": "pulse-drive",
-     "name": "Pulse Drive",
-     "start": false
-    },
-    {
-     "level": 25,
-     "id": "library-light-4",
-     "name": "Lumen Palm",
-     "start": false
-    },
-    {
-     "level": 30,
-     "id": "pulse-paw",
-     "name": "Pulse Paw",
-     "start": false
-    },
-    {
-     "level": 35,
-     "id": "library-water-1",
-     "name": "Twin Droplets",
-     "start": false
-    },
-    {
-     "level": 40,
      "id": "library-flora-0",
      "name": "Seed Dart",
      "start": false
     },
     {
-     "level": 45,
+     "level": 25,
+     "id": "ground-flora",
+     "name": "Garden Ground",
+     "start": false
+    },
+    {
+     "level": 30,
      "id": "library-flora-1",
      "name": "Twin Seeds",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-stone-4",
-     "name": "Granite Palm",
+     "level": 35,
+     "id": "rally-song",
+     "name": "Rally Song",
      "start": false
     },
     {
-     "level": 55,
+     "level": 40,
      "id": "library-flora-4",
      "name": "Bloom Palm",
      "start": false
     },
     {
-     "level": 60,
+     "level": 45,
+     "id": "library-light-4",
+     "name": "Lumen Palm",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "vivix-flora-pollen-bomb",
      "name": "Pollen Bomb",
      "start": false
     },
     {
-     "level": 65,
+     "level": 55,
+     "id": "library-water-1",
+     "name": "Twin Droplets",
+     "start": false
+    },
+    {
+     "level": 60,
      "id": "library-flora-2",
      "name": "Petal Gust",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "library-stone-4",
+     "name": "Granite Palm",
      "start": false
     },
     {
@@ -12206,13 +12295,25 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
      "id": "library-neutral-2",
      "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
      "start": false
     },
     {
@@ -12347,8 +12448,8 @@
     },
     {
      "level": 25,
-     "id": "library-light-6",
-     "name": "Sun Feather",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
@@ -12359,8 +12460,8 @@
     },
     {
      "level": 35,
-     "id": "library-ice-2",
-     "name": "Sleet Wave",
+     "id": "library-light-6",
+     "name": "Sun Feather",
      "start": false
     },
     {
@@ -12371,32 +12472,32 @@
     },
     {
      "level": 45,
+     "id": "library-ice-2",
+     "name": "Sleet Wave",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-wind-1",
      "name": "Twin Gusts",
      "start": false
     },
     {
-     "level": 50,
+     "level": 55,
      "id": "library-steel-3",
      "name": "Alloy Claw",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "puffri-feather-storm",
      "name": "Storm of Feathers",
      "start": false
     },
     {
-     "level": 60,
+     "level": 65,
      "id": "library-wind-2",
      "name": "Crosswind",
-     "start": false
-    },
-    {
-     "level": 65,
-     "id": "library-wind-6",
-     "name": "Razor Feather",
      "start": false
     },
     {
@@ -12408,7 +12509,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -12433,6 +12534,12 @@
      "level": 999,
      "id": "library-neutral-3",
      "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-wind-6",
+     "name": "Razor Feather",
      "start": false
     },
     {
@@ -12564,14 +12671,14 @@
     },
     {
      "level": 45,
-     "id": "sylphox-zephyr-fangs",
-     "name": "Zephyr Fangs",
+     "id": "library-flora-2",
+     "name": "Petal Gust",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-flora-2",
-     "name": "Petal Gust",
+     "id": "sylphox-zephyr-fangs",
+     "name": "Zephyr Fangs",
      "start": false
     },
     {
@@ -12600,14 +12707,14 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-7",
-     "name": "Aura Breath",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
      "start": false
     },
     {
@@ -12750,44 +12857,44 @@
     },
     {
      "level": 25,
-     "id": "library-stone-3",
-     "name": "Crag Claw",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
      "level": 30,
-     "id": "library-neutral-0",
-     "name": "Aura Dart",
-     "start": false
-    },
-    {
-     "level": 35,
-     "id": "library-thunder-5",
-     "name": "Volt Rush",
-     "start": false
-    },
-    {
-     "level": 40,
      "id": "library-wind-0",
      "name": "Gust Bolt",
      "start": false
     },
     {
-     "level": 45,
+     "level": 35,
+     "id": "library-stone-3",
+     "name": "Crag Claw",
+     "start": false
+    },
+    {
+     "level": 40,
      "id": "library-wind-5",
      "name": "Slipstream Rush",
      "start": false
     },
     {
+     "level": 45,
+     "id": "library-thunder-5",
+     "name": "Volt Rush",
+     "start": false
+    },
+    {
      "level": 50,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "zephyroo-jetstream-charge",
+     "name": "Jetstream Charge",
      "start": false
     },
     {
      "level": 55,
-     "id": "zephyroo-jetstream-charge",
-     "name": "Jetstream Charge",
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
      "start": false
     },
     {
@@ -12806,6 +12913,12 @@
      "level": 70,
      "id": "zephyroo-thunderhead-dive",
      "name": "Thunderhead Dive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -12920,8 +13033,8 @@
     },
     {
      "level": 25,
-     "id": "library-flora-2",
-     "name": "Petal Gust",
+     "id": "parting-gift",
+     "name": "Parting Gift",
      "start": false
     },
     {
@@ -12932,8 +13045,8 @@
     },
     {
      "level": 35,
-     "id": "library-water-1",
-     "name": "Twin Droplets",
+     "id": "second-dawn",
+     "name": "Second Dawn",
      "start": false
     },
     {
@@ -12944,32 +13057,32 @@
     },
     {
      "level": 45,
+     "id": "library-flora-2",
+     "name": "Petal Gust",
+     "start": false
+    },
+    {
+     "level": 50,
      "id": "library-light-2",
      "name": "Radiant Wave",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-cosmic-0",
-     "name": "Astral Dart",
+     "level": 55,
+     "id": "library-water-1",
+     "name": "Twin Droplets",
      "start": false
     },
     {
-     "level": 55,
+     "level": 60,
      "id": "halotus-halo-round",
      "name": "Halo Round",
      "start": false
     },
     {
-     "level": 60,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
-     "start": false
-    },
-    {
      "level": 65,
-     "id": "library-light-9",
-     "name": "Radiant Ward",
+     "id": "library-cosmic-0",
+     "name": "Astral Dart",
      "start": false
     },
     {
@@ -12981,7 +13094,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -13000,6 +13113,12 @@
      "level": 999,
      "id": "library-wind-8",
      "name": "Cyclone Field",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-8",
+     "name": "Dazzle Field",
      "start": false
     },
     {
@@ -13030,6 +13149,12 @@
      "level": 999,
      "id": "pulse-paw",
      "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-9",
+     "name": "Radiant Ward",
      "start": false
     },
     {
@@ -13185,8 +13310,8 @@
     },
     {
      "level": 35,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-light-5",
+     "name": "Halo Rush",
      "start": false
     },
     {
@@ -13197,14 +13322,14 @@
     },
     {
      "level": 45,
-     "id": "library-fire-0",
-     "name": "Cinder Bolt",
+     "id": "library-thunder-0",
+     "name": "Spark Bolt",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-thunder-0",
-     "name": "Spark Bolt",
+     "id": "library-fire-0",
+     "name": "Cinder Bolt",
      "start": false
     },
     {
@@ -13234,7 +13359,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -13387,14 +13512,14 @@
     },
     {
      "level": 45,
-     "id": "library-dark-4",
-     "name": "Dusk Palm",
+     "id": "library-wind-2",
+     "name": "Crosswind",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-wind-2",
-     "name": "Crosswind",
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
      "start": false
     },
     {
@@ -13424,7 +13549,7 @@
     {
      "level": 999,
      "id": "library-neutral-0",
-     "name": "Aura Dart",
+     "name": "Aura Blast",
      "start": false
     },
     {
@@ -13482,7 +13607,7 @@
   {
    "id": "basic:flarepaw",
    "name": "Flare Palm",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -13828,7 +13953,7 @@
     {
      "id": "voltrix",
      "name": "Voltrix",
-     "level": 45
+     "level": 50
     },
     {
      "id": "wispiki",
@@ -13865,12 +13990,12 @@
     {
      "id": "corali",
      "name": "Corali",
-     "level": 35
+     "level": 55
     },
     {
      "id": "droplet",
      "name": "Droplet",
-     "level": 60
+     "level": 55
     },
     {
      "id": "flarepaw",
@@ -13900,11 +14025,6 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 20
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
      "level": 20
     },
     {
@@ -13943,9 +14063,14 @@
      "level": 20
     },
     {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 35
+    },
+    {
      "id": "sproutodon",
      "name": "Sproutodon",
-     "level": 50
+     "level": 45
     }
    ]
   },
@@ -13977,7 +14102,7 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 45
+     "level": 50
     },
     {
      "id": "pyrumew",
@@ -13987,7 +14112,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 45
+     "level": 50
     },
     {
      "id": "wispiki",
@@ -14024,7 +14149,7 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 35
+     "level": 55
     },
     {
      "id": "miko",
@@ -14039,7 +14164,7 @@
     {
      "id": "voltigra",
      "name": "Voltigra",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -14066,7 +14191,7 @@
     {
      "id": "miko",
      "name": "Miko",
-     "level": 50
+     "level": 45
     },
     {
      "id": "mosslet",
@@ -14087,53 +14212,6 @@
      "id": "wispiki",
      "name": "Wispiki",
      "level": 999
-    }
-   ]
-  },
-  {
-   "id": "library-fire-2",
-   "name": "Heat Wave",
-   "element": "Fire",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 26,
-   "cooldown": 5,
-   "hits": 1,
-   "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of fire that knocks the target back.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "flarepaw",
-     "name": "Flarepaw",
-     "level": 45
-    },
-    {
-     "id": "kitserah",
-     "name": "Kitserah",
-     "level": 40
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
-     "level": 55
-    },
-    {
-     "id": "pyrumew",
-     "name": "Pyrumew",
-     "level": 999
-    },
-    {
-     "id": "spinlet",
-     "name": "Spinlet",
-     "level": 60
-    },
-    {
-     "id": "wispiki",
-     "name": "Wispiki",
-     "level": 50
     }
    ]
   },
@@ -14165,12 +14243,111 @@
     {
      "id": "flarepaw",
      "name": "Flarepaw",
-     "level": 50
+     "level": 45
     },
     {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "library-fire-2",
+   "name": "Heat Wave",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 26,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Sends out a wide wave of fire that knocks the target back.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "flarepaw",
+     "name": "Flarepaw",
      "level": 50
+    },
+    {
+     "id": "kitserah",
+     "name": "Kitserah",
+     "level": 40
+    },
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 999
+    },
+    {
+     "id": "pyrumew",
+     "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 60
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "library-stone-8",
+   "name": "Fault Field",
+   "element": "Stone",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 26,
+   "aura": 30,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Slow · 2.5s",
+   "description": "A blast of stone comes up from the ground under the target.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "flarepaw",
+     "name": "Flarepaw",
+     "level": 55
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 999
+    },
+    {
+     "id": "luminox",
+     "name": "Luminox",
+     "level": 65
+    },
+    {
+     "id": "noctyst",
+     "name": "Noctyst",
+     "level": 999
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 999
+    },
+    {
+     "id": "sproutodon",
+     "name": "Sproutodon",
+     "level": 35
+    },
+    {
+     "id": "zapolotl",
+     "name": "Zapolotl",
+     "level": 45
     }
    ]
   },
@@ -14192,17 +14369,17 @@
     {
      "id": "flarepaw",
      "name": "Flarepaw",
-     "level": 55
+     "level": 60
     },
     {
      "id": "gravarok",
      "name": "Gravarok",
-     "level": 25
+     "level": 35
     },
     {
      "id": "kitserah",
      "name": "Kitserah",
-     "level": 55
+     "level": 60
     },
     {
      "id": "lavyke",
@@ -14212,69 +14389,12 @@
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 35
+     "level": 45
     },
     {
      "id": "spinlet",
      "name": "Spinlet",
      "level": 65
-    }
-   ]
-  },
-  {
-   "id": "library-stone-8",
-   "name": "Fault Field",
-   "element": "Stone",
-   "category": "Special",
-   "delivery": "Ground strike",
-   "power": 26,
-   "aura": 30,
-   "cooldown": 7,
-   "hits": 1,
-   "effect": "Slow · 2.5s",
-   "description": "A blast of stone comes up from the ground under the target.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "corali",
-     "name": "Corali",
-     "level": 60
-    },
-    {
-     "id": "flarepaw",
-     "name": "Flarepaw",
-     "level": 60
-    },
-    {
-     "id": "gemora",
-     "name": "Gemora",
-     "level": 999
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 999
-    },
-    {
-     "id": "noctyst",
-     "name": "Noctyst",
-     "level": 999
-    },
-    {
-     "id": "prismaris",
-     "name": "Prismaris",
-     "level": 999
-    },
-    {
-     "id": "sproutodon",
-     "name": "Sproutodon",
-     "level": 35
-    },
-    {
-     "id": "zapolotl",
-     "name": "Zapolotl",
-     "level": 50
     }
    ]
   },
@@ -14323,95 +14443,8 @@
    ]
   },
   {
-   "id": "library-neutral-7",
-   "name": "Aura Breath",
-   "element": "Neutral",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 28,
-   "aura": 28,
-   "cooldown": 6,
-   "hits": 1,
-   "effect": "Disrupts 5 Sync",
-   "description": "Takes a deep breath and blows out a stream of pure Aura.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "budzap",
-     "name": "Budzap",
-     "level": 999
-    },
-    {
-     "id": "corali",
-     "name": "Corali",
-     "level": 999
-    },
-    {
-     "id": "flarepaw",
-     "name": "Flarepaw",
-     "level": 999
-    },
-    {
-     "id": "kitserah",
-     "name": "Kitserah",
-     "level": 999
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
-     "level": 999
-    },
-    {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 999
-    },
-    {
-     "id": "pufflet",
-     "name": "Pufflet",
-     "level": 999
-    },
-    {
-     "id": "serpentide",
-     "name": "Serpentide",
-     "level": 999
-    },
-    {
-     "id": "shadynt",
-     "name": "Shadynt",
-     "level": 999
-    },
-    {
-     "id": "solynx",
-     "name": "Solynx",
-     "level": 999
-    },
-    {
-     "id": "spinlet",
-     "name": "Spinlet",
-     "level": 999
-    },
-    {
-     "id": "sylphox",
-     "name": "Sylphox",
-     "level": 999
-    },
-    {
-     "id": "voltkit",
-     "name": "Voltkit",
-     "level": 999
-    },
-    {
-     "id": "zapolotl",
-     "name": "Zapolotl",
-     "level": 999
-    }
-   ]
-  },
-  {
    "id": "library-neutral-0",
-   "name": "Aura Dart",
+   "name": "Aura Blast",
    "element": "Neutral",
    "category": "Special",
    "delivery": "Long range",
@@ -14487,7 +14520,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 45
+     "level": 50
     },
     {
      "id": "flarepaw",
@@ -14727,7 +14760,94 @@
     {
      "id": "zephyroo",
      "name": "Zephyroo",
-     "level": 30
+     "level": 999
+    }
+   ]
+  },
+  {
+   "id": "library-neutral-7",
+   "name": "Aura Breath",
+   "element": "Neutral",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 28,
+   "aura": 28,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Disrupts 5 Sync",
+   "description": "Takes a deep breath and blows out a stream of pure Aura.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "budzap",
+     "name": "Budzap",
+     "level": 999
+    },
+    {
+     "id": "corali",
+     "name": "Corali",
+     "level": 999
+    },
+    {
+     "id": "flarepaw",
+     "name": "Flarepaw",
+     "level": 999
+    },
+    {
+     "id": "kitserah",
+     "name": "Kitserah",
+     "level": 999
+    },
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 999
+    },
+    {
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 999
+    },
+    {
+     "id": "pufflet",
+     "name": "Pufflet",
+     "level": 999
+    },
+    {
+     "id": "serpentide",
+     "name": "Serpentide",
+     "level": 999
+    },
+    {
+     "id": "shadynt",
+     "name": "Shadynt",
+     "level": 999
+    },
+    {
+     "id": "solynx",
+     "name": "Solynx",
+     "level": 999
+    },
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 999
+    },
+    {
+     "id": "sylphox",
+     "name": "Sylphox",
+     "level": 999
+    },
+    {
+     "id": "voltkit",
+     "name": "Voltkit",
+     "level": 999
+    },
+    {
+     "id": "zapolotl",
+     "name": "Zapolotl",
+     "level": 999
     }
    ]
   },
@@ -15529,7 +15649,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 20
+     "level": 999
     },
     {
      "id": "aurelle",
@@ -15544,7 +15664,7 @@
     {
      "id": "boltling",
      "name": "Boltling",
-     "level": 20
+     "level": 999
     },
     {
      "id": "budzap",
@@ -15599,7 +15719,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 20
+     "level": 999
     },
     {
      "id": "foamlet",
@@ -15729,7 +15849,7 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 20
+     "level": 999
     },
     {
      "id": "ragrin",
@@ -15896,7 +16016,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 30
+     "level": 999
     },
     {
      "id": "gemora",
@@ -16113,7 +16233,7 @@
     {
      "id": "vivix",
      "name": "Vivix",
-     "level": 55
+     "level": 60
     },
     {
      "id": "voltigra",
@@ -16680,12 +16800,12 @@
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 25
+     "level": 35
     },
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 50
+     "level": 65
     },
     {
      "id": "mosslet",
@@ -16700,7 +16820,7 @@
     {
      "id": "voltigra",
      "name": "Voltigra",
-     "level": 50
+     "level": 45
     }
    ]
   },
@@ -16722,7 +16842,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 25
+     "level": 45
     },
     {
      "id": "droplet",
@@ -16737,12 +16857,7 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 60
-    },
-    {
-     "id": "stellison",
-     "name": "Stellison",
-     "level": 50
+     "level": 65
     },
     {
      "id": "zapolotl",
@@ -16774,38 +16889,6 @@
    ]
   },
   {
-   "id": "library-ice-5",
-   "name": "Glacier Rush",
-   "element": "Ice",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 27,
-   "aura": 28,
-   "cooldown": 5.5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "Lowers its body and charges, covered in frost. Light hits can’t stop it.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "droplet",
-     "name": "Droplet",
-     "level": 45
-    },
-    {
-     "id": "lambeau",
-     "name": "Lambeau",
-     "level": 50
-    },
-    {
-     "id": "quartzen",
-     "name": "Quartzen",
-     "level": 40
-    }
-   ]
-  },
-  {
    "id": "library-steel-4",
    "name": "Iron Fist",
    "element": "Steel",
@@ -16823,17 +16906,17 @@
     {
      "id": "vivix-dark",
      "name": "Dark Vivix",
-     "level": 60
+     "level": 55
     },
     {
      "id": "droplet",
      "name": "Droplet",
-     "level": 50
+     "level": 45
     },
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 50
+     "level": 55
     },
     {
      "id": "miko",
@@ -16848,12 +16931,44 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 25
+     "level": 35
     },
     {
      "id": "voltigra",
      "name": "Voltigra",
-     "level": 60
+     "level": 55
+    }
+   ]
+  },
+  {
+   "id": "library-ice-5",
+   "name": "Glacier Rush",
+   "element": "Ice",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 27,
+   "aura": 28,
+   "cooldown": 5.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Lowers its body and charges, covered in frost. Light hits can’t stop it.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "droplet",
+     "name": "Droplet",
+     "level": 50
+    },
+    {
+     "id": "lambeau",
+     "name": "Lambeau",
+     "level": 45
+    },
+    {
+     "id": "quartzen",
+     "name": "Quartzen",
+     "level": 30
     }
    ]
   },
@@ -16875,7 +16990,7 @@
     {
      "id": "droplet",
      "name": "Droplet",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -16902,12 +17017,12 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 45
+     "level": 40
     },
     {
      "id": "vivix",
      "name": "Vivix",
-     "level": 50
+     "level": 45
     }
    ]
   },
@@ -17090,7 +17205,7 @@
     {
      "id": "lambeau",
      "name": "Lambeau",
-     "level": 45
+     "level": 50
     },
     {
      "id": "serpentide",
@@ -17117,12 +17232,12 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 30
+     "level": 20
     },
     {
      "id": "budzap",
      "name": "Budzap",
-     "level": 25
+     "level": 35
     },
     {
      "id": "celphin",
@@ -17157,7 +17272,7 @@
     {
      "id": "tidelet",
      "name": "Tidelet",
-     "level": 45
+     "level": 50
     },
     {
      "id": "zapolotl",
@@ -17427,17 +17542,12 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 40
+     "level": 30
     },
     {
      "id": "aurelle",
      "name": "Aurelle",
-     "level": 60
-    },
-    {
-     "id": "bloomfawn",
-     "name": "Bloomfawn",
-     "level": 35
+     "level": 65
     },
     {
      "id": "celphin",
@@ -17452,7 +17562,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 35
+     "level": 55
     },
     {
      "id": "foamlet",
@@ -17462,7 +17572,7 @@
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 35
+     "level": 55
     },
     {
      "id": "monarum",
@@ -17472,7 +17582,7 @@
     {
      "id": "pufflet",
      "name": "Pufflet",
-     "level": 50
+     "level": 45
     },
     {
      "id": "serpentide",
@@ -17524,7 +17634,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 40
+     "level": 20
     },
     {
      "id": "mosslet",
@@ -17561,34 +17671,12 @@
     {
      "id": "mosslet",
      "name": "Mosslet",
-     "level": 45
+     "level": 50
     },
     {
      "id": "sproutodon",
      "name": "Sproutodon",
-     "level": 45
-    }
-   ]
-  },
-  {
-   "id": "sproutodon-thorn-cage",
-   "name": "Thorn Cage",
-   "element": "Flora",
-   "category": "Physical",
-   "delivery": "Ground strike",
-   "power": 32,
-   "aura": 26,
-   "cooldown": 7,
-   "hits": 1,
-   "effect": "Target takes 18% more damage for 6s",
-   "description": "Traps the target in roots. The target takes 18% more damage for 6 seconds.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "sproutodon",
-     "name": "Sproutodon",
-     "level": 55
+     "level": 50
     }
    ]
   },
@@ -17615,17 +17703,17 @@
     {
      "id": "gravarok",
      "name": "Gravarok",
-     "level": 45
+     "level": 40
     },
     {
      "id": "lambeau",
      "name": "Lambeau",
-     "level": 60
+     "level": 55
     },
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 999
+     "level": 30
     },
     {
      "id": "mosslet",
@@ -17640,8 +17728,30 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 50
+     "level": 55
     },
+    {
+     "id": "sproutodon",
+     "name": "Sproutodon",
+     "level": 55
+    }
+   ]
+  },
+  {
+   "id": "sproutodon-thorn-cage",
+   "name": "Thorn Cage",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 32,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Target takes 18% more damage for 6s",
+   "description": "Traps the target in roots. The target takes 18% more damage for 6 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
     {
      "id": "sproutodon",
      "name": "Sproutodon",
@@ -17667,7 +17777,7 @@
     {
      "id": "bloomfawn",
      "name": "Bloomfawn",
-     "level": 65
+     "level": 999
     },
     {
      "id": "budzap",
@@ -17763,7 +17873,7 @@
   {
    "id": "basic:umbrelette",
    "name": "Shade Claw",
-   "element": "Dark",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -17974,6 +18084,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "inferx",
+     "name": "InferX",
+     "level": 25
+    },
+    {
      "id": "puffri",
      "name": "Puffri",
      "level": 30
@@ -18035,32 +18150,22 @@
     {
      "id": "duskhare",
      "name": "Duskhare",
-     "level": 60
+     "level": 55
     },
     {
      "id": "gravarok",
      "name": "Gravarok",
-     "level": 55
-    },
-    {
-     "id": "inferx",
-     "name": "InferX",
-     "level": 25
+     "level": 50
     },
     {
      "id": "puffri",
      "name": "Puffri",
-     "level": 50
-    },
-    {
-     "id": "spinlet",
-     "name": "Spinlet",
-     "level": 50
+     "level": 55
     },
     {
      "id": "tidelet",
      "name": "Tidelet",
-     "level": 50
+     "level": 45
     },
     {
      "id": "umbrelette",
@@ -18075,17 +18180,12 @@
     {
      "id": "voltkit",
      "name": "Voltkit",
-     "level": 60
-    },
-    {
-     "id": "voltrix",
-     "name": "Voltrix",
-     "level": 35
+     "level": 55
     },
     {
      "id": "zephyroo",
      "name": "Zephyroo",
-     "level": 50
+     "level": 55
     }
    ]
   },
@@ -18108,28 +18208,6 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 40
-    }
-   ]
-  },
-  {
-   "id": "umbrelette-3",
-   "name": "Midnight Pulse",
-   "element": "Dark",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 30,
-   "aura": 30,
-   "cooldown": 6,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Charges up a ball of darkness and fires it.",
-   "source": "Signature",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "umbrelette",
-     "name": "Umbrelet",
-     "level": 45
     }
    ]
   },
@@ -18191,7 +18269,7 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
-     "level": 50
+     "level": 45
     },
     {
      "id": "stellison",
@@ -18201,12 +18279,34 @@
     {
      "id": "umbrelette",
      "name": "Umbrelet",
-     "level": 50
+     "level": 45
     },
     {
      "id": "uvee",
      "name": "Uvee",
      "level": 40
+    }
+   ]
+  },
+  {
+   "id": "umbrelette-3",
+   "name": "Midnight Pulse",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 30,
+   "aura": 30,
+   "cooldown": 6,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Charges up a ball of darkness and fires it.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "umbrelette",
+     "name": "Umbrelet",
+     "level": 50
     }
    ]
   },
@@ -18258,12 +18358,12 @@
     {
      "id": "nimbli",
      "name": "Nimbli",
-     "level": 35
+     "level": 55
     },
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 25
+     "level": 35
     },
     {
      "id": "pyrumew",
@@ -18279,11 +18379,6 @@
      "id": "shadynt",
      "name": "Shadynt",
      "level": 30
-    },
-    {
-     "id": "spinlet",
-     "name": "Spinlet",
-     "level": 35
     },
     {
      "id": "umbrelette",
@@ -18396,17 +18491,17 @@
     {
      "id": "gravarok",
      "name": "Gravarok",
-     "level": 50
+     "level": 55
     },
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 55
+     "level": 60
     },
     {
      "id": "lunepi",
      "name": "Lunepi",
-     "level": 45
+     "level": 50
     },
     {
      "id": "lunyx",
@@ -18463,7 +18558,7 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
-     "level": 45
+     "level": 50
     },
     {
      "id": "umbrelette",
@@ -18495,17 +18590,17 @@
     {
      "id": "vivix-dark",
      "name": "Dark Vivix",
-     "level": 45
+     "level": 50
     },
     {
      "id": "duskhare",
      "name": "Duskhare",
-     "level": 55
+     "level": 60
     },
     {
      "id": "ragrin",
      "name": "Ragrin",
-     "level": 45
+     "level": 50
     },
     {
      "id": "umbrelette",
@@ -18624,7 +18719,7 @@
     {
      "id": "lunyx",
      "name": "Lunyx",
-     "level": 55
+     "level": 60
     },
     {
      "id": "puffri",
@@ -18701,7 +18796,7 @@
     {
      "id": "lunepi",
      "name": "Lunepi",
-     "level": 55
+     "level": 999
     },
     {
      "id": "ragrin",
@@ -18721,7 +18816,7 @@
     {
      "id": "wispiki",
      "name": "Wispiki",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -18753,17 +18848,17 @@
     {
      "id": "mu",
      "name": "Mu",
-     "level": 60
+     "level": 55
     },
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 50
+     "level": 55
     },
     {
      "id": "pyrumew",
      "name": "Pyrumew",
-     "level": 60
+     "level": 55
     },
     {
      "id": "ragrin",
@@ -18979,11 +19074,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 999
-    },
-    {
      "id": "miko",
      "name": "Miko",
      "level": 20
@@ -19035,7 +19125,7 @@
     {
      "id": "miko",
      "name": "Miko",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -19057,7 +19147,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 25
+     "level": 45
     },
     {
      "id": "vivix-light",
@@ -19072,12 +19162,12 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 35
+     "level": 45
     },
     {
      "id": "vivix",
      "name": "Vivix",
-     "level": 60
+     "level": 55
     },
     {
      "id": "voltigra",
@@ -19131,7 +19221,7 @@
     {
      "id": "celphin",
      "name": "Celphin",
-     "level": 65
+     "level": 999
     },
     {
      "id": "glintcub",
@@ -19141,7 +19231,7 @@
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 65
+     "level": 999
     },
     {
      "id": "kitserah",
@@ -19151,11 +19241,6 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 999
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
      "level": 999
     },
     {
@@ -19433,7 +19518,7 @@
     {
      "id": "boltling",
      "name": "Boltling",
-     "level": 30
+     "level": 20
     },
     {
      "id": "budzap",
@@ -19448,7 +19533,7 @@
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 45
+     "level": 50
     },
     {
      "id": "stellison",
@@ -19473,7 +19558,7 @@
     {
      "id": "voltrix",
      "name": "Voltrix",
-     "level": 50
+     "level": 45
     },
     {
      "id": "zapolotl",
@@ -19562,12 +19647,12 @@
     {
      "id": "glintcub",
      "name": "Glintcub",
-     "level": 50
+     "level": 45
     },
     {
      "id": "voltiger",
      "name": "Voltiger",
-     "level": 55
+     "level": 60
     },
     {
      "id": "voltkit",
@@ -19604,7 +19689,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 50
+     "level": 45
     },
     {
      "id": "gemora",
@@ -19619,12 +19704,12 @@
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 60
+     "level": 55
     },
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 60
+     "level": 65
     },
     {
      "id": "pangnor",
@@ -19639,7 +19724,7 @@
     {
      "id": "voltiger",
      "name": "Voltiger",
-     "level": 50
+     "level": 45
     },
     {
      "id": "voltkit",
@@ -19691,58 +19776,6 @@
    ]
   },
   {
-   "id": "library-thunder-1",
-   "name": "Twin Sparks",
-   "element": "Thunder",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 22,
-   "aura": 22,
-   "cooldown": 4.5,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Fires two quick shots of lightning. Each one does half the damage.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "boltling",
-     "name": "Boltling",
-     "level": 45
-    },
-    {
-     "id": "budzap",
-     "name": "Budzap",
-     "level": 999
-    },
-    {
-     "id": "foamlet",
-     "name": "Foamlet",
-     "level": 50
-    },
-    {
-     "id": "pangnor",
-     "name": "Pangnor",
-     "level": 999
-    },
-    {
-     "id": "stellison",
-     "name": "Stellison",
-     "level": 999
-    },
-    {
-     "id": "voltkit",
-     "name": "Voltkit",
-     "level": 45
-    },
-    {
-     "id": "zapolotl",
-     "name": "Zapolotl",
-     "level": 40
-    }
-   ]
-  },
-  {
    "id": "library-wind-5",
    "name": "Slipstream Rush",
    "element": "Wind",
@@ -19765,12 +19798,12 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 60
+     "level": 55
     },
     {
      "id": "glintcub",
      "name": "Glintcub",
-     "level": 60
+     "level": 55
     },
     {
      "id": "lambeau",
@@ -19780,22 +19813,22 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 25
+     "level": 45
     },
     {
      "id": "lunyx",
      "name": "Lunyx",
-     "level": 60
+     "level": 55
     },
     {
      "id": "pangnor",
      "name": "Pangnor",
-     "level": 50
+     "level": 45
     },
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 25
+     "level": 35
     },
     {
      "id": "tidelet",
@@ -19805,12 +19838,12 @@
     {
      "id": "voltiger",
      "name": "Voltiger",
-     "level": 60
+     "level": 55
     },
     {
      "id": "voltkit",
      "name": "Voltkit",
-     "level": 50
+     "level": 45
     },
     {
      "id": "voltrix",
@@ -19820,7 +19853,59 @@
     {
      "id": "zephyroo",
      "name": "Zephyroo",
-     "level": 45
+     "level": 40
+    }
+   ]
+  },
+  {
+   "id": "library-thunder-1",
+   "name": "Twin Sparks",
+   "element": "Thunder",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Fires two quick shots of lightning. Each one does half the damage.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "boltling",
+     "name": "Boltling",
+     "level": 40
+    },
+    {
+     "id": "budzap",
+     "name": "Budzap",
+     "level": 999
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 55
+    },
+    {
+     "id": "pangnor",
+     "name": "Pangnor",
+     "level": 999
+    },
+    {
+     "id": "stellison",
+     "name": "Stellison",
+     "level": 999
+    },
+    {
+     "id": "voltkit",
+     "name": "Voltkit",
+     "level": 50
+    },
+    {
+     "id": "zapolotl",
+     "name": "Zapolotl",
+     "level": 40
     }
    ]
   },
@@ -19862,12 +19947,12 @@
     {
      "id": "voltkit",
      "name": "Voltkit",
-     "level": 55
+     "level": 60
     },
     {
      "id": "zapolotl",
      "name": "Zapolotl",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -19943,7 +20028,7 @@
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 65
+     "level": 999
     },
     {
      "id": "stellison",
@@ -20267,17 +20352,17 @@
     {
      "id": "chipcub",
      "name": "Chipcub",
-     "level": 50
+     "level": 45
     },
     {
      "id": "gravarok",
      "name": "Gravarok",
-     "level": 35
+     "level": 45
     },
     {
      "id": "mosslet",
      "name": "Mosslet",
-     "level": 50
+     "level": 45
     },
     {
      "id": "pangnor",
@@ -20304,12 +20389,12 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 50
+     "level": 45
     },
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 35
+     "level": 45
     },
     {
      "id": "pangnor",
@@ -20319,7 +20404,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 50
+     "level": 45
     }
    ]
   },
@@ -20341,7 +20426,7 @@
     {
      "id": "pangnor",
      "name": "Pangnor",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -20385,7 +20470,7 @@
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 60
+     "level": 55
     },
     {
      "id": "pangnor",
@@ -20422,7 +20507,7 @@
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 60
+     "level": 65
     }
    ]
   },
@@ -20476,14 +20561,14 @@
     {
      "id": "zephyroo",
      "name": "Zephyroo",
-     "level": 35
+     "level": 45
     }
    ]
   },
   {
    "id": "basic:pufflet",
    "name": "Breeze Swipe",
-   "element": "Wind",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -20679,7 +20764,7 @@
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 40
+     "level": 999
     },
     {
      "id": "foamlet",
@@ -20709,7 +20794,7 @@
     {
      "id": "zephyroo",
      "name": "Zephyroo",
-     "level": 40
+     "level": 30
     }
    ]
   },
@@ -20736,22 +20821,17 @@
     {
      "id": "budzap",
      "name": "Budzap",
-     "level": 45
+     "level": 50
     },
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 65
+     "level": 60
     },
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 25
-    },
-    {
-     "id": "vivix-light",
-     "name": "Light Vivix",
-     "level": 60
+     "level": 45
     },
     {
      "id": "monarum",
@@ -20766,7 +20846,7 @@
     {
      "id": "sylphox",
      "name": "Sylphox",
-     "level": 50
+     "level": 45
     }
    ]
   },
@@ -20788,12 +20868,12 @@
     {
      "id": "boltling",
      "name": "Boltling",
-     "level": 40
+     "level": 30
     },
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 45
+     "level": 40
     },
     {
      "id": "foamlet",
@@ -20850,7 +20930,7 @@
     {
      "id": "budzap",
      "name": "Budzap",
-     "level": 35
+     "level": 45
     },
     {
      "id": "foamlet",
@@ -20870,7 +20950,7 @@
     {
      "id": "puffri",
      "name": "Puffri",
-     "level": 45
+     "level": 50
     },
     {
      "id": "shadynt",
@@ -20902,12 +20982,7 @@
     {
      "id": "aurelle",
      "name": "Aurelle",
-     "level": 35
-    },
-    {
-     "id": "bloomfawn",
-     "name": "Bloomfawn",
-     "level": 50
+     "level": 45
     },
     {
      "id": "boltling",
@@ -20917,12 +20992,12 @@
     {
      "id": "celphin",
      "name": "Celphin",
-     "level": 25
+     "level": 55
     },
     {
      "id": "corali",
      "name": "Corali",
-     "level": 50
+     "level": 65
     },
     {
      "id": "foamlet",
@@ -20932,7 +21007,7 @@
     {
      "id": "glacia",
      "name": "Glacia",
-     "level": 50
+     "level": 45
     },
     {
      "id": "halotus",
@@ -20947,42 +21022,42 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 50
+     "level": 55
     },
     {
      "id": "lunepi",
      "name": "Lunepi",
-     "level": 50
+     "level": 65
     },
     {
      "id": "monarum",
      "name": "Monarum",
-     "level": 50
+     "level": 45
     },
     {
      "id": "mu",
      "name": "Mu",
-     "level": 50
+     "level": 45
     },
     {
      "id": "pufflet",
      "name": "Pufflet",
-     "level": 45
+     "level": 50
     },
     {
      "id": "puffri",
      "name": "Puffri",
-     "level": 60
+     "level": 65
     },
     {
      "id": "ragrin",
      "name": "Ragrin",
-     "level": 50
+     "level": 45
     },
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 50
+     "level": 55
     },
     {
      "id": "sylphox",
@@ -20992,29 +21067,7 @@
     {
      "id": "uvee",
      "name": "Uvee",
-     "level": 50
-    }
-   ]
-  },
-  {
-   "id": "pufflet-vacuum-breath",
-   "name": "Vacuum Breath",
-   "element": "Wind",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 30,
-   "aura": 24,
-   "cooldown": 7,
-   "hits": 1,
-   "effect": "Disrupts 10 Sync",
-   "description": "Sucks the air out of the arena. The target loses 10 Sync.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "pufflet",
-     "name": "Pufflet",
-     "level": 55
+     "level": 45
     }
    ]
   },
@@ -21036,17 +21089,17 @@
     {
      "id": "corali",
      "name": "Corali",
-     "level": 25
+     "level": 45
     },
     {
      "id": "lunepi",
      "name": "Lunepi",
-     "level": 35
+     "level": 55
     },
     {
      "id": "pufflet",
      "name": "Pufflet",
-     "level": 60
+     "level": 55
     },
     {
      "id": "serpentide",
@@ -21057,6 +21110,28 @@
      "id": "sylphox",
      "name": "Sylphox",
      "level": 35
+    }
+   ]
+  },
+  {
+   "id": "pufflet-vacuum-breath",
+   "name": "Vacuum Breath",
+   "element": "Wind",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 30,
+   "aura": 24,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Disrupts 10 Sync",
+   "description": "Sucks the air out of the arena. The target loses 10 Sync.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "pufflet",
+     "name": "Pufflet",
+     "level": 60
     }
    ]
   },
@@ -21133,11 +21208,6 @@
      "id": "halotus",
      "name": "Halotus",
      "level": 999
-    },
-    {
-     "id": "nimbli",
-     "name": "Nimbli",
-     "level": 60
     },
     {
      "id": "pufflet",
@@ -21377,7 +21447,7 @@
     {
      "id": "celphin",
      "name": "Celphin",
-     "level": 35
+     "level": 65
     },
     {
      "id": "gemora",
@@ -21392,12 +21462,12 @@
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 50
+     "level": 65
     },
     {
      "id": "kitserah",
      "name": "Kitserah",
-     "level": 50
+     "level": 45
     },
     {
      "id": "monarum",
@@ -21437,7 +21507,7 @@
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 60
+     "level": 65
     },
     {
      "id": "stellison",
@@ -21469,7 +21539,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 35
+     "level": 55
     },
     {
      "id": "aurelle",
@@ -21479,12 +21549,12 @@
     {
      "id": "bloomfawn",
      "name": "Bloomfawn",
-     "level": 25
+     "level": 65
     },
     {
      "id": "budzap",
      "name": "Budzap",
-     "level": 50
+     "level": 55
     },
     {
      "id": "celphin",
@@ -21494,12 +21564,12 @@
     {
      "id": "glintcub",
      "name": "Glintcub",
-     "level": 45
+     "level": 50
     },
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 45
+     "level": 50
     },
     {
      "id": "kitserah",
@@ -21509,12 +21579,7 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 45
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 45
+     "level": 50
     },
     {
      "id": "lunepi",
@@ -21539,7 +21604,7 @@
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 45
+     "level": 50
     },
     {
      "id": "uvee",
@@ -21571,12 +21636,12 @@
     {
      "id": "aurelle",
      "name": "Aurelle",
-     "level": 25
+     "level": 35
     },
     {
      "id": "vivix-dark",
      "name": "Dark Vivix",
-     "level": 50
+     "level": 45
     },
     {
      "id": "gemora",
@@ -21591,7 +21656,7 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 50
+     "level": 65
     },
     {
      "id": "luminox",
@@ -21601,7 +21666,7 @@
     {
      "id": "lunepi",
      "name": "Lunepi",
-     "level": 25
+     "level": 45
     },
     {
      "id": "monarum",
@@ -21668,74 +21733,52 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 55
+     "level": 60
     },
     {
      "id": "glacia",
      "name": "Glacia",
-     "level": 55
+     "level": 60
     },
     {
      "id": "monarum",
      "name": "Monarum",
-     "level": 45
+     "level": 50
     },
     {
      "id": "mu",
      "name": "Mu",
-     "level": 45
+     "level": 50
     },
     {
      "id": "nimbli",
      "name": "Nimbli",
-     "level": 45
+     "level": 50
     },
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 55
+     "level": 60
     },
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 45
+     "level": 50
     },
     {
      "id": "pyrumew",
      "name": "Pyrumew",
-     "level": 55
+     "level": 60
     },
     {
      "id": "stellison",
      "name": "Stellison",
-     "level": 45
+     "level": 50
     },
     {
      "id": "uvee",
      "name": "Uvee",
-     "level": 45
-    }
-   ]
-  },
-  {
-   "id": "uvee-event-horizon",
-   "name": "Event Horizon",
-   "element": "Cosmic",
-   "category": "Special",
-   "delivery": "Ground strike",
-   "power": 32,
-   "aura": 26,
-   "cooldown": 7.5,
-   "hits": 1,
-   "effect": "Drains 12 Aura",
-   "description": "Opens a tiny black hole under the target. The target loses 12 Aura.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 55
+     "level": 50
     }
    ]
   },
@@ -21757,17 +21800,12 @@
     {
      "id": "aurelle",
      "name": "Aurelle",
-     "level": 65
-    },
-    {
-     "id": "bloomfawn",
-     "name": "Bloomfawn",
-     "level": 60
+     "level": 999
     },
     {
      "id": "celphin",
      "name": "Celphin",
-     "level": 60
+     "level": 999
     },
     {
      "id": "glintcub",
@@ -21777,22 +21815,17 @@
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 60
+     "level": 999
     },
     {
      "id": "kitserah",
      "name": "Kitserah",
-     "level": 60
+     "level": 55
     },
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 65
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 65
+     "level": 999
     },
     {
      "id": "lunepi",
@@ -21812,7 +21845,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 60
+     "level": 55
     },
     {
      "id": "solynx",
@@ -21820,10 +21853,32 @@
      "level": 999
     },
     {
-     "id": "stellison",
-     "name": "Stellison",
-     "level": 60
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 45
     },
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 55
+    }
+   ]
+  },
+  {
+   "id": "uvee-event-horizon",
+   "name": "Event Horizon",
+   "element": "Cosmic",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 32,
+   "aura": 26,
+   "cooldown": 7.5,
+   "hits": 1,
+   "effect": "Drains 12 Aura",
+   "description": "Opens a tiny black hole under the target. The target loses 12 Aura.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
     {
      "id": "uvee",
      "name": "Uvee",
@@ -21857,11 +21912,6 @@
      "level": 65
     },
     {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 60
-    },
-    {
      "id": "monarum",
      "name": "Monarum",
      "level": 65
@@ -21869,17 +21919,17 @@
     {
      "id": "mu",
      "name": "Mu",
-     "level": 55
+     "level": 60
     },
     {
      "id": "nimbli",
      "name": "Nimbli",
-     "level": 65
+     "level": 999
     },
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 60
+     "level": 65
     },
     {
      "id": "prismaris",
@@ -21894,7 +21944,7 @@
     {
      "id": "stellison",
      "name": "Stellison",
-     "level": 65
+     "level": 999
     },
     {
      "id": "uvee",
@@ -21968,7 +22018,7 @@
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 65
+     "level": 999
     },
     {
      "id": "prismaris",
@@ -22169,6 +22219,110 @@
    ]
   },
   {
+   "id": "take-flight",
+   "name": "Take Flight",
+   "element": "Wind",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 20,
+   "cooldown": 15,
+   "hits": 1,
+   "effect": "Damage +15% for 5s · In the air for 5s",
+   "description": "Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "aurelle",
+     "name": "Aurelle",
+     "level": 25
+    },
+    {
+     "id": "boltling",
+     "name": "Boltling",
+     "level": 25
+    },
+    {
+     "id": "celphin",
+     "name": "Celphin",
+     "level": 45
+    },
+    {
+     "id": "corali",
+     "name": "Corali",
+     "level": 35
+    },
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 25
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 25
+    },
+    {
+     "id": "gravarok",
+     "name": "Gravarok",
+     "level": 25
+    },
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 25
+    },
+    {
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 35
+    },
+    {
+     "id": "puffri",
+     "name": "Puffri",
+     "level": 25
+    },
+    {
+     "id": "solynx",
+     "name": "Solynx",
+     "level": 25
+    },
+    {
+     "id": "sparail",
+     "name": "Sparail",
+     "level": 25
+    },
+    {
+     "id": "zephyroo",
+     "name": "Zephyroo",
+     "level": 25
+    }
+   ]
+  },
+  {
+   "id": "sparail-feather-rain",
+   "name": "Feather Rain",
+   "element": "Steel",
+   "category": "Physical",
+   "delivery": "Long range",
+   "power": 28,
+   "aura": 22,
+   "cooldown": 6,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Throws three fans of steel feathers.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "sparail",
+     "name": "Sparail",
+     "level": 40
+    }
+   ]
+  },
+  {
    "id": "library-wind-6",
    "name": "Razor Feather",
    "element": "Wind",
@@ -22196,39 +22350,17 @@
     {
      "id": "puffri",
      "name": "Puffri",
-     "level": 65
+     "level": 999
     },
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 25
+     "level": 35
     },
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 35
-    }
-   ]
-  },
-  {
-   "id": "sparail-feather-rain",
-   "name": "Feather Rain",
-   "element": "Steel",
-   "category": "Physical",
-   "delivery": "Long range",
-   "power": 28,
-   "aura": 22,
-   "cooldown": 6,
-   "hits": 3,
-   "effect": "Damage only.",
-   "description": "Throws three fans of steel feathers.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "sparail",
-     "name": "Sparail",
-     "level": 40
+     "level": 45
     }
    ]
   },
@@ -22250,12 +22382,7 @@
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 35
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 30
+     "level": 45
     },
     {
      "id": "lunepi",
@@ -22270,7 +22397,12 @@
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 50
+     "level": 55
+    },
+    {
+     "id": "voltrix",
+     "name": "Voltrix",
+     "level": 35
     }
    ]
   },
@@ -22292,7 +22424,7 @@
     {
      "id": "sparail",
      "name": "Sparail",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -22321,7 +22453,7 @@
   {
    "id": "basic:budzap",
    "name": "Leaf Nip",
-   "element": "Flora",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -22495,6 +22627,33 @@
    ]
   },
   {
+   "id": "ground-thunder",
+   "name": "Static Ground",
+   "element": "Thunder",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 18,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Thunder attacks +25% for 15s, for everyone",
+   "description": "Lightning crawls over the floor for 15 seconds, and Thunder attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "budzap",
+     "name": "Budzap",
+     "level": 25
+    },
+    {
+     "id": "stellison",
+     "name": "Stellison",
+     "level": 25
+    }
+   ]
+  },
+  {
    "id": "library-flora-1",
    "name": "Twin Seeds",
    "element": "Flora",
@@ -22522,7 +22681,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 45
+     "level": 30
     }
    ]
   },
@@ -22544,7 +22703,7 @@
     {
      "id": "budzap",
      "name": "Budzap",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -22566,44 +22725,7 @@
     {
      "id": "budzap",
      "name": "Budzap",
-     "level": 60
-    }
-   ]
-  },
-  {
-   "id": "library-flora-8",
-   "name": "Spore Garden",
-   "element": "Flora",
-   "category": "Special",
-   "delivery": "Ground strike",
-   "power": 26,
-   "aura": 30,
-   "cooldown": 7,
-   "hits": 1,
-   "effect": "Poison · 5s",
-   "description": "A blast of leaves comes up from the ground under the target.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "aurelle",
-     "name": "Aurelle",
-     "level": 50
-    },
-    {
-     "id": "bloomfawn",
-     "name": "Bloomfawn",
-     "level": 55
-    },
-    {
-     "id": "budzap",
-     "name": "Budzap",
      "level": 65
-    },
-    {
-     "id": "monarum",
-     "name": "Monarum",
-     "level": 60
     }
    ]
   },
@@ -22630,9 +22752,46 @@
    ]
   },
   {
+   "id": "library-flora-8",
+   "name": "Spore Garden",
+   "element": "Flora",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 26,
+   "aura": 30,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Poison · 5s",
+   "description": "A blast of leaves comes up from the ground under the target.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "aurelle",
+     "name": "Aurelle",
+     "level": 55
+    },
+    {
+     "id": "bloomfawn",
+     "name": "Bloomfawn",
+     "level": 60
+    },
+    {
+     "id": "budzap",
+     "name": "Budzap",
+     "level": 999
+    },
+    {
+     "id": "monarum",
+     "name": "Monarum",
+     "level": 55
+    }
+   ]
+  },
+  {
    "id": "basic:bloomfawn",
    "name": "Petal Tap",
-   "element": "Flora",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -22806,6 +22965,107 @@
    ]
   },
   {
+   "id": "ground-flora",
+   "name": "Garden Ground",
+   "element": "Flora",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 18,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Flora attacks +25% for 15s, for everyone",
+   "description": "Flowers cover the whole floor for 15 seconds, and Flora attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "bloomfawn",
+     "name": "Bloomfawn",
+     "level": 25
+    },
+    {
+     "id": "vivix-flora",
+     "name": "Flora Vivix",
+     "level": 25
+    }
+   ]
+  },
+  {
+   "id": "parting-gift",
+   "name": "Parting Gift",
+   "element": "Light",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 22,
+   "cooldown": 16,
+   "hits": 1,
+   "effect": "The next partner to step in heals 35%",
+   "description": "Leaves a warm light behind. The next partner you switch to heals 35% HP.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "aquari",
+     "name": "Aquari",
+     "level": 35
+    },
+    {
+     "id": "bloomfawn",
+     "name": "Bloomfawn",
+     "level": 35
+    },
+    {
+     "id": "celphin",
+     "name": "Celphin",
+     "level": 35
+    },
+    {
+     "id": "halotus",
+     "name": "Halotus",
+     "level": 25
+    },
+    {
+     "id": "nimbli",
+     "name": "Nimbli",
+     "level": 35
+    },
+    {
+     "id": "stellison",
+     "name": "Stellison",
+     "level": 35
+    }
+   ]
+  },
+  {
+   "id": "second-dawn",
+   "name": "Second Dawn",
+   "element": "Light",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 30,
+   "cooldown": 30,
+   "hits": 1,
+   "effect": "The user faints. A fainted partner returns with 50% HP",
+   "description": "Gives up all of its own strength and faints. A partner that fainted comes back with half its HP. Works once in a duel.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "bloomfawn",
+     "name": "Bloomfawn",
+     "level": 45
+    },
+    {
+     "id": "halotus",
+     "name": "Halotus",
+     "level": 35
+    }
+   ]
+  },
+  {
    "id": "bloomfawn-thorn-waltz",
    "name": "Thorn Waltz",
    "element": "Flora",
@@ -22823,6 +23083,48 @@
     {
      "id": "bloomfawn",
      "name": "Bloomfawn",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "rally-song",
+   "name": "Rally Song",
+   "element": "Neutral",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 20,
+   "cooldown": 16,
+   "hits": 1,
+   "effect": "Whole team: damage +12% for 14s",
+   "description": "Sings for the whole team. Everyone hits 12% harder for 14 seconds, even the ones waiting to come in.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "bloomfawn",
+     "name": "Bloomfawn",
+     "level": 55
+    },
+    {
+     "id": "celphin",
+     "name": "Celphin",
+     "level": 25
+    },
+    {
+     "id": "vivix-flora",
+     "name": "Flora Vivix",
+     "level": 35
+    },
+    {
+     "id": "vivix-light",
+     "name": "Light Vivix",
+     "level": 35
+    },
+    {
+     "id": "stellison",
+     "name": "Stellison",
      "level": 45
     }
    ]
@@ -23083,28 +23385,6 @@
    ]
   },
   {
-   "id": "duskhare-moonlit-reaper",
-   "name": "Moonlit Reaper",
-   "element": "Dark",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 29,
-   "aura": 23,
-   "cooldown": 7,
-   "hits": 2,
-   "effect": "Heals for 35% of the damage",
-   "description": "Two wide cuts. Heals for 35% of the damage.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "duskhare",
-     "name": "Duskhare",
-     "level": 45
-    }
-   ]
-  },
-  {
    "id": "library-cosmic-3",
    "name": "Rift Claw",
    "element": "Cosmic",
@@ -23117,6 +23397,28 @@
    "effect": "Damage only.",
    "description": "Two claw swipes powered by starlight.",
    "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "duskhare",
+     "name": "Duskhare",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "duskhare-moonlit-reaper",
+   "name": "Moonlit Reaper",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 29,
+   "aura": 23,
+   "cooldown": 7,
+   "hits": 2,
+   "effect": "Heals for 35% of the damage",
+   "description": "Two wide cuts. Heals for 35% of the damage.",
+   "source": "Mastery",
    "playable": true,
    "learnedBy": [
     {
@@ -23418,12 +23720,12 @@
     {
      "id": "gravarok",
      "name": "Gravarok",
-     "level": 40
+     "level": 999
     },
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 999
+     "level": 20
     },
     {
      "id": "mosslet",
@@ -23443,7 +23745,7 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 30
+     "level": 20
     }
    ]
   },
@@ -23465,7 +23767,7 @@
     {
      "id": "chipcub",
      "name": "Chipcub",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -23816,7 +24118,7 @@
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 50
+     "level": 45
     },
     {
      "id": "lavyke",
@@ -23891,11 +24193,6 @@
      "level": 30
     },
     {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 40
-    },
-    {
      "id": "lunepi",
      "name": "Lunepi",
      "level": 999
@@ -23913,7 +24210,7 @@
     {
      "id": "nimbli",
      "name": "Nimbli",
-     "level": 25
+     "level": 45
     },
     {
      "id": "pyrumew",
@@ -23928,7 +24225,7 @@
     {
      "id": "stellison",
      "name": "Stellison",
-     "level": 35
+     "level": 65
     }
    ]
   },
@@ -23950,7 +24247,7 @@
     {
      "id": "glintcub",
      "name": "Glintcub",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -24153,38 +24450,6 @@
    ]
   },
   {
-   "id": "library-stone-3",
-   "name": "Crag Claw",
-   "element": "Stone",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 22,
-   "aura": 22,
-   "cooldown": 4,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Two claw swipes powered by stone.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "gravarok",
-     "name": "Gravarok",
-     "level": 999
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
-     "level": 25
-    },
-    {
-     "id": "zephyroo",
-     "name": "Zephyroo",
-     "level": 25
-    }
-   ]
-  },
-  {
    "id": "library-fire-5",
    "name": "Magma Rush",
    "element": "Fire",
@@ -24217,6 +24482,38 @@
    ]
   },
   {
+   "id": "library-stone-3",
+   "name": "Crag Claw",
+   "element": "Stone",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two claw swipes powered by stone.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gravarok",
+     "name": "Gravarok",
+     "level": 999
+    },
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 35
+    },
+    {
+     "id": "zephyroo",
+     "name": "Zephyroo",
+     "level": 35
+    }
+   ]
+  },
+  {
    "id": "fang-snap",
    "name": "Fang Snap",
    "element": "Dark",
@@ -24234,12 +24531,12 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 35
+     "level": 45
     },
     {
      "id": "serpentide",
      "name": "Serpentide",
-     "level": 50
+     "level": 45
     }
    ]
   },
@@ -24261,7 +24558,7 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 65
+     "level": 60
     }
    ]
   },
@@ -24548,39 +24845,29 @@
    ]
   },
   {
-   "id": "library-ice-2",
-   "name": "Sleet Wave",
-   "element": "Ice",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 24,
-   "cooldown": 5,
+   "id": "ground-cosmic",
+   "name": "Starlit Ground",
+   "element": "Cosmic",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 17,
+   "cooldown": 14,
    "hits": 1,
-   "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of frost that knocks the target back.",
-   "source": "Shared library",
+   "effect": "Cosmic attacks +25% for 15s, for everyone",
+   "description": "The floor turns into the night sky for 15 seconds, and Cosmic attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
    "playable": true,
    "learnedBy": [
     {
-     "id": "boltling",
-     "name": "Boltling",
-     "level": 50
-    },
-    {
-     "id": "glacia",
-     "name": "Glacia",
-     "level": 999
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 25
     },
     {
      "id": "nimbli",
      "name": "Nimbli",
-     "level": 50
-    },
-    {
-     "id": "puffri",
-     "name": "Puffri",
-     "level": 35
+     "level": 25
     }
    ]
   },
@@ -24602,7 +24889,44 @@
     {
      "id": "nimbli",
      "name": "Nimbli",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "id": "library-ice-2",
+   "name": "Sleet Wave",
+   "element": "Ice",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 24,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Sends out a wide wave of frost that knocks the target back.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "boltling",
+     "name": "Boltling",
      "level": 55
+    },
+    {
+     "id": "glacia",
+     "name": "Glacia",
+     "level": 999
+    },
+    {
+     "id": "nimbli",
+     "name": "Nimbli",
+     "level": 65
+    },
+    {
+     "id": "puffri",
+     "name": "Puffri",
+     "level": 45
     }
    ]
   },
@@ -24631,7 +24955,7 @@
   {
    "id": "basic:zapolotl",
    "name": "Gill Tap",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -24898,7 +25222,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 55
+     "level": 50
     },
     {
      "id": "celphin",
@@ -24908,12 +25232,12 @@
     {
      "id": "corali",
      "name": "Corali",
-     "level": 45
+     "level": 50
     },
     {
      "id": "foamlet",
      "name": "Foamlet",
-     "level": 45
+     "level": 50
     },
     {
      "id": "glacia",
@@ -24928,7 +25252,7 @@
     {
      "id": "stellison",
      "name": "Stellison",
-     "level": 25
+     "level": 55
     },
     {
      "id": "zapolotl",
@@ -24955,7 +25279,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 65
+     "level": 999
     },
     {
      "id": "celphin",
@@ -25017,12 +25341,12 @@
     {
      "id": "foamlet",
      "name": "Foamlet",
-     "level": 65
+     "level": 999
     },
     {
      "id": "glacia",
      "name": "Glacia",
-     "level": 60
+     "level": 55
     },
     {
      "id": "zapolotl",
@@ -25247,7 +25571,7 @@
     {
      "id": "lambeau",
      "name": "Lambeau",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -25276,7 +25600,7 @@
   {
    "id": "basic:foamlet",
    "name": "Splash Peck",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -25467,7 +25791,7 @@
     {
      "id": "foamlet",
      "name": "Foamlet",
-     "level": 25
+     "level": 35
     }
    ]
   },
@@ -25489,22 +25813,22 @@
     {
      "id": "aurelle",
      "name": "Aurelle",
-     "level": 45
+     "level": 50
     },
     {
      "id": "boltling",
      "name": "Boltling",
-     "level": 25
+     "level": 35
     },
     {
      "id": "celphin",
      "name": "Celphin",
-     "level": 45
+     "level": 50
     },
     {
      "id": "foamlet",
      "name": "Foamlet",
-     "level": 35
+     "level": 45
     },
     {
      "id": "lunepi",
@@ -25514,12 +25838,12 @@
     {
      "id": "puffri",
      "name": "Puffri",
-     "level": 25
+     "level": 35
     },
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 55
+     "level": 999
     }
    ]
   },
@@ -25541,7 +25865,7 @@
     {
      "id": "foamlet",
      "name": "Foamlet",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -25568,12 +25892,12 @@
     {
      "id": "corali",
      "name": "Corali",
-     "level": 65
+     "level": 999
     },
     {
      "id": "foamlet",
      "name": "Foamlet",
-     "level": 60
+     "level": 65
     }
    ]
   },
@@ -25602,7 +25926,7 @@
   {
    "id": "basic:gemora",
    "name": "Shard Claws",
-   "element": "Stone",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -25793,7 +26117,7 @@
     {
      "id": "gemora",
      "name": "Gemora",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -25813,14 +26137,9 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "celphin",
-     "name": "Celphin",
-     "level": 50
-    },
-    {
      "id": "gemora",
      "name": "Gemora",
-     "level": 60
+     "level": 55
     },
     {
      "id": "glacia",
@@ -25830,7 +26149,7 @@
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 50
+     "level": 45
     },
     {
      "id": "mu",
@@ -25889,7 +26208,7 @@
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 999
+     "level": 60
     },
     {
      "id": "noctyst",
@@ -25926,7 +26245,7 @@
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 999
+     "level": 40
     },
     {
      "id": "noctyst",
@@ -25943,7 +26262,7 @@
   {
    "id": "basic:fernix",
    "name": "Vine Jabs",
-   "element": "Flora",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -26134,12 +26453,12 @@
     {
      "id": "fernix",
      "name": "Fernix",
-     "level": 55
+     "level": 50
     },
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 55
+     "level": 40
     },
     {
      "id": "mosslet",
@@ -26386,7 +26705,7 @@
     {
      "id": "prismaris",
      "name": "Prismaris",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -26415,7 +26734,7 @@
   {
    "id": "basic:wispiki",
    "name": "Pickpocket Claws",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -26635,7 +26954,7 @@
   {
    "id": "basic:shadynt",
    "name": "Snatch",
-   "element": "Dark",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -26882,7 +27201,7 @@
   {
    "id": "basic:voltigra",
    "name": "Volt Kata",
-   "element": "Thunder",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -27073,7 +27392,7 @@
     {
      "id": "voltigra",
      "name": "Voltigra",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -27102,7 +27421,7 @@
   {
    "id": "basic:vivix-dark",
    "name": "Scrap",
-   "element": "Dark",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -27315,7 +27634,7 @@
     {
      "id": "vivix-dark",
      "name": "Dark Vivix",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -27344,7 +27663,7 @@
   {
    "id": "basic:vivix-light",
    "name": "Sunny Paws",
-   "element": "Light",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -27518,6 +27837,28 @@
    ]
   },
   {
+   "id": "ground-light",
+   "name": "Dawn Ground",
+   "element": "Light",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 18,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Light attacks +25% for 15s, for everyone",
+   "description": "Light pours out of the floor for 15 seconds, and Light attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "vivix-light",
+     "name": "Light Vivix",
+     "level": 25
+    }
+   ]
+  },
+  {
    "id": "vivix-light-comet-hug",
    "name": "Comet Hug",
    "element": "Light",
@@ -27535,7 +27876,7 @@
     {
      "id": "vivix-light",
      "name": "Light Vivix",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -27564,7 +27905,7 @@
   {
    "id": "basic:glacia",
    "name": "Crown Dive",
-   "element": "Cosmic",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -27755,7 +28096,7 @@
     {
      "id": "glacia",
      "name": "Glacia",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -27799,7 +28140,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 50
+     "level": 65
     },
     {
      "id": "glacia",
@@ -27831,14 +28172,14 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 65
+     "level": 60
     }
    ]
   },
   {
    "id": "basic:mu",
    "name": "Moon Tap",
-   "element": "Cosmic",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -28058,7 +28399,7 @@
   {
    "id": "basic:spinlet",
    "name": "Ember Bite",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -28108,7 +28449,7 @@
    "power": 35,
    "aura": 0,
    "cooldown": 0,
-   "hits": 3,
+   "hits": 4,
    "effect": "Damage only.",
    "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
    "source": "Soul Burst",
@@ -28152,9 +28493,9 @@
    "power": 21,
    "aura": 22,
    "cooldown": 5,
-   "hits": 1,
+   "hits": 3,
    "effect": "Slow · 3s",
-   "description": "Spits a sticky ball of burning web. Slows the target.",
+   "description": "Spits three little webs of hot lava, one after another. They stick, and slow the target.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -28278,7 +28619,7 @@
   {
    "id": "basic:corali",
    "name": "Coral Bonk",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -28452,6 +28793,33 @@
    ]
   },
   {
+   "id": "ground-water",
+   "name": "Tide Ground",
+   "element": "Water",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 18,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Water attacks +25% for 15s, for everyone",
+   "description": "Warm water covers the floor for 15 seconds, and Water attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "aquari",
+     "name": "Aquari",
+     "level": 25
+    },
+    {
+     "id": "corali",
+     "name": "Corali",
+     "level": 25
+    }
+   ]
+  },
+  {
    "id": "corali-undertow",
    "name": "Undertow",
    "element": "Water",
@@ -28469,7 +28837,7 @@
     {
      "id": "corali",
      "name": "Corali",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -28498,7 +28866,7 @@
   {
    "id": "basic:voltiger",
    "name": "Cub Claw",
-   "element": "Thunder",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -28689,7 +29057,7 @@
     {
      "id": "voltiger",
      "name": "Voltiger",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -28718,7 +29086,7 @@
   {
    "id": "basic:boltling",
    "name": "Grumpy Peck",
-   "element": "Thunder",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -28909,7 +29277,7 @@
     {
      "id": "boltling",
      "name": "Boltling",
-     "level": 35
+     "level": 45
     }
    ]
   },
@@ -28931,7 +29299,7 @@
     {
      "id": "boltling",
      "name": "Boltling",
-     "level": 55
+     "level": 50
     }
    ]
   },
@@ -28982,7 +29350,7 @@
   {
    "id": "basic:stellison",
    "name": "Sting Tap",
-   "element": "Thunder",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -29173,7 +29541,7 @@
     {
      "id": "stellison",
      "name": "Stellison",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -29202,7 +29570,7 @@
   {
    "id": "basic:luminox",
    "name": "Prism Fist",
-   "element": "Stone",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -29210,7 +29578,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "A crystal punch and an open hand that pushes you away.",
+   "description": "Left fist, right fist, then a kick. Every hit is as hard as stone.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -29289,8 +29657,8 @@
   },
   {
    "id": "luminox-1",
-   "name": "White Ray",
-   "element": "Light",
+   "name": "Crystal Ray",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 27,
@@ -29298,7 +29666,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "The orbs line up and fire one bright white beam.",
+   "description": "The orbs line up and fire one hard beam of crystal light.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -29356,7 +29724,7 @@
   {
    "id": "luminox-sixfold-shield",
    "name": "Sixfold Shield",
-   "element": "Light",
+   "element": "Stone",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -29377,8 +29745,8 @@
   },
   {
    "id": "luminox-mirror-orbs",
-   "name": "Gathering Light",
-   "element": "Light",
+   "name": "Orb Focus",
+   "element": "Stone",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -29386,21 +29754,21 @@
    "cooldown": 14,
    "hits": 1,
    "effect": "+24 Aura · Damage +15% for 8s",
-   "description": "The orbs soak up light. Recovers 24 Aura and hits 15% harder for 8 seconds.",
+   "description": "The orbs circle him slowly and he breathes out. Recovers 24 Aura and hits 15% harder for 8 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
     {
      "id": "luminox",
      "name": "Luminox",
-     "level": 55
+     "level": 50
     }
    ]
   },
   {
    "id": "luminox-judgment-ray",
    "name": "Judgment Ray",
-   "element": "Light",
+   "element": "Stone",
    "category": "Special",
    "delivery": "Long range",
    "power": 46,
@@ -29422,7 +29790,7 @@
   {
    "id": "basic:quartzen",
    "name": "Quartz Knuckle",
-   "element": "Stone",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -29596,6 +29964,28 @@
    ]
   },
   {
+   "id": "ground-stone",
+   "name": "Crystal Ground",
+   "element": "Stone",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 18,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Stone attacks +25% for 15s, for everyone",
+   "description": "Crystals grow out of the floor for 15 seconds, and Stone attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "quartzen",
+     "name": "Quartzen",
+     "level": 25
+    }
+   ]
+  },
+  {
    "id": "quartzen-hammer-of-ice",
    "name": "Hammer of Ice",
    "element": "Ice",
@@ -29613,7 +30003,7 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
-     "level": 55
+     "level": 50
     }
    ]
   },
@@ -29642,7 +30032,7 @@
   {
    "id": "basic:gravarok",
    "name": "Boulder Claw",
-   "element": "Stone",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -29884,7 +30274,7 @@
   {
    "id": "basic:solynx",
    "name": "Star Swipe",
-   "element": "Light",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -30075,7 +30465,7 @@
     {
      "id": "solynx",
      "name": "Solynx",
-     "level": 65
+     "level": 60
     }
    ]
   },
@@ -30136,7 +30526,7 @@
   {
    "id": "basic:monarum",
    "name": "Trunk Boop",
-   "element": "Light",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -30327,7 +30717,7 @@
     {
      "id": "monarum",
      "name": "Monarum",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -30356,7 +30746,7 @@
   {
    "id": "basic:flareodon",
    "name": "Pup Claw",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -30547,7 +30937,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -30576,7 +30966,7 @@
   {
    "id": "basic:pyrumew",
    "name": "Mind Push",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -30767,7 +31157,7 @@
     {
      "id": "pyrumew",
      "name": "Pyrumew",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -30796,7 +31186,7 @@
   {
    "id": "basic:kitserah",
    "name": "Fox Fire",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -30987,7 +31377,7 @@
     {
      "id": "kitserah",
      "name": "Kitserah",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -31190,28 +31580,6 @@
    ]
   },
   {
-   "id": "lunyx-hunter-chain",
-   "name": "Hunter’s Chain",
-   "element": "Neutral",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 33,
-   "aura": 26,
-   "cooldown": 7,
-   "hits": 3,
-   "effect": "Damage only.",
-   "description": "Claw, bite, tail. No wasted movement.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "lunyx",
-     "name": "Lunyx",
-     "level": 45
-    }
-   ]
-  },
-  {
    "id": "library-ice-3",
    "name": "Rime Claw",
    "element": "Ice",
@@ -31229,12 +31597,34 @@
     {
      "id": "lunyx",
      "name": "Lunyx",
-     "level": 50
+     "level": 45
     },
     {
      "id": "tidelet",
      "name": "Tidelet",
      "level": 25
+    }
+   ]
+  },
+  {
+   "id": "lunyx-hunter-chain",
+   "name": "Hunter’s Chain",
+   "element": "Neutral",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 33,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Claw, bite, tail. No wasted movement.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "lunyx",
+     "name": "Lunyx",
+     "level": 50
     }
    ]
   },
@@ -31263,7 +31653,7 @@
   {
    "id": "basic:lunepi",
    "name": "Imp Swipe",
-   "element": "Light",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -31481,7 +31871,7 @@
     {
      "id": "lunepi",
      "name": "Lunepi",
-     "level": 65
+     "level": 60
     }
    ]
   },
@@ -31532,7 +31922,7 @@
   {
    "id": "basic:aurelle",
    "name": "Feather Touch",
-   "element": "Light",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -31723,7 +32113,7 @@
     {
      "id": "aurelle",
      "name": "Aurelle",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -31943,7 +32333,7 @@
     {
      "id": "vivix",
      "name": "Vivix",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -31972,7 +32362,7 @@
   {
    "id": "basic:inferx",
    "name": "Hell Claw",
-   "element": "Dark",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -32163,7 +32553,7 @@
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -32192,7 +32582,7 @@
   {
    "id": "basic:tidelet",
    "name": "Splash Paw",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -32434,7 +32824,7 @@
   {
    "id": "basic:aquari",
    "name": "Drop Tap",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -32625,7 +33015,7 @@
     {
      "id": "aquari",
      "name": "Aquari",
-     "level": 45
+     "level": 40
     }
    ]
   },
@@ -32654,7 +33044,7 @@
   {
    "id": "basic:celphin",
    "name": "Fin Slap",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -32845,7 +33235,7 @@
     {
      "id": "celphin",
      "name": "Celphin",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -32874,7 +33264,7 @@
   {
    "id": "basic:serpentide",
    "name": "Serpent Snap",
-   "element": "Water",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -33065,7 +33455,7 @@
     {
      "id": "serpentide",
      "name": "Serpentide",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -33094,7 +33484,7 @@
   {
    "id": "basic:mosslet",
    "name": "Pebble Punch",
-   "element": "Stone",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -33314,7 +33704,7 @@
   {
    "id": "basic:noctyst",
    "name": "Facet Swipe",
-   "element": "Stone",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -33488,6 +33878,28 @@
    ]
   },
   {
+   "id": "ground-dark",
+   "name": "Shadow Ground",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 18,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Dark attacks +25% for 15s, for everyone",
+   "description": "The floor goes dark for 15 seconds, and Dark attacks hit 25% harder. It stays when you switch partners.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "noctyst",
+     "name": "Noctyst",
+     "level": 25
+    }
+   ]
+  },
+  {
    "id": "noctyst-shard-choir",
    "name": "Shard Choir",
    "element": "Cosmic",
@@ -33505,7 +33917,7 @@
     {
      "id": "noctyst",
      "name": "Noctyst",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -33534,7 +33946,7 @@
   {
    "id": "basic:vivix-flora",
    "name": "Garden Jab",
-   "element": "Flora",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -33725,7 +34137,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 60
+     "level": 50
     }
    ]
   },
@@ -33754,7 +34166,7 @@
   {
    "id": "basic:puffri",
    "name": "Wing Cuff",
-   "element": "Wind",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -33945,7 +34357,7 @@
     {
      "id": "puffri",
      "name": "Puffri",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -33974,7 +34386,7 @@
   {
    "id": "basic:sylphox",
    "name": "Breeze Nip",
-   "element": "Wind",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -34165,7 +34577,7 @@
     {
      "id": "sylphox",
      "name": "Sylphox",
-     "level": 45
+     "level": 50
     }
    ]
   },
@@ -34194,7 +34606,7 @@
   {
    "id": "basic:zephyroo",
    "name": "Drake Swipe",
-   "element": "Wind",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -34385,7 +34797,7 @@
     {
      "id": "zephyroo",
      "name": "Zephyroo",
-     "level": 55
+     "level": 50
     }
    ]
   },
@@ -34414,7 +34826,7 @@
   {
    "id": "basic:halotus",
    "name": "Cloud Pat",
-   "element": "Wind",
+   "element": "Neutral",
    "category": "Special",
    "delivery": "Run-up",
    "power": 11,
@@ -34605,7 +35017,7 @@
     {
      "id": "halotus",
      "name": "Halotus",
-     "level": 55
+     "level": 60
     }
    ]
   },
@@ -34634,7 +35046,7 @@
   {
    "id": "basic:voltrix",
    "name": "Hot Heel",
-   "element": "Fire",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -34854,7 +35266,7 @@
   {
    "id": "basic:ragrin",
    "name": "Floppy Slap",
-   "element": "Dark",
+   "element": "Neutral",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 11,
@@ -35592,6 +36004,21 @@
    ]
   },
   {
+   "id": "luminox-passive",
+   "name": "Crystal Core",
+   "description": "Adds 3 percentage points of critical chance, within the 20% cap.",
+   "rules": [
+    "Always: critical chance +3 points"
+   ],
+   "usedBy": [
+    {
+     "id": "luminox",
+     "name": "Luminox",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "zapolotl-passive",
    "name": "Current Surge",
    "description": "Sync recovers 25% faster.",
@@ -36257,21 +36684,6 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "unlock": "Unlocks at Lv. 12"
-    }
-   ]
-  },
-  {
-   "id": "luminox-passive",
-   "name": "Inner Light",
-   "description": "Adds 3 percentage points of critical chance, within the 20% cap.",
-   "rules": [
-    "Always: critical chance +3 points"
-   ],
-   "usedBy": [
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "unlock": "From the start"
     }
    ]
   },

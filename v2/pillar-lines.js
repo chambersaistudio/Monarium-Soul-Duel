@@ -234,7 +234,7 @@ export const PILLAR_LINES = {
     lessons: [["overdrive", 15, "Overdrive", "Fire", 0, 15, 12, "sing", "Stamps until its feet turn white-hot. It moves 35% faster and hits 10% harder for 8 seconds.", { boost: { speed: 1.35, power: 1.1, left: 8 } }],
       ["wheel-of-fire", 28, "Wheel of Fire", "Fire", 33, 26, 7, "flurry", "Scratch, kick, and a kick on the way out."],
       ["black-comet", 45, "Black Comet", "Dark", 45, 35, 10, "dive", "Goes up as a rabbit and comes down as a comet.", { motion: "kick", duration: 1.5, effect: { condition: "burn", duration: 4 } }]],
-    coverage: [["Wind", "ram"], ["Steel", "claws"], ["Thunder", "bolt"]], finish: ["rush", "crimson", ["flame"], ["BLACK FLAME", "MARATHON"]],
+    coverage: [["Wind", "ram"], ["Light", "ram"], ["Thunder", "bolt"]], finish: ["rush", "crimson", ["flame"], ["BLACK FLAME", "MARATHON"]],
     look: { style: "lava", muzzle: .30, home: "fire" }, feet: 2.7,
     stages: [["voltrikane", "Voltrikane", "It stopped running on fire and started skating on it.", 3.9, { stats: { speed: 1.1 } }],
       ["flarevoltus", "Flarevoltus", "Its boots don’t touch the ground anymore. It draws back a bow made of black flame, and it doesn’t miss.", 4.9, { stats: { specialAttack: 1.35, speed: 1.05 } }]],

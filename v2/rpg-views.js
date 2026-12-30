@@ -35,8 +35,8 @@ export function teamView(save){
 
 // ── Moves ──
 // One move as a button: colour and symbol say the element, the pills say the rest.
-export function moveTile(t,act,{badge='',locked=false,on=false,sign='',say='See what it does'}={}){
- return '<button type="button" class="mv'+(locked?' is-locked':'')+(on?' is-on':'')+'" style="--el:'+elementColor(t.element)+'" data-do="'+act+'" aria-label="'+escapeHTML(t.name)+'. '+say+'"><span class="mv-band">'+elementMark(t.element)+(badge?'<small>'+badge+'</small>':'')+'</span><span class="mv-body"><strong>'+escapeHTML(t.name)+'</strong><span class="chips">'+moveChips(t)+'</span></span><span class="mv-more">'+glyph(sign||(locked?'lock':'info'))+'</span></button>';
+export function moveTile(t,act,{badge='',locked=false,on=false,set=false,sign='',say='See what it does'}={}){
+ return '<button type="button" class="mv'+(locked?' is-locked':'')+(on?' is-on':'')+(set?' is-set':'')+'" style="--el:'+elementColor(t.element)+'" data-do="'+act+'" aria-label="'+escapeHTML(t.name)+'. '+say+'"><span class="mv-band">'+elementMark(t.element)+(badge?'<small>'+badge+'</small>':'')+'</span><span class="mv-body"><strong>'+escapeHTML(t.name)+'</strong><span class="chips">'+moveChips(t)+'</span></span><span class="mv-more">'+glyph(set?'check':sign||(locked?'lock':'info'))+'</span></button>';
 }
 // One move in full. `actions` are the buttons under it.
 export function moveSheet(id,t,{level=100,known=[],loadout=[],actions='',tag=''}={}){
@@ -56,7 +56,7 @@ export function compareView(save,id,key,slot){
 }
 export function movePickerView(save,id,slot){
  const level=save.partners[id].level,loadout=save.loadouts[id],known=save.known?.[id]||[],learned=lessonsOf(id,known).filter(t=>knows(t,level,known));
- return head('Change slot '+(slot+1))+'<p class="hush">Tap a move to see it and use it. If it’s already in another slot, the two trade places.</p><div class="mvs">'+learned.map(t=>moveTile(t,'equip-'+t.id,{badge:loadout.includes(t.id)?String(loadout.indexOf(t.id)+1):'',on:loadout[slot]===t.id})).join('')+'</div>';
+ return head('Change slot '+(slot+1))+'<p class="hush">Tap a move to see it and use it. If it’s already in another slot, the two trade places.</p><div class="mvs">'+learned.map(t=>moveTile(t,'equip-'+t.id,{badge:loadout.includes(t.id)?String(loadout.indexOf(t.id)+1):'',on:loadout[slot]===t.id,set:loadout.includes(t.id)})).join('')+'</div>';
 }
 
 // ── One partner ──
@@ -67,7 +67,7 @@ export function evolveCompare(stage,id=''){
 }
 export function partnerView(save,id,tab='stats'){
  const p=partnerDetails(save,id),m=monari[id],known=save.known?.[id]||[],loadout=save.loadouts[id],anchor=anchorStage(id,p.level,save.anchors?.[id]),forms=stagesOf(id);
- const top=head(m.name)+'<div class="hero" style="--el:'+colorOf(id)+'"><img src="'+body(id)+'" alt=""><div>'+(p.lead?'<span class="lead-tag">'+glyph('crown')+'Lead</span>':'')+'<div class="chips">'+elementChips(asStage(monari,id,anchorStage(id,p.level,save.anchors?.[id])))+'</div><div class="chips">'+genderChip(genderOf(id,save.partners[id]))+levelChip(p.level)+chip('bond','Bond level '+p.bond)+'</div>'+gauge('hp',p.health,p.max,{label:'Health'})+gauge('aura',p.stats.aura,160,{text:String(p.stats.aura),label:'Aura reserve'})+gauge('exp',p.level===100?1:p.xp,p.level===100?1:p.xpNeeded,{text:p.level===100?'Max':p.xp+'/'+p.xpNeeded,label:'Experience'})+gauge('bond',p.bond===10?1:p.bondXP,p.bond===10?1:Math.max(1,p.bondNeeded),{text:p.bond===10?'Max':p.bondXP+'/'+p.bondNeeded,label:'Bond'})+'</div></div>'+tabs([['stats','Stats','special'],['moves','Moves','swords'],...(forms.length||id==='uvee'?[['stages','Stages','level']]:[])],tab);
+ const top=head(m.name)+'<div class="hero" style="--el:'+colorOf(id)+'"><img src="'+body(id)+'" alt=""><div>'+(p.lead?'<span class="lead-tag">'+glyph('crown')+'Lead</span>':'')+'<div class="chips">'+elementChips(asStage(monari,id,anchorStage(id,p.level,save.anchors?.[id])))+'</div><div class="chips">'+genderChip(genderOf(id,save.partners[id]))+levelChip(p.level)+chip('bond','Bond level '+p.bond)+'</div>'+gauge('hp',p.health,p.max,{label:'Health'})+gauge('aura',p.stats.aura,160,{text:String(p.stats.aura),label:'Aura reserve'})+gauge('exp',p.level===100?1:p.xp,p.level===100?1:p.xpNeeded,{text:p.level===100?'Max':p.xp+'/'+p.xpNeeded,label:'Experience'})+gauge('bond',p.bond===10?1:p.bondXP,p.bond===10?1:Math.max(1,p.bondNeeded),{text:p.bond===10?'Max':p.bondXP+'/'+p.bondNeeded,label:'Bond'})+'</div></div>'+tabs([['stats','Stats','special'],['moves','Moves','swords'],['ability','Ability','shield'],...(forms.length||id==='uvee'?[['stages','Stages','level']]:[])],tab);
  if(tab==='moves'){
   const library=lessonsOf(id,known),next=library.find(t=>!knows(t,p.level,known));
   return top+part('In battle')+slots(save,id,'move-')+part('All moves')+(next?'<p class="next-move">'+glyph('level')+'<span>Next: <b>'+escapeHTML(next.name)+'</b> at level '+next.level+'</span></p>':'')+'<div class="mvs">'+library.filter(t=>!loadout.includes(t.id)).map(t=>{const ok=knows(t,p.level,known);return moveTile(t,'move-'+t.id,{badge:ok?'':'Lv. '+t.level,locked:!ok});}).join('')+'</div>';
@@ -78,7 +78,8 @@ export function partnerView(save,id,tab='stats'){
   return top+'<div class="stage-list">'+card(1,m.name,portrait(id),m.notes,1,true)+forms.map(f=>card(f.stage,f.name,portrait(f.id),f.summary,f.level,f.art)).join('')+'</div>'+(forms.some(f=>f.form)?'<ul class="how"><li><b>Form Shift</b> is free. Change between '+[1,...forms.filter(f=>f.form||forms.some(g=>g.form&&g.stage===f.stage+1)).map(f=>f.stage)].map(n=>stageLabel(id,n)).filter(n=>!n.startsWith('Stage')).join(' and ')+' as often as you like in a duel.</li></ul>':'')+(forms.some(f=>!f.form)?part('Evolve in the duel, or start evolved?')+evolveCompare(growth,id)+'<ul class="how"><li><b>Ascend</b> costs '+ASCENSION.cost+' Aura and needs '+ASCENSION.minSync+' Sync.</li><li>Your <b>Soul Anchor</b> is the stage your partner starts every duel in. You can change it any time outside a duel.</li></ul>':'');
  }
  const active=activeAbility(monari,id,save.partners[id],save.abilities?.[id]).id;
- return top+statBars(p.stats)+part('Abilities')+'<p class="hush">Only one is active at a time.</p><div class="ability-list">'+abilitiesOf(monari,id).map(a=>{const ok=abilityUnlocked(a,save.partners[id]);return abilityCard(a,{ok,on:a.id===active,note:ok?'':unlockText(a),action:ok&&a.id!==active?btn('ability-'+a.id,'Use this one','ghost'):''});}).join('')+'</div><div class="actions">'+btn('codex-'+id,'See Codex entry','secondary',{sign:'book'})+'</div>';
+ if(tab!=='ability')return top+statBars(p.stats)+part('Ability in use')+abilityCard(activeAbility(monari,id,save.partners[id],save.abilities?.[id]),{ok:true,on:true,action:btn('ability','Change ability','ghost',{sign:'swap'})})+'<div class="actions">'+btn('codex-'+id,'See Codex entry','secondary',{sign:'book'})+'</div>';
+ return top+part('Abilities')+'<p class="hush">Pick the one your partner fights with. Only one works at a time.</p><div class="ability-list">'+abilitiesOf(monari,id).map(a=>{const ok=abilityUnlocked(a,save.partners[id]);return abilityCard(a,{ok,on:a.id===active,note:ok?'':unlockText(a),action:ok&&a.id!==active?btn('ability-'+a.id,'Use this one','ghost'):''});}).join('')+'</div>';
 }
 const abilityCard=(a,{ok,on,note='',action=''})=>'<section class="ability-card'+(ok?'':' is-locked')+(on?' is-active':'')+'"><header><i>'+glyph(ok?on?'check':'special':'lock')+'</i><h3>'+escapeHTML(a.name)+'</h3>'+(on?'<span class="equipped-badge">Active</span>':note?'<small>'+escapeHTML(note)+'</small>':'')+'</header><p>'+escapeHTML(a.description)+'</p>'+action+'</section>';
 

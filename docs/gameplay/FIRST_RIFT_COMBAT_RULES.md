@@ -89,3 +89,22 @@ Rayne's Ragrin is a cursed doll. The creator's rule: punching it does very littl
 - Curses wear off one at a time: the first after 6 seconds, then every 3.5. They stay with the Monari that has them, so a Soul Relay leaves them behind.
 - Five curses on one Monari wake the doll. It becomes Harlegrin for the rest of the duel (Maligrin from level 40), for free, even below level 20, and is 10% stronger and 20% faster for 8 seconds.
 - As an opponent it mostly stands still until it wakes. Skilled opponents try not to touch the player's doll.
+
+## Neutral basics (3.10)
+
+A basic attack is Neutral in damage and looks, unless it is a shot. The element comes with the moves and the charged attack (`v2/data.js`).
+
+## Team support and flight (3.10)
+
+`v2/support.js` holds the moves, `v2/coverage.js` hands them out, and healers get more of them.
+
+- **Charged ground** (Static Ground, Garden Ground and so on): one element hits 25% harder for 15 seconds, for both sides. It stays when a partner is switched.
+- **Parting Gift:** the next partner to step in heals 35% HP.
+- **Second Dawn:** the user faints, and a fainted partner returns with half its HP. Once a duel for each side.
+- **Rally Song:** the whole team, bench included, hits 12% harder for 14 seconds.
+- **Take Flight:** everyone with wings can learn it. Five seconds in the air: close-up and ground attacks miss, attacks hit 15% harder, and a close-up attack swoops down and climbs back. Shots still hit, and one that interrupts knocks the flier down.
+
+## Six Orbs of Judgment (3.10)
+
+Luminox floats for up to ten seconds with six orbs (`v2/hover.js`). Each tap fires one beam. A beam does 24% of a Soul Burst, so all six do 144%. Each one can be stepped, guarded or missed on its own, and shots can hit him while he floats. An opponent's orb swells for 0.4 seconds before it fires.
+

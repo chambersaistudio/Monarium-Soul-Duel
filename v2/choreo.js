@@ -196,7 +196,7 @@ export function hitCues(id, action, count = 1) {
 }
 
 // Every state outside an action: ready, charging, hurt, knocked out, cheering.
-export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, down = -1, won = -1, side = 0 } = {}) {
+export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, down = -1, won = -1, side = 0, air = false } = {}) {
   const s = tracksOf(id);
   if (!s) return null;
   const lift = s.floats ? .035 + .02 * Math.sin(clock * 2.1 + side) : 0;
@@ -213,6 +213,8 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
     const k = clamp(charging / .43);
     return compose(s.charge, { dx: -.04 * k + (k === 1 ? .006 * Math.sin(clock * 90) : 0), sx: 1 + .05 * k, sy: 1 - .07 * k, dy: lift });
   }
+  // Up in the air it beats its wings on the spot.
+  if (air) { const beat = Math.sin(clock * 7 + side); return compose(s.dodge, { dy: .025 * beat, sy: 1 + .035 * beat, sx: 1 - .025 * beat, rot: .03 * Math.sin(clock * 2.3 + side) }); }
   const breath = Math.sin(clock * s.tempo + side * 1.7);
   return compose(s.ready, { sy: 1 + .016 * breath, sx: 1 - .010 * breath, rot: s.floats ? .02 * Math.sin(clock * 1.3 + side) : 0, dy: lift });
 }

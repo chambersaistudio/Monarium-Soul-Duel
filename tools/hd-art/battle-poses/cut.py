@@ -36,7 +36,7 @@ INK = (12, 13, 18)
 SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
-SCALE = {("mirox", "s"): 1.17}
+SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
@@ -72,7 +72,7 @@ FINISHED = set("""ragrin harlegrin maligrin flarepaw pyrotorch inferlore flareod
     voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide mosslet golemoss gaialith noctyst vivix-flora
     sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # Already drawn with a bold line of their own; the creator wants nothing added.
-BARE = {"droplet"}
+BARE = {"droplet", "flarepaw", "sproutodon", "luminox"}
 
 
 def silhouette(path):

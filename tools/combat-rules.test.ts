@@ -26,7 +26,7 @@ test('element chart uses move type including Ice, Neutral and dual-type defenses
   assert.equal(elementMatchup('stone', monari.pangnor), 1.25);
   // Equal attack, HP and defenses: effectiveness changes actual damage, not just labels.
   const a = duel(), b = duel();
-  a.attack(a.p, 'strike'); b.attack(b.p, 'strike'); b.p.act.element = 'neutral';
+  a.attack(a.p, 'strike'); b.attack(b.p, 'strike'); a.p.act.element = 'fire'; b.p.act.element = 'neutral';
   a.damage(a.p, a.e, 'strike'); b.damage(b.p, b.e, 'strike');
   assert.ok(a.e.max - a.e.hp > (b.e.max - b.e.hp) * 1.6);
 });

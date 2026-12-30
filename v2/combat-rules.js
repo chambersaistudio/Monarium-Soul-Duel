@@ -26,11 +26,14 @@ export const COMBAT = Object.freeze({
   stale: Object.freeze([1, .75, .55, .45]), punish: 1.25, openAfter: .45, openLock: .28,
   guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
 });
+import { hoverHeight } from "./hover.js";
+import { flightHeight } from "./support.js";
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
 export function attackElement(monari, action) {
-  // Miko's starting martial arts carry Neutral Aura; Light Sword is a later move.
+  // A basic attack is only claws, fists and teeth, so it is Neutral, unless it is a blast
+  // (data.js). The element comes with the moves.
   const spec = action?.move === "signature" ? BURST_SPEC[monari.profile?.slug] : null;
   return (action?.technique?.element ?? action?.basic?.element ?? spec?.element ?? monari.profile?.elements?.[0] ?? monari.element ?? "neutral").toLowerCase();
 }
@@ -69,8 +72,9 @@ export function combatPose(actor) {
     } else if (a.move === "step") {
       x = a.originX - a.dir * .15 * Math.sin(Math.PI * t);
       y = .055 * Math.sin(Math.PI * t);
-    }
+    } else if (a.hover) y = hoverHeight(a);
   }
+  if (actor.aloft) y = Math.max(y, flightHeight(actor));
   return { x: clamp(x, .04, .96), y };
 }
 // A grown stage is a bigger target.

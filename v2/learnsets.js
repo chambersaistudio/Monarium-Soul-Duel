@@ -41,7 +41,7 @@ export function spreadLevels(moves, natives = []) {
   for (const again of [false, true]) for (const t of spare) if (chosen.length < room && !chosen.includes(t) && (again || !kinds.has(kind(t)))) { kinds.add(kind(t)); chosen.push(t); }
   chosen.sort((a, b) => before(a) - before(b) || a.id.localeCompare(b.id)); arrange(chosen);
   // Other elements are spread through the whole climb, never two in a row.
-  others.forEach((t, i) => chosen.splice([2, 4, 7, 9][i], 0, t));
+  others.forEach((t, i) => chosen.splice([2, 4, 6, 8, 10][i], 0, t));
   chosen.forEach((t, i) => level.set(t.id, FIRST + i * GAP));
   const third = ownOnlyLevels(moves, natives, before), was = t => t.coverage ? { firstLevel: NEVER, secondLevel: NEVER, thirdLevel: NEVER } : { firstLevel: t.level, secondLevel: before(t), thirdLevel: natives.includes(t.id) ? t.level : third.get(t.id) ?? NEVER };
   return moves.map(t => ({ ...t, ...was(t), level: natives.includes(t.id) ? t.level : level.get(t.id) ?? NEVER }));

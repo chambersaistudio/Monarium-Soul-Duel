@@ -84,7 +84,7 @@ export const monari = Object.fromEntries(
 );
 Object.assign(monari, expansionMonari, {uvee}, surveyMonari);
 refineRoster(monari);
-for (const [id, m] of Object.entries(monari)) { m.stats.aura = reserveOf(id); m.notes = MONARI_WORDS[id] || m.notes; m.ability = abilityWords(m.ability); m.basic = basicWords(m.basic); for (const t of [...m.techniques, ...(m.reserve || [])]) t.summary = moveWords(t.name, t.summary); }
+for (const [id, m] of Object.entries(monari)) { m.stats.aura = reserveOf(id); m.notes = MONARI_WORDS[id] || m.notes; m.ability = abilityWords(m.ability); m.basic = basicWords(m.basic); m.basic.element = m.basic.kind === 'projectile' ? m.basic.element || m.profile.elements[0] : 'Neutral'; for (const t of [...m.techniques, ...(m.reserve || [])]) t.summary = moveWords(t.name, t.summary); }
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
   ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],

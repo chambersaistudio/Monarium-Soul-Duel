@@ -6,6 +6,7 @@
 // +x is the way it flies.
 import { fromLines } from "../new-lines.js";
 import { ELEMENTS, zigzag as bolts } from "./elements.js";
+import { drawWebShot } from "./webs.js";
 import { TAU, mix, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 // A native move wears its species' flavour of the element; a learned move uses
@@ -240,9 +241,19 @@ const styleOf = (id, action) => { const element = elementOf(action); return comm
 const motionOf = (id, action) => action.technique?.motion || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
 // Whether a shot is drawn by elements.js.
 export const bigShot = (id, action) => action.motion !== "slash" && Boolean(ELEMENTS[FAMILY[styleOf(id, action)]]?.[motionOf(id, action)]);
+// Aura Blast: a small bright ball of Aura with a long thin spear point, and a tight spiral
+// drilling round it. Sharp in front, quick streaks behind.
+function auraBlast(c, p, time, flown) {
+  const long = Math.min(flown + .3, 3.4); softDisc(c, .2, 0, 1.7, p.light, .55);
+  for (let i = 0; i < 5; i++) { const y = (i - 2) * .24, s = long * (1 - Math.abs(i - 2) * .22); diamond(c, -s * .5, y * (1 + .1 * Math.sin(time * 30 + i)), 0, s * .55, .055 + (i === 2) * .05, i % 2 ? p.light : "#fff"); }
+  for (const [k, color] of [[1.16, p.deep], [1, p.mid], [.62, p.light], [.34, "#fff"]]) { c.beginPath(); c.moveTo(2.15 * (.72 + .28 * k), 0); c.quadraticCurveTo(.62, -.12 * k, .34, -.50 * k); c.arc(0, 0, .60 * k, -.96, .96, true); c.quadraticCurveTo(.62, .12 * k, 2.15 * (.72 + .28 * k), 0); c.closePath(); c.fillStyle = color; c.fill(); }
+  c.lineCap = "round"; for (let i = 0; i < 3; i++) { const u = (time * 3.2 + i / 3) % 1, x = 1.45 - u * 1.9, r = .16 + u * .72; ringStroke(c, x, 0, r * .34, r, i % 2 ? "#fff" : p.mid, .085, time * 16 + i, time * 16 + i + 4.2); }
+}
 export function drawShot(c, id, action, p, time, tools, flown = 9) {
   if (action.motion === "slash") { if (action.move === "signature") c.scale(1.25, 1.25); slash(c, p, time); return true; }
   if (action.technique && (action.technique.variantOf || action.technique.id) === "aqua-splash") { bullet(c, p, time); return true; }
+  if (action.technique?.web || action.web) { drawWebShot(c, time, flown, action.fired || 0, action.web); return true; }
+  if (action.technique && (action.technique.variantOf || action.technique.id) === "library-neutral-0") { auraBlast(c, p, time, flown); return true; }
   // A move of the second element looks like that element: Fernix throws leaves
   // with Flora and real gusts with Wind.
   const element = elementOf(action), shared = common(id, action, element), style = styleOf(id, action);

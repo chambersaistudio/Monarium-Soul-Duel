@@ -1,10 +1,10 @@
 import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
 import {practiceView,readPracticeView,matchupView} from './practice-view.js';
-import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
+import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,practiceAbility,setPracticeAbility,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
-import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';
+import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
@@ -77,7 +77,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.9";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.10";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -396,18 +396,19 @@ const PRACTICE_KEY='monarium:first-rift:practice-settings';
 let practiceConfig;try{practiceConfig=practiceSettings(JSON.parse(localStorage.getItem(PRACTICE_KEY)||'{}'));}catch{practiceConfig=practiceSettings();}
 let practiceMatch=null;
 const otherThan=id=>{const pool=ids.filter(other=>other!==id);return pool[Math.floor(Math.random()*pool.length)];};
-const practiceChoice=id=>({loadouts:{[id]:practiceLoadout(id,localStorage)},known:{[id]:practiceKnown(id)}});
+const practiceChoice=id=>({loadouts:{[id]:practiceLoadout(id,localStorage)},known:{[id]:practiceKnown(id)},abilities:{[id]:practiceAbility(id,localStorage).id}});
 // Swap moves before a practice duel, or in the middle of one without a restart.
 function practiceMoves(id,slot=0,filter="All",back=closePanel,backLabel="Back to the duel",scroll=0){
- modal("practice-moves",'<div class="sheet-head"><div><div class="kicker">'+monari[id].name+'</div><h2>Change moves</h2></div></div>'+practiceMovesView(id,slot,filter,localStorage)+'<div class="menu-stack">'+(isDefault(id,localStorage)?"":button("reset-moves","Back to starting moves","secondary"))+button("done",backLabel,"gold")+'</div>',act=>{
+ modal("practice-moves",'<div class="sheet-head"><div><div class="kicker">'+monari[id].name+'</div><h2>Moves and ability</h2></div></div>'+practiceMovesView(id,slot,filter,localStorage)+'<div class="menu-stack">'+(isDefault(id,localStorage)?"":button("reset-moves","Back to starting moves","secondary"))+button("done",backLabel,"gold")+'</div>',act=>{
   const at=overlay.querySelector(".sheet").scrollTop;
   if(act==="done"){back();return;}
   if(act==="reset-moves")resetPracticeMoves(id,localStorage);
   else if(act.startsWith("slot-")){practiceMoves(id,Number(act.slice(5)),filter,back,backLabel,at);return;}
   else if(act.startsWith("show-")){practiceMoves(id,slot,act.slice(5),back,backLabel,at);return;}
   else if(act.startsWith("use-"))setPracticeMove(id,slot,act.slice(4),localStorage);
+  else if(act.startsWith("ability-"))setPracticeAbility(id,act.slice(8),localStorage);
   else return;
-  if(mode==="battle"&&duel?.kind==="practice"&&duel.p.id===id){duel.setMoves(practiceLoadout(id,localStorage),practiceKnown(id));warmFighter(duel.p);}
+  if(mode==="battle"&&duel?.kind==="practice"&&duel.p.id===id){if(act.startsWith("ability-"))duel.setAbility(practiceAbility(id,localStorage));else duel.setMoves(practiceLoadout(id,localStorage),practiceKnown(id));warmFighter(duel.p);}
   else warmDuel(id,practiceTechniques(id,localStorage));
   practiceMoves(id,slot,filter,back,backLabel,at);
  },{back,backLabel});
@@ -422,6 +423,7 @@ function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
   if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
   practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
   if(act.startsWith('slot-')){practiceMoves(player,Number(act.slice(5)),'All',()=>practiceSetup(player,enemy,during),during?'Back':'Back to the match');return;}
+  if(act.startsWith('ability-')){setPracticeAbility(player,act.slice(8),localStorage);const at=overlay.querySelector('.sheet').scrollTop;practiceSetup(player,enemy,during);overlay.querySelector('.sheet').scrollTop=at;return;}
   if(act==='pick'){pick('practice');return;}
   if(act==='random'){practiceSetup(player,otherThan(player),during);return;}
   if(act==='finish-practice'){closePanel();finishBattle('practice');return;}
@@ -724,9 +726,9 @@ function partnerPanel(id,tab="stats"){
   if(!save?.collection.includes(id))return;
   modal("partner",partnerView(save,id,tab),act=>{
     if(act==="team"){team();return;}
-    if(act==="stats"||act==="moves"||act==="stages"){partnerPanel(id,act);return;}
+    if(["stats","moves","ability","stages"].includes(act)){partnerPanel(id,act);return;}
     if(act.startsWith("move-")){moveDetail(id,act.slice(5),()=>partnerPanel(id,"moves"));return;}
-    if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();partnerPanel(id,"stats");overlay.querySelector(".ability-card.is-active")?.scrollIntoView({block:"center"});}return;}
+    if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();chime();partnerPanel(id,"ability");}return;}
     if(act.startsWith("anchor-")){const stage=Number(act.slice(7)),error=reanchor(save,id,stage);if(error)hint(error);else{persist();chime();hint("Soul Anchor · "+stageName(monari,id,stage));partnerPanel(id,"stages");}return;}
     if(act.startsWith("codex-"))codexEntry(id,"stats",()=>partnerPanel(id,tab));
   },{back:team,backLabel:"Back to your Monari"});
@@ -942,6 +944,7 @@ function renderBattleHUD() {
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
     '<div class="relay-controls">' + (duel.p.topStage > 1 ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
+    '<button class="orb-fire" data-attack="fire" hidden><span class="orb-row"></span><strong>Tap to fire!</strong><small></small><i><b></b></i></button>' +
     '<button class="battle-circle relay"' + (duel.bench.length ? '' : (duel.p.topStage > 1 ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
 
 }
@@ -973,8 +976,8 @@ function updateBattleHUD() {
       d.started,
       d.charging && d.charge >= 0.43,
       d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
-      d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", boostLabels(d.p).join(), boostLabels(d.e).join(),
-      !!d.p.act, d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
+      d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
+      !!d.p.act, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
     ];
   const sig = values.join("|");
   if (sig === lastHud) return;
@@ -988,7 +991,7 @@ function updateBattleHUD() {
     document.getElementById("health-" + side).textContent =
       f.hp + "/" + f.max;
     const rhythm = document.getElementById("rhythm-" + side);
-    const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
+    const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(d.gifts?.[side==="you"?"p":"e"]?["Gift ready"]:[]),...(side==="you"&&d.ground?[terrainName(d.ground.type)+" "+Math.ceil(d.ground.left)+"s"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
     rhythm.textContent = f.formTime > 0 ? "Astral Bloom " + Math.ceil(f.formTime) + "s" : conditions.length ? conditions.join(", ") : side === "you" ? "Sync " + Math.round(f.rhythm) + "%" : "";
     rhythm.dataset.cursed = String(f.boosts?.some(b => b.curse) || false);
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
@@ -1015,10 +1018,16 @@ function updateBattleHUD() {
   const burst = screen.querySelector('[data-attack="signature"]');
   burst.setAttribute("aria-disabled", String(busy || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
+  const air = d.p.act?.hover, orbs = screen.querySelector(".orb-fire"); orbs.hidden = !air;
+  if (air) {
+    const n = beamsLeft(d.p.act), row = orbs.querySelector(".orb-row"); if (row.childElementCount !== d.p.act.shots.length) row.innerHTML = d.p.act.shots.map(() => "<u></u>").join("");
+    [...row.children].forEach((el, i) => el.classList.toggle("gone", i < d.p.act.shotIndex)); orbs.querySelector("strong").textContent = n ? "Tap to fire!" : "Coming down";
+    orbs.querySelector("small").textContent = n ? n + (n === 1 ? " beam" : " beams") + " · " + Math.ceil(air.left) + "s" : ""; orbs.querySelector("b").style.width = air.left / air.time * 100 + "%";
+  }
   d.p.techniques.forEach((t, i) => {
     const el = screen.querySelector('[data-attack="tech' + i + '"]');
     const left = d.p.cooldowns[i];
-    el.disabled = busy || left > 0 || d.aura < t.cost || d.p.level < t.level;
+    el.disabled = busy || left > 0 || d.aura < t.cost || d.p.level < t.level || Boolean(t.revive && !d.canRevive(d.p));
     el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : left > 0 ? left.toFixed(1) + "s" : t.cost + " Aura";
   });
   const pocket = screen.querySelector('[data-do="duel-bag"]');
@@ -1082,7 +1091,7 @@ function pause() {
     '<div class="sheet-head"><div><div class="kicker">Monarium · Soul Duel</div><h2>Paused</h2></div>' +
       '</div><div class="menu-stack">' +
       button("resume", "Resume", "gold", "play") +
-      (training?button("finish-practice","Leave the lesson"):duel?.kind==="practice"?button("practice-moves","Change moves","secondary","swords")+button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
+      (training?button("finish-practice","Leave the lesson"):duel?.kind==="practice"?button("practice-moves","Change moves or ability","secondary","swords")+button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
       (inField && save.active
         ? button("team", "Your partners", "secondary", "paw")
         : "") +
@@ -1179,7 +1188,8 @@ document.addEventListener("click", (e) => {
 screen.addEventListener("pointerdown", (e) => {
   if (movie || panel || e.button !== 0) return;
   const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
-  if (!el) return;
+  // Anywhere on the arena fires the next orb while he floats.
+  if (!el) { if (mode === "battle" && duel?.p.act?.hover && !e.target.closest("[data-do]")) duel.move("fire"); return; }
   e.preventDefault();
   unlockAudio();
   if (el.hasAttribute("data-joystick")) {

@@ -10,6 +10,7 @@ import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
 import { isDoll } from "./curse.js";
+import { beamsLeft } from "./hover.js";
 
 export const SKILL = Object.freeze({
   0: { tell: .95, pause: [.90, 1.5], notice: .06, react: .45, punish: .05, smart: .05, answer: .10 },
@@ -28,6 +29,7 @@ export function arrival(d) {
   if (shots.length) return shots.sort((a, b) => a.eta - b.eta)[0];
   const act = foe.act; if (!act || !["melee", "projectile", "area"].includes(act.kind)) return null;
   const t = act.t / act.duration;
+  if (act.hover) return null; // nothing to see until a beam is on its way
   if (act.kind === "projectile") { if (act.shotIndex >= act.shots.length) return null; return { threat: act, kind: "projectile", eta: (act.shots[act.shotIndex] - t) * act.duration + Math.max(0, gapOf(d) - .16) / (act.technique?.projectileSpeed ?? COMBAT.projectileSpeed) }; }
   if (act.contactIndex >= act.contacts.length) return null;
   const contact = (act.contacts[act.contactIndex] - t) * act.duration;
@@ -105,6 +107,11 @@ export function think(d, dt) {
   if (foe.open > .15) { if (b.open === undefined) b.open = d.random() < rule.punish; } else b.open = undefined;
   if (b.open) { b.open = false; d.beat += d.beat % 3 === 1 ? 1 : 0; d.tell = choose(d, rule); d.tellLeft = .14; return; }
   d.ai -= dt; if (d.ai > 0) return;
+  // Someone floating out of reach: shoot back, or keep the guard and the step ready.
+  if (foe.act?.hover && beamsLeft(foe.act)) {
+    const far = usableMoves(d).filter(({ t }) => t.kind === "projectile" || t.kind === "support").sort((a, b) => worth(d, b, rule) - worth(d, a, rule))[0];
+    if (far && me.aura - far.t.cost >= 16 && d.random() < .35 + rule.smart * .4) d.startAction(me, "tech" + far.i); d.ai = .35 + d.random() * .4; return;
+  }
   d.beat++;
   // It steps up a stage when the fight turns serious, the same way a player can.
   if (!whyNotAscend(me) && d.beat > 2 && me.aura >= me.auraMax * .5 && (me.hp < me.max * .7 || foe.stage > me.stage) && d.random() < .5) { d.ascend(me); d.ai = .5; return; }

@@ -91,9 +91,9 @@ test('a counter only counts against someone still running in, and hits harder fo
  const standing=hit(d=>{watch(d);d.e.x=d.e.homeX=.46;}),running=hit(d=>{watch(d);d.startAction(d.e,'strike');run(d,.12);});
  assert.ok(standing.lost>0&&running.lost>standing.lost);assert.ok(running.said.some((s:string)=>s.startsWith('COUNTER')));assert.ok(!standing.said.some((s:string)=>s.startsWith('COUNTER')));
 });
-test('a quick tap is Neutral unless the body itself is its element',()=>{
- for(const id of ['sparail','lavyke','droplet','pangnor']){const d=duel(id);d.move('strike');assert.equal(d.p.act.element,'neutral',id);}
- for(const [id,element] of [['flarepaw','fire'],['uvee','cosmic'],['umbrelette','dark']]){const d=duel(id);d.move('strike');assert.equal(d.p.act.element,element,id);}
+test('a quick tap is Neutral unless it is a blast',()=>{
+ for(const id of ['sparail','lavyke','droplet','pangnor','flarepaw','umbrelette','boltling']){const d=duel(id);d.move('strike');assert.equal(d.p.act.element,'neutral',id);}
+ for(const [id,element] of [['uvee','cosmic']]){const d=duel(id);d.move('strike');assert.equal(d.p.act.element,element,id);}
  const s=duel('sparail');s.move('tech2');assert.equal(s.p.act.element,'thunder');
 });
 test('Astral Bloom never falls back to the everyday Uvee',()=>{
