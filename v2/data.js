@@ -23,7 +23,7 @@ const kits = {
       "Flame Paw Barrage",
     ],
     techniques: [
-      { name: "Flaming Paw Combo", clip: "strike", icon: "paw", cost: 18, power: 18, cooldown: 3, palms: 3, duration: 1.25 },
+      { name: "Flaming Paw Combo", clip: "strike", icon: "paw", cost: 18, power: 18, cooldown: 3, palms: 4, duration: 1.55 },
       { name: "Ember Shot", clip: "cast", icon: "bolt", cost: 22, power: 22, cooldown: 4 },
       { name: "Flame Vortex", clip: "cast", icon: "fire", cost: 28, power: 26, cooldown: 5 },
       { name: "Blazing Palm Chain", clip: "heavy", icon: "swords", cost: 32, power: 30, cooldown: 6, palms: 3, duration: 1.5 },

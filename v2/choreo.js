@@ -40,7 +40,7 @@ function mix(id) {
     s.basic = rows.map(r => chain(hits(r)));
     const three = first.length > 2 ? first.slice(0, 3) : [...first, ...second.filter(h => !poses(first).includes(h.split(".")[0]))].slice(0, 3), two = first.length > 1 ? first.slice(0, 2) : second.slice(0, 2);
     s.strike = chain(three);
-    for (const [key, shape, byHand] of TEAM_LINES[STAGE_BASE[id] || id]?.shapes || []) if (!byHand && (shape === "combo" || shape === "flurry")) s.moves[typeof key === "number" ? (STAGE_BASE[id] || id) + "-" + key : key] = shape === "combo" ? chain(two, "a4.hop") : chain(three, "b4.turn");
+    for (const [key, shape, byHand] of TEAM_LINES[STAGE_BASE[id] || id]?.shapes || []) if (!byHand && (shape === "combo" || shape === "flurry")) s.moves[(STAGE_BASE[id] || id) + "-" + key] = shape === "combo" ? chain(two, "a4.hop") : chain(three, "b4.turn");
   }
   if (plan) s.burst = plan.track.replace("RUN", sprint).replace(/^b1/, from.ready);
   // Scorchodon keeps his head up. He never looks at the floor before he attacks.
@@ -67,10 +67,12 @@ const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane:
 // And where those poses go in the shared tracks.
 const RESTAGE = {
   // Real paws: the first drawings had human hands, so the new ones stand in for them.
-  flarepaw: [[/\bb5\b/g, "c6"], [/\ba2\b/g, "c2"], [/\bb1\b/g, "c1"], [/\ba1\b/g, "c1"], [/\bb2\b/g, "c3"]],
+  flarepaw: [[/\bb5\.brace/g, "c1.brace"], [/\bb5\.recoil a2\.recoil/g, "c2.recoil c3.recoil"], [/\bb5\b/g, "c2"], [/\ba2\b/g, "c2"], [/\bb1\b/g, "c1"], [/\ba1\b/g, "c1"], [/\bb2\b/g, "c3"]],
   pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"], [/\b(a2|b5)\b/g, "c1"], [/\bb1\b/g, "b8"], [/\ba1\b/g, "b8"]],
   voltrikane: [[/\ba3 \w+/g, "r run"]], serpentide: [[/\ba3 \w+/g, "c1 slither"]],
   // Both wings in every pose: the five drawings without them stay out until they are redrawn.
+  // Swords, not kicks: b2 is a kick.
+  tidelash: [[/\bb2\.\w+\.\w+/g, "b5.lunge.claw"]],
   arachnixor: [[/\ba1\b/g, "b1"], [/\ba2\./g, "b2."], [/\ba5\.sweep/g, "b4.twirl"], [/\bb3\./g, "b7."], [/\ba5\b/g, "b4"]],
 };
 export const sheetsFor = id => EXTRA[id] || drawnFrom(id)?.sheets || "ab";
@@ -146,6 +148,9 @@ const MOTIONS = {
   lunge: (p, s, hit) => ({ dx: .13 * Math.exp(-Math.max(0, hit) * 5), sx: 1 + .13 * spring(s), sy: 1 - .10 * spring(s), rot: .05 * Math.exp(-s * 6), ghosts: hit < .06 ? .8 : 0 }),
   low: (p, s, hit) => ({ dx: .12 * easeOut(clamp(s / .12)) * Math.exp(-Math.max(0, hit) * 3), sy: 1 - .06 * spring(s), sx: 1 + .08 * spring(s), ghosts: .5 * (1 - p) }),
   rise: (p, s) => ({ dy: .17 * Math.sin(Math.PI * clamp(s / .46)), dx: .05 * (1 - p), sy: 1 + .12 * spring(s), sx: 1 - .08 * spring(s), ghosts: s < .16 ? .6 : 0 }),
+  // One paw at a time: the same arm goes for the head, or ducks in under the guard.
+  reach: (p, s, hit) => ({ rot: -.34 * Math.exp(-Math.max(0, hit) * 3), dx: .10 * Math.exp(-Math.max(0, hit) * 5), dy: .05 * Math.sin(Math.PI * clamp(s / .30)), sy: 1 + .08 * spring(s), sx: 1 + .05 * spring(s), ghosts: hit < .05 ? .6 : 0 }),
+  dip: (p, s, hit) => ({ rot: .24 * Math.exp(-Math.max(0, hit) * 3), dx: .13 * Math.exp(-Math.max(0, hit) * 5), sy: .90 + .05 * spring(s), sx: 1.05 + .08 * spring(s), ghosts: hit < .05 ? .6 : 0 }),
   slam: (p, s, hit) => hit < 0 ? { dy: .26 * clamp(-hit / .1), rot: .12, sy: 1.08, sx: .95, ghosts: .8 } : { sx: 1 + .20 * spring(hit, 11, 26), sy: 1 - .22 * spring(hit, 11, 26) },
   plant: (p, s, hit) => ({ dy: hit < 0 ? .12 * clamp(-hit / .07) : 0, sx: 1 + .16 * spring(Math.max(0, hit), 10, 26), sy: 1 - .18 * spring(Math.max(0, hit), 10, 26) }),
   // A slam that starts from standing: up at once, over the top, and down on the hit.

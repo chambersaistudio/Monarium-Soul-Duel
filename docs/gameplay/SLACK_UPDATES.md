@@ -113,3 +113,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.13: blinding light, moves for grown stages, Uvee's own kit, stats with a level slider
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.14: chances on every move, water blades, one paw at a time, straight beams (includes 3.13.2, Soul Burst movies showing again)
+
+Posted in #monarium-game right after the release.

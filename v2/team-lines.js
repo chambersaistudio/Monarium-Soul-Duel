@@ -148,12 +148,12 @@ export const TEAM_LINES = {
     burstSpec: { kind: "projectile", shots: [.20, .32, .44, .56, .68, .80], motion: "feather", element: "Stone", orbs: 6, hover: { time: 10, height: .30, weight: .24 }, duration: 2.6, profile: { range: "Long", travel: 0 } }, burstTrack: "a6 c5.rise c5 | | | c6.recoil c7.recoil c6.recoil c7.recoil c6.recoil c8.brace | c5 b1",
     sheets: "abc", basicTracks: ["a1 | a3 glide | b1 | a2.jab.punch c1.lunge.punch | b1", "a1 | a3 glide | b1 | c1.lunge.punch c2.sweep.kick | b1", "a1 | a3 glide | a4.hop | c4.lunge.kick c3.rise.punch | b1"], chargedTrack: "a6 a1 | a3 glide | a4.hop | c4.lunge.kick | b1",
     moves: [["Orb Volley", "Stone", 21, 21, 4, "volley", "Three of the six orbs fly at the target, one after another.", { orbs: 6, track: "a6 | | | b5.recoil b2.recoil b5.recoil | b1" }],
-      ["Crystal Ray", "Stone", 27, 28, 6.5, "breath", "The orbs line up and fire one hard beam of crystal light.", { orbs: 6 }],
+      ["Crystal Ray", "Stone", 27, 28, 6.5, "breath", "The orbs line up and fire one hard beam of crystal light. It crosses the arena in a blink.", { orbs: 6, shots: [.46], duration: 1.2, projectileSpeed: 2.6 }],
       ["Orb Smash", "Stone", 25, 23, 6, "spin", "All six orbs swing around it like hammers. Pushes back anyone close.", { orbs: 6, push: .08 }],
       ["Crystal Uprising", "Stone", 29, 31, 8, "stomp", "Touches the ground, and giant crystals burst up under the target.", { category: "Special", look: "crystal" }]],
-    lessons: [["sixfold-shield", 15, "Sixfold Shield", "Stone", 0, 18, 13, "ward", "The six orbs join into a shield. It takes 30% less damage for 7 seconds.", { orbs: 6, boost: { guard: .7, left: 7 } }],
+    lessons: [["sixfold-shield", 15, "Sixfold Shield", "Stone", 0, 18, 13, "ward", "The six orbs join into a shield, then keep circling him. He takes 30% less damage for 7 seconds.", { orbs: 6, boost: { guard: .7, left: 7, stones: true } }],
       ["mirror-orbs", 28, "Orb Focus", "Stone", 0, 10, 14, "sing", "The orbs circle him slowly and he breathes out. Recovers 24 Aura and hits 15% harder for 8 seconds.", { orbs: 6, aura: 24, boost: { power: 1.15, left: 8 } }],
-      ["judgment-ray", 45, "Judgment Ray", "Stone", 46, 37, 11, "breath", "Six beams become one. There isn’t much left after that.", { orbs: 6, duration: 1.8 }]],
+      ["judgment-ray", 45, "Judgment Ray", "Stone", 46, 37, 11, "breath", "Six beams become one. There isn’t much left after that.", { orbs: 6, duration: 1.8, projectileSpeed: 2.6 }]],
     coverage: [["Cosmic", "twins"], ["Dark", "bolt"], ["Ice", "twins"], ["Steel", "field"]], finish: ["orbs", "prism", ["crystal"], ["SIX ORBS OF", "JUDGMENT"]],
     look: { style: "crystal", muzzle: .32, home: "stone" }, feet: 3.8, stages: [],
   }),
@@ -210,7 +210,7 @@ export const TEAM_LINES = {
       ["Twirl Tail", "Light", 23, 22, 6, "tail", "Spins the glowing orb on her tail. Pushes back anyone close.", { push: .07 }],
       ["Solar Breath", "Light", 28, 29, 7.5, "breath", "Takes a deep breath and lets all the sunshine out. Burns the target.", { effect: { condition: "burn", duration: 3 } }]],
     lessons: [["golden-wings", 15, "Golden Wings", "Light", 0, 17, 13, "ward", "Wraps herself in light. Heals 8% and takes 18% less damage for 8 seconds.", { heal: .08, boost: { guard: .82, left: 8 } }],
-      ["camera-flash", 28, "Camera Flash", "Light", 30, 25, 7, "sky", "One blinding flash. Stuns for a moment and Shakes Sync.", { effect: { condition: "stun", duration: .25, syncDrain: 6 } }],
+      ["camera-flash", 28, "Camera Flash", "Light", 30, 25, 7, "sky", "One blinding flash. Stuns for a moment and Shakes Sync.", { flash: [.35, .35], effect: { condition: "stun", duration: .25, syncDrain: 6 } }],
       ["sunrise-encore", 45, "Sunrise Encore", "Light", 43, 34, 10, "volley", "Three suns, because one was never enough.", { duration: 1.7 }]],
     coverage: [["Wind", "feather"], ["Fire", "breath"], ["Wind", "wave"], ["Cosmic", "bolt"]], finish: ["beam", "light", ["star"], ["GRAND", "FINALE"], [.93, .26]],
     look: { style: "light", muzzle: .30, home: "light" }, feet: 2.2, stages: [],
@@ -418,12 +418,15 @@ const GROWN = {
 // b7 on some sheets is a mouth or an overhead grip, so the dive names what lands.
 // Moves of those older lines that deserve their own staging.
 const STAGED = {
+  golemoss: { "mosslet-landslide-fist": "a1 a1 | a3 dash | a3 | a5.lunge.fist | b1" },
   frostrend: { "frost-pounce": "a1 | a4 leap | a4.hop | b7.slam.fist | b1" }, gemorax: { "gemora-3": "a1 b4.turn | | | b6.recoil b6.recoil b6.recoil | b1", "gemora-2": "a1 | | b4.turn | a5.sweep.tail | b1" },
   sylvatitan: { "vine-snare": "a6 b6 | | | b3.plant.fist | b1" }, thornadon: { "vine-snare": "a6 b6 | | | b3.plant.fist | b1" },
 };
+// A grown body that performs its line’s Soul Burst its own way.
+const OWN_BURST = { tidelash: "a1 a6 | a3 dash | b1 | a2.lunge.tide b5.jab.tide b4.twirl.tide b7.slam.tide | b1" };
 export const STAGE_TRACKS = Object.fromEntries(Object.entries(GROWN).map(([skin, [base, body, extra, tempo]]) => {
   const b = { ...BODIES[body], ...extra }, from = TEAM_LINES[base], moves = { ...STAGED[skin] };
-  // A move staged by hand keeps its staging: every sheet has the same sixteen poses.
-  for (const [key, shape, byHand] of from?.shapes || []) moves[typeof key === "number" ? base + "-" + key : key] = byHand ? typeof key === "number" ? from.tracks.moves[key] : from.mastery.find(row => row[0] === key)[3] : SHAPES[shape][1](b);
-  return [skin, { ...bodyTracks(b, tempo), moves, burst: from?.own || BURST }];
+  // Moves and lessons are both looked up as "tidelet-…". A move staged by hand keeps its staging: every sheet has the same sixteen poses.
+  for (const [key, shape, byHand] of from?.shapes || []) moves[base + "-" + key] = STAGED[skin]?.[base + "-" + key] || (byHand ? typeof key === "number" ? from.tracks.moves[key] : from.mastery.find(row => row[0] === key)[3] : SHAPES[shape][1](b));
+  return [skin, { ...bodyTracks(b, tempo), moves, burst: OWN_BURST[skin] || from?.own || BURST }];
 }));

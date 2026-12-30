@@ -137,7 +137,7 @@ const BASIC = {
 // What each remaining move actually looks like, for the move list.
 const SUMMARY = {
   miko: { 0: "Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits.", 2: "Turns its back, then whips a high roundhouse kick through the target." },
-  flarepaw: { 0: "Three burning palm strikes in the rhythm of a gentle-fist form.", 1: "Cups fire at the hip and pushes it out with both palms.", 2: "Takes a deep breath and roars out a spiral of flame.", 3: "Spins in and lands three heavy flaming palms, the last from the air." },
+  flarepaw: { 0: "Four burning paw strikes, one after another: high, left, right, low.", 1: "Cups fire at the hip and pushes it out with one paw.", 2: "Takes a deep breath and roars out a spiral of flame.", 3: "Spins in and lands three heavy flaming paw strikes, one after another." },
   droplet: { 1: "Lowers a shoulder and charges behind a spinning water wheel.", 2: "Twirls on one foot and flicks a cluster of bubbles." },
   sproutodon: { 1: "Fills his cheeks and spits one heavy seed. It hits like a rock." },
   voltkit: { 1: "Arches its back, then fires a bolt off its tail.", 2: "Leaps straight up and drops on the target claws first." },

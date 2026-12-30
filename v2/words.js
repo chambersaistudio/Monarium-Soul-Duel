@@ -150,12 +150,12 @@ export const ABILITY_WORDS = {
 };
 export const MOVE_WORDS = {
   // Flarepaw and his line
-  'Flaming Paw Combo': 'Three burning palm strikes in a row.',
+  'Flaming Paw Combo': 'High, left, right, then low. Four burning paw strikes, one after another.',
   'Ember Shot': 'Throws one small ball of fire.',
   'Pulse Drive': 'A heavy shove with his whole body.',
   'Flame Vortex': 'Breathes a spiral of flame across the arena.',
   'Pulse Paw': 'Three quick paw strikes. The damage is split between them.',
-  'Blazing Palm Chain': 'A chain of burning palm strikes that ends with both hands.',
+  'Blazing Palm Chain': 'Spins in, strikes low, strikes high, then drives one burning paw straight through.',
   'Ignition Kata': 'Takes a breath and lights up both palms. His attacks hit 20% harder for 8 seconds.',
   'Phoenix Upper': 'Waits for the target to come close, then strikes upward with a burning palm. Burns.',
   'Cinder Arc': 'Throws a ball of fire that curves through the air.',
@@ -287,8 +287,8 @@ export const MOVE_WORDS = {
   'Sun Spark': 'Soaks up sunlight and flicks a star off its tail.',
   'Solar Fang': 'Pounces and bites with glowing fangs.',
   'Prism Flare': 'Flashes as bright as the sun. Anyone close loses Sync.',
-  'Sunbathe': 'Has a nice stretch in the sun. Heals 6% HP and makes the sky sunny for 12 seconds.',
-  'Flash Fang': 'Two blinding bites. The target loses 8 Sync.',
+  'Sunbathe': 'Has a nice stretch in the sun. Heals 6% HP and brings out the sun for 12 seconds. In the sun, Light attacks are 10% likelier to dazzle or blind, and it lasts 1 second longer.',
+  'Flash Fang': 'Two bites as bright as the sun. The target loses 8 Sync.',
   'High Noon': 'Throws two pieces of sunlight. The sky stays sunny afterwards.',
   // Lavyke
   'Flame Rush': 'Drops to all fours and tackles the target in a rush of flame.',

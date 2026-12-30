@@ -1025,7 +1025,7 @@ export function drawLiveActionFX(ctx, args) {
         palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
         if(key==='blazing-palm-chain') {
           const finish=Math.sin(Math.PI*phase(t,hit-.06,hit+.13));
-          if(finish>0)for(const side of [-1,1])flame(ctx,.41,-.32+side*.09,.20*finish,side*.18,p,time*10);
+          if(finish>0)flame(ctx,.41,-.32,.24*finish,0,p,time*10);
         }
       } else if(actor.id==='sproutodon') {
         if(key==='vine-lash')leafJab(ctx,p,t,reach,hit);

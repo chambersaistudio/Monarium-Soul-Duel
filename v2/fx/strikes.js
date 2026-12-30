@@ -3,13 +3,14 @@
 // Units follow kit.js: feet at the origin, +x forward, 1 = on-screen size.
 import { TAU, clamp01, mix, phase, smooth, easeOut, pulse, rand, drawSlash, drawBurst, diamond, ringStroke, softDisc } from "./kit.js";
 import { bodyId, hitCues } from "../choreo.js";
+import { TIDE_LIFE, tideSlash } from "./tide-slash.js";
 import { GEM } from "./shots.js";
 import { ACCENT } from "./elements.js";
 import { blowAt } from "../muzzle.js";
 
 const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
 // How long each effect stays, in seconds, around its contact.
-const LIFE = { jab: .20, sweep: .28, nova: .46, blade: .28, whip: .32, default: .25 };
+const LIFE = { jab: .20, sweep: .28, nova: .46, blade: .28, whip: .32, tide: TIDE_LIFE, default: .25 };
 
 function speedLines(c, x, y, q, ink, { count = 4, length = .3, spread = .16, seed = 1 } = {}) {
   c.save(); c.globalAlpha *= pulse(q);
@@ -88,6 +89,7 @@ function nova(c, q, ink, { element, time, gem }) {
 
 const DRAW = {
   nova,
+  tide: (c, q, ink, spot) => tideSlash(c, q, spot),
   // A slim sword draws one long clean crescent with a hot edge.
   blade(c, q, ink, { x, y, motion }) {
     const cut = { rise: [.05, 1.35, -1.50, 1], slam: [-.10, -2.15, .85, 1] }[motion] || [-.06, -1.75, .55, .42];
@@ -201,7 +203,7 @@ export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
       const tip = blowAt(skin, hit), ground = ["slam", "plant"].includes(hit.motion);
       const x = tip ? Math.min(.56, Math.max(.24, tip.x * .72 + far * .28)) : far, y = tip ? -Math.max(ground ? .10 : .06, tip.up) : hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : ground ? -.24 : -.31;
       // Small and quick, so the drawing of the attack stays the thing you see.
-      const size = grand ? .92 : hit.effect === "nova" ? 1 : .74;
+      const size = hit.effect === "tide" ? grand ? 1.06 : .88 : grand ? .92 : hit.effect === "nova" ? 1 : .74;
       c.save(); c.translate(x, y); c.scale(size, size); c.translate(-x, -y); draw(c, q, ink, { x, y, n, tools, p, element, time, gem: GEM.has(actor.id), motion: hit.motion, low: hit.motion === "low" }); c.restore();
       if (thunder && hit.effect !== "nova") arcs(c, x, y, grand ? .28 : .20, time, q, ink, grand ? 6 : 5);
       const accent = ACCENT[GEM.has(actor.id) && element === "stone" ? "ice" : element];

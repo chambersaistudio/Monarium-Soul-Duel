@@ -22,7 +22,7 @@ import { drawLiveActionFX, drawLiveBackFX, drawLiveImpact, drawLiveProjectile, i
 import { drawBackdrop } from "./world-art.js";
 import { poseFrame } from "./release-sync.js";
 import { barrel, drawCannons } from "./cannons.js";
-import { drawOrbBeam, drawOrbs, drawOrbRay, drawOrbShot, orbPlace } from "./orbs.js";
+import { drawOrbBeam, drawOrbGuard, drawOrbs, drawOrbRay, drawOrbShot, orbPlace, rayTip } from "./orbs.js";
 import { fire, holdHover, startHover, thinkHover } from "./hover.js";
 import { drawStuckWeb } from "./fx/webs.js";
 import { basicFor } from "./combos.js";
@@ -451,7 +451,7 @@ export class Duel {
     const gift = !blocked && shown > 0 && closing && !action.gifted && action.basic.gift?.effect;
     if (gift) { action.gifted = true; if (this.random() < action.basic.gift.chance) this.inflict(actor, target, gift); }
     if(!blocked&&shown>0){const told=this.practice?.noConditions?[]:applyMoveEffect(actor,target,action,firm);this.watch("effect",actor,target,action,told,firm);for(const text of told)this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
-      const flash=this.practice?.noConditions?"":dazzle(target,action,()=>this.random());if(flash)this.pop.push({x:combatPose(target).x,text:flash,life:1.1,color:"#fff3a8"});
+      const flash=this.practice?.noConditions?"":dazzle(target,action,()=>this.random(),this.skyType==="sun");if(flash)this.pop.push({x:combatPose(target).x,text:flash,life:1.1,color:"#fff3a8"});
       if(target.conditions?.stun?.left>0){this.interrupt(target,target.conditions.stun.left);}
       if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;const from=clamp(combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.04,.96);this.interrupt(target,.22);target.returning={from,t:0};}
     } target.hurt = blocked ? 0 : .25; target.flash = .12;
@@ -668,7 +668,7 @@ export class Duel {
         pending.push([shot.actor, target, shot.action.move, shot.action, shot.weight??1]); shot.life = 0; shot.resolved = true;
       } else if (shot.x < -.06 || shot.x > 1.06 || shot.orb === "beam" && shot.y < -.02 || shot.life <= 0 || shot.distance >= shot.maxDistance) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9), shot.action); }
     }
-    this.beams = [...(this.beams || []).filter(b => (b.left -= dt) > 0), ...this.projectiles.filter(s => s.life <= 0 && s.orb === "beam").map(shot => ({ shot, left: .22 }))];
+    this.beams = [...(this.beams || []).filter(b => (b.left -= dt) > 0), ...this.projectiles.filter(s => s.life <= 0 && ["beam", "ray"].includes(s.orb)).map(shot => ({ shot, left: .22 }))];
     this.projectiles = this.projectiles.filter(s => s.life > 0);
     // Contacts already earned in this tick can trade, even when the first is lethal.
     for (const args of pending) this.damage(...args);
@@ -990,21 +990,27 @@ export class Duel {
       ctx.save(); ctx.translate(screenX(combatPose(actor).x) + inward(actor), horizon); ctx.scale(tall, tall); drawPrison(ctx, held.prison, held.left, held.full, this.clock); ctx.restore();
     }
     for (const actor of [this.p, this.e]) { const cursed = actor.boosts?.find(b => b.curse); if (cursed && actor.hp > 0) drawCurses(ctx, cursed, screenX(combatPose(actor).x) + inward(actor), Math.max(h * .19, horizon - size * battleVisualScale(skinOf(actor)) * 1.01), size, this.clock); }
+    // The six stones of the shield stay out for as long as it protects him. While another move is using them, they do that.
+    for (const actor of [this.p, this.e]) { const shield = actor.boosts?.find(b => b.stones && b.left > 0); if (shield && actor.hp > 0 && !this.orbsOf(actor, actor.act)) for (const front of [false, true]) drawOrbGuard(ctx, shield, screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor)), actor === this.p ? 1 : -1, this.clock, front, actor.flash > 0); }
     for (const actor of [this.p, this.e]) { const count = this.orbsOf(actor, actor.act); if (count && actor.hp > 0) for (const front of [false, true]) drawOrbs(ctx, actor.act, count, screenX(combatPose(actor).x) + inward(actor), horizon - (actor.act.hover ? rise(actor) : 0), size * battleVisualScale(skinOf(actor)), actor.act.dir, this.clock, front); }
     for (const actor of [this.p, this.e]) {
       const skin = this.cannonOf(actor, actor.act); if (!skin || actor.hp <= 0) continue;
       drawCannons(ctx, skin, actor.act, screenX(combatPose(actor).x) + inward(actor), horizon, size * battleVisualScale(skin), actor.act.dir, this.clock);
     }
     for (const actor of [this.p, this.e]) if (actor.webbed > 0 && actor.hp > 0) drawStuckWeb(ctx, screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor)), Math.min(1, actor.webbed * 3), this.clock);
-    // A beam runs from the orb that fired it to wherever its front has got to.
+    // A beam leaves the orb that fired it and goes straight for the spot it was aimed at. Its
+    // front is as far along that line as the shot is along its own (orbs.js, rayTip).
     const beam = (shot, alpha) => {
-      const cel = size * battleVisualScale(skinOf(shot.actor)), side = Math.sign(shot.vx), from = shot.seat ||= orbPlace("judge", shot.n, 6, 0, shot.action, this.clock, shot.n);
-      const at = shot.origin ||= { x: screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * from[0], y: horizon - rise(shot.actor) - cel * from[1] };
-      drawOrbBeam(ctx, at.x, at.y, screenX(shot.x), horizon - Math.max(0, shot.y) * span, span * shot.radius, this.clock, shot.n, alpha);
+      const cel = size * battleVisualScale(skinOf(shot.actor)), side = Math.sign(shot.vx), ray = shot.orb === "ray", from = ray ? [.34, .44] : shot.seat ||= orbPlace("judge", shot.n, 6, 0, shot.action, this.clock, shot.n);
+      if (shot.reflected && !shot.turned) { shot.turned = true; shot.origin = null; }
+      const at = shot.origin ||= { x: screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * from[0], y: horizon - (ray ? 0 : rise(shot.actor)) - cel * from[1] };
+      const end = rayTip(shot, at, side, cel, { screenX, screenY: y => horizon - Math.max(0, y) * span }), c = ctx;
+      if (ray) { c.save(); c.globalAlpha *= Math.min(1, alpha * 1.3); drawOrbRay(c, at.x, at.y, end.x, end.y, span * shot.radius * (.4 + .6 * alpha), this.clock); c.restore(); }
+      else drawOrbBeam(c, at.x, at.y, end.x, end.y, span * shot.radius, this.clock, shot.n, alpha);
     };
     for (const b of this.beams || []) beam(b.shot, b.left / .22);
     for (const shot of this.projectiles) {
-      if (shot.orb === "beam") { beam(shot, 1); continue; }
+      if (shot.orb === "beam" || shot.orb === "ray") { beam(shot, 1); continue; }
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
       const flight = this.flightOf(shot, x, y, r, { screenX, inward, rise, horizon, size, enemy: shot.actor === this.p ? this.e : this.p });
       const from = shot.cannon && !shot.reflected ? barrel(shot.cannon, shot.n) : null;
@@ -1013,7 +1019,7 @@ export class Duel {
         const cel = size * battleVisualScale(shot.cannon), late = clamp(shot.distance / .30, 0, 1), k = 1 - late * late * (3 - 2 * late), side = Math.sign(shot.vx);
         const bx = screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * from.x * cel, by = horizon - from.up * cel;
         drawLiveProjectile(ctx, shot, x + (bx - x) * k * k, y + (by - y) * k, r, this.clock);
-      } else if (shot.orb === "ray") { const cel = size * battleVisualScale(skinOf(shot.actor)), side = Math.sign(shot.vx); drawOrbRay(ctx, screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * .34, horizon - cel * .44, x, y, r, this.clock); }
+      }
       else if (shot.action?.technique?.pin) drawPin(ctx, flight.x, flight.y, size * .15, Math.sign(shot.vx), this.clock);
       else if (shot.orb) drawOrbShot(ctx, flight.x, flight.y, r * .5, Math.sign(shot.vx), shot.n, this.clock);
       else drawLiveProjectile(ctx, shot, flight.x, flight.y, r, this.clock, flight);

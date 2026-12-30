@@ -1,16 +1,22 @@
-// Light so bright that it hurts. Two strengths: Dazzled is a soft bright haze for four
-// seconds, Blinded is almost nothing but white for under two. It works on both sides. A
+// Light so bright that it hurts. Two strengths: Dazzled is a soft bright haze for five
+// seconds, Blinded is almost nothing but white for half of that. It works on both sides. A
 // player sees less of the arena (the buttons and health bars stay sharp), and an opponent
 // notices attacks late. Whoever can't see well may aim beside the target, so the attack
 // really goes past; nothing that touches ever turns into a miss.
 export const BLIND = Object.freeze({
-  1: { name: "Dazzled", word: "DAZZLED", time: 4, stray: .16, notice: .55, late: .10 },
-  2: { name: "Blinded", word: "BLINDED", time: 1.8, stray: .5, notice: .12, late: .30 },
-  rest: 7, aside: .20,
+  1: { name: "Dazzled", word: "DAZZLED", time: 5, stray: .16, notice: .55, late: .10 },
+  2: { name: "Blinded", word: "BLINDED", time: 2.5, stray: .5, notice: .12, late: .30 },
+  rest: 6, aside: .20,
 });
+// While the sun is out (Sunbathe and other sunny moves) every flash is likelier and lasts longer.
+export const SUNLIT = Object.freeze({ chance: .10, time: 1 });
 // How likely a clean hit is to do it: [blinded, dazzled].
 const FLASH = { "library-light-8": [.30, .45] };
-export function flashOf(action) {
+export function flashOf(action, sunny = false) {
+  const odds = plainFlash(action);
+  return odds && sunny ? odds.map(n => n && Math.min(1, n + SUNLIT.chance)) : odds;
+}
+function plainFlash(action) {
   const t = action?.technique; if (t?.flash) return t.flash;
   if (String(t?.element || action?.element || "").toLowerCase() !== "light") return null;
   if (action.move === "signature") return [.35, .35];
@@ -19,12 +25,12 @@ export function flashOf(action) {
 }
 export const blindness = actor => actor?.conditions?.blind?.left > 0 ? actor.conditions.blind.level : 0;
 // Called once for an attack that landed clean. Gives the word to show, or "".
-export function dazzle(target, action, random) {
-  const odds = !action.flashed && flashOf(action); if (!odds) return "";
+export function dazzle(target, action, random, sunny = false) {
+  const odds = !action.flashed && flashOf(action, sunny); if (!odds) return "";
   action.flashed = true;
   if (target.hp <= 0 || target.conditions.blind?.left > 0 || target.conditionImmunity.blind > 0) return "";
   const roll = random(), level = roll < odds[0] ? 2 : roll < odds[0] + odds[1] ? 1 : 0; if (!level) return "";
-  target.conditions.blind = { left: BLIND[level].time, full: BLIND[level].time, level }; return BLIND[level].word;
+  const time = BLIND[level].time + (sunny ? SUNLIT.time : 0); target.conditions.blind = { left: time, full: time, level }; return BLIND[level].word;
 }
 // Which way a blinded attacker aims: 0, or a step to one side of the target.
 export const strayOf = (actor, random) => { const level = blindness(actor); return level && random() < BLIND[level].stray ? BLIND.aside : 0; };

@@ -18,7 +18,7 @@ const PAWS = {
     b4: [[.40, .62, 3.0], [.60, .62, .1]], b7: [[.74, .84, .15], [.94, .78, -.10]],
   },
 };
-const LENGTH = { tidelash: .36, tidelet: .27 };
+const LENGTH = { tidelash: .47, tidelet: .27 };
 const PAWS_OF = actor => actor.id === "tidelet" ? PAWS[actor.stage > 1 ? "tidelash" : "tidelet"] : null;
 export const usesBlades = (actor, act) => Boolean(PAWS_OF(actor) && act && (act.technique ? act.technique.blades : act.move === "signature"));
 // A blade is widest just past the paw and ends in a point.

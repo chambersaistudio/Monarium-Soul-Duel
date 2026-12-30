@@ -1,5 +1,6 @@
 // One set of symbols and colours for the whole game. A fact always looks the same
 // wherever it appears: power is red, Aura is blue, a level is violet, a bond is pink.
+import { givesOf, giveChip } from './gives.js';
 export const GLYPHS = {
   male: '<path d="M14 2h8v8h-3V7.100l-4.300 4.300A7 7 0 1 1 12.600 9.300L16.900 5H14zM9 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
   female: '<path d="M12 1.500a7 7 0 0 1 1.500 13.840V17H17v3h-3.500v3h-3v-3H7v-3h3.500v-1.660A7 7 0 0 1 12 1.500zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
@@ -51,11 +52,13 @@ export const elementChip = element => '<span class="chip chip-element" style="--
 export const elementMark = element => '<span class="el-mark" style="--el:' + elementColor(element) + '" role="img" aria-label="' + element + '">' + mark(element) + '</span>';
 export const elementChips = monari => [...new Set(monari.profile.elements)].map(elementChip).join('');
 export const levelChip = n => chip('level', 'Lv. ' + n), bondChip = n => chip('bond', n >= 10 ? 'Max' : n, 'Bond ' + n + ' of 10');
+// "30% Blind": what a clean hit can leave behind, and how likely it is.
+export const gives = t => givesOf(t).map(giveChip).map(g => '<span class="chip chip-gives" role="img" aria-label="' + g.label + '"><i>' + glyph(g.sign) + '</i><b>' + g.text + '</b></span>').join('');
 // Everything a move costs and does, as symbols. `words` spells them out for the detail screens.
 export function moveChips(t, { words = false, all = true } = {}) {
   const kind = String(t.category || 'Status').toLowerCase(), k = ['physical', 'special'].includes(kind) ? kind : 'status';
   return (words ? elementChip(t.element) : '') + (all ? chip(k, words ? t.category : '', words ? '' : t.category) : '') + (t.power ? chip('power', (words ? 'Power ' : '') + t.power, 'Power ' + t.power) : '') +
-    (t.needs > 1 ? chip('stage', 'Stage ' + t.needs, 'Only in stage ' + t.needs) : '') + (t.cost >= 0 ? chip('aura', (words ? 'Aura ' : '') + t.cost, 'Costs ' + t.cost + ' Aura') : '') + (all && t.cooldown ? chip('time', t.cooldown + 's' + (words ? ' recharge' : ''), 'Recharges in ' + t.cooldown + ' seconds') : '');
+    (t.needs > 1 ? chip('stage', 'Stage ' + t.needs, 'Only in stage ' + t.needs) : '') + (t.cost >= 0 ? chip('aura', (words ? 'Aura ' : '') + t.cost, 'Costs ' + t.cost + ' Aura') : '') + (all && t.cooldown ? chip('time', t.cooldown + 's' + (words ? ' recharge' : ''), 'Recharges in ' + t.cooldown + ' seconds') : '') + gives(t);
 }
 // A slim bar with its symbol in front: health, Aura, experience, bond.
 export const gauge = (kind, now, max, { text = Math.round(now) + '/' + max, label = kind } = {}) => '<span class="gauge gauge-' + kind + (kind === 'hp' && now < max * .3 ? ' is-low' : '') + '" role="img" aria-label="' + label + ' ' + Math.round(now) + ' of ' + max + '"><i>' + glyph(kind) + '</i><span><em style="width:' + Math.max(0, Math.min(100, now / Math.max(1, max) * 100)).toFixed(1) + '%"></em></span>' + (text === '' ? '' : '<b>' + text + '</b>') + '</span>';

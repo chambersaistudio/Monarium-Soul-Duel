@@ -4,7 +4,7 @@ export const WEATHER = Object.freeze({
   // Whoever calls the snow, and anyone made of ice, is at home in it. Everybody
   // else is Slowed for as long as it falls, swings slower and recovers Aura slower.
   snow: { name: "Snowstorm", time: 8, boost: { ice: 1.2, fire: .8 }, chill: { pace: .86, regen: .75 }, text: "Slows everyone but Ice Monari and whoever called it. Their attacks come out 14% slower and Aura returns 25% slower. Ice attacks hit 20% harder, Fire attacks 20% softer." },
-  sun: { name: "Sunlight", time: 12, boost: { fire: 1.15, light: 1.15, flora: 1.1, water: .8 }, text: "Fire and Light attacks hit 15% harder, Flora 10% harder, Water 20% softer." },
+  sun: { name: "Sunlight", time: 12, boost: { fire: 1.15, light: 1.15, flora: 1.1, water: .8 }, text: "Fire and Light attacks hit 15% harder, Flora 10% harder, Water 20% softer. Light attacks are 10% likelier to dazzle or blind, and it lasts 1 second longer." },
 });
 export const chilled = (sky, actor, element = "") => Boolean(sky && WEATHER[sky.type]?.chill && sky.by !== actor && element !== "ice");
 export const weatherBoost = (sky, element) => WEATHER[sky]?.boost[element] ?? 1;

@@ -6,6 +6,7 @@ import { moveLibrary, defaultLoadout, normalizeLoadout, equippedTechniques } fro
 import { moveTile } from './rpg-views.js';
 import { abilitiesOf } from './abilities.js';
 import { glyph } from './chips.js';
+import { givesText } from './gives.js';
 
 export const PRACTICE_MOVES_KEY = 'monarium:first-rift:practice-moves';
 const ABILITY_KEY = 'monarium:first-rift:practice-abilities';
@@ -47,5 +48,5 @@ export function practiceMovesView(id, slot, filter, storage) {
   const rows = library.filter(t => shown === 'All' || t.element === shown).sort((a, b) => own.has(b.id) - own.has(a.id) || a.level - b.level || a.name.localeCompare(b.name));
   return '<div class="moves-swap"><div class="slots-side"><div class="mvs four">' + chosen.map((t, i) => tile(t, i, i === slot)).join('') + '</div></div>' +
     '<div class="library-side">' + practiceAbilities(id, storage) + '<h3 class="part">Pick a move for slot ' + (slot + 1) + '</h3><div class="element-filter" role="group" aria-label="Show">' + ['All', ...elements].map(e => '<button type="button" data-do="show-' + e + '" aria-pressed="' + (e === shown) + '">' + e + '</button>').join('') + '</div><div class="swap-list">' +
-    rows.map(t => { const at = chosen.findIndex(c => c.id === t.id); return '<div class="swap-one">' + moveTile(t, 'use-' + t.id, { badge: at >= 0 ? at + 1 : '', on: at === slot, set: at >= 0, sign: 'swap', say: at >= 0 ? 'Already in slot ' + (at + 1) : 'Put it in slot ' + (slot + 1) }) + '<small>' + (at >= 0 ? '<b class="in-slot">In slot ' + (at + 1) + '.</b> ' : '') + (t.summary || '') + '</small></div>'; }).join('') + '</div></div></div>';
+    rows.map(t => { const at = chosen.findIndex(c => c.id === t.id); return '<div class="swap-one">' + moveTile(t, 'use-' + t.id, { badge: at >= 0 ? at + 1 : '', on: at === slot, set: at >= 0, sign: 'swap', say: at >= 0 ? 'Already in slot ' + (at + 1) : 'Put it in slot ' + (slot + 1) }) + '<small>' + (at >= 0 ? '<b class="in-slot">In slot ' + (at + 1) + '.</b> ' : '') + (t.summary || '') + (givesText(t) ? ' <b class="gives">' + givesText(t) + '.</b>' : '') + '</small></div>'; }).join('') + '</div></div></div>';
 }

@@ -150,7 +150,7 @@ A technique with `needs: 2` or `needs: 3` can sit in a slot from the start, but 
 
 ## Blinded (3.13)
 
-`v2/blind.js`. **Dazzled** lasts 4 seconds, **Blinded** 1.8. Light Special attacks dazzle 15% of the time. Dazzle Field blinds 30% and dazzles 45%, a Light Soul Burst 35% and 35%. Eyes are safe for 7 seconds afterwards.
+`v2/blind.js`. **Dazzled** lasts 5 seconds, **Blinded** 2.5 (3.14; it was 4 and 1.8). Light Special attacks dazzle 15% of the time. Dazzle Field blinds 30% and dazzles 45%, a Light Soul Burst 35% and 35%. Eyes are safe for 6 seconds afterwards. In sunlight every one of these chances is 10 points higher and it lasts 1 second longer (`SUNLIT`).
 
 - A player sees a hazy or nearly white arena. Buttons, health bars and names stay sharp. It fades in and out once and never flickers.
 - An opponent notices attacks less often and later.
@@ -163,3 +163,15 @@ He learns twelve moves nobody else has, in nine elements, with two heals and a t
 ## Stats before a practice duel (3.13)
 
 `levelStats` in `v2/practice-view.js` shows every stat now and at level 100, for each stage. A level adds 3 HP and 2.2% damage; Defense, Speed and Aura come with the Monari and its stage.
+
+## Conditions and their chances on screen (3.14)
+
+`v2/gives.js` is the one place that says what a move can leave behind: which condition, how likely, how long, and what it means. The duel, the chips on every move, the move sheet, the practice list and the "What conditions do" guide all read it. Give a move its own flash with `flash: [blind, dazzle]`.
+
+## Staging of grown bodies (3.14)
+
+Lessons are looked up as `line-lesson` (`tidelet-twin-tide-blades`). `STAGE_TRACKS` and `mix()` use that key for every move, so a grown body plays the staging written for it. Flarepaw strikes with one paw at a time (`reach` for the head, `dip` under the guard). Tidelash never kicks: b2 is replaced everywhere.
+
+## Beams and the shield stones (3.14)
+
+A beam is drawn from its orb to the aimed spot (`rayTip` in `v2/orbs.js`), never from the body to the moving shot. A boost with `stones: true` keeps six stones circling until it runs out.

@@ -5,14 +5,14 @@
 //   second stage  three hits, and the last one can leave something behind (GIFTS)
 //   final stage   up to four, and the last one carries its element as well
 // How a hit is written: pose, how the body moves, what lands. "b2^punch" is an uppercut
-// with pose b2. The signs:  : straight  ^ rising  _ from above  ~ spinning  ! flying  . low
+// with pose b2. The signs:  : straight  ^ rising  _ from above  ~ spinning  ! flying  . low  / for the head  , under the guard
 // "b7>b3_fist" raises the arms with b7 first. Data only, read by choreo.js and duel.js.
 import { STAGE_BASE, STAGES } from "./stages.js";
 import { monari } from "./data.js";
 
-const SIGN = { "^": "rise", "_": "slam", "~": "twirl", "!": "fly", ".": "low" };
+const SIGN = { "^": "rise", "_": "slam", "~": "twirl", "!": "fly", ".": "low", "/": "reach", ",": "dip" };
 const PLAIN = { bite: "lunge", horn: "lunge", body: "lunge", kick: "lunge", blade: "lunge", fist: "lunge", tail: "sweep", wing: "sweep", whip: "sweep" };
-const HIT = /^(?:([a-z]\d)>)?([a-z]\d)([:^_~!.])([a-z]+)$/;
+const HIT = /^(?:([a-z]\d)>)?([a-z]\d)([:^_~!./,])([a-z]+)$/;
 // One written hit as choreo.js reads it.
 export function hit(word) {
   const m = HIT.exec(word); if (!m) throw new Error("Not a hit: " + word);
@@ -25,7 +25,7 @@ export const COMBOS = {
   // The creator's first ones
   miko: ["a2:punch a3:punch a5:kick", "a3:punch a2:punch a4^punch", "b5.kick a2:punch a6~kick", "a5:kick a2:punch b4_kick"],
   mirox: ["a2:punch a3:punch a5:kick a6~kick", "b5.kick a4^punch a7!kick", "a3:punch a2:punch a6~kick b4_kick"],
-  flarepaw: ["c2:palm c3:palm c6:palm", "c4.palm c5^palm c8:palm", "c7~palm c2:palm c3:palm"],
+  flarepaw: ["c2:palm c3:palm c2/palm", "c2/palm c3:palm c2,palm", "c3:palm c2,palm c3/palm"],
   pyrotorch: ["a2:palm c3:palm c2:kick", "c3:palm a2:palm c1:kick", "c2:kick a5:tail c4!kick"],
   inferlore: ["c1:punch c2:punch c4:kick c3^fist", "c4:kick c2:punch c1:fist", "c2:punch c1:punch c3^fist b7_palm"],
   droplet: ["c2:punch a3:punch", "a2:claw b6!kick", "a3:punch a2:claw"],
@@ -125,7 +125,7 @@ export const COMBOS = {
   "hell-sovereign": ["a2:claw b4~claw a5:tail b7_claw", "b2^claw b4~claw a2:claw", "b4~claw a2:claw a5:tail b2^claw"],
   // The Pillars
   tidelet: ["b2:bite a5:tail", "b3:body a5:tail", "a5:tail b4~tail"],
-  tidelash: ["a2:claw b2^kick a5:tail", "b5:claw a5:tail b2^kick", "b4~tail a2:claw b7_claw"],
+  tidelash: ["a2:claw b5:claw a5:tail", "b5:claw a2:claw b4~tail", "b4~tail a2:claw b7_claw"],
   aquari: ["a2:palm b2:body", "a5:tail a2:palm", "b4~tail b2:body"],
   aquarion: ["a2:palm b2^kick a5~wing", "b5:palm b4~tail b2^kick", "a5~wing a2:palm b7!body"],
   celphin: ["a2:wing b2:body", "a5:tail b2:body", "b4~tail a2:wing"],
@@ -159,18 +159,18 @@ const TIMING = {
 };
 // What the last hit of a grown Monari can leave behind.
 export const GIFTS = {
-  fire: { chance: .25, effect: { condition: "burn", duration: 2.5 }, words: "can Burn" },
-  water: { chance: .25, effect: { condition: "slow", duration: 2 }, words: "can Slow" },
-  ice: { chance: .25, effect: { condition: "slow", duration: 2.5 }, words: "can Slow" },
-  flora: { chance: .25, effect: { condition: "poison", duration: 2.5 }, words: "can Poison" },
-  thunder: { chance: .30, effect: { auraDrain: 6 }, words: "can drain 6 Aura" },
-  cosmic: { chance: .30, effect: { auraDrain: 6 }, words: "can drain 6 Aura" },
-  light: { chance: .30, effect: { syncDrain: 5 }, words: "can Shake Sync by 5" },
-  dark: { chance: .25, effect: { weaken: { power: .90, left: 4 } }, words: "can lower the target’s power" },
-  stone: { chance: .25, effect: { weaken: { guard: 1.10, left: 4 } }, words: "can lower the target’s defense" },
-  wind: { critical: .10, words: "is more often a Critical" },
-  steel: { critical: .10, words: "is more often a Critical" },
-  neutral: { critical: .10, words: "is more often a Critical" },
+  fire: { chance: .25, effect: { condition: "burn", duration: 2.5 }, words: "has a 25% chance to Burn for 2.5 seconds" },
+  water: { chance: .25, effect: { condition: "slow", duration: 2 }, words: "has a 25% chance to Slow for 2 seconds" },
+  ice: { chance: .25, effect: { condition: "slow", duration: 2.5 }, words: "has a 25% chance to Slow for 2.5 seconds" },
+  flora: { chance: .25, effect: { condition: "poison", duration: 2.5 }, words: "has a 25% chance to Poison for 2.5 seconds" },
+  thunder: { chance: .30, effect: { auraDrain: 6 }, words: "has a 30% chance to drain 6 Aura" },
+  cosmic: { chance: .30, effect: { auraDrain: 6 }, words: "has a 30% chance to drain 6 Aura" },
+  light: { chance: .30, effect: { syncDrain: 5 }, words: "has a 30% chance to Shake Sync by 5" },
+  dark: { chance: .25, effect: { weaken: { power: .90, left: 4 } }, words: "has a 25% chance to lower the target’s power" },
+  stone: { chance: .25, effect: { weaken: { guard: 1.10, left: 4 } }, words: "has a 25% chance to lower the target’s defense" },
+  wind: { critical: .10, words: "is 10% likelier to be a Critical" },
+  steel: { critical: .10, words: "is 10% likelier to be a Critical" },
+  neutral: { critical: .10, words: "is 10% likelier to be a Critical" },
 };
 const baseOf = skin => STAGE_BASE[skin] || (monari[skin] ? skin : skin.replace("-astral", ""));
 export const HOME_ELEMENT = id => String(monari[baseOf(id)]?.profile?.elements?.[0] || "Neutral").toLowerCase();

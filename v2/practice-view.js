@@ -5,6 +5,7 @@ import {levelHealth} from './progression.js';
 import {basicGuide} from './combos.js';
 import {elementBadges} from './element-assets.js';
 import {elementColor,elementMark,glyph,moveChips} from './chips.js';
+import {conditionGuide,givesText} from './gives.js';
 import {MOVE_TYPES,moveType,slotType,moveDemo,typeTag} from './move-type.js';
 import {STAT_KEYS,practiceSettings} from './practice.js';
 const labels={hp:'Base HP',attack:'Attack',defense:'Defense',specialAttack:'Special attack',specialDefense:'Special defense',speed:'Speed',level:'Level',bondLevel:'Bond level',aura:'Starting Aura %',burst:'Starting Soul Burst',sync:'Starting Sync'};
@@ -12,11 +13,12 @@ const toggles={infiniteAura:'Infinite Aura',infiniteBurst:'Always full Soul Burs
 const corner=(id,label)=>{const m=monari[id];return '<div class="versus-side" style="--element:'+m.color+'"><small>'+label+'</small><img src="'+portrait(id)+'" alt=""><strong>'+m.name+'</strong><div>'+elementBadges(m)+'</div></div>';};
 // Who is fighting whom, everything your fighter can do, and nothing else.
 export function matchupView(player,enemy){
- const m=monari[player],element=m.profile.elements[0];
+ const m=monari[player],element=m.profile.elements[0],burstGives=givesText({burst:true,element:m.burst?.element||element});
  const row=(slot,name,move,type,note)=>'<li style="--el:'+elementColor(move.element)+'"><span class="mv-band">'+elementMark(move.element)+'<small>'+slot+'</small></span><div><b>'+name+'</b><span class="chips">'+moveChips(move)+'</span><small>'+note+'</small><span class="mv-how">'+moveDemo(type)+typeTag(type)+'</span></div></li>';
  return {versus:'<div class="versus">'+corner(player,'You')+'<span class="versus-mark" aria-hidden="true">VS</span>'+corner(enemy,'Opponent')+'</div>',
   legend:'<div class="type-legend">'+['rush','stand','mid','long','ground'].map(t=>'<div>'+moveDemo(t)+'<b>'+MOVE_TYPES[t].label+'</b><small>'+MOVE_TYPES[t].hint+'</small></div>').join('')+'</div>',
-  moves:'<h3 class="part">'+m.name+'’s basic attacks and Soul Burst</h3><ul class="matchup-moves">'+row('Tap',m.basic.name,{element:m.basic.element||element,category:m.basic.category||'Physical'},slotType(m,'strike'),basicGuide(player))+row('Hold',m.moves[1],{element,category:'Physical'},slotType(m,'heavy'),'Hold Basic, then let go.')+row('★',m.moves[3],{element:m.burst?.element||element,category:m.burstCategory},slotType(m,'signature'),'Soul Burst. Ready when the Soul meter is full.')+'</ul>'};
+  conditions:'<ul class="condition-guide">'+conditionGuide().map(c=>'<li><i>'+glyph(c.sign)+'</i><b>'+c.name+'</b><small>'+c.means+' Lasts '+(c.id==='stun'?'a quarter of a second':(c.time===1?'up to 1 second':c.time+' seconds'))+'.</small></li>').join('')+'</ul><p class="hush">A percentage on a move is how likely a clean hit is to do it. Guarding stops all of them. In sunlight, Light attacks are 10% likelier to dazzle or blind, and it lasts 1 second longer.</p>',
+  moves:'<h3 class="part">'+m.name+'’s basic attacks and Soul Burst</h3><ul class="matchup-moves">'+row('Tap',m.basic.name,{element:m.basic.element||element,category:m.basic.category||'Physical'},slotType(m,'strike'),basicGuide(player))+row('Hold',m.moves[1],{element,category:'Physical'},slotType(m,'heavy'),'Hold Basic, then let go.')+row('★',m.moves[3],{element:m.burst?.element||element,category:m.burstCategory,burst:true},slotType(m,'signature'),'Soul Burst. Ready when the Soul meter is full.'+(burstGives?' <b class="gives">'+burstGives+'.</b>':''))+'</ul>'};
 }
 // What this fighter is worth at any level. Two things grow with a level in the rules
 // (progression.js): health, by 3, and how hard everything it does hits, by 2.2%.

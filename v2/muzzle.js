@@ -26,5 +26,5 @@ export function muzzleAt(skin, action, count = 1, index = 0) {
 // Where a blow lands: an uppercut at the top of the fist, a slam at the bottom.
 export function blowAt(skin, hit) {
   if (["bite", "beak", "horn"].includes(hit.effect)) { const m = mouthOf(skin, hit.pose, true); if (m) return m; }
-  return tipOf(skin, hit.pose, hit.motion === "rise" ? "up" : ["slam", "low", "plant"].includes(hit.motion) ? "down" : "forward");
+  return tipOf(skin, hit.pose, ["rise", "reach"].includes(hit.motion) ? "up" : ["slam", "low", "plant", "dip"].includes(hit.motion) ? "down" : "forward");
 }

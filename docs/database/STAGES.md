@@ -73,4 +73,4 @@ Ascending costs 12 Aura and needs 50 Sync. Each stage above the Soul Anchor adds
 |---|---|---|
 | Rain | 12s | Water attacks hit 25% harder, Thunder 15% harder, Fire attacks 30% softer. |
 | Snowstorm | 8s | Slows everyone but Ice Monari and whoever called it. Their attacks come out 14% slower and Aura returns 25% slower. Ice attacks hit 20% harder, Fire attacks 20% softer. |
-| Sunlight | 12s | Fire and Light attacks hit 15% harder, Flora 10% harder, Water 20% softer. |
+| Sunlight | 12s | Fire and Light attacks hit 15% harder, Flora 10% harder, Water 20% softer. Light attacks are 10% likelier to dazzle or blind, and it lasts 1 second longer. |

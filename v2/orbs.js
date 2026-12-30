@@ -11,12 +11,13 @@ export function orbPlace(job, i, count, t, act, time, next) {
   // Judgment: an open halo behind him. The next one to fire swings to the front and swells.
   if (job === "judge") { if (i < act.shotIndex && next !== i) return null; const b = i / count * TAU - TAU / 4 + time * .35, k = i === (next ?? act.shotIndex) ? next === undefined ? act.hover?.aim ?? 1 : 1 : 0; return [Math.cos(b) * .50 * (1 - k) + .42 * k, .46 + Math.sin(b) * .46 * (1 - k) + .10 * k, k > .5 ? 1 : -1, 1.15 + .4 * k]; }
   if (job === "smash") { const k = smooth(phase(t, contact - .22, contact)) * (1 - smooth(phase(t, contact + .16, contact + .34))), b = i / count * TAU + time * mixSpeed(t, contact); return [Math.cos(b) * (.33 + .20 * k), .36 + Math.sin(b) * (.15 - .05 * k), Math.sin(b) > 0 ? -1 : 1]; }
-  if (job === "shield") { const k = smooth(phase(t, .12, .45)), b = i / count * TAU + Math.PI / 6 + time * .4; return [home[0] + (Math.cos(b) * .34 - home[0]) * k, home[1] + (.38 + Math.sin(b) * .36 - home[1]) * k, 1]; }
+  if (job === "shield") { const k = smooth(phase(t, .12, .45)) * (1 - smooth(phase(t, .70, .98))), b = i / count * TAU + Math.PI / 6 + time * .4; return [home[0] + (Math.cos(b) * .34 - home[0]) * k, home[1] + (.38 + Math.sin(b) * .36 - home[1]) * k, 1]; }
+  if (job === "home") return home;
   const r = 1 + .25 * Math.sin(time * 4 + i); return [home[0] * r, home[1] + .06, home[2]];
 }
 const mixSpeed = (t, at) => t > at - .22 && t < at + .30 ? 13 : 4;
 const JOB = { "luminox-0": "volley", "luminox-1": "beam", "luminox-2": "smash", "sixfold-shield": "shield", "mirror-orbs": "gather", "judgment-ray": "beam" };
-export const orbJob = act => act.hover ? "judge" : JOB[act.technique?.id] || (act.move === "signature" ? "volley" : "gather");
+export const orbJob = act => act.hover ? "judge" : JOB[act.technique?.id] || JOB[act.technique?.id?.replace("luminox-", "")] || (act.move === "signature" ? "volley" : "gather");
 export function orb(c, x, y, r, hue, spin) {
   c.save(); c.translate(x, -y); c.globalCompositeOperation = "lighter"; const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 2.6); g.addColorStop(0, "rgba(220,235,255,.55)"); g.addColorStop(1, "rgba(160,190,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 2.6, 0, TAU); c.fill(); c.globalCompositeOperation = "source-over";
   c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = "#f4f8ff"; c.fill(); c.save(); c.clip(); c.rotate(spin);
@@ -25,12 +26,27 @@ export function orb(c, x, y, r, hue, spin) {
 }
 // `front` picks the half of the circle that passes in front of the body.
 export function drawOrbs(c, act, count, x, y, size, dir, time, front) {
-  const t = clamp01(act.t / act.duration), job = orbJob(act), show = easeOut(phase(t, .02, .16)) * (1 - phase(t, .90, 1)); if (show <= 0) return;
+  const t = clamp01(act.t / act.duration), job = orbJob(act), show = easeOut(phase(t, .02, .16)) * (job === "shield" ? 1 : 1 - phase(t, .90, 1)); if (show <= 0) return;
   c.save(); c.translate(x, y); c.scale(dir * size, size); c.globalAlpha *= show; const seats = [];
   for (let i = 0; i < count; i++) { const p = orbPlace(job, i, count, t, act, time); if (p) seats.push([p, i]); }
-  if (job === "shield" && front && seats.length === count) { const k = smooth(phase(t, .34, .52)); c.save(); c.globalAlpha *= .34 * k; c.beginPath(); seats.forEach(([[ox, oy]], n) => c[n ? "lineTo" : "moveTo"](ox, -oy)); c.closePath(); c.fillStyle = "#cfe2ff"; c.fill(); c.globalAlpha *= 2.4; c.lineWidth = .012; c.strokeStyle = "#ffffff"; c.stroke(); c.restore(); }
+  if (job === "shield" && front && seats.length === count) { const k = smooth(phase(t, .34, .52)) * (1 - smooth(phase(t, .70, .84))); c.save(); c.globalAlpha *= .34 * k; c.beginPath(); seats.forEach(([[ox, oy]], n) => c[n ? "lineTo" : "moveTo"](ox, -oy)); c.closePath(); c.fillStyle = "#cfe2ff"; c.fill(); c.globalAlpha *= 2.4; c.lineWidth = .012; c.strokeStyle = "#ffffff"; c.stroke(); c.restore(); }
   for (const [[ox, oy, side, big = 1], i] of seats) if ((side > 0) === front) orb(c, ox, oy, .052 * show * big, HUE[i % HUE.length], time * 2 + i);
   c.restore();
+}
+// Sixfold Shield after the cast: the stones keep circling until the shield runs out, and
+// jump outward a little when something hits it. The last second they grow thin and go.
+export function drawOrbGuard(c, shield, x, y, size, dir, time, front, struck) {
+  const show = easeOut(clamp01(shield.left / .7)), wide = struck ? 1.18 : 1;
+  c.save(); c.translate(x, y); c.scale(dir * size, size); c.globalAlpha *= show;
+  for (let i = 0; i < 6; i++) { const [ox, oy, side] = orbPlace("home", i, 6, .5, {}, time); if ((side > 0) === front) orb(c, ox * wide, .42 + (oy - .42) * wide, .052 * (.6 + .4 * show) * (struck ? 1.3 : 1), HUE[i], time * 2 + i); }
+  c.restore();
+}
+// Where the front of a beam is on the screen. The beam's line runs from the orb (`at`) to the
+// aimed spot, always forward, so it can never point back at whoever fired it.
+export function rayTip(shot, at, side, cel, { screenX, screenY }) {
+  const speed = Math.hypot(shot.vx, shot.vy) || 1, gone = shot.distance / speed, whole = Math.max(.05, shot.reach / Math.abs(shot.vx)), left = whole - gone;
+  const x = side * Math.max(side * screenX(shot.x + shot.vx * left), side * at.x + cel * .2), y = screenY(shot.y + shot.vy * left), u = Math.max(.12, gone / whole);
+  return { x: at.x + (x - at.x) * u, y: at.y + (y - at.y) * u };
 }
 // One of the six on its way to the target, with a short tail of light.
 export function drawOrbShot(c, x, y, r, dir, n, time) {

@@ -155,7 +155,7 @@ const ROWS = {
     ["sunbathe", "Sunbathe", "Light", "a6 | | | b5.rise | b1",
       tune(15, 0, 17, 14, focus({ heal: .06, weather: "sun", summary: "Stretches, yawns and the clouds open. Recovers 6% HP and brings 12 seconds of sunlight." }))],
     ["flash-fang", "Flash Fang", "Light", "b5 | a3 gallop | a5 | a5.lunge.bite b4.lunge.bite | b1",
-      tune(28, 32, 26, 6.5, run([.42, .66], { duration: 1.25, motion: "bite", icon: "paw", effect: { syncDrain: 8 }, summary: "Two blinding bites. Shakes the target’s Sync by 8." }))],
+      tune(28, 32, 26, 6.5, run([.42, .66], { duration: 1.25, motion: "bite", icon: "paw", effect: { syncDrain: 8 }, flash: [.10, .25], summary: "Two bites as bright as the sun. Shakes the target’s Sync by 8." }))],
     ["high-noon", "High Noon", "Light", "a6 a6 | | | b3.recoil b7.recoil | b1",
       tune(45, 42, 33, 10, shot([.44, .66], { duration: 1.6, weather: "sun", summary: "Two pieces of the midday sun, one off the tail and one off the crown. Leaves the sky bright." }))],
   ],
