@@ -4,7 +4,7 @@
 //   moves    [name, element, power, Aura, cooldown, shape, words, extras]
 //   lessons  [id, level, name, element, power, Aura, cooldown, shape, words, extras]
 //   stages   [id, name, words, feet, extras]
-import { boost, line, on_, while_ } from "./line-kit.js";
+import { SKYBORNE, boost, line, on_, while_ } from "./line-kit.js";
 export const PILLAR_LINES = {
   // ── Marina, Water
   tidelet: line("beast", {
@@ -67,39 +67,43 @@ export const PILLAR_LINES = {
   }),
   serpentide: line("beast", {
     name: "Serpentide", elements: ["Water"], role: "Prism serpent", taxonomy: "Drake", color: "#4f7dff", fx: "current", archetype: "Balanced", tempo: 2.6, body: { hand: "bite", second: "lunge.bite", gait: "glide", dive: "bite", ground: "body" },
-    base: [108, 60, 54, 60, 48, 36], caps: ["Mouth", "Tails", "Fluid", "Armor", "Horn"], rarity: "Ancient", reserve: 110,
-    notes: "An old sea serpent with scales that catch every color. It let Marina ride it exactly once.",
+    base: [118, 64, 60, 74, 54, 40], caps: ["Mouth", "Tails", "Fluid", "Armor", "Horn", "Wings", "Caster"], rarity: "Ancient", reserve: 110,
+    notes: "The most beautiful thing in the sea, and the last thing a lot of ships ever saw. Rain, waves and thunder come when it calls. It let Marina ride it exactly once.",
     ability: ["Prism Scales", { guardDamage: .86 }, "Guarded hits hurt 14% less."],
     abilities: [["coil-tension", "Coil Tension", "A guard makes its next attack 25% stronger.", on_(boost("guard", { power: 1.25, left: 5, hits: 1 }, { every: 3 }))],
       ["cold-blooded", "Cold Blooded", "Attacks hit 15% harder while the target is Slowed.", while_({ when: { foeCondition: "slow" }, power: 1.15 })]],
     basic: { name: "Serpent Snap", summary: "A fast bite from a very long neck, and a tail right behind it." }, charged: "Coil Strike", burst: "Leviathan’s Road",
-    moves: [["Twin Fangs", "Water", 21, 19, 3.8, "combo", "Bites, then its tail comes round before you can step away."],
-      ["Whirl Coil", "Water", 25, 23, 6, "spin", "Rolls into a ring and spins. Anyone too close gets swept away.", { push: .07 }],
-      ["Tide Breath", "Water", 27, 27, 6.5, "breath", "A long, heavy stream of seawater.", { category: "Special" }],
-      ["Riptide Tail", "Water", 24, 22, 6, "tail", "Its tail comes around like a breaking wave. Slows the target.", { effect: { condition: "slow", duration: 3 } }]],
+    moves: [["Riptide Tail", "Water", 24, 21, 5, "tail", "Its tail comes round like a breaking wave. Slows anyone close.", { effect: { condition: "slow", duration: 3 } }],
+      ["Coil Crush", "Water", 31, 26, 7.5, "grab", "Catches the target with its tail, squeezes it twice and throws it back across the arena. Slows.", { effect: { condition: "slow", duration: 4 } }],
+      ["Tide Breath", "Water", 28, 27, 6.5, "breath", "A long, heavy stream of seawater.", { category: "Special" }],
+      ["Stormcall", "Water", 28, 27, 8.5, "sky", "Roars at the sky, and the sky empties itself on the target. Then it rains for 12 seconds.", { category: "Special", weather: "rain", grand: "downpour", duration: 1.55 }]],
     lessons: [["shed-skin", 15, "Shed Skin", "Water", 0, 16, 13, "ward", "Slides out of its old scales. It shakes off conditions and takes 18% less damage for 7 seconds.", { cleanse: true, boost: { guard: .82, left: 7 } }],
+      ["opal-gale", 20, "Opal Gale", "Wind", 26, 24, 6, "gale", "Beats its two neck wings once. The wind that comes off them pushes the target back.", { category: "Special" }],
       ["whirlpool-grave", 28, "Sunken Spiral", "Water", 32, 27, 7.5, "sky", "A whirlpool opens under the target and pulls them closer.", { push: -.07 }],
-      ["prism-torrent", 45, "Prism Torrent", "Water", 45, 36, 10.5, "breath", "Every color in its scales goes into one breath.", { category: "Special", duration: 1.7 }]],
+      ["thunderhead", 34, "Thunderhead", "Thunder", 36, 29, 8.5, "sky", "Pulls a black cloud down over the target and lets the lightning out. 15% stronger in the rain.", { category: "Special", grand: "storm", duration: 1.55 }],
+      ["royal-typhoon", 40, "Royal Typhoon", "Water", 40, 32, 9.5, "sky", "A tornado made of sea, with a thunderstorm inside. Slows.", { category: "Special", grand: "typhoon", grandScale: .78, duration: 1.65, effect: { condition: "slow", duration: 4 } }],
+      ["prism-torrent", 45, "Prism Torrent", "Water", 45, 36, 10.5, "breath", "Every color in its scales goes into one breath.", { category: "Special", duration: 1.7 }],
+      ["drowned-kingdom", 55, "Drowned Kingdom", "Water", 48, 38, 11.5, "sky", "One wave, taller than the arena. There’s nowhere dry to stand.", { category: "Special", grand: "tsunami", grandScale: .82, duration: 1.8, push: .08 }]],
     coverage: [["Ice", "breath"], ["Light", "bolt"], ["Dark", "bite"]], finish: ["wave", "water", ["drop", "crystal"], ["LEVIATHAN’S", "ROAD"]],
-    look: { style: "water", muzzle: .34, home: "water" }, feet: 4, stages: [],
+    look: { style: "water", muzzle: .34, home: "water" }, feet: 5.2, stages: [],
   }),
   // ── Taren, Terrain
   mosslet: line("fists", {
     name: "Mosslet", elements: ["Stone", "Flora"], role: "Seedling golem", taxonomy: "Golem", color: "#c07a3c", fx: "stone", archetype: "Physical", tempo: 3.2, body: { ground: "fist", dive: "body", last: "a5.lunge.punch" },
-    base: [110, 66, 64, 34, 48, 24], caps: ["Hands", "Feet", "Armor", "Sturdy", "Leaves"], rarity: "Super Rare", reserve: 85,
+    base: [118, 74, 68, 34, 50, 28], caps: ["Hands", "Feet", "Armor", "Sturdy", "Leaves"], rarity: "Super Rare", reserve: 85,
     notes: "A boulder with a seed inside it. Taren waters it every morning, and it waters him back.",
     ability: ["Packed Earth", { guardDamage: .84 }, "Guarded hits hurt 16% less."],
     abilities: [["deep-roots", "Deep Roots", "Above 70% health it takes 12% less damage.", while_({ when: { hpAbove: .7 }, guard: .88 })],
       ["core-glow", "Core Glow", "Below half health its core burns brighter. Stone attacks hit 20% harder.", while_({ when: { hpBelow: .5 }, for: { element: "Stone" }, power: 1.2 })]],
     basic: { name: "Pebble Punch", summary: "One heavy punch, then another one." }, charged: "Boulder Swing", burst: "Heart of the Mountain",
     burstSpec: { kind: "area", contacts: [.60], motion: "stomp", element: "Stone", duration: 2.2, profile: { range: "Area", travel: 0 } }, burstTrack: "a6 a6 b6.rise | | | b3.plant.fist | b8 b1",
-    moves: [["Rock Knuckles", "Stone", 21, 19, 3.8, "combo", "Left, right. Both of them are boulders."],
-      ["Ground Pound", "Stone", 25, 24, 6, "stomp", "Slams both fists down, and stone jumps up under the target."],
+    moves: [["Stone Stampede", "Stone", 24, 20, 4.5, "spikes", "Punches the ground. A row of rock spikes breaks out and runs all the way to the target."],
+      ["Mountain Smash", "Stone", 28, 26, 6.5, "smash", "Puts both fists together, jumps as high as it can, and brings them down on the arena."],
       ["Clay Wall", "Stone", 0, 14, 11, "ward", "Packs itself tight. It takes 24% less damage for 7 seconds.", { boost: { guard: .76, left: 7 } }],
       ["Bark Hammer", "Flora", 27, 26, 7, "spin", "Grows bark over its fists and swings all the way around.", { push: .08 }]],
     lessons: [["morning-dew", 15, "Morning Dew", "Flora", 0, 19, 14, "sing", "Drinks through its leaf. Heals 13% HP, or 20% in sunlight.", { heal: .13, sunHeal: .20 }],
       ["landslide-fist", 28, "Landslide Fist", "Stone", 34, 28, 7.5, "rush", "Once it starts running, it can’t really stop.", { profile: { armor: 2 } }],
-      ["old-growth", 45, "Old Growth", "Flora", 44, 35, 10.5, "stomp", "A hundred years of roots come up at once. The target takes 15% more damage for 6 seconds.", { duration: 1.7, effect: { weaken: { guard: 1.15, left: 6 } } }]],
+      ["old-growth", 45, "Old Growth", "Flora", 44, 35, 10.5, "smash", "A hundred years of roots come up at once. The target takes 15% more damage for 6 seconds.", { duration: 1.7, grand: "vines", grandScale: .8, effect: { weaken: { guard: 1.15, left: 6 } } }]],
     coverage: [["Steel", "palm"], ["Fire", "palm"], ["Steel", "ram"]], finish: ["rise", "stone", ["rock", "leaf"], ["HEART OF", "THE MOUNTAIN"]],
     look: { style: "stone", muzzle: .28, home: "stone" }, feet: 2.4,
     stages: [["golemoss", "Golemoss", "The seed grew into a mane, and the boulder learned kung fu.", 4.2, { stats: { speed: 1.5, defense: .92 } }],
@@ -149,7 +153,7 @@ export const PILLAR_LINES = {
     notes: "An owlet with the wind’s own mark on its head. Vaela raised it from an egg, and it still sleeps in her hood.",
     ability: ["Silent Feathers", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
     abilities: [["tailwind", "Tailwind", "After a dodge it moves 25% faster for 5 seconds.", on_(boost("dodge", { speed: 1.25, left: 5 }))],
-      ["patient-hunter", "Patient Hunter", "A counter gives back 12 Aura and makes the next hit 20% stronger.", on_({ event: "counter", do: { aura: 12, boost: { power: 1.2, left: 5, hits: 1 } } })]],
+      ["skyborne", ...SKYBORNE]],
     basic: { name: "Wing Cuff", summary: "A slap with one wing and a scratch." }, charged: "Talon Drop", burst: "Eye of the Gale",
     moves: [["Feather Cuffs", "Wind", 19, 17, 3.2, "combo", "A wing and a talon, too fast to count."],
       ["Slicing Gust", "Wind", 22, 21, 4.5, "bolt", "Flaps once and sends a sharp crescent of air.", { category: "Special" }],

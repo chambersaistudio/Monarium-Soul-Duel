@@ -14,12 +14,12 @@ import { hit, hits } from "./combos.js";
 
 export const BURSTS = {
   mirox: "a2:punch a3:punch a5:kick / slash:s4,s5 / slash>s6>s7_blade",
-  pyrotorch: "a2:palm a5:tail b2^palm / breath:b5 / -",
-  inferlore: "a2:palm b4~kick a5:tail b2^palm / bolt:b5,a2 / pillar>b3_palm",
+  pyrotorch: "a2:palm c3:palm c2:kick c1:kick / breath:b5 / -",
+  inferlore: "c1:punch c2:punch c4:kick c3^fist / bolt:b5,a2 / pillar>b3_palm",
   frostrend: "a2:punch b2:kick a5:tail b6^punch / - / geyser>b7>b3_fist",
   glaciarion: "a2:punch b4~punch b2:fist / wave:b5 / ice>b7>b3_fist",
   thornadon: "b2:horn a2:claw a5:tail / - / bloom>b6.rise",
-  sylvatitan: "a2:punch b4~fist b2:horn / breath:b5 / bloom>b7>b3_fist",
+  sylvatitan: "a2:punch b4~fist b2:horn / breath:b5 / vines>b7>b3_fist",
   umbrevane: "a2:claw b2^punch a5:tail b4~claw / - / claws>b6.rise",
   umbralord: "a2:claw b4~claw a5:tail b2^punch / wave:b5 / claws>b7>b3_fist",
   voltkit: "a2:claw a3:claw a7:tail / - / bolt>a5_claw",
@@ -27,7 +27,7 @@ export const BURSTS = {
   tempestik: "b4:claw a2:claw a5:tail a4~body / breath:a7 / tornado>a6.rise",
   voltrike: "a2:beak a6:wing b2!claw / feather:b4,b6 / -",
   railshrike: "b7:tail a6:wing b5~wing b2!claw / feather:b4,a6 / blades>a4.rise",
-  stormpetal: "a2:bite b3:tail b2:claw / - / bloom>b6.rise",
+  stormpetal: "a2:bite b3:tail b2:claw / - / petals>b6.rise",
   bloomhart: "a2:kick b6:horn / wave:b4 / bloom>a6.rise",
   duskhare: "a2:claw b2:claw a5~kick a3^claw / - / claws>b7_claw",
   noxvane: "a2:claw a5:blade b2^claw b4~blade / wave:b5 / claws>b7_claw",
@@ -43,7 +43,7 @@ export const BURSTS = {
   crestwave: "a6:wing b7:tail b2:claw / wave:b4,b6 / -",
   aqualume: "a6:wing b7:tail b5~wing / wave:b4,b6 / geyser>a4.rise",
   gemorax: "a2:claw a5:tail b2^punch / feather:b6,b5 / crystal>b3_fist",
-  fernix: "b5:tail a2:punch a5:kick b7!kick / - / tornado>b6.rise",
+  fernix: "b5:tail a2:punch a5:kick b7!kick / - / leafstorm>b6.rise",
   "prismaris-prime": "- / feather:a6,b6,a2,a6 / crystal>b4.rise",
   vexmaki: "a2:claw a5~kick b2^claw / - / claws>b7_claw",
   malakuro: "a2:blade b2^blade a5.blade b3:blade / wave:b3 / claws>b7_blade",
@@ -52,7 +52,7 @@ export const BURSTS = {
   voltigra: "a2:punch b7:kick b3:punch b2^punch a5:kick b5!kick / - / bolt>b6.rise",
   "vivix-dark": "a2:punch b7:kick a5:tail b2^punch / bolt:b3 / claws>b6.rise",
   "vivix-light": "a2:punch b7:kick b2^punch / bolt:b3 / beam>b6.rise",
-  "vivix-flora": "a2:punch a5:tail b7:kick b2^punch / - / bloom>b6.rise",
+  "vivix-flora": "a2:punch a5:tail b7:kick b2^punch / - / petals>b6.rise",
   vivix: "c2:punch c3:punch c2:punch c3:punch c4:punch c8:kick / wave:c3 / shock>a4>b3_fist",
   glacia: "- / - / ice>b6.rise",
   mu: "- / bolt:a2,b2 / hole>b6.rise",
@@ -93,10 +93,10 @@ export const BURSTS = {
   aquari: "- / wave:b5,a2 / geyser>b6.rise",
   aquarion: "a2:palm b2^kick a5~wing / wave:b5,b5 / geyser>b6.rise",
   celphin: "a2:wing b2:body / wave:b5 / geyser>b6.rise",
-  serpentide: "a2:bite a5:tail b3_bite / breath:b5 / geyser>b6.rise",
+  serpentide: "a2:bite b2:horn a5:tail / breath:b5 / tsunami>b6.rise",
   mosslet: "a2:punch a5:punch / - / peak>b6>b3_fist",
-  golemoss: "a2:punch a5:punch b2^kick b4~punch / - / peak>b7>b3_fist",
-  gaialith: "a2:punch a5:punch b4~fist b2^punch / wave:b5 / peak>b7>b3_fist",
+  golemoss: "a2:punch a5:punch b2^kick b4~punch / - / crater>b7>b3_fist",
+  gaialith: "a2:punch a5:punch b4~fist b2^punch / - / crater>b7>b3_fist",
   noctyst: "- / feather:b5,a2 / hole>b6.rise",
   puffri: "a2:wing b2^claw / wave:b4 / -",
   airi: "a2:claw a5:claw b2:kick / wave:b5 / tornado>b6.rise",
@@ -104,7 +104,7 @@ export const BURSTS = {
   sylphox: "a2:claw b4~tail b2:bite / breath:b5 / tornado>b6.rise",
   zephyroo: "a2:claw a5:tail / breath:b5 / -",
   zephyrael: "a2:wing b2:bite a5:tail / breath:b5 / tornado>b6.rise",
-  halotus: "- / bolt:a2,b5 / tornado>b6.rise",
+  halotus: "- / bolt:a2,b5 / petals>b6.rise",
   voltrix: "a2:claw b2:kick b4~kick / - / pillar>a4>b7_kick",
   voltrikane: "a2:claw b2:kick a5:tail b4~kick / bolt:b5 / pillar>b7_kick",
   flarevoltus: "a2:claw b2:kick a5:tail b4~tail / bolt:b5,a2 / pillar>b7_claw",
@@ -115,7 +115,7 @@ export const BURSTS = {
 // Seconds: the first hit, between hits, before the shots, between shots, before the end, after it.
 const T = { hit: .17, turn: .44, shot: .30, brew: .60, rest: .60 };
 const SHARE = { open: .45, shots: .28, end: .34 };
-const LOOKS = "peak pillar geyser bolt tornado ice crystal beam claws hole bloom blades shock slash".split(" ");
+const LOOKS = "peak pillar geyser bolt tornado ice crystal beam claws hole bloom blades shock slash petals leafstorm vines crater tsunami typhoon storm".split(" ");
 const made = new Map();
 // Everything duel.js and choreo.js need to play it, or null for one without a row.
 export function burstFor(skin) {

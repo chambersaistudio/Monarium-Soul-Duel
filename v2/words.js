@@ -405,7 +405,7 @@ export const MOVE_WORDS = {
 };
 // The free attack on the Basic button.
 export const BASIC_WORDS = {
-  'Flare Palm': 'Two quick palm strikes.', 'Monkey Fists': 'A swipe, a straight punch or a dropkick.', 'Snap and Swipe': 'A bite, a tail swipe or a headbutt.', 'Shade Claw': 'A quick claw swipe.',
+  'Flare Palm': 'Quick, precise strikes: palms first, then kicks, then fists as it grows.', 'Monkey Fists': 'A swipe, a straight punch or a dropkick.', 'Snap and Swipe': 'A bite, a tail swipe or a headbutt.', 'Shade Claw': 'A quick claw swipe.',
   'Aura Three-Piece': 'A jab, a cross and a roundhouse kick.', 'Lynx Claws': 'Quick claws and a pounce.', 'Horn Jab': 'A short, strong jab with its horn.', 'Breeze Swipe': 'A light swipe that carries a little wind.',
   'Binary Pulse': 'Fires two small blasts of starlight.', 'Beak Jab': 'A quick jab with its beak, then its talons, a wing or its tail.', 'Leaf Nip': 'A quick nip that gives a tiny shock.', 'Petal Tap': 'A light tap with a puff of petals.',
   'Raking Pair': 'Two fast claw swipes.', 'Tusk Bump': 'A low bump with its tusks.', 'Cub Swipe': 'Quick paws and a sharp little bite.', 'Drake Claws': 'Two claw swipes, a bite or a tail swing.',

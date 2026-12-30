@@ -45,6 +45,7 @@ function mix(id) {
   if (plan) s.burst = plan.track.replace("RUN", sprint).replace(/^b1/, from.ready);
   // Scorchodon keeps his head up. He never looks at the floor before he attacks.
   if (id === "scorchodon") { const up = t => t && t.replace(/\ba1\b/g, "b1").replace(/\ba6\b/g, "b6"); for (const key of Object.keys(s.moves)) s.moves[key] = up(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = up(s[key]); }
+  if (RESTAGE[id]) { const re = t => t && RESTAGE[id].reduce((text, [from, to]) => text.replace(from, to), t); for (const key of Object.keys(s.moves)) s.moves[key] = re(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = re(s[key]); s.basic = s.basic.map(re); }
   // Down on the target: straight up into the air and down again, with nothing before it.
   for (const key of Object.keys(s.moves)) s.moves[key] = straightUp(s.moves[key]);
   for (const key of ["field", "charged", "strike", "ram"]) if (s[key]) s[key] = straightUp(s[key]);
@@ -60,7 +61,15 @@ export function straightUp(text) {
   if (!run) return [hop + ".soar", "", "", down, parts[4]].join(" | ");
   return [hop + ".lift", run.split(" ")[0] + " soar", hop + ".hang", down, parts[4]].join(" | ");
 }
-export const sheetsFor = id => drawnFrom(id)?.sheets || "ab";
+// Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
+// fire skates (sheet r is a run cycle), and the sea serpent's tail.
+const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc" };
+// And where those poses go in the shared tracks.
+const RESTAGE = {
+  pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"]],
+  voltrikane: [[/\ba3 \w+/g, "r run"]], serpentide: [[/\ba3 \w+/g, "c1 slither"]],
+};
+export const sheetsFor = id => EXTRA[id] || drawnFrom(id)?.sheets || "ab";
 // Whose tracks a fighter plays right now: always the body it is in.
 export const bodyId = actor => { const skin = stageSkin(actor.id, actor.stage || 1); return drawnFrom(skin) ? skin : actor.id; };
 // The creator's own edits (Move animator) belong to the young form's drawings, and to the grown bodies that copy it.
@@ -165,6 +174,8 @@ const GAITS = {
   soar: s => ({ dy: .20 + .12 * easeOut(clamp(s / .30)), rot: .02 + .05 * clamp(s / .4), ghosts: 1 }),
   glide: s => ({ dy: .09 + .02 * Math.sin(s * 9), rot: .04, ghosts: 1 }),
   swim: s => ({ dy: .06 + .035 * Math.sin(s * 13), rot: .13 * Math.sin(s * 13 + 1), sx: 1 + .04 * Math.sin(s * 26), ghosts: .8 }),
+  // Two drawings of one S-curve, one after the other: the wave runs through the body.
+  slither: s => ({ dy: .012 * Math.abs(Math.sin(s * 11)), rot: .02 * Math.sin(s * 22), sx: 1 + .03 * Math.sin(s * 22), ghosts: .5 }),
   corkscrew: s => ({ dy: .08, rot: s * 15, ghosts: 1 }),
   roll: s => ({ dy: .03 * Math.abs(Math.sin(s * 14)), rot: s * 19, ghosts: 1 }),
   wheel: s => ({ dy: .05 * Math.abs(Math.sin(s * 9)), rot: s * 12, ghosts: .7 }),
@@ -173,7 +184,7 @@ const GAITS = {
   burrow: s => ({ dy: -.17 + .02 * Math.sin(s * 30), sx: 1.04, sy: .94, ghosts: 0 }),
 };
 // One closing-in frame: a drawn run cycle, or a single pose carried by a gait.
-const stride = (run, s) => run.pose === "r" ? { ...REST, clip: "pose-r", frame: Math.floor(s * 17) % 8, ghosts: .35 } : compose(run.pose, GAITS[run.gait](s));
+const stride = (run, s) => run.gait === "slither" ? compose(run.pose[0] + (Number(run.pose[1]) + Math.floor(s * 7) % 2), GAITS.slither(s)) : run.pose === "r" ? { ...REST, clip: "pose-r", frame: Math.floor(s * 17) % 8, ghosts: .35 } : compose(run.pose, GAITS[run.gait](s));
 const compose = (pose, motion) => ({ ...poseCel(pose), ...REST, ...motion });
 const pick = (list, k) => list[Math.min(list.length - 1, Math.floor(clamp(k) * list.length))];
 function spread(list, t, from, to, duration, fallback) {
@@ -185,7 +196,7 @@ function spread(list, t, from, to, duration, fallback) {
 // When each hit pose snaps in, just ahead of its own contact or release.
 // A clean throw adds two poses of its own: held overhead, then let go.
 const marksOf = action => action.finale?.length ? [...(action.kind === "projectile" ? action.shots : action.contacts), ...action.finale.map(f => f.at)] : action.kind === "projectile" ? action.shots
-  : action.throwAt && action.clean ? [action.contacts[0], action.contacts[0] + .10, action.throwAt] : action.throwAt ? [action.contacts[0]] : action.contacts;
+  : action.throwAt && action.clean ? [action.contacts[0], action.technique?.liftAt ?? action.contacts[0] + .10, action.throwAt] : action.throwAt ? [action.contacts[0]] : action.contacts;
 export function hitTimes(action) {
   const marks = marksOf(action);
   return marks.map((at, i) => at - Math.min(.045, (at - (i ? marks[i - 1] : 0)) * .45));
@@ -208,7 +219,7 @@ export function actionPose(id, action, count = 1) {
   const track = parseTrack(text), marks = marksOf(action);
   const melee = action.kind === "melee";
   if (melee && action.phase === "startup") return spread(track.wind, t, 0, STARTUP, d, "coil");
-  if (melee && action.phase === "approach" && track.run) return stride(track.run, (action.approachTime || 0) + .02);
+  if (melee && action.phase === "approach" && track.run) return stride(action.air && track.run.pose !== "r" && track.run.gait !== "slither" ? { pose: track.run.pose, gait: "glide" } : track.run, (action.approachTime || 0) + .02);
   const snaps = hitTimes(action);
   if (t < snaps[0]) {
     if (track.hits[0].lead && t > snaps[0] - .07) return compose(track.hits[0].lead.pose, MOTIONS[track.hits[0].lead.motion || "coil"](1, .2));
@@ -272,7 +283,7 @@ export function posesUsed(id) {
   if (!s) return [];
   const texts = [...s.basic, s.charged, s.burst, ...Object.values(s.moves), ...["shoot", "wave", "breath", "field", "strike", "ram"].map(k => s[k]).filter(Boolean)];
   const used = new Set([...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
-  for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) { used.add(item.pose); if (item.lead) used.add(item.lead.pose); } if (t.run?.pose === "r") for (let n = 1; n < 9; n++) used.add("r" + n); else if (t.run) used.add(t.run.pose); }
+  for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) { used.add(item.pose); if (item.lead) used.add(item.lead.pose); } if (t.run?.pose === "r") for (let n = 1; n < 9; n++) used.add("r" + n); else if (t.run) { used.add(t.run.pose); if (t.run.gait === "slither") used.add(t.run.pose[0] + (Number(t.run.pose[1]) + 1)); } }
   return [...used];
 }
 export { MOTIONS, GAITS };

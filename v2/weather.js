@@ -1,6 +1,6 @@
 // The sky over a duel. A few moves change it; some abilities live off it.
 export const WEATHER = Object.freeze({
-  rain: { name: "Rain", time: 12, boost: { water: 1.25, fire: .7 }, text: "Water attacks hit 25% harder, Fire attacks 30% softer." },
+  rain: { name: "Rain", time: 12, boost: { water: 1.25, thunder: 1.15, fire: .7 }, text: "Water attacks hit 25% harder, Thunder 15% harder, Fire attacks 30% softer." },
   // Whoever calls the snow, and anyone made of ice, is at home in it. Everybody
   // else is Slowed for as long as it falls, swings slower and recovers Aura slower.
   snow: { name: "Snowstorm", time: 8, boost: { ice: 1.2, fire: .8 }, chill: { pace: .86, regen: .75 }, text: "Slows everyone but Ice Monari and whoever called it. Their attacks come out 14% slower and Aura returns 25% slower. Ice attacks hit 20% harder, Fire attacks 20% softer." },

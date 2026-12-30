@@ -26,7 +26,7 @@ test('Second Dawn trades places with a fainted partner, once a duel',()=>{
 test('Rally Song reaches the bench',()=>{const d=make('stellison','miko',['voltkit'],[TEAM_MOVES.rally]);d.move('tech0');run(d,1.4);for(const a of [d.p,...d.bench])assert.ok(a.boosts.some((b:any)=>b.power===1.12),a.id);});
 test('in the air nothing close-up lands, shots do, and it swoops down to hit',()=>{
  const d=make('puffri','flarepaw',[],[{...TEAM_MOVES.fly,animationClip:'tech-0'}]);d.move('tech0');run(d,1.6);assert.ok(flying(d.p)&&combatPose(d.p).y>.2);d.startAction(d.e,'strike');run(d,1.4);assert.equal(d.p.hp,1000);
- const hp=d.e.hp;assert.ok(d.move('strike'));let low=1;for(let i=0;i<150;i++){d.update(1/120);if(d.p.act)low=Math.min(low,combatPose(d.p).y);}assert.ok(low<.03);assert.ok(d.e.hp<hp);assert.ok(combatPose(d.p).y>.15,'and back up');
+ const hp=d.e.hp;assert.ok(d.move('strike'));let low=1;for(let i=0;i<150;i++){d.update(1/120);if(d.p.act)low=Math.min(low,combatPose(d.p).y);}assert.ok(low<.09&&low>.05,'just over the ground, never on it');assert.ok(d.e.hp<hp);assert.ok(combatPose(d.p).y>.15,'and back up');
  d.e.aura=99;d.startAction(d.e,'tech1');run(d,2);assert.ok(d.p.hp<1000);run(d,6);assert.equal(d.p.aloft,null);assert.equal(combatPose(d.p).y,0);clean(d);
 });
 test('every flier has wings, healers bring support, and no move of theirs repeats',()=>{

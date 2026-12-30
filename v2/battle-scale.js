@@ -2,7 +2,7 @@
 // A 350px silhouette is the 3-foot visual reference. Source
 // extents are sampled once from the idle take, never recomputed per pose.
 export const BATTLE_SIZE_GUIDE=Object.freeze({
- flarepaw:{feet:3.1,sourceHeight:427,basis:'Upright flame-eared palm fighter'},
+ flarepaw:{feet:3.1,sourceHeight:419,basis:'Upright flame-eared palm fighter'},
  droplet:{feet:2.8,sourceHeight:350,basis:'Same height as Sproutodon (creator, Dec 29)'},
  sproutodon:{feet:2.8,sourceHeight:417,basis:'Upright sprout dinosaur'},
  umbrelette:{feet:3.4,sourceHeight:300,basis:'Upright clawed skirmisher'},
@@ -97,8 +97,8 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'hell-sovereign':{feet:5.6,sourceHeight:398,basis:"Hell Sovereign, grown nightmare hellcat"},
  'frostrend':{feet:3.4,sourceHeight:430,basis:"Lean ice monkey"},
  'glaciarion':{feet:5.1,sourceHeight:419,basis:"Huge calm ice ape"},
- 'pyrotorch':{feet:3.7,sourceHeight:407,basis:"Slim palm fighter with a burning mane"},
- 'inferlore':{feet:4.9,sourceHeight:415,basis:"Tall fire grandmaster"},
+ 'pyrotorch':{feet:3.7,sourceHeight:394,basis:"Slim palm fighter with a burning mane"},
+ 'inferlore':{feet:4.9,sourceHeight:418,basis:"Tall fire grandmaster"},
  'thornadon':{feet:3.7,sourceHeight:423,basis:"Leafy two-legged dinosaur"},
  'sylvatitan':{feet:5.4,sourceHeight:401,basis:"Colossal forest titan"},
  'umbrevane':{feet:3.9,sourceHeight:415,basis:"Teenage shadow imp"},
@@ -107,14 +107,14 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  // Version 3.8: the Pillars' other partners, Damon's jackrabbit and grown Flareodon
  'scorchodon':{feet:4.1,sourceHeight:354,basis:"Grown wildfire hound"},
  'voltrix':{feet:2.7,sourceHeight:419,basis:"Flame-foot jackrabbit"},
- 'voltrikane':{feet:3.9,sourceHeight:408,basis:"Fireball skater"},
+ 'voltrikane':{feet:3.9,sourceHeight:411,basis:"Fireball skater"},
  'flarevoltus':{feet:4.9,sourceHeight:423,basis:"Hovering dark-flame archer"},
  'tidelet':{feet:2.2,sourceHeight:393,basis:"Tide pup"},
  'tidelash':{feet:4.2,sourceHeight:427,basis:"Grown otter boxer"},
  'aquari':{feet:2.4,sourceHeight:407,basis:"Tide spirit"},
  'aquarion':{feet:4.6,sourceHeight:423,basis:"Queen of the reef"},
  'celphin':{feet:3.2,sourceHeight:436,basis:"Sky dolphin"},
- 'serpentide':{feet:4,sourceHeight:393,basis:"Prism serpent"},
+ 'serpentide':{feet:5.2,sourceHeight:350,basis:"Prism serpent"},
  'mosslet':{feet:2.4,sourceHeight:420,basis:"Seedling golem"},
  'golemoss':{feet:4.2,sourceHeight:408,basis:"Lean golem fighter"},
  'gaialith':{feet:5.4,sourceHeight:403,basis:"Giant golem"},
@@ -125,7 +125,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'skyri':{feet:4.7,sourceHeight:395,basis:"Grown owl fighter"},
  'sylphox':{feet:2.8,sourceHeight:353,basis:"Breeze fox"},
  'zephyroo':{feet:2.6,sourceHeight:335,basis:"Cliff drake"},
- 'zephyrael':{feet:4.8,sourceHeight:345,basis:"Grown cliff drake"},
+ 'zephyrael':{feet:4.8,sourceHeight:376,basis:"Grown cliff drake"},
  'halotus':{feet:2.6,sourceHeight:426,basis:"Lotus healer"},
  // end 3.8
  'ragrin':{feet:2.2,sourceHeight:435,basis:"Cursed doll"},

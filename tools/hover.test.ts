@@ -11,7 +11,7 @@ const make=(p:string,e:string,more:any={})=>{const d:any=new Duel(p,e,'bonder',e
 const run=(d:any,s:number)=>{for(let i=0;i<Math.round(s*120);i++)d.update(1/120);};
 test('Luminox floats out of reach until the player fires, one beam for each tap',()=>{
  const d=make('luminox','miko');assert.ok(d.move('signature'));run(d,1.5);assert.ok(combatPose(d.p).y>.28);assert.equal(beamsLeft(d.p.act),6);assert.equal(d.projectiles.length,0,'nothing fires by itself');
- d.startAction(d.e,'strike');run(d,1.6);assert.equal(d.p.hp,9999,'a close-up attack passes underneath');
+ d.startAction(d.e,'strike');run(d,1.6);assert.ok(d.p.hp<9999&&d.p.hp>9999-25,'a run-up attack jumps at him, for 25% less');assert.ok(d.p.act?.hover,'and he stays up');d.e.act=null;d.e.x=d.e.homeX;run(d,.5);
  const hp=d.e.hp;assert.ok(d.move('fire'));assert.equal(d.move('fire'),false,'one at a time');run(d,1.2);assert.equal(beamsLeft(d.p.act),5);assert.ok(d.e.hp<hp);
  for(let n=0;n<5;n++){assert.ok(d.move('strike'),'any button fires');run(d,.6);}run(d,1);assert.equal(d.p.act,null);assert.equal(combatPose(d.p).y,0);
 });

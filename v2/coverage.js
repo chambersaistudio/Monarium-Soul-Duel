@@ -7,6 +7,9 @@ import { fromLines } from './new-lines.js';
 import { UNIVERSAL_MOVES, MOVE_ELEMENTS } from './move-library.js';
 import { TEAM_MOVES, terrainMove } from './support.js';
 const SHAPES = ['bolt', 'twins', 'wave', 'claws', 'palm', 'ram', 'feather', 'breath', 'field', 'ward'];
+// The big shows of Flora (Dec 30): vines out of the floor, and whirlwinds of blossoms and leaves.
+const SHOW = { sproutodon: [['Flora', 'vines'], ['Flora', 'leafgale']], budzap: [['Flora', 'petalgale'], ['Flora', 'blossoms']], bloomfawn: [['Flora', 'blossoms']], 'vivix-flora': [['Flora', 'blossoms'], ['Flora', 'vines']],
+  fernix: [['Flora', 'leafgale'], ['Flora', 'vines']], mosslet: [['Flora', 'vines'], ['Flora', 'leafgale']], halotus: [['Wind', 'petalwind']], corali: [], pufflet: [] };
 const MOVES = {
   ...fromLines(line => line.coverage || []),
   flarepaw: [['Light', 'bolt'], ['Thunder', 'palm'], ['Wind', 'palm'], ['Stone', 'field']],
@@ -51,12 +54,17 @@ const TEAM = {
 export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravarok', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo'];
 // The most a Monari picks up from outside: the team's moves come early, then flight, then the rest.
 const MOST = 5;
-export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, rows]) => { const extra = [...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));
+export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, more]) => { const rows = [...(SHOW[id] || []), ...more]; const extra = [...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));
 // Whoever fights with closed fists throws a fist, not an open palm.
 export const FISTS = Object.freeze(['miko', 'droplet', 'vivix-dark', 'vivix-light', 'vivix', 'quartzen']);
 // Two moves that belong to a body rather than an element.
 const BODY = {
   dig: { id: 'burrow-break', name: 'Burrow Break', element: 'Stone', category: 'Physical', power: 27, cost: 25, cooldown: 5.5, clip: 'strike', kind: 'melee', icon: 'paw', motion: 'claws', dig: true, contacts: [.60], duration: 1.25, profile: { range: 'Close', reach: .16, travel: .62, approachSpeed: 1.1 }, push: .05, summary: 'Dives underground, tunnels over, and bursts up right under the target.' },
+  vines: { id: 'bramble-riot', name: 'Bramble Riot', element: 'Flora', category: 'Special', power: 31, cost: 27, cooldown: 7.5, clip: 'cast', kind: 'area', icon: 'leaf', motion: 'field', grand: 'vines', contacts: [.58], duration: 1.5, profile: { range: 'Area', travel: 0 }, effect: { condition: 'slow', duration: 3 }, summary: 'Thorny vines as thick as a leg burst out of the floor and whip in every direction. Slows.' },
+  blossoms: { id: 'blossom-tornado', name: 'Blossom Tornado', element: 'Flora', category: 'Special', power: 34, cost: 29, cooldown: 8.5, clip: 'cast', kind: 'area', icon: 'leaf', motion: 'field', grand: 'petals', contacts: [.58], duration: 1.55, profile: { range: 'Area', travel: 0 }, summary: 'A tornado of petals comes up under the target. It’s beautiful, and every petal is sharp.' },
+  petalgale: { id: 'petal-gale', name: 'Petal Gale', element: 'Flora', category: 'Special', power: 27, cost: 24, cooldown: 5.5, clip: 'cast', kind: 'projectile', icon: 'leaf', motion: 'bolt', blast: 'petals', shots: [.46], duration: 1.2, push: .06, profile: { range: 'Long', travel: 0 }, summary: 'Blasts a whirlwind of blossoms straight across the arena. Pushes back.' },
+  leafgale: { id: 'leaf-cyclone', name: 'Leaf Cyclone', element: 'Flora', category: 'Special', power: 28, cost: 25, cooldown: 5.8, clip: 'cast', kind: 'projectile', icon: 'leaf', motion: 'bolt', blast: 'leaves', shots: [.46], duration: 1.2, push: .06, profile: { range: 'Long', travel: 0 }, summary: 'Lets go of a spinning storm of leaves with razor edges. Pushes back.' },
+  petalwind: { id: 'lotus-gale', name: 'Lotus Gale', element: 'Wind', category: 'Special', power: 27, cost: 24, cooldown: 5.5, clip: 'cast', kind: 'projectile', icon: 'leaf', motion: 'bolt', blast: 'petals', shots: [.46], duration: 1.2, push: .06, profile: { range: 'Long', travel: 0 }, summary: 'A warm wind full of lotus petals. It smells lovely and it hits hard.' },
   bite: { id: 'fang-snap', name: 'Fang Snap', element: 'Dark', category: 'Physical', power: 24, cost: 22, cooldown: 4.5, clip: 'strike', kind: 'melee', icon: 'paw', motion: 'claws', contacts: [.46], duration: 1.0, profile: { range: 'Close', reach: .16, travel: .56 }, effect: { syncDrain: 8 }, summary: 'Rushes in and clamps down with its jaws.' },
 };
 export const coverageFor = id => (COVERAGE[id] || []).map(([element, shape]) => {

@@ -127,3 +127,19 @@ Gifts: Fire burns, Water and Ice slow, Flora poisons, Thunder and Cosmic drain 6
 ## Where an effect starts (3.11)
 
 `v2/anchors.js` has the mouth, front and height of every pose (made by `tools/hd-art/anchors/measure.py`; mouths read by hand in `mouths.json`). Breath leaves the mouth and aims at the target, down at a smaller one. Run `measure.py` again after changing a pose. Ground moves leap at once, with no charge pose first. Tidelet's Tide Whip stretches to the target at any distance.
+
+## Fighting in the air (3.12)
+
+`v2/support.js` holds the numbers (`SKY`, `flightHeight`, `leapHeight`).
+
+- A flier attacks from the air: it flies over, hovers just off the ground for a close-up attack with a gust under its feet, and flies back up. It does not land.
+- **Skyborne** (bond level 6 ability: Fernix, Boltling, Puffri): starts every duel in the air. Four hits, or 20% of its health, knock it down ("Landed" for 9 seconds). Then it takes off again.
+- A run-up attack can jump at a flier for 75% damage. Shots do full damage. Ground attacks miss.
+- Opponents facing Luminox's orbs guard, step, shoot back or run up. Every beam is a new threat to them.
+
+## Storms, grabs and growing things (3.12)
+
+- Rain: Water +25% and Thunder +15%.
+- New move shapes in `v2/line-kit.js`: `grab` (coil, squeeze, throw), `smash` (leap, both fists), `spikes` (rock spikes run along the ground), `gale` (wing gusts).
+- A move with `grand` plays a Soul Burst ending at a smaller size (typhoon, tsunami, thunderhead, vines, petals).
+- Voltrikane's fireballs are drawn in code under his feet and roll (`v2/wheels.js`; measure with `tools/hd-art/wheels/measure.py`).

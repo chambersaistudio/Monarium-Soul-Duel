@@ -18,7 +18,7 @@ const ROWS = {
   flarepaw: [
     ["ignition-kata", "Ignition Kata", "Fire", "a6 b4.twirl | | | b6.rise | b1",
       tune(15, 0, 16, 12, focus({ boost: { power: 1.2, left: 8 }, summary: "Breathes in, turns once and lights both palms. Everything hits 20% harder for 8 seconds." }))],
-    ["phoenix-upper", "Phoenix Upper", "Fire", "a1 | | b4.turn | b2.rise.palm | b1",
+    ["phoenix-upper", "Phoenix Upper", "Fire", "c1 | | c7.turn | c5.rise.palm | c1",
       tune(28, 34, 27, 7, hold([.42], { icon: "paw", motion: "palm", effect: { condition: "burn", duration: 4 }, summary: "Waits, turns inside the attack and drives a burning palm straight up. Burns." }))],
     ["solar-furnace", "Solar Furnace", "Fire", "a6 a6 a6 | | | b5.recoil | b1",
       tune(45, 42, 33, 10, shot([.56], { icon: "fire", duration: 1.6, projectileSpeed: .8, effect: { condition: "burn", duration: 4 }, summary: "Packs a whole furnace between two palms and lets it go. Slow, huge and hard to stop." }))],

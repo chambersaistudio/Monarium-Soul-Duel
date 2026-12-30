@@ -7,7 +7,8 @@
 //            Once a duel.
 //   rally    the whole team hits harder for a while, the ones on the bench too.
 //   flight   up out of reach of close-up attacks and of the ground, for a few seconds.
-//            Shots still reach a flier, and a hard enough one brings it down.
+//            Shots still reach a flier, and a hard enough one brings it down. Its own close-up
+//            attacks are flown: over there, a few hits, and back, without ever landing.
 //
 // They are shared: coverage.js hands them to the Monari they suit.
 import { TAU, clamp01, rand } from "./fx/kit.js";
@@ -30,16 +31,49 @@ export const terrainBoost = (ground, element) => ground?.type === element ? TERR
 
 // ---- in the air ---------------------------------------------------------
 export const flying = actor => actor?.aloft?.left > 0;
-export function takeOff(actor, seconds) { actor.aloft = { left: seconds + FLIGHT.rise, time: 0 }; }
+export function takeOff(actor, seconds) { if (!actor.aloft?.sky) actor.aloft = { left: seconds + FLIGHT.rise, time: 0, height: FLIGHT.height }; }
 export function comeDown(actor) { if (actor.aloft) actor.aloft.left = Math.min(actor.aloft.left, FLIGHT.rise * .6); }
 export function tickFlight(actor, dt) { if (!actor.aloft) return; actor.aloft.time += dt; actor.aloft.left -= dt; if (actor.aloft.left <= 0) actor.aloft = null; }
-// Height in arena units. A close-up attack swoops down to its target and climbs back up.
-export function flightHeight(actor) {
+
+// Skyborne (an ability): it starts the duel up there and stays, until it has taken enough of
+// a beating. Then it is Landed for a while: on the ground like everybody else.
+//   It floats lower than Take Flight, so a run-up attack can jump at it, for 75% damage.
+export const SKY = Object.freeze({ height: .17, down: 9, share: .20, hits: 4, leap: .75 });
+export const skyborne = actor => Boolean(actor?.aloft?.sky && actor.aloft.left > .3);
+// Every tick, for whoever is in the arena. Returns true the moment it goes up.
+export function tickSky(actor, dt) {
+  if (!actor.trait?.skyborne) { if (actor.aloft?.sky && actor.aloft.left === Infinity) actor.aloft.left = FLIGHT.rise * .6; return false; }
+  if (actor.hp <= 0) return false;
+  if (actor.landed > 0) { actor.landed -= dt; if (actor.landed > 0) return false; }
+  if (actor.aloft || actor.act || actor.conditions?.stun?.left > 0) return false;
+  actor.aloft = { left: Infinity, time: 0, height: SKY.height, sky: true, beaten: 0, hits: 0 }; return true;
+}
+// A hit on somebody Skyborne. True when that was the one that brings it down.
+export function beatDown(actor, damage) {
+  const f = actor.aloft; if (!f?.sky || f.left < Infinity) return false;
+  f.beaten += damage; f.hits++;
+  if (f.beaten < actor.max * SKY.share && f.hits < SKY.hits) return false;
+  f.left = FLIGHT.rise * .6; actor.landed = SKY.down; return true;
+}
+// Can a run-up attack jump up to this one? Somebody floating for a Soul Burst, or Skyborne.
+export const leapable = target => Boolean(target?.act?.hover || skyborne(target));
+export const outOfReach = target => flying(target) || Boolean(target?.act?.hover);
+
+// Height in arena units. In the air it attacks from the air: over to the target, just above
+// the ground (or level with somebody else who is up), and back to its own place in the sky.
+export const SWOOP = .075;
+export function flightHeight(actor, target = 0) {
   const f = actor.aloft; if (!f) return 0;
-  const s = k => k * k * (3 - 2 * k), a = actor.act, up = FLIGHT.height * s(clamp01(f.time / FLIGHT.rise)) * s(clamp01(f.left / FLIGHT.rise));
+  const s = k => k * k * (3 - 2 * k), a = actor.act, up = (f.height ?? FLIGHT.height) * s(clamp01(f.time / FLIGHT.rise)) * s(clamp01(f.left / FLIGHT.rise));
   if (a?.kind !== "melee" || !a.profile || a.profile.travel <= 0) return up;
-  const t = a.t / a.duration, end = a.contacts?.at(-1) ?? .6;
-  return up * (a.phase === "startup" ? 1 : a.phase === "approach" ? 1 - s(clamp01((a.approachTime || 0) / .30)) : s(clamp01((t - end - .06) / Math.max(.1, .94 - end))));
+  const low = Math.min(up, Math.max(SWOOP, target)), t = a.t / a.duration, end = a.contacts?.at(-1) ?? .6;
+  const away = a.phase === "startup" ? 0 : a.phase === "approach" ? s(clamp01((a.approachTime || 0) / .30)) : 1 - s(clamp01((t - end - .06) / Math.max(.1, .94 - end)));
+  return up + (low - up) * away;
+}
+// Somebody on the ground jumping up at a target in the air.
+export function leapHeight(action, height) {
+  const s = k => k * k * (3 - 2 * k), t = action.t / action.duration, end = action.contacts?.at(-1) ?? .6;
+  return Math.max(0, height - .03) * (action.phase === "startup" ? 0 : action.phase === "approach" ? s(clamp01((action.approachTime || 0) / .34)) : 1 - s(clamp01((t - end - .04) / Math.max(.1, .92 - end))));
 }
 
 // ---- drawing ------------------------------------------------------------

@@ -12,6 +12,7 @@ import { abilityWords } from './words.js';
 import { shiftSync } from "./progression.js";
 import { CURSE, fadeCurse } from "./curse.js";
 import { NEW_LINES, fromLines } from "./new-lines.js";
+import { SKYBORNE } from "./line-kit.js";
 
 export const SECOND_ABILITY_LEVEL = 12;
 export const BOND_ABILITY_LEVEL = 6;
@@ -99,7 +100,8 @@ export const NEW_ABILITIES = [
     { while: [{ against: { heavy: true }, guard: .82 }] }),
   A("rebound", "Rebound", "Guarding a hit stores the bounce: the next hit is 18% stronger.",
     { on: [{ event: "guard", do: { boost: { power: 1.18, left: 5, hits: 1 } } }] }),
-  ...Object.values(NEW_LINES).flatMap(line => line.abilities.map(row => A(...row))),
+  ...Object.values(NEW_LINES).flatMap(line => line.abilities.filter(row => row[0] !== "skyborne").map(row => A(...row))),
+  A("skyborne", ...SKYBORNE),
 ];
 const NEW = Object.fromEntries(NEW_ABILITIES.map(a => [a.id, a]));
 // [at level 12, at bond level 6]
@@ -223,6 +225,7 @@ const MODIFIER = { cooldown: v => "technique cooldowns −" + percent(1 - v), au
 export function effectLines(ability) {
   const lines = Object.entries(ability.modifiers || {}).map(([k, v]) => "Always: " + (MODIFIER[k] ? MODIFIER[k](v) : k + " " + v));
   for (const rule of ability.while || []) lines.push((rule.when ? "While " + whenText(rule.when) : "Always") + ": " + bonusText(rule, which(rule.for || rule.against)));
+  if (ability.skyborne) lines.push("In the air: ground attacks miss, run-up attacks do 75% damage. Lands for 9s after 4 hits or 20% HP");
   if (ability.curse) lines.push("When touched as a doll: the attacker is " + CURSE.name.toLowerCase() + ", damage −" + percent(CURSE.weaken) + " for each, up to " + CURSE.max + ". At " + CURSE.max + " it transforms");
   for (const rule of ability.on || []) {
     const give = rule.do, out = [];

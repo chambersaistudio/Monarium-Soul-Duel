@@ -9,7 +9,7 @@
 // (docs/gameplay/BATTLE_POSES.md), so a body type shares its tracks:
 //   a1 crouch  a2 main strike  a3 run  a4 hop | a5 tail or turn  a6 gather  a7 guard  a8 hurt
 //   b1 ready   b2 second strike  b3 slam  b4 spin | b5 cast  b6 to the sky  b7 dive or float  b8 win
-import { BODIES, BURST, SHAPES, bodyTracks, boost, line, on_, while_ } from "./line-kit.js";
+import { SKYBORNE, BODIES, BURST, SHAPES, bodyTracks, boost, line, on_, while_ } from "./line-kit.js";
 import { PILLAR_GROWN, PILLAR_LINES } from "./pillar-lines.js";
 export const TEAM_LINES = {
   // ── Moon ──
@@ -100,7 +100,7 @@ export const TEAM_LINES = {
     notes: "A round, grumpy thunder chick. It isn’t angry. That’s just its face.",
     ability: ["Tail Breeze", { auraCost: .95 }, "Techniques cost 5% less Aura, rounded up."],
     abilities: [["storm-wings", "Storm Wings", "Every Wind attack that lands makes the next Thunder attack 20% stronger.", { on: [{ event: "hit", for: { element: "Wind" }, do: { boost: { power: 1.2, left: 6, hits: 1, element: "Thunder" } } }] }],
-      ["grumpy-start", "Grumpy Start", "It starts every duel 20% faster for 10 seconds.", on_(boost("start", { speed: 1.2, left: 10 }))]],
+      ["skyborne", ...SKYBORNE]],
     basic: { name: "Grumpy Peck", summary: "One peck and one kick with both feet." }, charged: "Talon Kick", burst: "Tempest Talon",
     moves: [["Thunder Talons", "Thunder", 19, 18, 3.5, "combo", "Pecks once and kicks hard with sparking claws."],
       ["Gale Feathers", "Wind", 22, 22, 4.5, "twin", "Snaps its wings and throws two sharp gusts."],

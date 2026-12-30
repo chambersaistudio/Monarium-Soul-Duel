@@ -108,16 +108,17 @@
 | 10 | Timber Ram ★ | Flora | Physical | Run-up | 32 | 24 | 6s | Pushes back on a clean hit |
 | 15 | Photosynthesis | Flora | Status | Support | — | 20 | 14s | Restores 14% HP (24% in sunlight) |
 | 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 25 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 25 | Bramble Riot | Flora | Special | Ground strike | 31 | 27 | 7.5s | Slow · 3s |
 | 30 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 35 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
-| 40 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 45 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 50 | Timber Rush | Flora | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 55 | Boulder Rush | Stone | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 60 | Thorn Cage | Flora | Physical | Ground strike | 32 | 26 | 7s | Target takes 18% more damage for 6s |
-| 65 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 35 | Leaf Cyclone | Flora | Special | Long range | 28 | 25 | 5.8s | Pushes back on a clean hit |
+| 40 | Timber Rush | Flora | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 45 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 50 | Thorn Cage | Flora | Physical | Ground strike | 32 | 26 | 7s | Target takes 18% more damage for 6s |
+| 55 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
+| 60 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 65 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 70 | Sunfall | Flora | Physical | Ground strike | 42 | 33 | 10s | Brings sunlight for 12s |
+| 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 
@@ -437,13 +438,13 @@
 | 20 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Static Ground | Thunder | Status | Support | — | 18 | 14s | Thunder attacks +25% for 15s, for everyone |
 | 30 | Spark Knuckle | Thunder | Physical | Run-up | 24 | 24 | 4s | Damage only. |
-| 35 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 35 | Petal Gale | Flora | Special | Long range | 27 | 24 | 5.5s | Pushes back on a clean hit |
 | 40 | Twin Seeds | Flora | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 45 | Twin Gusts | Wind | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 45 | Blossom Tornado | Flora | Special | Ground strike | 34 | 29 | 8.5s | Damage only. |
 | 50 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 55 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 60 | Spore Breath | Flora | Special | Long range | 28 | 28 | 6s | Poison · 5s |
-| 65 | Root Socket | Flora | Special | Long range | 29 | 23 | 7s | Heals for 35% of the damage |
+| 55 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 60 | Root Socket | Flora | Special | Long range | 29 | 23 | 7s | Heals for 35% of the damage |
+| 65 | Twin Gusts | Wind | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 70 | Thunder Garden | Thunder | Special | Ground strike | 41 | 32 | 10s | Stun · 0.25s |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
@@ -455,6 +456,7 @@
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Spore Breath | Flora | Special | Long range | 28 | 28 | 6s | Poison · 5s |
 | 999 | Spore Garden | Flora | Special | Ground strike | 26 | 30 | 7s | Poison · 5s |
 | 999 | Static Breath | Thunder | Special | Long range | 28 | 28 | 6s | Stun · 0.25s |
 | 999 | Static Field | Thunder | Special | Ground strike | 26 | 30 | 7s | Stun · 0.25s |
@@ -492,7 +494,7 @@
 | 50 | Thorn Waltz | Flora | Special | Counter | 32 | 26 | 7s | Damage only. |
 | 55 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
 | 60 | Spore Garden | Flora | Special | Ground strike | 26 | 30 | 7s | Poison · 5s |
-| 65 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 65 | Blossom Tornado | Flora | Special | Ground strike | 34 | 29 | 8.5s | Damage only. |
 | 70 | Eternal Spring | Flora | Status | Support | — | 33 | 18s | Restores 28% HP · +10 Sync |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -897,7 +899,7 @@
 |---|---|---|---|---|---|---|
 | 90 | 60 | 41 | 38 | 42 | 66 | 90 |
 
-**Abilities:** Canopy Runner (from the start), Tailwind (unlocks at Lv. 12), Sunlit Heart (unlocks at bond level 6)
+**Abilities:** Canopy Runner (from the start), Tailwind (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
 **Always has:** Basic: Vine Jabs (Run-up) · Charged: Frond Whirl (Run-up) · Soul Burst: Emerald Cyclone (Run-up)
 
@@ -908,21 +910,22 @@
 | 7 | Frond Sweep ★ | Flora | Physical | Counter | 25 | 24 | 6s | Damage only. |
 | 10 | Canopy Kick ★ | Wind | Physical | Run-up | 30 | 29 | 7s | Damage only. |
 | 15 | Sun Greeting | Flora | Status | Support | — | 16 | 14s | Restores 6% HP · Brings sunlight for 12s |
-| 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 20 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
-| 30 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 35 | Granite Palm | Stone | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 40 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
-| 45 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 50 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 55 | Iron Palm | Steel | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 60 | Cyclone Frond | Wind | Physical | Counter | 31 | 25 | 6.5s | Pushes back on a clean hit |
-| 65 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
+| 35 | Leaf Cyclone | Flora | Special | Long range | 28 | 25 | 5.8s | Pushes back on a clean hit |
+| 40 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 45 | Bramble Riot | Flora | Special | Ground strike | 31 | 27 | 7.5s | Slow · 3s |
+| 50 | Cyclone Frond | Wind | Physical | Counter | 31 | 25 | 6.5s | Pushes back on a clean hit |
+| 55 | Granite Palm | Stone | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 60 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 65 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 70 | Forest Fury | Flora | Physical | Run-up | 42 | 33 | 9.5s | Damage only. |
 | 999 | Air Palm | Wind | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 999 | Wind Ward | Wind | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
@@ -1396,7 +1399,7 @@
 |---|---|---|---|---|---|---|
 | 84 | 56 | 38 | 54 | 40 | 68 | 95 |
 
-**Abilities:** Tail Breeze (from the start), Storm Wings (unlocks at Lv. 12), Grumpy Start (unlocks at bond level 6)
+**Abilities:** Tail Breeze (from the start), Storm Wings (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
 **Stages:** Boltling → Stormtalon (Lv. 20)
 
@@ -2136,7 +2139,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 108 | 60 | 54 | 60 | 48 | 36 | 110 |
+| 118 | 64 | 60 | 74 | 54 | 40 | 110 |
 
 **Abilities:** Prism Scales (from the start), Coil Tension (unlocks at Lv. 12), Cold Blooded (unlocks at bond level 6)
 
@@ -2144,29 +2147,37 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Twin Fangs ★ | Water | Physical | Run-up | 21 | 19 | 3.8s | Damage only. |
-| 3 | Whirl Coil ★ | Water | Physical | Counter | 25 | 23 | 6s | Pushes back on a clean hit |
-| 7 | Tide Breath ★ | Water | Special | Long range | 27 | 27 | 6.5s | Damage only. |
-| 10 | Riptide Tail ★ | Water | Physical | Counter | 24 | 22 | 6s | Slow · 3s |
+| 1 | Riptide Tail ★ | Water | Physical | Counter | 24 | 21 | 5s | Slow · 3s |
+| 3 | Coil Crush ★ | Water | Physical | Run-up | 31 | 26 | 7.5s | Slow · 4s |
+| 7 | Tide Breath ★ | Water | Special | Long range | 28 | 27 | 6.5s | Damage only. |
+| 10 | Stormcall ★ | Water | Special | Ground strike | 28 | 27 | 8.5s | Brings rain for 12s |
 | 15 | Shed Skin | Water | Status | Support | — | 16 | 13s | Clears conditions · Damage taken −18% for 7s |
 | 20 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Polar Breath | Ice | Special | Long range | 28 | 28 | 6s | Slow · 3s |
 | 30 | Tidal Ram | Water | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 35 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 40 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 40 | Opal Gale | Wind | Special | Long range | 26 | 24 | 6s | Pushes back on a clean hit |
 | 45 | Fang Snap | Dark | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync |
 | 50 | Sunken Spiral | Water | Special | Ground strike | 32 | 27 | 7.5s | Pushes back on a clean hit |
-| 55 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 60 | Pressure Spout | Water | Special | Long range | 28 | 28 | 6s | Slow · 2.5s |
-| 65 | Tide Ward | Water | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 70 | Prism Torrent | Water | Special | Long range | 45 | 36 | 10.5s | Damage only. |
+| 55 | Thunderhead | Thunder | Special | Ground strike | 36 | 29 | 8.5s | Damage only. |
+| 60 | Royal Typhoon | Water | Special | Ground strike | 40 | 32 | 9.5s | Slow · 4s |
+| 65 | Prism Torrent | Water | Special | Long range | 45 | 36 | 10.5s | Damage only. |
+| 70 | Drowned Kingdom | Water | Special | Ground strike | 48 | 38 | 11.5s | Pushes back on a clean hit |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
+| 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 999 | Pressure Spout | Water | Special | Long range | 28 | 28 | 6s | Slow · 2.5s |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 999 | Rain Feather | Water | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 999 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Tide Ward | Water | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Undertow Field | Water | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
 
 ## Mosslet
 
@@ -2174,7 +2185,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 110 | 66 | 64 | 34 | 48 | 24 | 85 |
+| 118 | 74 | 68 | 34 | 50 | 28 | 85 |
 
 **Abilities:** Packed Earth (from the start), Deep Roots (unlocks at Lv. 12), Core Glow (unlocks at bond level 6)
 
@@ -2184,29 +2195,31 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Rock Knuckles ★ | Stone | Physical | Run-up | 21 | 19 | 3.8s | Damage only. |
-| 3 | Ground Pound ★ | Stone | Physical | Ground strike | 25 | 24 | 6s | Damage only. |
+| 1 | Stone Stampede ★ | Stone | Physical | Ground strike | 24 | 20 | 4.5s | Damage only. |
+| 3 | Mountain Smash ★ | Stone | Physical | Ground strike | 28 | 26 | 6.5s | Damage only. |
 | 7 | Clay Wall ★ | Stone | Status | Support | — | 14 | 11s | Damage taken −24% for 7s |
 | 10 | Bark Hammer ★ | Flora | Physical | Counter | 27 | 26 | 7s | Pushes back on a clean hit |
 | 15 | Morning Dew | Flora | Status | Support | — | 19 | 14s | Restores 13% HP (20% in sunlight) |
-| 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 25 | Iron Palm | Steel | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 30 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 35 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 40 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 45 | Alloy Ram | Steel | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 50 | Timber Rush | Flora | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 55 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 60 | Landslide Fist | Stone | Physical | Run-up | 34 | 28 | 7.5s | Damage only. |
-| 65 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 20 | Seed Dart | Flora | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 25 | Bramble Riot | Flora | Special | Ground strike | 31 | 27 | 7.5s | Slow · 3s |
+| 30 | Timber Rush | Flora | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 35 | Leaf Cyclone | Flora | Special | Long range | 28 | 25 | 5.8s | Pushes back on a clean hit |
+| 40 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 45 | Iron Palm | Steel | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 50 | Landslide Fist | Stone | Physical | Run-up | 34 | 28 | 7.5s | Damage only. |
+| 55 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 60 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 65 | Alloy Ram | Steel | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 70 | Old Growth | Flora | Physical | Ground strike | 44 | 35 | 10.5s | Target takes 15% more damage for 6s |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Boulder Rush | Stone | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Granite Palm | Stone | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 999 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 
 ## Noctyst
@@ -2277,11 +2290,11 @@
 | 30 | Twin Seeds | Flora | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 35 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
 | 40 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 45 | Lumen Palm | Light | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 45 | Blossom Tornado | Flora | Special | Ground strike | 34 | 29 | 8.5s | Damage only. |
 | 50 | Pollen Bomb | Flora | Special | Ground strike | 32 | 26 | 7s | Slow · 3s |
-| 55 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 55 | Bramble Riot | Flora | Special | Ground strike | 31 | 27 | 7.5s | Slow · 3s |
 | 60 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 65 | Granite Palm | Stone | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 65 | Lumen Palm | Light | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 70 | Wild Garden | Flora | Physical | Run-up | 43 | 34 | 10s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -2298,7 +2311,7 @@
 |---|---|---|---|---|---|---|
 | 90 | 56 | 42 | 58 | 48 | 58 | 105 |
 
-**Abilities:** Silent Feathers (from the start), Tailwind (unlocks at Lv. 12), Patient Hunter (unlocks at bond level 6)
+**Abilities:** Silent Feathers (from the start), Tailwind (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
 **Stages:** Puffri → Airi (Lv. 20) → Skyri (Lv. 40)
 
@@ -2428,11 +2441,11 @@
 | 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
 | 35 | Second Dawn | Light | Status | Support | — | 30 | 30s | The user faints. A fainted partner returns with 50% HP |
 | 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 45 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 45 | Lotus Gale | Wind | Special | Long range | 27 | 24 | 5.5s | Pushes back on a clean hit |
 | 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 55 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 55 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 60 | Halo Round | Light | Special | Long range | 31 | 25 | 7s | Damage only. |
-| 65 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 65 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 70 | High Noon Lotus | Light | Special | Ground strike | 42 | 34 | 10.5s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |

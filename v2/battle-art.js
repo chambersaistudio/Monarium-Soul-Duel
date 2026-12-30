@@ -1,3 +1,4 @@
+import { petalBlast } from "./fx/petals.js";
 import { drawQuake } from "./fx/quake.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
@@ -809,6 +810,7 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
   if (!p) return;
   ctx.save(); ctx.translate(x, y); if (path?.angle) ctx.rotate(path.angle); ctx.scale(radius, radius);
   const breath = (shot.action.technique?.motion || shot.action.motion) === "breath", gone = path?.flown ?? (Number.isFinite(shot.distance) ? shot.distance / (shot.radius || 1) : 9);
+  if (shot.action.technique?.blast) { const grow = .30 + .70 * clamp(gone / 5); ctx.scale((Math.sign(shot.vx) || 1) * 1.25 * grow, 1.25 * grow); petalBlast(ctx, time, shot.action.technique.blast, gone); ctx.restore(); return; }
   // A breath is as thin as the mouth it leaves, and opens on the way.
   const wide = breath ? .42 + .58 * clamp(gone / 6) : 1; if (breath) ctx.scale(wide, wide);
   // A trail grows out of the muzzle; it never reaches back through the body.
@@ -902,7 +904,7 @@ export function drawLiveActionFX(ctx, args) {
   const key = techniqueIdentity(a.technique);
   ctx.save();
   // The grand ending of a Soul Burst is drawn by fx/bursts.js.
-  if (a.kind === 'area' && a.plan) { ctx.restore(); return; }
+  if (a.kind === 'area' && (a.plan || a.technique?.grand)) { ctx.restore(); return; }
   if (a.kind === 'area') {
     // Keep the warning and growth inside the actual aimed ground region.
     ctx.translate(aimX, groundY); ctx.scale(size * a.dir, size);

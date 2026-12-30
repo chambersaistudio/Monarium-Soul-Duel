@@ -25,9 +25,10 @@ import { fire, holdHover, startHover, thinkHover } from "./hover.js";
 import { drawStuckWeb } from "./fx/webs.js";
 import { basicFor } from "./combos.js";
 import { burstFor } from "./bursts.js";
+import { drawWheels, wheelsOf } from "./wheels.js";
 import { drawGrand, drawSoulStage } from "./fx/bursts.js";
 import { muzzleAt, tipOf } from "./muzzle.js";
-import { FLIGHT, TERRAIN, comeDown, drawFlight, drawTerrain, fallenOn, flying, takeOff, terrainBoost, terrainName, tickFlight } from "./support.js";
+import { FLIGHT, SKY, TERRAIN, beatDown, comeDown, drawFlight, drawTerrain, fallenOn, flying, leapable, takeOff, terrainBoost, terrainName, tickFlight, tickSky } from "./support.js";
 import { duelItem } from "./items.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
 import { reserveOf, auraRegen, startingAura } from "./aura.js";
@@ -300,6 +301,8 @@ export class Duel {
     actor.act.kind = basic?.kind ?? (Object.hasOwn(INDEX, move) ? attackKind(actor, actor.act) : "defense");
     if (plan) { actor.act.kind = plan.kind; actor.act.plan = plan; actor.act.finale = plan.finale; actor.act.finaleIndex = 0; Object.assign(actor.act.profile, plan.profile); }
     if(basic?.kind==="projectile")Object.assign(actor.act.profile,{range:"Long",travel:0});
+    // From the air it flies over; from the ground it can jump up at somebody floating.
+    if (actor.act.kind === "melee" && actor.act.profile.travel > 0) { Object.defineProperty(actor.act, "foe", { value: opponent, enumerable: false }); actor.act.air = flying(actor); actor.act.leap = !actor.act.air && leapable(opponent); }
     actor.act.element = attackElement(monari[actor.id], actor.act);
     actor.act.motion = technique?.motion ?? basic?.motion ?? spec?.motion ?? null;
     if (spec?.hover) startHover(actor.act, spec.hover);
@@ -307,6 +310,7 @@ export class Duel {
     // Planted strikes own their contact times, because one may land late when
     // the opponent runs into it.
     if (planted(actor.act)) { actor.act.contacts = [...contacts]; actor.act.liveUntil = Math.min(.9, contacts[0] + COMBAT.counterWindow / duration); actor.act.throwAt = technique?.throwAt; }
+    else if (technique?.throwAt) actor.act.throwAt = technique.throwAt;
     actor.returning = null;
     if (Object.hasOwn(INDEX, move)) {
       this.label = (technique?.name ?? monari[actor.id].moves[INDEX[move]]) + (plan ? "" : " · " + MOVE_TYPES[technique ? moveType(monari[actor.id], technique) : slotType(monari[actor.id], move)].label);
@@ -321,7 +325,7 @@ export class Duel {
   interrupt(target, duration) {
     if(target.act&&!target.act.technique&&["strike","heavy"].includes(target.act.move)&&target.basicCount>=basicLimit(target.id))target.basicLock=Math.max(target.basicLock,basicRecoveryFor(target.id,speedRecovery(target.stats.speed)));
     const pos = combatPose(target);
-    if (flying(target) && target.aloft.left > .3) { comeDown(target); this.pop.push({ x: pos.x, text: "KNOCKED DOWN", life: .9, color: "#ffe6a5" }); }
+    if (flying(target) && !target.aloft.sky && target.aloft.left > .3) { comeDown(target); this.pop.push({ x: pos.x, text: "KNOCKED DOWN", life: .9, color: "#ffe6a5" }); }
     target.act = null; target.returning = { from: pos.x, t: 0 };
     target.lock = Math.max(target.lock, duration);
     target.staggerImmune = 1.25;
@@ -383,7 +387,7 @@ export class Duel {
     if (action.punish === undefined) { action.punish = !blocked && target.open > 0; if (action.punish) target.open = 0; }
     const stale = COMBAT.stale[action.habit || 0], punish = action.punish ? COMBAT.punish : 1;
     // Carry fractional combo damage, rather than rounding every tap upward.
-    const total = value * extras * damageScale(actor, target, attackStat, defenseStat) * COMBAT.pace * modifier * (critical ? 1.4 : 1) * (counter ? COMBAT.counterDamage : 1) * stale * punish * (special && action.astral ? ASTRAL_BLOOM.specialDamage : 1);
+    const total = value * extras * damageScale(actor, target, attackStat, defenseStat) * COMBAT.pace * modifier * (critical ? 1.4 : 1) * (action.leap ? SKY.leap : 1) * (counter ? COMBAT.counterDamage : 1) * stale * punish * (special && action.astral ? ASTRAL_BLOOM.specialDamage : 1);
     action.damageRemainder = (action.damageRemainder ?? 0) + total * weight;
     value = Math.floor(action.damageRemainder);
     action.damageRemainder -= value;
@@ -424,6 +428,7 @@ export class Duel {
     if(target.practice?.infiniteHP)value=0;
     if (value >= target.hp && target.hp > 0 && this.react(target, "faint", actor, action).survive) value = target.hp - 1;
     const hpBefore = target.hp; target.hp = Math.max(0, target.hp - value);
+    if (!blocked && beatDown(target, shown)) { this.watch("word", "landed", target); this.pop.push({ x: combatPose(target).x, text: "LANDED!", life: 1.1, color: "#ffe6a5" }); target.open = Math.max(target.open, .9); }
     this.watch("hp", target, target.hp - hpBefore, "hit"); this.watch("hit", actor, target, action, { ...seen, shown });
     if (value > 0 && action.technique?.drain && actor.hp > 0) {
       action.drained = (action.drained || 0) + value * action.technique.drain; const gain = Math.min(actor.max - actor.hp, Math.floor(action.drained)); action.drained -= Math.floor(action.drained);
@@ -492,7 +497,7 @@ export class Duel {
     this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
       this.endDelay -= dt;
-      for (const a of [this.p, this.e]) { a.vanish = Math.max(0, (a.vanish || 0) - dt); a.flash = Math.max(0, a.flash - dt); a.hurt = Math.max(0, a.hurt - dt); }
+      for (const a of [this.p, this.e]) { tickFlight(a, dt); a.vanish = Math.max(0, (a.vanish || 0) - dt); a.flash = Math.max(0, a.flash - dt); a.hurt = Math.max(0, a.hurt - dt); }
       if (this.endDelay <= 0 && !this.reported) { this.reported = true; this.events.finish(this.over); }
       return;
     }
@@ -517,6 +522,7 @@ export class Duel {
       a.stepLock = Math.max(0, a.stepLock - dt); a.lock = Math.max(0, a.lock - dt);
       a.staggerImmune = Math.max(0, a.staggerImmune - dt);
       a.open = Math.max(0, a.open - dt); tickFlight(a, dt);
+      if ((a === this.p || a === this.e) && tickSky(a, dt) && this.clock > 1) this.pop.push({ x: combatPose(a).x, text: "IN THE AIR", life: .9, color: "#cfeaff", low: true });
       a.vanish = Math.max(0, (a.vanish || 0) - dt); a.hurt = Math.max(0, a.hurt - dt); a.flash = Math.max(0, a.flash - dt);
       a.pinned = Math.max(0, (a.pinned || 0) - dt); a.webbed = Math.max(0, (a.webbed || 0) - dt);
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
@@ -676,6 +682,8 @@ export class Duel {
       a.x = a.homeX;
     }
     if(this.p.hp<=0||this.e.hp<=0){
+      // Nobody is left hanging in the air with a Soul Burst that has no target anymore.
+      for(const a of [this.p,this.e])if(a.act?.hover&&a.hp>0){a.aloft={left:FLIGHT.rise,time:9,height:a.act.hover.height};a.act=null;}
       const playerAlive=this.p.hp>0||this.bench.some(a=>a.hp>0),enemyAlive=this.e.hp>0||this.enemyBench.some(a=>a.hp>0);
       if(!playerAlive||!enemyAlive){
         this.over=playerAlive&&!enemyAlive?'win':'lose';this.endDelay=KNOCKOUT_HOLD;this.tell='';this.tellLeft=0;
@@ -784,8 +792,11 @@ export class Duel {
       if (tilt || pose.rot) { ctx.translate(0, -body); ctx.rotate(tilt + dir * pose.rot); ctx.translate(0, body); }
       ctx.scale(pose.sx, pose.sy);
       const armed = alpha === 1 && usesBlades(actor, actor.act), blades = layer => { ctx.save(); ctx.scale(dir * size, size); drawBlades(ctx, actor, pose, this.clock, layer); ctx.restore(); };
+      const skates = wheelsOf(skinOf(actor), pose), roll = skates && (actor.act?.phase === "approach" || pose.clip === "pose-r" ? 1 : actor.act ? .5 : 0), wheels = layer => { ctx.save(); ctx.scale(dir * size, size); drawWheels(ctx, skinOf(actor), pose, this.clock, roll, layer); ctx.restore(); };
+      if (skates && alpha === 1) wheels(0);
       if (armed) blades(0);
       drawCel(ctx, image, MONARI_FRAME, 0, 0, size, dir);
+      if (skates && alpha === 1) wheels(1);
       if (armed) blades(1);
       ctx.restore();
     };
@@ -854,14 +865,14 @@ export class Duel {
       }
     }
     // How far up somebody is drawn. A small screen has less sky, so the climb is shorter there.
-    const rise = actor => { const y = combatPose(actor).y, air = actor.act?.hover ? actor.act.hover.height : actor.aloft ? FLIGHT.height : 0; if (!air || y <= .06) return y * span; return y * Math.min(span, Math.max(span * .3, (horizon - h * .16 - size * battleVisualScale(skinOf(actor)) * .98) / air)); };
+    const rise = actor => { const y = combatPose(actor).y, air = actor.act?.hover ? actor.act.hover.height : actor.aloft ? actor.aloft.height ?? FLIGHT.height : actor.act?.leap ? FLIGHT.height : 0; if (!air || y <= .06) return y * span; return y * Math.min(span, Math.max(span * .3, (horizon - h * .16 - size * battleVisualScale(skinOf(actor)) * .98) / air)); };
     const visualSize = actor => size * battleVisualScale(skinOf(actor));
     // Choreographed contact moves bring their own leaps, so the simulation's
     // generic arc is not added on top of a roll, a stomp or a sweep.
-    const grounded = actor => actor.act?.kind === "melee" && Boolean(trackFor(bodyId(actor), actor.act, actor.basicCount));
+    const grounded = actor => actor.act?.kind === "melee" && !actor.aloft && !actor.act.leap && Boolean(trackFor(bodyId(actor), actor.act, actor.basicCount));
     const fxArgs = (actor, enemy) => {
       const pos = combatPose(actor), aim = combatPose(enemy);
-      return { actor, action: actor.act, x: screenX(pos.x) + inward(actor), y: horizon - (actor.aloft || actor.act?.hover ? rise(actor) : grounded(actor) ? 0 : pos.y * span), aimX: screenX(actor.act.aimX),
+      return { actor, action: actor.act, x: screenX(pos.x) + inward(actor), y: horizon - (actor.aloft || actor.act?.hover || actor.act?.leap ? rise(actor) : grounded(actor) ? 0 : pos.y * span), aimX: screenX(actor.act.aimX),
         targetX: screenX(aim.x) + inward(enemy), targetY: horizon - rise(enemy), targetSize: visualSize(enemy),
         groundY: horizon, size: visualSize(actor), span, across: 2 * (this.room || 0), time: this.clock };
     };
@@ -880,7 +891,8 @@ export class Duel {
       if (actor.aloft) drawFlight(ctx, x, horizon, visualSize(actor), rise(actor), this.clock);
       // Presentation-only: a held target is lifted by the opponent's grab.
       const grip = enemy.act ? rigHeld(enemy) : null;
-      if (grip) { const unit = visualSize(enemy); x += dir * grip.x * unit; y -= grip.y * unit; tilt = (grip.tilt || 0) * dir; }
+      if (grip?.to !== undefined) { const unit = visualSize(enemy), hold = screenX(combatPose(enemy).x) + inward(enemy) - dir * grip.to * unit; x = hold + (x - hold) * grip.home; y = horizon - grip.up * unit; tilt = grip.tilt * dir; }
+      else if (grip) { const unit = visualSize(enemy); x += dir * grip.x * unit; y -= grip.y * unit; tilt = (grip.tilt || 0) * dir; }
       let clip = "idle", f = Math.floor(this.clock * 6) % 8;
       const a = actor.act, t = a ? clamp(a.t / a.duration, 0, 1) : 0;
       if (a) {
@@ -900,6 +912,7 @@ export class Duel {
       const actorSize=size*battleVisualScale(skin);
       actor.gap = Math.abs(screenX(combatPose(enemy).x) + inward(enemy) - x) / actorSize;
       const act = this.bodyPose(actor, enemy, skin);
+      if (act && grip?.squeeze) { act.sx *= grip.squeeze; act.sy *= 2 - grip.squeeze; }
       const posed = act && !this.artFrames?.[clip] ? creature(skin, act.clip, act.frame) : null;
       if (posed) {
         const at = { actor, x, y: grounded(actor) && !grip ? horizon : y, dir, tilt, size: actorSize, ground: horizon };
@@ -953,15 +966,16 @@ export class Duel {
       if (actor.act && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
     }
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
-      const act = actor.act, plan = act?.plan; if (!plan?.look) continue;
-      const end = plan.kind === "area" ? act.contacts[0] : plan.finale.at(-1).at, s = act.t - end * act.duration, unit = Math.min(span * .40, horizon * .46);
-      const grand = { look: plan.look, ink: inkFor(actor.id, plan.element || act.element), at: plan.kind === "area" ? act.aimX : act.markX ?? combatPose(enemy).x, side: enemy === this.p ? 1 : -1, home: combatPose(actor).x, since: this.clock - s };
+      // The biggest moves borrow the same stage, at a smaller size.
+      const act = actor.act, own = act?.kind === "area" ? act.technique?.grand : "", plan = own ? { look: own, kind: "area" } : act?.plan; if (!plan?.look) continue;
+      const scale = own ? act.technique.grandScale ?? .66 : 1, end = plan.kind === "area" ? act.contacts[0] : plan.finale.at(-1).at, s = act.t - end * act.duration, unit = Math.min(span * .40, horizon * .46) * scale;
+      const grand = { look: plan.look, scale, ink: inkFor(actor.id, plan.element || act.element), at: plan.kind === "area" ? act.aimX : act.markX ?? combatPose(enemy).x, side: enemy === this.p ? 1 : -1, home: combatPose(actor).x, since: this.clock - s };
       if (s < 0) drawGrand(ctx, { ...grand, x: screenX(grand.at) + inward(enemy), from: screenX(grand.home) + inward(actor), ground: horizon, unit, s, time: this.clock });
       else if (!act.shownGrand) { act.shownGrand = true; (this.grands ||= []).push({ ...grand, inward: inward(enemy) }); }
     }
     // The ending outlives the move: the last stones are still falling when its owner is back on guard.
     this.grands = (this.grands || []).filter(g => this.clock - g.since < 1);
-    for (const g of this.grands) drawGrand(ctx, { ...g, x: screenX(g.at) + g.inward, from: screenX(g.home), ground: horizon, unit: Math.min(span * .40, horizon * .46), s: this.clock - g.since, time: this.clock });
+    for (const g of this.grands) drawGrand(ctx, { ...g, x: screenX(g.at) + g.inward, from: screenX(g.home), ground: horizon, unit: Math.min(span * .40, horizon * .46) * g.scale, s: this.clock - g.since, time: this.clock });
     for (const actor of [this.p, this.e]) {
       const held = actor.conditions?.stun; if (!held?.prison || actor.hp <= 0) continue;
       const tall = size * battleVisualScale(skinOf(actor));

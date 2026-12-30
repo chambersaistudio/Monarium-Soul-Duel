@@ -11,6 +11,7 @@ import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
 import { isDoll } from "./curse.js";
 import { beamsLeft } from "./hover.js";
+import { flying, leapable, outOfReach } from "./support.js";
 
 export const SKILL = Object.freeze({
   0: { tell: .95, pause: [.90, 1.5], notice: .06, react: .45, punish: .05, smart: .05, answer: .10 },
@@ -25,7 +26,7 @@ const gapOf = d => Math.abs(combatPose(d.p).x - combatPose(d.e).x);
 // Seconds until the thing coming at us arrives, as far as anyone watching could tell.
 export function arrival(d) {
   const foe = d.p, me = d.e, mine = combatPose(me).x;
-  const shots = d.projectiles.filter(s => s.side === "player" && (mine - s.x) * s.vx > 0).map(s => ({ threat: s.action, eta: Math.max(0, Math.abs(mine - s.x) - .06) / Math.abs(s.vx || 1), kind: "projectile" }));
+  const shots = d.projectiles.filter(s => s.side === "player" && (mine - s.x) * s.vx > 0).map(s => ({ threat: s.action, key: s, eta: Math.max(0, Math.abs(mine - s.x) - .06) / Math.abs(s.vx || 1), kind: "projectile" }));
   if (shots.length) return shots.sort((a, b) => a.eta - b.eta)[0];
   const act = foe.act; if (!act || !["melee", "projectile", "area"].includes(act.kind)) return null;
   const t = act.t / act.duration;
@@ -47,9 +48,11 @@ const standing = (d, usable) => [...usable.filter(({ type }) => type === "stand"
 // Waiting for, dodging or blocking what is on its way. True while it is busy with that.
 function defend(d, rule) {
   const seen = arrival(d), b = d.brain; if (!seen || isDoll(d.e) && ["melee", "stand"].includes(seen.kind)) { b.threat = null; return false; }
-  if (seen.threat !== b.threat) {
+  // Every beam of a floating Luminox is a new thing to react to, not the same attack going on.
+  const key = seen.key?.action.hover ? seen.key : seen.threat;
+  if (key !== b.threat) {
     const big = seen.threat.move === "signature" || seen.threat.technique || seen.threat.move === "heavy", chance = Math.min(.95, rule.notice * (big ? 1.2 : .8));
-    Object.assign(b, { threat: seen.threat, noticed: d.random() < chance, at: d.clock + rule.react + d.random() * .10, plan: "" });
+    Object.assign(b, { threat: key, noticed: d.random() < chance, at: d.clock + rule.react * (key === seen.threat ? 1 : .45) + d.random() * .10, plan: "" });
   }
   if (!b.noticed || b.plan === "done" || d.clock < b.at) return false;
   const me = d.e, usable = usableMoves(d);
@@ -73,7 +76,9 @@ function worth(d, { t, type }, rule) {
   if (t.kind === "support") return t.heal >= .1 ? 34 * (1.6 - me.hp / me.max) : 24;
   if (t.kind === "defense") return 9;
   const special = t.category === "Special", hits = me.stats[special ? "specialAttack" : "attack"] / Math.max(20, foe.stats[special ? "specialDefense" : "defense"]);
-  let score = t.power * Math.sqrt(hits) * elementMatchup(String(t.element).toLowerCase(), asStage(monari, foe.id, foe.stage)) - t.cost * .18;
+  // Nothing on the ground can touch somebody in the air; only a jump can.
+  if (outOfReach(foe) && (t.kind === "area" || t.kind === "melee" && !flying(me) && (!leapable(foe) || !(moveProfile(me.id, t.clip, t).travel > 0)))) return -50;
+  let score = t.power * (t.kind === "melee" && !flying(me) && leapable(foe) ? .75 : 1) * Math.sqrt(hits) * elementMatchup(String(t.element).toLowerCase(), asStage(monari, foe.id, foe.stage)) - t.cost * .18;
   if (t.effect?.condition && !(foe.conditions?.[t.effect.condition]?.left > 0)) score += 4;
   if (foe.open > .2 && type === "ground") score -= 8;
   // Better to hurt a cursed doll from over here. And a doll likes to hand out curses.
@@ -93,6 +98,17 @@ function choose(d, rule) {
   return (d.beat % 2 && !stale) || heavyStands ? "strike" : "heavy";
 }
 
+// Somebody is up there. It never just stands under them: it shoots, runs in and jumps, slips
+// from side to side, or waits behind a guard.
+function answerFlier(d, rule) {
+  const me = d.e, foe = d.p, ready = usableMoves(d).filter(({ t }) => me.aura - t.cost >= 10).sort((a, b) => worth(d, b, rule) - worth(d, a, rule)), jump = leapable(foe) || flying(me);
+  const far = ready.find(({ t }) => t.kind === "projectile"), rush = jump && ready.find(({ t, type }) => t.kind === "melee" && type === "rush"), help = ready.find(({ t }) => t.kind === "support");
+  const plans = [[far && 3.2, () => "tech" + far.i], [rush && 1.8, () => "tech" + rush.i], [jump && me.basicLock <= 0 && 2, () => "strike"], [help && .8, () => "tech" + help.i], [me.stepLock <= 0 && 1.7, () => "step"], [me.aura >= 20 && 1.5, () => "guard"]].filter(p => p[0]);
+  if (me.burst >= 100 && jump && d.random() < .5) { d.startAction(me, "signature"); d.ai = .4; return; }
+  let pick = d.random() * plans.reduce((n, p) => n + p[0], 0); const plan = plans.find(p => (pick -= p[0]) <= 0) || plans[0];
+  if (plan) d.startAction(me, plan[1]()); d.ai = .16 + d.random() * (.55 - rule.smart * .25);
+}
+
 export function think(d, dt) {
   const me = d.e, foe = d.p, rule = SKILL[d.skill] || SKILL[2], b = d.brain;
   // A test or a lesson parks the opponent by giving it a very long wait.
@@ -107,11 +123,7 @@ export function think(d, dt) {
   if (foe.open > .15) { if (b.open === undefined) b.open = d.random() < rule.punish; } else b.open = undefined;
   if (b.open) { b.open = false; d.beat += d.beat % 3 === 1 ? 1 : 0; d.tell = choose(d, rule); d.tellLeft = .14; return; }
   d.ai -= dt; if (d.ai > 0) return;
-  // Someone floating out of reach: shoot back, or keep the guard and the step ready.
-  if (foe.act?.hover && beamsLeft(foe.act)) {
-    const far = usableMoves(d).filter(({ t }) => t.kind === "projectile" || t.kind === "support").sort((a, b) => worth(d, b, rule) - worth(d, a, rule))[0];
-    if (far && me.aura - far.t.cost >= 16 && d.random() < .35 + rule.smart * .4) d.startAction(me, "tech" + far.i); d.ai = .35 + d.random() * .4; return;
-  }
+  if (foe.act?.hover && beamsLeft(foe.act) || outOfReach(foe) && !flying(me) && d.random() < .6) { answerFlier(d, rule); return; }
   d.beat++;
   // It steps up a stage when the fight turns serious, the same way a player can.
   if (!whyNotAscend(me) && d.beat > 2 && me.aura >= me.auraMax * .5 && (me.hp < me.max * .7 || foe.stage > me.stage) && d.random() < .5) { d.ascend(me); d.ai = .5; return; }

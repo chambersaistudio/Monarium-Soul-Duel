@@ -21,7 +21,16 @@ export const rigImpactLife = (id, action) => rigFor(id, action)?.impactLife?.(ac
 export const rigAfterimage = actor => RIGS[actor.id]?.afterimage?.(actor.act) ?? 0;
 // Presentation-only lift of a target that the attacker is holding. Collision
 // and position stay owned by the simulation.
-export const rigHeld = attacker => RIGS[attacker.id]?.held?.(attacker.act) ?? null;
+export const rigHeld = attacker => attacker.act?.technique?.throwAt && attacker.act.technique.liftAt ? inCoil(attacker.act) : RIGS[attacker.id]?.held?.(attacker.act) ?? null;
+// Inside a serpent's coil. `to` and `up` are places on the attacker's own drawing: in the middle
+// of the spiral, then up in the loop at the end of the tail, then through the air and home.
+function inCoil(act) {
+  if (!act.clean) return null;
+  const t = act.t / act.duration, s = k => k * k * (3 - 2 * k), k = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), { liftAt, throwAt } = act.technique, land = act.contacts.at(-1);
+  if (t < act.contacts[0] || t > land) return null;
+  if (t < throwAt) { const up = s(k(liftAt - .04, liftAt + .07)), tight = Math.sin(t * 150) * .006 * (1 - up); return { to: .235 + .10 * up + tight, up: .05 + .36 * up, tilt: .10 * Math.sin(t * 38) - .35 * up, squeeze: act.contacts.slice(0, 3).some(c => t > c && t < c + .05) ? .86 : .94, home: 0 }; }
+  const f = k(throwAt, land); return { to: .335, up: .41 * (1 - f) + .13 * Math.sin(Math.PI * f), tilt: -.35 - 5.9 * f, squeeze: 1, home: s(f) };
+}
 
 // A flat-colour silhouette of a cel for speed ghosts, built once per image.
 const silhouettes = new WeakMap();

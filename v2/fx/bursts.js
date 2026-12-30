@@ -2,6 +2,7 @@
 // used by a normal move, so a Soul Burst can never be mistaken for one.
 // Units: the arena's body size, ground at 0, up is negative. `s` is seconds since it hit
 // (negative while the ground is still warning). Presentation only.
+import { petalTornado } from "./petals.js";
 import { TAU, clamp01, mix, phase, smooth, easeOut as ease, rand, diamond, ringStroke, softDisc } from "./kit.js";
 
 const easeOut = u => ease(clamp01(u));
@@ -109,21 +110,90 @@ const GRAND = {
     for (const [n, a] of [[0, -.52], [1, .46], [2, -.05]]) { const u = phase(s, n * .10, n * .10 + .42); if (u <= 0 || u >= 1) continue; at(c, 0, -.72, a, () => { const long = 2.3 * easeOut(u * 1.6), w = .20 * (1 - u); c.beginPath(); c.moveTo(-long, .16); c.quadraticCurveTo(0, -.42 - w, long, .16); c.quadraticCurveTo(0, -.42 + w * 1.6, -long, .16); c.closePath(); c.fillStyle = ink.mid; c.fill(); c.beginPath(); c.moveTo(-long, .16); c.quadraticCurveTo(0, -.42 - w * .4, long, .16); c.quadraticCurveTo(0, -.42 + w * .7, -long, .16); c.closePath(); c.fillStyle = "#fff"; c.fill(); }); }
     for (let i = 0; i < 16; i++) { const u = phase(s, .1, .75); fade(c, 1 - u, () => diamond(c, (rand(i, 1) - .5) * 3 * u, -.72 + (rand(i, 2) - .5) * 1.8 * u, i, .13, .022, i % 2 ? "#fff" : ink.light)); }
   },
+  // ---- the creator's Dec 30 list: storms, seas, vines and blossoms ----
+  petals: (c, s, ink, time) => petalTornado(c, s, time, "petals"),
+  leafstorm: (c, s, ink, time) => petalTornado(c, s, time, "leaves"),
+  // Vines as thick as a leg, all thorns, whipping at everything in reach.
+  vines(c, s, ink, time) {
+    const down = smooth(phase(s, .66, .95)); c.save(); c.beginPath(); c.rect(-3, -4, 6, 4.03); c.clip(); c.lineCap = c.lineJoin = "round";
+    for (let i = 0; i < 11; i++) {
+      const n = [5, 0, 10, 2, 8, 4, 6, 1, 9, 3, 7][i], q = n / 5 - 1, g = pop(phase(s, .02 * i, .02 * i + .20)) * (1 - down), tall = (1.75 - .75 * Math.abs(q) + .25 * rand(n, 2)) * g; if (tall <= .02) continue;
+      const wild = n % 2, whip = Math.sin(time * 7 + n * 1.7) * (wild ? .30 : .14), curl = (wild ? 1 : -1) * Math.sign(q || 1) * (.30 + .28 * Math.abs(q)), pts = [];
+      for (let k = 0; k <= 18; k++) { const u = k / 18, bow = Math.sin(u * 5.2 + n + time * 3) * .10 * u; pts.push([q * .95 * (1 + u * (wild ? .55 : -.55)) + bow + whip * u * u + curl * Math.max(0, u - .55) ** 1.4 * 2.6, .04 - tall * (u < .82 ? u : .82 + .10 * Math.sin((u - .82) * 9))]); }
+      const thick = .085 + .05 * rand(n, 4);
+      for (const [w, color] of [[1.38, ink.deep], [1, ink.dark], [.62, ink.mid], [.20, ink.light]]) for (let k = 1; k < pts.length; k++) { c.beginPath(); c.moveTo(...pts[k - 1]); c.lineTo(...pts[k]); c.lineWidth = thick * w * (1.12 - k / 20) * 1.6; c.strokeStyle = color; c.stroke(); }
+      for (let k = 2; k < 17; k += 2) { const [x, y] = pts[k], [a, b] = pts[k + 1], turn = Math.atan2(b - y, a - x), side = k % 4 ? 1 : -1, r = thick * 1.25 * (1.1 - k / 24); at(c, x, y, turn, () => { poly(c, [[-r * .5, side * r * .5], [r * .25, side * r * 1.75], [r * .5, side * r * .5]], ink.deep); poly(c, [[-r * .28, side * r * .5], [r * .2, side * r * 1.45], [r * .32, side * r * .5]], "#f3ffd0"); }); }
+      const [x, y] = pts[18]; if (n % 2 === 0) for (let k = 0; k < 5; k++) { const a = k / 5 * TAU + time; disc(c, x + Math.cos(a) * .07 * g, y + Math.sin(a) * .07 * g, .06, .06, "#a32466"); disc(c, x + Math.cos(a) * .07 * g, y + Math.sin(a) * .07 * g, .046, .046, "#ff9ecb"); } if (n % 2 === 0) disc(c, x, y, .04, .04, "#ffe46b");
+      else for (const side of [-1, 1]) at(c, x, y, side * .8 + whip, () => { diamond(c, .08, 0, 0, .15, .06, ink.deep); diamond(c, .08, 0, 0, .12, .042, ink.light); });
+    }
+    c.restore(); debris(c, s, ink, { count: 18, reach: 1.2, high: 1.2, size: .05 });
+  },
+  // Slabs of floor thrown up round one enormous blow.
+  crater(c, s, ink) {
+    const g = pop(s / .13), down = phase(s, .60, .92); fade(c, 1 - down, () => { disc(c, 0, .02, 1.15 * g, .19 * g, ink.deep); disc(c, 0, .03, .85 * g, .13 * g, "#120c08"); for (let i = 0; i < 11; i++) { const a = i / 11 * TAU + .3, r = .5 + .65 * rand(i, 2); c.beginPath(); c.moveTo(Math.cos(a) * .3, Math.sin(a) * .05); c.lineTo(Math.cos(a + .1) * r * g, Math.sin(a + .1) * r * .17 * g); c.lineTo(Math.cos(a - .05) * (r + .5) * g, Math.sin(a - .05) * (r + .5) * .17 * g); c.strokeStyle = ink.deep; c.lineWidth = .035; c.stroke(); } });
+    c.save(); c.translate(0, down * .5); c.beginPath(); c.rect(-3, -4, 6, 4 - down * .5 + .05); c.clip(); for (const [x, h, w, lean] of [[-.95, .55, .15, -.34], [.98, .58, .15, .36], [-.62, .86, .17, -.36], [.64, .90, .17, .38], [-.34, .62, .13, -.20], [.35, .60, .13, .22]]) spike(c, x, h * g, w, lean, ink); c.restore();
+    for (let i = 0; i < 14; i++) { const u = clamp01(s / .62), side = i % 2 ? 1 : -1, r = (.13 + .14 * rand(i, 3)) * (.5 + u); fade(c, .55 * (1 - u), () => disc(c, side * (.35 + 1.25 * easeOut(u) * (.5 + .5 * rand(i, 1))), -.05 - .35 * u * rand(i, 6), r, r * .8, ink.light)); } debris(c, s, ink, { count: 30, reach: 1.5, high: 2.1, size: .08 });
+  },
+  // Rock spikes that ran all the way over here, and what they do when they arrive.
+  spikes(c, s, ink) {
+    const g = pop(s / .12), down = phase(s, .55, .85) * .8; c.save(); c.translate(0, down); c.beginPath(); c.rect(-3, -4, 6, 4 - down + .03); c.clip(); for (const [x, h, w, lean] of [[-.52, .62, .12, .10], [.52, .80, .13, .42], [-.28, .92, .14, .20], [.28, 1.18, .16, .40], [0, 1.40, .17, .34]]) spike(c, x, h * g, w, lean, ink); c.restore(); debris(c, s, ink, { count: 22, reach: 1.2, high: 1.5, size: .065 });
+  },
+  // Clouds over the whole arena.
+  clouds(c, k, ink, time) { for (const [tone, low, big, a] of [["#0f1430", .10, 1.12, .92], ["#1d2654", -.12, 1, .95], ["#34428a", -.34, .86, .9], ["#6b7ccb", -.56, .60, .55]]) for (let i = 0; i < 19; i++) { const q = i / 9 - 1, x = q * 3.1 + Math.sin(time * .9 + i * 1.7) * .08, r = (.40 + .22 * rand(i, 3)) * big; fade(c, k * a * (1 - Math.abs(q) ** 3), () => { disc(c, x, -2.55 + low + .20 * rand(i, 5) - .12 * Math.abs(q), r, r * .60, tone); }); } },
+  rainfall(c, k, ink, time, wide = 1.1) { fade(c, k, () => { c.lineCap = "round"; for (let i = 0; i < 46; i++) { const u = (time * (2.3 + rand(i)) + rand(i, 2)) % 1, x = (rand(i, 4) - .5) * 2 * wide; c.beginPath(); c.moveTo(x - u * .16, -2.1 + 2.1 * u); c.lineTo(x - u * .16 - .03, -1.8 + 2.1 * u > 0 ? 0 : -1.8 + 2.1 * u); c.strokeStyle = i % 3 ? ink.light : "#fff"; c.lineWidth = .018; c.stroke(); } }); },
+  // The storm it called, and the lightning in it.
+  storm(c, s, ink, time) { const k = 1 - phase(s, .62, .95); GRAND.clouds(c, k, ink, time); GRAND.rainfall(c, k * .7, ink, time); GRAND.bolt(c, s, ink, time); },
+  // Not rain anymore: the sky empties itself in one place.
+  downpour(c, s, ink, time) {
+    const k = 1 - phase(s, .60, .92), w = .52 * easeOut(s / .10) * k; GRAND.clouds(c, k, ink, time); for (const [q, color] of [[1.2, ink.deep], [1.05, ink.dark], [.82, ink.mid], [.48, ink.light], [.20, "#fff"]]) { c.beginPath(); c.moveTo(-w * q * .8, -2.3); for (let i = 0; i <= 10; i++) c.lineTo(-w * q * (.8 + .2 * i / 10 + .06 * Math.sin(i * 2 + time * 30)), -2.3 + 2.32 * i / 10); for (let i = 10; i >= 0; i--) c.lineTo(w * q * (.8 + .2 * i / 10 + .06 * Math.sin(i * 2.3 + time * 28)), -2.3 + 2.32 * i / 10); c.closePath(); c.fillStyle = color; c.fill(); }
+    for (let i = 0; i < 16; i++) { const u = (time * 2.4 + rand(i)) % 1, side = i % 2 ? 1 : -1; fade(c, k * (1 - u), () => disc(c, side * (w * .8 + u * .9 * (.4 + rand(i, 2))), -.35 * 4 * u * (1 - u) * (.6 + rand(i, 3)), .10 * (1 - u) + .03, .09 * (1 - u) + .03, i % 3 ? ink.light : "#fff")); } GRAND.rainfall(c, k, ink, time, 1.3);
+  },
+  // A tornado made of sea, with the storm still inside it.
+  typhoon(c, s, ink, time) {
+    const g = easeOut(s / .20), k = 1 - phase(s, .64, .95), n = 15; GRAND.clouds(c, k, ink, time); c.lineCap = "round"; softDisc(c, 0, -1, 1.5, ink.mid, .5 * k);
+    fade(c, k, () => { for (let i = 0; i < n; i++) { const q = i / (n - 1), y = -.03 - q * 2.3 * g, r = (.24 + .82 * q ** 1.15) * g, x = Math.sin(time * 4.4 + q * 5) * .12 * q, a = time * (13 - q * 4) + i * .8; for (const [w, color, off, long] of [[.24, ink.deep, 0, 6.28], [.19, ink.dark, 0, 6.28], [.13, ink.mid, .3, 4.6], [.05, "#fff", .8, 2.6]]) ringStroke(c, x, y, r, r * .22, color, w * (.7 + .5 * q), a + off, a + off + long); }
+      for (let i = 0; i < 26; i++) { const a = time * 9 + i * 1.7, q = (rand(i) + time * .6) % 1, r = (.34 + .95 * q) * g; disc(c, Math.cos(a) * r, -.05 - q * 2.2 * g + Math.sin(a) * r * .2, .045, .05, i % 3 ? ink.light : "#fff"); }
+      for (const side of [-1, 1]) for (const [q, color] of [[1.1, ink.deep], [.94, ink.dark], [.66, ink.mid]]) { c.beginPath(); c.moveTo(0, .03); c.quadraticCurveTo(side * .5 * q, -.55 * q * g, side * 1.05 * q, -.40 * g * q); c.quadraticCurveTo(side * .95 * q, -.1, side * 1.4 * q, .03); c.closePath(); c.fillStyle = color; c.fill(); }
+      const beat = Math.floor(time * 18); if (rand(beat, 3) > .45) for (const [w, color] of [[.09, "#ffd93b"], [.035, "#fff"]]) bolt(c, (rand(beat, 5) - .5) * 1.2, -2.3, (rand(beat, 7) - .5) * .8, -.2, beat, w, color, .20, 8); });
+  },
+  // One wave, higher than anybody. It comes from the side of whoever called it.
+  tsunami(c, s, ink, time) {
+    const near = clamp01((s + .62) / .62), x = s < 0 ? mix(-2.7, -.55, smooth(near)) : mix(-.55, 1.5, easeOut(s / .75)), g = s < 0 ? .35 + .65 * easeOut(near) : 1 - .85 * phase(s, .30, .82), tall = 1.95 * g, k = 1 - phase(s, .70, .98); if (k <= 0) return;
+    fade(c, k, () => { c.save(); c.translate(x, 0); c.beginPath(); c.rect(-6, -5, 12, 5.05); c.clip();
+      const wall = (q, color, lip) => { const h = tall * q; c.beginPath(); c.moveTo(-3.4, .06); c.quadraticCurveTo(-1.5, -h * .28, -.62, -h * .90); c.bezierCurveTo(-.30, -h * 1.16, .42 * lip, -h * 1.10, .74 * lip, -h * .66); c.bezierCurveTo(.52 * lip, -h * .82, .16, -h * .74, .06, -h * .42); c.quadraticCurveTo(.04, -h * .12, .46 * q, .06); c.closePath(); c.fillStyle = color; c.fill(); };
+      wall(1.07, ink.deep, 1.05); wall(1, ink.dark, 1); wall(.86, ink.mid, .82); wall(.62, ink.light + "cc", .6);
+      c.lineCap = "round"; for (let i = 0; i < 7; i++) { const q = .30 + i * .10; c.beginPath(); c.moveTo(-1.9 + i * .22, -.02); c.quadraticCurveTo(-.75 + i * .06, -tall * q * .5, -.35 + i * .05, -tall * q * (.95 + .03 * Math.sin(time * 9 + i))); c.strokeStyle = i % 2 ? "#ffffffaa" : ink.light; c.lineWidth = .03; c.stroke(); }
+      for (let i = 0; i < 16; i++) { const q = i / 15, a = -2.5 + q * 2.9, cx = .05 + Math.cos(a) * .72, cy = -tall * (.80 + .0) + Math.sin(a) * tall * .30, r = (.10 + .05 * rand(i, 2)) * (.5 + .5 * g) * (1 + .15 * Math.sin(time * 16 + i)); disc(c, cx, cy, r * 1.2, r * 1.2, ink.dark); } for (let i = 0; i < 16; i++) { const q = i / 15, a = -2.5 + q * 2.9, r = (.10 + .05 * rand(i, 2)) * (.5 + .5 * g) * (1 + .15 * Math.sin(time * 16 + i)); disc(c, .05 + Math.cos(a) * .72, -tall * .80 + Math.sin(a) * tall * .30, r, r, "#fff"); }
+      for (let i = 0; i < 9; i++) disc(c, .1 + i * .06 + .05 * Math.sin(time * 12 + i), -.05 - .05 * rand(i, 3), .13, .10, i % 2 ? "#fff" : ink.light); for (let i = 0; i < 26; i++) { const u = (time * 1.9 + rand(i)) % 1; disc(c, .5 + u * 1.1 * rand(i, 2), -tall * (.9 - .1 * rand(i, 4)) - .3 * u + 1.7 * u * u, .035 * (1 - u) + .015, .045 * (1 - u) + .015, i % 2 ? "#fff" : ink.light); }
+      c.restore(); });
+  },
 };
 const LASTS = 1;
+// Looks that are already on their way before they hit.
+const COMING = {
+  tsunami: (c, s, ink, time) => GRAND.tsunami(c, s, ink, time),
+  storm: (c, s, ink, time) => { GRAND.clouds(c, phase(s, -.55, -.15), ink, time); GRAND.rainfall(c, phase(s, -.4, 0) * .6, ink, time); },
+  downpour: (c, s, ink, time) => COMING.storm(c, s, ink, time), typhoon: (c, s, ink, time) => { GRAND.clouds(c, phase(s, -.5, -.1), ink, time); const k = phase(s, -.45, 0); for (let i = 0; i < 4; i++) ringStroke(c, 0, -.04 - i * .10 * k, (.7 - i * .1) * k, (.7 - i * .1) * k * .2, i % 2 ? "#fff" : ink.mid, .05, time * 12 + i, time * 12 + i + 4); },
+};
+// The ones that come from somebody's side: drawn facing the way they travel.
+const FACING = new Set(["tsunami", "spikes"]);
 const SHARP = { peak: "rock", crystal: "gem", ice: "gem" };
 // The grand ending, from its first warning to the last falling piece.
 export function drawGrand(ctx, { look, ink, x, from, ground, unit, s, time, warn = .62 }) {
   if (s < -warn || s > LASTS || !GRAND[look]) return;
+  const ahead = Math.sign(x - from) || 1, paint = (table, time) => { ctx.save(); if (FACING.has(look)) ctx.scale(ahead, 1); table[look](ctx, s, ink, time); ctx.restore(); };
   ctx.save(); ctx.translate(x, ground); ctx.scale(unit, unit);
   const near = phase(s, -warn, 0);
   if (s < 0) {
     // The mark: this is where not to be.
     fade(ctx, .85, () => { const r = .95 * easeOut(near); disc(ctx, 0, 0, r, r * .16, ink.mid + "55"); ringStroke(ctx, 0, 0, r, r * .16, ink.light, .03, time * 3, time * 3 + 5.2); ringStroke(ctx, 0, 0, .95 * (1.6 - .6 * near), .152 * (1.6 - .6 * near), "#fff", .02); for (let i = 0; i < 9; i++) { const u = (time * 1.9 + rand(i)) % 1; fade(ctx, near * (1 - u), () => diamond(ctx, (rand(i, 1) - .5) * 1.6, -u * .8, Math.PI / 2, .10, .018, i % 2 ? "#fff" : ink.light)); } });
+    if (COMING[look]) paint(COMING, time);
+    // Spikes that stay up behind the ones in front, faster and higher as they go.
+    if (look === "spikes") { const far = (from - x) / unit; for (let i = 0; i < 13; i++) { const q = (i + .6) / 13.4, up = pop(phase(near, q * .86, q * .86 + .12)), h = (.20 + .62 * q + .12 * rand(i, 3)) * up; if (h > .01) spike(ctx, far * (1 - q), h, .085 + .05 * q, .20 * ahead * (.6 + q), ink); } debris(ctx, near * .9, ink, { count: 10, reach: 1.5, high: .8, size: .05 }); }
     // It travels: the ground breaks open on the way there, one piece after another.
     const far = (from - x) / unit; if (SHARP[look] || look === "pillar" || look === "claws") for (let i = 0; i < 6; i++) { const q = (i + 1) / 7, up = phase(near, q * .78, q * .78 + .16), down = phase(near, q * .78 + .22, q * .78 + .5), h = (.22 + .34 * q) * pop(up) * (1 - down); if (h > .01 && up > 0) { const px = far * (1 - q); if (look === "pillar") { for (const [k, color] of [[1.1, ink.deep], [.95, ink.mid], [.55, ink.light]]) flameTongue(ctx, px, .02, .10 * k, h * 1.5 * k, .05, color); } else if (look === "claws") poly(ctx, [[px - .08, .02], [px + .16, -h * 1.2], [px + .08, .02]], ink.mid); else { spike(ctx, px, h, .09, -.05 * Math.sign(far), ink, SHARP[look] === "gem"); spike(ctx, px + .11, h * .6, .06, .04, ink, SHARP[look] === "gem"); } } }
   } else {
-    shockRing(ctx, s, ink, 1.6, .5); GRAND[look](ctx, s, ink, time); shockRing(ctx, s - .10, ink, 1.2, .45);
+    shockRing(ctx, s, ink, 1.6, .5); paint(GRAND, time); shockRing(ctx, s - .10, ink, 1.2, .45);
     if (s < .10) fade(ctx, 1 - s / .10, () => softDisc(ctx, 0, -.6, 2.6, "#ffffff", .9));
   }
   ctx.restore();
@@ -140,4 +210,4 @@ export function drawSoulStage(ctx, { w, h, x, ground, size, ink, k, time }) {
   });
   ctx.restore();
 }
-export const GRAND_LOOKS = Object.keys(GRAND);
+export const GRAND_LOOKS = Object.keys(GRAND).filter(k => !["clouds", "rainfall"].includes(k));

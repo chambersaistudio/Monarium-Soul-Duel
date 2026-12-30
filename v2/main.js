@@ -77,7 +77,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.11";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.12";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -418,7 +418,7 @@ function practiceMoves(id,slot=0,filter="All",back=closePanel,backLabel="Back to
 function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
  const mine=practiceTechniques(player,localStorage);
  warmDuel(player,mine);warmDuel(enemy,monari[enemy].techniques);
- const view=matchupView(player,enemy,mine);
+ const view=matchupView(player,enemy);
  modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+practiceSlots(player,localStorage)+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
   if(act==='close'){closePanel();return;}
   if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
@@ -1030,7 +1030,7 @@ function updateBattleHUD() {
   const burst = screen.querySelector('[data-attack="signature"]');
   burst.setAttribute("aria-disabled", String(busy || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
-  const air = d.p.act?.hover, orbs = screen.querySelector(".orb-fire"); orbs.hidden = !air;
+  const air = d.p.act?.hover, orbs = screen.querySelector(".orb-fire"); orbs.hidden = !air || Boolean(d.over) || !beamsLeft(d.p.act); screen.classList.toggle("is-firing", !orbs.hidden);
   if (air) {
     const n = beamsLeft(d.p.act), row = orbs.querySelector(".orb-row"); if (row.childElementCount !== d.p.act.shots.length) row.innerHTML = d.p.act.shots.map(() => "<u></u>").join("");
     [...row.children].forEach((el, i) => el.classList.toggle("gone", i < d.p.act.shotIndex)); orbs.querySelector("strong").textContent = n ? "Tap to fire!" : "Coming down";

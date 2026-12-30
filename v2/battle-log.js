@@ -20,9 +20,9 @@ export const LOG_VERSION = 1;
 const RULES = {
   power: { strike: 11, heavy: 19, cast: 22, signature: 35 }, pace: .78, crit: 1.4, counter: 1.35, astral: 1.15, guard: .35, perfect: .10,
   level: lv => 1 + (lv - 7) * .022, stats: (a, d) => Math.min(1.2, Math.max(.8, Math.sqrt(a / Math.max(1, d)))), bond: (bond, sync) => .88 + bond * .02 + sync * .001,
-  stage: { 1: [1, 1], 2: [1.12, .94], 3: [1.25, .88] }, surge: 1.18, tired: .88, critCap: .20, stale: [1, .75, .55, .45], punish: 1.25,
+  stage: { 1: [1, 1], 2: [1.12, .94], 3: [1.25, .88] }, surge: 1.18, tired: .88, critCap: .20, stale: [1, .75, .55, .45], punish: 1.25, leap: .75,
   critical: (bond, sync) => Math.min(.20, Math.max(.04, .04 + (bond - 1) * .01 + (sync >= 80 ? .06 : 0))),
-  weather: { sun: { fire: 1.15, light: 1.15, flora: 1.1, water: .8 }, rain: { water: 1.25, fire: .7 }, snow: { ice: 1.2, fire: .8 } }, ground: 1.25,
+  weather: { sun: { fire: 1.15, light: 1.15, flora: 1.1, water: .8 }, rain: { water: 1.25, thunder: 1.15, fire: .7 }, snow: { ice: 1.2, fire: .8 } }, ground: 1.25,
 };
 const MOST_EVENTS = 1600, near = (a, b, slack = .004) => Math.abs(a - b) <= Math.max(1e-6, Math.abs(b) * slack), r2 = n => Math.round(n * 100) / 100, r3 = n => Math.round(n * 1000) / 1000;
 const steps = a => { let n = 0; for (let s = (a.anchor || 1) + 1; s <= (a.stage || 1); s++) if (!stageOf(a.id, s)?.form) n++; return n; };
@@ -72,7 +72,7 @@ export class BattleLog {
     const id = moveId(act), row = this.row(a, id), base = act.technique ? act.technique.power : RULES.power[act.move] * (act.basic?.worth ?? 1) + (a.id === "droplet" && ["heavy", "strike"].includes(act.move) ? 3 : 0), types = [...new Set(elementsAt(monari, foe.id, foe.stage).map(t => t.toLowerCase()))];
     const [power] = ruleOf(a), [, tough] = ruleOf(foe), stage = power * RULES.surge ** steps(a) * (a.exhausted > 0 ? RULES.tired : 1) * tough, match = types.reduce((n, t) => n + getElementModifier(h.element, t), 0) / types.length, weather = (RULES.weather[h.sky]?.[h.element] ?? 1) * (h.ground === h.element ? RULES.ground : 1);
     const special = h.category === "Special", atk = a.stats[special ? "specialAttack" : "attack"], def = foe.stats[special ? "specialDefense" : "defense"];
-    const want = base * h.bonus * stage * weather * h.taken * RULES.level(a.level) * RULES.stats(atk, def) * RULES.bond(a.bondLevel, h.sync) * RULES.pace * match * (h.critical ? RULES.crit : 1) * (h.counter ? RULES.counter : 1) * RULES.stale[h.habit || 0] * (h.punish ? RULES.punish : 1) * (special && act.astral ? RULES.astral : 1) * h.weight;
+    const want = base * h.bonus * stage * weather * h.taken * RULES.level(a.level) * RULES.stats(atk, def) * RULES.bond(a.bondLevel, h.sync) * RULES.pace * match * (h.critical ? RULES.crit : 1) * (h.counter ? RULES.counter : 1) * (act.leap ? RULES.leap : 1) * RULES.stale[h.habit || 0] * (h.punish ? RULES.punish : 1) * (special && act.astral ? RULES.astral : 1) * h.weight;
     if (!near(want, h.raw, .003)) this.flag("damage-off", { id: a.id, st: a.stage, foe: foe.id, move: id, is: r3(h.raw), want: r3(want), base, bonus: r3(h.bonus), stage: r3(stage), weather, taken: r3(h.taken), atk, def, match, crit: h.critical, counter: h.counter, habit: h.habit, punish: h.punish, weight: r3(h.weight) });
     // Part damage is carried from hit to hit, so one hit may round by one.
     const open = h.blocked ? Math.max(1, h.carried * (h.perfect ? RULES.perfect : RULES.guard) * h.guardBonus) : h.carried;

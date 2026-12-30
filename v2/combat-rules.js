@@ -27,7 +27,7 @@ export const COMBAT = Object.freeze({
   guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
 });
 import { hoverHeight } from "./hover.js";
-import { flightHeight } from "./support.js";
+import { flightHeight, leapHeight } from "./support.js";
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
@@ -75,7 +75,10 @@ export function combatPose(actor) {
       y = .055 * Math.sin(Math.PI * t);
     } else if (a.hover) y = hoverHeight(a);
   }
-  if (actor.aloft) y = Math.max(y, flightHeight(actor));
+  // Heights of the other side are only read from its own flight, never back and forth.
+  const up = foe => foe?.act?.hover ? hoverHeight(foe.act) : foe?.aloft ? flightHeight({ aloft: foe.aloft }) : 0;
+  if (actor.aloft) y = Math.max(y, flightHeight(actor, a?.foe ? up(a.foe) : 0));
+  else if (a?.leap) y = Math.max(y, leapHeight(a, up(a.foe)));
   return { x: clamp(x, .04, .96), y };
 }
 // A grown stage is a bigger target.

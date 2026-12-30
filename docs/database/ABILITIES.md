@@ -65,7 +65,6 @@ Every Monari has three and uses one at a time.
 | Gravity Well | Every attack that lands takes 3 Aura from the target. | On landing an attack: target loses 3 Aura | Uvee (unlocks at Lv. 12) |
 | Green Thumb | Its own healing restores 15% more. | Always: healing +15% | Flora Vivix (from the start) |
 | Grudge | Each time it’s hit, its next Dark attack is 15% stronger. | When hit: Dark attacks +15% (next hit) for 6s | Dark Vivix (unlocks at Lv. 12) |
-| Grumpy Start | It starts every duel 20% faster for 10 seconds. | At the start of a duel: speed +20% for 10s | Boltling (unlocks at bond level 6) |
 | Guardian Glow | A perfect guard heals 6% of her health. | On a perfect guard: heals 6% HP | Solynx (unlocks at bond level 6) |
 | Guiding Song | Its own healing restores 20% more. | Always: healing +20% | Celphin (from the start) |
 | Halo | Special attacks hurt 12% less. | Always: Special damage taken −12% | Aurelle (unlocks at Lv. 12) |
@@ -111,7 +110,6 @@ Every Monari has three and uses one at a time.
 | One, Two | A counter makes the next attack 30% stronger. | On a counter: damage +30% (next hit) for 6s | Vivix (unlocks at Lv. 12) |
 | Overcharge | With 70 or more Aura, Special attacks hit 12% harder. | While at 70+ Aura: Special attacks +12% | Gemora (unlocks at Lv. 12) |
 | Packed Earth | Guarded hits hurt 16% less. | Always: guard chip damage −16% | Mosslet (from the start) |
-| Patient Hunter | A counter gives back 12 Aura and makes the next hit 20% stronger. | On a counter: +12 Aura, damage +20% (next hit) for 5s | Puffri (unlocks at bond level 6) |
 | Perfect Facet | A perfect guard makes the next hit 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Luminox (unlocks at bond level 6) |
 | Predator | Every critical hit makes InferX 25% faster for 5 seconds. | On a critical hit: speed +25% for 5s | InferX (unlocks at bond level 6) |
 | Prism Scales | Guarded hits hurt 14% less. | Always: guard chip damage −14% | Serpentide (from the start) |
@@ -139,6 +137,7 @@ Every Monari has three and uses one at a time.
 | Silent Feathers | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Puffri (from the start) |
 | Silent Paws | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | Lunyx (from the start) |
 | Six Paths | Above 70 Aura, special attacks hit 12% harder. | While at 70+ Aura: Special attacks +12% | Luminox (unlocks at Lv. 12) |
+| Skyborne | Starts every duel in the air and stays there. Ground attacks miss it, and close-up ones have to jump and do 25% less. After four hits, or after losing 20% of its HP, it’s Landed for 9 seconds. | In the air: ground attacks miss, run-up attacks do 75% damage. Lands for 9s after 4 hits or 20% HP | Fernix (unlocks at bond level 6), Boltling (unlocks at bond level 6), Puffri (unlocks at bond level 6) |
 | Slippery | Guarded hits hurt 10% less. | Always: guard chip damage −10% | Tidelet (from the start) |
 | Smell of Fear | Attacks hit 20% harder when the target is below 40% health. | While the target is below 40% HP: damage +20% | InferX (unlocks at Lv. 12) |
 | Soft Halo | Aura returns 25% faster above 70% health. | While above 70% HP: Aura recovery +25% | Halotus (unlocks at Lv. 12) |
@@ -160,7 +159,6 @@ Every Monari has three and uses one at a time.
 | Storm Heart | With 70 or more Aura, Thunder attacks hit 14% harder. | While at 70+ Aura: Thunder attacks +14% | Voltkit (unlocks at bond level 6) |
 | Storm Wings | Every Wind attack that lands makes the next Thunder attack 20% stronger. | On landing an attack (Wind): Thunder attacks +20% (next hit) for 6s | Boltling (unlocks at Lv. 12) |
 | Stubborn | Once per duel, it survives a knockout hit with 1 HP. | On a knockout blow above 15% HP: stays up with 1 HP, once per duel | Chipcub (unlocks at bond level 6) |
-| Sunlit Heart | In sunlight, it moves 15% faster and slowly heals. | While in sunlight: speed +15%, heals 0.7% HP a second | Fernix (unlocks at bond level 6) |
 | Sunlit Step | Moves recharge 8% faster. | Always: technique cooldowns −8% | Glintcub (from the start) |
 | Sunny Side | Aura comes back 10% faster. | Always: Aura recovery +10% | Solynx (from the start) |
 | Tail Breeze | Techniques cost 5% less Aura, rounded up. | Always: technique Aura cost −5% | Boltling (from the start) |

@@ -29,7 +29,7 @@ def tips(path):
 
 rows = {}
 for skin in sorted(os.listdir(HD)):
-    sheets = sorted(d[5:] for d in os.listdir(os.path.join(HD, skin)) if re.fullmatch(r"pose-[abcst]", d)) if os.path.isdir(os.path.join(HD, skin)) else []
+    sheets = sorted(d[5:] for d in os.listdir(os.path.join(HD, skin)) if re.fullmatch(r"pose-[abcrst]", d)) if os.path.isdir(os.path.join(HD, skin)) else []
     if not sheets: continue
     rows[skin] = {s: "".join(tips(f) if os.path.exists(f := f"{HD}/{skin}/pose-{s}/{n:02d}.webp") else "000000" for n in range(1, 9)) for s in sheets}
 mouths = json.load(open(os.path.join(HERE, "mouths.json")))

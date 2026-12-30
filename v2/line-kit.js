@@ -21,6 +21,13 @@ export const SHAPES = {
   wave: [(x) => thrown([.44], { motion: "wave", push: .06, ...x }), () => "b4.turn | | | a2.recoil | b1"],
   breath: [(x) => thrown([.52], { motion: "breath", duration: 1.35, ...x }), () => "a1 a6 | | | b5.brace | b1"],
   sky: [(x) => under(.58, { duration: 1.4, ...x }), () => "a6 a4 | | | b6.rise | b1"],
+  // The tail catches, squeezes twice, lifts and throws (duel.js holds the target; fx/index.js says where).
+  grab: [(x) => melee([.32, .44, .56, .86], { duration: 2, hold: .6, liftAt: .62, throwAt: .73, ...x, profile: { reach: .24, ...x.profile } }), () => "a1 | c1 slither | c3 | c4.brace.body c5.rise.tail c6.slam.tail | b1"],
+  // Both fists over the head, up, and down on the floor with everything.
+  smash: [(x) => under(.56, { category: "Physical", motion: "stomp", grand: "crater", duration: 1.45, ...x }), () => "a4.soar | | | b6>b3.slam.fist | b1"],
+  // One punch into the ground, and the ground runs at somebody.
+  spikes: [(x) => under(.62, { category: "Physical", motion: "stomp", grand: "spikes", duration: 1.5, ...x }), () => "b2.coil | | | b3.plant.fist | b1"],
+  gale: [(x) => thrown([.44], { motion: "wave", push: .09, ...x }), () => "c7 | | | c8.recoil | b1"],
   ward: [x => self({ icon: "shield", ...x }), () => "a6 | | | a7.brace | b1"],
   sing: [x => self(x), () => "a6 | | | b6.rise | b1"],
 };
@@ -59,3 +66,6 @@ export function line(body, e) {
 }
 export const while_ = (rules, extra) => ({ while: [rules], ...extra }), on_ = (...events) => ({ on: events });
 export const boost = (event, b, more = {}) => ({ event, ...more, do: { boost: b } });
+// Shared by everyone who lives in the air (support.js has the rules). Blackhawk's own bird
+// starts with it when it joins.
+export const SKYBORNE = ["Skyborne", "Starts every duel in the air and stays there. Ground attacks miss it, and close-up ones have to jump and do 25% less. After four hits, or after losing 20% of its HP, it’s Landed for 9 seconds.", { skyborne: true }];

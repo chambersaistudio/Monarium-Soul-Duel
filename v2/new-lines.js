@@ -4,6 +4,7 @@
 // abilities, choreo-tracks, mastery-moves, stages) read their rows from here, so
 // adding a line is adding one entry plus its drawings. No imports: read-only data.
 import { TEAM_LINES } from "./team-lines.js";
+import { SKYBORNE } from "./line-kit.js";
 const run = (contacts, rest) => ({ clip: "strike", kind: "melee", category: "Physical", icon: "swords", motion: "combo", contacts, ...rest, profile: { range: "Close", reach: .16, travel: .58, ...rest.profile } });
 const hold = (contacts, rest) => ({ clip: "heavy", kind: "melee", category: "Physical", icon: "shield", motion: "slam", contacts, ...rest, profile: { range: "Close", reach: .32, travel: 0, ...rest.profile } });
 const shot = (shots, rest) => ({ clip: "cast", kind: "projectile", category: "Special", icon: "burst", motion: shots.length > 1 ? "twins" : "bolt", shots, ...rest, profile: { range: "Long", travel: 0, ...rest.profile } });
@@ -90,7 +91,7 @@ export const NEW_LINES = {
     ability: ["Canopy Runner", { cooldown: .93 }, "Techniques recover 7% faster."],
     abilities: [
       ["tailwind", "Tailwind", "Landing a run-up attack makes it 20% faster for 4 seconds.", { on: [{ event: "hit", for: { delivery: "rush" }, do: { boost: { speed: 1.2, left: 4 } } }] }],
-      ["sunlit-heart", "Sunlit Heart", "In sunlight it moves 15% faster and slowly heals.", { while: [{ when: { weather: "sun" }, speed: 1.15, mend: .007 }] }],
+      ["skyborne", ...SKYBORNE],
     ],
     basic: { name: "Vine Jabs", contacts: [.36, .52, .70], duration: 1.05, motion: "combo", category: "Physical", summary: "Left, right and a side kick. Vines around the knuckles." },
     charged: "Frond Whirl", burst: "Emerald Cyclone",
