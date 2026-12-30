@@ -93,3 +93,11 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179864209439965
 ## Dec 30, 2026 · Version 3.8: real Pillar teams, official starter art, strategic fights, Codex by element
 
 Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798650248878409
+
+## Dec 30, 2026 · Version 3.9: Rayne and her cursed doll
+
+Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798652254715049
+
+## Dec 30, 2026 · Version 3.10: one stroke, floating orbs, lava webs, support moves and flight
+
+Posted in #monarium-game right after the release.
