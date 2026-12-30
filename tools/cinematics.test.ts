@@ -45,3 +45,9 @@ test("every filmed ultimate has its clip, its sound and a drawn stand-in, and fi
     for (const [w, h] of [[390, 844], [844, 390], [1440, 900]]) { const b = filmBox(w, h, 1920, 1080, focusAt(id, 2)); assert.ok(b.x <= 0 && b.y <= 0 && b.x + b.w >= w - .01 && b.y + b.h >= h - .01); }
   }
 });
+
+test('a movie is the only thing on the canvas while it plays',async()=>{
+ const {whatShows}=await import('../v2/what-shows.js'),fs=await import('node:fs');const all={field:{},duel:{}};
+ for(const mode of ['battle','field','title'])assert.equal(whatShows({...all,mode,movie:{}}),'movie');assert.equal(whatShows({...all,mode:'battle',movie:null}),'battle');assert.equal(whatShows({...all,mode:'field',movie:null}),'field');assert.equal(whatShows({mode:'title',movie:null,field:null,duel:null}),'');
+ const loop=fs.readFileSync('v2/main.js','utf8');const tick=loop.slice(loop.lastIndexOf('function tick('));assert.equal(tick.match(/drawBattle\(\)/g)?.length,1);assert.match(tick,/else if \(shows === "battle"\) \{[^}]*\}?[\s\S]{0,160}drawBattle\(\)/);
+});

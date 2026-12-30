@@ -4,7 +4,7 @@ import {practiceView,readPracticeView,matchupView,levelStats,mountLevelStats} fr
 import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,practiceAbility,setPracticeAbility,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
-import {glare} from './blind.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
+import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
 import {account,accountsOn,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
@@ -1437,10 +1437,13 @@ function tick(t) {
   const dt = elapsed / steps;
   last = t;
   if (mode === "field" || mode === "battle") playedSince += elapsed;
-  if (movie) {
+  // One thing owns the picture at a time (what-shows.js); a movie always wins.
+  const shows = whatShows({ movie, mode, field, duel });
+  if (shows !== "battle") setHaze(0);
+  if (shows === "movie") {
     movie.update(elapsed);
     if (movie) movie.draw(ctx, width, height);
-  } else if (mode === "field" && field) {
+  } else if (shows === "field") {
     if (!panel) {
       const dx = stick.id !== null ? stick.x : Number(keys.has("right")) - Number(keys.has("left"));
       const dy = stick.id !== null ? stick.y : Number(keys.has("down")) - Number(keys.has("up"));
@@ -1465,9 +1468,7 @@ function tick(t) {
     }
     else if (panel === "talk") field.linger(elapsed);
     if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); if (fieldFrames % 3 === 1) { const mini = screen.querySelector(".hud-map canvas"); if (mini) field.drawMini(mini); } keepPace(t); }
-  }
-  if (mode !== "battle" || !duel) setHaze(0);
-  else {
+  } else if (shows === "battle") {
     for (let i = 0; i < steps && !panel && !movie; i++) { duel.update(dt); duel?.coach?.tick(dt); if (!duel) break; }
     drawBattle();
     updateBattleHUD();
