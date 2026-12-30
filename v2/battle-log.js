@@ -69,7 +69,7 @@ export class BattleLog {
     if (!near(mine, bonus)) this.flag("bonus-off", { id: a.id, ab: a.trait?.id, move: moveId(act), is: r3(bonus), want: r3(mine) });
   }
   hit(a, foe, act, h) {
-    const id = moveId(act), row = this.row(a, id), base = act.technique ? act.technique.power : RULES.power[act.move] + (a.id === "droplet" && ["heavy", "strike"].includes(act.move) ? 3 : 0), types = [...new Set(elementsAt(monari, foe.id, foe.stage).map(t => t.toLowerCase()))];
+    const id = moveId(act), row = this.row(a, id), base = act.technique ? act.technique.power : RULES.power[act.move] * (act.basic?.worth ?? 1) + (a.id === "droplet" && ["heavy", "strike"].includes(act.move) ? 3 : 0), types = [...new Set(elementsAt(monari, foe.id, foe.stage).map(t => t.toLowerCase()))];
     const [power] = ruleOf(a), [, tough] = ruleOf(foe), stage = power * RULES.surge ** steps(a) * (a.exhausted > 0 ? RULES.tired : 1) * tough, match = types.reduce((n, t) => n + getElementModifier(h.element, t), 0) / types.length, weather = (RULES.weather[h.sky]?.[h.element] ?? 1) * (h.ground === h.element ? RULES.ground : 1);
     const special = h.category === "Special", atk = a.stats[special ? "specialAttack" : "attack"], def = foe.stats[special ? "specialDefense" : "defense"];
     const want = base * h.bonus * stage * weather * h.taken * RULES.level(a.level) * RULES.stats(atk, def) * RULES.bond(a.bondLevel, h.sync) * RULES.pace * match * (h.critical ? RULES.crit : 1) * (h.counter ? RULES.counter : 1) * RULES.stale[h.habit || 0] * (h.punish ? RULES.punish : 1) * (special && act.astral ? RULES.astral : 1) * h.weight;

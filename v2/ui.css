@@ -263,3 +263,20 @@
 /* Two-word stage and form names fit on two lines, and stepping back never sits on a move. */
 .battle-circle.ascend strong{max-width:100%;white-space:normal;line-height:1.02;text-align:center;text-wrap:balance}
 @media(orientation:portrait){.stage-controls .stage-back{top:auto;bottom:-38px;left:50%;right:auto;transform:translateX(-50%)}}
+/* Sideways the sky is short, so the duel cards are two thin lines, and they turn to glass
+   when a tall Monari stands or leaps behind them (main.js, clearCards). */
+@media(orientation:landscape) and (max-height:560px){
+ .battle-head .fighter-readout{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"name levels ." "bar bar bar";gap:2px 6px}
+ .battle-head .fighter-readout small{grid-area:bar;z-index:1;justify-self:end;margin-right:7px;font-size:9.5px;line-height:11px;text-shadow:0 1px 2px #0c0920,0 0 3px #0c0920}
+ .battle-head .fighter-status{padding-block:2px!important;border-width:2px}
+ .battle-head .fighter-portrait{width:26px;height:26px;flex-basis:26px}
+ .battle-head .fighter-status strong{font-size:14px;gap:4px;white-space:nowrap}
+ .battle-head .fighter-status .element-icon{width:12px;height:12px;min-width:12px}
+ .battle-head .partner-levels .chip{height:15px;padding-right:5px;font-size:10px;gap:2px}.battle-head .partner-levels .chip i{width:12px;height:12px;font-size:8px}
+ .battle-head .hp{height:11px;align-self:center}.battle-head .live-sync{grid-area:bar;z-index:1;justify-self:start;margin-left:7px;max-width:66%;font-size:9.5px;line-height:11px;color:#fff;white-space:nowrap;text-shadow:0 1px 2px #0c0920,0 0 3px #0c0920}
+}
+.battle-head .fighter-status{transition:opacity .16s,background-color .16s}
+.battle-head .fighter-status[data-behind=rest]{background:#130f2b4d;border-color:#ffe6a566;box-shadow:none;text-shadow:0 1px 3px #0c0920,0 0 5px #0c0920}
+.battle-head .fighter-status[data-behind=rest] .fighter-portrait{opacity:.35}
+.battle-head .fighter-status[data-behind=act]{background:#130f2b1f;border-color:#ffe6a533;box-shadow:none;opacity:.5;text-shadow:0 1px 3px #0c0920}
+.battle-head .fighter-status[data-behind=act] .fighter-portrait{opacity:0}

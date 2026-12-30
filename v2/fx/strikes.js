@@ -5,10 +5,11 @@ import { TAU, clamp01, mix, phase, smooth, easeOut, pulse, rand, drawSlash, draw
 import { bodyId, hitCues } from "../choreo.js";
 import { GEM } from "./shots.js";
 import { ACCENT } from "./elements.js";
+import { blowAt } from "../muzzle.js";
 
 const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
 // How long each effect stays, in seconds, around its contact.
-const LIFE = { jab: .22, sweep: .34, nova: .46, blade: .32, whip: .40, default: .30 };
+const LIFE = { jab: .20, sweep: .28, nova: .46, blade: .28, whip: .32, default: .25 };
 
 function speedLines(c, x, y, q, ink, { count = 4, length = .3, spread = .16, seed = 1 } = {}) {
   c.save(); c.globalAlpha *= pulse(q);
@@ -104,6 +105,8 @@ const DRAW = {
     starburst(c, x + .10, y, phase(q, .28, .85), ink, .13);
   },
   punch(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .26, spread: .06, seed: n }); starburst(c, x + .05, y, phase(q, .28, 1), ink, .13); },
+  // An open hand: a flat clap of air, wider than a fist.
+  palm(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .22, spread: .09, seed: n + 2 }); const u = easeOut(phase(q, .2, 1)); c.save(); c.globalAlpha *= 1 - phase(q, .4, 1); ringStroke(c, x + .05, y, .03 + .05 * u, .07 + .10 * u, ink.white, .020 * (1 - u) + .005); ringStroke(c, x + .02, y, .02 + .04 * u, .05 + .07 * u, ink.rim, .024 * (1 - u) + .005); c.restore(); starburst(c, x + .05, y, phase(q, .28, 1), ink, .10); },
   fist(c, q, ink, { x }) { swing(c, x - .20, -.40, .5, q, ink, { radius: .32, from: -2, to: .7, width: .13 }); starburst(c, x, -.16, phase(q, .28, 1), ink, .20); ground(c, x, phase(q, .30, 1), ink, .34); },
   kick(c, q, ink, { x, y, n, low }) {
     if (low) { swing(c, x - .30, -.06, 0, q, ink, { radius: .44, from: -2.7, to: .5, width: .13, squash: .30 }); starburst(c, x + .02, -.10, phase(q, .25, 1), ink, .12); return; }
@@ -141,8 +144,8 @@ function garnish(c, x, y, u, p, theme, tools, seed) {
   c.save(); c.globalAlpha *= 1 - u * u;
   const out = easeOut(u);
   for (let i = 0; i < 6; i++) {
-    const a = mix(-2.3, .7, rand(i, seed)), r = mix(.12, .30, rand(i, seed + 2)) * out;
-    const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r + .16 * u * u, size = .075 * (1 - u * .6);
+    const a = mix(-2.3, .7, rand(i, seed)), r = mix(.08, .22, rand(i, seed + 2)) * out;
+    const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r + .16 * u * u, size = .052 * (1 - u * .6);
     if (theme === "fire") tools.flame(c, px, py, size * 1.1, a, p, Math.sin(u * 20 + i));
     else if (theme === "leaf") tools.leaf(c, px, py, size * 1.6, a + u * 5, p);
     else if (theme === "water") tools.bubble(c, px, py, size * .55, p);
@@ -187,20 +190,25 @@ export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
   const element = action.element || "neutral", thunder = element === "thunder", wind = element === "wind";
   if (action.kind === "melee" && action.phase === "startup") return true;
   if (action.phase === "approach") { travel(c, action, cues.track.run?.gait, ink, time); if (thunder) arcs(c, 0, -.28, .40, time, .5, ink, 6); if (wind) gusts(c, -.06, -.28, .40, time, .5, ink); return true; }
-  const x = Math.min(.52, Math.max(.30, reach * .62 + .12));
+  const far = Math.min(.52, Math.max(.30, reach * .62 + .12));
+  const skin = bodyId(actor), grand = action.move === "signature";
   cues.hits.forEach((hit, n) => {
     const draw = DRAW[hit.effect]; if (!draw) return;
     const life = (LIFE[hit.effect] || LIFE[hit.motion] || LIFE.default) * (action.move === "signature" ? 1.35 : 1), since = (t - hit.at) * d;
     const q = (since + life * .15) / life;
     if (q > 0 && q < 1) {
-      const y = hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : hit.motion === "slam" ? -.24 : -.31;
-      c.save(); draw(c, q, ink, { x, y, n, tools, p, element, time, gem: GEM.has(actor.id), motion: hit.motion, low: hit.motion === "low" }); c.restore();
-      if (thunder && hit.effect !== "nova") arcs(c, x, y, .30, time, q, ink, 6);
+      // At the fist, the claw or the end of the tail, wherever this drawing has it.
+      const tip = blowAt(skin, hit), ground = ["slam", "plant"].includes(hit.motion);
+      const x = tip ? Math.min(.56, Math.max(.24, tip.x * .72 + far * .28)) : far, y = tip ? -Math.max(ground ? .10 : .06, tip.up) : hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : ground ? -.24 : -.31;
+      // Small and quick, so the drawing of the attack stays the thing you see.
+      const size = grand ? .92 : hit.effect === "nova" ? 1 : .74;
+      c.save(); c.translate(x, y); c.scale(size, size); c.translate(-x, -y); draw(c, q, ink, { x, y, n, tools, p, element, time, gem: GEM.has(actor.id), motion: hit.motion, low: hit.motion === "low" }); c.restore();
+      if (thunder && hit.effect !== "nova") arcs(c, x, y, grand ? .28 : .20, time, q, ink, grand ? 6 : 5);
       const accent = ACCENT[GEM.has(actor.id) && element === "stone" ? "ice" : element];
-      if (accent && hit.effect !== "nova") accent(c, x + .03, y, hit.effect === "punch" || hit.effect === "claw" ? .13 : .17, time, q, ink, p, tools);
-      if (wind && hit.effect !== "nova") gusts(c, x + .02, y, .32, time, q, ink);
+      if (accent && hit.effect !== "nova") accent(c, x + .03, y, (hit.effect === "punch" || hit.effect === "claw" ? .13 : .16) * (grand ? .92 : .60), time, q, ink, p, tools);
+      if (wind && hit.effect !== "nova") gusts(c, x + .02, y, grand ? .30 : .22, time, q, ink);
     }
-    if (action.landed) garnish(c, x + .04, -.30, since / .42, p, THEME[element], tools, n + 1);
+    if (action.landed) garnish(c, far + .04, -.30, since / .34, p, THEME[element], tools, n + 1);
   });
   return true;
 }

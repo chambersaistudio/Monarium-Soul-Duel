@@ -65,7 +65,8 @@ export function combatPose(actor) {
     if (a.kind === "melee") {
       if (Number.isFinite(a.positionX)) {
         const end = a.contacts?.at(-1) ?? a.contact;
-        const back = ease((t - end - .08) / Math.max(.08, 1 - end - .08));
+        // After the rush of a Soul Burst it springs back to its own side for what comes next.
+        const back = a.finale?.length ? ease((t - end - .04) / Math.max(.06, a.finale[0].at - end - .07)) : ease((t - end - .08) / Math.max(.08, 1 - end - .08));
         x = a.positionX + (actor.homeX - a.positionX) * back;
       } else x = a.originX;
       y = a.phase === "approach" ? 0 : Math.sin(Math.PI * t) * (a.move === "heavy" ? .052 : .014);
@@ -157,6 +158,7 @@ export function poiseOf(action) {
 // Committed: there is still a hit or a shot to come, and this blow can't stop it.
 export function holdsFirm(target, incoming, counter = false) {
   const a = target.act, poise = poiseOf(a);
+  if (poise === 3 && a.finale && a.finaleIndex < a.finale.length) return true;
   if (poise < 2 || (a.kind === "projectile" ? a.shotIndex >= a.shots.length : a.contactIndex >= a.contacts.length)) return false;
   return poise > (counter ? 2 : incoming?.profile?.impact ?? 1);
 }

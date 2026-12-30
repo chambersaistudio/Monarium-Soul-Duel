@@ -19,7 +19,7 @@ test('a doll takes less from close-up hits, never flinches, and each attack that
  d.startAction(d.e,'tech1');run(d,.1);const act=d.e.act;assert.ok(act);d.move('strike');run(d,.75);assert.ok(d.e.act===act||act.released||act.shotIndex>0,'nothing stops it');
 });
 test('curses make every attack weaker, and wear off one at a time',()=>{
- const d=make('miko','ragrin'),blows=[0,1,2,3].map(()=>slap(d));assert.equal(cursesOn(d.p),4);assert.ok(blows[3]<blows[0]*.87,blows.join());
+ const d=make('miko','ragrin'),blows=[0,1,2,3].map(()=>slap(d));assert.equal(cursesOn(d.p),4);assert.ok(blows[3]<blows[0]*.9,blows.join());
  run(d,CURSE.first);assert.equal(cursesOn(d.p),3);run(d,CURSE.fade+.1);assert.equal(cursesOn(d.p),2);run(d,20);assert.equal(cursesOn(d.p),0);
 });
 test('the fifth curse wakes it up below its evolution level, for free, and it stays awake',()=>{

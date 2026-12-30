@@ -238,7 +238,7 @@ function bullet(c, p, time) {
 const elementOf = action => String(action.element || "neutral").toLowerCase();
 const common = (id, action, element) => action.technique?.shared || (HOME[id] && element !== HOME[id] && !(element === "stone" && GEM.has(id)) && !(element === "fire" && STYLE[id] === "wisp"));
 const styleOf = (id, action) => { const element = elementOf(action); return common(id, action, element) ? ELEMENT[element] || "aura" : STYLE[id]; };
-const motionOf = (id, action) => action.technique?.motion || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
+const motionOf = (id, action) => action.technique?.motion || (action.move === "signature" && action.plan !== undefined ? action.motion : "") || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
 // Whether a shot is drawn by elements.js.
 export const bigShot = (id, action) => action.motion !== "slash" && Boolean(ELEMENTS[FAMILY[styleOf(id, action)]]?.[motionOf(id, action)]);
 // Aura Blast: a small bright ball of Aura with a long thin spear point, and a tight spiral
@@ -276,8 +276,3 @@ export function drawShot(c, id, action, p, time, tools, flown = 9) {
   draw(c, p, motion === "feather" ? "bolt" : motion, time, tools, action.move === "signature" ? flown / 1.45 : flown);
   return true;
 }
-// Where a blast visibly leaves the body, as a share of the arena's body unit.
-// The path eases onto the collision line, so what you see is what can hit.
-export const MUZZLE = { voltkit: .30, pangnor: .24, pufflet: .24, zapolotl: .24, budzap: .27, sparail: .26, glintcub: .30, nimbli: .25, lambeau: .30, chipcub: .30, lavyke: .27, sproutodon: .33, droplet: .345, miko: .28, umbrelette: .30, ...fromLines(line => line.look.muzzle) };
-// How far past the body the blast first shows, for a fist held at full stretch.
-export const REACH = { droplet: .055 };

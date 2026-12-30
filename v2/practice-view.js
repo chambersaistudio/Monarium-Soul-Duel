@@ -1,4 +1,5 @@
 import {monari,portrait} from './data.js';
+import {basicGuide} from './combos.js';
 import {elementBadges} from './element-assets.js';
 import {elementColor,elementMark,moveChips} from './chips.js';
 import {MOVE_TYPES,moveType,slotType,moveDemo,typeTag} from './move-type.js';
@@ -12,7 +13,7 @@ export function matchupView(player,enemy,techniques=monari[player].techniques){
  const row=(slot,name,move,type,note)=>'<li style="--el:'+elementColor(move.element)+'"><span class="mv-band">'+elementMark(move.element)+'<small>'+slot+'</small></span><div><b>'+name+'</b><span class="chips">'+moveChips(move)+'</span><small>'+note+'</small><span class="mv-how">'+moveDemo(type)+typeTag(type)+'</span></div></li>';
  return {versus:'<div class="versus">'+corner(player,'You')+'<span class="versus-mark" aria-hidden="true">VS</span>'+corner(enemy,'Opponent')+'</div>',
   legend:'<div class="type-legend">'+['rush','stand','mid','long','ground'].map(t=>'<div>'+moveDemo(t)+'<b>'+MOVE_TYPES[t].label+'</b><small>'+MOVE_TYPES[t].hint+'</small></div>').join('')+'</div>',
-  moves:'<h3 class="part">'+m.name+'’s moves</h3><ul class="matchup-moves">'+row('Tap',m.basic.name,{element:m.basic.element||element,category:m.basic.category||'Physical'},slotType(m,'strike'),m.basic.summary)+row('Hold',m.moves[1],{element,category:'Physical'},slotType(m,'heavy'),'Hold Basic, then let go.')+techniques.map((t,i)=>row(i+1,t.name,t,moveType(m,t),t.summary)).join('')+row('★',m.moves[3],{element:m.burst?.element||element,category:m.burstCategory},slotType(m,'signature'),'Soul Burst. Ready when the Soul meter is full.')+'</ul>'};
+  moves:'<h3 class="part">'+m.name+'’s moves</h3><ul class="matchup-moves">'+row('Tap',m.basic.name,{element:m.basic.element||element,category:m.basic.category||'Physical'},slotType(m,'strike'),basicGuide(player))+row('Hold',m.moves[1],{element,category:'Physical'},slotType(m,'heavy'),'Hold Basic, then let go.')+techniques.map((t,i)=>row(i+1,t.name,t,moveType(m,t),t.summary)).join('')+row('★',m.moves[3],{element:m.burst?.element||element,category:m.burstCategory},slotType(m,'signature'),'Soul Burst. Ready when the Soul meter is full.')+'</ul>'};
 }
 export function practiceView(player,enemy,raw){
  const settings=practiceSettings(raw);

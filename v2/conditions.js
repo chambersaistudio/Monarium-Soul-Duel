@@ -14,7 +14,7 @@ export function applyMoveEffect(actor,target,action,firm=false){
  action.effectApplied=true;const notices=[];
  if(effect.auraDrain){const n=Math.min(target.aura,clamp(effect.auraDrain,0,12));target.aura-=n;if(n>0)notices.push('−'+Math.round(n)+' AURA');}
  if(effect.syncDrain){shiftSync(target,-clamp(effect.syncDrain,0,10));notices.push('SYNC DISRUPTED');}
- if(effect.weaken&&target.hp>0){addBoost(target,{...effect.weaken},'Weakened');notices.push('DEFENSE DOWN');}
+ if(effect.weaken&&target.hp>0){addBoost(target,{...effect.weaken},'Weakened');notices.push(effect.weaken.power?'POWER DOWN':'DEFENSE DOWN');}
  const id=effect.condition,rule=CONDITION_RULES[id];
  if(!rule||target.hp<=0||target.conditionImmunity[id]>0||target.conditions[id]?.left>0)return notices;
  if((id==='burn'||id==='poison')&&(target.conditions.burn?.left>0||target.conditions.poison?.left>0))return notices;

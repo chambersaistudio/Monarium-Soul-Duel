@@ -3,10 +3,12 @@
 // here is read back by collision, damage or AI, and the same action time always
 // gives the same picture, so pausing, hitstop and slow motion stay in step.
 import { TRACKS } from "./choreo-tracks.js";
-import { STAGE_TRACKS } from "./team-lines.js";
+import { STAGE_TRACKS, TEAM_LINES } from "./team-lines.js";
 import { STAGE_BASE, stageSkin } from "./stages.js";
 import { techniqueIdentity } from "./technique-identity.js";
 import { poseEdits } from "./pose-edits.js";
+import { COMBOS, hits } from "./combos.js";
+import { burstFor } from "./bursts.js";
 
 const TAU = Math.PI * 2;
 const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
@@ -20,10 +22,49 @@ export const choreographed = id => Object.hasOwn(TRACKS, id) || Object.hasOwn(ST
 export const poseCel = code => ({ clip: "pose-" + code[0], frame: Number(code[1]) - 1 });
 // Approved art that already shows its own full action keeps playing as drawn.
 const AUTHORED = /^move-reviewed/;
-const tracksOf = id => TRACKS[id] || STAGE_TRACKS[id];
-export const sheetsFor = id => (STAGE_TRACKS[id] || TRACKS[STAGE_BASE[id] || id])?.sheets || "ab";
-// Whose tracks a fighter plays right now: its grown body's own, where it has them.
-export const bodyId = actor => { const skin = stageSkin(actor.id, actor.stage || 1); return Object.hasOwn(STAGE_TRACKS, skin) ? skin : actor.id; };
+const drawnFrom = id => STAGE_TRACKS[id] || TRACKS[id] || TRACKS[STAGE_BASE[id]];
+// Everybody's tracks with their own combinations (combos.js) and Soul Burst (bursts.js) in them.
+const mixed = new Map();
+function tracksOf(id) {
+  if (!mixed.has(id)) mixed.set(id, mix(id));
+  return mixed.get(id);
+}
+function mix(id) {
+  const from = drawnFrom(id); if (!from) return null;
+  const s = { ...from, moves: { ...from.moves } }, rows = COMBOS[id], plan = burstFor(id);
+  const [, run, pre, , end] = from.strike.split("|").map(p => p.trim()), sprint = run && run !== "r run" ? run : from.basic[0].split("|")[1].trim() || run;
+  // A run-up starts from the stance it is already in, not from a crouch first.
+  const chain = (list, lead = from.ready) => `${from.ready} | ${sprint} | ${lead} | ${list.join(" ")} | ${end}`;
+  if (rows) {
+    const [first, second] = rows.map(hits), poses = list => list.map(h => h.split(".")[0]);
+    s.basic = rows.map(r => chain(hits(r)));
+    const three = first.length > 2 ? first.slice(0, 3) : [...first, ...second.filter(h => !poses(first).includes(h.split(".")[0]))].slice(0, 3), two = first.length > 1 ? first.slice(0, 2) : second.slice(0, 2);
+    s.strike = chain(three);
+    for (const [key, shape, byHand] of TEAM_LINES[STAGE_BASE[id] || id]?.shapes || []) if (!byHand && (shape === "combo" || shape === "flurry")) s.moves[typeof key === "number" ? (STAGE_BASE[id] || id) + "-" + key : key] = shape === "combo" ? chain(two, "a4.hop") : chain(three, "b4.turn");
+  }
+  if (plan) s.burst = plan.track.replace("RUN", sprint).replace(/^b1/, from.ready);
+  // Scorchodon keeps his head up. He never looks at the floor before he attacks.
+  if (id === "scorchodon") { const up = t => t && t.replace(/\ba1\b/g, "b1").replace(/\ba6\b/g, "b6"); for (const key of Object.keys(s.moves)) s.moves[key] = up(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = up(s[key]); }
+  // Down on the target: straight up into the air and down again, with nothing before it.
+  for (const key of Object.keys(s.moves)) s.moves[key] = straightUp(s.moves[key]);
+  for (const key of ["field", "charged", "strike", "ram"]) if (s[key]) s[key] = straightUp(s[key]);
+  return s;
+}
+// A slam or a stomp with a jump in it opens with the jump: no crouch, no gathering first.
+export function straightUp(text) {
+  const parts = text.split("|").map(p => p.trim()), first = parts[3].split(/\s+/)[0];
+  if (!/\.(slam|plant)\b/.test(first) || first.includes(">")) return text;
+  const [wind, run, pre] = parts, hop = /\b([a-z]\d)\.hop\b/.exec(wind + " " + pre)?.[1] || (/ leap$/.test(run) ? run.split(" ")[0] : "");
+  if (!hop) return text;
+  const down = parts[3].replace(".plant", ".slam");
+  if (!run) return [hop + ".soar", "", "", down, parts[4]].join(" | ");
+  return [hop + ".lift", run.split(" ")[0] + " soar", hop + ".hang", down, parts[4]].join(" | ");
+}
+export const sheetsFor = id => drawnFrom(id)?.sheets || "ab";
+// Whose tracks a fighter plays right now: always the body it is in.
+export const bodyId = actor => { const skin = stageSkin(actor.id, actor.stage || 1); return drawnFrom(skin) ? skin : actor.id; };
+// The creator's own edits (Move animator) belong to the young form's drawings, and to the grown bodies that copy it.
+const editsFor = id => poseEdits(STAGE_TRACKS[id] ? id : STAGE_BASE[id] || id);
 
 const parsed = new Map();
 const words = part => part.trim().split(/\s+/).filter(Boolean);
@@ -57,7 +98,7 @@ const LIBRARY = { bolt: "shoot", twins: "shoot", wave: "wave", feather: "wave", 
 export function trackFor(id, action, count = 1) {
   const text = drawnTrack(id, action, count);
   if (!text) return null;
-  const mine = poseEdits(id)[trackSlot(id, action, count)];
+  const mine = editsFor(id)[trackSlot(id, action, count)];
   return mine && validTrack(id, mine) ? mine : text;
 }
 export function drawnTrack(id, action, count = 1) {
@@ -94,6 +135,10 @@ const MOTIONS = {
   rise: (p, s) => ({ dy: .17 * Math.sin(Math.PI * clamp(s / .46)), dx: .05 * (1 - p), sy: 1 + .12 * spring(s), sx: 1 - .08 * spring(s), ghosts: s < .16 ? .6 : 0 }),
   slam: (p, s, hit) => hit < 0 ? { dy: .26 * clamp(-hit / .1), rot: .12, sy: 1.08, sx: .95, ghosts: .8 } : { sx: 1 + .20 * spring(hit, 11, 26), sy: 1 - .22 * spring(hit, 11, 26) },
   plant: (p, s, hit) => ({ dy: hit < 0 ? .12 * clamp(-hit / .07) : 0, sx: 1 + .16 * spring(Math.max(0, hit), 10, 26), sy: 1 - .18 * spring(Math.max(0, hit), 10, 26) }),
+  // A slam that starts from standing: up at once, over the top, and down on the hit.
+  lift: p => ({ dy: .20 * easeOut(p), sy: 1 + .10 * (1 - p), sx: 1 - .07 * (1 - p), ghosts: .7 }),
+  hang: p => ({ dy: .32 - .04 * p * p, rot: .05 + .07 * p }),
+  soar: p => ({ dy: .46 * Math.sin(Math.PI * clamp(p * .80 + .02)), sy: 1 + .10 * Math.exp(-p * 9), sx: 1 - .07 * Math.exp(-p * 9), rot: -.04 + .16 * smooth(p), ghosts: p < .4 || p > .8 ? .7 : .2 }),
   hop: p => ({ dy: .20 * Math.sin(Math.PI * clamp(p * .5 + .1)), sy: 1.05, sx: .97 }),
   fly: (p, s, hit) => ({ dy: .10 * Math.exp(-Math.max(0, hit) * 9), dx: .12 * Math.exp(-Math.max(0, hit) * 5), rot: .05, sx: 1 + .12 * spring(s, 12), sy: 1 - .08 * spring(s, 12), ghosts: hit < .08 ? 1 : 0 }),
   flip: (p, s) => ({ rot: TAU * easeOut(clamp(s / .34)), dy: .20 * Math.sin(Math.PI * clamp(s / .36)), ghosts: .4 }),
@@ -117,6 +162,7 @@ const GAITS = {
   gallop: s => ({ dy: .06 * Math.abs(Math.sin(s * 10.5)), rot: .09 * Math.sin(s * 21), sx: 1 + .05 * Math.sin(s * 21 + 1), ghosts: .7 }),
   hop: s => ({ dy: .11 * Math.abs(Math.sin(s * 9)), sy: 1 + .06 * Math.sin(s * 18), ghosts: .3 }),
   leap: s => ({ dy: .20 * Math.sin(Math.PI * clamp(s / .55 + .08, 0, .9)), rot: -.06 + .20 * clamp(s / .55), ghosts: 1 }),
+  soar: s => ({ dy: .20 + .12 * easeOut(clamp(s / .30)), rot: .02 + .05 * clamp(s / .4), ghosts: 1 }),
   glide: s => ({ dy: .09 + .02 * Math.sin(s * 9), rot: .04, ghosts: 1 }),
   swim: s => ({ dy: .06 + .035 * Math.sin(s * 13), rot: .13 * Math.sin(s * 13 + 1), sx: 1 + .04 * Math.sin(s * 26), ghosts: .8 }),
   corkscrew: s => ({ dy: .08, rot: s * 15, ghosts: 1 }),
@@ -138,7 +184,7 @@ function spread(list, t, from, to, duration, fallback) {
 
 // When each hit pose snaps in, just ahead of its own contact or release.
 // A clean throw adds two poses of its own: held overhead, then let go.
-const marksOf = action => action.kind === "projectile" ? action.shots
+const marksOf = action => action.finale?.length ? [...(action.kind === "projectile" ? action.shots : action.contacts), ...action.finale.map(f => f.at)] : action.kind === "projectile" ? action.shots
   : action.throwAt && action.clean ? [action.contacts[0], action.contacts[0] + .10, action.throwAt] : action.throwAt ? [action.contacts[0]] : action.contacts;
 export function hitTimes(action) {
   const marks = marksOf(action);
@@ -191,7 +237,7 @@ export function hitCues(id, action, count = 1) {
   const text = trackFor(id, action, count);
   if (!text) return null;
   const track = parseTrack(text);
-  const marks = action.throwAt || action.kind === "projectile" ? marksOf(action) : action.contacts || [action.contact ?? .55];
+  const marks = action.throwAt || action.finale?.length || action.kind === "projectile" ? marksOf(action) : action.contacts || [action.contact ?? .55];
   return { track, hits: marks.map((at, i) => ({ at, ...track.hits[i % track.hits.length] })) };
 }
 
@@ -215,6 +261,8 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
   }
   // Up in the air it beats its wings on the spot.
   if (air) { const beat = Math.sin(clock * 7 + side); return compose(s.dodge, { dy: .025 * beat, sy: 1 + .035 * beat, sx: 1 - .025 * beat, rot: .03 * Math.sin(clock * 2.3 + side) }); }
+  // A boxer never stands still: light on the toes, up and down.
+  if (s.bounce) { const step = Math.abs(Math.sin(clock * 5.2 + side)); return compose(s.ready, { dy: .034 * step, dx: .014 * Math.sin(clock * 2.6 + side), sy: .975 + .035 * step, sx: 1.02 - .025 * step }); }
   const breath = Math.sin(clock * s.tempo + side * 1.7);
   return compose(s.ready, { sy: 1 + .016 * breath, sx: 1 - .010 * breath, rot: s.floats ? .02 * Math.sin(clock * 1.3 + side) : 0, dy: lift });
 }
@@ -230,10 +278,9 @@ export function posesUsed(id) {
 export { MOTIONS, GAITS };
 // The pose sheets a duel needs for this fighter's equipped moves.
 export function sheetsUsed(id, techniques = []) {
-  id = STAGE_BASE[id] || id;
-  const s = TRACKS[id], used = new Set("ab");
+  const s = tracksOf(id), used = new Set("ab");
   if (!s) return [];
   const add = text => { if (text) for (const code of text.match(/[a-z](?=\d)|r(?= run)/g) || []) used.add(code); };
-  [...s.basic, s.charged, s.burst, s.dodge, ...Object.values(poseEdits(id)), ...techniques.flatMap(t => [trackFor(id, { technique: t, kind: t.kind || "melee", move: t.clip, animationClip: t.animationClip }), s.guards?.[techniqueIdentity(t)]])].forEach(add);
+  [...s.basic, s.charged, s.burst, s.dodge, ...Object.values(editsFor(id)), ...techniques.flatMap(t => [trackFor(id, { technique: t, kind: t.kind || "melee", move: t.clip, animationClip: t.animationClip }), s.guards?.[techniqueIdentity(t)]])].forEach(add);
   return [...used].filter(code => sheetsFor(id).includes(code)).map(code => "pose-" + code);
 }

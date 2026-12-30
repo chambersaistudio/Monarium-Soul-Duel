@@ -5,7 +5,8 @@ import { drawRigFX, drawRigImpact } from "./fx/index.js";
 import { drawStrikes } from "./fx/strikes.js";
 import { drawShot, bigShot, hasShotArt, HOME, GEM } from "./fx/shots.js";
 import { ACCENT } from "./fx/elements.js";
-import { choreographed } from "./choreo.js";
+import { bodyId, choreographed } from "./choreo.js";
+import { muzzleAt } from "./muzzle.js";
 // Effects use one creature-height as a drawing unit. All animation is sampled
 // from normalized action time, so pausing, mirroring, and hitstop stay in sync.
 export const IMPACT_TIME = Object.freeze({
@@ -226,14 +227,14 @@ function vine(c, x, y, height, lean, wave, p, width = 0.052) {
   shard(c, tip[0], tip[1], -1.37, 0.078, 0.032, p.light);
 }
 
-function charge(c, id, p, t, move) {
+function charge(c, id, p, t, move, from = null) {
   const progress = phase(t, 0, move === "strike" ? 0.27 : 0.38);
   if (progress === 0 || progress === 1) return;
   const intensity = Math.sin(progress * Math.PI);
   c.save();
   c.globalAlpha *= intensity;
-  const x = 0.17,
-    y = -0.47,
+  const x = from ? from.x : 0.17,
+    y = from ? -from.up : -0.47,
     r = move === "signature" ? 0.52 : 0.33;
   for (let i = 0; i < (move === "strike" ? 5 : 10); i++) {
     const theta = i * 2.4 + progress * 0.9,
@@ -802,18 +803,22 @@ export function drawMoveFX(
 }
 
 // Physics owns the position; these motifs only decorate that position.
-export function drawLiveProjectile(ctx, shot, x, y, radius, time) {
+// `path`: how far it has visibly come from the mouth or hand, in radii, and which way it points.
+export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
   const p = shot.action.technique?.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element);
   if (!p) return;
-  ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius);
+  ctx.save(); ctx.translate(x, y); if (path?.angle) ctx.rotate(path.angle); ctx.scale(radius, radius);
+  const breath = (shot.action.technique?.motion || shot.action.motion) === "breath", gone = path?.flown ?? (Number.isFinite(shot.distance) ? shot.distance / (shot.radius || 1) : 9);
+  // A breath is as thin as the mouth it leaves, and opens on the way.
+  const wide = breath ? .42 + .58 * clamp(gone / 6) : 1; if (breath) ctx.scale(wide, wide);
   // A trail grows out of the muzzle; it never reaches back through the body.
-  if (shot.action.technique?.motion !== "breath" && shot.actor.id !== "lavyke" && Number.isFinite(shot.distance) && shot.radius > 0 && shot.distance < shot.radius * 6) {
+  if (!breath && shot.actor.id !== "lavyke" && Number.isFinite(shot.distance) && shot.radius > 0 && shot.distance < shot.radius * 6) {
     // The big effects swell out of the hand; the older ones are cut at it.
     if (bigShot(shot.actor.id, shot.action)) { const grow = .42 + .58 * Math.sin(Math.PI / 2 * clamp(shot.distance / (shot.radius * 4.5))); ctx.scale(grow, grow); }
     else { const back = shot.distance / shot.radius + .7, facing = Math.sign(shot.vx) || 1; ctx.beginPath(); ctx.rect(facing > 0 ? -back : -9, -9, back + 9, 18); ctx.clip(); }
   }
   const own = shot.actor.id === "sproutodon" ? shot.action.technique?.motion === "wave" : shot.actor.id === "droplet" ? techniqueIdentity(shot.action.technique) === "aqua-splash" : hasShotArt(shot.actor.id);
-  if(shot.action.technique?.shared||own||shot.action.motion==="slash"){ctx.scale(Math.sign(shot.vx)||1,1);drawShot(ctx,shot.actor.id,shot.action,p,time,{leaf,bubble,flame},Number.isFinite(shot.distance)?shot.distance/(shot.radius||1):9);}
+  if(shot.action.technique?.shared||own||shot.action.motion==="slash"){ctx.scale(Math.sign(shot.vx)||1,1);drawShot(ctx,shot.actor.id,shot.action,p,time,{leaf,bubble,flame},gone/wide);}
   else if(surveyMonari[shot.actor.id])surveyProjectile(ctx,shot,p,time);
   else if (shot.actor.id === "uvee") {
     const wave = techniqueIdentity(shot.action.technique) === "uvee-orbital-wave";
@@ -896,6 +901,8 @@ export function drawLiveActionFX(ctx, args) {
   const t = clamp(a.t / a.duration), hit = a.contact;
   const key = techniqueIdentity(a.technique);
   ctx.save();
+  // The grand ending of a Soul Burst is drawn by fx/bursts.js.
+  if (a.kind === 'area' && a.plan) { ctx.restore(); return; }
   if (a.kind === 'area') {
     // Keep the warning and growth inside the actual aimed ground region.
     ctx.translate(aimX, groundY); ctx.scale(size * a.dir, size);
@@ -968,7 +975,10 @@ export function drawLiveActionFX(ctx, args) {
       } else if(actor.id==='sproutodon') {
         for(let i=0;i<4;i++)leaf(ctx,.15+Math.cos(time*4+i*1.57)*.13,-.60+Math.sin(time*4+i*1.57)*.08,.13,time+i,p);
         ellipse(ctx,.20,-.48,.065*build,.085*build,p.light);
-      } else if(a.motion!=='slash'&&!a.cannon) charge(ctx,actor.id,p,Math.min(.37,t/(a.shots?.[0]??.3)*.37),a.move);
+      } else if(a.motion!=='slash'&&!a.cannon) {
+        // Gathers where it will leave from.
+        charge(ctx,actor.id,p,Math.min(.37,t/(a.shots?.[0]??.3)*.37),a.move,muzzleAt(bodyId(actor),a,actor.basicCount));
+      }
     }
     ctx.restore();return;
   }
@@ -979,7 +989,7 @@ export function drawLiveActionFX(ctx, args) {
       const reach=((a.profile?.reach??.145)+(a.profile?.reach>.46?across:0))*span/size,active=a.phase==='attack';
       if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
       if(key==='vine-lash'&&active)leafJab(ctx,p,t,reach,hit);
-      if(actor.id==='flarepaw'&&active)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
+      if(actor.id==='flarepaw'&&active&&!a.basic&&!a.plan)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
       ctx.save();const drawn=drawStrikes(ctx,{actor,action:a,reach,time,p,tools:{flame,leaf,bubble,shard}});ctx.restore();
       if(drawn){ctx.restore();return;}
     }
@@ -1038,7 +1048,7 @@ export function drawLiveBackFX(ctx, args) {
   const {actor, action:a, x, y, size, time} = args;
   const p = ink[actor.id];
   if (!p || !a || a.kind !== 'melee' || a.phase === 'startup' || !(size > 0)) return;
-  const t = clamp(a.t / a.duration), burst = a.move === 'signature';
+  const t = clamp(a.t / a.duration), burst = a.move === 'signature' && !a.plan;
   if (actor.id === 'droplet' && (burst || techniqueIdentity(a.technique) === 'breaker-ram')) {
     const fade = 1 - phase(t, a.contact + .02, a.contact + .14);
     if (!fade) return;
@@ -1052,11 +1062,11 @@ const time0=hit=>hit.x*7+1-hit.life;
 export function drawLiveImpact(ctx, hit, x, y, span) {
   const p=ink[hit.id]&&inkFor(hit.id,hit.element);if(!p)return;
   if(drawRigImpact(ctx,hit,x,y,span))return;
-  const u=clamp(1-hit.life/(hit.duration||.2)),r=span*(.02+.07*burst(u));
+  const u=clamp(1-hit.life/(hit.duration||.2)),r=span*(hit.move==='signature'?.02+.06*burst(u):.012+.040*burst(u));
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-u;
   const plain=hit.element==='neutral'||hit.element==='ice';
   const accent=ACCENT[GEM.has(hit.id)&&hit.element==='stone'?'ice':hit.element==='wind'?'':hit.element];
-  if(hit.kind!=='melee'&&accent){ctx.globalAlpha=1;accent(ctx,0,0,span*.085,time0(hit),u,{white:'#fff'},p,{leaf});}
+  if(hit.kind!=='melee'&&accent){ctx.globalAlpha=1;accent(ctx,0,0,span*(hit.move==='signature'?.085:.055),time0(hit),u,{white:'#fff'},p,{leaf});}
   else if(hit.id==='droplet'&&!plain){
     for(let i=0;i<8;i++){const angle=i*TAU/8; bubble(ctx,Math.cos(angle)*r,Math.sin(angle)*r,r*(i%2?.17:.25),p);}
   }else if(hit.id==='sproutodon'&&!plain){

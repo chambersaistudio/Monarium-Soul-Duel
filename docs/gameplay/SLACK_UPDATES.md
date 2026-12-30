@@ -101,3 +101,7 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179865225471504
 ## Dec 30, 2026 · Version 3.10: one stroke, floating orbs, lava webs, support moves and flight
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.11: fuller basics, real Soul Bursts, effects from the right place
+
+Posted in #monarium-game right after the release.

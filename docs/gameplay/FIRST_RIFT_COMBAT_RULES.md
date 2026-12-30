@@ -108,3 +108,22 @@ A basic attack is Neutral in damage and looks, unless it is a shot. The element 
 
 Luminox floats for up to ten seconds with six orbs (`v2/hover.js`). Each tap fires one beam. A beam does 24% of a Soul Burst, so all six do 144%. Each one can be stepped, guarded or missed on its own, and shots can hit him while he floats. An opponent's orb swells for 0.4 seconds before it fires.
 
+## Growing basics (3.11)
+
+`v2/combos.js` holds three combinations for every body and stage. No hand hits twice in a row unless a real fighter would (a double jab).
+
+| Stage | Hits | Worth of the whole combination | Last hit |
+| --- | --- | --- | --- |
+| First | 1 to 2, fighters 3 | .92 / 1.00 / 1.08 | Neutral |
+| Second | 3 | 1.08 | A 25 to 30% chance of its gift, or +10% Critical |
+| Final | 3 to 4 | 1.08 / 1.16 | The same gift, and it carries the Monari's element |
+
+Gifts: Fire burns, Water and Ice slow, Flora poisons, Thunder and Cosmic drain 6 Aura, Light shakes Sync by 5, Dark lowers power, Stone lowers defense, Wind, Steel and Neutral are Critical more often. Practice mode writes each one out under Tap.
+
+## Soul Bursts in three acts (3.11)
+
+`v2/bursts.js`: a rush, blasts of its element, then a grand ending drawn only for Soul Bursts (`v2/fx/bursts.js`). The whole Burst shares one damage budget; more acts do not add damage. A warning circle shows where the ending lands. Umbrelet, Miko, Luminox, Tidelet and Tidelash keep their approved ones.
+
+## Where an effect starts (3.11)
+
+`v2/anchors.js` has the mouth, front and height of every pose (made by `tools/hd-art/anchors/measure.py`; mouths read by hand in `mouths.json`). Breath leaves the mouth and aims at the target, down at a smaller one. Run `measure.py` again after changing a pose. Ground moves leap at once, with no charge pose first. Tidelet's Tide Whip stretches to the target at any distance.

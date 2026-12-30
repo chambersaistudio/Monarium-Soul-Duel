@@ -262,7 +262,7 @@
 | Morning Dew | Status | Support | — | 19 | 14s | Restores 13% HP (20% in sunlight) | Drinks through its leaf. Heals 13% HP, or 20% in sunlight. | Mosslet 15 |
 | Old Growth | Physical | Ground strike | 44 | 35 | 10.5s | Target takes 15% more damage for 6s | A hundred years of roots come up at once. The target takes 15% more damage for 6 seconds. | Mosslet 70 |
 | Petal Gust | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of leaves that knocks the target back. | Bloomfawn 40, Budzap 50, Flora Vivix 60, Halotus 45, Monarum 25, Pufflet 25, Sylphox 45 |
-| Petal Jabs | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | Two quick punches wrapped in petals. | Flora Vivix 1 |
+| Petal Jabs | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A quick punch and a swing of the tail, wrapped in petals. | Flora Vivix 1 |
 | Petal Spiral | Special | Long range | 30 | 34 | 8s | Damage only. | Twirls and blows two spirals of petals. | Bloomfawn 10 |
 | Photosynthesis | Status | Support | — | 20 | 14s | Restores 14% HP (24% in sunlight) | Turns light into energy. Heals 14% HP, or 24% in sunlight. | Sproutodon 15 |
 | Pollen Bomb | Special | Ground strike | 32 | 26 | 7s | Slow · 3s | A flower pops open under the target. Slows them. | Flora Vivix 50 |
@@ -289,7 +289,7 @@
 | Vine Rush | Physical | Run-up | 19 | 18 | 3.5s | Damage only. | Two punches and a kick, all in one quick rush. | Fernix 1 |
 | Vine Snare | Physical | Ground strike | 26 | 28 | 5s | Slow · 2.5s | Stomps one foot. Vines grab the target from below. | Sproutodon 7 |
 | Weed Whacker | Physical | Counter | 26 | 25 | 7s | Pushes back on a clean hit | Spins with both arms out. The lawn has never looked better. | Flora Vivix 10 |
-| Wild Garden | Physical | Run-up | 43 | 34 | 10s | Damage only. | Punch, uppercut, tail, and the whole garden comes with it. | Flora Vivix 70 |
+| Wild Garden | Physical | Run-up | 43 | 34 | 10s | Damage only. | Punch, tail, uppercut, and the whole garden comes with it. | Flora Vivix 70 |
 | Wildwood Eruption | Physical | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Sproutodon |
 
 ## Ice
@@ -444,7 +444,7 @@
 | Focus Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of pure Aura. | Aquari 999, Aurelle 999, Bloomfawn 999, Budzap 999, Celphin 999, Chipcub 999, Duskhare 999, Fernix 999, Flarepaw 999, Foamlet 999, Gemora 999, Glacia 999, Glintcub 999, Gravarok 999, Halotus 999, InferX 999, Kitserah 999, Lambeau 999, Lavyke 999, Light Vivix 999, Luminox 999, Lunepi 999, Miko 999, Monarum 999, Mosslet 999, Mu 999, Nimbli 999, Noctyst 999, Pangnor 999, Prismaris 999, Pufflet 999, Pyrumew 999, Quartzen 999, Ragrin 999, Serpentide 999, Shadynt 999, Solynx 999, Sparail 999, Spinlet 999, Sproutodon 999, Stellison 999, Umbrelet 999, Uvee 999, Voltigra 999, Voltkit 999, Wispiki 999, Zapolotl 999 |
 | Forgiveness | Special | Long range | 30 | 25 | 7s | Pushes back on a clean hit | A gentle white wave. It’s stronger than it looks. | Aurelle 60 |
 | Fox Fire | Special | Run-up | 11 | — | — | Damage only. | A soft paw and a quick bite. | Kitserah |
-| Garden Jab | Physical | Run-up | 11 | — | — | Damage only. | Jab, uppercut. Petals fall out both times. | Flora Vivix |
+| Garden Jab | Physical | Run-up | 11 | — | — | Damage only. | Punch, tail, uppercut. Petals fall out every time. | Flora Vivix |
 | Gill Tap | Special | Run-up | 11 | — | — | Damage only. | A quick tap with its electric gills. | Zapolotl |
 | Grumpy Peck | Physical | Run-up | 11 | — | — | Damage only. | One peck and one kick with both feet. | Boltling |
 | Hell Claw | Physical | Run-up | 11 | — | — | Damage only. | A claw and a bite, and neither one is a warning. | InferX |
@@ -453,7 +453,7 @@
 | Hunter’s Chain | Physical | Run-up | 33 | 26 | 7s | Damage only. | Claw, bite, tail. No wasted movement. | Lunyx 50 |
 | Imp Swipe | Physical | Run-up | 11 | — | — | Damage only. | A sneaky swipe and a headbutt. | Lunepi |
 | Inner Stillness | Status | Support | — | 14 | 12s | Clears conditions · +15 Sync · Damage +15% for 8s | Closes his eyes and focuses. Removes bad conditions, restores 15 Sync and makes him hit 15% harder for 8 seconds. | Miko 50 |
-| Jab and Hook | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A quick punch and a big one right behind it. | Vivix 1 |
+| Jab and Hook | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A quick jab, a cross, and a big hook right behind them. | Vivix 1 |
 | Leaf Nip | Special | Run-up | 11 | — | — | Damage only. | A quick nip that gives a tiny shock. | Budzap |
 | Low Sweep | Physical | Counter | 22 | 18 | 4s | Slow · 2.5s | Drops low and sweeps the ground. Anyone running in is tripped and Slowed. | Miko 3 |
 | Lynx Claws | Physical | Run-up | 11 | — | — | Damage only. | Quick claws and a pounce. | Voltkit |
@@ -463,7 +463,7 @@
 | Moon Tap | Special | Run-up | 11 | — | — | Damage only. | A light push and a turn. It looks gentle, and it isn’t. | Mu |
 | Moonlit Focus | Status | Support | — | 14 | 12s | Damage +12%, Speed +20% for 8s | Looks up at the moon. It is 20% faster and hits 12% harder for 8 seconds. | Lunyx 15 |
 | Night Howl | Special | Long range | 26 | 27 | 7s | Disrupts 8 Sync | One long roar that shakes the target’s Sync by 8. | Lunyx 10 |
-| One-Two | Physical | Run-up | 11 | — | — | Damage only. | A straight punch and an uppercut. Simple, clean, perfect. | Vivix |
+| One-Two | Physical | Run-up | 11 | — | — | Damage only. | Jab, cross, hook. Simple, clean, perfect. | Vivix |
 | Pebble Punch | Physical | Run-up | 11 | — | — | Damage only. | One heavy punch, then another one. | Mosslet |
 | Petal Tap | Special | Run-up | 11 | — | — | Damage only. | A light tap with a puff of petals. | Bloomfawn |
 | Petal Waltz | Special | Counter | 23 | 22 | 6s | Pushes back on a clean hit | Turns around once with all its wings open. Pushes back anyone close. | Aurelle 7 |
@@ -473,7 +473,7 @@
 | Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A heavy shove with his whole body. | Aquari 999, Aurelle 999, Bloomfawn 999, Boltling 999, Budzap 999, Celphin 999, Chipcub 20, Corali 999, Dark Vivix 999, Droplet 20, Duskhare 999, Fernix 20, Flareodon 20, Flarepaw 999, Flora Vivix 999, Foamlet 999, Gemora 999, Glacia 999, Glintcub 999, Gravarok 20, Halotus 999, InferX 999, Kitserah 999, Lambeau 20, Lavyke 999, Light Vivix 999, Luminox 999, Lunepi 999, Lunyx 20, Miko 999, Monarum 999, Mosslet 20, Mu 999, Nimbli 999, Noctyst 999, Pangnor 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Serpentide 999, Shadynt 999, Solynx 999, Sparail 20, Spinlet 999, Sproutodon 20, Stellison 999, Sylphox 999, Tidelet 20, Umbrelet 999, Uvee 999, Vivix 20, Voltiger 20, Voltigra 20, Voltkit 999, Voltrix 20, Wispiki 999, Zapolotl 999, Zephyroo 20 |
 | Pulse Paw | Physical | Run-up | 18 | 18 | 3.2s | Damage only. | Three quick paw strikes. The damage is split between them. | Aquari 999, Bloomfawn 999, Budzap 999, Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Flareodon 30, Flarepaw 999, Flora Vivix 999, Gemora 999, Glacia 999, Glintcub 999, Halotus 999, InferX 999, Kitserah 999, Light Vivix 999, Luminox 999, Lunyx 30, Miko 999, Mosslet 999, Mu 999, Noctyst 999, Pufflet 999, Pyrumew 999, Quartzen 999, Ragrin 999, Sylphox 999, Tidelet 30, Umbrelet 999, Uvee 999, Vivix 30, Voltiger 30, Voltigra 999, Voltkit 999, Wispiki 999, Zapolotl 999 |
 | Pup Claw | Physical | Run-up | 11 | — | — | Damage only. | A quick swipe and a jumping bite. | Flareodon |
-| Quartz Knuckle | Physical | Run-up | 11 | — | — | Damage only. | A slow, heavy punch and an uppercut. | Quartzen |
+| Quartz Knuckle | Physical | Run-up | 11 | — | — | Damage only. | A slow, heavy punch, a crystal elbow and an uppercut. | Quartzen |
 | Quickstep Combination | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two quick punches and a snap kick. The damage is split between them. | Miko 15 |
 | Quiet Claw | Physical | Run-up | 11 | — | — | Damage only. | One claw you don’t see and one bite you do. | Lunyx |
 | Rainbow Knockout | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Vivix |
@@ -484,7 +484,7 @@
 | Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by pure Aura. | Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Flarepaw 999, Flora Vivix 999, Light Vivix 999, Miko 999, Mosslet 999, Quartzen 999, Ragrin 999, Umbrelet 999, Vivix 60, Voltigra 999, Wispiki 999 |
 | Rising Uppercut | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Miko |
 | Scrap | Physical | Run-up | 11 | — | — | Damage only. | Fast punches and a tail swing. | Dark Vivix |
-| Serpent Snap | Physical | Run-up | 11 | — | — | Damage only. | Two fast bites from a very long neck. | Serpentide |
+| Serpent Snap | Physical | Run-up | 11 | — | — | Damage only. | A fast bite from a very long neck, and a tail right behind it. | Serpentide |
 | Shade Claw | Physical | Run-up | 11 | — | — | Damage only. | A quick claw swipe. | Umbrelet |
 | Shadow Leap | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lunyx |
 | Shard Claws | Special | Run-up | 11 | — | — | Damage only. | Two quick swipes with crystal claws. | Gemora |
@@ -497,7 +497,7 @@
 | Star Swipe | Special | Run-up | 11 | — | — | Damage only. | A cute little swipe and a bonk with golden horns. | Solynx |
 | Sting Tap | Special | Run-up | 11 | — | — | Damage only. | A soft-looking tap with a very sharp sting. | Stellison |
 | Sunny Paws | Physical | Run-up | 11 | — | — | Damage only. | Friendly little punches that still hurt. | Light Vivix |
-| Ten Count | Physical | Run-up | 33 | 26 | 7s | Damage only. | Punch, uppercut, tail. Somebody start counting. | Vivix 50 |
+| Ten Count | Physical | Run-up | 33 | 26 | 7s | Damage only. | Jab, cross, uppercut. Somebody start counting. | Vivix 50 |
 | Trunk Boop | Special | Run-up | 11 | — | — | Damage only. | A boop with the trunk, then a very serious headbutt. | Monarum |
 | Tusk Bump | Physical | Run-up | 11 | — | — | Damage only. | A low bump with its tusks. | Chipcub |
 | Twin Pulses | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of pure Aura. Each one does half the damage. | Aquari 999, Aurelle 999, Bloomfawn 999, Boltling 999, Budzap 999, Celphin 999, Corali 999, Dark Vivix 999, Flarepaw 999, Flora Vivix 999, Foamlet 999, Gemora 999, Glacia 999, Glintcub 999, Halotus 999, Kitserah 999, Lavyke 999, Light Vivix 999, Luminox 999, Lunepi 999, Monarum 999, Mu 999, Nimbli 999, Noctyst 999, Pangnor 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Ragrin 999, Serpentide 999, Shadynt 999, Solynx 999, Spinlet 999, Stellison 999, Sylphox 999, Umbrelet 999, Uvee 999, Voltkit 999, Wispiki 999, Zapolotl 999 |
@@ -556,7 +556,7 @@
 | Crag Burst | Physical | Ground strike | 30 | 34 | 8s | Damage only. | Slams both paws down. The ground cracks open under the target. | Chipcub 10 |
 | Crag Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by stone. | Gravarok 999, Lavyke 35, Zephyroo 35 |
 | Crystal Ground | Status | Support | — | 18 | 14s | Stone attacks +25% for 15s, for everyone | Crystals grow out of the floor for 15 seconds, and Stone attacks hit 25% harder. It stays when you switch partners. | Quartzen 25 |
-| Crystal Knuckles | Physical | Run-up | 21 | 19 | 3.8s | Damage only. | One straight punch and one big uppercut with crystal fists. | Quartzen 1 |
+| Crystal Knuckles | Physical | Run-up | 21 | 19 | 3.8s | Damage only. | One straight punch and one crystal elbow, as hard as they look. | Quartzen 1 |
 | Crystal Lash | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Gemora |
 | Crystal Ray | Special | Long range | 27 | 28 | 6.5s | Damage only. | The orbs line up and fire one hard beam of crystal light. | Luminox 3 |
 | Crystal Resonance | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync | Plays one clear note. Crystals burst out under the target, and it loses Sync. | Prismaris 10 |
@@ -751,7 +751,7 @@
 | Trench Pressure | Special | Ground strike | 44 | 35 | 10.5s | Slow · 4s | The weight of the deep sea falls on one spot. Slows the target. | Aquari 70 |
 | Tsunami Stampede | Physical | Run-up | 42 | 33 | 10s | Pushes back on a clean hit | Charges in with a giant wave behind it. Light hits can’t stop it, and it knocks the target back. | Lambeau 70 |
 | Twin Droplets | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of water. Each one does half the damage. | Aquari 30, Aurelle 65, Celphin 999, Corali 40, Flora Vivix 55, Foamlet 40, Halotus 55, Monarum 35, Pufflet 45, Serpentide 40, Sproutodon 25, Zapolotl 999 |
-| Twin Fangs | Physical | Run-up | 21 | 19 | 3.8s | Damage only. | Bites low, then bites again before you can step away. | Serpentide 1 |
+| Twin Fangs | Physical | Run-up | 21 | 19 | 3.8s | Damage only. | Bites, then its tail comes round before you can step away. | Serpentide 1 |
 | Twin Tide Blades | Physical | Run-up | 21 | 19 | 3.6s | Damage only. | Two water blades grow out of its paws. One slash, then a second one on the way back. | Tidelet 1 |
 | Twin Tide Tempest | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Tidelet |
 | Typhoon Kicks | Physical | Run-up | 32 | 26 | 6.5s | Damage only. | A swipe, a punch, a dropkick and a hammer smash. The damage is split between the four hits. | Droplet 60 |
@@ -832,4 +832,4 @@
 | Wind Wheel | Physical | Counter | 25 | 23 | 7s | Damage only. | Curls into a ring and spins like a pinwheel. | Sylphox 10 |
 | Wing Clap | Physical | Counter | 23 | 21 | 6s | Pushes back on a clean hit | Claps one wing round. The wind knocks back anyone close. | Boltling 7 |
 | Wing Fold | Status | Support | — | 14 | 12s | Damage taken −22% for 8s | Folds a wing in front. It takes 22% less damage for 8 seconds. | Zephyroo 15 |
-| Zephyr Fangs | Physical | Run-up | 32 | 24 | 7s | Damage only. | Three bites from three directions. | Sylphox 50 |
+| Zephyr Fangs | Physical | Run-up | 32 | 24 | 7s | Damage only. | A claw, a bite and a tail, from three directions. | Sylphox 50 |

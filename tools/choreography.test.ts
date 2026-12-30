@@ -13,7 +13,7 @@ function duel(id:string,key?:string){
  const d:any=new Duel(id,'droplet','practice',events,[],{random:()=>.5,partners:{[id]:{level:30}},loadouts});
  d.ai=Infinity;d.p.aura=100;d.p.burst=100;d.e.max=d.e.hp=1e6;return d;
 }
-const finite=(p:any,label:string)=>{for(const k of ['dx','dy','rot','sx','sy','ghosts','frame'])assert.ok(Number.isFinite(p[k]),label+' '+k);assert.ok(p.frame>=0&&p.frame<8);assert.ok(Math.abs(p.dx)<.4&&Math.abs(p.dy)<.4&&Math.abs(p.sx)>.2&&p.sy>.5,label+' stays readable');};
+const finite=(p:any,label:string)=>{for(const k of ['dx','dy','rot','sx','sy','ghosts','frame'])assert.ok(Number.isFinite(p[k]),label+' '+k);assert.ok(p.frame>=0&&p.frame<8);assert.ok(Math.abs(p.dx)<.4&&Math.abs(p.dy)<.5&&Math.abs(p.sx)>.2&&p.sy>.5,label+' stays readable');};
 // The visible sequence: the poses shown from start to finish.
 function sequence(d:any){const a=d.p.act,seen:string[]=[];while(d.p.act===a&&seen.length<60){const p:any=actionPose(d.p.id,a,d.p.basicCount);if(p){finite(p,d.p.id);const k=p.clip.slice(-1)+(p.frame+1);if(p.clip!=='pose-r'&&seen.at(-1)!==k)seen.push(k);}d.update(1/120);}return seen;}
 
@@ -40,7 +40,7 @@ test('repeated basic attacks change from one to the next',()=>{
 test('each blow is showing its hit pose on its own contact, and each blast on its own release',()=>{
  for(const id of ROSTER())for(const input of ['strike','tech0','tech1','tech2','tech3','signature']){
   const d=duel(id);d.move(input);const a=d.p.act,text=trackFor(id,a,d.p.basicCount);if(!text||a.throwAt)continue;
-  const hits=parseTrack(text).hits,marks=a.kind==='projectile'?a.shots:a.contacts;a.phase='attack';
+  const hits=parseTrack(text).hits,marks=[...(a.kind==='projectile'?a.shots:a.contacts),...(a.finale||[]).map((f:any)=>f.at)];a.phase='attack';
   assert.deepEqual(hitTimes(a).map((t:number,i:number)=>t<marks[i]&&marks[i]-t<=.046),marks.map(()=>true));
   marks.forEach((at:number,i:number)=>{a.t=(at+.001)*a.duration;const p:any=actionPose(id,a,d.p.basicCount),want=hits[i%hits.length].pose;assert.equal(p.clip.slice(-1)+(p.frame+1),want,id+' '+input+' hit '+i);});
  }

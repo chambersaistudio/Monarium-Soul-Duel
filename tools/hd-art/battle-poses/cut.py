@@ -36,7 +36,7 @@ INK = (12, 13, 18)
 SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
-SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066}
+SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
@@ -47,6 +47,8 @@ MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
 MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane arachnixor frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
     gravarok lunovir pyrumew pyranima seraphox aurelis vivix noxvane""".split()}
 MIRROR |= {("voltiger", "b", 3)}
+# Drawn looking away from the opponent (version 3.11).
+MIRROR |= {("scorchodon", "a", n) for n in (1, 6, 7)} | {("pyranima", "a", 4), ("aegarthund", "a", 7), ("tempestik", "b", 7)}
 # Version 3.8, drawn with Sunburst: the otter pup looks left on most of its sheet.
 MIRROR |= {("tidelet", "a", n) for n in (1, 3, 4, 7)} | {("tidelet", "b", n) for n in (1, 2, 3, 5)}
 # Evolved stages (v2/stages.js). They have no idle clip to be measured against, so

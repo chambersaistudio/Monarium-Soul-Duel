@@ -51,9 +51,13 @@ export function drawBlades(c, actor, pose, time, layer) {
   const grow = act.kind === "melee" && act.phase !== "startup" ? 1 : easeOut(phase(t, .02, .14)), leave = smooth(phase(t, last + .12, last + .26)), alpha = grow * (1 - leave); if (alpha <= .02) return;
   const crack = closing || !hit ? 0 : phase(since, -.07, .05), whip = pulse(phase(since, -.06, .26)), long = act.technique?.blades > 1 ? act.technique.blades : 1.35;
   const [x, y, rest] = paws[layer], skin = actor.stage > 1 ? "tidelash" : "tidelet", size = LENGTH[skin], striking = !closing && hit && since > -.07;
+  // Cracked from where it stands, a blade grows until its point is on the target, however
+  // far away that is and however small the paw it grew from.
+  const across = act.profile?.travel === 0 && striking && actor.gap ? Math.max(size * long, Math.min(3, actor.gap - (x - .5) + .06)) : 0;
   // Pulled back and trailing until the crack, a little past the mark, then settled.
   const side = layer ? 1 : -1, wind = closing ? .10 * Math.sin(time * 24 + layer) : hit && !striking ? -.25 * side : 0;
   const swing = striking ? mix(-1.55 * side, .22 * side, easeOut(crack)) * (since < .16 ? 1 : mix(1, .3, phase(since, .16, .3))) : wind, bend = striking ? mix(1.5, -.35, easeOut(crack)) * side : closing ? -.5 : .25 * side + .08 * Math.sin(time * 5 + layer);
-  blade(c, x - .5, y - .8789, rest + swing, bend, size * grow * mix(1, long, whip), size * .20, time, layer * 3 + 1, alpha);
-  if (layer && striking) drawBurst(c, x - .5 + Math.cos(rest) * size * 1.1, y - .8789 + Math.sin(rest) * size * 1.1, phase(since, -.01, .32), INK, { count: 9, reach: .22, seed: n + 4, aim: rest, spread: 2.2, gravity: .16, size: .026 });
+  const aim = across ? mix(rest, .10 - .16 * side, easeOut(crack)) : rest;
+  blade(c, x - .5, y - .8789, aim + swing * (across ? 1 - .6 * whip : 1), bend * (across ? .35 : 1), across ? mix(size, across, easeOut(Math.min(1, whip * 1.6))) * grow : size * grow * mix(1, long, whip), size * (across ? .26 : .20), time, layer * 3 + 1, alpha);
+  if (layer && striking) drawBurst(c, x - .5 + Math.cos(aim) * (across || size * 1.1), y - .8789 + Math.sin(aim) * (across || size * 1.1), phase(since, -.01, .32), INK, { count: 9, reach: .22, seed: n + 4, aim: rest, spread: 2.2, gravity: .16, size: .026 });
 }

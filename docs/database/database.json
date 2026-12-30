@@ -29798,7 +29798,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "A slow, heavy punch and an uppercut.",
+   "description": "A slow, heavy punch, a crystal elbow and an uppercut.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -29864,7 +29864,7 @@
    "cooldown": 3.8,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "One straight punch and one big uppercut with crystal fists.",
+   "description": "One straight punch and one crystal elbow, as hard as they look.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -32150,7 +32150,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "A straight punch and an uppercut. Simple, clean, perfect.",
+   "description": "Jab, cross, hook. Simple, clean, perfect.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -32214,9 +32214,9 @@
    "power": 20,
    "aura": 18,
    "cooldown": 3.4,
-   "hits": 2,
+   "hits": 3,
    "effect": "Damage only.",
-   "description": "A quick punch and a big one right behind it.",
+   "description": "A quick jab, a cross, and a big hook right behind them.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -32326,7 +32326,7 @@
    "cooldown": 7,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Punch, uppercut, tail. Somebody start counting.",
+   "description": "Jab, cross, uppercut. Somebody start counting.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -33272,7 +33272,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Two fast bites from a very long neck.",
+   "description": "A fast bite from a very long neck, and a tail right behind it.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -33338,7 +33338,7 @@
    "cooldown": 3.8,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Bites low, then bites again before you can step away.",
+   "description": "Bites, then its tail comes round before you can step away.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -33954,7 +33954,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Jab, uppercut. Petals fall out both times.",
+   "description": "Punch, tail, uppercut. Petals fall out every time.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -34020,7 +34020,7 @@
    "cooldown": 3.4,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Two quick punches wrapped in petals.",
+   "description": "A quick punch and a swing of the tail, wrapped in petals.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -34152,7 +34152,7 @@
    "cooldown": 10,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Punch, uppercut, tail, and the whole garden comes with it.",
+   "description": "Punch, tail, uppercut, and the whole garden comes with it.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -34570,7 +34570,7 @@
    "cooldown": 7,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Three bites from three directions.",
+   "description": "A claw, a bite and a tail, from three directions.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [

@@ -77,7 +77,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.10";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.11";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -207,6 +207,7 @@ function drawBattle() {
   const top = app.getBoundingClientRect().top, topOf = (selector, other) => { const box = screen.querySelector(selector)?.getBoundingClientRect(); return box?.height ? box.top - top : other; };
   const cap = topOf(".battle-deck", height), groundCap = topOf(".dock-center .energy", cap);
   duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
+  clearCards();
 }
 function burstMovie(actor) {
   if (!moviesEnabled() || calm.matches || movie || !duel) return false;
@@ -887,6 +888,17 @@ function startBattle(id, enemy, kind, record=null) {
     lastHud = "";
     screen.querySelector(".battle-deck")?.removeAttribute("inert");
   });
+}
+// Nobody fights with a card in front of their face: a card that covers a head turns to
+// glass, and almost disappears while somebody is attacking there.
+function clearCards() {
+  const cards = screen.querySelectorAll(".battle-head .fighter-status"); if (!cards.length) return;
+  const at = canvas.getBoundingClientRect(), k = at.width / width || 1;
+  for (const card of cards) {
+    const r = card.getBoundingClientRect(), under = [duel.p, duel.e].filter(a => a.box && a.hp > 0 && at.top + a.box.top * k < r.bottom - 3 && at.left + a.box.right * k > r.left + 6 && at.left + a.box.left * k < r.right - 6);
+    const state = !under.length ? "" : under.some(a => a.act && a.act.kind !== "defense") ? "act" : "rest";
+    if ((card.dataset.behind || "") !== state) card.dataset.behind = state;
+  }
 }
 function statusBar(f, name, side) {
   return (
