@@ -1,0 +1,80 @@
+// The menu and the screens that hang off it: settings, map, journal, battle records.
+// Views only: main.js decides what a tap does.
+import { chip, elementChips, glyph, levelChip } from './chips.js';
+import { avatar, monari, portrait } from './data.js';
+import { REGIONS } from './regions.js';
+import { BONDERS, bonderEncounter } from './bonders.js';
+import { PEOPLE, metPeople, personOf, placeOf, recordOf } from './records.js';
+import { CHAPTERS } from './story/chapters.js';
+import { beatOf, goalOf, storyOf } from './story/engine.js';
+import { sealRow } from './story/seals.js';
+export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const head = title => '<div class="sheet-head"><h2>' + escapeHTML(title) + '</h2></div>';
+const btn = (id, label, kind, sign = '') => '<button type="button" class="' + kind + '" data-do="' + id + '">' + (sign ? glyph(sign) : '') + '<span>' + label + '</span></button>';
+
+// ── What a real player may not see yet ──
+// The demo shows everything. With the launch view on, anything not met yet is a
+// black shape without a name. At launch this simply becomes the default.
+const LAUNCH = 'monarium:launch-view';
+export const launchView = () => { try { return localStorage.getItem(LAUNCH) === 'on'; } catch { return false; } };
+export const setLaunchView = on => { try { localStorage.setItem(LAUNCH, on ? 'on' : 'off'); } catch { /* only a preference */ } };
+
+const tile = (id, color, sign, label, note = '') => '<button type="button" class="tile" style="--tile:' + color + '" data-do="' + id + '"><i>' + glyph(sign) + '</i><span><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span></button>';
+export function menuView(save) {
+  const met = metPeople(save).size;
+  return head('Menu') + '<div class="tiles">' +
+    tile('team', '#3fb65a', 'paw', 'Monari', save.collection.length + ' partner' + (save.collection.length === 1 ? '' : 's')) +
+    tile('codex', '#8b5cf6', 'book', 'Codex', save.seen.length + ' found') +
+    tile('bag', '#f08a24', 'bag', 'Items') +
+    tile('map', '#1fa7d8', 'map', 'Map', escapeHTML(REGIONS[save.map].name)) +
+    tile('records', '#e5484d', 'swords', 'Battle records', met + ' met') +
+    tile('journal', '#d9a11b', 'quest', 'Journal', beatOf(save) ? 'Chapter ' + beatOf(save).chapter : 'Complete') +
+    tile('save', '#16a08c', 'save', 'Save game') +
+    tile('settings', '#64748b', 'gear', 'Settings') +
+    '</div><div class="menu-foot">' + btn('title', 'Title screen', 'secondary', 'exit') + btn('resume', 'Back to the game', 'gold', 'play') + '</div>';
+}
+export function bagView() {
+  return head('Items') + '<div class="empty-note"><i>' + glyph('bag') + '</i><h3>No items yet</h3><p>Anything you pick up will show up here. To heal your team, visit Dr. Ellis or rest at a camp.</p></div>';
+}
+const toggle = (id, color, sign, label, note, on) => '<button type="button" class="switch-row" role="switch" aria-checked="' + on + '" data-do="' + id + '" style="--tile:' + color + '"><i>' + glyph(sign) + '</i><span><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span><em aria-hidden="true"></em></button>';
+export function settingsView({ sound, voices, movies, launch }, build) {
+  return head('Settings') + '<div class="switches">' + toggle('sound', '#1fa7d8', 'sound', 'Sound', 'Music and effects', sound) + toggle('voices', '#ec5fa0', 'voice', 'Story voices', 'Characters speak out loud', voices) + toggle('movies', '#f08a24', 'film', 'Soul Burst movies', 'Play the full scene in battle', movies) +
+    toggle('launch', '#8b5cf6', 'hidden', 'Hide what you haven’t found', 'Demo option: this is how players will see it at launch', launch) + '</div><h3 class="part">Move your game</h3><div class="pair">' + btn('export-save', 'Export save', 'secondary', 'file') + btn('import-save', 'Import save', 'secondary', 'save') + '</div><p class="hush">Your game is saved on this device. Export it to play on another one.</p><p class="hush build">' + build + '</p>';
+}
+// ── Journal: the story so far, one line a chapter ──
+export function journalView(save) {
+  const beat = beatOf(save), now = beat?.chapter || (storyOf(save).done ? CHAPTERS.length + 1 : 1), goal = goalOf(save);
+  return head('Journal') + (goal ? '<div class="goal-card"><i>' + glyph('quest') + '</i><div><small>Right now</small><b>' + escapeHTML(goal) + '</b></div>' + btn('follow', 'Take me there', 'gold small', 'pin') + '</div>' : '') +
+    (sealRow(save) ? '<h3 class="part">Pillar seals</h3>' + sealRow(save) : '') + '<h3 class="part">Chapters</h3><ol class="chapters">' + CHAPTERS.map(c => '<li class="' + (c.n < now ? 'is-done' : c.n === now ? 'is-now' : 'is-next') + '"><i>' + (c.n < now ? glyph('check') : c.n === now ? c.n : glyph('lock')) + '</i><b>' + (c.n <= now ? escapeHTML(c.title) : 'Chapter ' + c.n) + '</b></li>').join('') + '</ol>';
+}
+// ── Map: a painted island. Points are in percent of the picture ──
+const SPOTS = { town: [24, 70], forest: [20, 40], meadow: [23, 17], ridge: [68, 17], fen: [76, 43], coast: [83, 70] };
+export function mapView(save, picked = save.map) {
+  const here = SPOTS[save.map] ? save.map : 'town', at = SPOTS[picked] ? picked : here, r = REGIONS[at], beat = beatOf(save), goal = SPOTS[beat?.map] ? beat.map : '', locked = at !== 'town' && !save.renzoDone, hide = launchView();
+  const wild = (r.encounters || []).filter(([, , when]) => !when || !beat), people = PEOPLE.filter(p => p.map === at && metPeople(save).has(p.key));
+  return head('Map') + '<div class="world"><div class="world-map"><img src="/v2/assets/world/region-map.webp" alt="">' + Object.entries(SPOTS).map(([id, [x, y]]) =>
+    '<button type="button" class="spot' + (id === at ? ' is-on' : '') + (id === save.map ? ' is-here' : '') + '" style="left:' + x + '%;top:' + y + '%" data-do="spot-' + id + '" aria-pressed="' + (id === at) + '">' + (id === save.map ? '<img src="' + avatar(save.avatar) + '" alt="You are here">' : '<i>' + glyph(save.renzoDone || id === 'town' ? 'pin' : 'lock') + '</i>') + (id === goal ? '<em>' + glyph('quest') + '</em>' : '') + '<b>' + escapeHTML(REGIONS[id].name) + '</b></button>').join('') + '</div>' +
+    '<div class="world-info"><h3>' + escapeHTML(r.name) + '</h3>' + (r.levels ? '<div class="chips">' + chip('level', 'Lv. ' + r.levels[0] + '–' + r.levels[1]) + '</div>' : '') +
+    (wild.length ? '<h4>Wild Monari</h4><div class="faces">' + wild.map(([id]) => { const dark = !save.seen.includes(id); return '<span class="face' + (dark ? ' is-dark' : '') + '" title="' + (dark ? 'Not found yet' : monari[id].name) + '"><img src="' + portrait(id) + '" alt="' + (dark ? 'Not found yet' : monari[id].name) + '"></span>'; }).join('') + '</div>' : '<p class="hush">A safe place to rest and heal your team.</p>') +
+    (people.length ? '<h4>People you know here</h4><div class="faces">' + people.map(p => '<span class="face" title="' + p.name + '"><img src="' + avatar(p.key) + '" alt="' + p.name + '"></span>').join('') + '</div>' : '') +
+    (at === save.map ? '<p class="here-note">' + glyph('pin') + 'You are here</p>' : locked ? '<p class="here-note">' + glyph('lock') + 'Beat Renzo at the training court first</p>' : save.map === 'verge' ? '' : btn('travel-' + at, 'Travel here', 'gold', 'map')) + '</div></div>';
+}
+// ── Battle records ──
+const tally = r => '<span class="tally">' + chip('win', r.won, r.won + ' won') + chip('loss', r.lost, r.lost + ' lost') + '</span>';
+export const recordFilters = ['All', 'Rivals', 'Pillars', 'Bonders'];
+export function recordCards(save, state) {
+  const met = metPeople(save), query = state.search.trim().toLowerCase();
+  const list = PEOPLE.filter(p => state.filter === 'All' || p.group === state.filter).map(p => ({ ...p, known: met.has(p.key) || !p.secret && !launchView() })).filter(p => !query || p.known && p.name.toLowerCase().includes(query)).sort((a, b) => met.has(b.key) - met.has(a.key));
+  return list.length ? list.map(p => { const r = recordOf(save, p.key); return '<button type="button" class="person" data-do="' + (p.known ? 'person-' + p.key : 'unknown') + '"' + (p.known ? '' : ' disabled') + '><span class="person-face' + (p.known ? '' : ' is-dark') + '"><img src="' + avatar(p.key) + '" alt="" loading="lazy"></span><strong>' + (p.known ? p.name : '???') + '</strong>' + (r.won + r.lost ? tally(r) : '<small>' + (met.has(p.key) ? 'No duels yet' : 'Not met yet') + '</small>') + '</button>'; }).join('') : '<p class="hush">Nobody by that name.</p>';
+}
+export function recordsView(save, state) {
+  const all = PEOPLE.map(p => recordOf(save, p.key)), won = all.reduce((n, r) => n + r.won, 0), lost = all.reduce((n, r) => n + r.lost, 0);
+  return head('Battle records') + '<div class="score"><span class="score-won"><b>' + won + '</b>won</span><span class="score-lost"><b>' + lost + '</b>lost</span></div><label class="search">' + glyph('search') + '<input type="search" id="record-search" placeholder="Find someone" aria-label="Find someone" value="' + escapeHTML(state.search) + '"></label><div class="filters">' + recordFilters.map(f => '<button type="button" data-do="filter-' + f + '" aria-pressed="' + (f === state.filter) + '">' + f + '</button>').join('') + '</div><div id="record-results" class="people">' + recordCards(save, state) + '</div>';
+}
+export function personView(save, key) {
+  const p = personOf(key), r = recordOf(save, key), levels = Object.entries(r.levels).sort((a, b) => b[0] - a[0]), counted = levels.reduce((n, [, [w, l]]) => n + w + l, 0), older = r.won + r.lost - counted;
+  const id = Object.keys(BONDERS).find(b => BONDERS[b].sprite === key && (!BONDERS[b].post || storyOf(save).done)), nextUp = id && metPeople(save).has(key) ? bonderEncounter(save, id) : null;
+  return head(p.name) + '<div class="person-hero"><img src="' + avatar(key) + '" alt=""><div>' + (r.won + r.lost ? tally(r) : '') + '<p class="here-note">' + glyph('pin') + escapeHTML(p.secret ? 'Part of the story' : placeOf(p)) + '</p></div></div>' +
+    '<h3 class="part">Your duels</h3>' + (r.won + r.lost ? '<div class="level-log">' + levels.map(([level, [w, l]]) => '<div>' + levelChip(level) + '<span>' + (w ? '<b class="w">' + w + (w === 1 ? ' win' : ' wins') + '</b>' : '') + (l ? '<b class="l">' + l + (l === 1 ? ' loss' : ' losses') + '</b>' : '') + '</span></div>').join('') + (older > 0 ? '<div><span class="hush">Earlier duels</span><span><b class="w">' + older + (older === 1 ? ' win' : ' wins') + '</b></span></div>' : '') + '</div>' : '<p class="hush">You haven’t dueled yet.</p>') +
+    (nextUp ? '<h3 class="part">Next duel</h3><div class="next-team">' + nextUp.team.map(t => '<span><img src="' + portrait(t.id) + '" alt=""><b>' + monari[t.id].name + '</b>' + levelChip(t.level) + '</span>').join('') + '</div>' : '');
+}

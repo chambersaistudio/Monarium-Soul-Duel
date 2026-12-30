@@ -8,6 +8,7 @@
 //   on         happens when something happens: { event, do: {...}, once, every }
 // The duel calls the functions at the bottom. effectLines() turns the same data
 // into words, so a description can never promise something the rules don't do.
+import { abilityWords } from './words.js';
 import { shiftSync } from "./progression.js";
 import { NEW_LINES, fromLines } from "./new-lines.js";
 
@@ -113,12 +114,12 @@ const GROWS_INTO = {
 // Every ability a species can use, with how it is earned.
 export function abilitiesOf(monari, id) {
   const [second, bond] = GROWS_INTO[id] || [];
-  return [{ ...monari[id].ability, unlock: { level: 1 } },
-    ...(second ? [{ ...NEW[second], unlock: { level: SECOND_ABILITY_LEVEL } }] : []),
-    ...(bond ? [{ ...NEW[bond], unlock: { bond: BOND_ABILITY_LEVEL } }] : [])];
+  return [{ ...abilityWords(monari[id].ability), unlock: { level: 1 } },
+    ...(second ? [{ ...abilityWords(NEW[second]), unlock: { level: SECOND_ABILITY_LEVEL } }] : []),
+    ...(bond ? [{ ...abilityWords(NEW[bond]), unlock: { bond: BOND_ABILITY_LEVEL } }] : [])];
 }
 export const abilityUnlocked = (ability, partner) => partner.level >= (ability.unlock.level || 1) && partner.bondLevel >= (ability.unlock.bond || 1);
-export const unlockText = ability => ability.unlock.bond ? "Opens at Bond " + ability.unlock.bond : ability.unlock.level > 1 ? "Wakes up at Lv. " + ability.unlock.level : "From the start";
+export const unlockText = ability => ability.unlock.bond ? "Unlocks at Bond " + ability.unlock.bond : ability.unlock.level > 1 ? "Unlocks at Lv. " + ability.unlock.level : "From the start";
 export function activeAbility(monari, id, partner, chosen) {
   const list = abilitiesOf(monari, id);
   return list.find(a => a.id === chosen && abilityUnlocked(a, partner)) || list[0];

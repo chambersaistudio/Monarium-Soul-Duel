@@ -5,6 +5,7 @@ import {speciesTechniques} from './signature-techniques.js';
 import {MASTERY_MOVES} from './mastery-moves.js';
 import {spreadLevels} from './learnsets.js';
 import {moveType} from './move-type.js';
+import {moveWords} from './words.js';
 
 // Only register moves with a supported battle presentation and contact model.
 // Unproduced energy-blade/signature choreography remains a Codex record.
@@ -37,8 +38,10 @@ function buildLibrary(id) {
   const ids=new Set([...native,...shared,...authored].map(t=>t.id));
   const library=compatibleLibrary(m.profile).filter(t=>!ids.has(t.id)&&!names.has(t.name)).map(t=>({...t,...(id==='miko'&&t.motion==='palm'?{name:t.name.replace('Palm','Fist'),summary:t.summary.replace('palm strike','fist')}:{}),animationClip:'move-'+t.motion,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
   const mastery=(MASTERY_MOVES[id]||[]).map(t=>({...t,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
-  return spreadLevels([...native, ...shared, ...library,...authored,...mastery]).sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
+  return spreadLevels([...native, ...shared, ...library,...authored,...mastery].map(t=>({...t,summary:moveWords(t.name,t.summary)})),m.techniques.map(t=>t.id)).sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
 }
+// What the lists show: moves it learns by level, and any extra one it already knows.
+export const lessonsOf=(id,known=[])=>moveLibrary(id).filter(t=>t.available&&(t.level<=100||known.includes(t.id)));
 export const defaultLoadout = id => monari[id].techniques.map(t => t.id);
 // A move is learned by level. Moves a partner already knew before the levels
 // were spread out stay known (campaign.js keeps them in save.known).
@@ -59,10 +62,10 @@ export function equippedTechniques(id, loadout, level, known=[]) {
   });
 }
 export function equipTechnique(save,id,slot,key) {
-  if (!save.collection.includes(id) || !Number.isInteger(slot) || slot < 0 || slot > 3) return 'Choose a field partner and a technique slot.';
+  if (!save.collection.includes(id) || !Number.isInteger(slot) || slot < 0 || slot > 3) return 'Choose a Monari and a move slot.';
   const level = save.partners[id].level, known = save.known?.[id]||[], technique = moveLibrary(id).find(t => t.id === key);
-  if (!technique?.available) return 'This technique is not available for battle yet.';
-  if (!knows(technique,level,known)) return 'This technique is learned at level '+technique.level+'.';
+  if (!technique?.available) return 'This move isn’t ready for battle yet.';
+  if (!knows(technique,level,known)) return technique.level>100?'This Monari can’t learn that move.':technique.name+' is learned at level '+technique.level+'.';
   const next = normalizeLoadout(id,save.loadouts?.[id],level,known), previous = next.indexOf(key);
   if (previous >= 0) [next[slot],next[previous]] = [next[previous],next[slot]];
   else next[slot] = key;

@@ -33,7 +33,7 @@ test('Dark Blade matches the Light Sword; Umbra Barrage strikes three times acro
  const {moveLibrary}=await import('../v2/loadouts.js');
  const find=(id:string,key:string)=>moveLibrary(id).find((t:any)=>t.id===key);
  const blade=find('umbrelette','dark-blade'),sword=find('miko','lumen-edge');
- assert.equal(blade.name,'Dark Blade');assert.equal(blade.animationClip,'move-sword');assert.equal(blade.power,sword.power);assert.equal(blade.duration,sword.duration);assert.equal(blade.level,17);
+ assert.equal(blade.name,'Dark Blade');assert.equal(blade.animationClip,'move-sword');assert.equal(blade.power,sword.power);assert.equal(blade.duration,sword.duration);assert.equal(blade.level,20);
  assert.equal(find('umbrelette','umbrelet-six-tentacles').animationClip,'move-lash');assert.equal(find('umbrelette','umbrelet-coil-guard').animationClip,'move-coil');
  const {clipsFor}=await import('../v2/frame-policy.js');
  for(const clip of ['move-lash','move-coil','move-grasp','move-tentacles','move-coil-guard'])assert.ok(clipsFor('umbrelette').includes(clip),clip+' stays registered');

@@ -21,7 +21,7 @@ const stills = new Map();
 // A stage change adds the grown form's own sheets.
 const maxClips = 22;
 // The black line round people on the map, in pixels of their 480 px drawing.
-const PEOPLE_LINE = 3;
+const PEOPLE_LINE = 2;
 function archive(name) {
   if (!archives.has(name)) {
     const read = fetch("/v2/art/" + name + ".zip")

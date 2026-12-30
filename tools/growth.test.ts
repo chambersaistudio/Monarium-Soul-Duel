@@ -1,14 +1,14 @@
 import './balance-dom.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync} from 'node:fs';
-import {Duel,skinOf} from '../v2/duel.js';import {monari,ids} from '../v2/data.js';import {moveLibrary,opponentLoadout,equipTechnique,defaultLoadout,knows} from '../v2/loadouts.js';
+import {Duel,skinOf} from '../v2/duel.js';import {monari,ids} from '../v2/data.js';import {moveLibrary,lessonsOf,opponentLoadout,equipTechnique,defaultLoadout,knows} from '../v2/loadouts.js';
 import {abilitiesOf,effectLines} from '../v2/abilities.js';import {STAGES,ASCENSION,openStage,stageSkin,whyNotAscend} from '../v2/stages.js';import {MASTERY_MOVES} from '../v2/mastery-moves.js';
 import {validTrack,trackFor,posesUsed,sheetsFor} from '../v2/choreo.js';import {createCampaign,selectStarter,joinPartner,migrateCampaign,applyBattleResult,chooseAbility,reanchor,encounterOptions} from '../v2/campaign.js';
 import {databaseFiles} from '../v2/database.js';import {partnerView,teachView,movePickerView} from '../v2/rpg-views.js';import {awardExperience,partnerRecord} from '../v2/progression.js';
 const events={hint(){},finish(){}};const run=(d:any,s:number)=>{for(let n=0;n<s*120;n++)d.update(1/120);};
-const duel=(id:string,o:any={})=>{const d:any=new Duel(id,o.foe||'droplet',o.kind||'spar',events as any,[],{partners:{[id]:{level:o.level||30,bondLevel:o.bond||6}},abilities:{[id]:o.ability},anchors:{[id]:o.anchor},loadouts:o.loadout?{[id]:o.loadout}:undefined,enemy:{level:o.level||30,bondLevel:6},random:()=>.5});d.ai=Infinity;return d;};
-test('every Monari has a long move list with something new to learn at least every seven levels up to 45',()=>{
- for(const id of ids){const list=moveLibrary(id).filter((t:any)=>t.available),levels=list.map((t:any)=>t.level);assert.ok(list.length>=14,id+' '+list.length);assert.deepEqual(levels,[...levels].sort((a:any,b:any)=>a-b));assert.ok(levels.at(-1)>=45&&levels.at(-1)<=50,id);
-  for(let i=1;i<levels.length;i++)assert.ok(levels[i]-levels[i-1]<=13,id+' gap '+levels[i-1]+'-'+levels[i]);assert.equal(new Set(list.map((t:any)=>t.name)).size,list.length,id+' repeats a name');}
+const duel=(id:string,o:any={})=>{const d:any=new Duel(id,o.foe||'droplet',o.kind||'spar',events as any,[],{partners:{[id]:{level:o.level||30,bondLevel:o.bond||6}},abilities:{[id]:o.ability},anchors:{[id]:o.anchor},loadouts:o.loadout?{[id]:o.loadout}:undefined,known:o.loadout?{[id]:o.loadout}:undefined,enemy:{level:o.level||30,bondLevel:6},random:()=>.5});d.ai=Infinity;return d;};
+test('after its first four moves every Monari learns one new move every five levels, never two at once',()=>{
+ for(const id of ids){const list=lessonsOf(id),levels=list.map((t:any)=>t.level);assert.ok(list.length>=12&&list.length<=16,id+' '+list.length);assert.deepEqual(levels.slice(0,4),[1,3,7,10],id);assert.deepEqual(levels.slice(4),levels.slice(4).map((_:any,i:number)=>15+i*5),id);assert.ok(!list[4].shared,id+' first lesson is its own move');
+  assert.equal(new Set(list.map((t:any)=>t.name)).size,list.length,id+' repeats a name');}
 });
 test('every mastery move has poses its Monari can strike, connects or helps, and stays within its budget',()=>{
  for(const [id,moves] of Object.entries(MASTERY_MOVES) as any)for(const move of moves){
@@ -56,6 +56,10 @@ test('levelling up reports each lesson, ability and stage once',()=>{
 });
 test('the screens show levels, locks and choices without leaking code',()=>{
  const s:any=createCampaign();selectStarter(s,'droplet');joinPartner(s,'lavyke',22);for(const html of [partnerView(s,'lavyke','moves'),partnerView(s,'lavyke','stages'),partnerView(s,'lavyke'),teachView(s,'lavyke','lavyke-magma-skin',{fresh:true}),movePickerView(s,'lavyke',0),partnerView(s,'droplet','moves')])assert.ok(!/undefined|NaN|\[object/.test(html));
- assert.match(partnerView(s,'lavyke','stages'),/Volkrax[\s\S]*Anchor here[\s\S]*Opens at Lv. 40/);assert.match(partnerView(s,'lavyke','moves'),/teach-lavyke-0/);assert.ok(!partnerView(s,'droplet','moves').includes('data-do="stages"'));
+ assert.match(partnerView(s,'lavyke','stages'),/Volkrax[\s\S]*Anchor here[\s\S]*40/);assert.match(partnerView(s,'lavyke','moves'),/data-do="move-lavyke-0"/);assert.ok(!partnerView(s,'droplet','moves').includes('data-do="stages"'));
 });
 test('docs/database matches the game',()=>{for(const [name,text] of Object.entries(databaseFiles()) as any)assert.equal(readFileSync('docs/database/'+name,'utf8'),text,'run npm run codex:database');});
+test('a move that already waits in a slot wakes up there, without asking for a slot',()=>{
+ const s:any=createCampaign();selectStarter(s,'droplet');s.partners.droplet.level=9;s.partners.droplet.xp=9999;const d:any=new Duel('droplet','miko','wild',events as any,s.team,{partners:s.partners,loadouts:s.loadouts});d.p.contribution=5;d.e.level=12;
+ const r=applyBattleResult(s,d,'win').find((x:any)=>x.id==='droplet');assert.ok(s.partners.droplet.level>=10);assert.ok(r.ready.some((m:any)=>m.name==='Frost Punch'&&m.slot===4),JSON.stringify(r.ready));assert.ok(!(r.lessons||[]).includes('frost-pounce'));
+});

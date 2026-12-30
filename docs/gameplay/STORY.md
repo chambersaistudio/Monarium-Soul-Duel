@@ -14,3 +14,11 @@ Names (Dec 29): Dwayne is Dwayne "Wayne" Holloway, no relation to Marina Vale. V
 Amir (the creator's decision, Dec 29): he is the son of Dr. Kaelen Voss, the partner of Amari's father. Both boys were marked the same night. Amari's anger came out as fights and drew Umbrelet to him; Amir knows part of the truth and turned it into helping people home. The beat `amir` (chapter 4) and the end of `home` carry this. What exactly happened that night is left for Dr. Voss to tell in the series. Erix is an Aurelin, so nobody else is called Voss.
 
 A new beat in the middle of the list moves every saved place after it. Add it to `ADDED` in `engine.js` with the next version number, the way `dwayne` (v2) and `amir` (v3) are.
+
+## How lines are written
+
+- Whole, natural sentences. Someone should be able to say the line out loud without stopping to work it out.
+- Say who, what and where. Never point at "it", "that" or "them" unless the last line already named it.
+- One idea per sentence, correct grammar, words a ten-year-old knows.
+- Each person sounds like themselves, but nobody talks in riddles. Jokes are welcome once the facts are clear.
+- Card text (Monari, abilities, moves) lives in `v2/words.js` and follows the same rules. `tools/records.test.ts` fails on rulebook words such as "technique" or "cooldown" there.

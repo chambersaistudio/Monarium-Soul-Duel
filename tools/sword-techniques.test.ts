@@ -8,15 +8,15 @@ import {clipsFor} from '../v2/frame-policy.js';
 import {animationFramePrompt,animationPhases} from '../v2/admin/animation-plan.js';
 Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
 
-test('approved swords unlock at 17, survive save normalization and cannot be granted to another species',async()=>{
+test('approved swords unlock at 20, survive save normalization and cannot be granted to another species',async()=>{
  const {Duel}=await import('../v2/duel.js');
  for(const [id,key] of [['miko','lumen-edge'],['umbrelette','dark-blade']]){
-  const s=createCampaign();selectStarter(s,'droplet');joinPartner(s,id,16);
-  assert.match(equipTechnique(s,id,0,key),/level 17/);
+  const s=createCampaign();selectStarter(s,'droplet');joinPartner(s,id,19);
+  assert.match(equipTechnique(s,id,0,key),/level 20/);
   const forged=[key,...defaultLoadout(id).slice(1)];
-  assert.deepEqual(normalizeLoadout(id,forged,16),defaultLoadout(id));
-  s.partners[id].level=17;assert.equal(equipTechnique(s,id,0,key),'');
-  assert.deepEqual(normalizeLoadout(id,s.loadouts[id],17),s.loadouts[id]);
+  assert.deepEqual(normalizeLoadout(id,forged,19),defaultLoadout(id));
+  s.partners[id].level=20;assert.equal(equipTechnique(s,id,0,key),'');
+  assert.deepEqual(normalizeLoadout(id,s.loadouts[id],20),s.loadouts[id]);
   const d=new Duel(id,'droplet','practice',{hint(){},finish(){}},[],{partners:s.partners,loadouts:s.loadouts,random:()=>.99});
   d.ai=Infinity;const hp=d.e.hp;assert.ok(d.move('tech0'));
   assert.equal(d.p.act.animationClip,'move-sword');assert.equal(d.p.act.duration,1.25);

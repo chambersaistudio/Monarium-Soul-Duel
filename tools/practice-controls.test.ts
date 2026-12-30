@@ -32,7 +32,7 @@ test('practice opens every move at level 1, swaps slots, remembers them per Mona
  setPracticeMove(id,1,last.id,store);assert.equal(practiceLoadout(id,store)[1],last.id);assert.equal(isDefault(id,store),false);assert.deepEqual(practiceLoadout('miko',store),defaultLoadout('miko'));
  const before=practiceLoadout(id,store);setPracticeMove(id,0,last.id,store);const after=practiceLoadout(id,store);assert.equal(after[0],last.id);assert.equal(after[1],before[0]);assert.equal(new Set(after).size,4);
  setPracticeMove(id,9,last.id,store);setPracticeMove(id,0,'nope',store);assert.deepEqual(practiceLoadout(id,store),after);
- assert.ok(practiceTechniques(id,store).every((t:any)=>t.level<=1||defaultLoadout(id).includes(t.id)));const view=practiceMovesView(id,1,'Wind',store);assert.match(view,/slot-tile on/);assert.match(view,/Cyclone Frond/);assert.doesNotMatch(view,/undefined/);
+ assert.ok(practiceTechniques(id,store).every((t:any)=>t.level<=1||defaultLoadout(id).includes(t.id)));const view=practiceMovesView(id,1,'Wind',store);assert.match(view,/class="mv is-on"/);assert.match(view,/Cyclone Frond/);assert.doesNotMatch(view,/undefined/);
  const d=new Duel(id,'droplet','practice',events,[],{practice:{behavior:'idle',player:{infiniteAura:true}},loadouts:{[id]:after},known:{[id]:practiceKnown(id)},random:()=>.5});assert.equal(d.p.techniques[0].id,last.id);assert.ok(d.move('tech0'));advance(d,4);
  const seen=d.rosterRevision;d.setMoves(defaultLoadout(id),practiceKnown(id));assert.ok(d.rosterRevision>seen);assert.deepEqual(d.p.techniques.map((t:any)=>t.id),defaultLoadout(id));assert.deepEqual(d.p.cooldowns,[0,0,0,0]);
  resetPracticeMoves(id,store);assert.ok(isDefault(id,store));

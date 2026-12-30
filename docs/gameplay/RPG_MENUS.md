@@ -31,3 +31,13 @@ Bag is an explicit empty inventory in this checkpoint. It does not grant potions
 ## Verification
 
 `tools/rpg.test.ts` covers lead order/highlight, combat-aligned summaries, slot swaps, independent costs/cooldowns, loadout persistence/migration, level/anatomy gates, unavailable signatures, new-technique rewards, reordered Uvee defenses, Codex discovery/search, vocabulary normalization and build rejection of typos. Run it with the existing First Rift, progression, combat, Uvee, battle FX and campaign suites. Verify Start → team → summary → techniques, Codex filters and Bag on portrait and landscape mobile layouts.
+
+## Version 3.5 (Dec 29, 2026)
+
+- The field shows three buttons only: Interact, Run beside it, Menu above it. Everything else is in the menu.
+- `v2/ui.css` is the look of every menu, duel and dialogue card; `v2/chips.js` is the one set of symbols and colours (power red, Aura blue, special amber, level violet, bond pink, HP green). Never draw a stat another way.
+- Back is the left corner, close is the right corner, the title sits between them.
+- Map: `mapView` in `v2/menu-views.js`. Battle records: `v2/records.js`, saved as `save.records` with wins and losses per level.
+- Launch view: Settings, "Hide what you haven't found". Off for the demo. At launch `launchView()` should default to on; unmet people and Monari are then black silhouettes named "???".
+- Lessons: four starting moves at 1, 3, 7 and 10, then one move every five levels from 15 (`v2/learnsets.js`). The energy swords come at 20. A move that already sits in a slot wakes up there and asks nothing.
+- Official group name: **Crystal Beast** (Stone plus one more element), chosen by the creator.

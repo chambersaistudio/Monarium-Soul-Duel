@@ -1,6 +1,6 @@
 {
   "name": "monarium-soul-duel",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -24,6 +24,8 @@
     "phaser": "^3.80.1"
   },
   "devDependencies": {
+    "@fontsource-variable/nunito": "^6.0.1",
+    "@fontsource/lilita-one": "^6.0.0",
     "sharp": "^0.34.5",
     "tsx": "^4.22.4",
     "typescript": "^5.4.5",

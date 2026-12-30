@@ -1,3 +1,4 @@
+import { MONARI_WORDS, abilityWords, basicWords, moveWords } from './words.js';
 import {refineRoster} from './move-library.js';
 import { reserveOf } from './aura.js';
 import {surveyIds,surveyMonari} from './survey-species.js';
@@ -83,7 +84,7 @@ export const monari = Object.fromEntries(
 );
 Object.assign(monari, expansionMonari, {uvee}, surveyMonari);
 refineRoster(monari);
-for (const [id, m] of Object.entries(monari)) m.stats.aura = reserveOf(id);
+for (const [id, m] of Object.entries(monari)) { m.stats.aura = reserveOf(id); m.notes = MONARI_WORDS[id] || m.notes; m.ability = abilityWords(m.ability); m.basic = basicWords(m.basic); for (const t of [...m.techniques, ...(m.reserve || [])]) t.summary = moveWords(t.name, t.summary); }
 export const objectives = [
   ["Starter Town", "Meet Dr. Ellis in the plaza", "camp"],
   ["Echo Ridge", "Follow the Soul Sprite to the shrine", "shrine"],

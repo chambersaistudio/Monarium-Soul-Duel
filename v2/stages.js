@@ -13,6 +13,7 @@
 // (data/monari-intake). `art: false` means the stage is known but has no battle
 // drawings yet: it is listed, and it cannot be entered.
 import { fromLines } from "./new-lines.js";
+import { STAGE_WORDS } from "./words.js";
 export const STAGE_LEVEL = Object.freeze({ 2: 20, 3: 40 });
 const LINES = {
   miko: [["mirox", "Mirox", true, "Tall, calm and exact. The same kung fu with twice the reach."]],
@@ -25,7 +26,7 @@ const LINES = {
   ...fromLines(line => line.stages.map(([id, name, summary]) => [id, name, true, summary])),
 };
 export const STAGES = Object.freeze(Object.fromEntries(Object.entries(LINES).map(([base, forms]) =>
-  [base, forms.map(([id, name, art, summary = ""], n) => ({ id, name, art, summary, base, stage: n + 2, level: STAGE_LEVEL[n + 2] }))])));
+  [base, forms.map(([id, name, art, summary = ""], n) => ({ id, name, art, summary: STAGE_WORDS[name] || summary, base, stage: n + 2, level: STAGE_LEVEL[n + 2] }))])));
 export const STAGE_BASE = Object.freeze(Object.fromEntries(Object.values(STAGES).flat().filter(s => s.art).map(s => [s.id, s.base])));
 export const stagesOf = id => STAGES[id] || [];
 const playable = id => { let n = 1; for (const s of stagesOf(id)) { if (!s.art) break; n = s.stage; } return n; };

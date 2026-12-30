@@ -6,12 +6,12 @@ import { moveProfile, attackKind, COMBAT } from "./combat-rules.js";
 
 export const MOVE_TYPES = Object.freeze({
   rush: { label: "Run-up", hint: "Runs in and hits up close." },
-  stand: { label: "Counter", hint: "Holds its ground. Hits whoever comes close: time it as they run in for bonus damage." },
-  mid: { label: "Mid-range", hint: "Holds its ground and reaches across the arena." },
-  long: { label: "Long range", hint: "Holds its ground and sends a blast across the arena." },
-  ground: { label: "Ground strike", hint: "Holds its ground and strikes the spot where the target stands." },
-  guard: { label: "Guard", hint: "Braces and takes less damage." },
-  heal: { label: "Support", hint: "Helps itself: heals, shields, powers up or changes the weather." },
+  stand: { label: "Counter", hint: "Stays put and hits anyone close. Use it as they run in for extra damage." },
+  mid: { label: "Mid-range", hint: "Stays put and reaches halfway across the arena." },
+  long: { label: "Long range", hint: "Stays put and attacks from across the arena." },
+  ground: { label: "Ground strike", hint: "Stays put and hits the ground under the target." },
+  guard: { label: "Guard", hint: "Blocks to take less damage." },
+  heal: { label: "Support", hint: "Heals, powers up or changes the weather." },
 });
 // The gap between two fighters who are both standing at their marks.
 const APART = .54;

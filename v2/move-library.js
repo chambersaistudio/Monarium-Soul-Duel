@@ -33,16 +33,16 @@ const choreography=[
 const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Cosmic:'starlight',Ice:'frost',Neutral:'pure Aura'};
 // The same ten shapes, told to a player.
 const told=[
- e=>'Gathers Aura and fires one aimed shot of '+e+'.',
- e=>'Two quick shots of '+e+', one after the other. Each carries half the power.',
- e=>'A wide wave of '+e+' that shoves the target back.',
- e=>'Two crossing claw cuts lined with '+e+'.',
- e=>'One rising palm strike charged with '+e+'.',
- e=>'Lowers its whole body and charges, wrapped in '+e+'. Light hits can’t stop it.',
- e=>'Flares a wing and throws one sharp feather of '+e+'.',
- e=>'One deep breath in, one long breath of '+e+' out.',
- e=>'Marks the ground under the target, then fills it with '+e+'.',
- e=>'Braces inside a shell of '+e+'.',
+ e=>'Fires one shot of '+e+' at the target.',
+ e=>'Fires two quick shots of '+e+'. Each one does half the damage.',
+ e=>'Sends out a wide wave of '+e+' that knocks the target back.',
+ e=>'Two claw swipes powered by '+e+'.',
+ e=>'A rising palm strike powered by '+e+'.',
+ e=>'Lowers its body and charges, covered in '+e+'. Light hits can’t stop it.',
+ e=>'Flicks a wing and throws one sharp feather of '+e+'.',
+ e=>'Takes a deep breath and blows out a stream of '+e+'.',
+ e=>'A blast of '+e+' comes up from the ground under the target.',
+ e=>'Blocks with a shell of '+e+'.',
 ];
 export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((name,i)=>{
  const physical=[3,4,5].includes(i),guard=i===9,area=i===8;

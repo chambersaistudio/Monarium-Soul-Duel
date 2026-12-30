@@ -3,17 +3,20 @@
 import * as umbrelet from "./umbrelet.js";
 
 const RIGS = { umbrelette: umbrelet };
+// A Neutral move is only the body: plain white marks, never the species' own colour.
+const plain = action => String(action?.element || "").toLowerCase() === "neutral";
+const rigFor = (id, action) => plain(action) ? undefined : RIGS[id];
 
 // layer "back" is drawn before both fighters, "front" after them.
 export function drawRigFX(ctx, args, layer) {
-  const rig = RIGS[args.actor?.id];
+  const rig = rigFor(args.actor?.id, args.action || args.actor?.act);
   return rig ? rig.draw(ctx, args, layer) : false;
 }
 export function drawRigImpact(ctx, hit, x, y, span) {
-  const rig = RIGS[hit.id];
+  const rig = rigFor(hit.id, hit);
   return rig?.impact ? rig.impact(ctx, hit, x, y, span) : false;
 }
-export const rigImpactLife = (id, action) => RIGS[id]?.impactLife?.(action) ?? (action?.kind === "projectile" ? .34 : .2);
+export const rigImpactLife = (id, action) => rigFor(id, action)?.impactLife?.(action) ?? (action?.kind === "projectile" ? .34 : .2);
 export const rigAfterimage = actor => RIGS[actor.id]?.afterimage?.(actor.act) ?? 0;
 // Presentation-only lift of a target that the attacker is holding. Collision
 // and position stay owned by the simulation.
@@ -22,7 +25,7 @@ export const rigHeld = attacker => RIGS[attacker.id]?.held?.(attacker.act) ?? nu
 // A flat-colour silhouette of a cel for speed ghosts, built once per image.
 const silhouettes = new WeakMap();
 export function rigGhost(actor, image) {
-  const color = RIGS[actor.id]?.GHOST_COLOR;
+  const color = rigFor(actor.id, actor.act)?.GHOST_COLOR;
   if (!color || !image || typeof document === "undefined") return image;
   if (!silhouettes.has(image)) {
     const canvas = document.createElement("canvas");

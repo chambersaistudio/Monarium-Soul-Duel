@@ -2,7 +2,6 @@ import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
 import {practiceView,readPracticeView,matchupView} from './practice-view.js';
 import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
-import {ARCHETYPE_LABEL} from './archetypes.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {conditionLabels} from './conditions.js';
@@ -15,9 +14,11 @@ import {loadNames} from "./monari-names.js";
 import {protectDisplayVocabulary} from "./vocabulary.js";
 import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
-import {equipTechnique} from "./loadouts.js";
-import {teamView,partnerView,movePickerView,teachView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
-import { learnsetFor } from "../src/data/codex/sharedBattleCatalog.ts";
+import {equipTechnique,knows,moveLibrary} from "./loadouts.js";
+import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,escapeHTML} from "./rpg-views.js";
+import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView} from "./menu-views.js";
+import {bondChip,chip,glyph,levelChip} from "./chips.js";
+import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
 import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
 import { abilitiesOf } from "./abilities.js";
@@ -27,8 +28,11 @@ import { ASCENSION, anchorStage, stageName, stageOf, stageSkin, stepsAbove, whyN
 import { WEATHER } from "./weather.js";
 import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
 import {DOING,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
-import {SONG,StoryTalk,chapterCard,note,sealRow} from "./story/view.js";
+import {SONG,StoryTalk,chapterCard,note} from "./story/view.js";
+import "@fontsource/lilita-one/latin-400.css";
+import "@fontsource-variable/nunito/wght.css";
 import "./style.css";
+import "./ui.css";
 import {
   ids,
   starterIds,
@@ -51,12 +55,12 @@ import {
 } from "./media.js";
 import { prepareArena } from "./world-art.js";
 import { Field } from "./field.js";
-import { COMBAT, moveProfile, basicLimit } from "./combat-rules.js";
+import { COMBAT, basicLimit } from "./combat-rules.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 import { creature, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
 import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
-import { MOVIES } from "./cinema/bursts.js";
+import { hasMovie, MOVIES } from "./cinema/bursts.js";
 
 const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames()]);
 const stick = new Thumbstick();
@@ -69,7 +73,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.4";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.5";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -142,7 +146,6 @@ let save = load(),
   mode = "title",
   panel = "",
   onModal = null,
-  guideIndex = 0,
   pickerKind = "bond",
   press = null,
   width = 1,
@@ -230,7 +233,9 @@ function scenes() {
 // the screen before, and an X that leaves the menus altogether.
 let onNav = null;
 const exitMenus = () => { closePanel(); if (mode === "field") renderFieldHUD(); };
-const navBar = nav => '<nav class="sheet-nav" aria-label="Menu navigation">' + (nav.back ? round("nav-back", nav.backLabel || "Back", "arrow") : "") + round("nav-close", nav.closeLabel || "Close", "close") + '</nav>';
+// Back is always in the left corner, Close always in the right one, the title between.
+const navBar = (nav, title) => '<nav class="sheet-nav" aria-label="Menu navigation">' + (nav.back ? round("nav-back", nav.backLabel || "Back", "arrow") : "<span></span>") + "<h2>" + title + "</h2>" + round("nav-close", nav.closeLabel || "Close", "close") + '</nav>';
+const TITLE = /^<div class="sheet-head">(?:<div>)?(?:<div class="kicker">[^<]*<\/div>)?<h2>(.*?)<\/h2>(?:<\/div>)?<\/div>/;
 function closePanel() {
   panel = "";
   onModal = null;
@@ -252,13 +257,17 @@ function modal(name, html, callback, nav = null) {
       "practice-settings": "Practice settings",
       "practice-moves": "Change practice moves",
       guide: "Battle field guide",
-      codex: "Monari list",
+      codex: "Codex",
+      settings: "Settings",
+      map: "Map",
+      records: "Battle records",
+      journal: "Journal",
       partner: "Monari summary",
       moves: "Monari techniques",
       bag: "Bag",
       slots: "Save slots",
       erase: "Are you sure?",
-      menu: "Start menu",
+      menu: "Menu",
       avatar: "Choose your Bonder",
       pause: "Pause menu",
       result: "Duel result",
@@ -266,8 +275,7 @@ function modal(name, html, callback, nav = null) {
       team: "Bonded team",
     }[name] || "Monarium") +
     '">' +
-    (nav ? navBar(nav) : "") +
-    html +
+    (nav ? navBar(nav, TITLE.exec(html)?.[1] || "") + html.replace(TITLE, "") : html) +
     "</section>";
   overlay.querySelector("button")?.focus({ preventScroll: true });
 }
@@ -306,7 +314,7 @@ function title() {
     '<div class="sub-actions">' +
     (anySave(disk) ? button("load-game", "Load game", "ghost", "book") + button("new-game", "New game", "ghost", "crest") : "") +
     button("practice", "Practice duel", "ghost", "swords") +
-    button("codex", "Monari list", "ghost", "book") +
+    button("codex", "Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
     button("scenes", "Watch scenes", "ghost", "play") +
     "</div></div></main>" +
@@ -343,30 +351,32 @@ function saveScreen() {
     const put = () => { try { copySlot(disk, slot, n, save); hint("A copy is in slot " + n); } catch { hint("There was no room to save a copy"); } saveScreen(); };
     if (!slots[n - 1].save) { put(); return; }
     modal("erase", '<div class="sheet-head"><h2>Replace the game in slot ' + n + '?</h2></div><p>' + escapeHTML(chapterLine(slots[n - 1].save)) + ' is in there now. It will be gone for good.</p><div class="menu-stack">' + button("no", "Keep it", "gold") + button("yes", "Replace it", "secondary danger") + '</div>', choice => choice === "yes" ? put() : saveScreen(), { back: saveScreen });
-  }, { back: startMenu, backLabel: "Back to Start menu" });
+  }, { back: startMenu, backLabel: "Back to the menu" });
 }
 function beginAssignment() {
   save=fresh();persist();beginField();
-  story("warren_ellis","Dr. Warren Ellis","Welcome to your first government-funded Field Bonder assignment. Research wild Monari, help those in danger, and investigate misuse of BondTech. First, meet the three partners here. The choice belongs to both of you.",()=>pick("bond"),"Meet the partners");
+  story("warren_ellis","Dr. Warren Ellis","Welcome! I’m Dr. Ellis. I study Monari, and today you’re joining my team as a Field Bonder. Every Bonder needs a partner, so come and meet these three. Pick the one you feel a connection with.",()=>pick("bond"),"Meet the partners");
 }
 function confirmStarter(id){
-  const introductions={flarepaw:"Flarepaw steps forward, sparks dancing around its paws. It watches your hand, then offers its own.",droplet:"Droplet circles you curiously, balancing a little bubble above its palm. It waits for you to reach back.",sproutodon:"Sproutodon stands quietly at your side. When a Soul Sprite drifts past, it shifts to shelter it, then looks up at you."};
-  story("warren_ellis",monari[id].name,introductions[id]+" Government support starts the assignment; trust is something you will build together.",()=>{
+  const introductions={flarepaw:"Flarepaw walks right up to you with sparks jumping off its paws, and holds one out for you to shake.",droplet:"Droplet runs circles around you, balancing a bubble on its hand. Then it holds the bubble out to you.",sproutodon:"Sproutodon walks over, sits down next to you, and leans against your leg."};
+  story("warren_ellis",monari[id].name,introductions[id]+" It looks like it wants to be your partner!",()=>{
     if(!selectStarter(save,id))return;persist();renderFieldHUD();warmCreature(id);resumeStory();
-  },"Offer a partnership");
+  },"Become partners");
 }
-function story(id, speaker, text, done, cta = "Continue") {
+// Nothing happens afterwards when there is no `done`, so there is nothing to put off either.
+function story(id, speaker, text, done, cta = "Continue", extra = "") {
+  if (save) meet(save, id);
   modal(
     "dialog",
     '<div class="dialog-person"><img src="' +
       avatar(id) +
-      '" alt=""></div><div class="dialog-body"><div class="kicker">' +
+      '" alt=""></div><div class="dialog-body"><b class="speaker">' +
       speaker +
-      "</div><p>" +
+      "</b><p>" +
       text +
-      "</p>" +
+      "</p>" + extra +
       button("next", cta, "gold small", "chevron") +
-      (cta === "Continue" ? "" : button("later", "Not now", "secondary small")) +
+      (cta === "Continue" || !done ? "" : button("later", "Not now", "secondary small")) +
       "</div>",
     (act) => {
       if (act === "later") closePanel();
@@ -438,7 +448,7 @@ function pick(kind) {
             '" alt=""><div>' + elementBadges(m) + '<strong>' +
             m.name +
             "</strong><small>" +
-            m.className + " · " + ARCHETYPE_LABEL[m.archetype] +
+            m.className +
             "</small></div>" +
             icon("chevron") +
             "</button>"
@@ -458,49 +468,6 @@ function pick(kind) {
         return;
       }
       closePanel();confirmStarter(id);
-    },
-    {},
-  );
-}
-function guide() {
-  const id = ids[guideIndex],
-    m = monari[id];
-  modal(
-    "guide",
-    '<div class="sheet-head"><div><div class="kicker">Monari collection</div><h2>Field guide</h2></div>' +
-      '</div><div class="specimen" style="--element:' +
-      m.color +
-      '"><img src="' +
-      portrait(id) +
-      '" alt="' +
-      m.name +
-      '"><div>' + elementBadges(m) + '<h3>' +
-      m.name +
-      "</h3><p>" +
-      m.notes +
-      '</p><p><b>' + m.ability.name + '</b> · ' + m.ability.description + '</p></div></div><dl class="species-stats" aria-label="Species stats at level 7">' +
-      [["HP", "hp"], ["Attack", "attack"], ["Defense", "defense"], ["Sp. Attack", "specialAttack"], ["Sp. Defense", "specialDefense"], ["Speed", "speed"], ["Aura", "aura"]]
-        .map(([label, key]) => '<div><dt>' + label + '</dt><dd>' + m.stats[key] + '</dd></div>').join("") +
-      '</dl><p class="progression-help">Species baseline at level 7. Attack and Sp. Attack scale physical and special damage against the matching defense. Speed affects approach movement, startup, cooldowns and recovery. Aura is how much it can hold: a deeper reserve pays for more moves and refills faster.</p><div class="move-list">' +
-      [["Basic", m.moves[0]], ...m.techniques.map(t => { const p = moveProfile(id, t.clip, t); return [t.element + " · " + t.cost + " Aura · " + p.weight + " / " + p.range + (p.armor ? " · Timed armor" : ""), t.name]; }), ["Soul Burst", m.moves[3]]]
-        .map(([label, name]) => "<div><small>" + label + "</small><b>" + name + "</b></div>")
-        .join("") +
-      '</div><p class="progression-help">Level grows strength. Bond (1–10) grows trust. Live Sync improves strength and critical chances; hits, guards and dodges restore it. The Soul meter below charges your Burst separately.</p><p class="progression-help"><b>What stops what:</b> any clean hit stops a tapped basic. Charged attacks and moves only stop for a charged attack, a heavy move or a timed counter. Nothing stops a Soul Burst: guard it or step away.</p><details class="learnset"><summary>Compatible move pool</summary><p>' + [...m.techniques, ...learnsetFor(m.profile)].filter((t, i, all) => all.findIndex(other => other.name === t.name) === i).sort((a, b) => a.level - b.level).map(t => 'Lv. ' + t.level + ' · ' + t.name).join('<br>') + '</p><small>Open Start → Your Monari → Summary → Techniques to manage your partner’s four slots. Learned battle techniques can be equipped; later Codex records remain documented until available.</small></details><details class="learnset"><summary>Battle rules &amp; elements</summary><p>Basic attacks cost no Aura. Fast fighters can chain four; sturdy fighters three, then basics recover briefly. Pause for 0.9 seconds to reset the chain. Each attack must finish before another starts. Techniques have individual cooldowns and can follow a finished move immediately, with enough Aura. Hold Basic for a charged strike. Hits require contact; attacks can miss a moving target.</p><p>Guard costs 8 Aura plus 14 per second, lasts up to 2 seconds plus its release, and can break. A guard timed in the first 0.16 seconds takes less chip damage. Aura Step costs no Aura and has its own cooldown: evade during its middle, not its startup or landing. Both sides follow the same rules.</p><p>Close attacks approach using Speed. Mid-range Vine Lash stays planted and can miss distant targets. Long projectiles have limited travel. Light hits can interrupt wind-up; simultaneous contacts trade. A gold glow marks a move’s active armor window: light hits still deal damage but cannot stop it. Heavy hits can break armor. Startup and recovery remain vulnerable.</p><p>Fire beats Flora. Flora beats Water. Water beats Fire. Super-effective moves deal 1.75× damage; resisted moves deal 0.75×. Dual-type defenses average the two matchups. Each move uses its listed element.</p></details><div class="page-nav">' +
-      round("prev", "Previous Monari", "left") +
-      "<span>" +
-      (guideIndex + 1) +
-      " / " + ids.length + "</span>" +
-      round("next", "Next Monari", "right") +
-      '</div><a class="classic-link" href="/classic.html">Classic game modes</a>',
-    (act) => {
-      if (act === "close") {
-        closePanel();
-        return;
-      }
-      if (act === "prev" || act === "next") {
-        guideIndex = (guideIndex + (act === "prev" ? ids.length - 1 : 1)) % ids.length;
-        guide();
-      }
     },
     {},
   );
@@ -547,7 +514,7 @@ function renderFieldHUD() {
   const o = currentGoal();
   screen.innerHTML =
     '<header class="field-head">' + bonderCard() +
-    '<div class="hud-place"><button type="button" class="hud-map" data-do="journal" aria-label="Map. Open the journal and routes"><canvas width="264" height="264" aria-hidden="true"></canvas></button><strong>' +
+    '<div class="hud-place"><button type="button" class="hud-map" data-do="map" aria-label="Open the map"><canvas width="264" height="264" aria-hidden="true"></canvas></button><strong>' +
     escapeHTML(region(save.map).name) + "</strong></div></header>" +
     '<button class="objective" data-do="follow" aria-label="Follow trail to ' +
     o[0] +
@@ -558,7 +525,7 @@ function renderFieldHUD() {
     "</button>" +
     '<div class="field-controls"><div class="joystick" data-joystick role="group" tabindex="0" aria-label="Movement joystick. Drag to walk; release to stop. Keyboard: arrows or WASD.">' +
     '<span class="joystick-ring" aria-hidden="true"></span><span class="joystick-thumb" aria-hidden="true"><i></i></span></div><div class="field-actions">' +
-    button("codex", "Monarium", "hud-round hud-codex", "gem") + button("bag", "Items", "hud-round hud-bag", "bag") + button("pause", "Menu", "hud-round hud-menu", "menu") +
+    button("pause", "Menu", "hud-round hud-menu", "menu") +
     '<button type="button" class="run-circle" data-run aria-label="Hold to run" aria-pressed="false" title="Hold Run, Shift or B">' +
     icon("step") + '<strong>Run</strong><small>HOLD</small></button>' +
     button("interact", "Interact", "action-circle", "wings") +
@@ -566,21 +533,21 @@ function renderFieldHUD() {
 }
 function travel(map){
   if(save.map==="verge"){hint("There is no way back from here yet");return;}
-  if(!changeRegion(save,map)){hint("Complete Renzo’s field-readiness spar first");return;}
+  if(!changeRegion(save,map)){hint("Beat Renzo at the training court first");return;}
   persist();beginField();
 }
-function recover(){save.map="town";Object.assign(save,REGIONS.town.landmarks.camp);healTeam(save);persist();beginField();hint("Field station · every partner fully restored");}
+function recover(){save.map="town";Object.assign(save,REGIONS.town.landmarks.camp);healTeam(save);persist();beginField();hint("Your whole team is healed");}
 function offerWild(){
   if(panel||!save.renzoDone||save.map==="town")return;
   const record=rollEncounter(save.map,Math.random,!beatOf(save));if(!record)return;
   record.level=wildLevel(save.map,record.level,save.partners[save.active].level);
   if(!save.seen.includes(record.id))save.seen.push(record.id);persist();
   const leave=()=>{if(field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}closePanel();};
-  modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><div class="kicker">'+region(save.map).name+' · Wild encounter</div><h2>'+monari[record.id].name+'</h2>'+elementBadges(monari[record.id])+'<p>Level '+record.level+'. Approach carefully. A settled Monari may accept your offer of partnership.</p><div class="result-actions">'+button("engage","Approach","gold","paw")+button("leave","Leave it in peace")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
+  modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><h2>A wild '+monari[record.id].name+'!</h2><div class="chips">'+levelChip(record.level)+elementBadges(monari[record.id])+'</div><p>Win the duel, and you can ask it to join your team.</p><div class="result-actions">'+button("engage","Duel","gold","swords")+button("leave","Leave it alone")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
 }
 function fieldStation(){
   const reported=submitResearch(save);healTeam(save);persist();
-  story("warren_ellis","Dr. Warren Ellis","Your partners are fully restored. "+(reported?reported+" new species reports submitted. ":"")+"Your journal holds "+save.seen.length+" observed species and "+save.collection.length+" registered partners. "+(save.rescued&&save.amariWins&&save.erixWins?"Both rival assessments are complete. Continue surveying, train your team, and return for stronger rematches.":save.renzoDone?"Investigate the Obelisk supply post in Soulwood Glade, then test your team against Amari and Erix. Research begins with watching how Monari live.":"Renzo’s field-readiness spar is the next step. Follow your assignment marker east."),null,"Return to fieldwork");
+  story("warren_ellis","Dr. Warren Ellis","Your whole team is healed up and ready to go. "+(reported?"Thanks for telling me about the "+(reported===1?"new Monari":reported+" new Monari")+" you found! ":"")+"You’ve met "+save.seen.length+" kind"+(save.seen.length===1?"":"s")+" of Monari so far. Keep it up!",null,"Thanks, Doc!");
 }
 /* ── The story: chapters.js says what happens, this makes it happen ── */
 let talk=null,card=null;
@@ -626,60 +593,75 @@ function storyTask(beat,story){
   }
 }
 const currentGoal=()=>{const goal=goalOf(save);return goal?[chapterOf(save).title,goal]:fieldObjective(save);};
+// Who they will bring, as faces and levels instead of a sentence.
+const teamStrip=team=>'<div class="team-strip">'+team.map(t=>'<span><img src="'+portrait(t.id)+'" alt="'+monari[t.id].name+'">'+levelChip(t.level)+'</span>').join("")+'</div>';
 function interact(location){
   if(location==="story"){runStory();return;}
-  if(!location){hint("Approach a character, or open your journal for routes");return;}
+  if(!location){hint("There’s nobody close enough to talk to");return;}
   if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
-  if(!save.active){hint("Meet Dr. Ellis and your first partner");return;}
+  if(!save.active){hint("Go see Dr. Ellis and choose a partner first");return;}
   if(Object.hasOwn(REGIONS,location)){travel(location);return;}
-  if(location==="rest"){healTeam(save);persist();hint("Field rest · every partner fully restored");renderFieldHUD();return;}
+  if(location==="rest"){healTeam(save);persist();hint("Your whole team is healed");renderFieldHUD();return;}
   if(location==="scout"){offerWild();return;}
   if(Object.hasOwn(BONDERS,location)&&!['amari','erix'].includes(location)){
     const b=BONDERS[location],record=bonderEncounter(save,location);
-    story(b.sprite,b.name,(b.after&&storyOf(save).done?b.after:b.intro)+' '+(record.wins?'Rematch '+(record.wins+1)+'. ':'')+'Team: '+record.team.map(r=>monari[r.id].name+' Lv. '+r.level).join(', ')+'.',()=>startBattle(save.active,record.id,'trainer',record),'Challenge · '+record.team.length+' Monari');return;
+    story(b.sprite,b.name,b.after&&storyOf(save).done?b.after:b.intro,()=>startBattle(save.active,record.id,'trainer',record),'Duel',teamStrip(record.team));return;
   }
   if(location==="arena"){
     const record=encounterOptions(save,"renzo");
-    story("renzo","Renzo",save.renzoDone?"Another spar? Read the wind-up, manage your Aura, and protect your partner.":"Before your first assignment, show me you can respond under pressure. Guard, step, and use the space. I’ll restore your team after the spar.",()=>startBattle(save.active,record.id,"renzo",record),"Spar with Renzo");return;
+    story("renzo","Renzo",save.renzoDone?"Back for more? Good! Let’s see what you’ve learned.":"Before you head out, I want to see how you handle a duel. Don’t worry, I’ll heal your team when we’re done.",()=>startBattle(save.active,record.id,"renzo",record),"Duel");return;
   }
   if(location==="amari"){
-    if(!save.renzoDone){story("amari","Amari","Umbrelet and I are checking the rift trail. Meet Renzo first—then come find us in Soulwood Glade.");return;}
+    if(!save.renzoDone){story("amari","Amari","Hey. You should go see Renzo first. After that, come find me in Soulwood Glade.");return;}
     const record=encounterOptions(save,"amari");
-    story("amari","Amari",save.amariWins?"Umbrelet remembers your timing. We’ve been training too. Ready for another round?":"Umbrelet and I found traces of forced SoulSprite transport. Help the wild Monari first. When you’re ready, let’s see what your team has learned.",()=>startBattle(save.active,"umbrelette","amari",record),"Challenge Amari · Lv. "+record.level+" · "+record.team.length+" Monari");return;
+    story("amari","Amari",save.amariWins?"Umbrelet’s been asking for a rematch. You ready to go again?":"Umbrelet and I are tracking the people with the cages. Want to duel first? I’d like to see what your team can do.",()=>startBattle(save.active,"umbrelette","amari",record),"Duel",teamStrip(record.team));return;
   }
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
     if(!save.erixWins&&!metErix&&!calm.matches){meetErix(record);return;}
-    story("erix","Erix",save.erixWins?"You adapted. So have we. Uvee, let’s measure the difference.":"Back again. I don’t work for anyone, and I don’t need an audience. Uvee, take position.",()=>startBattle(save.active,"uvee","erix",record),"Challenge Erix · Lv. "+record.level+" · "+record.team.length+" Monari");return;
+    story("erix","Erix",save.erixWins?"You’ve improved. So have we. Uvee, get ready.":"You again? Fine. Uvee, let’s make this quick.",()=>startBattle(save.active,"uvee","erix",record),"Duel",teamStrip(record.team));return;
   }
   if(location==="grunt"){
-    if(save.rescued){story("obelisk_grunt","Abandoned supply post","The transport cages are open. The freed SoulSprites have returned to the glade. Amari is waiting by the old stone terrace.");return;}
+    if(save.rescued){story("obelisk_grunt","The Order’s old camp","The cages are open and empty. The Soul Sprites are all back in the forest where they belong.");return;}
     const record=encounterOptions(save,"grunt");
-    story("obelisk_grunt","Obelisk Order operative","These SoulSprites are scheduled for transport. Your field badge doesn’t give you authority over our cargo.",()=>startBattle(save.active,record.id,"grunt",record),"Stop the transport");return;
-  }
-  if(location==="sera"){
-    const record=encounterOptions(save,"trainer");
-    story("sera","Field Bonder Sera","The coast’s wild partners fight differently from the forest’s. I can help you test your team before you face Erix. He trains alone up on the terrace.",()=>startBattle(save.active,record.id,"trainer",record),"Spar with Sera · Lv. "+record.level);
+    story("obelisk_grunt","Obelisk Order operative","These Soul Sprites belong to the Obelisk Order now. Walk away, kid.",()=>startBattle(save.active,record.id,"grunt",record),"Free the Soul Sprites");return;
   }
 }
 function fieldJournal(){
-  const o=currentGoal();
-  modal("journal",'<div class="sheet-head"><div><div class="kicker">Field Bonder assignment</div><h2>Field journal</h2></div></div>'+(goalOf(save)?'<h3>Chapter '+beatOf(save).chapter+' · '+escapeHTML(o[0])+'</h3>':'')+'<p>'+escapeHTML(o[1])+'.</p>'+sealRow(save)+'<div class="mission-checks"><span>'+ (save.renzoDone?'✓':'○')+' Renzo’s assessment</span><span>'+(save.rescued?'✓':'○')+' Free the SoulSprites</span><span>'+(save.amariWins?'✓':'○')+' Amari · '+save.amariWins+' wins</span><span>'+(save.erixWins?'✓':'○')+' Erix · '+save.erixWins+' wins</span></div><h3>Routes</h3><div class="menu-stack">'+Object.entries(REGIONS).filter(([id])=>id!=="verge").map(([id,r])=>button("travel-"+id,(save.map===id?"You are here · ":"")+r.name,"secondary","compass")).join("")+'</div><h3>Bonder rematches</h3><div class="bonder-records">'+Object.entries(BONDERS).filter(([,b])=>!b.post||storyOf(save).done).map(([id,b])=>{const r=bonderEncounter(save,id);return '<div><img src="'+avatar(b.sprite)+'" alt=""><b>'+b.name+'</b><small>'+r.wins+' wins · Lv. '+r.level+' · '+r.team.length+' Monari</small><span>'+r.team.map(p=>monari[p.id].name).join(' · ')+'</span></div>';}).join('')+'</div><h3>Research · '+save.seen.length+' observed / '+save.researched.length+' reported</h3><div class="research-grid">'+ids.map(id=>'<div><img src="'+portrait(id)+'" alt=""><b>'+monari[id].name+'</b><small>'+(save.collection.includes(id)?"Registered partner":save.seen.includes(id)?"Observed":"Not observed")+'</small></div>').join("")+'</div><p class="progression-help">Your progress saves on this browser and device. Export a backup to move it to another browser or preview.</p><div class="result-actions">'+button("export-save","Export save","secondary","book")+button("import-save","Import save","secondary","book")+'</div>',act=>{
-    if(act==="close"){startMenu();return;}
-    if(act.startsWith("travel-")){if(act.slice(7)===save.map){closePanel();return;}travel(act.slice(7));return;}
-    if(act==="export-save"){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-field-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save backup exported");}
-    if(act==="import-save"){
-      const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.hidden=true;document.body.append(input);input.oncancel=()=>input.remove();
-      input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{const next=decodeCampaign(await file.text());modal("import",'<div class="sheet-head"><h2>Load this field save?</h2></div><p>'+monari[next.starter].name+' · '+next.collection.length+' partners · '+region(next.map).name+'. Your current local save will be backed up.</p>'+button("confirm-import","Load save","gold")+button("cancel","Cancel"),choice=>{if(choice==="confirm-import"){save=next;persist();beginField();}else fieldJournal();},{back:fieldJournal,backLabel:"Back to the journal"});}catch(error){hint(error.message);}};input.click();
-    }
-  },{back:startMenu,backLabel:"Back to Start menu"});
+  modal("journal",journalView(save),act=>{if(act==="follow"){closePanel();renderFieldHUD();field?.goto(field.target());}},{back:startMenu,backLabel:"Back to the menu"});
 }
-function partnerSummary(id) {
-  const p = partnerRecord(id, save.partners?.[id], { bondLevel: id === save.starter ? 3 : 1 });
-  return "Lv. " + p.level + " · Bond " + p.bondLevel + "/10<br>" +
-    (p.level < 100 ? p.xp + "/" + levelXPNeeded(p.level) + " XP" : "Max level") + " · " +
-    (p.bondLevel < 10 ? p.bondXP + "/" + bondXPNeeded(p.bondLevel) + " Bond XP" : "Max bond");
+function worldMap(picked=save.map,back=startMenu){
+  modal("map",mapView(save,picked),act=>{
+    if(act.startsWith("spot-")){worldMap(act.slice(5),back);return;}
+    if(act.startsWith("travel-"))travel(act.slice(7));
+  },{back,backLabel:"Back to the menu"});
 }
+const recordState={search:"",filter:"All"};
+function records(){
+  modal("records",recordsView(save,recordState),act=>{
+    if(act.startsWith("filter-")){recordState.filter=act.slice(7);records();return;}
+    if(act.startsWith("person-"))modal("records",personView(save,act.slice(7)),()=>{},{back:records,backLabel:"Back to battle records"});
+  },{back:startMenu,backLabel:"Back to the menu"});
+  overlay.querySelector("#record-search").addEventListener("input",event=>{recordState.search=event.target.value;overlay.querySelector("#record-results").innerHTML=recordCards(save,recordState);});
+}
+function settings(){
+  modal("settings",settingsView({sound:soundEnabled(),voices:voicesEnabled(),movies:moviesEnabled(),launch:launchView()},BUILD),act=>{
+    if(act==="sound")setSound(!soundEnabled());
+    else if(act==="voices")setVoices(!voicesEnabled());
+    else if(act==="movies")setMovies(!moviesEnabled());
+    else if(act==="launch")setLaunchView(!launchView());
+    else if(act==="export-save"){exportSave();return;}
+    else if(act==="import-save"){importSave();return;}
+    else return;
+    settings();
+  },{back:startMenu,backLabel:"Back to the menu"});
+}
+function exportSave(){const url=URL.createObjectURL(new Blob([JSON.stringify(save,null,2)],{type:"application/json"})),link=document.createElement("a");link.href=url;link.download="monarium-save.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);hint("Save exported");}
+function importSave(){
+  const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.hidden=true;document.body.append(input);input.oncancel=()=>input.remove();
+  input.onchange=async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{const next=decodeCampaign(await file.text());modal("import",'<div class="sheet-head"><h2>Load this save?</h2></div><p>'+monari[next.starter].name+' · '+next.collection.length+' partners · '+region(next.map).name+'. It will replace the game you’re playing now.</p><div class="menu-stack">'+button("confirm-import","Load save","gold")+button("cancel","Cancel")+'</div>',choice=>{if(choice==="confirm-import"){save=next;persist();beginField();}else settings();},{back:settings,backLabel:"Back to settings"});}catch(error){hint(error.message);}};input.click();
+}
+
 function team(){
   modal("team",teamView(save),act=>{
     if(act==="menu"){startMenu();return;}
@@ -687,25 +669,39 @@ function team(){
     if(act.startsWith("inspect-")){partnerPanel(act.slice(8));return;}
     if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){save.active=act.slice(5);warmCreature(save.active);persist();team();return;}
     if(act.startsWith("party-")){const error=toggleParty(save,act.slice(6));if(error)hint(error);else{persist();team();}}
-  },{back:startMenu,backLabel:"Back to Start menu"});
+  },{back:startMenu,backLabel:"Back to the menu"});
 }
 function partnerPanel(id,tab="stats"){
   if(!save?.collection.includes(id))return;
   modal("partner",partnerView(save,id,tab),act=>{
     if(act==="team"){team();return;}
     if(act==="stats"||act==="moves"||act==="stages"){partnerPanel(id,act);return;}
-    if(act.startsWith("teach-")){teach(id,act.slice(6));return;}
+    if(act.startsWith("move-")){moveDetail(id,act.slice(5),()=>partnerPanel(id,"moves"));return;}
     if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();partnerPanel(id,"stats");overlay.querySelector(".ability-card.is-active")?.scrollIntoView({block:"center"});}return;}
     if(act.startsWith("anchor-")){const stage=Number(act.slice(7)),error=reanchor(save,id,stage);if(error)hint(error);else{persist();chime();hint("Soul Anchor · "+stageName(monari,id,stage));partnerPanel(id,"stages");}return;}
-    if(act.startsWith("slot-")){movePicker(id,Number(act.slice(5)));return;}
     if(act.startsWith("codex-"))codexEntry(id,"stats",()=>partnerPanel(id,tab));
   },{back:team,backLabel:"Back to your Monari"});
 }
 function teach(id,key,{fresh=false,done=()=>partnerPanel(id,"moves")}={}){
+  const again=()=>teach(id,key,{fresh,done});
   modal("moves",teachView(save,id,key,{fresh}),act=>{
-    if(act==="moves-back"||act==="keep"){done();return;}
-    if(act.startsWith("into-")){const error=equip(save,id,Number(act.slice(5)),key);if(error)hint(error);else{persist();chime();}done();}
+    if(act==="keep"){done();return;}
+    if(!act.startsWith("into-"))return;
+    const slot=Number(act.slice(5));
+    modal("moves",compareView(save,id,key,slot),choice=>{
+      if(choice!=="swap"){again();return;}
+      const error=equip(save,id,slot,key);if(error)hint(error);else{persist();chime();}done();
+    },{back:again,backLabel:"Back"});
   },fresh?null:{back:done,backLabel:"Back to moves"});
+}
+// One move in full, with whatever can be done with it from here.
+function moveDetail(id,key,back,{manage=true}={}){
+  const t=moveLibrary(id).find(m=>m.id===key),p=save?.partners?.[id],known=save?.known?.[id]||[],loadout=p&&manage?save.loadouts[id]:[],slot=loadout.indexOf(key),can=p&&manage&&knows(t,p.level,known);
+  const actions=slot>=0?button("change","Change this move","gold","step"):can?button("use","Use this move","gold","check"):"";
+  modal("moves",moveDetailView(id,t,{level:p?p.level:100,known,loadout,actions}),act=>{
+    if(act==="change")movePicker(id,slot);
+    if(act==="use")teach(id,key);
+  },{back,backLabel:"Back"});
 }
 // What a level brought: new moves to teach, a new ability, a new stage. One at a
 // time, then back to the field.
@@ -717,26 +713,31 @@ function growthMoments(rewards,done){
     if(kind==="move"){teach(r.id,key,{fresh:true,done:next});return;}
     if(kind==="stage"){
       const form=stageOf(r.id,r.stage);chime();
-      modal("result",'<div class="result-art evolve"><img class="evolve-from" src="'+portrait(stageSkin(r.id,r.stage-1))+'" alt=""><img class="evolve-to" src="'+portrait(form.id)+'" alt=""></div><div class="kicker">Stage '+r.stage+' is open</div><h2>'+name+' can become '+form.name+'</h2><p>'+form.summary+' '+name+' chooses when: press <b>Ascend</b> in a duel to step up, for as long as Sync lasts.</p><p>Or make '+form.name+' the Soul Anchor, and that is who starts every duel.</p><div class="result-actions">'+button("ascend-ok","Stay "+(r.stage>2?"as now":name),"gold","crest")+button("anchor","Anchor as "+form.name)+'</div>',act=>{if(act==="anchor"){reanchor(save,r.id,r.stage);persist();}next();});return;
+      modal("result",'<div class="result-art evolve"><img class="evolve-from" src="'+portrait(stageSkin(r.id,r.stage-1))+'" alt=""><img class="evolve-to" src="'+portrait(form.id)+'" alt=""></div><h2>'+name+' can evolve into '+form.name+'!</h2><p>Press <b>Ascend</b> during a duel to change into '+form.name+' for a while. Or set '+form.name+' as your Soul Anchor to start every duel that way.</p><div class="result-actions">'+button("ascend-ok","Stay as "+stageName(monari,r.id,anchorStage(r.id,save.partners[r.id].level,save.anchors?.[r.id])),"gold","crest")+button("anchor","Start as "+form.name)+'</div>',act=>{if(act==="anchor"){reanchor(save,r.id,r.stage);persist();}next();});return;
     }
     const ability=abilitiesOf(monari,r.id).find(a=>a.id===r.ability);
-    modal("result",'<div class="result-art"><img src="'+portrait(r.id)+'" alt=""></div><div class="kicker">New ability</div><h2>'+name+': '+ability.name+'</h2><p>'+ability.description+'</p><p class="progression-help">One ability is active at a time. You can change it on the summary screen.</p><div class="result-actions">'+button("use","Use "+ability.name,"gold","crest")+button("keep","Keep the current one")+'</div>',act=>{if(act==="use"){chooseAbility(save,r.id,r.ability);persist();}next();});
+    modal("result",'<div class="result-art"><img src="'+portrait(r.id)+'" alt=""></div><h2>New ability: '+ability.name+'</h2><p>'+ability.description+'</p><p class="hush">'+name+' can only use one ability at a time. You can change it later.</p><div class="result-actions">'+button("use","Use "+ability.name,"gold","crest")+button("keep","Keep the current one")+'</div>',act=>{if(act==="use"){chooseAbility(save,r.id,r.ability);persist();}next();});
   };
   next();
 }
 function movePicker(id,slot){
+  const again=()=>movePicker(id,slot);
   modal("moves",movePickerView(save,id,slot),act=>{
-    if(act==="moves-back"){partnerPanel(id,"moves");return;}
-    if(act.startsWith("equip-")){const error=equipTechnique(save,id,slot,act.slice(6));if(error)hint(error);else{persist();hint("Technique equipped");partnerPanel(id,"moves");}}
+    if(!act.startsWith("equip-"))return;
+    const key=act.slice(6),here=save.loadouts[id][slot]===key;
+    modal("moves",moveDetailView(id,moveLibrary(id).find(m=>m.id===key),{level:save.partners[id].level,known:save.known?.[id]||[],loadout:save.loadouts[id],actions:here?"":button("put","Put in slot "+(slot+1),"gold","check")}),choice=>{
+      if(choice!=="put")return;
+      const error=equipTechnique(save,id,slot,key);if(error)hint(error);else{persist();chime();partnerPanel(id,"moves");}
+    },{back:again,backLabel:"Back"});
   },{back:()=>partnerPanel(id,"moves"),backLabel:"Back to moves"});
 }
 function codex(){
-  modal("codex",codexView(save,codexState,mode==="field"),act=>{
+  modal("codex",codexView(save,codexState),act=>{
     if(act==="menu"){startMenu();return;}
     if(act==="close"){closePanel();return;}
     if(act.startsWith("entry-")){codexEntry(act.slice(6));return;}
     if(act.startsWith("filter-")){codexState.filter=act.slice(7);codex();}
-  },mode==="field"?{back:startMenu,backLabel:"Back to Start menu"}:{});
+  },mode==="field"?{back:startMenu,backLabel:"Back to the menu"}:{});
   overlay.querySelector("#codex-search").addEventListener("input",event=>{
     codexState.search=event.target.value;
     overlay.querySelector("#codex-results").innerHTML=codexCards(save,codexState);
@@ -745,31 +746,21 @@ function codex(){
 function codexEntry(key,tab="stats",back=null){
   const entry=dexEntry(key);if(!entry)return;
   const {id,stage}=entry,order=codexOrder(save,codexState,id),at=order.indexOf(id),go=(next,view=tab)=>{codexEntry(next,view,back);};
-  const keep=view=>{const sheet=overlay.querySelector(".sheet"),top=sheet.scrollTop;go(key,view);overlay.querySelector(".sheet").scrollTop=Math.min(top,overlay.querySelector(".rpg-tabs").offsetTop-70);};
+  const keep=view=>{const sheet=overlay.querySelector(".sheet"),top=sheet.scrollTop;go(key,view);overlay.querySelector(".sheet").scrollTop=Math.min(top,overlay.querySelector(".tabs").offsetTop-70);};
   modal("codex",codexEntryView(save,id,{tab,stage,manage:mode==="field",place:order.length>1}),act=>{
     if(act.startsWith("tab-"))keep(act.slice(4));
     else if(act.startsWith("stage-"))go(DEX.find(e=>e.id===id&&e.stage===Number(act.slice(6))).key);
     else if(act==="entry-prev")go(order[(at+order.length-1)%order.length]);
     else if(act==="entry-next")go(order[(at+1)%order.length]);
+    else if(act.startsWith("move-"))moveDetail(id,act.slice(5),()=>codexEntry(key,"moves",back),{manage:false});
     else if(act.startsWith("partner-"))partnerPanel(id);
-  },{back:back||codex,backLabel:back?"Back to the summary":"Back to the list"});
+  },{back:back||codex,backLabel:back?"Back to the summary":"Back to the Codex"});
 }
-function bag(){modal("bag",bagView(),()=>{},{back:startMenu,backLabel:"Back to Start menu"});}
+function bag(){modal("bag",bagView(),()=>{},{back:startMenu,backLabel:"Back to the menu"});}
 function startMenu(){
   if(mode!=="field")return;
-  const lead=save.active;
-  modal("menu",'<div class="sheet-head"><div><div class="kicker">Field Bonder · '+escapeHTML(region(save.map).name)+'</div><h2>Start menu</h2></div></div>'+(lead?'<div class="menu-lead"><img src="'+portrait(lead)+'" alt=""><div><span class="lead-badge">◆ LEAD MONARI</span><strong>'+monari[lead].name+'</strong><small>Lv. '+save.partners[lead].level+' · '+save.health[lead]+'/'+maximumHP(save,lead)+' HP</small></div></div>':'')+'<div class="start-grid">'+button("team","Your Monari","secondary","paw")+button("codex","Monari list","secondary","book")+button("bag","Bag","secondary","crest")+button("journal","Journal & routes","secondary","compass")+'</div><div class="menu-stack">'+button("resume","Return to field","gold","play")+button("sound",soundEnabled()?"Turn sound off":"Turn sound on","secondary",soundEnabled()?"sound":"mute")+button("voices",voicesEnabled()?"Story voices · On":"Story voices · Off","secondary",voicesEnabled()?"sound":"mute")+button("movies",moviesEnabled()?"Soul Burst movies · On":"Soul Burst movies · Off","secondary","burst")+button("save","Save game","secondary","book")+button("title","Title screen","secondary","back")+'</div><p class="build-tag">'+BUILD+'</p>',act=>{
-    if(act==="team"){team();return;}
-    if(act==="codex"){codex();return;}
-    if(act==="bag"){bag();return;}
-    if(act==="journal"){fieldJournal();return;}
-    if(act==="sound"){setSound(!soundEnabled());startMenu();return;}
-    if(act==="voices"){setVoices(!voicesEnabled());startMenu();return;}
-    if(act==="movies"){setMovies(!moviesEnabled());startMenu();return;}
-    if(act==="save"){saveScreen();return;}
-    if(act==="title"){persist();title();return;}
-    closePanel();renderFieldHUD();
-  },{closeLabel:"Return to field"});
+  const go={team,codex,bag,map:()=>worldMap(),records,journal:fieldJournal,settings,save:saveScreen,title:()=>{persist();title();}};
+  modal("menu",menuView(save),act=>{if(go[act])go[act]();else{closePanel();renderFieldHUD();}},{closeLabel:"Back to the game"});
 }
 function startBattle(id, enemy, kind, record=null) {
   if(kind!=="practice"){
@@ -833,8 +824,8 @@ function statusBar(f, name, side) {
     "</span><strong>" +
     '<span id="name-' + side + '">' + (f.title || stageName(monari, f.id, f.stage)) + '</span>' +
     elementBadges(monari[f.id],true) +
-    '</strong><div class="partner-levels">Lv. ' + f.level + ' · ' +
-    (["wild", "echo"].includes(duel.kind) && side === "foe" ? 'Unbonded' : 'Bond ' + f.bondLevel + '/10') +
+    '</strong><div class="partner-levels">' + levelChip(f.level) +
+    (side === "you" ? bondChip(f.bondLevel) : "") +
     '</div><div class="hp"><i id="hp-' +
     side +
     '"></i></div><small id="health-' +
@@ -869,7 +860,7 @@ function renderBattleHUD() {
     ' style="--fighter-color:' + m.color + '">' +
     '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong><small>Ready</small><span class="hold-hint">Hold to charge</span></button>' +
     '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong><small>8 Aura</small></button>' +
-    '<button class="battle-circle step" data-attack="step">' + icon("step") + '<strong>Aura Step</strong><small>Free</small></button></div>' +
+    '<button class="battle-circle step" data-attack="step" aria-label="Aura Step">' + icon("step") + '<strong>Step</strong><small>Free</small></button></div>' +
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
@@ -920,11 +911,10 @@ function updateBattleHUD() {
     document.getElementById("hp-" + side).style.width =
       (100 * f.hp) / f.max + "%";
     document.getElementById("health-" + side).textContent =
-      f.hp + " / " + f.max + " HP";
+      f.hp + "/" + f.max;
     const rhythm = document.getElementById("rhythm-" + side);
     const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
-    rhythm.textContent = f.formTime > 0 ? "Astral Bloom · " + Math.ceil(f.formTime) + "s" : "Sync " + Math.round(f.rhythm) + "%" + (conditions.length ? "" : " · " + Math.floor(f.aura) + " Aura");
-    if(conditions.length)rhythm.textContent+=" · "+conditions.join(" · ");
+    rhythm.textContent = f.formTime > 0 ? "Astral Bloom " + Math.ceil(f.formTime) + "s" : conditions.length ? conditions.join(", ") : side === "you" ? "Sync " + Math.round(f.rhythm) + "%" : "";
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura / d.p.auraMax * 100 + "%";
@@ -986,14 +976,16 @@ function updateBattleHUD() {
             ? "Tap an attack to engage"
             : "";
 }
+// What everyone earned, a level reached, and a move that just woke up in its slot.
+const rewardRows=rewards=>rewards.length?'<div class="rewards">'+rewards.map(r=>'<div><img src="'+portrait(r.id)+'" alt=""><strong>'+monari[r.id].name+'</strong><span class="chips">'+(r.xp?chip("exp","+"+r.xp,r.xp+" experience"):"")+(r.bondXP?chip("bond","+"+r.bondXP,r.bondXP+" bond"):"")+(r.leveled?chip("level","Level up! "+r.record.level):"")+'</span>'+(r.ready||[]).map(m=>'<em>'+glyph("check")+m.name+' is ready in slot '+m.slot+'</em>').join("")+'</div>').join("")+'</div>':"";
 function finishBattle(outcome){
   const finished=duel,{kind,p,e}=finished,won=outcome==="win";
   if(won)chime();
   const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
   const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else{healTeam(save);}}persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
-  const copy=kind==="practice"?"Keep testing timing, spacing, and your equipped techniques. Practice does not change your field team or saved progress.":chapter?won?"Your team pulled through.":"Your team is rested and ready. Take another look at your moves, then try again.":!won?"Your partners need a rest. Return to a field station, restore your team, and try another approach.":wild?unowned?monari[e.id].name+" settles and watches you. Offer a partnership, or let it remain in its habitat.":"You recorded another encounter with this species. Your existing partner keeps its own level and trust.":kind==="renzo"?"Field-readiness assessment complete. Your team is restored. Five field regions are open through Journal & routes. Visit Sunpetal Meadow, Cinder Ridge and Aether Fen for new partners and bonder rematches.":kind==="grunt"?"The SoulSprite cages open. The freed Monari return to the forest. Amari is waiting at the old stone terrace.":kind==="amari"||kind==="erix"?"Assessment passed. The next rematch will be stronger. Continue researching and training before you return.":"Your team learned from the spar. Rest at the nearby field camp before heading back out.";
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><div class="kicker">'+(kind==="practice"?"Practice duel":wild?region(save.map).name:"Field assignment")+'</div><h2>'+(outcome==="practice"?"Practice complete":!won?"Catch your breath":wild?"A partnership offered":"Duel won")+'</h2><p>'+copy+'</p><p class="growth-reward">'+rewards.map(r=>monari[r.id].name+": +"+r.xp+" XP · +"+r.bondXP+" Bond XP"+(r.leveled?" · Level up!":"")+"").join("<br>")+'</p><div class="result-actions">'+(won&&unowned?button("bond","Offer partnership","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it stay wild":"Return to field","gold","compass")+(!won&&!chapter?button("recover","Rest at field station"):""))+'</div>',act=>{
+  const copy=kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":"Your team is healed and ready to try again. You could change your moves first.":!won?"Your team needs a rest. Heal them at the field station, then try again.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.";
+  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p>'+rewardRows(rewards)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter?button("recover","Heal at the field station"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
     growthMoments(rewards,()=>act==="recover"?recover():beginField());
@@ -1087,13 +1079,12 @@ function doAction(act) {
   if (act === "practice") pick("practice");
   else if (act === "erix-test") pick("erix-test");
   else if (act === "scenes") scenes();
-  else if (act === "guide") guide();
   else if (act === "codex") codex();
   else if (act === "pause") pause();
   else if (act === "practice-moves" && duel?.kind === "practice" && !duel.over) practiceMoves(duel.p.id);
   else if (act === "team") team();
   else if (act === "bag") bag();
-  else if (act === "journal") fieldJournal();
+  else if (act === "map") worldMap();
   else if (act === "journal") fieldJournal();
   else if (act === "follow") field.goto(field.target());
   else if (act === "interact") interact(field.near);
@@ -1177,7 +1168,7 @@ window.addEventListener("keydown", (e) => {
   if (k === "Escape") {
     if (e.repeat) return;
     if (panel) {
-      if (["guide", "avatar", "pick", "team", "pause", "journal", "encounter", "menu", "partner", "moves", "codex", "bag"].includes(panel)) {
+      if (["avatar", "pick", "team", "pause", "journal", "encounter", "menu", "partner", "moves", "codex", "bag", "map", "records", "settings"].includes(panel)) {
         if(panel==="encounter"&&field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}
         closePanel();
         if(mode==="field")renderFieldHUD();

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
 async function cast(id:string,key:string){
  const {Duel}=await import('../v2/duel.js');const {defaultLoadout}=await import('../v2/loadouts.js');
- const d:any=new Duel(id,'droplet','practice',{hint(){},finish(){}},[],{random:()=>.5,partners:{[id]:{level:20}},loadouts:{[id]:[key,...defaultLoadout(id).filter((k:string)=>k!==key)].slice(0,4)}});
+ const d:any=new Duel(id,'droplet','practice',{hint(){},finish(){}},[],{random:()=>.5,partners:{[id]:{level:20}},known:{[id]:[key]},loadouts:{[id]:[key,...defaultLoadout(id).filter((k:string)=>k!==key)].slice(0,4)}});
  d.ai=Infinity;d.p.aura=100;assert.ok(d.move('tech0'),id+' '+key);return d;
 }
 test('a blast leaves on the launch pose, never while the body is still charging',async()=>{

@@ -17,10 +17,10 @@ test('Uvee and Nimbli exhaust three basics into at least five seconds of basic-o
  }
  for(const id of ['uvee','nimbli']){assert.equal(basicRecoveryFor(id,.88),5);assert.ok(basicRecoveryFor(id,1.12)>=5);}
 });
-test('visual scale keeps Droplet fixed and Duskhare at the estimated 3.5-to-3-foot ratio with per-species stable anchors',()=>{
- assert.equal(battleVisualScale('droplet'),1);
+test('visual scale stands Droplet level with Sproutodon and Duskhare at a 3.5-to-2.8-foot ratio with per-species stable anchors',()=>{
  const h=(id:string)=>BATTLE_SIZE_GUIDE[id].sourceHeight*battleVisualScale(id);
- assert.ok(Math.abs(h('duskhare')/h('droplet')-3.5/3)<1e-10);assert.ok(battleVisualScale('duskhare')>1.3);
+ assert.ok(Math.abs(h('droplet')-h('sproutodon'))<1e-9);
+ assert.ok(Math.abs(h('duskhare')/h('droplet')-3.5/2.8)<1e-10);assert.ok(battleVisualScale('duskhare')>1.3);
  for(const id of [...Object.keys(monari),'uvee-astral'])assert.ok(Number.isFinite(battleVisualScale(id))&&battleVisualScale(id)>.6&&battleVisualScale(id)<1.5,id);
 });
 test('Lavyke starts with a physical four-legged Flame Rush that approaches and lands one real melee damage budget',()=>{

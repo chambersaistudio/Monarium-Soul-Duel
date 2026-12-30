@@ -59,6 +59,8 @@ WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-pri
 # The master drew Flarepaw's black coat as dark brown. Bring the darkest tones
 # back to the approved black without touching the reds, flames or face.
 INKED = {"flarepaw"}
+# Already drawn with a bold line of their own; the creator wants nothing added.
+BARE = {"droplet"}
 
 
 def ink_blacks(cel):
@@ -122,6 +124,8 @@ def own_line(cels):
 
 def missing_line(name, cels, scale):
     """Master pixels of ink to add so the line reaches LINE at this fighter's size."""
+    if name in BARE:
+        return 0, own_line(cels) * scale / CEL * SIZES.get(name, 1)
     size = SIZES.get(name, 1)
     have = own_line(cels) * scale / CEL * size
     return min(MOST, max(0, LINE - have)) / size * CEL / scale, have
