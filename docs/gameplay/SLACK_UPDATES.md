@@ -89,3 +89,7 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179861230775302
 ## Dec 30, 2026 · Version 3.7: the main characters' own Monari, evolutions, items, Tamara, the battle log
 
 Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798642094399659 (includes 3.7.1, the versus screen fix).
+
+## Dec 30, 2026 · Version 3.8: real Pillar teams, official starter art, strategic fights, Codex by element
+
+Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798650248878409
