@@ -9,7 +9,8 @@ import {STAGE_BASE} from './stages.js';
 import {newLineIds} from './new-lines.js';
 // Grown stages and the newest lines are drawn as battle poses only. Asked for an
 // everyday clip, they answer with the pose that means the same thing.
-export const poseOnly=id=>newLineIds.includes(id)||Object.hasOwn(STAGE_BASE,id);
+const REDRAWN=['flarepaw','sproutodon']; // their everyday clips still show the first designs
+export const poseOnly=id=>newLineIds.includes(id)||REDRAWN.includes(id)||Object.hasOwn(STAGE_BASE,id);
 const POSE_FOR={hurt:['pose-a',7],guard:['pose-a',6]};
 
 const archives = new Map();

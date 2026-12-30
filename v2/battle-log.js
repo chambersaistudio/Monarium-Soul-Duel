@@ -12,7 +12,7 @@
 // every error, and no value it returns is used.
 import { ART_API } from "./art-settings.js";
 import { monari } from "./data.js";
-import { stageOf, statsAt } from "./stages.js";
+import { elementsAt, stageOf, statsAt } from "./stages.js";
 import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts";
 
 export const LOG_VERSION = 1;
@@ -20,7 +20,7 @@ export const LOG_VERSION = 1;
 const RULES = {
   power: { strike: 11, heavy: 19, cast: 22, signature: 35 }, pace: .78, crit: 1.4, counter: 1.35, astral: 1.15, guard: .35, perfect: .10,
   level: lv => 1 + (lv - 7) * .022, stats: (a, d) => Math.min(1.2, Math.max(.8, Math.sqrt(a / Math.max(1, d)))), bond: (bond, sync) => .88 + bond * .02 + sync * .001,
-  stage: { 1: [1, 1], 2: [1.12, .94], 3: [1.25, .88] }, surge: 1.18, tired: .88, critCap: .20,
+  stage: { 1: [1, 1], 2: [1.12, .94], 3: [1.25, .88] }, surge: 1.18, tired: .88, critCap: .20, stale: [1, .75, .55, .45], punish: 1.25,
   critical: (bond, sync) => Math.min(.20, Math.max(.04, .04 + (bond - 1) * .01 + (sync >= 80 ? .06 : 0))),
   weather: { sun: { fire: 1.15, light: 1.15, flora: 1.1, water: .8 }, rain: { water: 1.25, fire: .7 }, snow: { ice: 1.2, fire: .8 } },
 };
@@ -69,11 +69,11 @@ export class BattleLog {
     if (!near(mine, bonus)) this.flag("bonus-off", { id: a.id, ab: a.trait?.id, move: moveId(act), is: r3(bonus), want: r3(mine) });
   }
   hit(a, foe, act, h) {
-    const id = moveId(act), row = this.row(a, id), base = act.technique ? act.technique.power : RULES.power[act.move] + (a.id === "droplet" && ["heavy", "strike"].includes(act.move) ? 3 : 0), types = [...new Set(monari[foe.id].profile.elements.map(t => t.toLowerCase()))];
+    const id = moveId(act), row = this.row(a, id), base = act.technique ? act.technique.power : RULES.power[act.move] + (a.id === "droplet" && ["heavy", "strike"].includes(act.move) ? 3 : 0), types = [...new Set(elementsAt(monari, foe.id, foe.stage).map(t => t.toLowerCase()))];
     const [power] = ruleOf(a), [, tough] = ruleOf(foe), stage = power * RULES.surge ** steps(a) * (a.exhausted > 0 ? RULES.tired : 1) * tough, match = types.reduce((n, t) => n + getElementModifier(h.element, t), 0) / types.length, weather = RULES.weather[h.sky]?.[h.element] ?? 1;
     const special = h.category === "Special", atk = a.stats[special ? "specialAttack" : "attack"], def = foe.stats[special ? "specialDefense" : "defense"];
-    const want = base * h.bonus * stage * weather * h.taken * RULES.level(a.level) * RULES.stats(atk, def) * RULES.bond(a.bondLevel, h.sync) * RULES.pace * match * (h.critical ? RULES.crit : 1) * (h.counter ? RULES.counter : 1) * (special && act.astral ? RULES.astral : 1) * h.weight;
-    if (!near(want, h.raw, .003)) this.flag("damage-off", { id: a.id, st: a.stage, foe: foe.id, move: id, is: r3(h.raw), want: r3(want), base, bonus: r3(h.bonus), stage: r3(stage), weather, taken: r3(h.taken), atk, def, match, crit: h.critical, counter: h.counter, weight: r3(h.weight) });
+    const want = base * h.bonus * stage * weather * h.taken * RULES.level(a.level) * RULES.stats(atk, def) * RULES.bond(a.bondLevel, h.sync) * RULES.pace * match * (h.critical ? RULES.crit : 1) * (h.counter ? RULES.counter : 1) * RULES.stale[h.habit || 0] * (h.punish ? RULES.punish : 1) * (special && act.astral ? RULES.astral : 1) * h.weight;
+    if (!near(want, h.raw, .003)) this.flag("damage-off", { id: a.id, st: a.stage, foe: foe.id, move: id, is: r3(h.raw), want: r3(want), base, bonus: r3(h.bonus), stage: r3(stage), weather, taken: r3(h.taken), atk, def, match, crit: h.critical, counter: h.counter, habit: h.habit, punish: h.punish, weight: r3(h.weight) });
     // Part damage is carried from hit to hit, so one hit may round by one.
     const open = h.blocked ? Math.max(1, h.carried * (h.perfect ? RULES.perfect : RULES.guard) * h.guardBonus) : h.carried;
     if (Math.abs(open - h.shown) > 1) this.flag(h.blocked ? "guard-off" : "rounding-off", { id: a.id, move: id, is: h.shown, want: r2(open) });
@@ -82,7 +82,7 @@ export class BattleLog {
     if (foe.hp < 0 || foe.hp > foe.max || !Number.isFinite(foe.hp)) this.flag("health-broken", { id: foe.id, hp: foe.hp, max: foe.max });
     if (!h.blocked) { this.crit[0] += Number(h.critical); this.crit[1] += Math.min(RULES.critCap, RULES.critical(a.bondLevel, h.sync) + (a.ability?.critical ?? 0)); }
     row[h.blocked ? h.perfect ? "perfect" : "guard" : "hit"]++; if (h.critical) row.crit++; if (h.counter) row.counter++; row.dmg += h.shown; row.want = r2(row.want + want);
-    this.put("hit", a, [id, h.element, special ? "S" : "P", base, r3(h.weight), atk, def, r3(h.bonus), r3(stage), weather, r3(h.taken), match, Math.round(h.sync), h.critical ? 1 : 0, h.counter ? 1 : 0, h.blocked ? h.perfect ? 2 : 1 : 0, r2(want), h.shown, foe.hp, foe.max]);
+    this.put("hit", a, [id, h.element, special ? "S" : "P", base, r3(h.weight), atk, def, r3(h.bonus), r3(stage), weather, r3(h.taken), match, Math.round(h.sync), h.critical ? 1 : 0, h.counter ? 1 : 0, h.blocked ? h.perfect ? 2 : 1 : 0, r2(want), h.shown, foe.hp, foe.max, h.habit || 0, h.punish ? 1 : 0]);
   }
   // After a clean hit with an effect: the target has it, or there is a reason.
   effect(a, foe, act, words, firm) {

@@ -155,7 +155,7 @@ export const NEW_LINES = {
   // The creator's own ghost-fire monkeys, partner line of Dwayne Holloway. "copies" is
   // the Playful Illusion: silhouettes that rush in with the real one (duel.js).
   wispiki: {
-    name: "Wispiki", elements: ["Dark", "Fire"], role: "Ghost-fire trickster", taxonomy: "Wisp", color: "#ff2e84", fx: "ghost", archetype: "Balanced",
+    name: "Wispiki", elements: ["Fire", "Dark"], role: "Ghost-fire trickster", taxonomy: "Wisp", color: "#ff2e84", fx: "ghost", archetype: "Balanced",
     base: [80, 48, 36, 62, 43, 65], caps: ["Hands", "Claws", "Agile", "Caster", "Aura"],
     notes: "WISS-pee-kee. A ghost-fire monkey who thinks everything is hilarious. The laugh comes from six directions. Only one of them is him.",
     ability: ["Ghost Fire", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
@@ -331,7 +331,7 @@ export const NEW_LINES = {
   },
   // Two forms only (the creator's decision). The grown form has no drawing yet.
   glacia: {
-    name: "Glacia", elements: ["Ice", "Cosmic"], role: "Ice aetherling", taxonomy: "Astral", color: "#a9ebff", fx: "frost", archetype: "Special",
+    name: "Glacia", elements: ["Cosmic", "Ice"], role: "Ice aetherling", taxonomy: "Astral", color: "#a9ebff", fx: "frost", archetype: "Special",
     base: [84, 30, 46, 72, 58, 50], caps: ["Hands", "Floating", "Caster", "Aura", "Precision", "Fluid"],
     notes: "She does not chase. The cold gets there first, and she arrives when it is quiet.",
     ability: ["Cryo Divinity", { auraCost: .94 }, "Techniques consume 6% less Aura, rounded up."],

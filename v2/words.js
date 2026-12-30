@@ -5,7 +5,7 @@
 export const MONARI_WORDS = {
   flarepaw: 'A fiery fox who loves to fight up close. He strikes with burning palms and can breathe a spiral of flame.',
   droplet: 'A strong little snow monkey who throws heavy punches. His water moves start small and hit like a wave.',
-  sproutodon: 'A calm plant dinosaur with a great guard. He fights with vines, seeds and roots that come up from the ground.',
+  sproutodon: 'A calm little plant dinosaur. He’s incredibly slow, but he can take almost any hit, and his headbutt hurts.',
   umbrelette: 'Amari’s partner. Umbrelet rushes in with fast claws and can call up six shadow tails.',
   miko: 'A quick martial artist who loves to punch and kick. Miko can also make a sword out of pure light.',
   voltkit: 'A nimble lynx full of static. It pounces fast and fires lightning from its tail.',
@@ -69,7 +69,7 @@ export const ABILITY_WORDS = {
   'Tidal Fury': 'Once per duel, when he drops below a third of his HP, his next Water attack is 80% stronger. It costs him 10% of the damage he deals, and he takes 20% more damage for 5 seconds.',
   'Rooted Resolve': 'Takes 20% less damage while guarding.',
   'Verdant Veins': 'When he drops below a third of his HP, he heals 5% once and takes 12% less damage.',
-  'Solar Bloom': 'In sunlight, his Special attacks hit 10% harder, he takes 10% less damage and he slowly heals.',
+  'Solar Bloom': 'In sunlight, his Physical attacks hit 10% harder, he takes 10% less damage and he slowly heals.',
   'Aura Thrift': 'Moves cost 8% less Aura.',
   'Night Feeder': 'Every critical hit restores 5% HP and 8 Aura.',
   'Abyss Nerve': 'Dark attacks hit 15% harder below half HP, and 30% harder below a quarter.',
@@ -173,12 +173,12 @@ export const MOVE_WORDS = {
   // Sproutodon
   'Vine Lash': 'Whips his head and cracks a vine right in front of him.',
   'Seed Shot': 'Fills his cheeks and spits out one heavy seed.',
-  'Vine Snare': 'Pounds the ground with both fists. Vines grab the target from below.',
-  'Leaf Storm': 'Snaps his sprout forward and sends a wall of leaves across the arena. Knocks the target back.',
+  'Vine Snare': 'Stomps one foot. Vines grab the target from below.',
+  'Timber Ram': 'Lowers his head and walks straight through your attack. It’s slow, and it’s very hard to stop. Knocks the target back.',
   'Photosynthesis': 'Turns light into energy. Heals 14% HP, or 24% in sunlight.',
   'Thorn Cage': 'Traps the target in roots. The target takes 18% more damage for 6 seconds.',
   'Canopy Burst': 'Leaves and seeds spin together and burst.',
-  'Solar Core': 'Grows a tiny sun in his mouth and fires it. The sky stays sunny for 12 seconds.',
+  'Sunfall': 'Soaks up the sun, jumps and lands with all of his weight. The sky stays sunny for 12 seconds.',
   // Umbrelet
   'Shade Claw': 'Runs in and rakes the target twice with his claws.',
   'Umbra Barrage': 'Sends all six Umbra Tails across the arena: left, right, then all at once. The damage is split between the three strikes.',

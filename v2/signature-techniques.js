@@ -43,7 +43,7 @@ export const SPECIES_TECHNIQUES={
 };
 // Optional presentations of approved native moves keep their original combat
 // balance and leave every existing loadout and animation intact.
-const variants={sproutodon:[['seed-shot','cast']],duskhare:[['duskhare-0','strike'],['duskhare-3','heavy'],['duskhare-1','cast']]};
+const variants={duskhare:[['duskhare-0','strike'],['duskhare-3','heavy'],['duskhare-1','cast']]};
 export const speciesTechniques=(id,native=[])=>[
  ...(SPECIES_TECHNIQUES[id]||[]).filter(t=>!native.some(n=>n.id===t.id)).map(t=>({...t})),
  ...(variants[id]||[]).flatMap(([key,clip])=>{

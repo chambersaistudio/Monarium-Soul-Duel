@@ -16,11 +16,11 @@ const tune = (level, power, cost, cooldown, move) => ({ level, power, cost, cool
 const ROWS = {
   ...fromLines(line => line.mastery),
   flarepaw: [
-    ["ignition-kata", "Ignition Kata", "Fire", "a7 b5.twirl | | | a5.rise | b1",
+    ["ignition-kata", "Ignition Kata", "Fire", "a6 b4.twirl | | | b6.rise | b1",
       tune(15, 0, 16, 12, focus({ boost: { power: 1.2, left: 8 }, summary: "Breathes in, turns once and lights both palms. Everything hits 20% harder for 8 seconds." }))],
-    ["phoenix-upper", "Phoenix Upper", "Fire", "a1 | | b5.turn | a5.rise.palm | b1",
+    ["phoenix-upper", "Phoenix Upper", "Fire", "a1 | | b4.turn | b2.rise.palm | b1",
       tune(28, 34, 27, 7, hold([.42], { icon: "paw", motion: "palm", effect: { condition: "burn", duration: 4 }, summary: "Waits, turns inside the attack and drives a burning palm straight up. Burns." }))],
-    ["solar-furnace", "Solar Furnace", "Fire", "b3 a7 a7 | | | b2.recoil | b1",
+    ["solar-furnace", "Solar Furnace", "Fire", "a6 a6 a6 | | | b5.recoil | b1",
       tune(45, 42, 33, 10, shot([.56], { icon: "fire", duration: 1.6, projectileSpeed: .8, effect: { condition: "burn", duration: 4 }, summary: "Packs a whole furnace between two palms and lets it go. Slow, huge and hard to stop." }))],
   ],
   droplet: [
@@ -32,12 +32,12 @@ const ROWS = {
       tune(45, 42, 33, 9.5, run([.56], { clip: "heavy", duration: 1.5, motion: "slam", push: .08, profile: { armor: 2 }, summary: "Cartwheels across the arena and brings both fists down with the weight of the deep sea. Throws the target back." }))],
   ],
   sproutodon: [
-    ["photosynthesis", "Photosynthesis", "Flora", "a1 a6 | | | a6.rise | b1",
+    ["photosynthesis", "Photosynthesis", "Flora", "a6 a6 | | | b6.rise | b1",
       tune(15, 0, 20, 14, focus({ icon: "leaf", heal: .14, sunHeal: .24, summary: "Turns light into health: restores 14% HP, or 24% in sunlight." }))],
-    ["thorn-cage", "Thorn Cage", "Flora", "a1 a1 | | | c8.plant | b1",
-      tune(29, 32, 26, 7, quake(.60, { icon: "leaf", duration: 1.4, effect: { weaken: { guard: 1.18, left: 6 } }, summary: "Roots lock shut around the target. It takes 18% more damage for 6 seconds." }))],
-    ["solar-core", "Solar Core", "Flora", "a6 a6 | | | a7.recoil | b1",
-      tune(45, 42, 33, 10, shot([.56], { icon: "leaf", duration: 1.6, projectileSpeed: .8, weather: "sun", summary: "Grows a tiny sun in his mouth and fires it. The sky stays bright for 12 seconds afterwards." }))],
+    ["thorn-cage", "Thorn Cage", "Flora", "a6 b6 | | | b3.plant | b1",
+      tune(29, 32, 26, 7, quake(.60, { category: "Physical", icon: "leaf", duration: 1.4, effect: { weaken: { guard: 1.18, left: 6 } }, summary: "Roots lock shut around the target. It takes 18% more damage for 6 seconds." }))],
+    ["solar-core", "Sunfall", "Flora", "a6 b6 | | | b7.slam | b3 b1",
+      tune(45, 42, 33, 10, quake(.60, { icon: "leaf", category: "Physical", motion: "stomp", duration: 1.6, weather: "sun", summary: "Soaks up the sun, jumps and lands with all of his weight. The sky stays bright for 12 seconds afterwards." }))],
   ],
   umbrelette: [
     ["soul-siphon", "Soul Siphon", "Dark", "b5 b5 | | | b4.recoil | b1",

@@ -9,5 +9,5 @@ export const CAST = Object.freeze({
 });
 // The five Pillars and who fights beside them. Swap a partner here when its own art arrives.
 export const PILLARS = Object.freeze({
-  taren: { seal: 'terrain', team: [['chipcub', 1], ['bloomfawn', 2], ['sproutodon', 2]] }, marina: { seal: 'water', team: [['foamlet', 2], ['zapolotl', 2], ['droplet', 2]] }, vaela: { seal: 'wind', team: [['nimbli', 2], ['sparail', 2], ['pufflet', 2]] }, cade: { seal: 'fire', team: [['kitserah', 1], ['pyrumew', 2], ['lavyke', 2]] }, zyren: { seal: 'thunder', team: [['boltling', 2], ['stellison', 2], ['voltiger', 2]] },
+  taren: { seal: 'terrain', team: [['vivix-flora', 1], ['sproutodon', 2], ['mosslet', 2]] }, marina: { seal: 'water', team: [['celphin', 1], ['tidelet', 2], ['aquari', 2]] }, vaela: { seal: 'wind', team: [['sylphox', 1], ['zephyroo', 2], ['puffri', 2]] }, cade: { seal: 'fire', team: [['kitserah', 1], ['pyrumew', 2], ['lavyke', 2]] }, zyren: { seal: 'thunder', team: [['boltling', 2], ['stellison', 2], ['voltiger', 2]] },
 });

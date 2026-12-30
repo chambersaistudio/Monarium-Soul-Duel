@@ -6,7 +6,7 @@ import { monari, ids } from "./data.js";
 import { moveLibrary, defaultLoadout } from "./loadouts.js";
 import { buildMovePool } from "./move-pool.js";
 import { abilitiesOf, effectLines, unlockText } from "./abilities.js";
-import { ASCENSION, STAGE_RULES, stagesOf } from "./stages.js";
+import { elementsAt, ASCENSION, STAGE_RULES, stagesOf } from "./stages.js";
 import { CONDITION_RULES } from "./move-library.js";
 import { WEATHER } from "./weather.js";
 import { MOVE_TYPES, slotType } from "./move-type.js";
@@ -21,7 +21,7 @@ export function buildDatabase() {
     const kit = defaultLoadout(id);
     return { id, name: m.name, elements: m.profile.elements, taxonomy: m.profile.taxonomies, role: m.className, fights: m.archetype, stats: Object.fromEntries(["hp", "attack", "defense", "specialAttack", "specialDefense", "speed", "aura"].map(k => [k, m.stats[k]])),
       abilities: abilities.map(a => ({ id: a.id, name: a.name, unlock: unlockText(a) })),
-      stages: stagesOf(id).map(s => ({ id: s.id, name: s.name, stage: s.stage, level: s.level, playable: s.art })),
+      stages: stagesOf(id).map(s => ({ id: s.id, name: s.name, stage: s.stage, level: s.level, playable: s.art, elements: elementsAt(monari, id, s.stage) })),
       always: [["Basic", "strike", "basic"], ["Charged", "heavy", "charged"], ["Soul Burst", "signature", "burst"]].map(([kind, slot, key]) => ({ kind, id: key + ":" + id, name: byId[key + ":" + id].name, delivery: MOVE_TYPES[slotType(m, slot)].label })),
       learnset: moveLibrary(id).filter(t => t.available).map(t => ({ level: t.level, id: t.id, name: t.name, start: kit.includes(t.id) })) };
   });
@@ -37,7 +37,7 @@ export function databaseFiles(db = buildDatabase()) {
   const line = m => [m.element, m.category, m.delivery, m.power || "—", m.aura || "—", m.cooldown ? m.cooldown + "s" : "—", m.effect];
   const monariPage = "# Monari" + NOTE + "\n" + db.monari.map(m => "## " + m.name + "\n\n`" + m.id + "` · " + m.elements.join(" / ") + " · " + m.role + " · " + m.fights + " · " + m.taxonomy.join(" / ") + "\n\n" +
     table(["HP", "Attack", "Defense", "Sp. Attack", "Sp. Defense", "Speed", "Aura"], [Object.values(m.stats)]) + "\n\n**Abilities:** " + m.abilities.map(a => a.name + " (" + low(a.unlock) + ")").join(", ") +
-    (m.stages.length ? "\n\n**Stages:** " + [m.name, ...m.stages.map(s => s.name + " (Lv. " + s.level + (s.playable ? "" : ", art to come") + ")")].join(" → ") : "") +
+    (m.stages.length ? "\n\n**Stages:** " + [m.name, ...m.stages.map(s => s.name + " (Lv. " + s.level + (s.elements.join() === m.elements.join() ? "" : ", " + s.elements.join(" / ")) + (s.playable ? "" : ", art to come") + ")")].join(" → ") : "") +
     "\n\n**Always has:** " + m.always.map(a => a.kind + ": " + a.name + " (" + a.delivery + ")").join(" · ") + "\n\n" +
     table(["Lv.", "Move", "Element", "Kind", "Delivery", "Power", "Aura", "Cooldown", "Effect"], m.learnset.map(l => [l.level, l.name + (l.start ? " ★" : ""), ...line(move[l.id])]))).join("\n\n") + "\n\n★ part of the starting four.\n";
   const movePage = "# Moves" + NOTE + "\n" + db.moves.length + " entries. Basics, charged attacks and Soul Bursts belong to one Monari each.\n\n" + [...new Set(db.moves.map(m => m.element))].sort().map(e => "## " + e + "\n\n" +

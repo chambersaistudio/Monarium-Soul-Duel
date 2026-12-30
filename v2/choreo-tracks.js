@@ -43,19 +43,19 @@ export const TRACKS = {
   },
   // Balanced. Neji-style flaming palms up close, breath and blasts from afar.
   flarepaw: {
-    ready: "b1", guard: "b6", hurt: "a8", win: "b8", dodge: "a1", charge: "a7", tempo: 3.8,
-    basic: ["a1 | a1 dash | b1 | a2.jab.palm a3.jab.palm | b1", "a1 | a1 dash | a1 | a3.jab.palm a5.rise.palm | b1",
-      "a1 | a1 dash | b5.turn | a2.jab.palm a4.lunge.kick | b1", "a7 | a6 leap | a1 | a5.rise.palm a6.slam.palm | b7 b1"],
-    charged: "a7 a7 | | b5.turn | b2.lunge.palm | b1",
+    ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "a4", charge: "a6", tempo: 3.8,
+    basic: ["a1 | a3 dash | b1 | a2.jab.palm b5.jab.palm | b1", "a1 | a3 dash | a1 | b5.jab.palm b2.rise.palm | b1",
+      "a1 | a3 dash | b4.turn | a2.jab.palm a5.sweep.tail | b1", "a6 | a4 leap | a4.hop | b2.rise.palm b7.slam.palm | b3 b1"],
+    charged: "a6 a6 | | b4.turn | b5.lunge.palm | b1",
     moves: {
-      "flaming-paw-combo": "a1 | a1 dash | b1 | a2.jab.palm a3.jab.palm a5.rise.palm | b1",
-      "ember-shot": "a7 | | | b2.recoil | b1",
-      "flame-vortex": "b3 b3 | | | b4.brace | b1",
-      "blazing-palm-chain": "a7 | a1 dash | b5.turn | a3.jab.palm a2.lunge.palm a6.slam.palm | b7 b1",
+      "flaming-paw-combo": "a1 | a3 dash | b1 | a2.jab.palm b5.jab.palm b2.rise.palm | b1",
+      "ember-shot": "a6 | | | a2.recoil | b1",
+      "flame-vortex": "a6 a6 | | | b5.brace | b1",
+      "blazing-palm-chain": "a6 | a3 dash | b4.turn | b5.jab.palm b2.rise.palm b7.slam.palm | b3 b1",
     },
-    burst: "b3 a7 | a1 dash | b5.turn | a2.jab.palm a3.jab.palm a5.rise.palm a4.lunge.kick a6.slam.palm | b7 b1",
-    shoot: "a7 | | | b2.recoil a2.recoil | b1", breath: "b3 b3 | | | b4.brace | b1", field: "a7 | | | b7.plant | b1",
-    strike: "a1 | a1 dash | b1 | a2.jab.palm a3.jab.palm | b1", ram: "a1 | a6 leap | a1 | a4.lunge.kick | b1",
+    burst: "a6 a6 | a3 dash | b4.turn | a2.jab.palm b5.jab.palm b2.rise.palm a5.sweep.palm b7.slam.palm | b3 b1",
+    shoot: "a6 | | | b5.recoil a2.recoil | b1", breath: "a6 a6 | | | b5.brace | b1", field: "a6 b6 | | | b3.plant | b1",
+    strike: "a1 | a3 dash | b1 | a2.jab.palm b5.jab.palm | b1", ram: "a1 | a4 leap | a4.hop | b7.fly.palm | b1",
   },
   // Snow monkey acrobat: swipes, tumbles, cartwheels and hammer smashes.
   droplet: {
@@ -75,18 +75,18 @@ export const TRACKS = {
   },
   // Plant dinosaur. It bites, stomps and commands roots; it does not box.
   sproutodon: {
-    sheets: "abcr", ready: "b1", guard: "b7", hurt: "a8", win: "b8", dodge: "c7", charge: "a1", tempo: 2.4,
-    basic: ["a1 | r run | a1 | a2.lunge.bite | b1", "a1 | r run | a1 | c6.sweep.tail | b1", "a1 | r run | a1 | b6.fly.body | b1"],
-    charged: "a1 | r run | a4.hop | a5.plant.stomp | b1",
+    ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "a4", charge: "a1", tempo: 2.2,
+    basic: ["a1 | a3 dash | a1 | b5.lunge.bite | b1", "a1 | a3 dash | a1 | a5.sweep.tail | b1", "a1 | a3 dash | a1 | b2.lunge.body | b1"],
+    charged: "a1 a6 | a3 dash | a4.hop | b3.plant.stomp | b1",
     moves: {
       "vine-lash": "a1 | | a1 | b2.lunge.leaf | b1",
-      "seed-shot": "a6 a6 | | | a7.recoil | b1",
-      "vine-snare": "c1 c1 c2 | | | c3.plant | c4 c5 b1",
-      "root-pulse": "a1 a1 | | | c8.jab | b1",
+      "seed-shot": "a6 a6 | | | b5.recoil | b1",
+      "vine-snare": "a6 b6 | | | b3.plant | a5 b1",
+      "root-pulse": "a1 a1 | a3 dash | a3 | b2.lunge.body | b1",
     },
-    burst: "a1 c1 c1 c2 | | | c3.plant | c4 c4 b1",
-    shoot: "a6 | | | a7.recoil | b1", wave: "a1 | | | c8.jab | b1", breath: "a6 a6 | | | a5.brace | b1", field: "c1 c2 | | | c3.plant | c4 b1",
-    strike: "a1 | r run | a1 | a2.lunge.bite b2.lunge.leaf | b1", ram: "a1 | r run | b5.hop | b6.fly.body | b1",
+    burst: "a1 a6 a6 b6 | | | b3.plant | b8 b1",
+    shoot: "a6 | | | b5.recoil | b1", wave: "a1 | | | b2.recoil | b1", breath: "a6 a6 | | | b5.brace | b1", field: "a6 b6 | | | b3.plant | b1",
+    strike: "a1 | a3 dash | a1 | b5.lunge.bite b2.lunge.leaf | b1", ram: "a1 | a3 dash | a4.hop | b7.fly.body | b1",
   },
   // Lightning lynx: stalk, sprint, claw, pounce. The bolt tail is a weapon too.
   voltkit: {

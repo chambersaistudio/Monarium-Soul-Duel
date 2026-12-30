@@ -7,7 +7,7 @@ Every duel is written down by `v2/battle-log.js` and sent to the game's server w
 - Both teams (id, level, bond, stage, health, ability, moves), the kind of duel, the result, how long it took and the version of the game.
 - `events`, in order, as `[milliseconds, what, side, …]`. Side 0 is the player, 1 the opponent.
   - `in` a button: move, accepted or not, and why it was refused. `act` an attack starting: move, Aura before and after.
-  - `hit`: move, element, Physical or Special, base power, share of the attack, attack, defense, ability and item bonus, stage factor, weather, what the target's own ability or guard boost lets through, element match, Sync, critical, counter, guarded (1) or perfectly guarded (2), the damage it should be before rounding, the damage shown, and the target's health and maximum.
+  - `hit`: move, element, Physical or Special, base power, share of the attack, attack, defense, ability and item bonus, stage factor, weather, what the target's own ability or guard boost lets through, element match, Sync, critical, counter, guarded (1) or perfectly guarded (2), the damage it should be before rounding, the damage shown, the target's health and maximum, how stale a repeated plain attack was (0 to 3) and whether it caught someone who was open (1).
   - `fx` effects, `help` healing and support moves, `hp` health that changed another way, `ability`, `stage`, `relay`, `sky`, `miss`, `dodge`, `illusion`, `next`.
 - `tally`: every move with uses, hits, guards, misses, damage and the damage it should have done. `crit`: critical hits, and how many there should have been.
 - `flags`: what did not add up. A clean duel has none.

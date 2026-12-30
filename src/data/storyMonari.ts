@@ -53,14 +53,14 @@ export const STORY_MONARI: Record<StoryMonariDef['id'], StoryMonariDef> = {
     elementLabel: 'Flora',
     elementIcon: 'assets/ui/elements/flora.png',
     role: 'Bulky guardian',
-    description: 'A Flora element guardian with sturdy defenses, patient rhythm, and loyal protection.',
+    description: 'A Flora element guardian. Incredibly slow, extremely hard to hurt, and stronger than he looks.',
     assets: {
       profile: 'assets/monari/sproutodon/portraits/neutral.png',
       overworld: 'assets/monari/sproutodon/overworld/fullbody.png',
       fullBody: 'assets/monari/sproutodon/reference/fullbody.png',
       battleIdle: 'assets/monari/sproutodon/reference/battle_ref.png',
     },
-    stats: { hp: 108, attack: 36, defense: 58, specialAttack: 44, specialDefense: 60, speed: 30, aura: 51, soulSync: 70, level: 7 },
+    stats: { hp: 120, attack: 58, defense: 72, specialAttack: 24, specialDefense: 56, speed: 14, aura: 51, soulSync: 70, level: 7 },
   },
 };
 

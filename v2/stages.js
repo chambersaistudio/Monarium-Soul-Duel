@@ -17,13 +17,13 @@ import { STAGE_WORDS } from "./words.js";
 export const STAGE_LEVEL = Object.freeze({ 2: 20, 3: 40 });
 const LINES = {
   miko: [["mirox", "Mirox", true, "Tall, calm and exact. The same kung fu with twice the reach."]],
-  lavyke: [["volkrax", "Volkrax", true, "A lean young drake in cooling rock. His temper is a weather event."], ["volkarax", "Volkarax", true, "The volcano finally stood up. Slow, enormous and proud."]],
+  lavyke: [["volkrax", "Volkrax", true, "A lean young drake in cooling rock. His temper is a weather event.", { elements: ["Fire", "Stone"] }], ["volkarax", "Volkarax", true, "The volcano finally stood up. Slow, enormous and proud.", { elements: ["Fire", "Stone"] }]],
   pufflet: [["galefang", "Galefang", true, "All legs and no patience. The streamer on its back steers the wind."], ["tempestik", "Tempestik", true, "The storm with a face. It never seems to hurry and always arrives first."]],
   duskhare: [["noxvane", "Noxvane", true, "He stopped hiding in the dark and started wearing it."]],
   sparail: [["voltrike", "Voltrike", true, "Built like a railgun with legs. It is already past you."], ["railshrike", "Railshrike", true, "Every feather is a blade. It leaves thunder where it was standing."]], budzap: [["stormpetal", "Stormpetal", true, "The bud finally opened. It only blooms when the sky turns black."]],
   bloomfawn: [["bloomhart", "Bloomhart", true, "Spring in the shape of a deer. The antlers are for healing. Mostly."]], pangnor: [["aegarthund", "Aegarthund", true, "A fortress with two thunder towers. Nobody has found the door."]], chipcub: [["riftusk", "Riftusk", true, "The ground opens where it walks. It considers that polite."]],
   glintcub: [["gleamfang", "Gleamfang", true, "Sunlight with a heartbeat. You see the flash first and the claws second."]], nimbli: [["veilumi", "Veilumi", true, "It guides lost souls with a gentle light. It is less gentle with whoever lost them."]], zapolotl: [["reefflash", "Reefflash", true, "It outgrew its legs and never looked back. The storm swims behind it."]], lambeau: [["rambuoy", "Rambuoy", true, "The lamb stood up, found his fists and liked them."], ["tidaltor", "Tidaltor", true, "High tide with horns. He asks you once to move."]],
-  droplet: [["frostrend", "Frostrend", true, "He got taller, and so did his punches. Ice grows on his fists when he’s excited."], ["glaciarion", "Glaciarion", true, "A calm giant of the snow. He only gets angry once, and once is enough."]],
+  droplet: [["frostrend", "Frostrend", true, "He got taller, and so did his punches. Ice grows on his fists when he’s excited.", { elements: ["Water", "Ice"] }], ["glaciarion", "Glaciarion", true, "A calm giant of the snow. He only gets angry once, and once is enough.", { elements: ["Water", "Ice"] }]],
   flarepaw: [["pyrotorch", "Pyrotorch", true, "His palms burn all the time now. He has stopped shaking hands."], ["inferlore", "Inferlore", true, "A grandmaster of fire. Every strike is slow to start and impossible to stop."]],
   sproutodon: [["thornadon", "Thornadon", true, "The little sprout became a whole bush. He still says sorry after every hit."], ["sylvatitan", "Sylvatitan", true, "A walking forest. Birds build nests on him, and he lets them."]],
   umbrelette: [["umbrevane", "Umbrevane", true, "The shadows used to follow Umbrelet. Now they listen."], ["umbralord", "Umbralord", true, "Strong enough to scare anyone, and still Amari’s best friend."]],
@@ -39,6 +39,10 @@ export const openStage = (id, level) => playable(id, level);
 export const highestStage = id => playable(id);
 export const anchorStage = (id, level, chosen) => Math.max(1, Math.min(openStage(id, level), Math.floor(Number(chosen)) || 1));
 export const stageOf = (id, stage) => stagesOf(id).find(s => s.stage === stage) || null;
+// Some lines gain an element as they grow: Lavyke is Fire, Volkrax is Fire and Stone.
+export const elementsAt = (monari, id, stage = 1) => { for (let n = stage; n > 1; n--) { const own = stageOf(id, n)?.elements; if (own) return own; } return monari[id].profile.elements; };
+// The same Monari with the elements of one stage, for anything that reads `profile.elements`.
+export const asStage = (monari, id, stage = 1) => { const m = monari[id], elements = elementsAt(monari, id, stage); return elements === m.profile.elements ? m : { ...m, elements, profile: { ...m.profile, elements } }; };
 export const stageSkin = (id, stage) => stage > 1 && stageOf(id, stage)?.art ? stageOf(id, stage).id : id;
 export const stageName = (monari, id, stage) => stageOf(id, stage)?.name || monari[id].name;
 

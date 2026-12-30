@@ -9,75 +9,18 @@
 // (docs/gameplay/BATTLE_POSES.md), so a body type shares its tracks:
 //   a1 crouch  a2 main strike  a3 run  a4 hop | a5 tail or turn  a6 gather  a7 guard  a8 hurt
 //   b1 ready   b2 second strike  b3 slam  b4 spin | b5 cast  b6 to the sky  b7 dive or float  b8 win
-const melee = (contacts, rest) => ({ clip: "strike", kind: "melee", category: "Physical", icon: "swords", motion: "combo", contacts, ...rest, profile: { range: "Close", reach: .16, travel: .58, ...rest.profile } });
-const planted = (contacts, rest) => ({ clip: "heavy", kind: "melee", category: "Physical", icon: "shield", motion: "slam", contacts, ...rest, profile: { range: "Close", reach: .32, travel: 0, ...rest.profile } });
-const thrown = (shots, rest) => ({ clip: "cast", kind: "projectile", category: "Special", icon: "burst", motion: shots.length > 1 ? "twins" : "bolt", shots, ...rest, profile: { range: "Long", travel: 0, ...rest.profile } });
-const under = (at, rest) => ({ clip: "cast", kind: "area", category: "Special", icon: "burst", motion: "field", contacts: [at], ...rest, profile: { range: "Area", travel: 0, ...rest.profile } });
-const self = rest => ({ clip: "cast", kind: "support", category: "Status", icon: "burst", motion: "field", power: 0, heal: 0, contacts: [.52], duration: 1.15, accuracy: 1, ...rest, profile: { range: "Self", travel: 0 } });
-// The shapes a move can have: how it plays, and what the body does. `b` is the body.
-const SHAPES = {
-  combo: [(x) => melee([.42, .62], { duration: 1.1, ...x }), b => `a6 a1 | a3 ${b.gait} | a1 | b2.${b.second} a2.jab.${b.hand} | b1`],
-  rush: [(x) => melee([.52], { duration: 1.05, motion: "rush", ...x }), b => `a1 a1 | a3 ${b.gait} | a3 | b2.${b.second} | b1`],
-  dive: [(x) => melee([.54], { duration: 1.1, motion: "claws", ...x }), b => `a1 | a4 leap | a4.hop | b7.slam.${b.dive || b.hand} | b1`],
-  flurry: [(x) => melee([.30, .46, .68], { duration: 1.4, ...x }), b => `a1 | a3 ${b.gait} | b1 | a2.jab.${b.hand} b2.${b.second} ${b.last || "a5.sweep.tail"} | b1`],
-  tail: [(x) => planted([.42], { duration: 1.05, motion: "tail", ...x }), b => `a1 | | b4.turn | ${b.last || "a5.sweep.tail"} | b1`],
-  spin: [(x) => planted([.44], { duration: 1.1, motion: "nova", icon: "step", ...x }), () => "a1 | | b4.twirl | b4.twirl.nova | b1"],
-  stomp: [(x) => under(.56, { category: "Physical", motion: "stomp", duration: 1.35, ...x }), b => `a6 a4.hop | | | b3.plant.${b.ground || "stomp"} | b1`],
-  bolt: [(x) => thrown([.48], x), () => "a6 | | | b5.recoil | b1"],
-  twin: [(x) => thrown([.34, .56], { duration: 1.25, ...x }), () => "a6 | | | b5.recoil a2.recoil | b1"],
-  volley: [(x) => thrown([.32, .50, .68], { duration: 1.45, motion: "feather", ...x }), () => "a6 b4.turn | | | a2.recoil b5.recoil a2.recoil | b1"],
-  wave: [(x) => thrown([.44], { motion: "wave", push: .06, ...x }), () => "b4.turn | | | a2.recoil | b1"],
-  breath: [(x) => thrown([.52], { motion: "breath", duration: 1.35, ...x }), () => "a1 a6 | | | b5.brace | b1"],
-  sky: [(x) => under(.58, { duration: 1.4, ...x }), () => "a6 a4 | | | b6.rise | b1"],
-  ward: [x => self({ icon: "shield", ...x }), () => "a6 | | | a7.brace | b1"],
-  sing: [x => self(x), () => "a6 | | | b6.rise | b1"],
-};
-const BODIES = {
-  claws: { hand: "claw", second: "rise.claw", gait: "dash" },
-  fists: { hand: "punch", second: "rise.punch", gait: "dash" },
-  kicks: { hand: "palm", second: "lunge.kick", gait: "dash" },
-  beast: { hand: "claw", second: "lunge.bite", gait: "gallop", dive: "claw" },
-  winged: { hand: "claw", second: "lunge.kick", gait: "glide", dive: "body" },
-  baby: { hand: "claw", second: "lunge.horn", gait: "glide", dive: "body" },
-  float: { hand: "wing", second: "lunge.body", gait: "glide", dive: "body", last: "a5.sweep.wing", ground: "nova" },
-};
-const BURST = "a6 a6 b6.rise | | | b5.recoil a2.recoil b5.brace | b8 b1";
-// Everything a body does apart from its own moves.
-const bodyTracks = (b, tempo = 3.6) => ({
-  ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "a4", charge: "a6", tempo, ...(b.floats ? { floats: true } : {}),
-  basic: [`a1 | a3 ${b.gait} | b1 | a2.jab.${b.hand} b2.${b.second} | b1`, `a1 | a3 ${b.gait} | b4.turn | ${b.last || "a5.sweep.tail"} a2.jab.${b.hand} | b1`, `a1 | a3 ${b.gait} | a4.hop | b7.slam.${b.dive || b.hand} b2.${b.second} | b1`],
-  charged: `a6 a1 | a3 ${b.gait} | a4.hop | b2.${b.second} | b1`,
-  shoot: "a6 | | | b5.recoil a2.recoil | b1", breath: "a6 a6 | | | b5.brace | b1", field: "a6 | | | b6.rise | b1", wave: "b4.turn | | | a2.recoil | b1",
-  strike: `a1 | a3 ${b.gait} | b1 | a2.jab.${b.hand} b2.${b.second} ${b.last || "a5.sweep.tail"} | b1`, ram: `a1 | a3 ${b.gait} | a3 | b2.${b.second} | b1`,
-});
-// line(body, entry): moves are [name, element, power, cost, cooldown, shape, words, extras].
-function line(body, e) {
-  const b = { ...BODIES[body], ...e.body }, special = e.archetype === "Special", make = ([name, element, power, cost, cooldown, shape, summary, extras = {}]) => {
-    const move = SHAPES[shape][0]({ ...(special && ["combo", "rush", "dive", "flurry", "tail", "spin", "stomp"].includes(shape) ? { category: "Special" } : {}), summary, ...extras });
-    return { name, element, power, cost, cooldown, accuracy: .94, ...move };
-  };
-  const track = row => row[7]?.track || SHAPES[row[5]][1](b), clean = m => { const { track: _, ...rest } = m; return rest; };
-  return {
-    ...e, techniques: e.moves.map(m => clean(make(m))),
-    basic: { contacts: [.42, .62], duration: 1, motion: "combo", category: special ? "Special" : "Physical", ...e.basic },
-    tracks: { ...bodyTracks(b, e.tempo), moves: e.moves.map(track), burst: e.burstTrack || BURST }, shapes: [...e.moves.map((m, i) => [i, m]), ...e.lessons.map(([id, , ...row]) => [id, row])].map(([key, row]) => [key, row[5], Boolean(row[7]?.track)]), own: e.burstTrack,
-    burstSpec: e.burstSpec || { kind: "projectile", shots: [.32, .50, .68], motion: "breath", element: e.elements[0], duration: 2.2, profile: { range: "Long", travel: 0 } },
-    mastery: e.lessons.map(([id, level, ...row]) => { const m = clean(make(row)); return [id, m.name, m.element, track(row), { level, available: true, mastery: true, ...(({ name: _, element: __, ...m1 }) => m1)(m), accuracy: 1 }]; }),
-  };
-}
-const while_ = (rules, extra) => ({ while: [rules], ...extra }), on_ = (...events) => ({ on: events });
-const boost = (event, b, more = {}) => ({ event, ...more, do: { boost: b } });
-
+import { BODIES, BURST, SHAPES, bodyTracks, boost, line, on_, while_ } from "./line-kit.js";
+import { PILLAR_GROWN, PILLAR_LINES } from "./pillar-lines.js";
 export const TEAM_LINES = {
   // ── Moon ──
   mu: line("kicks", {
-    name: "Mu", elements: ["Light", "Cosmic"], role: "Gravity controller", taxonomy: "Astral", color: "#e8ecff", fx: "moon", archetype: "Special", tempo: 2.2, body: { gait: "glide", floats: true },
+    name: "Mu", elements: ["Cosmic", "Light"], role: "Gravity controller", taxonomy: "Astral", color: "#e8ecff", fx: "moon", archetype: "Special", tempo: 2.2, body: { gait: "glide", floats: true },
     base: [82, 24, 24, 98, 40, 78], caps: ["Hands", "Floating", "Caster", "Aura", "Precision", "Agile"], rarity: "Ancient", reserve: 125,
     notes: "An ancient Monari who can bend gravity. Mu hits incredibly hard from far away, but one good punch really hurts it.",
     ability: ["Moon’s Pull", { critical: .02 }, "Adds 2 percentage points of critical chance, within the 20% cap."],
     abilities: [["gravity-drift", "Gravity Drift", "Mu weighs nothing at all. After a dodge it moves 25% faster for 5 seconds.", on_(boost("dodge", { speed: 1.25, left: 5 }))],
       ["gravitic-aura", "Gravitic Aura", "The air near Mu is heavy. Anyone who hits it up close is Slowed.", on_({ event: "hurt", against: { category: "Physical", contact: true }, every: 4, do: { foe: { condition: "slow", duration: 3 } } })]],
-    basic: { name: "Moon Tap", element: "Light", summary: "A light push and a turn. It looks gentle, and it isn’t." }, charged: "Crescent Kick", burst: "Lunar Singularity",
+    basic: { name: "Moon Tap", element: "Cosmic", summary: "A light push and a turn. It looks gentle, and it isn’t." }, charged: "Crescent Kick", burst: "Lunar Singularity",
     burstSpec: { kind: "area", contacts: [.62], motion: "field", element: "Cosmic", look: "hole", duration: 2.4, profile: { range: "Area", travel: 0 } }, burstTrack: "a6 a6 b7.rise | | | b6.rise | b8 b1",
     moves: [["Lunar Needle", "Light", 17, 16, 3, "bolt", "A thin beam of moonlight from one fingertip. It’s very hard to dodge.", { shots: [.30], duration: .8, projectileSpeed: 1.9, motion: "beam", track: "a6 | | | a2.recoil | b1" }],
       ["Gravity Well", "Cosmic", 24, 25, 6, "sky", "Opens a small black hole under the target. It pulls them closer and Slows them.", { look: "hole", push: -.08, effect: { condition: "slow", duration: 3 } }],
@@ -92,7 +35,7 @@ export const TEAM_LINES = {
   }),
   // ── Amari ──
   spinlet: line("beast", {
-    name: "Spinlet", elements: ["Fire", "Stone"], role: "Lava spider", taxonomy: "Chitin", color: "#ff7a1f", fx: "lava", archetype: "Balanced", tempo: 3.4, body: { gait: "dash" },
+    name: "Spinlet", elements: ["Fire"], role: "Lava spider", taxonomy: "Chitin", color: "#ff7a1f", fx: "lava", archetype: "Balanced", tempo: 3.4, body: { gait: "dash" },
     base: [94, 54, 50, 54, 42, 44], caps: ["Mouth", "Claws", "Feet", "Shell", "Agile"], rarity: "Super Rare", reserve: 95,
     notes: "A round little spider made of warm lava rock. It spins webs out of fire and gets very sleepy after lunch.",
     ability: ["Warm Shell", { guardDamage: .9 }, "Guarded hits hurt 10% less."],
@@ -101,8 +44,8 @@ export const TEAM_LINES = {
     basic: { name: "Ember Bite", summary: "A quick poke with a hot leg, then a bite." }, charged: "Magma Fang", burst: "Web of Embers",
     moves: [["Lava Legs", "Fire", 19, 18, 3.5, "combo", "Runs in, jabs with a glowing leg and bites."],
       ["Fire Web", "Fire", 21, 22, 5, "bolt", "Spits a sticky ball of burning web. Slows the target.", { effect: { condition: "slow", duration: 3 } }],
-      ["Shell Spin", "Stone", 23, 22, 6, "spin", "Tucks in and spins. Anyone who runs in bumps into hot rock."],
-      ["Ember Quake", "Stone", 27, 28, 7.5, "stomp", "Slams all eight legs down. Lava cracks open under the target and burns them.", { effect: { condition: "burn", duration: 4 } }]],
+      ["Shell Spin", "Fire", 23, 22, 6, "spin", "Tucks in and spins. Anyone who runs in bumps into its burning shell."],
+      ["Ember Quake", "Fire", 27, 28, 7.5, "stomp", "Slams all eight legs down. Lava cracks open under the target and burns them.", { effect: { condition: "burn", duration: 4 } }]],
     lessons: [["silk-armor", 15, "Silk Armor", "Fire", 0, 15, 12, "ward", "Wraps itself in warm silk. It takes 22% less damage for 8 seconds.", { boost: { guard: .78, left: 8 } }],
       ["pounce-weaver", 28, "Weaver’s Pounce", "Fire", 32, 26, 7, "dive", "Jumps over the target on a thread and lands on them.", {}],
       ["volcano-nest", 45, "Volcano Nest", "Fire", 43, 34, 10, "sky", "Turns the ground into a burning web. Burns the target.", { duration: 1.6, effect: { condition: "burn", duration: 5 } }]],
@@ -303,7 +246,8 @@ export const TEAM_LINES = {
       ["meteor-pounce", 28, "Meteor Pounce", "Fire", 33, 27, 7.5, "dive", "Jumps out of sight and comes back as a fireball."],
       ["burning-heart", 45, "Burning Heart", "Fire", 44, 34, 10, "flurry", "Claw, bite, tail, and he’s still wagging it.", { duration: 1.6, effect: { condition: "burn", duration: 4 } }]],
     coverage: [["Light", "claws"], ["Thunder", "claws"], ["Stone", "dig"], ["Wind", "ram"]], finish: ["rush", "fire", ["flame"], ["UNSTOPPABLE", "BLAZE"]],
-    look: { style: "lava", muzzle: .28, home: "fire" }, feet: 2.2, stages: [],
+    look: { style: "lava", muzzle: .28, home: "fire" }, feet: 2.2,
+    stages: [["scorchodon", "Scorchodon", "He got big, he got calm, and he still sleeps at the foot of Renzo’s bed.", 4.1]],
   }),
   // ── Cade ──
   pyrumew: line("kicks", {
@@ -444,12 +388,14 @@ export const TEAM_LINES = {
     stages: [["inferx-reaper", "InferX", "It stands up, and the fight gets personal. This is the Reaper Form.", 4, { short: "Reaper Form", form: true, level: 1, rule: { power: 1.10, guard: .97, regen: .90, speed: .90, body: 1.06 } }],
       ["hell-sovereign", "Hell Sovereign", "This isn’t a form. This is what InferX was always going to become.", 5.6, { level: 40 }]],
   }),
+  ...PILLAR_LINES,
 };
 
 // Grown stages whose body moves differently from their young form: a cub that learns to
 // stand up, a spider that becomes a knight. Same moves, played by the new body. Everyone
 // else keeps their young form's tracks (choreo.js).
 const GROWN = {
+  ...PILLAR_GROWN,
   webburn: ["spinlet", "float", { hand: "tail", second: "lunge.tail", gait: "hop", ground: "stomp", last: "a5.sweep.tail" }, 2.2],
   arachnixor: ["spinlet", "claws", { hand: "blade", second: "lunge.claw", last: "a5.sweep.blade", dive: "claw", gait: "glide" }, 2.8],
   coralyth: ["corali", "winged", {}, 2.6], stormtalon: ["boltling", "winged", { gait: "glide", last: "a5.sweep.wing", dive: "kick" }, 2.8],
@@ -471,6 +417,7 @@ const STAGED = {
 };
 export const STAGE_TRACKS = Object.fromEntries(Object.entries(GROWN).map(([skin, [base, body, extra, tempo]]) => {
   const b = { ...BODIES[body], ...extra }, from = TEAM_LINES[base], moves = { ...STAGED[skin] };
-  for (const [key, shape] of from?.shapes || []) moves[typeof key === "number" ? base + "-" + key : key] = SHAPES[shape][1](b);
+  // A move staged by hand keeps its staging: every sheet has the same sixteen poses.
+  for (const [key, shape, byHand] of from?.shapes || []) moves[typeof key === "number" ? base + "-" + key : key] = byHand ? typeof key === "number" ? from.tracks.moves[key] : from.mastery.find(row => row[0] === key)[3] : SHAPES[shape][1](b);
   return [skin, { ...bodyTracks(b, tempo), moves, burst: from?.own || BURST }];
 }));

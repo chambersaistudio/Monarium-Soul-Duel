@@ -5,8 +5,8 @@ import { SPECIES_TECHNIQUES, NATIVE_KITS } from "./signature-techniques.js";
 // attacker's are special, and only a genuinely balanced body mixes the two.
 // Off-type moves stay learnable, but there are only a few of them.
 export const ARCHETYPE = Object.freeze({
-  miko: "Physical", droplet: "Physical", sparail: "Physical", chipcub: "Physical", duskhare: "Physical", lambeau: "Physical",
-  sproutodon: "Special", pufflet: "Special", uvee: "Special", budzap: "Special", bloomfawn: "Special", nimbli: "Special", zapolotl: "Special",
+  miko: "Physical", droplet: "Physical", sparail: "Physical", chipcub: "Physical", duskhare: "Physical", lambeau: "Physical", sproutodon: "Physical",
+  pufflet: "Special", uvee: "Special", budzap: "Special", bloomfawn: "Special", nimbli: "Special", zapolotl: "Special",
   flarepaw: "Balanced", umbrelette: "Balanced", voltkit: "Balanced", pangnor: "Balanced", glintcub: "Balanced", lavyke: "Balanced",
   ...fromLines(line => line.archetype),
 });
@@ -48,8 +48,9 @@ const KITS = {
   },
   sproutodon: {
     0: stand([.40], { name: "Vine Lash", cost: 14, profile: { range: "Mid", reach: .34 }, summary: "Whips his head and cracks a vine across the space in front of him." }),
-    2: ground(.62, { name: "Vine Snare", clip: "cast", category: "Special", motion: "field", summary: "Smashes both fists into the ground. Vines burst up under the target and hold on." }),
-    3: { name: "Leaf Storm", kind: "projectile", clip: "cast", category: "Special", icon: "leaf", motion: "wave", contacts: undefined, shots: [.34], push: .06, profile: { range: "Long", travel: 0 }, summary: "Rears back, then snaps his sprout forward and sends a whole wall of leaves across the arena. Pushes back on a clean hit." },
+    1: { category: "Physical" },
+    2: ground(.62, { name: "Vine Snare", clip: "cast", motion: "field", summary: "Stomps one foot. Vines burst up under the target and hold on." }),
+    3: melee([.46], { name: "Timber Ram", icon: "leaf", motion: "ram", duration: 1.25, power: 32, cost: 24, push: .08, profile: { range: "Close", reach: .16, travel: .56, approachSpeed: .8, armor: 2 }, summary: "Lowers his head and walks straight through your attack. It’s slow, and it’s very hard to stop. Pushes back on a clean hit." }),
   },
   umbrelette: {
     moves: { 1: "Rising Crescent" },
@@ -138,7 +139,7 @@ const SUMMARY = {
   miko: { 0: "Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits.", 2: "Turns its back, then whips a high roundhouse kick through the target." },
   flarepaw: { 0: "Three burning palm strikes in the rhythm of a gentle-fist form.", 1: "Cups fire at the hip and pushes it out with both palms.", 2: "Takes a deep breath and roars out a spiral of flame.", 3: "Spins in and lands three heavy flaming palms, the last from the air." },
   droplet: { 1: "Lowers a shoulder and charges behind a spinning water wheel.", 2: "Twirls on one foot and flicks a cluster of bubbles." },
-  sproutodon: { 1: "Fills his cheeks and spits one heavy seed." },
+  sproutodon: { 1: "Fills his cheeks and spits one heavy seed. It hits like a rock." },
   voltkit: { 1: "Arches its back, then fires a bolt off its tail.", 2: "Leaps straight up and drops on the target claws first." },
   pufflet: { 1: "One huge breath in, one hard gust out." },
   uvee: { 0: "Gathers starlight at the chest and pushes it out.", 1: "Sweeps an arm and sends a tall crescent. Pushes back on a clean hit.", 2: "Raises both hands behind a ribbon mirror. Well-timed, it sends a blast back." },

@@ -17,6 +17,7 @@ import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique,knows,moveLibrary} from "./loadouts.js";
 import {ITEMS,duelItems,giveItems,healedTo,held,itemName,itemSVG,pickUp,spoils,takeItem,whyNotUse} from "./items.js";
+import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
 import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView,SPOTS} from "./menu-views.js";
 import {bondChip,chip,glyph,levelChip} from "./chips.js";
@@ -26,7 +27,7 @@ import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPar
 import { abilitiesOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
 import { DEX, dexEntry } from "./rpg.js";
-import { ASCENSION, anchorStage, formName, isForm, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
+import { ASCENSION, anchorStage, asStage, formName, isForm, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
 import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
 import {DOING,GATES,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
@@ -68,7 +69,7 @@ import { hasMovie, MOVIES } from "./cinema/bursts.js";
 const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames()]);
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
-let codexState={search:"",filter:"all"};
+let codexState={search:"",filter:"all",element:""};
 
 const canvas = document.querySelector("#scene"),
   ctx = canvas.getContext("2d");
@@ -76,7 +77,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.7";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.8";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -785,6 +786,7 @@ function codex(){
     if(act==="close"){closePanel();return;}
     if(act.startsWith("entry-")){codexEntry(act.slice(6));return;}
     if(act.startsWith("filter-")){codexState.filter=act.slice(7);codex();}
+    if(act.startsWith("element-")){const pick=act.slice(8);codexState.element=pick===codexState.element?"":pick;codex();}
   },mode==="field"?{back:startMenu,backLabel:"Back to the menu"}:{});
   overlay.querySelector("#codex-search").addEventListener("input",event=>{
     codexState.search=event.target.value;
@@ -838,7 +840,7 @@ function startBattle(id, enemy, kind, record=null) {
     const ready=save.team.filter(partner=>save.health[partner]>0);
     if(!ready.length){recover();return;}
     if(!ready.includes(id))id=save.active=ready[0];
-    record=encounterOptions(save,kind,record);enemy=record?.id||enemy;
+    record=encounterOptions(save,kind,record);enemy=record?.id||enemy;if(record)record.gender||=rollGender(enemy);
     if(!save.seen.includes(enemy))save.seen.push(enemy);persist();
   }
   const setup=training?.config||practiceConfig;if(kind==="practice"&&!training)practiceMatch={player:id,enemy,settings:structuredClone(practiceConfig)};
@@ -852,7 +854,7 @@ function startBattle(id, enemy, kind, record=null) {
     {partners:kind==="practice"?{}:save.partners,
       ...(kind==="practice"?{practice:setup,...(training?{loadouts:save.loadouts,known:save.known,abilities:save.abilities}:practiceChoice(id))}:{}),
       ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts,known:save.known,abilities:save.abilities,anchors:save.anchors}:{}),
-      ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[]}:{})},
+      ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[],...(record.skill?{skill:record.skill}:{})}:{})},
   );
   openLog(duel,record);
   duel.encounterRecord=record;
@@ -896,7 +898,7 @@ function statusBar(f, name, side) {
     name +
     "</span><strong>" +
     '<span id="name-' + side + '">' + (f.title || stageName(monari, f.id, f.stage)) + '</span>' +
-    elementBadges(monari[f.id],true) +
+    '<span class="fighter-elements" id="elements-' + side + '">' + elementBadges(asStage(monari, f.id, f.stage),true) + "</span>" +
     '</strong><div class="partner-levels">' + levelChip(f.level) +
     (side === "you" ? bondChip(f.bondLevel) : "") +
     '</div><div class="hp"><i id="hp-' +
@@ -1032,7 +1034,7 @@ function updateBattleHUD() {
   }
   for (const [side, f] of [["you", d.p], ["foe", d.e]]) {
     const face = portrait(stageSkin(f.id, f.stage)), image = document.getElementById("face-" + side);
-    if (image.getAttribute("src") !== face) { image.src = face; document.getElementById("name-" + side).textContent = f.title || stageName(monari, f.id, f.stage); }
+    if (image.getAttribute("src") !== face) { image.src = face; document.getElementById("name-" + side).textContent = f.title || stageName(monari, f.id, f.stage); document.getElementById("elements-" + side).innerHTML = elementBadges(asStage(monari, f.id, f.stage), true); }
   }
   screen.querySelector('[data-do="relay"]').disabled = busy || !d.bench.length || d.swapLock > 0;
   const c = document.getElementById("callout");
@@ -1066,7 +1068,7 @@ function finishBattle(outcome){
   const copy=kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":"Your team is healed and ready to try again. You could change your moves first.":!won?"Your team needs a rest. Heal them at the field station, then try again.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.";
   modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p>'+rewardRows(rewards)+gotRow(found)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter?button("recover","Heal at the field station"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
-    if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level);persist();chime();}
+    if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level,e.gender);persist();chime();}
     growthMoments(rewards,()=>act==="recover"?recover():beginField());
   });
 }

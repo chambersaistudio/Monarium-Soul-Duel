@@ -103,11 +103,8 @@ test('Astral Bloom never falls back to the everyday Uvee',()=>{
 test('Move animator edits play in place of the shipped poses, and broken ones never do',async()=>{
  const {savePoseEdit}=await import('../v2/pose-edits.js');const {trackFor,drawnTrack,validTrack}=await import('../v2/choreo.js');
  const d=duel('sproutodon');d.move('tech2');const act=d.p.act,shipped=drawnTrack('sproutodon',act);assert.equal(trackFor('sproutodon',act),shipped);
- const mine=shipped.replace(/^\S+/,'c2');savePoseEdit('sproutodon','vine-snare',mine);assert.equal(trackFor('sproutodon',act),mine);
- for(const broken of ['| | | c3 | b1','c1 | | | | b1','x9 | | | c3 | b1','c1 | | | c3.nope | b1','t1 | | | c3 | b1','c1 | c3 | b1']){assert.ok(!validTrack('sproutodon',broken),broken);savePoseEdit('sproutodon','vine-snare',broken);assert.equal(trackFor('sproutodon',act),shipped);}
+ const mine=shipped.replace(/^\S+/,'a2');savePoseEdit('sproutodon','vine-snare',mine);assert.equal(trackFor('sproutodon',act),mine);
+ for(const broken of ['| | | b3 | b1','a1 | | | | b1','x9 | | | b3 | b1','a1 | | | b3.nope | b1','t1 | | | b3 | b1','a1 | b3 | b1']){assert.ok(!validTrack('sproutodon',broken),broken);savePoseEdit('sproutodon','vine-snare',broken);assert.equal(trackFor('sproutodon',act),shipped);}
  savePoseEdit('sproutodon','vine-snare','');assert.equal(trackFor('sproutodon',act),shipped);
  for(const [id,s] of Object.entries(TRACKS) as any)for(const text of [...s.basic,s.charged,s.burst,...Object.values(s.moves)])assert.ok(validTrack(id,text),id+' '+text);
-});
-test('only the ground smash shows Sproutodon’s mean face',()=>{
- const s=TRACKS.sproutodon,smash=/c[1-5]/;for(const [key,text] of Object.entries({...s.moves,charged:s.charged,basic:s.basic.join(' '),rest:[s.ready,s.guard,s.hurt,s.win,s.dodge,s.charge].join(' ')}) as any)assert.equal(smash.test(text),key==='vine-snare',key);
 });

@@ -40,7 +40,7 @@ test("all expansion fighters can use each equipped technique with finite combat 
   for (const id of expansionIds) {
     for (let slot = 0; slot < 4; slot++) {
       const duel = new Duel(id, rivalPick(id), "practice", { hint() {}, finish() {} });
-      duel.aura = 100;
+      duel.aura = 100; duel.ai = Infinity;
       // A counter is thrown at someone who has come close.
       const type = moveType(monari[id], monari[id].techniques[slot]);
       if (type === "stand") duel.e.x = duel.e.homeX = .46;
@@ -207,7 +207,9 @@ test("all starters finish a duel using their live moves, including a charged bas
     assert.ok(d.move("cast"));
     assert.ok(d.aura < d.p.auraMax);
     advance(2.3);
-    for (let n = 0; n < 16 && !result; n++) {
+    for (let n = 0; n < 30 && !result; n++) {
+      // The same tap over and over does less and less, so mix something in.
+      if (n % 3 === 2) { d.move("step"); advance(0.6); }
       d.move("strike");
       advance(1.4);
     }

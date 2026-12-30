@@ -17,6 +17,7 @@ export function partnerRecord(id, source = {}, defaults = {}) {
     // so future duplicate catches can use independent instance IDs and bonds.
     instanceId: typeof source.instanceId === 'string' ? source.instanceId : `first-rift:${id}`,
     level, xp: level === MAX_LEVEL ? 0 : integer(source.xp, 0, 0, levelXPNeeded(level) - 1),
+    ...(source.gender || defaults.gender ? { gender: String(source.gender || defaults.gender) } : {}),
     bondLevel, bondXP: bondLevel === MAX_BOND ? 0 : integer(source.bondXP, 0, 0, bondXPNeeded(bondLevel) - 1),
   };
 }

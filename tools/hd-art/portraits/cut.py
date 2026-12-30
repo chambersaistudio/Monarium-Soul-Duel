@@ -2,6 +2,7 @@
 
     python3 tools/hd-art/portraits/cut.py people <folder> [name ...]
     python3 tools/hd-art/portraits/cut.py monari <folder> [id ...]
+    python3 tools/hd-art/portraits/cut.py cards  <folder> [id ...]  one official solo picture each
     python3 tools/hd-art/portraits/cut.py poses  <masters>          every other Monari
 
 A master is one wide transparent picture with the whole body on the left and a
@@ -109,6 +110,25 @@ def monari(folder, names):
         print(name)
 
 
+# Where the face is on each 1024 px solo card: left, top, side.
+FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (330, 10, 400), "flareodon": (305, 0, 560), "scorchodon": (30, 10, 420),
+         "sproutodon": (245, 10, 590), "thornadon": (200, 40, 450), "sylvatitan": (250, 20, 430), "inferx": (85, 215, 500), "inferx-reaper": (250, 0, 410),
+         "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370)}
+
+
+def cards(folder, names):
+    """The creator's approved look, alone on its card: the Codex picture and the small face."""
+    for path in sorted(folder.glob("*.png")):
+        name = path.stem
+        if names and name not in names or name not in FACES:
+            continue
+        image = Image.open(path).convert("RGBA"); x, y, side = FACES[name]
+        face = np.array(image.crop((x, y, x + side, y + side))); face[face[..., 3] < 24] = 0
+        save(Image.fromarray(face, "RGBA").resize((512, 512), Image.LANCZOS), KEYS / name / "portrait.webp")
+        save(fit(tidy(image), 768, 768, (752, 752), None), KEYS / name / "art.webp")
+        print(name, "card")
+
+
 HEADS = dict(wispiki=(430, 40, 1260), vexmaki=(500, 20, 1180), malakuro=(640, 0, 1060), aegarthund=(980, 130, 1040))
 
 
@@ -127,4 +147,4 @@ def poses(masters):
 
 if __name__ == "__main__":
     kind, folder, *names = sys.argv[1:]
-    dict(people=people, monari=monari, poses=lambda f, _: poses(f))[kind](Path(folder), names)
+    dict(people=people, monari=monari, cards=cards, poses=lambda f, _: poses(f))[kind](Path(folder), names)

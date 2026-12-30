@@ -66,9 +66,9 @@ const kits = {
       { name: "Root Pulse", clip: "heavy", icon: "swords", cost: 32, power: 30, cooldown: 6 },
     ],
     notes:
-      "Sproutodon plants its feet to direct roots under the field. Read an incoming attack and let its guard do the work.",
+      "Sproutodon is the slowest Monari around and one of the toughest. Let him guard, then answer with one heavy hit.",
     affinity: "Sturdy guard",
-    recovery: 1.04,
+    recovery: 1.12,
   },
 };
 export const monari = Object.fromEntries(

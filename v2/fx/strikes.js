@@ -8,7 +8,7 @@ import { ACCENT } from "./elements.js";
 
 const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
 // How long each effect stays, in seconds, around its contact.
-const LIFE = { jab: .22, sweep: .34, nova: .46, blade: .32, default: .30 };
+const LIFE = { jab: .22, sweep: .34, nova: .46, blade: .32, whip: .40, default: .30 };
 
 function speedLines(c, x, y, q, ink, { count = 4, length = .3, spread = .16, seed = 1 } = {}) {
   c.save(); c.globalAlpha *= pulse(q);
@@ -94,6 +94,14 @@ const DRAW = {
     drawSlash(c, { radius: .54, from: cut[1], to: cut[2], width: .088, q, ink });
     c.restore();
     starburst(c, x + .12, y + (motion === "slam" ? .06 : 0), phase(q, .28, .85), ink, .11);
+  },
+  // Two whips of water crossing on the target.
+  whip(c, q, ink, { x, y, n, motion }) {
+    for (const side of [1, -1]) {
+      const u = clamp01(q - (side < 0 ? .07 : 0)); c.save(); c.translate(x - .22, y + side * .03); c.rotate(side * (motion === "slam" ? .45 : .18) + (n % 2 ? .12 : -.08)); c.scale(1.18, motion === "sweep" ? .5 : .72);
+      drawSlash(c, { radius: .48, from: -1.9 * side, to: 1.0 * side, width: .070, q: u, ink }); drawSlash(c, { radius: .38, from: -1.6 * side, to: .8 * side, width: .024, q: u, ink }); c.restore();
+    }
+    starburst(c, x + .10, y, phase(q, .28, .85), ink, .13);
   },
   punch(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .26, spread: .06, seed: n }); starburst(c, x + .05, y, phase(q, .28, 1), ink, .13); },
   fist(c, q, ink, { x }) { swing(c, x - .20, -.40, .5, q, ink, { radius: .32, from: -2, to: .7, width: .13 }); starburst(c, x, -.16, phase(q, .28, 1), ink, .20); ground(c, x, phase(q, .30, 1), ink, .34); },

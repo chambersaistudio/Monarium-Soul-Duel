@@ -21,6 +21,9 @@ export const COMBAT = Object.freeze({
   // Ground strikes don't hurry: the mark on the floor has to leave time to step off.
   windup: { heavy: 1.7, technique: 1.35, area: 1, signature: 1.6 },
   stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
+  // Repeating one plain attack: full, then 75%, 55% and 45%. Hitting someone who just
+  // missed or was guarded: 25% more, for as long as they are open.
+  stale: Object.freeze([1, .75, .55, .45]), punish: 1.25, openAfter: .45, openLock: .28,
   guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
 });
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

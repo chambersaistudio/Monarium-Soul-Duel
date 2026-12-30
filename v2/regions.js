@@ -6,11 +6,11 @@ const point=([x,y])=>Object.freeze({x,y});
 const place=(id,name,more={})=>{const p=PLANS[id];return{name,spawn:point(p.spawn),landmarks:Object.fromEntries(Object.entries(p.marks).map(([k,at])=>[k,point(at)])),exits:p.exits,npcs:p.npcs,grass:p.grass.map(([x,y,rx,ry])=>[x-rx,y-ry,rx*2,ry*2]),...more};};
 export const REGIONS = Object.freeze({
  town:place('town','Starter Town'),
- forest:place('forest','Soulwood Glade',{encounters:[['sproutodon',28],['pufflet',27],['miko',20],['voltkit',15],['flarepaw',10],['fernix',9],['boltling',7],['lunyx',4]],levels:[5,9]}),
- coast:place('coast','Prism Coast',{encounters:[['droplet',35],['pangnor',28],['voltkit',22],['pufflet',15],['foamlet',24],['corali',7],['stellison',6]],levels:[7,11]}),
- meadow:place('meadow','Sunpetal Meadow',{encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14],['fernix',16],['voltigra',8],['kitserah',6],['monarum',5],['solynx',4],['vivix-light',2,'legend'],['aurelle',2,'legend']],levels:[9,13]}),
- ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12],['spinlet',9],['voltiger',6],['quartzen',5],['flareodon',5]],levels:[12,17]}),
- fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['vivix-dark',5],['lunepi',6],['pyrumew',4],['glacia',2,'legend'],['mu',1,'legend']],levels:[14,19]}),
+ forest:place('forest','Soulwood Glade',{encounters:[['sproutodon',28],['pufflet',27],['miko',20],['voltkit',15],['flarepaw',10],['fernix',9],['boltling',7],['vivix-flora',7],['mosslet',5],['lunyx',4]],levels:[5,9]}),
+ coast:place('coast','Prism Coast',{encounters:[['droplet',35],['pangnor',28],['voltkit',22],['pufflet',15],['foamlet',24],['corali',7],['stellison',6],['tidelet',8],['aquari',5],['celphin',2,'legend'],['serpentide',1,'legend']],levels:[7,11]}),
+ meadow:place('meadow','Sunpetal Meadow',{encounters:[['budzap',24],['bloomfawn',22],['glintcub',22],['sparail',18],['pufflet',14],['fernix',16],['voltigra',8],['kitserah',6],['monarum',5],['solynx',4],['sylphox',7],['puffri',6],['zephyroo',5],['halotus',2,'legend'],['vivix-light',2,'legend'],['aurelle',2,'legend']],levels:[9,13]}),
+ ridge:place('ridge','Cinder Ridge',{encounters:[['chipcub',30],['lavyke',25],['sparail',20],['pangnor',15],['flarepaw',10],['gemora',12],['spinlet',9],['voltiger',6],['quartzen',5],['flareodon',5],['mosslet',6],['voltrix',4]],levels:[12,17]}),
+ fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['vivix-dark',5],['lunepi',6],['pyrumew',4],['noctyst',4],['glacia',2,'legend'],['mu',1,'legend']],levels:[14,19]}),
  verge:place('verge','Quiet Between'),
 });
 export const regionId=id=>Object.hasOwn(REGIONS,id)?id:'town';

@@ -34,12 +34,19 @@
 | Voltiger | Thundrileon · Lv. 20 | Thundrileon · Lv. 20 |
 | Boltling | Stormtalon · Lv. 20 | — |
 | Stellison | Amplaris · Lv. 20 | — |
+| Flareodon | Scorchodon · Lv. 20 | — |
 | Pyrumew | Pyranima · Lv. 20 | — |
 | Kitserah | Seraphox · Lv. 20 | — |
 | Lunyx | Lunarok · Lv. 20 | — |
 | Lunepi | Lunepir · Lv. 20 | Lunovir · Lv. 40 |
 | Aurelle | Aurelis · Lv. 20 | Aurelion · Lv. 40 |
 | InferX | InferX · Lv. 1 | Hell Sovereign · Lv. 40 |
+| Tidelet | Tidelash · Lv. 20 | — |
+| Aquari | Aquarion · Lv. 20 | — |
+| Mosslet | Golemoss · Lv. 20 | Gaialith · Lv. 40 |
+| Puffri | Airi · Lv. 20 | Skyri · Lv. 40 |
+| Zephyroo | Zephyrael · Lv. 20 | — |
+| Voltrix | Voltrikane · Lv. 20 | Flarevoltus · Lv. 40 |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|

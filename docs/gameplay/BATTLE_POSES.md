@@ -62,9 +62,9 @@ A stage needs the same sheets as its young form, in the same order. Draw them fr
 
 - Battle cels are 768 x 768 (`CEL` in `cut.py`), cut close to the size they were drawn at. The drawing code scales by proportion, so 512 and 768 both work.
 - Everyone wears the same black line. `missing_line` measures the line a drawing already has and `ink` adds only what is missing, so it comes out equal on screen for a small Wispiki and a big Volkarax. Map and starter clips get the same through `THIN` in `v2/art-settings.js`.
-- `KEPT` in `cut.py` lists poses that stay as the creator's original. Sproutodon's guard (`b7`) is his arms-up block. Run `faces.py` after `cut.py` for him.
+- `FINISHED` in `cut.py` lists the drawings that already come with the right line, so only a hair is added. Flames and water need this: extra ink makes them heavy.
 - `tools/hd-art/portraits/cut.py` makes `portrait.webp` (512, head) and `art.webp` (768, whole body, for the Monari list) from the clean drawings. Mirox, Galefang and Noxvane use their ready pose.
-- New drawings: GPT Image 2.6 Sunburst for portraits and single pictures, Nano Banana 3 for pose sheets, always saved as WebP.
+- New drawings: GPT Image 2.6 Sunburst for portraits and single pictures, and for pose sheets too (see 3.8 below), always saved as WebP.
 
 ## Playful Illusion
 
@@ -79,8 +79,21 @@ The creator's older designs have no bold outline and sometimes washed-out colour
 3. Everyone faces right. A pose drawn facing left goes in `MIRROR` in `cut.py`; a whole picture facing left is flipped before `portraits/cut.py`.
 4. Body, tail and limb count are written out in every prompt (Shadynt has one eye and no arms, his grown forms have two arms and no legs).
 
+## Everything with Sunburst (3.8)
+
+The creator prefers the vivid colour of GPT Image 2.6 Sunburst. Nano Banana 3 is not used for characters any more.
+
+1. Crop one stage out of the creator's sheet, alone.
+2. Sunburst, high quality, 1:1, 1K, transparent: one clean solo picture. `portraits/cut.py cards` turns it into `portrait.webp` and `art.webp`.
+3. Sunburst, high quality, 1:1, 4K, transparent, from that picture: the sheet of sixteen in the order below. Write that every figure looks and moves toward the right edge. Medium quality comes out duller and often faces left.
+4. `split.py`, `cut.py`, `quick.py`, then the eyes in `v2/cinema/quick.js`, the size in `v2/battle-scale.js` and a line in `.gitignore`.
+
+Flarepaw and Sproutodon were redrawn this way, so their old everyday clips are never shown (`REDRAWN` in `v2/frame-cache.js`).
+
+Tidelet and Tidelash carry water blades (`v2/fx/water-blades.js`). They are drawn in code from a table of where each paw is on each pose, for any move with `blades` (a number above 1 is how far they stretch) and for the Soul Burst.
+
 ## One sheet of sixteen (3.7)
 
-New lines and grown stages are drawn on one 4 x 4 sheet with Nano Banana 3 (4K, transparent, 1:1) from the creator's picture, always in this order: a1 crouch, a2 main strike, a3 run or glide, a4 hop, a5 tail or turn, a6 gather, a7 guard, a8 hurt, b1 ready, b2 second strike, b3 slam or kneel, b4 spin, b5 cast, b6 to the sky, b7 dive, float or overhead, b8 win. `split.py` makes the two masters, `cut.py` cuts them. Because the order never changes, a body type in `v2/team-lines.js` (`claws`, `fists`, `kicks`, `beast`, `winged`, `baby`, `float`) gives a whole line its tracks, and `GROWN` gives an evolution whose body moves differently its own.
+New lines and grown stages are drawn on one 4 x 4 sheet (4K, transparent, 1:1) from the creator's picture, always in this order: a1 crouch, a2 main strike, a3 run or glide, a4 hop, a5 tail or turn, a6 gather, a7 guard, a8 hurt, b1 ready, b2 second strike, b3 slam or kneel, b4 spin, b5 cast, b6 to the sky, b7 dive, float or overhead, b8 win. `split.py` makes the two masters, `cut.py` cuts them. Because the order never changes, a body type in `v2/line-kit.js` (`claws`, `fists`, `kicks`, `beast`, `winged`, `baby`, `float`) gives a whole line its tracks, and `GROWN` gives an evolution whose body moves differently its own.
 
 `quick.py portraits <masters> <skin>` cuts the small picture from the ready pose with the box in `HEAD`; the same box makes the Soul Burst close-up, and `EYES` in `v2/cinema/quick.js` marks the eyes on it.

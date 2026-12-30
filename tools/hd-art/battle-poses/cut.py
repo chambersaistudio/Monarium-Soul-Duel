@@ -44,9 +44,11 @@ MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
           ("shadynt", "a", 6), ("shadynt", "a", 8), ("shadynt", "b", 1), ("shadynt", "b", 8), ("shadrift", "b", 1),
           ("shadereave", "a", 8), ("shadereave", "b", 1), ("shadereave", "b", 8)}
 # Version 3.7 sheets: hits drawn falling the wrong way, and slams that face away.
-MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane arachnixor frostrend glaciarion pyrotorch inferlore thundrileon-attack boltling stormtalon quartzen
-    gravarok lunovir pyrumew pyranima seraphox aurelis vivix inferx-reaper hell-sovereign noxvane""".split()}
-MIRROR |= {("voltiger", "b", 3), ("thornadon", "b", 3)}
+MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane arachnixor frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
+    gravarok lunovir pyrumew pyranima seraphox aurelis vivix noxvane""".split()}
+MIRROR |= {("voltiger", "b", 3)}
+# Version 3.8, drawn with Sunburst: the otter pup looks left on most of its sheet.
+MIRROR |= {("tidelet", "a", n) for n in (1, 3, 4, 7)} | {("tidelet", "b", n) for n in (1, 2, 3, 5)}
 # Evolved stages (v2/stages.js). They have no idle clip to be measured against, so
 # the biggest pose fills the canvas and battle-scale.js sets the size in a duel.
 STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
@@ -56,25 +58,21 @@ STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
           "foamlet", "gemora", "fernix", "prismaris", "wispiki", "vexmaki", "malakuro",
           "shadynt", "shadrift", "shadereave", "voltigra", "vivix-dark", "vivix-light", "glacia"}
 # Version 3.7: one sheet of sixteen poses each (split.py).
-STAGES |= set("""mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax""".split())
+STAGES |= set("""mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax
+    flarepaw sproutodon scorchodon voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide
+    mosslet golemoss gaialith noctyst vivix-flora sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # These two trail loose ribbon wisps that belong to the drawing.
-WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia"}
+WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia",
+         "inferx", "inferx-reaper", "hell-sovereign", "flarevoltus", "sylphox", "halotus", "noctyst"}
 
 
-# The master drew Flarepaw's black coat as dark brown. Bring the darkest tones
-# back to the approved black without touching the reds, flames or face.
-INKED = {"flarepaw"}
+# Drawn with Sunburst straight from the approved sheets (3.8): the line is already part of the
+# picture, and flames have a red one on purpose. Only a touch is added so they hold on the field.
+FINISHED = set("""flarepaw pyrotorch inferlore flareodon scorchodon sproutodon thornadon sylvatitan inferx inferx-reaper hell-sovereign
+    voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide mosslet golemoss gaialith noctyst vivix-flora
+    sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # Already drawn with a bold line of their own; the creator wants nothing added.
 BARE = {"droplet"}
-
-
-def ink_blacks(cel):
-    rgb = cel[..., :3].astype(np.float32)
-    k = np.clip((rgb.max(axis=2, keepdims=True) - 52) / 48, 0, 1)
-    k = k * k * (3 - 2 * k)
-    grey = rgb.mean(axis=2, keepdims=True)
-    cel[..., :3] = (rgb * k + (grey * .42 + rgb * .10) * (1 - k)).clip(0, 255)
-    return cel
 
 
 def silhouette(path):
@@ -133,7 +131,7 @@ def missing_line(name, cels, scale):
         return 0, own_line(cels) * scale / CEL * SIZES.get(name, 1)
     size = SIZES.get(name, 1)
     have = own_line(cels) * scale / CEL * size
-    return min(MOST, max(0, LINE - have)) / size * CEL / scale, have
+    return min(1.1 if name in FINISHED else MOST, max(0, LINE - have)) / size * CEL / scale, have
 
 
 def ink(cel, radius):
@@ -183,22 +181,6 @@ def stage_scales(folder, name, wanted):
     return {s: ratio[s] * fit for s in sheets}
 
 
-# Poses the creator wants from the original set instead of the new sheets.
-KEPT = {("sproutodon", "b", 7): "guard/04.webp"}
-
-
-def kept(name, sheet, n, line):
-    """The original 512 px drawing at battle size, with the same outline as the rest."""
-    old = np.asarray(Image.open(HD / name / KEPT[name, sheet, n]).convert("RGBA")).astype(np.float32)
-    old[..., :3] *= old[..., 3:] / 255
-    big = cv2.resize(old, (SIZE, SIZE), interpolation=cv2.INTER_LANCZOS4).clip(0, 255); alpha = np.maximum(big[..., 3:], 1)
-    rgb = (big[..., :3] / alpha * 255).clip(0, 255).astype(np.uint8); rgb = cv2.bilateralFilter(rgb, 5, 18, 2).astype(np.float32)
-    rgb = (rgb + .9 * (rgb - cv2.GaussianBlur(rgb, (0, 0), 1.3))).clip(0, 255)
-    edge = ((big[..., 3:] / 255 - .5) * 1.8 + .5).clip(0, 1) * 255
-    cel = ink(np.dstack([rgb, edge]).astype(np.uint8), line); pad = (cel.shape[0] - SIZE) // 2
-    return Image.fromarray(cel[pad:pad + SIZE, pad:pad + SIZE], "RGBA")
-
-
 def main():
     folder = Path(sys.argv[1])
     only = [a for a in sys.argv[2:] if a.startswith("--sheet=")]
@@ -217,13 +199,8 @@ def main():
             out.mkdir(parents=True, exist_ok=True)
             notes = []
             for n, cel in enumerate(cels, 1):
-                if (name, sheet, n) in KEPT:
-                    kept(name, sheet, n, line * scale).save(out / f"{n:02d}.webp", "WEBP", quality=92, alpha_quality=100, method=4)
-                    continue
                 if (name, sheet, n) in MIRROR:
                     cel = cel[:, ::-1]
-                if name in INKED:
-                    cel = ink_blacks(cel.copy())
                 canvas, size, top = place(ink(cel, line), scale)
                 if size[0] > SIZE - 8 or top < 0:
                     notes.append(f"{n}:{size}")

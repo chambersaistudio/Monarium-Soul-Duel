@@ -49,6 +49,14 @@ Rain and sunlight last 12 seconds and change how elements hit (`v2/weather.js`).
 
 Some Monari have two bodies for one stage of life: Thundrileon (Speed Form, Attack Form) and InferX (Ravager Form, Reaper Form). In `team-lines.js` the second one is a stage with `form: true`, its own `rule` and its own `level`. Changing between them is a **Form Shift**: free, no Sync drain, two seconds before the next. It never counts as a step up. A stage can also carry `stats`, multipliers that lean its line's numbers another way: Mueclis gives up some special attack for a real punch.
 
+## Elements by stage and genders (3.8)
+
+A stage can carry `elements`: Lavyke is Fire and Volkrax is Fire and Stone, Droplet is Water and Frostrend is Water and Ice. `elementsAt` and `asStage` in `v2/stages.js` answer for one stage; a stage without its own keeps the one before it. Attacks still use the element of the move.
+
+`v2/genders.js`: male, female or no gender, for each partner. It never changes a number. Wild Monari are one or the other when you meet them.
+
+The Codex counts every stage of every element (`DEX_ELEMENTS` in `v2/rpg.js`) and shows one element at a time.
+
 ## Items (3.7)
 
 `v2/items.js`. Seven items, nine of each at most. Road items work from the bag; one item a duel, and a clean hit while it is being used means it stays in the bag. They lie on every map, come from beaten Bonders, from Dr. Ellis on the first day and from Tamara's lesson.

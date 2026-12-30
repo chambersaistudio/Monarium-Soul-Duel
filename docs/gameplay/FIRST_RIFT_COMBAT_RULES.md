@@ -21,8 +21,18 @@ This revision applies to the live 2D First Rift engine in `v2/`. It supersedes t
 - Each fighter owns its Aura, Soul charge, cooldowns, HP and Sync; relay preserves them. Aura regenerates at 4/second outside guard, capped at 100.
 - Guard costs 8 Aura to enter, drains 14/second and has a two-second hold limit before release. Contact drains additional Aura proportional to incoming damage. Insufficient Aura breaks guard and causes 0.65 seconds of recovery. Ordinary guard takes 35% chip before ability adjustments; the first 0.16 seconds takes 10% chip. Perfect guard rewards cannot be farmed once per contact of a combo.
 - Aura Step costs no Aura and has a 1.65-second Speed-adjusted cooldown. Evasion is active only from 0.10 to 0.33 seconds of its 0.57-second animation. Startup and landing are vulnerable.
-- Opponents use the same action admission, resource, level, cooldown and recovery checks. They telegraph moves and can guard repeated basic pressure. Soul Burst requires 100 charge on either side.
+- Opponents use the same action admission, resource, level, cooldown and recovery checks, and telegraph their moves. Soul Burst requires 100 charge on either side.
 - The HUD shows recovery, step cooldown, both fighters' Aura and actual incoming technique names. The Field Guide explains these rules.
+
+## Strategy over mashing (3.8)
+
+The same rules for both sides, all in `COMBAT` (`v2/combat-rules.js`):
+
+- **Predictable.** A plain attack repeated without anything in between does 100%, then 75%, 55% and 45% (`stale`): one step for every full run of taps (3 or 4), or every two charged attacks. A move, a guard, a step, an Ascension or the other plain attack starts the count again.
+- **Open.** A move, charged attack or Soul Burst that misses, or never lands cleanly because it was guarded, leaves its owner open until its animation ends and 0.45 seconds more, with 0.28 seconds in which it can't act. The next attack that catches it does 25% more (`punish`), for all of its hits.
+- **How opponents think** (`v2/brain.js`). Level 0 for the first duels, 1 for wild Monari, 2 for bonders, 3 for Pillars, bosses and anyone beaten four times. They react only to what is on screen (a run-up, a shot, a mark on the ground) after a human delay, never to a button. Higher levels notice more, dodge or guard at the right moment, punish openings, use the element chart, keep Aura back to guard and wait out a raised guard.
+
+Tapping one button at an equal level wins about 40% of first duels and 10 to 20% later. Pressing everything at random won 97% before and wins about 60% against a Pillar now.
 
 ## Elements
 

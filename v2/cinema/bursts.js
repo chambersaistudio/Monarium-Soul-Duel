@@ -124,39 +124,6 @@ function cracks(c, x, y, len, k, colors, { count = 7, spread = Math.PI, aim = Ma
   for (const [color, m] of colors) for (let i = 0; i < count; i++) { const a = aim + (i / Math.max(1, count - 1) - .5) * spread, L = len * mix(.55, 1, rand(i, seed)), n = 7; let px = 0, py = 0; for (let j = 1; j <= n; j++) { if (j / n > k + .14) break; const r = L * j / n, b = a + (rand(i * 9 + j, seed + 1) - .5) * .42, x1 = Math.cos(b) * r, y1 = Math.sin(b) * r; c.strokeStyle = color; c.lineWidth = len * thick * m * (1 - (j - 1) / n) + .5; c.beginPath(); c.moveTo(px, py); c.lineTo(x1, y1); c.stroke(); px = x1; py = y1; } }
   c.restore();
 }
-function leafStorm(c, w, h, k, U, { count = 90, seed = 3, band = .5 } = {}) { for (let i = 0; i < count; i++) { const along = rand(i, seed), lag = (rand(i, seed + 1) - .5) * band, d = mix(-.55, 1.55, k) + lag, x = w * (d + (along - .5) * .5), y = h * (1.12 - along * 1.24) + Math.sin(i + k * 9) * U * .05; leaf(c, x, y, U * mix(.08, .26, rand(i, seed + 2)), rand(i, 5) * TAU + k * 7 * (i % 2 ? 1 : -1), ["#8fe04c", "#4fae35", "#2f8a34", "#d8f77a"][i % 4]); } }
-const VINES = [[.52, -.02, .52, .20], [.20, .16, .50, .15], [.80, -.18, .46, .16], [.32, .10, .92, .10], [.68, -.12, .95, .10], [.04, .26, .60, .09], [.96, -.28, .56, .09], [.42, -.16, .74, .08], [.58, .18, .70, .08]];
-const sproutodon = {
-  ink: "#06180a", deep: "#0f3d1a", mid: "#2f8a34", hot: "#8fe04c", rgb: "200,255,120", gaze: [.58, .54], eyes: [[.477, .544], [.68, .53]],
-  words: ["WILDWOOD", "ERUPTION"], finish: 2.0, open: 1.36, flash: "#efffcf",
-  hero(c, w, h, u, t, art) {
-    const U = unitOf(w, h), wide = w > h, q = phase(u, 0, 1.13), push = mix(1, 1.07, easeOut(q)), drop = easeIn(phase(u, 0, .16)), hit = phase(u, .16, .5), [sx, sy] = shake(t, U * .045 * (u > .16 ? 1 - hit : 0)), ground = h * (wide ? .80 : .60);
-    fill(c, w, h, "#e6ff9d", "#1d6b2b", .5, .34); radial(c, w, h, w * .5, h * .36, 5, { color: "#fbffe0", alpha: .55, inner: .30, width: .05, count: 36 });
-    c.save(); c.translate(sx, sy); c.fillStyle = "#17401d"; c.fillRect(-w * .1, ground - U * .05, w * 1.2, h); c.fillStyle = "#235a28"; c.fillRect(-w * .1, ground - U * .05, w * 1.2, U * .02);
-    const span = (wide ? h * 1.10 : w * 1.05) * push, x = w * .5, y = ground + U * .05 - (1 - drop) * h * .7;
-    cracks(c, w * .46, ground + U * .02, U * .80, easeOut(phase(u, .16, .5)), [["#06180a", 1.5], ["#8fe04c", 1], ["#fbffd8", .45]], { count: 9, flat: .62 });
-    glow(c, w * .5, ground, U * .7 * phase(u, .16, .4), "170,255,90", .55 * (1 - phase(u, .3, 1.1) * .5));
-    hero(c, art.hero, .5, .96, x, y, span, this, { q: u > .16 ? 1 : .2, trail: [0, -.06], echoes: u > .16 ? 0 : 3 });
-    if (u > .16) for (let i = 0; i < 26; i++) { const k = phase(u, .16, .16 + mix(.5, 1, rand(i, 2))), a = -Math.PI * rand(i, 3), v = U * mix(.3, .95, rand(i, 4)), s = U * mix(.012, .045, rand(i, 5)); if (k >= 1) continue; c.save(); c.translate(w * mix(.2, .8, rand(i, 6)) + Math.cos(a) * v * k, ground + Math.sin(a) * v * easeOut(k) + U * 1.1 * k * k); c.rotate(i + k * 6); c.fillStyle = i % 2 ? "#2a3b22" : "#4c6b39"; c.beginPath(); c.moveTo(-s, -s * .6); c.lineTo(s * .7, -s); c.lineTo(s, s * .5); c.lineTo(-s * .4, s); c.fill(); c.restore(); }
-    c.restore(); embers(c, w, h, t, 5, ["#e9ff9a", "#8fe04c"], { count: 34, size: 1.1 }); if (u > .16) flat(c, w, h, "#fbffe0", .8 * (1 - phase(u, .16, .26)));
-  },
-  finisher(c, w, h, f, t, art, foe) {
-    const U = unitOf(w, h), H = Math.min(h, U * 1.7), ground = h * .80, burst = .24, hold = f > 1.02, [sx, sy] = shake(t, U * .05 * (f > burst ? 1 - phase(f, burst, burst + .5) : phase(f, 0, burst) * .5));
-    fill(c, w, h, hold ? "#ffffff" : "#d9ff8a", hold ? "#c6f08a" : "#1a6a2c", .5, .55); if (f > burst && !hold) radial(c, w, h, w * .5, ground, twos(t), { inner: .16, alpha: .55, width: .035 });
-    c.save(); c.translate(sx, sy); const lift = easeOutBack(phase(f, burst + .02, burst + .34)) * H * .30;
-    c.fillStyle = hold ? "#0b2c12" : "#123a19"; c.fillRect(-w * .1, ground, w * 1.2, h * .4);
-    cracks(c, w * .5, ground, U * .9, phase(f, 0, burst), [["#06180a", 1.4], ["#8fe04c", .8], ["#fbffd8", .35]], { count: 9, spread: TAU, flat: .28, seed: 6 });
-    const vine = (v, i) => { const [x, bend, tall, thick] = v, at = burst + (i ? .03 + i * .035 : 0), g = easeOutBack(phase(f, at, at + .30)); if (g <= .02) return; c.save(); c.translate(w * x, ground + U * .06); c.scale(H, H); const S = w / H, sw = .02 * Math.sin(t * 4 + i), side = i % 2 ? 1 : -1, pts = limbPath([[0, .04], [bend * S * .4 + .13 * side, -tall * .36], [bend * S - .15 * side, -tall * .78], [bend * S * .7 + .06 * side + sw, -tall]], { grow: Math.min(1, g), amp: .012, waves: 2.2, shift: t * 2 + i, samples: 30 }), taper = q => (1 - q) ** .6 * .92 + .05 * (1 - q); drawLimb(c, pts, thick * .40, hold ? { ...VINE, body: "#0b2c12", light: "#0b2c12", glow: "#8fe04c" } : i > 4 ? { ...VINE, body: "#2b7a30" } : { ...VINE, body: "#3a9a37" }, { seed: i, flecks: 0, taper }); if (!hold) { c.save(); c.translate(-thick * .07, 0); c.strokeStyle = "rgba(200,255,130,.75)"; c.lineWidth = .007; c.lineCap = "round"; c.beginPath(); pts.slice(0, Math.floor(pts.length * .8)).forEach((p, j) => c[j ? "lineTo" : "moveTo"](...p)); c.stroke(); c.restore(); }
-      for (let j = 3; j < pts.length - 1; j += 4) { const on = easeOutBack(phase(f, at + .10 + j * .006, at + .28 + j * .006)); if (on > 0) leaf(c, pts[j][0], pts[j][1], .085 * on * (1 - j / 60), (j % 8 < 4 ? -.5 : Math.PI + .5) + .2 * Math.sin(t * 5 + j), hold ? "#0b2c12" : ["#8fe04c", "#5cbf3a"][j % 2], "#0b2c12"); } c.restore(); };
-    VINES.slice(5).forEach((v, i) => vine(v, i + 5)); vine(VINES[0], 0); vine(VINES[3], 3); vine(VINES[4], 4);
-    foeShape(c, foe, w * .5, ground - U * .20 - lift, U * .44, "#06180a", { wide: w * .7, rot: .35 * phase(f, burst, burst + .4) }); vine(VINES[1], 1); vine(VINES[2], 2);
-    c.restore(); if (f > burst) { flat(c, w, h, WHITE, 1 - phase(f, burst, burst + .09)); for (let i = 0; i < 40; i++) { const k = phase(f, burst, burst + mix(.5, 1.1, rand(i, 2))), a = -Math.PI * rand(i, 1), v = U * mix(.4, 1.3, rand(i, 3)); if (k > 0 && k < 1) leaf(c, w * .5 + Math.cos(a) * v * easeOut(k), ground + Math.sin(a) * v * easeOut(k) + U * .3 * k * k, U * mix(.03, .09, rand(i, 4)), i + k * 8, hold ? "#0b2c12" : ["#d8f77a", "#8fe04c", "#4fae35"][i % 3]); } }
-    if (f > 1.18) leafStorm(c, w, h, mix(0, .30, phase(f, 1.18, 1.36)), U);
-  },
-  leave(c, w, h, k, still, t) {
-    const U = unitOf(w, h), edge = w * mix(-.55, 1.55, mix(.30, 1, k)); openings(c, w, h, still, p => { p.moveTo(-w * 2, -h); p.lineTo(edge + w * .25, -h * .12); p.lineTo(edge - w * .25, h * 1.12); p.lineTo(-w * 2, h * 2); p.closePath(); }, []); leafStorm(c, w, h, mix(.30, 1, k), U, { count: 120 });
-  },
-};
 
 /* ───────── Miko · Light Sword Barrage ───────── */
 const GOLD = { ink: "#0b0805", rim: "#ffb52e", light: "#fff3c2" };
@@ -270,7 +237,7 @@ const umbrelette = {
   leave(c, w, h, k, still) { shatter(c, w, h, k, still, this.hot, this.flash); },
 };
 
-export const MOVIES = Object.freeze({ flarepaw, droplet, sproutodon, miko, uvee, umbrelette });
+export const MOVIES = Object.freeze({ flarepaw, droplet, miko, uvee, umbrelette });
 // Hand-made where there is one. Everyone else, and every grown stage, plays the
 // movie drawn from its own battle poses (quick.js).
 export const lookOf = (id, skin = id) => (skin === id && MOVIES[id]) || quickMovie(id, skin) || MOVIES[id];

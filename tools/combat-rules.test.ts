@@ -48,7 +48,7 @@ test('rapid taps cannot cancel the current animation', () => {
 
 test('moving target can leave a telegraphed area; home-position damage is impossible', () => {
   const still = duel('sproutodon', 'miko');
-  still.move('tech2'); advance(still, 1); assert.ok(still.e.hp < still.e.max);
+  still.move('tech2'); advance(still, 1.4); assert.ok(still.e.hp < still.e.max);
   const moving = duel('sproutodon', 'miko');
   moving.move('tech2'); advance(moving, .55);
   moving.startAction(moving.e, 'tech0'); advance(moving, .5);
