@@ -48,16 +48,16 @@ export function journalView(save) {
     (sealRow(save) ? '<h3 class="part">Pillar seals</h3>' + sealRow(save) : '') + '<h3 class="part">Chapters</h3><ol class="chapters">' + CHAPTERS.map(c => '<li class="' + (c.n < now ? 'is-done' : c.n === now ? 'is-now' : 'is-next') + '"><i>' + (c.n < now ? glyph('check') : c.n === now ? c.n : glyph('lock')) + '</i><b>' + (c.n <= now ? escapeHTML(c.title) : 'Chapter ' + c.n) + '</b></li>').join('') + '</ol>';
 }
 // ── Map: a painted island. Points are in percent of the picture ──
-const SPOTS = { town: [24, 70], forest: [20, 40], meadow: [23, 17], ridge: [68, 17], fen: [76, 43], coast: [83, 70] };
+export const SPOTS = { town: [24, 70], forest: [20, 40], meadow: [23, 17], ridge: [68, 17], fen: [76, 43], coast: [83, 70] };
 export function mapView(save, picked = save.map) {
   const here = SPOTS[save.map] ? save.map : 'town', at = SPOTS[picked] ? picked : here, r = REGIONS[at], beat = beatOf(save), goal = SPOTS[beat?.map] ? beat.map : '', locked = at !== 'town' && !save.renzoDone, hide = launchView();
   const wild = (r.encounters || []).filter(([, , when]) => !when || !beat), people = PEOPLE.filter(p => p.map === at && metPeople(save).has(p.key));
   return head('Map') + '<div class="world"><div class="world-map"><img src="/v2/assets/world/region-map.webp" alt="">' + Object.entries(SPOTS).map(([id, [x, y]]) =>
     '<button type="button" class="spot' + (id === at ? ' is-on' : '') + (id === save.map ? ' is-here' : '') + '" style="left:' + x + '%;top:' + y + '%" data-do="spot-' + id + '" aria-pressed="' + (id === at) + '">' + (id === save.map ? '<img src="' + avatar(save.avatar) + '" alt="You are here">' : '<i>' + glyph(save.renzoDone || id === 'town' ? 'pin' : 'lock') + '</i>') + (id === goal ? '<em>' + glyph('quest') + '</em>' : '') + '<b>' + escapeHTML(REGIONS[id].name) + '</b></button>').join('') + '</div>' +
     '<div class="world-info"><h3>' + escapeHTML(r.name) + '</h3>' + (r.levels ? '<div class="chips">' + chip('level', 'Lv. ' + r.levels[0] + '–' + r.levels[1]) + '</div>' : '') +
+    (at === save.map ? '<p class="here-note">' + glyph('pin') + 'You are here</p>' : locked ? '<p class="here-note">' + glyph('lock') + 'Beat Renzo at the training court first</p>' : save.map === 'verge' ? '' : btn('travel-' + at, 'Travel to ' + r.name, 'gold', 'map')) +
     (wild.length ? '<h4>Wild Monari</h4><div class="faces">' + wild.map(([id]) => { const dark = !save.seen.includes(id); return '<span class="face' + (dark ? ' is-dark' : '') + '" title="' + (dark ? 'Not found yet' : monari[id].name) + '"><img src="' + portrait(id) + '" alt="' + (dark ? 'Not found yet' : monari[id].name) + '"></span>'; }).join('') + '</div>' : '<p class="hush">A safe place to rest and heal your team.</p>') +
-    (people.length ? '<h4>People you know here</h4><div class="faces">' + people.map(p => '<span class="face" title="' + p.name + '"><img src="' + avatar(p.key) + '" alt="' + p.name + '"></span>').join('') + '</div>' : '') +
-    (at === save.map ? '<p class="here-note">' + glyph('pin') + 'You are here</p>' : locked ? '<p class="here-note">' + glyph('lock') + 'Beat Renzo at the training court first</p>' : save.map === 'verge' ? '' : btn('travel-' + at, 'Travel here', 'gold', 'map')) + '</div></div>';
+    (people.length ? '<h4>People you know here</h4><div class="faces">' + people.map(p => '<span class="face" title="' + p.name + '"><img src="' + avatar(p.key) + '" alt="' + p.name + '"></span>').join('') + '</div>' : '') + '</div></div>';
 }
 // ── Battle records ──
 const tally = r => '<span class="tally">' + chip('win', r.won, r.won + ' won') + chip('loss', r.lost, r.lost + ' lost') + '</span>';

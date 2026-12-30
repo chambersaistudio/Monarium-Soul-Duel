@@ -55,6 +55,8 @@ export default defineConfig({
             recursive: true,
           });
         }
+        // The painted map is the one picture of the world folder that a page asks for by name.
+        cpSync("v2/assets/world/region-map.webp", "dist/v2/assets/world/region-map.webp");
         await distributeArt("dist");
         cpSync("v2/emblem.svg", "dist/v2/emblem.svg");
       },

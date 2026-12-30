@@ -16,7 +16,7 @@ import {moveBadge,moveClassification} from './move-badge.js';
 import {MOVE_TYPES,moveType,slotType,typeIcon,typeTag} from './move-type.js';
 import {equipTechnique,knows,moveLibrary} from "./loadouts.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,evolveCompare,escapeHTML} from "./rpg-views.js";
-import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView} from "./menu-views.js";
+import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView,SPOTS} from "./menu-views.js";
 import {bondChip,chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
@@ -632,9 +632,28 @@ function fieldJournal(){
 }
 function worldMap(picked=save.map,back=startMenu){
   modal("map",mapView(save,picked),act=>{
-    if(act.startsWith("spot-")){worldMap(act.slice(5),back);return;}
-    if(act.startsWith("travel-"))travel(act.slice(7));
+    if(act.startsWith("spot-"))show(act.slice(5));
+    else if(act.startsWith("travel-"))travel(act.slice(7));
   },{back,backLabel:"Back to the menu"});
+  const map=overlay.querySelector(".world-map"),sheet=overlay.querySelector(".sheet");
+  // Only what changed is drawn again, so the map never moves under a finger.
+  const show=id=>{
+    if(id===picked)return;picked=id;
+    const next=document.createElement("div");next.innerHTML=mapView(save,id);
+    for(const spot of map.querySelectorAll(".spot")){const on=spot.dataset.do==="spot-"+id;spot.classList.toggle("is-on",on);spot.setAttribute("aria-pressed",String(on));}
+    overlay.querySelector(".world-info").replaceWith(next.querySelector(".world-info"));note(660,.07,.04);
+  };
+  // The whole map listens: a touch picks the closest place the moment the finger lifts,
+  // even if it slid a little. A real drag scrolls the page instead.
+  let touch=null;
+  map.addEventListener("pointerdown",e=>{if(e.button)return;touch={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientY,drag:false};try{map.setPointerCapture(e.pointerId);}catch{}});
+  map.addEventListener("pointermove",e=>{if(touch?.id!==e.pointerId)return;if(!touch.drag&&Math.abs(e.clientY-touch.y)>26)touch.drag=true;if(touch.drag)sheet.scrollTop-=e.clientY-touch.last;touch.last=e.clientY;});
+  map.addEventListener("pointercancel",()=>{touch=null;});
+  map.addEventListener("pointerup",e=>{
+    if(touch?.id!==e.pointerId)return;const {x,y,drag}=touch,box=map.getBoundingClientRect();touch=null;if(drag)return;
+    const near=Object.entries(SPOTS).map(([id,[left,top]])=>[id,Math.hypot(x-box.left-box.width*left/100,y-box.top-box.height*top/100)]).sort((a,b)=>a[1]-b[1])[0];
+    if(near[1]<box.width*.24)show(near[0]);
+  });
 }
 const recordState={search:"",filter:"All"};
 function records(){
