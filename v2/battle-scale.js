@@ -128,6 +128,9 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'zephyrael':{feet:4.8,sourceHeight:345,basis:"Grown cliff drake"},
  'halotus':{feet:2.6,sourceHeight:426,basis:"Lotus healer"},
  // end 3.8
+ 'ragrin':{feet:2.2,sourceHeight:435,basis:"Cursed doll"},
+ 'harlegrin':{feet:4.4,sourceHeight:408,basis:"Doll awake: a crouched jester"},
+ 'maligrin':{feet:5.4,sourceHeight:415,basis:"Nightmare ringmaster"},
 });
 export function battleVisualScale(id){const rule=BATTLE_SIZE_GUIDE[id];return rule?rule.feet/3*350/rule.sourceHeight:1;}
 

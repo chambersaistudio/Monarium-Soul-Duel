@@ -52,3 +52,19 @@ test("the health bar follows a heal at once, and a grown form never borrows its 
   const main = readFileSync("v2/main.js", "utf8"), duel = readFileSync("v2/duel.js", "utf8"); assert.match(main, /submitResearch\(save\);healTeam\(save\);persist\(\);renderFieldHUD\(\)/);
   assert.match(duel, /actor\.stage>1\?null:creature\(actor\.id/); assert.doesNotMatch(duel, /\|\| creature\(actor\.id, "idle", 0\)/);
 });
+test("nobody who is still in the story walks off one side and turns up on the other", () => {
+  const list = BEATS as any[]; let moved = 0;
+  for (let i = 1; i < list.length; i++) {
+    const a = list[i - 1], b = list[i]; if (a.map !== b.map || !a.cast || !b.cast) continue;
+    const { me, people, walk } = stageFor(a), next = stageFor(b).people; void me;
+    walk.leave(people, next);
+    for (const p of people) {
+      const same = next.find((n: any) => n.id === p.id); if (!same || !walk.seen(p, -8) || Math.hypot(same.x - p.x, same.y - p.y) < 16) continue; moved++;
+      const left = walk.gone.find((g: any) => g.id === p.id);
+      if (!left) { for (let t = 0; t < 12; t += 1 / 60) walk.update(1 / 60); const now = walk.where(same); assert.ok(Math.hypot(now.x - same.x, now.y - same.y) < 1 || (now.x === p.x && now.y === p.y && !walk.seen(same, 0)), `${b.id}: ${p.id} walks to the new place or stays in sight`); }
+      else if (left.path) assert.ok(Math.sign(left.path.at(-1).x - p.x) === Math.sign(same.x - p.x) || Math.abs(same.x - p.x) < 80, `${b.id}: ${p.id} leaves toward the new place`);
+    }
+  }
+  assert.ok(moved > 0);
+  const last = list.findIndex(b => b.id === "last"), { people, walk } = stageFor(list[last]); walk.leave(people, stageFor(list[last + 1]).people); assert.equal(walk.gone.length, 0, "Lucian stays one person");
+});

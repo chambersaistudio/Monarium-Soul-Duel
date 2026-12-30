@@ -58,7 +58,7 @@ STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
           "foamlet", "gemora", "fernix", "prismaris", "wispiki", "vexmaki", "malakuro",
           "shadynt", "shadrift", "shadereave", "voltigra", "vivix-dark", "vivix-light", "glacia"}
 # Version 3.7: one sheet of sixteen poses each (split.py).
-STAGES |= set("""mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax
+STAGES |= set("""ragrin harlegrin maligrin mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax
     flarepaw sproutodon scorchodon voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide
     mosslet golemoss gaialith noctyst vivix-flora sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # These two trail loose ribbon wisps that belong to the drawing.
@@ -68,7 +68,7 @@ WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-pri
 
 # Drawn with Sunburst straight from the approved sheets (3.8): the line is already part of the
 # picture, and flames have a red one on purpose. Only a touch is added so they hold on the field.
-FINISHED = set("""flarepaw pyrotorch inferlore flareodon scorchodon sproutodon thornadon sylvatitan inferx inferx-reaper hell-sovereign
+FINISHED = set("""ragrin harlegrin maligrin flarepaw pyrotorch inferlore flareodon scorchodon sproutodon thornadon sylvatitan inferx inferx-reaper hell-sovereign
     voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide mosslet golemoss gaialith noctyst vivix-flora
     sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # Already drawn with a bold line of their own; the creator wants nothing added.

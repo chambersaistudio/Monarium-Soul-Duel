@@ -9,6 +9,7 @@ import { COMBAT, combatPose, elementMatchup, moveProfile, planted, basicLimit } 
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
+import { isDoll } from "./curse.js";
 
 export const SKILL = Object.freeze({
   0: { tell: .95, pause: [.90, 1.5], notice: .06, react: .45, punish: .05, smart: .05, answer: .10 },
@@ -43,7 +44,7 @@ const standing = (d, usable) => [...usable.filter(({ type }) => type === "stand"
 
 // Waiting for, dodging or blocking what is on its way. True while it is busy with that.
 function defend(d, rule) {
-  const seen = arrival(d), b = d.brain; if (!seen) { b.threat = null; return false; }
+  const seen = arrival(d), b = d.brain; if (!seen || isDoll(d.e) && ["melee", "stand"].includes(seen.kind)) { b.threat = null; return false; }
   if (seen.threat !== b.threat) {
     const big = seen.threat.move === "signature" || seen.threat.technique || seen.threat.move === "heavy", chance = Math.min(.95, rule.notice * (big ? 1.2 : .8));
     Object.assign(b, { threat: seen.threat, noticed: d.random() < chance, at: d.clock + rule.react + d.random() * .10, plan: "" });
@@ -73,6 +74,9 @@ function worth(d, { t, type }, rule) {
   let score = t.power * Math.sqrt(hits) * elementMatchup(String(t.element).toLowerCase(), asStage(monari, foe.id, foe.stage)) - t.cost * .18;
   if (t.effect?.condition && !(foe.conditions?.[t.effect.condition]?.left > 0)) score += 4;
   if (foe.open > .2 && type === "ground") score -= 8;
+  // Better to hurt a cursed doll from over here. And a doll likes to hand out curses.
+  if (isDoll(foe) && t.kind === "melee") score *= 1 - rule.smart * .55;
+  if (isDoll(me) && t.curse) score += 5;
   return score * (1 + (d.random() - .5) * (1.7 - rule.smart * 1.5));
 }
 function choose(d, rule) {
@@ -93,7 +97,7 @@ export function think(d, dt) {
   if (d.ai < 10 && d.ready(me) && defend(d, rule)) return;
   if (d.tellLeft > 0) {
     d.tellLeft = Math.max(0, d.tellLeft - dt);
-    if (d.tellLeft === 0) { d.startAction(me, d.tell); d.tell = ""; d.ai = between(d, rule.pause); }
+    if (d.tellLeft === 0) { d.startAction(me, d.tell); d.tell = ""; d.ai = between(d, rule.pause) * (isDoll(me) ? 3.6 : 1); }
     return;
   }
   if (!d.ready(me)) return;

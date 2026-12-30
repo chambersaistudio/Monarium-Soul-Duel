@@ -2463,4 +2463,46 @@
 | 999 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 
+## Ragrin
+
+`ragrin` · Dark · Cursed doll · Balanced · Phantom
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 92 | 50 | 48 | 50 | 48 | 38 | 100 |
+
+**Abilities:** Cursed Doll (from the start), Tight Stitches (unlocks at Lv. 12), Fear Eater (unlocks at bond level 6)
+
+**Stages:** Ragrin → Harlegrin (Lv. 20) → Maligrin (Lv. 40)
+
+**Always has:** Basic: Floppy Slap (Run-up) · Charged: Ragdoll Dive (Run-up) · Soul Burst: Nightmare Carnival (Ground strike)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Rag Rush ★ | Dark | Physical | Run-up | 20 | 17 | 3.4s | Damage only. |
+| 3 | Pin Prick ★ | Dark | Special | Long range | 18 | 18 | 4s | Damage only. |
+| 7 | Button Twirl ★ | Dark | Physical | Counter | 24 | 22 | 6s | Pushes back on a clean hit |
+| 10 | Puppet Strings ★ | Dark | Special | Ground strike | 23 | 25 | 7s | Slow · 3s |
+| 15 | Stitch Up | Dark | Status | Support | — | 20 | 13s | Restores 14% HP |
+| 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 25 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 30 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
+| 35 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 40 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 45 | Dusk Palm | Dark | Physical | Run-up | 24 | 23 | 4.5s | Damage only. |
+| 50 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 55 | Jack in the Box | Dark | Physical | Run-up | 33 | 26 | 7s | Damage only. |
+| 60 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
+| 65 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
+| 70 | Last Laugh | Dark | Physical | Run-up | 44 | 34 | 10s | Damage only. |
+| 999 | Aura Dart | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 999 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+
 ★ part of the starting four.

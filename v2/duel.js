@@ -2,6 +2,7 @@ import {techniqueIdentity} from './technique-identity.js';
 import {battleVisualScale,battleGroundY} from './battle-scale.js';
 import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
 import {initializeConditions,tickConditions,movementScale,applyMoveEffect,cleanse} from './conditions.js';
+import { CURSE, addCurse, cursesOn, drawCurses, drawPin, isDoll, wokenStage } from "./curse.js";
 import { activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost } from "./abilities.js";
 import { ASCENSION, asStage, elementsAt, isForm, statsAt, anchorStage, highestStage, openStage, stageName, stagePower, stageLabel, stageRegen, stageRule, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER, weatherBoost, drawWeather, chilled } from "./weather.js";
@@ -129,6 +130,22 @@ export class Duel {
   revert(actor = this.p) {
     if (!this.ready(actor) || actor.stage <= 1 || actor.stageLock > 0) return false;
     this.changeStage(actor, isForm(actor.id, actor.stage) ? actor.stage - 1 : actor.stage > actor.anchor ? actor.anchor : actor.stage - 1); return true;
+  }
+  // Curses (curse.js). The fifth one on somebody wakes the doll that put them there.
+  curse(by, target, count) {
+    if (this.practice?.noConditions || target.hp <= 0 || by.hp <= 0) return 0;
+    const n = addCurse(target, count); this.watch("word", "curse", target, n);
+    if (!TOLD.has("curse")) { TOLD.add("curse"); this.events.hint?.(target === this.p ? "You’re cursed, so your attacks are weaker! Don’t touch the doll. Attack it from far away, or switch partners." : "That’s a curse! It makes the target’s attacks weaker. Five curses wake your doll up."); }
+    if (n >= CURSE.max && isDoll(by)) by.waking = true;
+    return n;
+  }
+  wake(actor) {
+    actor.waking = false; const stage = wokenStage(actor);
+    actor.topStage = Math.max(actor.topStage, stage); actor.anchor = stage; actor.act = null; actor.lock = 0;
+    this.changeStage(actor, stage); addBoost(actor, { ...CURSE.rush }, "Awake");
+    this.label = stageName(monari, actor.id, stage) + " is awake"; this.labelLeft = 1.8;
+    if (actor === this.p) this.rosterRevision++;
+    else { this.tell = ""; this.tellLeft = 0; if (this.ai < 10) this.ai = .15; }
   }
   changeStage(actor, stage, broken = false) {
     const from = skinOf(actor), up = stage > actor.stage, shift = isForm(actor.id, Math.max(stage, actor.stage)) && Math.abs(stage - actor.stage) === 1;
@@ -298,7 +315,9 @@ export class Duel {
       return false;
     }
     const counter = planted(action) && !action.throwing && runningIn(target.act);
-    const firm = holdsFirm(target, action, counter);
+    // A doll has nothing to flinch with.
+    const rag = isDoll(target) && action.kind === "melee";
+    const firm = rag || holdsFirm(target, action, counter);
     const interruptible = !firm && (canInterrupt(target, action) || counter);
     const armored = firm || armorActive(target.act);
     const mine = actor === this.p;
@@ -372,6 +391,9 @@ export class Duel {
       if (gain > 0) { actor.hp += gain; this.watch("hp", actor, gain, "drain"); this.pop.push({ x: combatPose(actor).x, text: "+" + gain + " HP", life: .8, color: "#b9f5be" }); }
     }
     if (value > 0 && action.recoil && actor.hp > 0) { const was = actor.hp; actor.hp = Math.max(1, actor.hp - Math.round(value * action.recoil)); this.watch("hp", actor, actor.hp - was, "recoil"); }
+    if (!blocked && !guardBreak && target.hp > 0 && action.technique?.curse && !action.cursed) { action.cursed = true; this.curse(actor, target, action.technique.curse); }
+    // Touching the doll: one curse for each attack, however many hits it has.
+    if (rag && !blocked && !action.touched) { action.touched = true; this.curse(target, actor, 1); }
     if (value > 0 && !blocked) {
       if (!action.told) { action.told = true; this.react(actor, "hit", target, action); if (target.hp > 0) this.react(target, "hurt", actor, action); }
       if (critical && !action.criticalTold) { action.criticalTold = true; this.react(actor, "critical", target, action); }
@@ -382,7 +404,7 @@ export class Duel {
       if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;const from=clamp(combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.04,.96);this.interrupt(target,.22);target.returning={from,t:0};}
     } target.hurt = blocked ? 0 : .25; target.flash = .12;
     const pos = combatPose(target);
-    const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : armorActive(target.act) ? "ARMORED" : "HELD FIRM") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : counter ? "COUNTER!" : action.punish ? "PUNISH!" : critical ? "CRITICAL" : "";
+    const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : rag ? "" : armorActive(target.act) ? "ARMORED" : "HELD FIRM") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : counter ? "COUNTER!" : action.punish ? "PUNISH!" : critical ? "CRITICAL" : "";
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + shown, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
     const impactLife = rigImpactLife(actor.id, action);
@@ -421,6 +443,8 @@ export class Duel {
     for(const a of [this.p,this.e]){maintainPractice(a,a.practice);if(a.morph){a.morph.t+=dt;if(a.morph.t>=MORPH_TIME)a.morph=null;}}
     if (this.stop > 0) { this.stop = Math.max(0, this.stop - dt); return; }
     this.clock += dt; this.shake = Math.max(0, this.shake - dt * 16); this.labelLeft -= dt;
+    // It wakes between attacks, never in the middle of one.
+    if (!this.over) for (const a of [this.p, this.e]) if (a.waking && a.hp > 0 && !a.act && !(a.conditions?.stun?.left > 0)) this.wake(a);
     this.pop.forEach(x => x.life -= dt); this.pop = this.pop.filter(x => x.life > 0);
     this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
@@ -833,6 +857,7 @@ export class Duel {
       const tall = size * battleVisualScale(skinOf(actor));
       ctx.save(); ctx.translate(screenX(combatPose(actor).x) + inward(actor), horizon); ctx.scale(tall, tall); drawPrison(ctx, held.prison, held.left, held.full, this.clock); ctx.restore();
     }
+    for (const actor of [this.p, this.e]) { const cursed = actor.boosts?.find(b => b.curse); if (cursed && actor.hp > 0) drawCurses(ctx, cursed, screenX(combatPose(actor).x) + inward(actor), Math.max(h * .19, horizon - size * battleVisualScale(skinOf(actor)) * 1.01), size, this.clock); }
     for (const actor of [this.p, this.e]) { const count = this.orbsOf(actor, actor.act); if (count && actor.hp > 0) for (const front of [false, true]) drawOrbs(ctx, actor.act, count, screenX(combatPose(actor).x) + inward(actor), horizon, size * battleVisualScale(skinOf(actor)), actor.act.dir, this.clock, front); }
     for (const actor of [this.p, this.e]) {
       const skin = this.cannonOf(actor, actor.act); if (!skin || actor.hp <= 0) continue;
@@ -851,6 +876,7 @@ export class Duel {
         const bx = screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * from.x * cel, by = horizon - from.up * cel;
         drawLiveProjectile(ctx, shot, x + (bx - x) * k * k, y + (by - y) * k, r, this.clock);
       } else if (shot.orb === "ray") { const cel = size * battleVisualScale(skinOf(shot.actor)), side = Math.sign(shot.vx); drawOrbRay(ctx, screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * .34, horizon - cel * .44, x, y, r, this.clock); }
+      else if (shot.action?.technique?.pin) drawPin(ctx, x + ahead, y + Math.max(0, drop), size * .15, Math.sign(shot.vx), this.clock);
       else if (shot.orb) drawOrbShot(ctx, x + ahead, y + Math.max(0, drop), r * .5, Math.sign(shot.vx), shot.n, this.clock);
       else drawLiveProjectile(ctx, shot, x + ahead, y + Math.max(0, drop), r, this.clock);
     }

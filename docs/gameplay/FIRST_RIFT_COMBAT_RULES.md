@@ -78,3 +78,14 @@ Portrait places three rectangular utility buttons below the four techniques: the
 The creator’s rough future Duskhare-form estimate of about four and a half feet is retained as art direction pending that form’s design; only the current three-and-a-half-foot estimate is implemented.
 
 Nimbli and Uvee both exhaust a three-basic ranged chain into at least five seconds of basic-only recovery. Repeating a chain does not escalate this to ten seconds. Guard, Aura Step and techniques keep their own availability.
+
+## Curses (3.9)
+
+Rayne's Ragrin is a cursed doll. The creator's rule: punching it does very little and it doesn't flinch, but the longer you fight it the weaker you get, and then it transforms and attacks. The code is `v2/curse.js`; the ability is data: `{ curse: true }`.
+
+- In the doll form (stage 1), close-up hits do 40% less and never interrupt it. Hits that don't touch it (long range and ground) do 30% more.
+- Each attack that touches it puts one curse on the attacker. One curse is 6% less damage, and five is the most (30%). Combos count once.
+- Pin Prick, Puppet Strings and Last Laugh (`curse: 1` on a move) also add a curse.
+- Curses wear off one at a time: the first after 6 seconds, then every 3.5. They stay with the Monari that has them, so a Soul Relay leaves them behind.
+- Five curses on one Monari wake the doll. It becomes Harlegrin for the rest of the duel (Maligrin from level 40), for free, even below level 20, and is 10% stronger and 20% faster for 8 seconds.
+- As an opponent it mostly stands still until it wakes. Skilled opponents try not to touch the player's doll.

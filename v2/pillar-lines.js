@@ -239,6 +239,29 @@ export const PILLAR_LINES = {
     stages: [["voltrikane", "Voltrikane", "It stopped running on fire and started skating on it.", 3.9, { stats: { speed: 1.1 } }],
       ["flarevoltus", "Flarevoltus", "Its boots don’t touch the ground anymore. It draws back a bow made of black flame, and it doesn’t miss.", 4.9, { stats: { specialAttack: 1.35, speed: 1.05 } }]],
   }),
+  // ── Rayne, Dark
+  ragrin: line("fists", {
+    name: "Ragrin", elements: ["Dark"], role: "Cursed doll", taxonomy: "Phantom", color: "#e0301e", fx: "shadow", archetype: "Balanced", tempo: 1.3, body: { hand: "palm", second: "lunge.body", dive: "body", last: "a5.lunge.kick" },
+    base: [92, 50, 48, 50, 48, 38], caps: ["Hands", "Agile", "Caster", "Aura"], rarity: "Super Rare", reserve: 100,
+    notes: "Go ahead, punch it. It’s only a doll, it won’t even flinch. But every time you touch it you feel a little weaker, and it never stops smiling.",
+    ability: ["Cursed Doll", {}, "As a doll, close-up hits hurt it 40% less and never stop it. Every one of them curses the attacker: 6% less damage each, up to five. The fifth curse wakes the doll up, and it transforms. Hits from far away tear its stitches: they do 30% more.",
+      { curse: true, while: [{ when: { doll: true }, against: { contact: true }, guard: .6 }, { when: { doll: true }, against: { far: true }, guard: 1.3 }] }],
+    abilities: [["tight-stitches", "Tight Stitches", "Below 40% health it takes 20% less damage.", while_({ when: { hpBelow: .4 }, guard: .8 })],
+      ["fear-eater", "Fear Eater", "Attacks hit 15% harder while the target is Slowed.", while_({ when: { foeCondition: "slow" }, power: 1.15 })]],
+    basic: { name: "Floppy Slap", summary: "Swings one soft arm, then falls on you." }, charged: "Ragdoll Dive", burst: "Nightmare Carnival",
+    burstSpec: { kind: "area", contacts: [.62], motion: "field", element: "Dark", look: "hole", duration: 2.3, profile: { range: "Area", travel: 0 } },
+    moves: [["Rag Rush", "Dark", 20, 17, 3.4, "rush", "Runs at you with its arms flapping, and bumps you with its whole head."],
+      ["Pin Prick", "Dark", 18, 18, 4, "bolt", "Throws a red sewing pin. It’s a small hit, but it adds a curse.", { curse: 1, pin: true }],
+      ["Button Twirl", "Dark", 24, 22, 6, "spin", "Stands still until you come close. Then it spins with its arms out and pushes you away.", { push: .07 }],
+      ["Puppet Strings", "Dark", 23, 25, 7, "sky", "Black strings come up from the ground and grab the target. Slows, and adds a curse.", { curse: 1, effect: { condition: "slow", duration: 3 } }]],
+    lessons: [["stitch-up", 15, "Stitch Up", "Dark", 0, 20, 13, "ward", "Sews itself back together. Heals 14% HP.", { heal: .14 }],
+      ["jack-in-the-box", 28, "Jack in the Box", "Dark", 33, 26, 7, "dive", "Sinks down, waits a moment, and jumps out right on top of you."],
+      ["last-laugh", 45, "Last Laugh", "Dark", 44, 34, 10, "flurry", "Three hits, and it laughs the whole time. Adds a curse.", { curse: 1, duration: 1.6 }]],
+    coverage: [["Neutral", "ram"], ["Cosmic", "bolt"], ["Wind", "wave"]], finish: ["storm", "crimson", ["shade"], ["NIGHTMARE", "CARNIVAL"]],
+    look: { style: "shadow", muzzle: .30, home: "dark" }, feet: 2.2,
+    stages: [["harlegrin", "Harlegrin", "The doll is gone. This is what was inside it, and it wants to play.", 4.4, { stats: { attack: 1.12, speed: 1.35 } }],
+      ["maligrin", "Maligrin", "The ringmaster of every bad dream. It only bows when the show is over.", 5.4, { stats: { attack: 1.12, specialAttack: 1.12, speed: 1.25 } }]],
+  }),
 };
 // Grown stages with a different body: see GROWN in team-lines.js.
 export const PILLAR_GROWN = {
@@ -249,6 +272,8 @@ export const PILLAR_GROWN = {
   airi: ["puffri", "winged", { second: "lunge.kick", dive: "claw", last: "a5.sweep.wing" }, 3.2],
   skyri: ["puffri", "winged", { second: "lunge.kick", dive: "claw", last: "a5.sweep.wing" }, 2.4],
   zephyrael: ["zephyroo", "winged", { hand: "wing", second: "lunge.bite", dive: "claw", last: "a5.sweep.tail" }, 2.2],
+  harlegrin: ["ragrin", "claws", { second: "sweep.kick", dive: "claw", last: "a5.sweep.claw" }, 3.2],
+  maligrin: ["ragrin", "claws", { second: "rise.claw", gait: "glide", dive: "claw", last: "a5.sweep.claw" }, 2],
   voltrikane: ["voltrix", "claws", { second: "lunge.kick", gait: "glide", dive: "kick", last: "b2.sweep.kick" }, 3.2],
   flarevoltus: ["voltrix", "claws", { second: "lunge.kick", gait: "glide", dive: "claw", last: "b2.sweep.kick", floats: true }, 2.4],
 };

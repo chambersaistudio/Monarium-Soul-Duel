@@ -4,7 +4,7 @@ import {practiceView,readPracticeView,matchupView} from './practice-view.js';
 import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
-import {conditionLabels} from './conditions.js';
+import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
@@ -77,7 +77,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.8";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.9";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -956,9 +956,9 @@ function readyMovies() {
   for (const [f, bonder] of [[duel.p, duel.bonder], [duel.e, duel.enemyBonder]]) prepareBurst(f.id, bonder, stageSkin(f.id, f.stage));
 }
 // Bonuses a move or an ability has put on a fighter, short enough for the bar.
-const boostLabels = f => (f.boosts || []).map(b => b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
+const boostLabels = f => (f.boosts || []).map(b => b.curse ? curseLabel(b) : b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
 // The sheets for the stages this fighter can step into, so a change never waits.
-const warmFighter = f => Promise.all([warmDuel(f.id, f.techniques), ...Array.from({ length: f.topStage - 1 }, (_, i) => warmStage(stageSkin(f.id, i + 2), f.techniques))]);
+const warmFighter = f => Promise.all([warmDuel(f.id, f.techniques), ...Array.from({ length: (f.trait?.curse ? wokenStage(f) : f.topStage) - 1 }, (_, i) => warmStage(stageSkin(f.id, i + 2), f.techniques))]);
 function updateBattleHUD() {
   if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";readyMovies();}
   const d = duel,
@@ -990,6 +990,7 @@ function updateBattleHUD() {
     const rhythm = document.getElementById("rhythm-" + side);
     const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
     rhythm.textContent = f.formTime > 0 ? "Astral Bloom " + Math.ceil(f.formTime) + "s" : conditions.length ? conditions.join(", ") : side === "you" ? "Sync " + Math.round(f.rhythm) + "%" : "";
+    rhythm.dataset.cursed = String(f.boosts?.some(b => b.curse) || false);
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   document.getElementById("aura").style.width = d.aura / d.p.auraMax * 100 + "%";

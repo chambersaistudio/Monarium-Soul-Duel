@@ -28,7 +28,7 @@ PEOPLE = ROOT / "v2/assets/hd/bonders"
 # Height on the map, out of a 480 frame. A grown man is about 450.
 TALL = dict(marina=418, cade=436, zyren=432, taren=430, vaela=432, lucian=442, marcel=440, moon=414, amir=404, amari=382, erix=404, renzo=386,
             barrage=458, vaelor=456, blackhawk=436, dwayne=446, damon=446, kai=374, caleb=368, windbro=366, nibbleguy=404, flameboy=364,
-            tamara=398, liora=408, match=352, purple=430, ninja=390, runes=388)
+            tamara=398, liora=408, match=352, purple=430, ninja=390, runes=388, rayne=416)
 SHARP = 1.5  # file pixels per unit of the frame
 
 
@@ -113,7 +113,8 @@ def monari(folder, names):
 # Where the face is on each 1024 px solo card: left, top, side.
 FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (330, 10, 400), "flareodon": (305, 0, 560), "scorchodon": (30, 10, 420),
          "sproutodon": (245, 10, 590), "thornadon": (200, 40, 450), "sylvatitan": (250, 20, 430), "inferx": (85, 215, 500), "inferx-reaper": (250, 0, 410),
-         "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370)}
+         "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370),
+         "ragrin": (200, 78, 590), "harlegrin": (300, 25, 520), "maligrin": (270, 15, 470)}
 
 
 def cards(folder, names):

@@ -140,9 +140,9 @@ export const PLANS = Object.freeze({
       ['tree', 680, 300, { kind: 'dusk' }], ['tree', 460, 320, { kind: 'dusk' }], ['tree', 660, 760, { kind: 'dusk' }], ['tree', 130, 500, { kind: 'dusk' }], ['tree', 860, 650, { kind: 'dusk' }], ['tree', 330, 170, { kind: 'dusk' }],
       ['signpost', 646, 860, { label: 'coast' }], ['signpost', 646, 150, { label: 'ridge' }], ['pylon', 330, 300], ['crate', 260, 290],
     ],
-    marks: { coast: [600, 924], ridge: [600, 40], rest: [250, 700], scout: [520, 540], lea: [780, 586], 'fen-scout': [310, 260], blackhawk: [900, 530], nibbleguy: [420, 680] },
+    marks: { coast: [600, 924], ridge: [600, 40], rest: [250, 700], scout: [520, 540], lea: [780, 586], 'fen-scout': [310, 260], blackhawk: [900, 530], nibbleguy: [420, 680], rayne: [770, 318] },
     exits: { coast: 'down', ridge: 'up' },
-    npcs: [['lea', 'lea'], ['obelisk_grunt', 'fen-scout'], ['blackhawk', 'blackhawk'], ['nibbleguy', 'nibbleguy']],
+    npcs: [['lea', 'lea'], ['obelisk_grunt', 'fen-scout'], ['blackhawk', 'blackhawk'], ['nibbleguy', 'nibbleguy'], ['rayne', 'rayne']],
     fill: { bush: 24, rock: 20, flower: 220, fern: 40 },
   },
 });

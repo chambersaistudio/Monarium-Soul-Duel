@@ -13244,6 +13244,238 @@
      "start": false
     }
    ]
+  },
+  {
+   "id": "ragrin",
+   "name": "Ragrin",
+   "elements": [
+    "Dark"
+   ],
+   "taxonomy": [
+    "Phantom"
+   ],
+   "role": "Cursed doll",
+   "fights": "Balanced",
+   "stats": {
+    "hp": 92,
+    "attack": 50,
+    "defense": 48,
+    "specialAttack": 50,
+    "specialDefense": 48,
+    "speed": 38,
+    "aura": 100
+   },
+   "abilities": [
+    {
+     "id": "ragrin-passive",
+     "name": "Cursed Doll",
+     "unlock": "From the start"
+    },
+    {
+     "id": "tight-stitches",
+     "name": "Tight Stitches",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "fear-eater",
+     "name": "Fear Eater",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ],
+   "stages": [
+    {
+     "id": "harlegrin",
+     "name": "Harlegrin",
+     "stage": 2,
+     "level": 20,
+     "playable": true,
+     "elements": [
+      "Dark"
+     ]
+    },
+    {
+     "id": "maligrin",
+     "name": "Maligrin",
+     "stage": 3,
+     "level": 40,
+     "playable": true,
+     "elements": [
+      "Dark"
+     ]
+    }
+   ],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:ragrin",
+     "name": "Floppy Slap",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:ragrin",
+     "name": "Ragdoll Dive",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:ragrin",
+     "name": "Nightmare Carnival",
+     "delivery": "Ground strike"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "ragrin-0",
+     "name": "Rag Rush",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "ragrin-1",
+     "name": "Pin Prick",
+     "start": true
+    },
+    {
+     "level": 7,
+     "id": "ragrin-2",
+     "name": "Button Twirl",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "ragrin-3",
+     "name": "Puppet Strings",
+     "start": true
+    },
+    {
+     "level": 15,
+     "id": "ragrin-stitch-up",
+     "name": "Stitch Up",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "gloom-pulse",
+     "name": "Gloom Pulse",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-neutral-5",
+     "name": "Body Rush",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
+     "start": false
+    },
+    {
+     "level": 35,
+     "id": "library-cosmic-0",
+     "name": "Astral Dart",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "library-wind-2",
+     "name": "Crosswind",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "ragrin-jack-in-the-box",
+     "name": "Jack in the Box",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "library-dark-2",
+     "name": "Dread Wave",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "library-dark-8",
+     "name": "Veil Field",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "ragrin-last-laugh",
+     "name": "Last Laugh",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Dart",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-9",
+     "name": "Night Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-8",
+     "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-4",
+     "name": "Rising Palm",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
+     "start": false
+    }
+   ]
   }
  ],
  "moves": [
@@ -14398,6 +14630,11 @@
      "level": 999
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 999
+    },
+    {
      "id": "serpentide",
      "name": "Serpentide",
      "level": 999
@@ -14652,6 +14889,11 @@
     {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "level": 999
     },
     {
@@ -15006,6 +15248,11 @@
      "level": 999
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 999
+    },
+    {
      "id": "serpentide",
      "name": "Serpentide",
      "level": 999
@@ -15215,6 +15462,11 @@
     {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "level": 999
     },
     {
@@ -15480,6 +15732,11 @@
      "level": 20
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 999
+    },
+    {
      "id": "serpentide",
      "name": "Serpentide",
      "level": 999
@@ -15722,6 +15979,11 @@
      "level": 999
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 999
+    },
+    {
      "id": "sylphox",
      "name": "Sylphox",
      "level": 999
@@ -15836,6 +16098,11 @@
     {
      "id": "quartzen",
      "name": "Quartzen",
+     "level": 999
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "level": 999
     },
     {
@@ -16060,6 +16327,11 @@
     {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "level": 999
     },
     {
@@ -16735,6 +17007,11 @@
      "id": "quartzen",
      "name": "Quartzen",
      "level": 999
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 25
     },
     {
      "id": "serpentide",
@@ -17994,6 +18271,11 @@
      "level": 25
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 30
+    },
+    {
      "id": "shadynt",
      "name": "Shadynt",
      "level": 30
@@ -18174,6 +18456,11 @@
      "level": 999
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 60
+    },
+    {
      "id": "shadynt",
      "name": "Shadynt",
      "level": 45
@@ -18216,6 +18503,11 @@
      "level": 55
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 45
+    },
+    {
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 999
@@ -18255,6 +18547,11 @@
     {
      "id": "lunepi",
      "name": "Lunepi",
+     "level": 999
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "level": 999
     },
     {
@@ -18407,6 +18704,11 @@
      "level": 55
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 40
+    },
+    {
      "id": "shadynt",
      "name": "Shadynt",
      "level": 40
@@ -18462,6 +18764,11 @@
      "id": "pyrumew",
      "name": "Pyrumew",
      "level": 60
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 65
     },
     {
      "id": "shadynt",
@@ -20668,6 +20975,11 @@
      "level": 60
     },
     {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 50
+    },
+    {
      "id": "solynx",
      "name": "Solynx",
      "level": 50
@@ -21116,6 +21428,11 @@
      "id": "pyrumew",
      "name": "Pyrumew",
      "level": 20
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 35
     },
     {
      "id": "solynx",
@@ -22741,6 +23058,11 @@
     {
      "id": "lunepi",
      "name": "Lunepi",
+     "level": 20
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "level": 20
     },
     {
@@ -34530,6 +34852,226 @@
    ]
   },
   {
+   "id": "basic:ragrin",
+   "name": "Floppy Slap",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Swings one soft arm, then falls on you.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:ragrin",
+   "name": "Ragdoll Dive",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:ragrin",
+   "name": "Nightmare Carnival",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "ragrin-0",
+   "name": "Rag Rush",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 20,
+   "aura": 17,
+   "cooldown": 3.4,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Runs at you with its arms flapping, and bumps you with its whole head.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "ragrin-1",
+   "name": "Pin Prick",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 18,
+   "aura": 18,
+   "cooldown": 4,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Throws a red sewing pin. It’s a small hit, but it adds a curse.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "ragrin-2",
+   "name": "Button Twirl",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 24,
+   "aura": 22,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Stands still until you come close. Then it spins with its arms out and pushes you away.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "ragrin-3",
+   "name": "Puppet Strings",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 23,
+   "aura": 25,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Slow · 3s",
+   "description": "Black strings come up from the ground and grab the target. Slows, and adds a curse.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "ragrin-stitch-up",
+   "name": "Stitch Up",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 20,
+   "cooldown": 13,
+   "hits": 1,
+   "effect": "Restores 14% HP",
+   "description": "Sews itself back together. Heals 14% HP.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "ragrin-jack-in-the-box",
+   "name": "Jack in the Box",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 33,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Sinks down, waits a moment, and jumps out right on top of you.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 55
+    }
+   ]
+  },
+  {
+   "id": "ragrin-last-laugh",
+   "name": "Last Laugh",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 44,
+   "aura": 34,
+   "cooldown": 10,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Three hits, and it laughs the whole time. Adds a curse.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 70
+    }
+   ]
+  },
+  {
    "id": "library-flora-3",
    "name": "Bramble Claw",
    "element": "Flora",
@@ -34665,7 +35207,7 @@
    "description": "Physical hits do 12% less damage to her. Anyone who hits her up close is Slowed.",
    "rules": [
     "Always: Physical damage taken −12%",
-    "When hit (Physical): attacker gets slow, at most every 4s"
+    "When hit (Physical close-up): attacker gets slow, at most every 4s"
    ],
    "usedBy": [
     {
@@ -34951,7 +35493,7 @@
    "name": "Cold Stone",
    "description": "Whoever hits it up close is Slowed.",
    "rules": [
-    "When hit (Physical): attacker gets slow, at most every 5s"
+    "When hit (Physical close-up): attacker gets slow, at most every 5s"
    ],
    "usedBy": [
     {
@@ -35060,6 +35602,23 @@
     {
      "id": "zapolotl",
      "name": "Zapolotl",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "ragrin-passive",
+   "name": "Cursed Doll",
+   "description": "As a doll, close-up hits hurt it 40% less and never stop it. Every one of them curses the attacker: 6% less damage each, up to five. The fifth curse wakes the doll up, and it transforms. Hits from far away tear its stitches: they do 30% more.",
+   "rules": [
+    "While it is still a doll: close-up damage taken −40%",
+    "While it is still a doll: ranged and ground damage taken +30%",
+    "When touched as a doll: the attacker is cursed, damage −6% for each, up to 5. At 5 it transforms"
+   ],
+   "usedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
      "unlock": "From the start"
     }
    ]
@@ -35182,6 +35741,21 @@
      "id": "gemora",
      "name": "Gemora",
      "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "fear-eater",
+   "name": "Fear Eater",
+   "description": "Attacks hit 15% harder while the target is Slowed.",
+   "rules": [
+    "While the target has slow: damage +15%"
+   ],
+   "usedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "unlock": "Unlocks at bond level 6"
     }
    ]
   },
@@ -35435,7 +36009,7 @@
    "name": "Gravitic Aura",
    "description": "The air near Mu is heavy. Anyone who hits it up close is Slowed.",
    "rules": [
-    "When hit (Physical): attacker gets slow, at most every 4s"
+    "When hit (Physical close-up): attacker gets slow, at most every 4s"
    ],
    "usedBy": [
     {
@@ -35947,7 +36521,7 @@
    "name": "Molten Blood",
    "description": "Physical hits against it can burn the attacker. Works once every 8 seconds.",
    "rules": [
-    "When hit (Physical): attacker gets burn, at most every 8s"
+    "When hit (Physical close-up): attacker gets burn, at most every 8s"
    ],
    "usedBy": [
     {
@@ -36740,7 +37314,7 @@
    "name": "Spore Socket",
    "description": "Physical hits against it can poison the attacker. Works once every 8 seconds.",
    "rules": [
-    "When hit (Physical): attacker gets poison, at most every 8s"
+    "When hit (Physical close-up): attacker gets poison, at most every 8s"
    ],
    "usedBy": [
     {
@@ -36815,7 +37389,7 @@
    "name": "Static Coat",
    "description": "Physical hits against it can stun the attacker for a moment. Works once every 7 seconds.",
    "rules": [
-    "When hit (Physical): attacker gets stun, at most every 7s"
+    "When hit (Physical close-up): attacker gets stun, at most every 7s"
    ],
    "usedBy": [
     {
@@ -37075,7 +37649,7 @@
    "name": "Thorny Tail",
    "description": "Anyone who hits it up close is Poisoned for 4 seconds.",
    "rules": [
-    "When hit (Physical): attacker gets poison, at most every 8s"
+    "When hit (Physical close-up): attacker gets poison, at most every 8s"
    ],
    "usedBy": [
     {
@@ -37127,6 +37701,21 @@
      "id": "lambeau",
      "name": "Lambeau",
      "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "tight-stitches",
+   "name": "Tight Stitches",
+   "description": "Below 40% health it takes 20% less damage.",
+   "rules": [
+    "While below 40% HP: damage taken −20%"
+   ],
+   "usedBy": [
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "unlock": "Unlocks at Lv. 12"
     }
    ]
   },

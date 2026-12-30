@@ -20,6 +20,7 @@ export const BONDERS=Object.freeze({
  damon:{name:'Damon',sprite:'damon',level:17,team:['voltrix','vivix-dark','duskhare','lavyke'],intro:'Hey, this is my training spot. If you want to use it, you’ll have to beat me first.'},
  blackhawk:{name:'Blackhawk',sprite:'blackhawk',level:22,team:['gemora','voltigra','sparail','duskhare'],intro:'I don’t usually duel for free, but I’ve heard good things about you. Let’s see if they’re true.'},
  nibbleguy:{name:'Riven',sprite:'nibbleguy',level:19,team:['nimbli','duskhare','prismaris','gemora'],intro:'I’m Riven. My team is really good at not getting hit. Go ahead, give it your best shot.'},
+ rayne:{name:'Rayne',sprite:'rayne',level:20,team:['ragrin','shadynt','duskhare','spinlet'],intro:'Ooh, a new friend! I’m Rayne, and this is Ragrin. Isn’t it cute? Go on, punch it as hard as you like. It loves that.'},
  dwayne:{name:'Dwayne Holloway',sprite:'dwayne',level:45,team:['wispiki','shadynt','gemora','prismaris'],post:true,intro:'I heard you were looking for me. Well, you found me. Let’s see if you’ve gotten any better.'},
  tamara:{name:'Tamara',sprite:'tamara',level:9,team:['vivix','flarepaw','miko','quartzen'],intro:'Gloves up! Vivix and I won’t go easy on you just because you’re new.'},
  liora:{name:'Liora',sprite:'liora',level:12,team:['solynx','monarum','bloomfawn','nimbli'],intro:'Hi! I’m Liora. Amari and Renzo are my best friends, so I’ve heard all about you. Solynx wants to show you what she can do. Are you ready?'},

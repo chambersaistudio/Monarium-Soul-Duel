@@ -9,7 +9,7 @@ const row = (key, name, map, group, secret = false) => Object.freeze({ key, name
 export const PEOPLE = Object.freeze([
   row('renzo', 'Renzo', 'town', 'Rivals'), row('amari', 'Amari', 'forest', 'Rivals'), row('erix', 'Erix', 'coast', 'Rivals'),
   row('tamara', 'Tamara', 'town', 'Bonders'), row('caleb', 'Caleb', 'forest', 'Bonders'), row('sera', 'Sera', 'coast', 'Bonders'), row('kai', 'Kai', 'coast', 'Bonders'), row('iris', 'Iris', 'meadow', 'Bonders'), row('windbro', 'Kit Soren', 'meadow', 'Bonders'), row('amir', 'Amir', 'meadow', 'Bonders'), row('liora', 'Liora', 'meadow', 'Bonders'),
-  row('niko', 'Niko', 'ridge', 'Bonders'), row('damon', 'Damon', 'ridge', 'Bonders'), row('match', 'Match', 'ridge', 'Bonders'), row('lea', 'Lea', 'fen', 'Bonders'), row('blackhawk', 'Blackhawk', 'fen', 'Bonders'), row('nibbleguy', 'Riven', 'fen', 'Bonders'),
+  row('niko', 'Niko', 'ridge', 'Bonders'), row('damon', 'Damon', 'ridge', 'Bonders'), row('match', 'Match', 'ridge', 'Bonders'), row('lea', 'Lea', 'fen', 'Bonders'), row('blackhawk', 'Blackhawk', 'fen', 'Bonders'), row('nibbleguy', 'Riven', 'fen', 'Bonders'), row('rayne', 'Rayne', 'fen', 'Bonders'),
   row('taren', 'Taren', 'forest', 'Pillars'), row('marina', 'Marina Vale', 'coast', 'Pillars'), row('vaela', 'Vaela Soren', 'meadow', 'Pillars'), row('cade', 'Cade', 'ridge', 'Pillars'), row('zyren', 'Zyren', 'fen', 'Pillars'),
   row('obelisk_grunt', 'Obelisk Order', 'forest', 'Bonders'), row('marcel', 'Marcel', 'ridge', 'Bonders', true), row('dwayne', 'Dwayne Holloway', 'fen', 'Rivals', true), row('moon', 'Moon', 'fen', 'Bonders', true), row('lucian', 'Lucian', 'verge', 'Rivals', true),
 ]);

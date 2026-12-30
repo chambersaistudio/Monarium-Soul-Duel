@@ -6,6 +6,7 @@ import { playableBonders } from '../cel-format.mjs';
 export const STROLLERS = Object.freeze(['amir', 'cade', 'dwayne', 'erix', 'lucian', 'marcel', 'marina', 'renzo', 'sera', 'taren', 'vaela', 'warren_ellis', 'zyren']);
 const RUNS = new Set(['cade']), GHOSTS = new Set(['moon']);
 export const WALK = 60, RUN = 124, LONGEST = 2.8;
+const NEARBY = 420;
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const along = path => path.slice(1).reduce((sum, p, i) => sum + far(path[i], p), 0);
 export const canStroll = id => STROLLERS.includes(id) || playableBonders.includes(id);
@@ -30,17 +31,22 @@ export class WalkOns {
   }
   // The last stretch of a way, from the first step that is out of the picture.
   trimmed(path) { const out = [path.at(-1)]; for (let i = path.length - 2; i >= 0; i--) { const a = path[i + 1], b = path[i], n = Math.max(1, Math.ceil(far(a, b) / 4)); for (let k = 1; k <= n; k++) { const q = { x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n }; if (this.away(q)) { out.push(q); return out.reverse(); } } out.push(b); } return null; }
-  wayIn(from, to, id = '') {
+  wayIn(from, to, id = '', toward = null) {
     const me = this.stage.player(), avoid = [me, ...this.standing(id).filter(o => far(o, to) > 16 && far(o, from) > 16 && this.seen(o, 0))], v = this.stage.view(), tries = [];
     const add = start => { const path = route(this.stage.map, start, to, avoid); if (far(path.at(-1), to) > 8) return; const cut = this.trimmed([...path, to]); if (cut) tries.push(cut); };
     if (this.away(from)) add(from);
     if (!tries.length || along(tries[0]) > 190) for (const [x, y] of [[v.x - 26, to.y], [v.x + v.w + 26, to.y], [to.x, v.y + v.h + 66], [to.x, v.y - 14], [v.x - 26, to.y + 50], [v.x + v.w + 26, to.y + 50]]) { const open = nearestOpen(this.stage.map, x, y); if (far(open, { x, y }) < 60 && this.away(open)) add(open); }
-    return tries.sort((a, b) => along(a) - along(b))[0] || null;
+    const cost = path => along(path) + (toward ? far(path[0], toward) * 3 : 0);
+    return tries.sort((a, b) => cost(a) - cost(b))[0] || null;
   }
   // Someone is about to speak or be seen. Returns how long to wait for them, in seconds.
   enter(id) {
     const p = this.stage.people().find(o => o.id === id); if (!p) { this.hidden.delete(id); return 0; }
-    const now = this.where(p), shy = this.hidden.has(id); if (!shy && this.at.get(p.key || id)?.path) return this.left(this.at.get(p.key || id));
+    const now = this.where(p), shy = this.hidden.has(id); if (!shy && this.at.get(p.key || id)?.path) {
+      const w = this.at.get(p.key || id), end = w.path.at(-1); if (this.seen(end, 4)) return this.left(w);
+      // On the way to somewhere outside the picture when it is their turn to speak: stop beside us instead.
+      if (this.seen(w, 0)) { const spot = this.spotFor({ ...p, x: w.x, y: w.y }); if (spot) { w.path = far(spot, w) < 1 ? null : [...route(this.stage.map, w, spot, [this.stage.player()]).slice(1), spot]; if (!w.path) w.dir = 'down'; else this.turn(w); return this.left(w); } }
+    }
     if (!shy && this.seen(now, 4)) return 0;
     const to = this.spotFor(now) || { x: now.x, y: now.y }, path = this.wayIn(now, to, id); this.hidden.delete(id);
     if (!path) { this.at.set(p.key || id, { x: to.x, y: to.y, dir: 'down', stride: 0, since: 0 }); return .4; }
@@ -54,8 +60,14 @@ export class WalkOns {
     for (const p of old) {
       const key = p.key || p.id, from = this.where(p), same = now.find(n => (n.key || n.id) === key); if (this.hidden.has(p.id) || !this.seen(from, -8)) { if (!same) this.at.delete(key); continue; }
       if (same && far(same, from) < 16) continue; const alone = { id: p.id, x: from.x, y: from.y, dir: 'down', stride: 0 }; this.at.delete(key);
-      if (same && this.seen(same, 0)) { const path = route(this.stage.map, from, same, [this.stage.player()]); this.at.set(key, { ...alone, path: [...path.slice(1), { x: same.x, y: same.y }], speed: WALK, run: false }); this.turn(this.at.get(key)); continue; }
-      const out = canStroll(p.id) && !GHOSTS.has(p.id) && this.wayIn({ x: -9999, y: -9999 }, alone, p.id); 
+      // Still in the story, just somewhere else: walk there, even when that spot is outside the
+      // picture. Never off one side and back in from the other.
+      const path = same && route(this.stage.map, from, same, [this.stage.player()]), near = path && far(path.at(-1), same) < 14 && along([from, ...path]) < NEARBY;
+      // A spot beside us that this screen is too narrow to show: no need to step out of sight for it.
+      if (near && !this.seen(same, 0) && this.seen(from, 4) && far(same, this.stage.player()) < 150) { this.at.set(key, { x: from.x, y: from.y, dir: 'down', stride: 0 }); continue; }
+      if (same && (near || this.seen(same, 0))) { this.at.set(key, { ...alone, path: [...path.slice(1), { x: same.x, y: same.y }], speed: WALK, run: false }); this.turn(this.at.get(key)); continue; }
+      // Someone with far to go leaves by the side their next place is on.
+      const out = canStroll(p.id) && !GHOSTS.has(p.id) && this.wayIn({ x: -9999, y: -9999 }, alone, p.id, same || null); 
       if (out) { const path = out.reverse(), w = { ...alone, path: path.slice(1), speed: RUNS.has(p.id) ? RUN : WALK + 8, run: RUNS.has(p.id) }; this.turn(w); this.gone.push(w); } else this.gone.push({ ...alone, fade: .6 });
     }
     this.hidden.clear();

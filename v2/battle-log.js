@@ -31,9 +31,9 @@ const moveId = act => act?.technique?.id || act?.move || "?";
 // Does this ability line count right now? Read straight from the ability's own data.
 function counts(rule, me, foe, facts, sky) {
   const w = rule.when || {}, f = rule.for || rule.against || {}, hp = me.hp / me.max;
-  if (f.element && f.element.toLowerCase() !== facts.element) return false; if (f.category && f.category !== facts.category) return false; if (f.delivery && f.delivery !== facts.delivery) return false; if (f.heavy && !facts.heavy) return false; if (f.contact && !facts.contact) return false;
+  if (f.element && f.element.toLowerCase() !== facts.element) return false; if (f.category && f.category !== facts.category) return false; if (f.delivery && f.delivery !== facts.delivery) return false; if (f.heavy && !facts.heavy) return false; if (f.contact && !facts.contact || f.far && facts.contact) return false;
   if ("hpBelow" in w && !(hp < w.hpBelow)) return false; if ("hpAbove" in w && !(hp > w.hpAbove)) return false; if ("auraAbove" in w && me.aura < w.auraAbove) return false; if ("syncAbove" in w && me.rhythm < w.syncAbove) return false;
-  if (w.weather && sky !== w.weather) return false; if (w.ascended && !(me.stage > me.anchor)) return false; if ("foeHpBelow" in w && !(foe.hp / foe.max < w.foeHpBelow)) return false; if (w.foeCondition && !(foe.conditions?.[w.foeCondition]?.left > 0)) return false;
+  if (w.weather && sky !== w.weather) return false; if (w.ascended && !(me.stage > me.anchor)) return false; if (w.doll && me.stage !== 1) return false; if ("foeHpBelow" in w && !(foe.hp / foe.max < w.foeHpBelow)) return false; if (w.foeCondition && !(foe.conditions?.[w.foeCondition]?.left > 0)) return false;
   return true;
 }
 const product = list => list.reduce((n, x) => n * x, 1);

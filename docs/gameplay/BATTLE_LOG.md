@@ -46,3 +46,5 @@ The same facts are printed to the service log as JSON lines (kept 30 days), so a
 2. Compare `crit.got` with `crit.expected`, and each move's `dmg` with `want`.
 3. Look at win rates, moves nobody uses, moves that nearly always miss, and very short or very long duels. Clear mistakes in numbers can be fixed. A real change of balance is the creator's decision: suggest it.
 4. Report in `#monarium-game`: how many duels, what was found, what was changed. No story spoilers, and no passwords, keys or player data.
+
+Curses (3.9) are boosts named `Cursed` with a power below 1, so the damage check already counts them. Each new one is also written down as a `curse` word with the number of curses.

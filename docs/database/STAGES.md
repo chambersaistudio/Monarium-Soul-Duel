@@ -47,6 +47,7 @@
 | Puffri | Airi · Lv. 20 | Skyri · Lv. 40 |
 | Zephyroo | Zephyrael · Lv. 20 | — |
 | Voltrix | Voltrikane · Lv. 20 | Flarevoltus · Lv. 40 |
+| Ragrin | Harlegrin · Lv. 20 | Maligrin · Lv. 40 |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|

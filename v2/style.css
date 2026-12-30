@@ -1609,6 +1609,7 @@ button:active,
 .battle-head .live-sync {font-size: 9px; color: #d1e2e8; white-space: nowrap; margin-top: 2px;}
 .battle-head .live-sync[data-tier="high"] {color: #a4f2c4;}
 .battle-head .live-sync[data-tier="low"] {color: #ffb2ad;}
+.battle-head .live-sync[data-cursed="true"] {color: #ff9080;}
 .growth-reward {color: #b8ebc5; font-size: 13px;}
 .progression-help, .learnset {font-size: 13px; line-height: 1.6; color: #cbd7e4;}
 @media (orientation: landscape) {

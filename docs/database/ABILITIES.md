@@ -6,7 +6,7 @@ Every Monari has three and uses one at a time.
 
 | Ability | What it does | Exact rules | Used by |
 |---|---|---|---|
-| Absolute Zero Aura | Physical hits do 12% less damage to her. Anyone who hits her up close is Slowed. | Always: Physical damage taken −12%; When hit (Physical): attacker gets slow, at most every 4s | Glacia (unlocks at Lv. 12) |
+| Absolute Zero Aura | Physical hits do 12% less damage to her. Anyone who hits her up close is Slowed. | Always: Physical damage taken −12%; When hit (Physical close-up): attacker gets slow, at most every 4s | Glacia (unlocks at Lv. 12) |
 | Abyss Nerve | Dark attacks hit 15% harder below half HP, and 30% harder below a quarter. | While below 50% HP: Dark attacks +15%; While below 25% HP: Dark attacks +13% | Umbrelet (unlocks at bond level 6) |
 | Aether Flow | Moves cost 8% less Aura. | Always: technique Aura cost −8% | Nimbli (from the start) |
 | Afterburn | After a dodge, its next attack hits 25% harder, and it moves 20% faster for 4 seconds. | On slipping past an attack: damage +25%, speed +20% (next hit) for 4s | Voltrix (unlocks at Lv. 12) |
@@ -25,7 +25,7 @@ Every Monari has three and uses one at a time.
 | Cliff Born | Guarded hits hurt 10% less. | Always: guard chip damage −10% | Zephyroo (from the start) |
 | Coil Tension | A guard makes its next attack 25% stronger. | On guarding a hit: damage +25% (next hit) for 5s, at most every 3s | Serpentide (unlocks at Lv. 12) |
 | Cold Blooded | Attacks hit 15% harder while the target is Slowed. | While the target has slow: damage +15% | Serpentide (unlocks at bond level 6) |
-| Cold Stone | Whoever hits it up close is Slowed. | When hit (Physical): attacker gets slow, at most every 5s | Quartzen (unlocks at bond level 6) |
+| Cold Stone | Whoever hits it up close is Slowed. | When hit (Physical close-up): attacker gets slow, at most every 5s | Quartzen (unlocks at bond level 6) |
 | Conductor | Landing a Thunder attack makes it 20% faster for 4 seconds. | On landing an attack (Thunder): speed +20% for 4s | Sparail (unlocks at bond level 6) |
 | Core Glow | Below half health its core burns brighter. Stone attacks hit 20% harder. | While below 50% HP: Stone attacks +20% | Mosslet (unlocks at bond level 6) |
 | Cornered | Below 40% health it moves 15% faster and hits 12% harder. | While below 40% HP: damage +12%, speed +15% | Voltrix (unlocks at bond level 6) |
@@ -33,6 +33,7 @@ Every Monari has three and uses one at a time.
 | Counter Rhythm | Landing a counter restores 12 Aura and makes the next hit 20% stronger. | On a counter: +12 Aura, damage +20% (next hit) for 5s | Miko (unlocks at Lv. 12) |
 | Cryo Divinity | Moves cost 6% less Aura. | Always: technique Aura cost −6% | Glacia (from the start) |
 | Current Surge | Sync recovers 25% faster. | Always: Sync recovery +25% | Zapolotl (from the start) |
+| Cursed Doll | As a doll, close-up hits hurt it 40% less and never stop it. Every one of them curses the attacker: 6% less damage each, up to five. The fifth curse wakes the doll up, and it transforms. Hits from far away tear its stitches: they do 30% more. | While it is still a doll: close-up damage taken −40%; While it is still a doll: ranged and ground damage taken +30%; When touched as a doll: the attacker is cursed, damage −6% for each, up to 5. At 5 it transforms | Ragrin (from the start) |
 | Cushion | Charged attacks and Soul Bursts do 18% less damage. | Always: charged and Soul Burst damage taken −18% | Lambeau (unlocks at Lv. 12) |
 | Deep Current | A perfect guard gives back 14 Aura. | On a perfect guard: +14 Aura | Aquari (unlocks at bond level 6) |
 | Deep Roots | Above 70% health it takes 12% less damage. | While above 70% HP: damage taken −12% | Mosslet (unlocks at Lv. 12) |
@@ -41,6 +42,7 @@ Every Monari has three and uses one at a time.
 | Downdraft | Heavy attacks hit 15% harder. | Always: charged and Soul Burst attacks +15% | Zephyroo (unlocks at bond level 6) |
 | Dragon Pride | Above 60% HP, every attack hits 8% harder. While evolved, attacks hit another 12% harder. | While above 60% HP: damage +8%; While ascended: damage +12% | Lavyke (unlocks at bond level 6) |
 | Facet Eye | 3% more likely to land a critical hit. | Always: critical chance +3 points | Gemora (from the start) |
+| Fear Eater | Attacks hit 15% harder while the target is Slowed. | While the target has slow: damage +15% | Ragrin (unlocks at bond level 6) |
 | Featherfoot | Moves cost 6% less Aura. | Always: technique Aura cost −6% | Sylphox (from the start) |
 | Featherweight | Dodging an attack with Step restores 12 Aura. | On slipping past an attack: +12 Aura | Pufflet (unlocks at Lv. 12) |
 | Fire Feet | Its feet never cool down. It’s always 8% faster. | While : speed +8% | Voltrix (from the start) |
@@ -57,7 +59,7 @@ Every Monari has three and uses one at a time.
 | Ghost Fire | 3% more likely to land a critical hit. | Always: critical chance +3 points | Wispiki (from the start) |
 | Gone Already | After dodging an attack, it moves 25% faster and its next hit is 25% stronger for 4 seconds. | On slipping past an attack: damage +25%, speed +25% (next hit) for 4s | Shadynt (unlocks at bond level 6) |
 | Good Footwork | Passive recovery toward starting Sync is 20% faster. | Always: Sync recovery +20% | Vivix (from the start) |
-| Gravitic Aura | The air near Mu is heavy. Anyone who hits it up close is Slowed. | When hit (Physical): attacker gets slow, at most every 4s | Mu (unlocks at bond level 6) |
+| Gravitic Aura | The air near Mu is heavy. Anyone who hits it up close is Slowed. | When hit (Physical close-up): attacker gets slow, at most every 4s | Mu (unlocks at bond level 6) |
 | Gravity Drift | Mu weighs nothing at all. After a dodge it moves 25% faster for 5 seconds. | On slipping past an attack: speed +25% for 5s | Mu (unlocks at Lv. 12) |
 | Gravity Well | Every attack that lands takes 3 Aura from the target. | On landing an attack: target loses 3 Aura | Uvee (unlocks at Lv. 12) |
 | Green Thumb | Its own healing restores 15% more. | Always: healing +15% | Flora Vivix (from the start) |
@@ -91,7 +93,7 @@ Every Monari has three and uses one at a time.
 | Magma Core | Takes 15% less damage while guarding. | Always: guard chip damage −15% | Lavyke (from the start) |
 | Miracle | Once per duel, a hit that would knock it out leaves it with 1 health. | On a knockout blow: stays up with 1 HP, once per duel | Aurelle (unlocks at bond level 6) |
 | Mirror Mind | A perfect guard restores 10 Aura and makes the next Special attack 20% stronger. | On a perfect guard: +10 Aura, damage +20% (next hit) for 6s | Prismaris (unlocks at Lv. 12) |
-| Molten Blood | Physical hits against it can burn the attacker. Works once every 8 seconds. | When hit (Physical): attacker gets burn, at most every 8s | Lavyke (unlocks at Lv. 12) |
+| Molten Blood | Physical hits against it can burn the attacker. Works once every 8 seconds. | When hit (Physical close-up): attacker gets burn, at most every 8s | Lavyke (unlocks at Lv. 12) |
 | Momentum | Run-up attacks hit 12% harder. | Always: run-up attacks +12% | Sparail (unlocks at Lv. 12) |
 | Moon Mischief | Adds 2 percentage points of critical chance, within the 20% cap. | Always: critical chance +2 points | Lunepi (from the start) |
 | Moon’s Pull | Adds 2 percentage points of critical chance, within the 20% cap. | Always: critical chance +2 points | Mu (from the start) |
@@ -143,12 +145,12 @@ Every Monari has three and uses one at a time.
 | Solar Bloom | In sunlight, his Physical attacks hit 10% harder, he takes 10% less damage and he slowly heals. | While in sunlight: Physical attacks +10%; While in sunlight: damage taken −10%, heals 0.6% HP a second | Sproutodon (unlocks at bond level 6) |
 | Solar Charge | In sunlight, every attack hits 15% harder. | While in sunlight: damage +15% | Glintcub (unlocks at Lv. 12) |
 | Soothing Glow | Guarding heals 3% of its health. | On guarding a hit: heals 3% HP, at most every 3s | Stellison (unlocks at bond level 6) |
-| Spore Socket | Physical hits against it can poison the attacker. Works once every 8 seconds. | When hit (Physical): attacker gets poison, at most every 8s | Budzap (unlocks at Lv. 12) |
+| Spore Socket | Physical hits against it can poison the attacker. Works once every 8 seconds. | When hit (Physical close-up): attacker gets poison, at most every 8s | Budzap (unlocks at Lv. 12) |
 | Spotlight | Above 75 Sync, Light attacks hit 15% harder. | While at 75+ Sync: Light attacks +15% | Solynx (unlocks at Lv. 12) |
 | Star Map | Every Cosmic attack that lands makes the next Light attack 20% stronger. | On landing an attack (Cosmic): Light attacks +20% (next hit) for 6s | Monarum (unlocks at Lv. 12) |
 | Starlit Calm | While Sync is 80% or higher, Aura refills 35% faster. | While at 80+ Sync: Aura recovery +35% | Uvee (unlocks at bond level 6) |
 | Static Bloom | 3% more likely to land a critical hit. | Always: critical chance +3 points | Budzap (from the start) |
-| Static Coat | Physical hits against it can stun the attacker for a moment. Works once every 7 seconds. | When hit (Physical): attacker gets stun, at most every 7s | Voltkit (unlocks at Lv. 12) |
+| Static Coat | Physical hits against it can stun the attacker for a moment. Works once every 7 seconds. | When hit (Physical close-up): attacker gets stun, at most every 7s | Voltkit (unlocks at Lv. 12) |
 | Static Veil | Special attacks hurt 12% less. | Always: Special damage taken −12% | Stellison (unlocks at Lv. 12) |
 | Steady Heart | Loses 15% less Sync when hit. | Always: Sync loss −15% | Droplet (from the start) |
 | Sticky Fingers | Moves recharge 6% faster. | Always: technique cooldowns −6% | Shadynt (from the start) |
@@ -165,10 +167,11 @@ Every Monari has three and uses one at a time.
 | Tailwind | After a run-up attack lands, it moves 20% faster for 4 seconds. | On slipping past an attack: speed +25% for 5s | Fernix (unlocks at Lv. 12), Puffri (unlocks at Lv. 12) |
 | Thermal | In sunlight it moves 15% faster and hits 10% harder. | While in sunlight: damage +10%, speed +15% | Zephyroo (unlocks at Lv. 12) |
 | Thick Hide | Physical hits do 12% less damage. | Always: Physical damage taken −12% | Chipcub (unlocks at Lv. 12) |
-| Thorny Tail | Anyone who hits it up close is Poisoned for 4 seconds. | When hit (Physical): attacker gets poison, at most every 8s | Flora Vivix (unlocks at bond level 6) |
+| Thorny Tail | Anyone who hits it up close is Poisoned for 4 seconds. | When hit (Physical close-up): attacker gets poison, at most every 8s | Flora Vivix (unlocks at bond level 6) |
 | Thunder Stance | A perfect guard restores 10 Aura and makes the next hit 25% stronger. | On a perfect guard: +10 Aura, damage +25% (next hit) for 5s | Voltigra (unlocks at Lv. 12) |
 | Tidal Fury | Once per duel, when he drops below a third of his HP, his next Water attack is 80% stronger. It costs him 10% of the damage he deals, and he takes 20% more damage for 5 seconds. | When hit below 34% HP: Water attacks +80% (next hit) for 12s, 10% recoil, damage taken +20% for 5s, once per duel | Droplet (unlocks at bond level 6) |
 | Tidal Wool | Takes 20% less damage while guarding. | Always: guard chip damage −20% | Lambeau (from the start) |
+| Tight Stitches | Below 40% health it takes 20% less damage. | While below 40% HP: damage taken −20% | Ragrin (unlocks at Lv. 12) |
 | Total Reflection | Above 60% HP, Special hits do 18% less damage. | While above 60% HP: Special damage taken −18% | Prismaris (unlocks at bond level 6) |
 | Two-Faced Moon | Every Light attack that lands makes the next Dark attack 20% stronger. | On landing an attack (Light): Dark attacks +20% (next hit) for 6s | Lunepi (unlocks at Lv. 12) |
 | Unbreakable | Below half health, it takes 15% less damage. | While below 50% HP: damage taken −15% | Quartzen (unlocks at Lv. 12) |

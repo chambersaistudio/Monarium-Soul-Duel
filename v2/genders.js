@@ -5,7 +5,7 @@ import { glyph } from "./chips.js";
 const BOYS = ["flarepaw", "droplet", "sproutodon", "umbrelette", "miko", "wispiki", "duskhare", "lavyke", "voltiger", "flareodon"];
 const GIRLS = ["glacia", "solynx", "kitserah", "aquari"];
 // Living crystal, spirits and things older than the question.
-const NEITHER = ["mu", "luminox", "quartzen", "prismaris", "noctyst", "nimbli", "shadynt", "stellison", "halotus"];
+const NEITHER = ["mu", "luminox", "quartzen", "prismaris", "noctyst", "nimbli", "shadynt", "stellison", "halotus", "ragrin"];
 export const gendersOf = id => BOYS.includes(id) ? ["male"] : GIRLS.includes(id) ? ["female"] : NEITHER.includes(id) ? ["none"] : ["male", "female"];
 export const rollGender = (id, random = Math.random) => { const all = gendersOf(id); return all[Math.min(all.length - 1, Math.floor(random() * all.length))]; };
 // A partner from before there were genders always gets the same answer.

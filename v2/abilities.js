@@ -10,6 +10,7 @@
 // into words, so a description can never promise something the rules don't do.
 import { abilityWords } from './words.js';
 import { shiftSync } from "./progression.js";
+import { CURSE, fadeCurse } from "./curse.js";
 import { NEW_LINES, fromLines } from "./new-lines.js";
 
 export const SECOND_ABILITY_LEVEL = 12;
@@ -128,12 +129,12 @@ export function activeAbility(monari, id, partner, chosen) {
 // ---- in battle ----------------------------------------------------------
 export function wakeAbility(actor, ability) { actor.trait = ability; actor.ability = ability.modifiers || {}; actor.traitUsed = {}; actor.boosts = []; }
 const fits = (rule = {}, action) => (!rule.element || rule.element.toLowerCase() === action.element) && (!rule.category || rule.category === action.category) &&
-  (!rule.delivery || rule.delivery === action.delivery) && (!rule.heavy || action.heavy) && (!rule.contact || action.contact);
+  (!rule.delivery || rule.delivery === action.delivery) && (!rule.heavy || action.heavy) && (!rule.contact || action.contact) && (!rule.far || !action.contact);
 function holds(when = {}, actor, foe, weather) {
   const hp = actor.hp / actor.max;
   return (when.hpBelow === undefined || hp < when.hpBelow) && (when.hpAbove === undefined || hp > when.hpAbove) &&
     (when.auraAbove === undefined || actor.aura >= when.auraAbove) && (when.syncAbove === undefined || actor.rhythm >= when.syncAbove) &&
-    (!when.weather || weather === when.weather) && (!when.ascended || actor.stage > actor.anchor) &&
+    (!when.weather || weather === when.weather) && (!when.ascended || actor.stage > actor.anchor) && (!when.doll || actor.stage === 1) &&
     (when.foeHpBelow === undefined || (foe && foe.hp / foe.max < when.foeHpBelow)) && (!when.foeCondition || foe?.conditions?.[when.foeCondition]?.left > 0);
 }
 const boostFits = (boost, action) => !boost.element || boost.element.toLowerCase() === action?.element;
@@ -172,7 +173,7 @@ export function spendBoosts(actor, action) {
   return recoil;
 }
 export function tickBoosts(actor, dt) {
-  if (actor.boosts?.length) { for (const boost of actor.boosts) boost.left -= dt; actor.boosts = actor.boosts.filter(boost => boost.left > 0); }
+  if (actor.boosts?.length) { for (const boost of actor.boosts) boost.left -= dt; actor.boosts = actor.boosts.map(fadeCurse).filter(boost => boost.left > 0); }
   for (const key of Object.keys(actor.traitUsed || {})) if (Number.isFinite(actor.traitUsed[key])) actor.traitUsed[key] = Math.max(0, actor.traitUsed[key] - dt);
 }
 // Something happened to `actor`. Returns the words to show, and whether it
@@ -202,9 +203,9 @@ export function trigger(actor, event, { foe = null, action = {}, weather = "", i
 // ---- in words -----------------------------------------------------------
 const percent = n => Math.round(Math.abs(n) * 100) + "%";
 const WHEN = { hpBelow: n => "below " + percent(n) + " HP", hpAbove: n => "above " + percent(n) + " HP", auraAbove: n => "at " + n + "+ Aura", syncAbove: n => "at " + n + "+ Sync",
-  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeCondition: c => "the target has " + c };
+  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", doll: () => "it is still a doll", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeCondition: c => "the target has " + c };
 const EVENT = { start: "At the start of a duel", hit: "On landing an attack", critical: "On a critical hit", hurt: "When hit", dodge: "On slipping past an attack", guard: "On guarding a hit", perfectGuard: "On a perfect guard", counter: "On a counter", ascend: "On ascending", faint: "On a knockout blow" };
-const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
+const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.contact ? "close-up" : "", f.far ? "ranged and ground" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
 const whenText = (when = {}) => Object.entries(when).map(([k, v]) => WHEN[k](v)).join(" and ");
 function bonusText(b, scope) {
   const out = [];
@@ -222,6 +223,7 @@ const MODIFIER = { cooldown: v => "technique cooldowns −" + percent(1 - v), au
 export function effectLines(ability) {
   const lines = Object.entries(ability.modifiers || {}).map(([k, v]) => "Always: " + (MODIFIER[k] ? MODIFIER[k](v) : k + " " + v));
   for (const rule of ability.while || []) lines.push((rule.when ? "While " + whenText(rule.when) : "Always") + ": " + bonusText(rule, which(rule.for || rule.against)));
+  if (ability.curse) lines.push("When touched as a doll: the attacker is " + CURSE.name.toLowerCase() + ", damage −" + percent(CURSE.weaken) + " for each, up to " + CURSE.max + ". At " + CURSE.max + " it transforms");
   for (const rule of ability.on || []) {
     const give = rule.do, out = [];
     if (give.survive) out.push("stays up with 1 HP"); if (give.heal) out.push("heals " + percent(give.heal) + " HP"); if (give.aura) out.push("+" + give.aura + " Aura"); if (give.sync) out.push("+" + give.sync + " Sync"); if (give.burst) out.push("+" + give.burst + " Soul");
