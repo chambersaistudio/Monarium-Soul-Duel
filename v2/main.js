@@ -5,6 +5,7 @@ import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTe
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {glare} from './blind.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
+import {account,accountsOn,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
@@ -175,7 +176,7 @@ const hint = (msg) => {
 };
 function persist() {
   if(!save||!commitSave)return;
-  try{if(commitSave(save)||playedSince>30){touchSlot(disk,slot,playedSince);playedSince=0;}rememberSlot(disk,slot);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
+  try{const moved=commitSave(save);if(moved)savedHere(slot);if(moved||playedSince>30){touchSlot(disk,slot,playedSince);playedSince=0;}rememberSlot(disk,slot);}catch{hint("Saving is unavailable. Export your save from the field journal before leaving.");}
 }
 function paintStick() {
   const el = screen.querySelector("[data-joystick]");
@@ -275,6 +276,8 @@ function modal(name, html, callback, nav = null) {
       moves: "Monari techniques",
       bag: "Bag",
       slots: "Save slots",
+      account: "Your account",
+      keep: "Choose a game",
       erase: "Are you sure?",
       menu: "Menu",
       avatar: "Choose your Bonder",
@@ -315,7 +318,7 @@ function title() {
     '<header class="cover-head"><div class="studio">' +
     icon("crest") +
     "<span>CHAMBERS<br><b>AI STUDIO</b></span></div>" +
-    soundButton() +
+    '<div class="head-tools" id="account-chip">' + accountChip(account) + soundButton() + '</div>' +
     "</header>" +
     '<main class="cover-menu"><div class="chapter"><i></i> FIELD BETA <i></i></div><h1>Monarium</h1><div class="subtitle"><i></i> SOUL DUEL <i></i></div>' +
     '<h2>The First Rift</h2><div class="cover-actions">' +
@@ -330,6 +333,35 @@ function title() {
     "</div></div></main>" +
     '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>' + BUILD + '</span></footer>';
 }
+// The account: sign in, choose a name, and decide between two versions of a game.
+function accountPanel(more = {}) {
+  const close = () => { closePanel(); title(); };
+  modal("account", accountSheet(account, more), async act => {
+    if (act === "close" || act === "guest") close();
+    else if (act === "sign-in") { closePanel(); signIn(); }
+    else if (act === "retry") { startAccount(accountHooks); close(); }
+    else if (act === "refresh") { await refreshAccount(); if (panel === "account") accountPanel(); }
+    else if (act === "manage") manageAccount();
+    else if (act === "choose") keepPanel();
+    else if (act === "leave") { persist(); accountPanel({ leaving: true, safe: account.sync?.safe() }); }
+    else if (act === "account-back") accountPanel();
+    else if (act === "leave-yes") { const clear = Boolean(account.sync?.safe()); await signOut(clear); if (clear) reloadSlot(); close(); }
+  }, { closeLabel: "Back to the title screen", close });
+  overlay.querySelector(".account-name")?.addEventListener("submit", async event => { event.preventDefault(); const field = overlay.querySelector("#player-name"), error = field.value.trim().length < 2 ? "Use at least 2 letters." : await rename(field.value.trim()); if (panel === "account") accountPanel({ error }); if (!error) hint("Name saved"); });
+}
+function keepPanel(error = "") {
+  const q = account.questions[0]; if (!q) { closePanel(); title(); return; }
+  const free = listSlots(disk).find(s => !s.save && !account.questions.some(other => other.slot === s.slot))?.slot;
+  modal("keep", chooseSheet(q, { room: Boolean(free), error }), async act => {
+    if (act === "close" || act === "later") { closePanel(); title(); return; }
+    if (!["keep-here", "keep-cloud", "keep-both"].includes(act)) return;
+    try { if (act === "keep-both") copySlot(disk, q.slot, free, q.here); await account.sync.choose(q, act === "keep-here"); reloadSlot(); await refreshAccount(); keepPanel(); } catch (problem) { keepPanel(problem.message); }
+  }, { closeLabel: "Decide later", close: () => { closePanel(); title(); } });
+}
+// The slot on the title screen changed underneath: show what is there now.
+function reloadSlot() { slot = lastSlot(disk); save = load(); commitSave = writerFor(slot, save); playedSince = 0; }
+const accountHooks = { disk, playing: n => n === slot && mode !== "title", onPlaced: n => { if (mode === "title") { if (n === slot || !save) reloadSlot(); if (!panel) title(); } },
+  onChange: now => { if (mode === "title") { const box = document.getElementById("account-chip"); if (box) box.innerHTML = accountChip(now) + soundButton(); if (panel === "account" && !overlay.querySelector("#player-name:focus")) accountPanel(); if (now.questions.length && !panel) keepPanel(); } else if (now.cloud === "ask" && !accountHooks.told) { accountHooks.told = true; hint("This game was also played on another device. The title screen lets you choose."); } } };
 // Load, start and delete games. `fresh` lists the same slots with starting over in mind.
 function slotScreen(starting = false) {
   const slots = listSlots(disk), full = slots.every(s => s.save);
@@ -346,7 +378,7 @@ function confirmErase(n, back, then) {
   modal("erase", '<div class="sheet-head"><h2>' + (then ? "Start over in slot " : "Delete slot ") + n + '?</h2></div><p>' + escapeHTML(chapterLine(s.save)) + ', ' + s.save.collection.length + ' partner' + (s.save.collection.length === 1 ? "" : "s") + '. This game will be gone for good.</p><div class="menu-stack">' + button("no", "Keep it", "gold") + button("yes", then ? "Erase it and start over" : "Delete it", "secondary danger") + '</div>', act => {
     if (act !== "yes") { back(); return; }
     if (n === slot) { save = null; commitSave = null; }
-    eraseSlot(disk, n);
+    eraseSlot(disk, n); erasedHere(n);
     if (then) { commitSave = writerFor(n, null); then(); return; }
     if (n === slot) { slot = lastSlot(disk); save = load(); commitSave = writerFor(slot, save); }
     back();
@@ -1163,6 +1195,7 @@ function doAction(act) {
     else if (mode === "title") title();
     return;
   }
+  if (act === "account") { accountPanel(); return; }
   if (act === "load-game" || act === "new-game") { slotScreen(act === "new-game"); return; }
   if (act === "start") {
     if (save) beginField();
@@ -1442,4 +1475,5 @@ function tick(t) {
 }
 resize();
 title();
+if (accountsOn) startAccount(accountHooks);
 requestAnimationFrame(tick);
