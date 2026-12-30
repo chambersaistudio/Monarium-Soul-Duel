@@ -28,7 +28,7 @@ LINES = {
     "shadynt": ("b6", "a2"), "voltigra": ("a6", "b5"), "vivix-dark": ("b6", "b3"), "vivix-light": ("b6", "a4"), "glacia": ("b6", "b3"),
 }
 STAGES = {"miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "shadynt": ["shadrift", "shadereave"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
-          "chipcub": ["riftsnout", "riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
+          "chipcub": ["riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
           "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"]}
 SKINS = {skin: line for line in LINES for skin in ([] if line == "miko" else [line]) + STAGES.get(line, [])}
 # Head box on the ready stance: left, top, side, as shares of the figure's longer edge.
@@ -41,7 +41,7 @@ HEAD = {"voltkit": (180, 10, 160), "pangnor": (195, 30, 145), "pufflet": (135, 0
 PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212),
             "aegarthund": (270, 175, 195), "aqualume": (225, 30, 150), "bloomhart": (125, 25, 300), "crestwave": (200, 120, 185), "fernix": (205, 25, 205),
             "foamlet": (165, 40, 235), "gemora": (160, 30, 230), "gleamfang": (250, 112, 170), "prismaris": (133, 50, 235), "prismaris-prime": (165, 25, 190),
-            "railshrike": (255, 145, 175), "rambuoy": (145, 38, 230), "reefflash": (290, 58, 180), "riftsnout": (255, 150, 225), "riftusk": (255, 130, 225),
+            "railshrike": (255, 145, 175), "rambuoy": (145, 38, 230), "reefflash": (290, 58, 180), "riftusk": (255, 130, 225),
             "stormpetal": (245, 88, 185), "tidaltor": (180, 50, 215), "veilumi": (155, 25, 200), "voltrike": (235, 85, 185)}
 
 

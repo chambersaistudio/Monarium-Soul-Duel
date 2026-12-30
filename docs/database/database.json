@@ -2833,17 +2833,10 @@
    ],
    "stages": [
     {
-     "id": "riftsnout",
-     "name": "Riftsnout",
-     "stage": 2,
-     "level": 20,
-     "playable": true
-    },
-    {
      "id": "riftusk",
      "name": "Riftusk",
-     "stage": 3,
-     "level": 40,
+     "stage": 2,
+     "level": 20,
      "playable": true
     }
    ],

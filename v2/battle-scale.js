@@ -47,7 +47,6 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'railshrike':{feet:3.9,sourceHeight:334,basis:'Bladed steel raptor'},
  'rambuoy':{feet:3.9,sourceHeight:412,basis:'Upright ram brawler'},
  'reefflash':{feet:3.6,sourceHeight:389,basis:'Legless sea dragon'},
- 'riftsnout':{feet:3,sourceHeight:315,basis:'Tunneling boar'},
  'riftusk':{feet:3.9,sourceHeight:333,basis:'Giant rock boar'},
  'stormpetal':{feet:3.2,sourceHeight:373,basis:'Long-legged storm fox'},
  'tidaltor':{feet:4.7,sourceHeight:398,basis:'Massive tidal bull'},

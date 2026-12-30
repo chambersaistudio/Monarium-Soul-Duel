@@ -542,7 +542,7 @@
 
 **Abilities:** Rift Runner (from the start), Thick Hide (unlocks at Lv. 12), Stubborn (unlocks at bond level 6)
 
-**Stages:** Chipcub → Riftsnout (Lv. 20) → Riftusk (Lv. 40)
+**Stages:** Chipcub → Riftusk (Lv. 20)
 
 **Always has:** Basic: Tusk Bump (Run-up) · Charged: Shoulder Quake (Run-up) · Soul Burst: Rift Upheaval (Run-up)
 

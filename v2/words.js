@@ -44,7 +44,6 @@ export const STAGE_WORDS = {
   Stormpetal: 'The bud on its tail has finally opened. The flower blooms when a storm is coming.',
   Bloomhart: 'A tall deer with flowering antlers. Plants start to grow wherever it walks.',
   Noxvane: 'Duskhare doesn’t hide in the shadows anymore. He wears them like a cloak.',
-  Riftsnout: 'It can dig faster than most Monari can run.',
   Riftusk: 'A giant boar that can split the ground with one stomp.',
   Gleamfang: 'A sleek cat that moves in a flash of light. Most opponents only see the flash.',
   Volkrax: 'A growing dragon covered in cooling rock. He gets hot when he gets angry.',

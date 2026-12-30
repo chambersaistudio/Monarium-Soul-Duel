@@ -13,7 +13,7 @@
 | Budzap | Stormpetal · Lv. 20 | — |
 | Bloomfawn | Bloomhart · Lv. 20 | — |
 | Duskhare | Noxvane · Lv. 20 | — |
-| Chipcub | Riftsnout · Lv. 20 | Riftusk · Lv. 40 |
+| Chipcub | Riftusk · Lv. 20 | — |
 | Glintcub | Gleamfang · Lv. 20 | — |
 | Lavyke | Volkrax · Lv. 20 | Volkarax · Lv. 40 |
 | Nimbli | Veilumi · Lv. 20 | — |
