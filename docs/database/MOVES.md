@@ -2,7 +2,7 @@
 
 > Written by `npm run codex:database` from the live game data. Do not edit by hand.
 
-779 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
+793 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
 
 ## Cosmic
 
@@ -11,12 +11,12 @@
 | Aether Claw | Special | Run-up | 19 | 18 | 3.5s | Damage only. | Dashes in, swipes across and claws upward. | Gemora 1 |
 | Aether Whisper | Special | Support | — | 26 | 10s | Restores 15% HP | Whispers to the stars and heals itself. | Nimbli 1 |
 | Astral Bloom | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Uvee |
-| Astral Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of starlight at the target. | Celphin 65, Gemora 20, Glacia 20, Kitserah 45, Monarum 20, Mu 20, Nimbli 20, Noctyst 20, Prismaris 20, Pyrumew 20, Ragrin 35, Solynx 65, Stellison 20, Uvee 20 |
+| Astral Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of starlight at the target. | Celphin 65, Gemora 20, Glacia 20, Kitserah 45, Monarum 20, Mu 20, Nimbli 20, Noctyst 20, Prismaris 20, Pyrumew 20, Ragrin 35, Solynx 65, Stellison 20, Uvee 999 |
 | Astral Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by starlight. | — |
 | Astral Waltz | Special | Counter | 24 | 23 | 6s | Slow · 3s | Turns once while small stars spin around her. Slows anyone close. | Glacia 7 |
 | Aurora Verse | Special | Long range | 32 | 25 | 7s | Damage only. | Fires three crystals, one after another. | Glacia 50 |
 | Binary Pulse | Special | Long range | 11 | — | — | Damage only. | Fires two small blasts of starlight. | Uvee |
-| Binary Stars | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of starlight. Each one does half the damage. | Aurelle 35, Dark Vivix 45, Gemora 30, Glacia 30, Light Vivix 65, Luminox 25, Lunepi 45, Monarum 30, Mu 30, Nimbli 30, Noctyst 30, Prismaris 30, Pyrumew 30, Stellison 30, Uvee 30, Wispiki 35 |
+| Binary Stars | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of starlight. Each one does half the damage. | Aurelle 35, Dark Vivix 45, Gemora 30, Glacia 30, Light Vivix 65, Luminox 25, Lunepi 45, Monarum 30, Mu 30, Nimbli 30, Noctyst 30, Prismaris 30, Pyrumew 30, Stellison 30, Uvee 999, Wispiki 35 |
 | Calm Tide | Status | Support | — | 16 | 13s | Clears conditions · Damage taken −20% for 8s | Washes off bad effects and takes 20% less damage for 8 seconds. | Stellison 15 |
 | Cavern of Stars | Special | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Noctyst |
 | Clear Mind | Status | Support | — | 10 | 13s | +22 Aura · Damage +12% for 8s | Closes its eyes. Recovers 22 Aura and hits 12% harder for 8 seconds. | Pyrumew 15 |
@@ -26,10 +26,11 @@
 | Crown Strike | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Prismaris |
 | Crystal Rush | Special | Run-up | 18 | 17 | 3.5s | Damage only. | Flies in behind its crystals and cuts through the target. | Prismaris 1 |
 | Dream Dust | Special | Ground strike | 23 | 17 | 6.5s | Slow · 3s | Sprinkles sleepy dust under the target. Slows. | Nimbli 15 |
-| Event Horizon | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura | Opens a tiny black hole under the target. The target loses 12 Aura. | Uvee 60 |
+| Event Horizon | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura | Opens a tiny black hole under the target. The target loses 12 Aura. | Uvee 40 |
 | Falling Constellation | Special | Long range | 41 | 30 | 9.5s | Damage only. | Four stars fall from the sky, one after another. | Nimbli 70 |
 | Glacier Step | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Glacia |
-| Gravity Field | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura | A blast of starlight comes up from the ground under the target. | Gemora 65, Glacia 65, Monarum 65, Mu 60, Nimbli 999, Noctyst 65, Prismaris 65, Pyrumew 65, Stellison 999, Uvee 65 |
+| Gravity Field | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura | A blast of starlight comes up from the ground under the target. | Gemora 65, Glacia 65, Monarum 65, Mu 60, Nimbli 999, Noctyst 65, Prismaris 65, Pyrumew 65, Stellison 999, Uvee 999 |
+| Gravity Snap | Special | Counter | 40 | 24 | 8s | Pushes back on a clean hit | Waits with open hands. Whoever runs in gets everything back at once, and flies. Timing is the whole trick. | Uvee 30 |
 | Gravity Well | Special | Ground strike | 24 | 25 | 6s | Pushes back on a clean hit · Slow · 3s | Opens a small black hole under the target. It pulls them closer and Slows them. | Mu 3 |
 | Halo Glide | Special | Run-up | 22 | 24 | 5.5s | Damage only. | Spins inside a ring of ribbons and glides through the target. | Uvee 10 |
 | Healing Pulse | Status | Support | — | 24 | 11s | Restores 16% HP | Glows softly and heals 16% of its health. | Stellison 3 |
@@ -46,11 +47,11 @@
 | Nebula Cascade | Special | Long range | 26 | 28 | 6s | Damage only. | Sweeps its ears down and sends out a tall wave of starlight. | Nimbli 7 |
 | Nebula Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of starlight. | — |
 | Orbit Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of starlight. | Gemora 999, Glacia 999, Monarum 999, Mu 999, Nimbli 999, Noctyst 999, Prismaris 999, Pyrumew 999, Stellison 999, Uvee 999 |
-| Orbital Push | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit | Sends out a wide wave of starlight that knocks the target back. | Gemora 40, Glacia 40, Monarum 40, Mu 40, Nimbli 40, Noctyst 40, Prismaris 40, Pyrumew 40, Shadynt 45, Stellison 40, Umbrelet 45, Uvee 40 |
+| Orbital Push | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit | Sends out a wide wave of starlight that knocks the target back. | Gemora 40, Glacia 40, Monarum 40, Mu 40, Nimbli 40, Noctyst 40, Prismaris 40, Pyrumew 40, Shadynt 45, Stellison 40, Umbrelet 45, Uvee 999 |
 | Orbital Wave | Special | Long range | 26 | 26 | 4.5s | Pushes back on a clean hit | Sweeps an arm and sends out a tall wave of starlight. Knocks the target back. | Uvee 3 |
 | Phantom Kick | Special | Run-up | 22 | 20 | 5s | Damage only. | Disappears for a moment and comes back foot first. | Pyrumew 3 |
 | Planet Swing | Special | Counter | 24 | 23 | 6s | Slow · 3s | Swings the little planet on its tail. Slows anyone close. | Monarum 7 |
-| Prism Bolt | Special | Long range | 28 | 28 | 5s | Damage only. | Fires a bright beam of light. | Gemora 60, Glacia 60, Monarum 50, Mu 50, Nimbli 50, Noctyst 60, Prismaris 50, Pyrumew 60, Stellison 50, Uvee 50 |
+| Prism Bolt | Special | Long range | 28 | 28 | 5s | Damage only. | Fires a bright beam of light. | Gemora 60, Glacia 60, Monarum 50, Mu 50, Nimbli 50, Noctyst 60, Prismaris 50, Pyrumew 60, Stellison 50, Uvee 999 |
 | Prism Field | Status | Support | — | 14 | 12s | Damage taken −22% for 8s | Surrounds itself with mirrors. It takes 22% less damage for 8 seconds. | Prismaris 15 |
 | Prism Skin | Status | Support | — | 15 | 12s | Damage taken −20% for 8s | Covers its scales in crystal. It takes 20% less damage for 8 seconds. | Gemora 15 |
 | Refraction Ray | Special | Long range | 23 | 23 | 4.5s | Damage only. | Fires one long beam of light from the gem on its forehead. | Prismaris 3 |
@@ -100,7 +101,7 @@
 | Falling Talons | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Duskhare |
 | Fang Snap | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync | Rushes in and clamps down with its jaws. | Lavyke 45, Serpentide 45 |
 | Feed the Dark | Status | Support | — | 15 | 13s | Damage +20% for 7s | Roars and pulls in the shadows. It hits 20% harder for 7 seconds. | Dark Vivix 15 |
-| Gloom Dart | Special | Long range | 18 | 15 | 3.2s | Damage only. | Fires one shot of shadow at the target. | Dark Vivix 30, Duskhare 30, InferX 35, Luminox 35, Lunepi 30, Mu 25, Nimbli 55, Noctyst 35, Pyrumew 25, Ragrin 30, Shadynt 30, Umbrelet 55, Uvee 35, Voltrix 40, Wispiki 30 |
+| Gloom Dart | Special | Long range | 18 | 15 | 3.2s | Damage only. | Fires one shot of shadow at the target. | Dark Vivix 30, Duskhare 30, InferX 35, Luminox 35, Lunepi 30, Mu 25, Nimbli 55, Noctyst 35, Pyrumew 25, Ragrin 30, Shadynt 30, Umbrelet 55, Voltrix 40, Wispiki 30 |
 | Gloom Pulse | Special | Long range | 22 | 22 | 4s | Damage only. | Pushes a ball of shadow out from his chest. | Dark Vivix 20, Duskhare 20, InferX 20, Lunepi 20, Ragrin 20, Shadynt 20, Voltrix 30, Wispiki 20 |
 | Gloom Pulse | Special | Long range | 22 | 21 | 4s | Damage only. | Pushes a ball of shadow out from his chest. | Umbrelet 3 |
 | Hell Sovereign’s Verdict | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | InferX |
@@ -115,6 +116,7 @@
 | Midnight Pounce | Physical | Run-up | 26 | 26 | 5s | Damage only. | Leaps through the air and lands on the target with both claws. | Umbrelet 40 |
 | Midnight Pulse | Special | Long range | 30 | 30 | 6s | Damage only. | Charges up a ball of darkness and fires it. | Umbrelet 50 |
 | Moonlit Reaper | Physical | Run-up | 29 | 23 | 7s | Heals for 35% of the damage | Two wide cuts. Heals for 35% of the damage. | Duskhare 50 |
+| New Moon | Special | Long range | 31 | 25 | 6.5s | Drains 8 Aura | A beam from the side of the moon nobody sees. Pulls 8 Aura out of the target. | Uvee 35 |
 | Night Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of shadow. | Lunepi 999 |
 | Night of Misfortune | Special | Ground strike | 43 | 34 | 10s | Target takes 15% more damage for 6s | The ground turns black. Lowers the target’s defense. | Lunepi 70 |
 | Night Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its body and charges, covered in shadow. Light hits can’t stop it. | InferX 40, Lunepi 40 |
@@ -174,7 +176,7 @@
 | Cinder Arc (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | Throws a ball of fire that curves through the air. | Flareodon 999, Flarepaw 999, InferX 999, Kitserah 999, Lavyke 999, Pyrumew 999, Spinlet 999, Voltrix 999, Wispiki 999 |
 | Cinder Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of fire at the target. | Flareodon 40, Flarepaw 20, InferX 30, Kitserah 20, Lavyke 20, Pyrumew 999, Shadynt 25, Spinlet 20, Voltrix 50, Wispiki 999 |
 | Cinder Dive | Physical | Run-up | 33 | 26 | 7s | Burn · 4s | Flies up, folds its wings and crashes down like a meteor. Burns. | Lavyke 60 |
-| Cinder Twins | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of fire. Each one does half the damage. | Flarepaw 30, Kitserah 30, Lavyke 50, Pyrumew 999, Spinlet 50, Wispiki 999 |
+| Cinder Twins | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of fire. Each one does half the damage. | Flarepaw 30, Kitserah 30, Lavyke 50, Pyrumew 999, Spinlet 999, Wispiki 999 |
 | Cleansing Fire | Status | Support | — | 22 | 14s | Restores 12% HP · Clears conditions | Burns away every bad effect and heals 12%. | Kitserah 50 |
 | Comet Heel | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Voltrix |
 | Dawn Pounce | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Kitserah |
@@ -184,7 +186,7 @@
 | Ember Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Throws one small ball of fire. | Flareodon 999, Flarepaw 3, InferX 999, Kitserah 999, Lavyke 999, Pyrumew 999, Spinlet 999, Voltrix 999, Wispiki 999 |
 | Ember Tail | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lavyke |
 | Ember Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of fire. | Flarepaw 999, InferX 999, Kitserah 999, Lavyke 999, Pyrumew 999, Spinlet 999, Wispiki 999 |
-| Fire Breath | Special | Long range | 28 | 28 | 6s | Burn · 4s | Takes a deep breath and blows out a stream of fire. | Flarepaw 60, Gravarok 35, Kitserah 60, Lavyke 999, Solynx 45, Spinlet 65 |
+| Fire Breath | Special | Long range | 28 | 28 | 6s | Burn · 4s | Takes a deep breath and blows out a stream of fire. | Flarepaw 60, Gravarok 35, Kitserah 60, Lavyke 999, Solynx 45, Spinlet 999 |
 | Fire Steps | Physical | Run-up | 21 | 18 | 3.4s | Damage only. | Its feet light up. By the time you see the trail, it has already kicked you. | Voltrix 1 |
 | Fire Web | Special | Long range | 21 | 22 | 5s | Slow · 3s | Spits three little webs of hot lava, one after another. They stick, and slow the target. | Spinlet 3 |
 | Flame Fang | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A claw and a bite, both on fire. | Flareodon 1 |
@@ -195,7 +197,7 @@
 | Foxfire Bolt | Special | Long range | 20 | 19 | 3.6s | Damage only. | A small golden flame that always knows where to go. | Kitserah 1 |
 | Furnace Palm | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Flarepaw |
 | Ghost Flame | Special | Long range | 22 | 22 | 4.5s | Damage only. | Tosses a ball of pink fire. The fire laughs on its way over. | Wispiki 3 |
-| Heat Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of fire that knocks the target back. | Flarepaw 50, Kitserah 40, Lavyke 999, Pyrumew 999, Spinlet 60, Wispiki 45 |
+| Heat Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of fire that knocks the target back. | Flarepaw 50, Kitserah 40, Lavyke 999, Pyrumew 999, Spinlet 999, Wispiki 45 |
 | Heel Rocket | Physical | Run-up | 24 | 22 | 5.5s | Damage only. | Jumps on a burst of fire and lands heel first. | Voltrix 3 |
 | Hot Pounce | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Flareodon |
 | Ignition Kata | Status | Support | — | 16 | 12s | Damage +20% for 8s | Takes a breath and lights up both palms. His attacks hit 20% harder for 8 seconds. | Flarepaw 15 |
@@ -214,20 +216,21 @@
 | Molten Shard | Special | Long range | 30 | 34 | 8s | Damage only. | Spits out two chunks of burning rock. | Lavyke 10 |
 | Overdrive | Status | Support | — | 15 | 12s | Damage +10%, Speed +35% for 8s | Stamps until its feet turn white-hot. It moves 35% faster and hits 10% harder for 8 seconds. | Voltrix 15 |
 | Phoenix Upper | Physical | Counter | 34 | 27 | 7s | Burn · 4s | Waits for the target to come close, then strikes upward with a burning palm. Burns. | Flarepaw 65 |
-| Scorch Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by fire. | Flareodon 65, Glintcub 25, InferX 45, Lavyke 40, Spinlet 40, Voltrix 65, Wispiki 25 |
+| Scorch Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by fire. | Flareodon 65, Glintcub 25, InferX 45, Lavyke 40, Spinlet 999, Voltrix 65, Wispiki 25 |
 | Scorched Ground | Special | Ground strike | 26 | 30 | 7s | Burn · 4s | A blast of fire comes up from the ground under the target. | Flarepaw 999, Kitserah 65, Lavyke 999, Pyrumew 999, Wispiki 999 |
 | Seraph Flare | Special | Ground strike | 43 | 34 | 10s | Burn · 4s | A pillar of golden fire rises under the target. | Kitserah 70 |
 | Shell Spin | Physical | Counter | 23 | 22 | 6s | Damage only. | Tucks in and spins. Anyone who runs in bumps into its burning shell. | Spinlet 7 |
 | Silent Inferno | Special | Run-up | 42 | 34 | 10s | Damage only. | Four hits from three shadows, followed by a burst of fire. For once, he isn’t laughing. | Wispiki 70 |
 | Silk Armor | Status | Support | — | 15 | 12s | Damage taken −22% for 8s | Wraps itself in warm silk. It takes 22% less damage for 8 seconds. | Spinlet 15 |
+| Solar Flare | Special | Ground strike | 36 | 29 | 8s | Burn · 4s | Opens a window to the sun, right under the target. Burns. | Uvee 50 |
 | Solar Furnace | Special | Long range | 42 | 33 | 10s | Burn · 4s | Builds up a huge ball of fire between his palms and lets it go. It’s slow, but hard to stop. | Flarepaw 70 |
 | Tail Flicker | Physical | Counter | 23 | 23 | 5.5s | Damage only. | Swings the burning end of its tail at anyone close. | Shadynt 7 |
 | Tail Lantern | Special | Counter | 23 | 22 | 6s | Burn · 3s | Sweeps her big burning tail around. Burns anyone close. | Kitserah 7 |
 | Thought Flame | Special | Long range | 20 | 19 | 3.6s | Burn · 3s | Thinks about fire, and there it is. Burns the target. | Pyrumew 1 |
 | Torch Tail | Physical | Counter | 23 | 21 | 6s | Burn · 3s | Swings his burning tail at anyone who gets close. Burns them. | Flareodon 7 |
 | Unstoppable Blaze | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Flareodon |
-| Volcano Nest | Special | Ground strike | 43 | 34 | 10s | Burn · 5s | Turns the ground into a burning web. Burns the target. | Spinlet 70 |
-| Weaver’s Pounce | Physical | Run-up | 32 | 26 | 7s | Damage only. | Jumps over the target on a thread and lands on them. | Spinlet 55 |
+| Volcano Nest | Special | Ground strike | 43 | 34 | 10s | Burn · 5s | Turns the ground into a burning web. Burns the target. | Spinlet 65 |
+| Weaver’s Pounce | Physical | Run-up | 32 | 26 | 7s | Damage only. | Jumps over the target on a thread and lands on them. | Spinlet 25 |
 | Web of Embers | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Spinlet |
 | Wheel of Fire | Physical | Run-up | 33 | 26 | 7s | Damage only. | Scratch, kick, and a kick on the way out. | Voltrix 55 |
 | Will Breaker | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Pyrumew |
@@ -267,6 +270,7 @@
 | Petal Gale | Special | Long range | 27 | 24 | 5.5s | Pushes back on a clean hit | Blasts a whirlwind of blossoms straight across the arena. Pushes back. | Budzap 35 |
 | Petal Gust | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of leaves that knocks the target back. | Bloomfawn 40, Budzap 50, Flora Vivix 60, Halotus 55, Monarum 25, Pufflet 25, Sylphox 45 |
 | Petal Jabs | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A quick punch and a swing of the tail, wrapped in petals. | Flora Vivix 1 |
+| Petal Nebula | Special | Ground strike | 36 | 29 | 8s | Slow · 2s | Somewhere out there is a cloud made of flowers. For a moment it is here. Slows. | Uvee 55 |
 | Petal Spiral | Special | Long range | 30 | 34 | 8s | Damage only. | Twirls and blows two spirals of petals. | Bloomfawn 10 |
 | Photosynthesis | Status | Support | — | 20 | 14s | Restores 14% HP (24% in sunlight) | Turns light into energy. Heals 14% HP, or 24% in sunlight. | Sproutodon 15 |
 | Pollen Bomb | Special | Ground strike | 32 | 26 | 7s | Slow · 3s | A flower pops open under the target. Slows them. | Flora Vivix 50 |
@@ -301,6 +305,7 @@
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
 | Absolute Zero | Special | Ground strike | 35 | — | — | Brings a snowstorm for 8s | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Glacia |
+| Comet’s Tail | Special | Long range | 33 | 26 | 7s | Slow · 3s | Three pieces of a comet, straight from its tail. So cold that they slow. | Uvee 45 |
 | Cryo Prison | Special | Ground strike | 26 | 31 | 9s | Freezes · 0.9s | Ice grows out of the ground and freezes the target in place until it breaks. | Glacia 10 |
 | Crystal Wall | Status | Support | — | 16 | 13s | Damage taken −28% for 7s | Grows a wall of crystal. It takes 28% less damage for 7 seconds. | Quartzen 15 |
 | Frost Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of frost at the target. | Aquari 45, Droplet 30, Glacia 999, Quartzen 65, Zapolotl 25 |
@@ -327,25 +332,25 @@
 |---|---|---|---|---|---|---|---|---|
 | Brightline Slash (not playable yet) | Physical | Run-up | 34 | 36 | — | Damage only. | One wide slash with a sword of light. | Light Vivix 999, Miko 999, Mu 999 |
 | Butterfly Ears | Status | Support | — | 16 | 13s | Clears conditions · Damage taken −20% for 8s | Hides behind its ears. Washes off bad effects and takes 20% less damage for 8 seconds. | Monarum 15 |
-| Camera Flash | Special | Ground strike | 30 | 25 | 7s | Stun · 0.25s · Disrupts 6 Sync | One blinding flash. Stuns for a moment and Shakes Sync. | Solynx 60 |
+| Camera Flash | Special | Ground strike | 30 | 25 | 7s | Stun · 0.25s · 15% chance to dazzle · Disrupts 6 Sync | One blinding flash. Stuns for a moment and Shakes Sync. | Solynx 60 |
 | Choir of Light | Special | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Aurelle |
 | Clear Sky | Status | Support | — | 17 | 14s | Brings sunlight for 12s | Pulls the clouds away. Brings sunlight for 12 seconds. | Halotus 15 |
-| Comet Dive | Special | Run-up | 22 | 21 | 5s | Damage only. | Flies up, waves, and dives right onto the target. | Solynx 3 |
-| Comet Hug | Special | Run-up | 32 | 26 | 7s | Damage only. | Runs, jumps and hugs the target a little too hard. | Light Vivix 60 |
+| Comet Dive | Special | Run-up | 22 | 21 | 5s | 15% chance to dazzle | Flies up, waves, and dives right onto the target. | Solynx 3 |
+| Comet Hug | Special | Run-up | 32 | 26 | 7s | 15% chance to dazzle | Runs, jumps and hugs the target a little too hard. | Light Vivix 60 |
 | Comet Kick | Physical | Run-up | 30 | 32 | 6s | Damage only. | A long flying kick that crosses the whole arena. | Miko 10 |
-| Crescent Beam | Special | Long range | 32 | 33 | 8s | Damage only. | The moon on Mu’s forehead lights up and fires one big beam. | Mu 10 |
-| Dawn Breach | Special | Long range | 43 | 34 | 10s | Damage only. | Opens its mouth and sings a beam of sunrise. | Celphin 70 |
-| Dawn Breath | Special | Long range | 28 | 28 | 6s | Disrupts 7 Sync | Takes a deep breath and blows out a stream of light. | Kitserah 999, Lunepi 999, Solynx 999 |
-| Dawn Chorus | Special | Long range | 42 | 34 | 10s | Damage only. | Three bright calls, each one stronger than the last. | Light Vivix 70 |
+| Crescent Beam | Special | Long range | 32 | 33 | 8s | 15% chance to dazzle | The moon on Mu’s forehead lights up and fires one big beam. | Mu 10 |
+| Dawn Breach | Special | Long range | 43 | 34 | 10s | 15% chance to dazzle | Opens its mouth and sings a beam of sunrise. | Celphin 70 |
+| Dawn Breath | Special | Long range | 28 | 28 | 6s | 15% chance to dazzle · Disrupts 7 Sync | Takes a deep breath and blows out a stream of light. | Kitserah 999, Lunepi 999, Solynx 999 |
+| Dawn Chorus | Special | Long range | 42 | 34 | 10s | 15% chance to dazzle | Three bright calls, each one stronger than the last. | Light Vivix 70 |
 | Dawn Ground | Status | Support | — | 18 | 14s | Light attacks +25% for 15s, for everyone | Light pours out of the floor for 15 seconds, and Light attacks hit 25% harder. It stays when you switch partners. | Light Vivix 25 |
-| Daybeam | Special | Long range | 23 | 23 | 4.5s | Damage only. | Holds up both paws and fires a warm beam of light. | Light Vivix 3 |
+| Daybeam | Special | Long range | 23 | 23 | 4.5s | 15% chance to dazzle | Holds up both paws and fires a warm beam of light. | Light Vivix 3 |
 | Daybreak Pounce | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Glintcub |
-| Dazzle Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync | A blast of light comes up from the ground under the target. | Aurelle 999, Celphin 999, Glintcub 65, Halotus 999, Kitserah 55, Light Vivix 999, Lunepi 999, Monarum 999, Mu 999, Prismaris 55, Solynx 999, Spinlet 45, Uvee 55 |
+| Dazzle Field | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync | A blast of light comes up from the ground under the target. | Aurelle 999, Celphin 999, Glintcub 65, Halotus 999, Kitserah 55, Light Vivix 999, Lunepi 999, Monarum 999, Mu 999, Prismaris 55, Solynx 999, Spinlet 55 |
 | First Dawn | Physical | Ground strike | 35 | — | — | Restores 6% HP | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Light Vivix |
 | Flash Fang | Physical | Run-up | 32 | 26 | 6.5s | Disrupts 8 Sync | Two blinding bites. The target loses 8 Sync. | Glintcub 60 |
-| Gleam Bolt | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of light at the target. | Aurelle 20, Celphin 20, Corali 55, Droplet 55, Flarepaw 25, Gemora 25, Glintcub 20, Halotus 20, Kitserah 999, Light Vivix 20, Lunepi 999, Miko 40, Monarum 999, Mu 999, Pufflet 35, Serpentide 35, Solynx 20, Spinlet 35, Sproutodon 65 |
+| Gleam Bolt | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle | Fires one shot of light at the target. | Aurelle 20, Celphin 20, Corali 55, Droplet 55, Flarepaw 25, Gemora 25, Glintcub 20, Halotus 20, Kitserah 999, Light Vivix 20, Lunepi 999, Miko 40, Monarum 999, Mu 999, Pufflet 35, Serpentide 35, Solynx 20, Spinlet 45, Sproutodon 65 |
 | Gleam Dash | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Runs in, flips and swipes with a glowing paw. | Glintcub 1 |
-| Glow Feather | Special | Long range | 18 | 17 | 3.3s | Damage only. | One glowing petal flies at the target. | Aurelle 1 |
+| Glow Feather | Special | Long range | 18 | 17 | 3.3s | 15% chance to dazzle | One glowing petal flies at the target. | Aurelle 1 |
 | Glow Punch | Physical | Run-up | 19 | 18 | 3.5s | Damage only. | A bright punch and an even brighter uppercut. | Light Vivix 1 |
 | Golden Wings | Status | Support | — | 17 | 13s | Restores 8% HP · Damage taken −18% for 8s | Wraps herself in light. Heals 8% and takes 18% less damage for 8 seconds. | Solynx 15 |
 | Good Morning | Status | Support | — | 17 | 14s | Restores 7% HP · Brings sunlight for 12s | Stretches its arms up high. Heals 7% HP and makes the sky sunny for 12 seconds. | Light Vivix 15 |
@@ -353,66 +358,67 @@
 | Guardian Petals | Status | Support | — | 16 | 13s | Damage taken −25% for 8s | Closes up like a flower. It takes 25% less damage for 8 seconds. | Aurelle 15 |
 | Halo Bump | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Aurelle |
 | Halo Horn | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Solynx |
-| Halo Round | Special | Long range | 31 | 25 | 7s | Damage only. | Three rings of light, one inside the other. | Halotus 60 |
+| Halo Round | Special | Long range | 31 | 25 | 7s | 15% chance to dazzle | Three rings of light, one inside the other. | Halotus 60 |
 | Halo Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its body and charges, covered in light. Light hits can’t stop it. | Fernix 65, Lunepi 999, Solynx 30, Sparail 55, Voltrix 35 |
-| Halo Spark | Special | Long range | 17 | 16 | 3.2s | Damage only. | A small ring of light. | Halotus 1 |
-| Halo Tail | Special | Counter | 24 | 24 | 6s | Pushes back on a clean hit | Spins once and makes a ring of light. Knocks back anyone close. | Light Vivix 7 |
-| Happy Stampede | Special | Run-up | 22 | 21 | 5s | Damage only. | Runs at the target with its ears flapping. | Monarum 3 |
+| Halo Spark | Special | Long range | 17 | 16 | 3.2s | 15% chance to dazzle | A small ring of light. | Halotus 1 |
+| Halo Tail | Special | Counter | 24 | 24 | 6s | Pushes back on a clean hit · 15% chance to dazzle | Spins once and makes a ring of light. Knocks back anyone close. | Light Vivix 7 |
+| Happy Stampede | Special | Run-up | 22 | 21 | 5s | 15% chance to dazzle | Runs at the target with its ears flapping. | Monarum 3 |
 | Healing Song | Status | Support | — | 22 | 13s | Restores 16% HP | Sings softly. Heals 16% HP. | Celphin 7 |
-| Heaven’s Door | Special | Long range | 42 | 34 | 10s | Damage only. | A door of light opens, and everything behind it comes out. | Aurelle 70 |
-| High Noon | Special | Long range | 42 | 33 | 10s | Brings sunlight for 12s | Throws two pieces of sunlight. The sky stays sunny afterwards. | Glintcub 70 |
-| High Noon Lotus | Special | Ground strike | 42 | 34 | 10.5s | Damage only. | A giant lotus opens in the sky and looks down. | Halotus 70 |
+| Heaven’s Door | Special | Long range | 42 | 34 | 10s | 15% chance to dazzle | A door of light opens, and everything behind it comes out. | Aurelle 70 |
+| High Noon | Special | Long range | 42 | 33 | 10s | Brings sunlight for 12s · 15% chance to dazzle | Throws two pieces of sunlight. The sky stays sunny afterwards. | Glintcub 70 |
+| High Noon Lotus | Special | Ground strike | 42 | 34 | 10.5s | 15% chance to dazzle | A giant lotus opens in the sky and looks down. | Halotus 70 |
 | Hundred Fists | Physical | Run-up | 42 | 33 | 9.5s | Damage only. | Six glowing punches, so fast that you can barely see them. | Miko 70 |
-| Kindle | Special | Ground strike | 26 | 30 | 8s | Heals for 40% of the damage | Light bursts up under the target. Heals for 40% of the damage. | Light Vivix 10 |
+| Kindle | Special | Ground strike | 26 | 30 | 8s | Heals for 40% of the damage · 15% chance to dazzle | Light bursts up under the target. Heals for 40% of the damage. | Light Vivix 10 |
 | Light Sword | Physical | Run-up | 32 | 32 | 6.5s | Damage only. | Runs in with the Light Sword. He makes one flat cut, then jumps and slashes down. The damage is split between both. | Miko 20, Mu 999 |
 | Light Sword Barrage | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Miko |
 | Lotus Rest | Status | Support | — | 22 | 13s | Restores 17% HP | Opens its petals. Heals 17% HP. | Halotus 3 |
 | Lumen Fist | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising fist powered by light. | Flora Vivix 65, Light Vivix 40, Miko 55, Quartzen 45, Vivix 55, Voltigra 25 |
 | Lumen Slash | Physical | Long range | 26 | 28 | 5.5s | Damage only. | Swings a sword of light and sends a glowing crescent flying at the target. | Miko 30 |
-| Lunar Needle | Special | Long range | 17 | 16 | 3s | Damage only. | A thin beam of moonlight from one fingertip. It’s very hard to dodge. | Mu 1 |
+| Lunar Needle | Special | Long range | 17 | 16 | 3s | 15% chance to dazzle | A thin beam of moonlight from one fingertip. It’s very hard to dodge. | Mu 1 |
 | Mending Flame | Status | Support | — | 25 | 11s | Restores 17% HP | Warm light closes her wounds. Heals 17% of her health. | Kitserah 3 |
 | Mirror Halo | Status | Support | — | 16 | 12s | Damage taken −25% for 8s | Rings of moonlight circle Mu. It takes 25% less damage for 8 seconds. | Mu 15 |
 | Moon Bonk | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lunepi |
-| Moon Spit | Special | Long range | 21 | 20 | 4.5s | Damage only. | Spits a glowing ball of moonlight. | Lunepi 3 |
+| Moon Spit | Special | Long range | 21 | 20 | 4.5s | 15% chance to dazzle | Spits a glowing ball of moonlight. | Lunepi 3 |
 | Moondrop | Physical | Run-up | 32 | 26 | 7s | Damage only. | Drops on the target like a very small moon. | Lunepi 60 |
-| Moonfall Nova | Special | Ground strike | 45 | 36 | 11s | Stun · 0.3s | A whole moon’s worth of light falls on one spot. Stuns for a moment. | Mu 70 |
-| Moonlight Breath | Special | Long range | 28 | 29 | 7.5s | Damage only. | Breathes out cold, bright moonlight. | Lunepi 10 |
+| Moonfall Nova | Special | Ground strike | 45 | 36 | 11s | Stun · 0.3s · 15% chance to dazzle | A whole moon’s worth of light falls on one spot. Stuns for a moment. | Mu 70 |
+| Moonlight Breath | Special | Long range | 28 | 29 | 7.5s | 15% chance to dazzle | Breathes out cold, bright moonlight. | Lunepi 10 |
 | Moonlit Misfortune | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Lunepi |
 | Morning Sun | Status | Support | — | 17 | 14s | Brings sunlight for 12s | Asks the sun to come out. Sunlight for 12 seconds: Fire and Light moves hit 15% harder. | Kitserah 15 |
-| Orbit Kick | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit | Mu spins on the spot and kicks away anyone who gets close. | Mu 7 |
+| Orbit Kick | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit · 15% chance to dazzle | Mu spins on the spot and kicks away anyone who gets close. | Mu 7 |
 | Parade of Stars | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Monarum |
 | Parting Gift | Status | Support | — | 22 | 16s | The next partner to step in heals 35% | Leaves a warm light behind. The next partner you switch to heals 35% HP. | Aquari 35, Bloomfawn 35, Celphin 35, Halotus 25, Nimbli 35, Stellison 35 |
 | Pearl Veil | Status | Support | — | 15 | 12s | Damage taken −24% for 8s | Folds its wings around itself. It takes 24% less damage for 8 seconds. | Celphin 15 |
-| Pillar of Light | Special | Ground strike | 28 | 29 | 7.5s | Damage only. | A tall column of light rises under the target. | Aurelle 10 |
+| Pillar of Light | Special | Ground strike | 28 | 29 | 7.5s | 15% chance to dazzle | A tall column of light rises under the target. | Aurelle 10 |
 | Prism Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by light. | Flareodon 25, Glintcub 30, Kitserah 35, Lunepi 999, Lunyx 35, Sylphox 25, Voltiger 25, Voltkit 25 |
-| Prism Flare | Special | Counter | 30 | 26 | 8s | Disrupts 8 Sync | Flashes as bright as the sun. Anyone close loses Sync. | Glintcub 10 |
+| Prism Flare | Special | Counter | 30 | 26 | 8s | 15% chance to dazzle · Disrupts 8 Sync | Flashes as bright as the sun. Anyone close loses Sync. | Glintcub 10 |
 | Quiet Prayer | Status | Support | — | 24 | 11s | Restores 17% HP | Folds its wings and prays. Heals 17% of its health. | Aurelle 3 |
 | Radiant Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of light. | Aurelle 999, Celphin 999, Glintcub 999, Halotus 999, Kitserah 999, Light Vivix 999, Lunepi 999, Miko 65, Monarum 999, Mu 999, Solynx 999 |
-| Radiant Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of light that knocks the target back. | Aquari 55, Aurelle 40, Celphin 40, Glintcub 50, Halotus 50, Kitserah 999, Light Vivix 50, Lunepi 999, Monarum 999, Mu 999, Prismaris 25, Solynx 50, Uvee 25, Zapolotl 35 |
-| Sacred Breath | Special | Long range | 28 | 29 | 7.5s | Damage only. | Breathes out a stream of golden light. | Kitserah 10 |
+| Radiant Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle | Sends out a wide wave of light that knocks the target back. | Aquari 55, Aurelle 40, Celphin 40, Glintcub 50, Halotus 50, Kitserah 999, Light Vivix 50, Lunepi 999, Monarum 999, Mu 999, Prismaris 25, Solynx 50, Zapolotl 35 |
+| Sacred Breath | Special | Long range | 28 | 29 | 7.5s | 15% chance to dazzle | Breathes out a stream of golden light. | Kitserah 10 |
 | Second Dawn | Status | Support | — | 30 | 30s | The user faints. A fainted partner returns with 50% HP | Gives up all of its own strength and faints. A partner that fainted comes back with half its HP. Works once in a duel. | Bloomfawn 45, Halotus 35 |
-| Solar Breath | Special | Long range | 28 | 29 | 7.5s | Burn · 3s | Takes a deep breath and lets all the sunshine out. Burns the target. | Solynx 10 |
+| Solar Breath | Special | Long range | 28 | 29 | 7.5s | Burn · 3s · 15% chance to dazzle | Takes a deep breath and lets all the sunshine out. Burns the target. | Solynx 10 |
 | Solar Fang | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Glintcub |
 | Solar Fang | Physical | Run-up | 26 | 30 | 6s | Damage only. | Pounces and bites with glowing fangs. | Glintcub 7 |
-| Spectrum Collapse | Special | Long range | 43 | 32 | 10s | Damage only. | Gathers every color in the arena and fires them as one white beam. | Prismaris 70 |
+| Spectrum Collapse | Special | Long range | 43 | 32 | 10s | 15% chance to dazzle | Gathers every color in the arena and fires them as one white beam. | Prismaris 70 |
 | Stampede | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Monarum |
-| Star Breach | Special | Run-up | 23 | 22 | 5.5s | Damage only. | Jumps out of nothing and dives, shining all the way down. | Celphin 3 |
-| Star Sneeze | Special | Long range | 20 | 19 | 3.8s | Damage only. | Achoo! One very sparkly sneeze. | Monarum 1 |
-| Sun Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of light. | Aurelle 50, Boltling 35, Celphin 50, Foamlet 45, Lunepi 999, Puffri 35, Solynx 999 |
-| Sun Spark | Special | Long range | 23 | 24 | 4.5s | Damage only. | Soaks up sunlight and flicks a star off its tail. | Glintcub 3 |
+| Star Breach | Special | Run-up | 23 | 22 | 5.5s | 15% chance to dazzle | Jumps out of nothing and dives, shining all the way down. | Celphin 3 |
+| Star Sneeze | Special | Long range | 20 | 19 | 3.8s | 15% chance to dazzle | Achoo! One very sparkly sneeze. | Monarum 1 |
+| Sun Feather | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle | Flicks a wing and throws one sharp feather of light. | Aurelle 50, Boltling 35, Celphin 50, Foamlet 45, Lunepi 999, Puffri 35, Solynx 999 |
+| Sun Spark | Special | Long range | 23 | 24 | 4.5s | 15% chance to dazzle | Soaks up sunlight and flicks a star off its tail. | Glintcub 3 |
 | Sunbathe | Status | Support | — | 17 | 14s | Restores 6% HP · Brings sunlight for 12s | Has a nice stretch in the sun. Heals 6% HP and makes the sky sunny for 12 seconds. | Glintcub 15 |
-| Sunbeam | Special | Long range | 20 | 19 | 3.6s | Damage only. | Spits out a small, very bright ball of sunlight. | Solynx 1 |
-| Sunrise Encore | Special | Long range | 43 | 34 | 10s | Damage only. | Three suns, because one was never enough. | Solynx 70 |
+| Sunbeam | Special | Long range | 20 | 19 | 3.6s | 15% chance to dazzle | Spits out a small, very bright ball of sunlight. | Solynx 1 |
+| Sunrise Encore | Special | Long range | 43 | 34 | 10s | 15% chance to dazzle | Three suns, because one was never enough. | Solynx 70 |
 | Sunrise Kick | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Light Vivix |
-| Trumpet of Dawn | Special | Long range | 43 | 34 | 10s | Damage only. | One note so bright that you can see it. | Monarum 70 |
-| Twin Gleams | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of light. Each one does half the damage. | Aurelle 30, Celphin 30, Glacia 35, Glintcub 40, Halotus 40, Kitserah 999, Light Vivix 30, Lunepi 999, Monarum 999, Mu 999, Nimbli 45, Pyrumew 35, Solynx 40, Stellison 65 |
-| Twirl Tail | Special | Counter | 23 | 22 | 6s | Pushes back on a clean hit | Spins the glowing orb on her tail. Pushes back anyone close. | Solynx 7 |
+| Trumpet of Dawn | Special | Long range | 43 | 34 | 10s | 15% chance to dazzle | One note so bright that you can see it. | Monarum 70 |
+| Twin Gleams | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle | Fires two quick shots of light. Each one does half the damage. | Aurelle 30, Celphin 30, Glacia 35, Glintcub 40, Halotus 40, Kitserah 999, Light Vivix 30, Lunepi 999, Monarum 999, Mu 999, Nimbli 45, Pyrumew 35, Solynx 40, Stellison 65 |
+| Twirl Tail | Special | Counter | 23 | 22 | 6s | Pushes back on a clean hit · 15% chance to dazzle | Spins the glowing orb on her tail. Pushes back anyone close. | Solynx 7 |
+| Wishing Star | Status | Support | — | 34 | 20s | Restores 28% HP | Makes a wish on a star. Heals 10% HP and hits 15% harder for 8 seconds. | Uvee 65 |
 
 ## Neutral
 
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
-| Aura Blast | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of pure Aura at the target. | Aquari 999, Aurelle 999, Bloomfawn 999, Boltling 999, Budzap 999, Celphin 999, Chipcub 30, Corali 999, Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Flareodon 50, Flarepaw 999, Flora Vivix 999, Foamlet 999, Gemora 999, Glacia 999, Glintcub 999, Gravarok 999, Halotus 999, InferX 999, Kitserah 999, Lambeau 999, Lavyke 999, Light Vivix 999, Luminox 999, Lunepi 999, Lunyx 40, Miko 999, Monarum 999, Mosslet 999, Mu 999, Nimbli 999, Noctyst 999, Pangnor 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Serpentide 999, Shadynt 999, Solynx 999, Sparail 999, Spinlet 999, Sproutodon 999, Stellison 999, Sylphox 999, Tidelet 40, Umbrelet 999, Uvee 999, Vivix 40, Voltiger 999, Voltigra 999, Voltkit 999, Voltrix 999, Wispiki 999, Zapolotl 999, Zephyroo 999 |
+| Aura Blast | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of pure Aura at the target. | Aquari 999, Aurelle 999, Bloomfawn 999, Boltling 999, Budzap 999, Celphin 999, Chipcub 30, Corali 999, Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Flareodon 50, Flarepaw 999, Flora Vivix 999, Foamlet 999, Gemora 999, Glacia 999, Glintcub 999, Gravarok 999, Halotus 999, InferX 999, Kitserah 999, Lambeau 999, Lavyke 999, Light Vivix 999, Luminox 999, Lunepi 999, Lunyx 40, Miko 999, Monarum 999, Mosslet 999, Mu 999, Nimbli 999, Noctyst 999, Pangnor 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Serpentide 999, Shadynt 999, Solynx 999, Sparail 999, Spinlet 999, Sproutodon 999, Stellison 999, Sylphox 999, Tidelet 999, Umbrelet 999, Uvee 999, Vivix 40, Voltiger 999, Voltigra 999, Voltkit 999, Voltrix 999, Wispiki 999, Zapolotl 999, Zephyroo 999 |
 | Aura Breath | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync | Takes a deep breath and blows out a stream of pure Aura. | Budzap 999, Corali 999, Flarepaw 999, Kitserah 999, Lavyke 999, Lunepi 999, Pufflet 999, Serpentide 999, Shadynt 999, Solynx 999, Spinlet 999, Sylphox 999, Voltkit 999, Zapolotl 999 |
 | Aura Combination | Physical | Run-up | 18 | 18 | 3s | Damage only. | A jab, a cross, a double punch and a spinning kick. The damage is split between the four hits. | Miko 1 |
 | Aura Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of pure Aura. | Aurelle 999, Boltling 999, Celphin 999, Corali 999, Foamlet 999, Lavyke 999, Lunepi 999, Puffri 999, Serpentide 999, Solynx 999 |
@@ -482,7 +488,7 @@
 | Quiet Claw | Physical | Run-up | 11 | — | — | Damage only. | One claw you don’t see and one bite you do. | Lunyx |
 | Rainbow Knockout | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Vivix |
 | Rainbow Tail | Physical | Counter | 22 | 20 | 6s | Damage only. | Spins around and smacks anyone close with a big fluffy tail. | Vivix 7 |
-| Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by pure Aura. | Duskhare 999, Flareodon 999, Glintcub 999, Gravarok 999, InferX 999, Lavyke 999, Lunepi 999, Lunyx 60, Puffri 999, Spinlet 999, Sylphox 999, Tidelet 60, Umbrelet 999, Voltiger 999, Voltkit 999, Voltrix 999, Wispiki 999, Zephyroo 999 |
+| Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by pure Aura. | Duskhare 999, Flareodon 999, Glintcub 999, Gravarok 999, InferX 999, Lavyke 999, Lunepi 999, Lunyx 60, Puffri 999, Spinlet 999, Sylphox 999, Tidelet 999, Umbrelet 999, Voltiger 999, Voltkit 999, Voltrix 999, Wispiki 999, Zephyroo 999 |
 | Raking Pair | Physical | Run-up | 11 | — | — | Damage only. | Two fast claw swipes. | Duskhare |
 | Rally Song | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s | Sings for the whole team. Everyone hits 12% harder for 14 seconds, even the ones waiting to come in. | Bloomfawn 55, Celphin 25, Flora Vivix 35, Light Vivix 35, Stellison 45 |
 | Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by pure Aura. | Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Flarepaw 999, Flora Vivix 999, Light Vivix 999, Miko 999, Mosslet 999, Quartzen 999, Ragrin 999, Umbrelet 999, Vivix 60, Voltigra 999, Wispiki 999 |
@@ -552,7 +558,7 @@
 | Boulder Swing | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Mosslet |
 | Boulder Tail | Physical | Counter | 24 | 21 | 6s | Pushes back on a clean hit | Swings a tail as heavy as a truck. Pushes back anyone close. | Gravarok 7 |
 | Boulder Toss | Physical | Long range | 30 | 24 | 6.5s | Pushes back on a clean hit | Digs up a boulder bigger than its head and throws it. It’s slow, but it knocks the target back. | Chipcub 50 |
-| Burrow Break | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit | Dives underground, tunnels over, and bursts up right under the target. | Chipcub 25, Duskhare 25, Flareodon 45, Gemora 35, Glintcub 35, InferX 55, Lavyke 65, Pangnor 25, Spinlet 25, Voltiger 45, Voltkit 35 |
+| Burrow Break | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit | Dives underground, tunnels over, and bursts up right under the target. | Chipcub 25, Duskhare 25, Flareodon 45, Gemora 35, Glintcub 35, InferX 55, Lavyke 65, Pangnor 25, Spinlet 35, Voltiger 45, Voltkit 35 |
 | Clay Wall | Status | Support | — | 14 | 11s | Damage taken −24% for 7s | Packs itself tight. It takes 24% less damage for 7 seconds. | Mosslet 7 |
 | Cliff Dive | Physical | Run-up | 34 | 28 | 8s | Damage only. | Flies up slowly. Comes down fast. | Gravarok 60 |
 | Continental Crush | Physical | Ground strike | 42 | 33 | 10s | Target takes 18% more damage for 6s | Pushes the ground itself into the target. The target takes 18% more damage for 6 seconds. | Chipcub 70 |
@@ -586,6 +592,7 @@
 | Last Stand | Physical | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Gravarok |
 | Midnight Drift | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Noctyst |
 | Mirror Storm | Special | Long range | 32 | 25 | 7s | Damage only. | Three crystals attack from three directions. | Prismaris 60 |
+| Moonfall | Special | Ground strike | 31 | 26 | 7s | Damage only. | Drops a very small moon. The arena does not enjoy it. | Uvee 25 |
 | Mountain Fall | Physical | Run-up | 44 | 35 | 10.5s | Damage only. | Three giant hits. The last one could move a mountain. | Quartzen 70 |
 | Mountain Smash | Physical | Ground strike | 28 | 26 | 6.5s | Damage only. | Puts both fists together, jumps as high as it can, and brings them down on the arena. | Mosslet 3 |
 | Orb Focus | Status | Support | — | 10 | 14s | +24 Aura · Damage +15% for 8s | The orbs circle him slowly and he breathes out. Recovers 24 Aura and hits 15% harder for 8 seconds. | Luminox 50 |
@@ -622,6 +629,7 @@
 | Arc Discharge | Special | Counter | 30 | 25 | 6s | Damage only. | Lets out all its electricity at once. Lightning strikes twice around it. | Voltkit 10 |
 | Battery Drain | Special | Long range | 30 | 25 | 7.5s | Drains 12 Aura | Steals the target’s energy. Takes away 12 Aura. | Stellison 60 |
 | Bell Bump | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Stellison |
+| Borrowed Thunder | Special | Ground strike | 28 | 24 | 6s | Disrupts 7 Sync | Asks a storm somewhere far away for one bolt, and points. Shakes the target’s Sync by 7. | Uvee 20 |
 | Celestial Current | Special | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Stellison |
 | Chain Pounce | Physical | Run-up | 32 | 26 | 6.5s | Damage only. | Pounces, claws, flips and claws again. | Voltkit 65 |
 | Charged Feather | Special | Long range | 24 | 23 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of lightning. | Boltling 65 |
@@ -714,11 +722,13 @@
 | Leviathan Breath | Special | Long range | 43 | 34 | 10s | Damage only. | Breathes out a whole river at once. | Corali 70 |
 | Leviathan’s Road | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Serpentide |
 | Moon Tide | Status | Support | — | 17 | 14s | Brings rain for 12s | Calls the rain for 12 seconds. Water attacks hit 25% harder in it. | Aquari 15 |
+| Moon Tide | Special | Ground strike | 39 | 31 | 9s | Pushes back on a clean hit | The moon pulls the sea. Uvee pulls the moon. Pushes back. | Uvee 60 |
 | Nature’s Cry | Status | Support | — | 17 | 14s | Brings rain for 12s | Calls the rain for 12 seconds. Water moves hit 25% harder and Fire moves hit 30% weaker. | Droplet 40 |
 | Ocean’s Lullaby | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Aquari |
 | Pearl Volley | Special | Long range | 32 | 26 | 7s | Damage only. | Three hard pearls of water, one after another. | Aquari 40 |
 | Pressure Spout | Special | Long range | 28 | 28 | 6s | Slow · 2.5s | Takes a deep breath and blows out a stream of water. | Corali 999, Serpentide 999, Zapolotl 999 |
 | Prism Torrent | Special | Long range | 45 | 36 | 10.5s | Damage only. | Every color in its scales goes into one breath. | Serpentide 65 |
+| Puddle Jump | Physical | Run-up | 27 | 25 | 6.5s | Damage only. | Jumps as high as it can and lands on the target with a very big splash. | Tidelet 10 |
 | Rain Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of water. | Celphin 999, Corali 999, Foamlet 65, Serpentide 999 |
 | Rain Song | Status | Support | — | 17 | 14s | Brings rain for 12s | Sings until it rains for 12 seconds. Water moves hit 25% harder and Fire moves hit 30% weaker. | Foamlet 15 |
 | Reef Guard | Status | Support | — | 15 | 12s | Damage taken −22% for 8s | Coral covers its wings. It takes 22% less damage for 8 seconds. | Corali 15 |
@@ -728,7 +738,7 @@
 | Riptide Dance | Status | Support | — | 15 | 12s | Damage +10%, Speed +25% for 8s | Spins in a puddle until it’s dizzy. It moves 25% faster and hits 10% harder for 8 seconds. | Tidelet 15 |
 | Riptide Tail | Physical | Counter | 24 | 21 | 5s | Slow · 3s | Its tail comes round like a breaking wave. Slows anyone close. | Serpentide 1 |
 | Royal Typhoon | Special | Ground strike | 40 | 32 | 9.5s | Slow · 4s | A tornado made of sea, with a thunderstorm inside. Slows. | Serpentide 60 |
-| Seven Seas Cut | Physical | Run-up | 44 | 34 | 10s | Damage only. | Slash, slash, spin. The last cut brings the whole wave with it. | Tidelet 70 |
+| Seven Seas Cut | Physical | Run-up | 48 | 34 | 10s | Damage only. | Slash, slash, spin. The last cut brings the whole wave with it. Only Tidelash can do it. | Tidelet 70 |
 | Shed Skin | Status | Support | — | 16 | 13s | Clears conditions · Damage taken −18% for 7s | Slides out of its old scales. It shakes off conditions and takes 18% less damage for 7 seconds. | Serpentide 15 |
 | Silver Tail | Special | Counter | 25 | 23 | 6.5s | Pushes back on a clean hit | Turns and slaps with a tail full of moonlight. Pushes back anyone close. | Celphin 10 |
 | Sky Breach | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Celphin |
@@ -738,10 +748,11 @@
 | Song of the Sea | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Foamlet |
 | Splash Dive | Special | Run-up | 19 | 18 | 3.5s | Damage only. | Flies up and splashes down right on the target. | Corali 1 |
 | Splash Ring | Special | Counter | 23 | 21 | 6s | Pushes back on a clean hit | Twirls and throws a ring of water around itself. Pushes back anyone close. | Aquari 3 |
+| Splash Tackle | Physical | Run-up | 22 | 19 | 3.8s | Damage only. | Wraps its whole body in water and throws itself at the target. | Tidelet 1 |
 | Spring Geyser | Special | Ground strike | 27 | 28 | 7.5s | Damage only. | Warm water bursts out of the ground under the target. | Aquari 10 |
+| Spring Jets | Special | Long range | 22 | 21 | 5s | Damage only. | Spits three quick jets of water from its mouth, one after another. | Tidelet 3 |
 | Stormcall | Special | Ground strike | 28 | 27 | 8.5s | Brings rain for 12s | Roars at the sky, and the sky empties itself on the target. Then it rains for 12 seconds. | Serpentide 10 |
 | Sunken Spiral | Special | Ground strike | 32 | 27 | 7.5s | Pushes back on a clean hit | A whirlpool opens under the target and pulls them closer. | Serpentide 50 |
-| Surf Rush | Physical | Run-up | 24 | 22 | 5s | Damage only. | Slides in on a little wave and slams into the target. | Tidelet 3 |
 | Tail Whirlpool | Physical | Counter | 24 | 22 | 6s | Pushes back on a clean hit | Swings its water tail in a full circle. Pushes back anyone close. | Tidelet 7 |
 | Tidal Aria | Special | Long range | 42 | 33 | 10s | Pushes back on a clean hit | Sings one long note and sends out one enormous wave. It’s slow, but it knocks the target back. | Foamlet 70 |
 | Tidal Crash | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Lambeau |
@@ -756,11 +767,11 @@
 | Tide Mirror | Status | Support | — | 16 | 11s | Restores 10% HP · Damage taken −15% for 6s | Hides behind a round wall of water and heals 10% HP. It takes 15% less damage for 6 seconds. | Aquari 7 |
 | Tide Tail | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit | Turns and sweeps a wave around with its tail. Knocks back anyone close. | Corali 7 |
 | Tide Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of water. | Aquari 999, Celphin 999, Foamlet 999, Lambeau 65, Serpentide 999, Zapolotl 999 |
-| Tide Whip | Physical | Mid-range | 26 | 25 | 7s | Damage only. | Stands still and cracks both blades like whips. They stretch, so they reach a lot further than they look. | Tidelet 10 |
+| Tide Whip | Physical | Mid-range | 38 | 27 | 7s | Damage only. | Stands still and cracks both blades like whips. They stretch, so they reach a lot further than they look. Only Tidelash can do it. | Tidelet 60 |
 | Trench Pressure | Special | Ground strike | 44 | 35 | 10.5s | Slow · 4s | The weight of the deep sea falls on one spot. Slows the target. | Aquari 70 |
 | Tsunami Stampede | Physical | Run-up | 42 | 33 | 10s | Pushes back on a clean hit | Charges in with a giant wave behind it. Light hits can’t stop it, and it knocks the target back. | Lambeau 70 |
 | Twin Droplets | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of water. Each one does half the damage. | Aquari 30, Aurelle 65, Celphin 999, Corali 40, Foamlet 40, Halotus 65, Monarum 35, Pufflet 45, Serpentide 999, Sproutodon 45, Zapolotl 999 |
-| Twin Tide Blades | Physical | Run-up | 21 | 19 | 3.6s | Damage only. | Two water blades grow out of its paws. One slash, then a second one on the way back. | Tidelet 1 |
+| Twin Tide Blades | Physical | Run-up | 30 | 22 | 4.5s | Damage only. | Two water blades grow out of its paws. One slash, then a second one on the way back. It has to stand on two feet, so only Tidelash can do it. | Tidelet 40 |
 | Twin Tide Tempest | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Tidelet |
 | Typhoon Kicks | Physical | Run-up | 32 | 26 | 6.5s | Damage only. | A swipe, a punch, a dropkick and a hammer smash. The damage is split between the four hits. | Droplet 60 |
 | Undertow | Special | Long range | 31 | 25 | 7s | Pushes back on a clean hit · Slow · 3s | A low wave that pulls the target closer and Slows them. | Corali 60 |
@@ -780,13 +791,15 @@
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
 | Air Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by wind. | Droplet 35, Fernix 999, Flarepaw 45, Pyrumew 45 |
+| Ashwing Gale | Special | Long range | 33 | 25 | 5.5s | Pushes back on a clean hit | Beats both wings at once. The wind is hot, full of ash, and very hard to stand up in. | Spinlet 50 |
 | Borrowed Breath | Status | Support | — | 14 | 12s | Damage taken −20%, Speed +10% for 8s | Hides in its own tail. It takes 20% less damage and moves 10% faster for 8 seconds. | Sylphox 15 |
 | Canopy Gust | Physical | Long range | 22 | 22 | 4.5s | Pushes back on a clean hit | Swings both arms and sends a wall of wind across the arena. Knocks the target back. | Fernix 3 |
 | Canopy Kick | Physical | Run-up | 30 | 29 | 7s | Damage only. | Rides the wind across the arena and kicks. | Fernix 10 |
 | Canyon Roar | Special | Long range | 25 | 25 | 6.5s | Damage only. | One roar that sounds like a whole canyon. | Zephyroo 7 |
+| Cinder Cyclone | Special | Ground strike | 46 | 33 | 9.5s | Damage only. | Flies in circles so fast that the air catches fire and stands up by itself. | Spinlet 70 |
 | Cliff Dive | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Zephyroo |
 | Cloud Bump | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Halotus |
-| Crosswind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of wind that knocks the target back. | Aurelle 45, Boltling 999, Celphin 55, Corali 65, Foamlet 999, Glacia 45, Halotus 999, Kitserah 25, Lavyke 55, Lunepi 65, Monarum 45, Mu 45, Pufflet 50, Puffri 65, Ragrin 45, Solynx 55, Sylphox 60, Uvee 45 |
+| Crosswind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of wind that knocks the target back. | Aurelle 45, Boltling 999, Celphin 55, Corali 65, Foamlet 999, Glacia 45, Halotus 999, Kitserah 25, Lavyke 55, Lunepi 65, Monarum 45, Mu 45, Pufflet 50, Puffri 65, Ragrin 45, Solynx 55, Sylphox 60 |
 | Cyclone Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 6 Sync | A blast of wind comes up from the ground under the target. | Foamlet 999, Halotus 999, Pufflet 999 |
 | Cyclone Frond | Physical | Counter | 31 | 25 | 6.5s | Pushes back on a clean hit | Spins twice with its tail out. The second spin knocks the target back. | Fernix 50 |
 | Cyclone Tumble | Special | Run-up | 26 | 28 | 5s | Damage only. | Spins into a ball of wind and tumbles into the target. | Pufflet 7 |
@@ -815,6 +828,7 @@
 | Roof of the World | Special | Ground strike | 43 | 32 | 10s | Pushes back on a clean hit | The wind from the highest mountain falls straight down. | Sylphox 70 |
 | Sea Squall | Special | Counter | 25 | 25 | 7s | Slow · 3s | Spins up a small storm. Anyone running in is hit and Slowed. | Foamlet 10 |
 | Skyfall | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Zephyroo |
+| Skyfall Talon | Physical | Run-up | 41 | 29 | 7.5s | Damage only. | Climbs until it’s a spark in the sky, then falls on the target claws first. | Spinlet 60 |
 | Slicing Gust | Special | Long range | 22 | 21 | 4.5s | Damage only. | Flaps once and sends a sharp crescent of air. | Puffri 3 |
 | Slipstream Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its body and charges, covered in wind. Light hits can’t stop it. | Duskhare 35, Flareodon 55, Glintcub 55, Lambeau 35, Light Vivix 45, Lunyx 55, Pangnor 45, Sparail 35, Tidelet 35, Voltiger 55, Voltkit 45, Voltrix 25, Zephyroo 40 |
 | Spiral Gale | Special | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Pufflet |
@@ -823,7 +837,7 @@
 | Tail Cyclone | Physical | Counter | 23 | 20 | 5.5s | Pushes back on a clean hit | Sweeps its long tail and starts a small cyclone. Pushes back anyone close. | Sylphox 3 |
 | Tail Fan | Special | Long range | 18 | 18 | 3s | Pushes back on a clean hit | Spins around and fans a wall of wind with its tail. Knocks the target back. | Pufflet 1 |
 | Tailwind | Status | Support | — | 13 | 12s | Speed +35%, Aura recovery +30% for 8s | Moves 35% faster and refills Aura 30% faster for 8 seconds. | Pufflet 15 |
-| Take Flight | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s | Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down. | Aurelle 25, Boltling 25, Celphin 45, Corali 35, Fernix 25, Foamlet 25, Gravarok 25, Lavyke 25, Lunepi 35, Puffri 25, Solynx 25, Sparail 25, Zephyroo 25 |
+| Take Flight | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s | Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down. | Aurelle 25, Boltling 25, Celphin 45, Corali 35, Fernix 25, Foamlet 25, Gravarok 25, Lavyke 25, Lunepi 35, Puffri 25, Solynx 25, Sparail 25, Spinlet 40, Zephyroo 25 |
 | Talon Drop | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Puffri |
 | The High Hunt | Physical | Run-up | 44 | 34 | 10s | Damage only. | Wing, talon, wing. You never see it land. | Puffri 70 |
 | Thousand-Mile Wind | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Sylphox |

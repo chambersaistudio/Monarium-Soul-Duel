@@ -58,7 +58,7 @@ export const BURSTS = {
   mu: "- / bolt:a2,b2 / hole>b6.rise",
   mueclis: "a2:claw b2^kick a5:tail / bolt:b5 / hole>b6.rise",
   webburn: "- / bolt:a2,b2,a2,b5 / pillar>b3_stomp",
-  arachnixor: "a2:blade a5:blade b2:claw / bolt:b5,b5 / pillar>b7_claw",
+  arachnixor: "b2:claw b4~blade b5:claw b2^claw / bolt:b5,b5 / tornado>b7_claw",
   corali: "- / wave:b5,b5 / geyser>b6.rise",
   coravyn: "a2:claw a5:tail b2:horn / wave:b5 / geyser>b6.rise",
   coralyth: "a2:claw b2:kick a5:tail b7_claw / breath:b5 / geyser>b6.rise",

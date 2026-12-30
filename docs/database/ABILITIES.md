@@ -16,6 +16,7 @@ Every Monari has three and uses one at a time.
 | Bad Luck | Attacks hit 15% harder while the target is Slowed. | While the target has slow: damage +15% | Lunepi (unlocks at bond level 6) |
 | Big Heart | Guarded hits hurt 12% less. | Always: guard chip damage −12% | Monarum (from the start) |
 | Blessing | Aura comes back 12% faster. | Always: Aura recovery +12% | Aurelle (from the start) |
+| Boundless Sky | During Astral Bloom his moves cost no Aura at all. He gives up the 15% extra damage for it. | In Astral Bloom: moves cost 0 Aura, no extra damage | Uvee (unlocks at Lv. 12) |
 | Bright Spirit | Every critical hit restores 8 Sync and 10 Soul. | On a critical hit: +8 Sync, +10 Soul | Glintcub (unlocks at bond level 6) |
 | Bubble Coat | Special hits do 12% less damage. | Always: Special damage taken −12% | Foamlet (unlocks at Lv. 12) |
 | Bulwark | After a perfect guard, the next hit is 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Pangnor (unlocks at Lv. 12) |
@@ -62,7 +63,7 @@ Every Monari has three and uses one at a time.
 | Good Footwork | Passive recovery toward starting Sync is 20% faster. | Always: Sync recovery +20% | Vivix (from the start) |
 | Gravitic Aura | The air near Mu is heavy. Anyone who hits it up close is Slowed. | When hit (Physical close-up): attacker gets slow, at most every 4s | Mu (unlocks at bond level 6) |
 | Gravity Drift | Mu weighs nothing at all. After a dodge it moves 25% faster for 5 seconds. | On slipping past an attack: speed +25% for 5s | Mu (unlocks at Lv. 12) |
-| Gravity Well | Every attack that lands takes 3 Aura from the target. | On landing an attack: target loses 3 Aura | Uvee (unlocks at Lv. 12) |
+| Gravity Well | Every attack that lands takes 3 Aura from the target. | On landing an attack: target loses 3 Aura | Uvee (unlocks at bond level 6) |
 | Green Thumb | Its own healing restores 15% more. | Always: healing +15% | Flora Vivix (from the start) |
 | Grudge | Each time it’s hit, its next Dark attack is 15% stronger. | When hit: Dark attacks +15% (next hit) for 6s | Dark Vivix (unlocks at Lv. 12) |
 | Guardian Glow | A perfect guard heals 6% of her health. | On a perfect guard: heals 6% HP | Solynx (unlocks at bond level 6) |
@@ -147,7 +148,6 @@ Every Monari has three and uses one at a time.
 | Spore Socket | Physical hits against it can poison the attacker. Works once every 8 seconds. | When hit (Physical close-up): attacker gets poison, at most every 8s | Budzap (unlocks at Lv. 12) |
 | Spotlight | Above 75 Sync, Light attacks hit 15% harder. | While at 75+ Sync: Light attacks +15% | Solynx (unlocks at Lv. 12) |
 | Star Map | Every Cosmic attack that lands makes the next Light attack 20% stronger. | On landing an attack (Cosmic): Light attacks +20% (next hit) for 6s | Monarum (unlocks at Lv. 12) |
-| Starlit Calm | While Sync is 80% or higher, Aura refills 35% faster. | While at 80+ Sync: Aura recovery +35% | Uvee (unlocks at bond level 6) |
 | Static Bloom | 3% more likely to land a critical hit. | Always: critical chance +3 points | Budzap (from the start) |
 | Static Coat | Physical hits against it can stun the attacker for a moment. Works once every 7 seconds. | When hit (Physical close-up): attacker gets stun, at most every 7s | Voltkit (unlocks at Lv. 12) |
 | Static Veil | Special attacks hurt 12% less. | Always: Special damage taken −12% | Stellison (unlocks at Lv. 12) |

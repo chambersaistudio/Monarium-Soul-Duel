@@ -1,7 +1,10 @@
-import {monari,portrait} from './data.js';
+import {ids,monari,portrait} from './data.js';
+import {STATS,stageStats} from './rpg-views.js';
+import {stagesOf} from './stages.js';
+import {levelHealth} from './progression.js';
 import {basicGuide} from './combos.js';
 import {elementBadges} from './element-assets.js';
-import {elementColor,elementMark,moveChips} from './chips.js';
+import {elementColor,elementMark,glyph,moveChips} from './chips.js';
 import {MOVE_TYPES,moveType,slotType,moveDemo,typeTag} from './move-type.js';
 import {STAT_KEYS,practiceSettings} from './practice.js';
 const labels={hp:'Base HP',attack:'Attack',defense:'Defense',specialAttack:'Special attack',specialDefense:'Special defense',speed:'Speed',level:'Level',bondLevel:'Bond level',aura:'Starting Aura %',burst:'Starting Soul Burst',sync:'Starting Sync'};
@@ -14,6 +17,27 @@ export function matchupView(player,enemy){
  return {versus:'<div class="versus">'+corner(player,'You')+'<span class="versus-mark" aria-hidden="true">VS</span>'+corner(enemy,'Opponent')+'</div>',
   legend:'<div class="type-legend">'+['rush','stand','mid','long','ground'].map(t=>'<div>'+moveDemo(t)+'<b>'+MOVE_TYPES[t].label+'</b><small>'+MOVE_TYPES[t].hint+'</small></div>').join('')+'</div>',
   moves:'<h3 class="part">'+m.name+'’s basic attacks and Soul Burst</h3><ul class="matchup-moves">'+row('Tap',m.basic.name,{element:m.basic.element||element,category:m.basic.category||'Physical'},slotType(m,'strike'),basicGuide(player))+row('Hold',m.moves[1],{element,category:'Physical'},slotType(m,'heavy'),'Hold Basic, then let go.')+row('★',m.moves[3],{element:m.burst?.element||element,category:m.burstCategory},slotType(m,'signature'),'Soul Burst. Ready when the Soul meter is full.')+'</ul>'};
+}
+// What this fighter is worth at any level. Two things grow with a level in the rules
+// (progression.js): health, by 3, and how hard everything it does hits, by 2.2%.
+export const LEVEL_CAP=100;
+export const statsAtLevel=(id,level,stage=1)=>{const s=stageStats(id,stage),hit=1+(level-7)*.022;return {...s,hp:levelHealth(s.hp,level),attack:Math.round(s.attack*hit),specialAttack:Math.round(s.specialAttack*hit)};};
+let best=null;
+// The far end of every bar is the best any Monari can reach, so two fighters can be compared.
+const bestOf=()=>best||=Object.fromEntries(STATS.map(([key])=>[key,Math.max(...ids.flatMap(id=>[1,...stagesOf(id).filter(s=>s.art).map(s=>s.stage)].map(stage=>statsAtLevel(id,LEVEL_CAP,stage)[key])))]));
+const pct=(n,key)=>Math.min(100,n/bestOf()[key]*100).toFixed(1)+'%';
+const levelRows=(id,level,stage)=>{const now=statsAtLevel(id,level,stage),top=statsAtLevel(id,LEVEL_CAP,stage);return STATS.map(([key,label,sign])=>'<div class="stat stat-'+key+'"><i>'+glyph(sign)+'</i><span>'+label+'</span><b>'+now[key]+'</b><em><s style="width:'+pct(top[key],key)+'"></s><u style="width:'+pct(now[key],key)+'"></u></em><small aria-label="at level 100">'+top[key]+'</small></div>').join('');};
+export function levelStats(id,level,stage=1){
+ const forms=stagesOf(id).filter(s=>s.art),faces=forms.length?'<div class="stat-forms" role="group" aria-label="Stage">'+[{id,name:monari[id].name,stage:1},...forms].map(f=>'<button type="button" data-stat-stage="'+f.stage+'" aria-pressed="'+(f.stage===stage)+'"><img src="'+portrait(f.id)+'" alt=""><span>'+f.name+'</span></button>').join('')+'</div>':'';
+ return '<section class="level-stats" data-stats="'+id+'" data-stage="'+stage+'"><h3 class="part">Stats</h3>'+faces+'<label class="level-slide"><span>Level <output>'+level+'</output></span><input type="range" min="1" max="'+LEVEL_CAP+'" step="1" value="'+level+'" aria-label="Level"></label><div class="stat-head" aria-hidden="true"><span>Now</span><span>Level '+LEVEL_CAP+'</span></div><div class="stat-bars">'+levelRows(id,level,stage)+'</div><p class="hush">Levels raise HP, Attack and Sp. Attack. Defense, Speed and Aura come with the Monari and its stage.</p></section>';
+}
+// The slider moves the bars at once, and it is the level your fighter brings to the duel.
+export function mountLevelStats(host,onLevel){
+ const box=host.querySelector('.level-stats');if(!box)return;const id=box.dataset.stats,slide=box.querySelector('input'),paint=()=>{box.querySelector('output').textContent=slide.value;slide.style.setProperty('--at',(slide.value-1)/(LEVEL_CAP-1)*100+'%');box.querySelector('.stat-bars').innerHTML=levelRows(id,Number(slide.value),Number(box.dataset.stage));};
+ slide.addEventListener('input',()=>{paint();const field=host.querySelector('[data-practice="player.level"]');if(field)field.value=slide.value;});slide.addEventListener('change',()=>onLevel?.());
+ host.querySelector('[data-practice="player.level"]')?.addEventListener('input',e=>{const n=Math.round(Number(e.target.value));if(n>=1&&n<=LEVEL_CAP){slide.value=n;paint();}});
+ for(const face of box.querySelectorAll('[data-stat-stage]'))face.addEventListener('click',()=>{box.dataset.stage=face.dataset.statStage;for(const f of box.querySelectorAll('[data-stat-stage]'))f.setAttribute('aria-pressed',String(f===face));paint();});
+ paint();
 }
 export function practiceView(player,enemy,raw){
  const settings=practiceSettings(raw);

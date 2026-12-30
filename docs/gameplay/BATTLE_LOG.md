@@ -48,3 +48,5 @@ The same facts are printed to the service log as JSON lines (kept 30 days), so a
 4. Report in `#monarium-game`: how many duels, what was found, what was changed. No story spoilers, and no passwords, keys or player data.
 
 Curses (3.9) are boosts named `Cursed` with a power below 1, so the damage check already counts them. Each new one is also written down as a `curse` word with the number of curses.
+
+Practice against somebody who stands still says nothing about balance (3.13). A record now carries `rival` (normal, idle or guard) and `helped` (infinite HP, Aura or Soul Burst, no cooldowns). `counts()` in `battleLogs.ts` keeps those duels, and older ones where the rival never attacked, out of the move numbers; `standingStill` in the digest says how many there were. Their rule checks still count. Win rates never used practice duels.

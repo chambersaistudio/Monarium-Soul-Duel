@@ -109,3 +109,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.12: storms, fighting in the air, precise palms, opponents that answer Luminox
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.13: blinding light, moves for grown stages, Uvee's own kit, stats with a level slider
+
+Posted in #monarium-game right after the release.

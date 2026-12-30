@@ -19,7 +19,7 @@ const btn=(id,label,kind='secondary',{disabled=false,sign=''}={})=>'<button type
 const colorOf=id=>elementColor(monari[id].profile.elements[0]);
 const part=text=>'<h3 class="part">'+escapeHTML(text)+'</h3>';
 const tabs=(list,now)=>'<div class="tabs" role="tablist">'+list.map(([key,label,sign])=>'<button type="button" role="tab" aria-selected="'+(key===now)+'" data-do="'+key+'">'+glyph(sign)+'<span>'+label+'</span></button>').join('')+'</div>';
-const STATS=[['hp','HP','hp',160],['attack','Attack','physical',100],['defense','Defense','shield',100],['specialAttack','Sp. Attack','special',100],['specialDefense','Sp. Defense','status',100],['speed','Speed','speed',100],['aura','Aura','aura',160]];
+export const STATS=[['hp','HP','hp',160],['attack','Attack','physical',100],['defense','Defense','shield',100],['specialAttack','Sp. Attack','special',100],['specialDefense','Sp. Defense','status',100],['speed','Speed','speed',100],['aura','Aura','aura',160]];
 const statBars=s=>'<div class="stat-bars">'+STATS.map(([key,label,sign,max])=>'<div class="stat stat-'+key+'"><i>'+glyph(sign)+'</i><span>'+label+'</span><b>'+s[key]+'</b><em><u style="width:'+Math.min(100,s[key]/max*100).toFixed(0)+'%"></u></em></div>').join('')+'</div>';
 
 // ── Team ──

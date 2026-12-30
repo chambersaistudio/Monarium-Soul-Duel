@@ -65,6 +65,7 @@ Ascending costs 12 Aura and needs 50 Sync. Each stage above the Soul Anchor adds
 | Poison | 5s | 1% of max HP a second |
 | Slow | 3s | Run-up speed 78% |
 | Stun | 0.25s | Cannot act |
+| Blind | 4s | Cannot act |
 
 ## Weather
 

@@ -45,7 +45,7 @@ function mix(id) {
   if (plan) s.burst = plan.track.replace("RUN", sprint).replace(/^b1/, from.ready);
   // Scorchodon keeps his head up. He never looks at the floor before he attacks.
   if (id === "scorchodon") { const up = t => t && t.replace(/\ba1\b/g, "b1").replace(/\ba6\b/g, "b6"); for (const key of Object.keys(s.moves)) s.moves[key] = up(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = up(s[key]); }
-  if (RESTAGE[id]) { const re = t => t && RESTAGE[id].reduce((text, [from, to]) => text.replace(from, to), t); for (const key of Object.keys(s.moves)) s.moves[key] = re(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = re(s[key]); s.basic = s.basic.map(re); }
+  if (RESTAGE[id]) { const re = t => t && RESTAGE[id].reduce((text, [from, to]) => text.replace(from, to), t); for (const key of Object.keys(s.moves)) s.moves[key] = re(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = re(s[key]); s.basic = s.basic.map(re); s.ready = re(s.ready); }
   // Down on the target: straight up into the air and down again, with nothing before it.
   for (const key of Object.keys(s.moves)) s.moves[key] = straightUp(s.moves[key]);
   for (const key of ["field", "charged", "strike", "ram"]) if (s[key]) s[key] = straightUp(s[key]);
@@ -66,8 +66,12 @@ export function straightUp(text) {
 const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc" };
 // And where those poses go in the shared tracks.
 const RESTAGE = {
-  pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"]],
+  // Real paws: the first drawings had human hands, so the new ones stand in for them.
+  flarepaw: [[/\bb5\b/g, "c6"], [/\ba2\b/g, "c2"], [/\bb1\b/g, "c1"], [/\ba1\b/g, "c1"], [/\bb2\b/g, "c3"]],
+  pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"], [/\b(a2|b5)\b/g, "c1"], [/\bb1\b/g, "b8"], [/\ba1\b/g, "b8"]],
   voltrikane: [[/\ba3 \w+/g, "r run"]], serpentide: [[/\ba3 \w+/g, "c1 slither"]],
+  // Both wings in every pose: the five drawings without them stay out until they are redrawn.
+  arachnixor: [[/\ba1\b/g, "b1"], [/\ba2\./g, "b2."], [/\ba5\.sweep/g, "b4.twirl"], [/\bb3\./g, "b7."], [/\ba5\b/g, "b4"]],
 };
 export const sheetsFor = id => EXTRA[id] || drawnFrom(id)?.sheets || "ab";
 // Whose tracks a fighter plays right now: always the body it is in.

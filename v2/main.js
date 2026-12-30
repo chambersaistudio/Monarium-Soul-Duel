@@ -1,10 +1,10 @@
 import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
-import {practiceView,readPracticeView,matchupView} from './practice-view.js';
+import {practiceView,readPracticeView,matchupView,levelStats,mountLevelStats} from './practice-view.js';
 import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,practiceAbility,setPracticeAbility,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
-import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
+import {glare} from './blind.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
@@ -24,10 +24,10 @@ import {bondChip,chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
 import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
-import { abilitiesOf } from "./abilities.js";
+import { abilitiesOf, costOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
 import { DEX, dexEntry } from "./rpg.js";
-import { ASCENSION, anchorStage, asStage, formName, isForm, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
+import { ASCENSION, anchorStage, asStage, formName, isForm, needsStage, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
 import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
 import {DOING,GATES,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
@@ -77,7 +77,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.12";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.13";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -208,7 +208,11 @@ function drawBattle() {
   const cap = topOf(".battle-deck", height), groundCap = topOf(".dock-center .energy", cap);
   duel.draw(ctx, width, height, Math.min(height, cap + 12), Math.min(height, groundCap + 12));
   clearCards();
+  const { level, k } = glare(duel.p); setHaze(Math.round(k * (level === 2 ? 9 : 2.4) * 10) / 10);
 }
+// Dazzled eyes: only the picture of the arena goes soft. Buttons and health bars are not in it.
+let haze = 0;
+function setHaze(blur) { if (blur !== haze) { haze = blur; document.getElementById("scene").style.filter = blur ? "blur(" + blur + "px)" : ""; } }
 function burstMovie(actor) {
   if (!moviesEnabled() || calm.matches || movie || !duel) return false;
   const fight = duel, mine = actor === fight.p, foe = mine ? fight.e : fight.p;
@@ -419,7 +423,7 @@ function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
  const mine=practiceTechniques(player,localStorage);
  warmDuel(player,mine);warmDuel(enemy,monari[enemy].techniques);
  const view=matchupView(player,enemy);
- modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+practiceSlots(player,localStorage)+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
+ modal('practice-settings','<div class="sheet-head"><div><div class="kicker">Training field</div><h2>'+(during?'Practice duel':'Ready to fight?')+'</h2></div>'+'</div>'+view.versus+button('start',during?'Restart duel':'Fight!','gold fight-now','swords')+(during?button('finish-practice','Finish practice','secondary'):'')+levelStats(player,practiceConfig.player.level)+practiceSlots(player,localStorage)+'<div class="matchup-opponent"><div id="practice-opponent"></div>'+button('random','Random','secondary')+'</div><details class="practice-options"><summary>How ranges work</summary>'+view.legend+'</details>'+view.moves+practiceView(player,enemy,practiceConfig)+(during?'':'<div class="menu-stack">'+button('pick','Pick another fighter')+'</div>'),act=>{
   if(act==='close'){closePanel();return;}
   if(act==='reset'){practiceConfig=practiceSettings();try{localStorage.removeItem(PRACTICE_KEY);}catch{}practiceSetup(player,enemy,during,true);return;}
   practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}
@@ -431,6 +435,7 @@ function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
   if(act==='start'){closePanel();startBattle(player,enemy,'practice');}
  },{back:during?()=>{closePanel();pause();}:()=>pick('practice'),backLabel:during?'Back to pause':'Back to fighters'});
  if(open)overlay.querySelector('.practice-options').open=true;
+ mountLevelStats(overlay,()=>{practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}});
  mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids,value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
 }
 function pick(kind) {
@@ -1039,8 +1044,8 @@ function updateBattleHUD() {
   d.p.techniques.forEach((t, i) => {
     const el = screen.querySelector('[data-attack="tech' + i + '"]');
     const left = d.p.cooldowns[i];
-    el.disabled = busy || left > 0 || d.aura < t.cost || d.p.level < t.level || Boolean(t.revive && !d.canRevive(d.p));
-    el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : left > 0 ? left.toFixed(1) + "s" : t.cost + " Aura";
+    el.disabled = busy || left > 0 || d.aura < costOf(d.p, t) || d.p.level < t.level || needsStage(d.p, t) || Boolean(t.revive && !d.canRevive(d.p));
+    el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : needsStage(d.p, t) ? "Stage " + t.needs : left > 0 ? left.toFixed(1) + "s" : costOf(d.p, t) ? t.cost + " Aura" : "Free";
   });
   const pocket = screen.querySelector('[data-do="duel-bag"]');
   if (pocket) { pocket.disabled = busy || Boolean(d.itemUsed); pocket.lastChild.textContent = d.itemUsed ? "Used" : "Items"; }
@@ -1427,7 +1432,9 @@ function tick(t) {
     }
     else if (panel === "talk") field.linger(elapsed);
     if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); if (fieldFrames % 3 === 1) { const mini = screen.querySelector(".hud-map canvas"); if (mini) field.drawMini(mini); } keepPace(t); }
-  } else if (mode === "battle" && duel) {
+  }
+  if (mode !== "battle" || !duel) setHaze(0);
+  else {
     for (let i = 0; i < steps && !panel && !movie; i++) { duel.update(dt); duel?.coach?.tick(dt); if (!duel) break; }
     drawBattle();
     updateBattleHUD();

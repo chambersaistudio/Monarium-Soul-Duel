@@ -143,3 +143,23 @@ Gifts: Fire burns, Water and Ice slow, Flora poisons, Thunder and Cosmic drain 6
 - New move shapes in `v2/line-kit.js`: `grab` (coil, squeeze, throw), `smash` (leap, both fists), `spikes` (rock spikes run along the ground), `gale` (wing gusts).
 - A move with `grand` plays a Soul Burst ending at a smaller size (typhoon, tsunami, thunderhead, vines, petals).
 - Voltrikane's fireballs are drawn in code under his feet and roll (`v2/wheels.js`; measure with `tools/hd-art/wheels/measure.py`).
+
+## Moves that need a grown body (3.13)
+
+A technique with `needs: 2` or `needs: 3` can sit in a slot from the start, but only works in that stage or higher (`needsStage` in `v2/stages.js`). The button and the move show "Stage 2". It is never learned before the level that opens the stage, never a starting move, and an opponent only brings it if it starts in that stage. Such moves are about a fifth stronger for their price, because a higher stage gets Aura back slowly. Tidelash: Twin Tide Blades, Tide Whip, Seven Seas Cut. Arachnixor: Take Flight, Ashwing Gale, Skyfall Talon, Cinder Cyclone.
+
+## Blinded (3.13)
+
+`v2/blind.js`. **Dazzled** lasts 4 seconds, **Blinded** 1.8. Light Special attacks dazzle 15% of the time. Dazzle Field blinds 30% and dazzles 45%, a Light Soul Burst 35% and 35%. Eyes are safe for 7 seconds afterwards.
+
+- A player sees a hazy or nearly white arena. Buttons, health bars and names stay sharp. It fades in and out once and never flickers.
+- An opponent notices attacks less often and later.
+- A blinded attacker aims beside the target (16% or 50% of attacks), so the attack really goes past. Anything that touches still counts.
+
+## Uvee (3.13)
+
+He learns twelve moves nobody else has, in nine elements, with two heals and a timed counter (Gravity Snap). In Astral Bloom he either hits 15% harder (Cosmic Resonance) or pays no Aura for moves (Boundless Sky, level 12). To pay for it his body is weaker: 70 HP, 26 Defense, 46 Sp. Defense.
+
+## Stats before a practice duel (3.13)
+
+`levelStats` in `v2/practice-view.js` shows every stat now and at level 100, for each stage. A level adds 3 HP and 2.2% damage; Defense, Speed and Aura come with the Monari and its stage.

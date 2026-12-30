@@ -52,21 +52,28 @@ export function createBattleLogRouter(pool: Pool, requireAdmin: RequestHandler):
 
 // Everything worth knowing about the last days, small enough to read.
 export async function digest(pool: Pool, days: number) {
-  const { rows } = await pool.query("SELECT id, app, device, kind, result, seconds, mine, foe, log->'tally' AS tally, log->'flags' AS flags, log->'crit' AS crit, log->'sides' AS sides FROM battle_logs WHERE received_at > now() - ($1 || ' days')::interval ORDER BY received_at DESC LIMIT 5000", [String(days)]);
+  const { rows } = await pool.query("SELECT id, app, device, kind, result, seconds, mine, foe, log->'tally' AS tally, log->'flags' AS flags, log->'crit' AS crit, log->'sides' AS sides, log->>'rival' AS rival, (log->>'helped')::boolean AS helped FROM battle_logs WHERE received_at > now() - ($1 || ' days')::interval ORDER BY received_at DESC LIMIT 5000", [String(days)]);
   return summarize(rows, days);
 }
-type Row = { id: string; app: string; device: string; kind: string; result: string; seconds: number; mine: string; foe: string; tally: Record<string, Tally>; flags: { code: string; n: number; detail: unknown }[]; crit: [number, number]; sides: { id: string; lv: number }[][] };
+type Row = { id: string; app: string; device: string; kind: string; result: string; seconds: number; mine: string; foe: string; tally: Record<string, Tally>; flags: { code: string; n: number; detail: unknown }[]; crit: [number, number]; sides: { id: string; lv: number }[][]; rival?: string | null; helped?: boolean | null };
+// A practice duel against somebody who only stands there says nothing about balance: every hit
+// lands and nobody answers. It is counted as a duel, checked for mistakes, and kept out of
+// every number about winning, hitting and damage. Older records don't say how the rival
+// behaved, so there a rival that never attacked counts as standing still.
+export const counts = (r: Pick<Row, 'kind' | 'tally' | 'rival' | 'helped'>) => r.kind !== 'practice' || !r.helped && (r.rival ? r.rival === 'normal' : Object.entries(r.tally || {}).some(([key, t]) => key.startsWith('1:') && !/:(guard|step)$/.test(key) && t.use > 0));
 export function summarize(rows: Row[], days: number) {
   const moves = new Map<string, Tally & { battles: number }>(), flags = new Map<string, { n: number; battles: number; examples: unknown[] }>(), fighters = new Map<string, { played: number; won: number; lost: number }>(), kinds: Record<string, { n: number; win: number; lose: number; left: number; seconds: number }> = {}, crit: [number, number] = [0, 0];
+  let still = 0; const keepFlags = (r: Row) => {for (const f of r.flags || []) { const x = flags.get(f.code) || { n: 0, battles: 0, examples: [] }; x.n += f.n; x.battles++; if (x.examples.length < 4) x.examples.push({ battle: r.id.slice(0, 8), app: r.app, detail: f.detail }); flags.set(f.code, x); } };
   for (const r of rows) {
     const real = r.kind !== 'practice', k = kinds[r.kind] ||= { n: 0, win: 0, lose: 0, left: 0, seconds: 0 }; k.n++; k.seconds += r.seconds; if (r.result === 'win') k.win++; else if (r.result === 'lose') k.lose++; else k.left++;
     crit[0] += r.crit?.[0] || 0; crit[1] += r.crit?.[1] || 0;
     if (real) { const f = fighters.get(r.mine) || { played: 0, won: 0, lost: 0 }; f.played++; if (r.result === 'win') f.won++; if (r.result === 'lose') f.lost++; fighters.set(r.mine, f); }
+    if (!counts(r)) { still++; keepFlags(r); continue; }
     for (const [key, t] of Object.entries(r.tally || {})) { const [side, id, stage, move] = key.split(':'), name = (side === '0' ? 'player ' : 'rival ') + id + ' s' + stage + ' ' + move, m = moves.get(name) || { battles: 0, use: 0, hit: 0, guard: 0, perfect: 0, miss: 0, dodge: 0, crit: 0, counter: 0, dmg: 0, want: 0 }; m.battles++; for (const f of ['use', 'hit', 'guard', 'perfect', 'miss', 'dodge', 'crit', 'counter', 'dmg', 'want'] as const) m[f] += t[f] || 0; moves.set(name, m); }
-    for (const f of r.flags || []) { const x = flags.get(f.code) || { n: 0, battles: 0, examples: [] }; x.n += f.n; x.battles++; if (x.examples.length < 4) x.examples.push({ battle: r.id.slice(0, 8), app: r.app, detail: f.detail }); flags.set(f.code, x); }
+    keepFlags(r);
   }
   for (const k of Object.values(kinds)) k.seconds = Math.round(k.seconds / k.n);
-  return { days, battles: rows.length, devices: new Set(rows.map(r => r.device)).size, kinds, crit: { got: crit[0], expected: Math.round(crit[1] * 10) / 10 }, fighters: Object.fromEntries([...fighters].sort((a, b) => b[1].played - a[1].played)), flags: Object.fromEntries(flags),
+  return { days, battles: rows.length, standingStill: still, devices: new Set(rows.map(r => r.device)).size, kinds, crit: { got: crit[0], expected: Math.round(crit[1] * 10) / 10 }, fighters: Object.fromEntries([...fighters].sort((a, b) => b[1].played - a[1].played)), flags: Object.fromEntries(flags),
     moves: Object.fromEntries([...moves].sort((a, b) => b[1].use - a[1].use).slice(0, 160).map(([name, m]) => [name, { ...m, want: Math.round(m.want), each: m.use ? Math.round(m.dmg / m.use * 10) / 10 : 0 }])) };
 }
 // Once a day the last week goes into the service log, and very old records go away.

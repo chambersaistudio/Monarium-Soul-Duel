@@ -5,7 +5,7 @@ export const uvee = {
  id:'uvee', name:'Uvee', element:'cosmic', elementLabel:'Cosmic', color:'#c6abff', code:'Astral',
  className:'Cosmic ranged attacker', role:'Special attacker / controller', recovery:.91,
  profile:{slug:'uvee',elements:['Cosmic'],taxonomies:['Astral'],capabilities:['Floating','Tails','Hands','Aura','Barrier']},
- stats:{hp:92,attack:32,defense:35,specialAttack:78,specialDefense:58,speed:62,aura:58,soulSync:70,level:7},
+ stats:{hp:70,attack:32,defense:26,specialAttack:78,specialDefense:46,speed:62,aura:58,soulSync:70,level:7},
  ability:{id:'cosmic-resonance',name:'Cosmic Resonance',description:'Soul Burst activates Astral Bloom for 8 seconds: special attacks deal 15% more damage. Remains Cosmic; no healing or invulnerability.',modifiers:{}},
  moves:['Twin-Tail Sweep','Halo Glide','Star Pulse','Astral Bloom'], affinity:'Cosmic control',
  notes:'Erix’s floating Aether partner. Open-palmed energy pulses, waves and timed reflective barriers control distance. Physical offense uses two ribbon tails or a shielded glide, never a boxing combo. Astral Bloom reveals galaxy eyes, starfield ears and constellation markings.',

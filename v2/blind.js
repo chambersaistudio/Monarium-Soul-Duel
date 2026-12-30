@@ -1,0 +1,49 @@
+// Light so bright that it hurts. Two strengths: Dazzled is a soft bright haze for four
+// seconds, Blinded is almost nothing but white for under two. It works on both sides. A
+// player sees less of the arena (the buttons and health bars stay sharp), and an opponent
+// notices attacks late. Whoever can't see well may aim beside the target, so the attack
+// really goes past; nothing that touches ever turns into a miss.
+export const BLIND = Object.freeze({
+  1: { name: "Dazzled", word: "DAZZLED", time: 4, stray: .16, notice: .55, late: .10 },
+  2: { name: "Blinded", word: "BLINDED", time: 1.8, stray: .5, notice: .12, late: .30 },
+  rest: 7, aside: .20,
+});
+// How likely a clean hit is to do it: [blinded, dazzled].
+const FLASH = { "library-light-8": [.30, .45] };
+export function flashOf(action) {
+  const t = action?.technique; if (t?.flash) return t.flash;
+  if (String(t?.element || action?.element || "").toLowerCase() !== "light") return null;
+  if (action.move === "signature") return [.35, .35];
+  if (!t || !(t.power > 0) || t.category !== "Special") return null;
+  return FLASH[t.id] || [0, .15];
+}
+export const blindness = actor => actor?.conditions?.blind?.left > 0 ? actor.conditions.blind.level : 0;
+// Called once for an attack that landed clean. Gives the word to show, or "".
+export function dazzle(target, action, random) {
+  const odds = !action.flashed && flashOf(action); if (!odds) return "";
+  action.flashed = true;
+  if (target.hp <= 0 || target.conditions.blind?.left > 0 || target.conditionImmunity.blind > 0) return "";
+  const roll = random(), level = roll < odds[0] ? 2 : roll < odds[0] + odds[1] ? 1 : 0; if (!level) return "";
+  target.conditions.blind = { left: BLIND[level].time, full: BLIND[level].time, level }; return BLIND[level].word;
+}
+// Which way a blinded attacker aims: 0, or a step to one side of the target.
+export const strayOf = (actor, random) => { const level = blindness(actor); return level && random() < BLIND[level].stray ? BLIND.aside : 0; };
+// How much of the picture is gone, from 0 to 1: quick to come, slow to leave. Never flickers.
+export function glare(actor) {
+  const s = actor?.conditions?.blind; if (!(s?.left > 0)) return { level: 0, k: 0 };
+  const k = Math.min(1, (s.full - s.left) / .18, s.left / Math.min(.9, s.full * .5)); return { level: s.level, k: k * k * (3 - 2 * k) };
+}
+export function drawGlare(ctx, w, h, actor, x, y) {
+  const { level, k } = glare(actor); if (!k) return;
+  const light = ctx.createRadialGradient(x, y, 0, x, y, Math.hypot(w, h) * .8), a = (level === 2 ? .90 : .42) * k;
+  light.addColorStop(0, `rgba(255,253,240,${Math.min(1, a * 1.08)})`); light.addColorStop(.45, `rgba(255,248,222,${a * .92})`); light.addColorStop(1, `rgba(255,244,205,${a * .74})`);
+  ctx.save(); ctx.fillStyle = light; ctx.fillRect(0, 0, w, h); ctx.restore();
+}
+// Little lights turning over the head of whoever can't see.
+export function drawDazed(ctx, actor, time, size) {
+  const { level, k } = glare(actor), box = actor?.box; if (!k || !box) return;
+  const x = (box.left + box.right) / 2, y = box.top - size * .02, n = level === 2 ? 5 : 3;
+  ctx.save(); ctx.globalAlpha *= k;
+  for (let i = 0; i < n; i++) { const a = time * 4 + i / n * Math.PI * 2, px = x + Math.cos(a) * size * .15, py = y + Math.sin(a) * size * .035, r = size * (.020 + .006 * Math.sin(a)); ctx.fillStyle = "#fff6c4"; ctx.strokeStyle = "#8a6a1e"; ctx.lineWidth = Math.max(1, size * .004); ctx.beginPath(); for (let p = 0; p < 8; p++) { const q = p / 8 * Math.PI * 2 + a, d = p % 2 ? r * .45 : r; ctx.lineTo(px + Math.cos(q) * d, py + Math.sin(q) * d); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}

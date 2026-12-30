@@ -27,7 +27,7 @@ export const TIPS = {
   "duskhare": { a: "isdShtkocQjqgQfNZplhaWjknfgYcqgdaMdrmaaNdskQkPSs", b: "dbcKdsgZdPesfhZLfsjZfVbsgaaUbshrYKhtkqcVkrceYJcs" },
   "fernix": { a: "rqkGrqvSe8jrrWkAmruIuIasxUoEYsmTc8lqqLoDiqtbj9td", b: "oUg8mquTg8kroNjCirtVc9ljvThCkmrGlAiqvZnFespRd6mi" },
   "flareodon": { a: "uoqOus-alFyczopGypsVnDkrwacAltvatNtsznuQwryVX6rf", b: "rUn7psxSqIsrvsrNutrXh9jntKlAqsrslArswrV7vsqri6qs" },
-  "flarepaw": { a: "off6ntrUg7ltoTiFmjkOfCcotZa7jsjbd6itlse7ltsgY7ft", b: "pSd7mtpJjBnsnWiEmspOb8ZtqTd8mtpMnFntlXiFltnNjClt", c: "pod8ptsUd9ntqVd9mtreiGmsoMe6ispab8ottQc5atyWlEos" },
+  "flarepaw": { a: "off6ntrUg7ltoTiFmjkOfCcotZa7jsjbd6itlse7ltsgY7ft", b: "pSd7mtpJjBnsnWiEmspOb8ZtqTd8mtpMnFntlXiFltnNjClt", c: "lXi8kstVi9ksuSh7nstVi9kstVi9kssVh7mslXi8ksuSh7ns" },
   "flarevoltus": { a: "kZfAVqzPyMqXtmjWsomVX7Zsrcb6regib5cogUY8YrrlhPro", b: "jYZ7XsxSpMkcnofGlroRWATruLuKjto9n7YstneOspijY6hm" },
   "foamlet": { a: "oVkIerzdqLzdwdqNnltHs9kpxjiAwjwcfCskoeeDgryNwJrZ", b: "rhg9kovXnFsfregLmsuSfBcryNg5hhsLmBjqvXa7jsrJqBlj" },
   "frostrend": { a: "milHlrxSiBkrsqoNrrqakGbrvTeAntoci9oqqLiEmtwfpKsk", b: "opg8nrzXuSlnmlkIlrtPb5fpwOoGjrnYgAlsoIi8flqMg5ht" },

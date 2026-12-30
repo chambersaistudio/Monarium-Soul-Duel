@@ -90,7 +90,7 @@ export const COMBOS = {
   mueclis: ["a2:claw b2^kick a5:tail", "b5:palm a5:tail b2:kick", "b4~kick a2:claw b2^kick"],
   spinlet: ["a2:claw b2:bite", "a5:body b2:bite", "a2:claw a5:body"],
   webburn: ["a2:whip a5:whip b4~whip", "b2:whip b4~whip b7!body", "a5:whip a2:whip b7!body"],
-  arachnixor: ["a2:blade b2:claw a5:blade b7_claw", "b2:claw a5:blade b4~blade", "a5:blade b5:claw a2:blade b7_claw"],
+  arachnixor: ["b2:claw b4~blade b7_claw", "b4~blade b2:claw b5:claw", "b2:claw b5:claw b4~blade b7_claw"],
   corali: ["a2:claw b2:horn", "a5:tail b2:horn", "b4~tail a2:claw"],
   coravyn: ["a2:claw a5:tail b2:horn", "b2:horn a2:claw b4~tail", "a5:tail a2:claw b7!body"],
   coralyth: ["a2:claw b2:kick a5:tail b7_claw", "b5:claw a5:tail b2:kick", "a5:tail a2:claw b4~tail b7_claw"],
@@ -124,7 +124,7 @@ export const COMBOS = {
   "inferx-reaper": ["a2:claw a5:tail b2^claw", "b5:claw b4~kick a5:tail", "b4~kick a2:claw b7_claw"],
   "hell-sovereign": ["a2:claw b4~claw a5:tail b7_claw", "b2^claw b4~claw a2:claw", "b4~claw a2:claw a5:tail b2^claw"],
   // The Pillars
-  tidelet: ["a2:claw b2:bite", "a5:tail b2:bite", "a2:claw b4~tail"],
+  tidelet: ["b2:bite a5:tail", "b3:body a5:tail", "a5:tail b4~tail"],
   tidelash: ["a2:claw b2^kick a5:tail", "b5:claw a5:tail b2^kick", "b4~tail a2:claw b7_claw"],
   aquari: ["a2:palm b2:body", "a5:tail a2:palm", "b4~tail b2:body"],
   aquarion: ["a2:palm b2^kick a5~wing", "b5:palm b4~tail b2^kick", "a5~wing a2:palm b7!body"],

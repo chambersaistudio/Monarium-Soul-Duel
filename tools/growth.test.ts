@@ -13,7 +13,7 @@ test('after its first four moves every Monari learns one new move every five lev
 test('every mastery move has poses its Monari can strike, connects or helps, and stays within its budget',()=>{
  for(const [id,moves] of Object.entries(MASTERY_MOVES) as any)for(const move of moves){
   const t=moveLibrary(id).find((m:any)=>m.id===move.id);assert.ok(t,move.id);assert.ok(validTrack(id,trackFor(id,{technique:t,kind:t.kind,move:t.clip})),move.id);assert.ok(t.summary.length>20);
-  const d=duel(id,{level:50,loadout:[t.id,...defaultLoadout(id).slice(1)]});d.p.aura=100;d.p.hp=Math.round(d.p.max/2);const before=[d.e.hp,d.p.hp,d.p.boosts.length,d.skyType,d.p.aura-t.cost];
+  const d=duel(id,{level:50,loadout:[t.id,...defaultLoadout(id).slice(1)]});if(t.needs){assert.ok(t.level>=(t.needs===3?40:20),t.id+' comes after its body');assert.equal(d.move('tech0'),false,t.id+' waits for stage '+t.needs);d.p.stage=t.needs;}d.p.aura=100;d.p.hp=Math.round(d.p.max/2);const before=[d.e.hp,d.p.hp,d.p.boosts.length,d.skyType,d.p.aura-t.cost];
   if(t.profile?.travel===0&&t.kind==='melee')d.startAction(d.e,'strike');run(d,t.profile?.travel===0&&t.kind==='melee'?.12:0);assert.ok(d.move('tech0'),move.id);run(d,3);
   if(t.power)assert.ok(d.e.hp<before[0],move.id+' lands');else assert.ok(d.p.hp>before[1]||d.p.boosts.length>before[2]||d.skyType!==before[3]||d.p.aura>before[4],move.id+' helps');
  }});

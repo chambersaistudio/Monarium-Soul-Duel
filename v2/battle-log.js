@@ -12,7 +12,8 @@
 // every error, and no value it returns is used.
 import { ART_API } from "./art-settings.js";
 import { monari } from "./data.js";
-import { elementsAt, stageOf, statsAt } from "./stages.js";
+import { costOf } from "./abilities.js";
+import { elementsAt, needsStage, stageOf, statsAt } from "./stages.js";
 import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts";
 
 export const LOG_VERSION = 1;
@@ -54,13 +55,13 @@ export class BattleLog {
   // A button. `ok` is what the game answered; `why` is why it should have said no.
   input(move, ok) {
     const d = this.duel, a = d.p, slot = /^tech[0-3]$/.test(move) ? Number(move[4]) : -1, t = slot >= 0 ? a.techniques[slot] : null, was = this.before; this.before = null;
-    const why = !was ? "" : was.over ? "over" : was.busy ? "busy" : was.stun ? "stunned" : t && was.cool[slot] > 0 ? "cooldown" : t && a.level < t.level ? "level" : t?.revive && !was.revive ? "nobody" : ["strike", "heavy"].includes(move) && was.basic > 0 ? "resting" : move === "signature" && was.soul < 100 ? "soul" : move === "step" && was.step > 0 ? "cooldown" : was.aura < (t?.cost ?? (move === "guard" ? 8 : move === "cast" ? 28 : 0)) ? "aura" : "";
+    const why = !was ? "" : was.over ? "over" : was.busy ? "busy" : was.stun ? "stunned" : t && was.cool[slot] > 0 ? "cooldown" : t && a.level < t.level ? "level" : t && was.young[slot] ? "stage" : t?.revive && !was.revive ? "nobody" : ["strike", "heavy"].includes(move) && was.basic > 0 ? "resting" : move === "signature" && was.soul < 100 ? "soul" : move === "step" && was.step > 0 ? "cooldown" : was.aura < ((t ? was.price[slot] : undefined) ?? (move === "guard" ? 8 : move === "cast" ? 28 : 0)) ? "aura" : "";
     this.put("in", a, [t?.id || move, ok ? 1 : 0, ok ? "" : why]);
     if (was && ok === Boolean(why)) this.flag(ok ? "button-should-fail" : "button-ignored", { move: t?.id || move, why, was });
   }
-  remember() { const d = this.duel, a = d.p; this.before = { over: Boolean(d.over || d.loading), busy: Boolean(a.act) || a.lock > 0 || a.hp <= 0, stun: a.conditions?.stun?.left > 0, cool: [...a.cooldowns], basic: a.basicLock, soul: a.burst, step: a.stepLock, aura: a.aura, revive: d.canRevive(a) }; }
+  remember() { const d = this.duel, a = d.p; this.before = { over: Boolean(d.over || d.loading), busy: Boolean(a.act) || a.lock > 0 || a.hp <= 0, stun: a.conditions?.stun?.left > 0, cool: [...a.cooldowns], basic: a.basicLock, soul: a.burst, step: a.stepLock, aura: a.aura, revive: d.canRevive(a), young: a.techniques.map(t => needsStage(a, t)), price: a.techniques.map(t => costOf(a, t)) }; }
   start(a, act, aura) {
-    const cost = act.technique?.cost ?? { guard: 8, cast: 28 }[act.move] ?? 0; this.row(a, moveId(act)).use++; this.put("act", a, [moveId(act), r2(aura), r2(a.aura)]);
+    const cost = (act.technique ? costOf(a, act.technique) : undefined) ?? { guard: 8, cast: 28 }[act.move] ?? 0; this.row(a, moveId(act)).use++; this.put("act", a, [moveId(act), r2(aura), r2(a.aura)]);
     if (!a.practice?.infiniteAura && !near(aura - a.aura, cost, .01) && Math.abs(aura - a.aura - cost) > .02) this.flag("aura-cost", { id: a.id, move: moveId(act), paid: r2(aura - a.aura), cost });
   }
   // Right before an attack spends its bonuses: which ones count?
@@ -112,7 +113,7 @@ export class BattleLog {
   close(result, extra = {}) {
     if (this.closed) return null; this.closed = true; const d = this.duel, seconds = Math.round(d.clock * 10) / 10;
     if (seconds > 300) this.flag("very-long", { seconds });
-    return { v: LOG_VERSION, id: newId(), at: new Date().toISOString(), result, kind: d.kind, seconds, ...this.about, ...extra, sides: this.sides, left: [d.p.hp, d.e.hp], item: d.itemUsed || "", crit: [this.crit[0], r2(this.crit[1])], slow: this.slow || {}, tally: this.tally, flags: this.flags, events: this.events, cut: this.cut };
+    return { v: LOG_VERSION, id: newId(), at: new Date().toISOString(), result, kind: d.kind, seconds, ...(d.practice ? { rival: d.practice.behavior, helped: ["infiniteHP", "infiniteAura", "infiniteBurst", "noCooldowns"].some(k => d.practice.player[k] || d.practice.enemy[k]) } : {}), ...this.about, ...extra, sides: this.sides, left: [d.p.hp, d.e.hp], item: d.itemUsed || "", crit: [this.crit[0], r2(this.crit[1])], slow: this.slow || {}, tally: this.tally, flags: this.flags, events: this.events, cut: this.cut };
   }
 }
 const newId = () => globalThis.crypto?.randomUUID?.() || "00000000-0000-4000-8000-" + String(Date.now()).slice(-12).padStart(12, "0");

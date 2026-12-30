@@ -8,6 +8,7 @@ import {monari} from '../v2/data.js';
 import {asStage,elementsAt} from '../v2/stages.js';
 import {DEX,DEX_ELEMENTS,codexForms} from '../v2/rpg.js';
 import {codexView} from '../v2/rpg-views.js';
+import {moveLibrary} from '../v2/loadouts.js';
 import {genderOf,gendersOf,rollGender} from '../v2/genders.js';
 import {BONDERS} from '../v2/bonders.js';
 import {PILLARS} from '../v2/story/cast.js';
@@ -49,6 +50,8 @@ test('the Pillars bring their own Monari, and every one of them is in the Codex'
  const own:any={taren:['mosslet','sproutodon','noctyst','vivix-flora'],marina:['aquari','tidelet','serpentide','celphin'],vaela:['puffri','zephyroo','sylphox','halotus']};
  for(const [who,team] of Object.entries(own) as any){assert.deepEqual((BONDERS as any)[who].team,team);for(const id of team)assert.ok(DEX.some((f:any)=>f.id===id),id);assert.ok((PILLARS as any)[who].team.every(([id]:any)=>team.includes(id)),who);}
 });
-test('Tidelet’s line draws its water blades for blade moves only',()=>{
- const d=make('tidelet','miko');d.move('tech0');assert.ok(usesBlades(d.p,d.p.act));run(d,3);d.p.cooldowns=[0,0,0,0];d.p.aura=95;d.move('tech2');assert.ok(!usesBlades(d.p,d.p.act));assert.match(STAGE_TRACKS.tidelash.moves['tidelet-0'],/whip/);
+test('Tidelet’s line draws its water blades for blade moves only, and only a standing body can swing them',()=>{
+ const d=make('tidelet','miko');d.move('tech0');assert.ok(!usesBlades(d.p,d.p.act),'a tackle has no blades');run(d,3);
+ const whip:any=moveLibrary('tidelet').find((t:any)=>t.id==='tidelet-tide-whip');assert.equal(whip.needs,2);d.p.techniques[1]={...whip,level:1};d.p.cooldowns=[0,0,0,0];d.p.aura=95;
+ assert.equal(d.move('tech1'),false);d.p.stage=2;assert.ok(d.move('tech1'));assert.ok(usesBlades(d.p,d.p.act));
 });

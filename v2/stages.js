@@ -43,6 +43,9 @@ export const stageOf = (id, stage) => stagesOf(id).find(s => s.stage === stage) 
 export const elementsAt = (monari, id, stage = 1) => { for (let n = stage; n > 1; n--) { const own = stageOf(id, n)?.elements; if (own) return own; } return monari[id].profile.elements; };
 // The same Monari with the elements of one stage, for anything that reads `profile.elements`.
 export const asStage = (monari, id, stage = 1) => { const m = monari[id], elements = elementsAt(monari, id, stage); return elements === m.profile.elements ? m : { ...m, elements, profile: { ...m.profile, elements } }; };
+// Some moves need a grown body: blades that only a standing one can swing, wings that only
+// the last stage has. They can sit in a slot from the start and wait there.
+export const needsStage = (actor, technique) => (technique?.needs || 1) > (actor.stage || 1);
 export const stageSkin = (id, stage) => stage > 1 && stageOf(id, stage)?.art ? stageOf(id, stage).id : id;
 export const stageName = (monari, id, stage) => stageOf(id, stage)?.name || monari[id].name;
 

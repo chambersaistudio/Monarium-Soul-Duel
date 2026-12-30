@@ -77,9 +77,9 @@ export function equipTechnique(save,id,slot,key) {
 // What an opponent brings. Young ones use their natives; from level 14 they
 // also use what they have learned since, keeping one of each kind of reach so a
 // fight never becomes four blasts in a row.
-export function opponentLoadout(id, level) {
+export function opponentLoadout(id, level, stage = 1) {
   if (level < 14) return defaultLoadout(id);
-  const own = t => t.shared || t.fromCatalog ? 0 : 1, m = monari[id], learned = moveLibrary(id).filter(t => knows(t, level) && !t.variantOf).sort((a, b) => (own(b) - own(a)) || b.level - a.level || a.id.localeCompare(b.id));
+  const own = t => t.shared || t.fromCatalog ? 0 : 1, m = monari[id], learned = moveLibrary(id).filter(t => knows(t, level) && !t.variantOf && (t.needs || 1) <= stage).sort((a, b) => (own(b) - own(a)) || b.level - a.level || a.id.localeCompare(b.id));
   const picked = [], add = t => { if (t && picked.length < 4 && !picked.includes(t.id)) picked.push(t.id); };
   for (const types of [['rush'], ['long', 'mid', 'ground'], ['stand', 'heal']]) add(learned.find(t => types.includes(moveType(m, t)) && !picked.includes(t.id)));
   learned.filter(t => t.power > 0).forEach(add); defaultLoadout(id).map(key => learned.find(t => t.id === key)).forEach(add);

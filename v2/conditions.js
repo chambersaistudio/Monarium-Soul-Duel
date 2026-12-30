@@ -1,11 +1,12 @@
 import {CONDITION_RULES} from './move-library.js';
 import {shiftSync} from './progression.js';
 import {addBoost,steadyBonus} from './abilities.js';
+import {BLIND} from './blind.js';
 import {stageRule} from './stages.js';
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export const PRISON=Object.freeze({longest:1,immunity:8,word:{ice:'FROZEN',crystal:'SEALED'}});
 export function initializeConditions(actor){actor.conditions={};actor.conditionImmunity={};actor.dotRemainder=0;}
-export function conditionLabels(actor){return [...(actor.aloft?.left>.3?['In the air']:actor.landed>0?['Landed '+Math.ceil(actor.landed)+'s']:[]),...Object.entries(actor.conditions||{}).filter(([,s])=>s.left>0).map(([id,s])=>(s.prison==='ice'?'Frozen':s.prison?'Sealed':CONDITION_RULES[id].name)+' '+Math.ceil(s.left)+'s')];}
+export function conditionLabels(actor){return [...(actor.aloft?.left>.3?['In the air']:actor.landed>0?['Landed '+Math.ceil(actor.landed)+'s']:[]),...Object.entries(actor.conditions||{}).filter(([,s])=>s.left>0).map(([id,s])=>(s.prison==='ice'?'Frozen':s.prison?'Sealed':id==='blind'?BLIND[s.level].name:CONDITION_RULES[id].name)+' '+Math.ceil(s.left)+'s')];}
 export const movementScale=(actor,sky='')=>(actor.conditions?.slow?.left>0?.78:1)*steadyBonus(actor,'speed',sky)*stageRule(actor).speed;
 export const cleanse=actor=>{const had=Object.keys(actor.conditions).length>0||actor.boosts?.some(b=>b.name==='Weakened');actor.conditions={};actor.boosts=(actor.boosts||[]).filter(b=>b.name!=='Weakened');return had;};
 // `firm`: the target is in the middle of a move this blow is too light to stop.
@@ -31,6 +32,6 @@ export function tickConditions(actor,dt,active){
  for(const [id,status]of Object.entries(actor.conditions)){
   const elapsed=Math.min(dt,status.left),rule=CONDITION_RULES[id];
   if(active&&actor.hp>0&&rule.dps){actor.dotRemainder+=actor.max*rule.dps*elapsed;const damage=Math.floor(actor.dotRemainder);actor.dotRemainder-=damage;actor.hp=Math.max(0,actor.hp-damage);}
-  status.left=Math.max(0,status.left-dt);if(status.left<=0){delete actor.conditions[id];if(id!=='stun')actor.conditionImmunity[id]=2;}
+  status.left=Math.max(0,status.left-dt);if(status.left<=0){delete actor.conditions[id];if(id!=='stun')actor.conditionImmunity[id]=id==='blind'?BLIND.rest:2;}
  }
 }

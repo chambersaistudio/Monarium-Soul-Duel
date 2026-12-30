@@ -24,7 +24,7 @@
 | 10 | Blazing Palm Chain ★ | Fire | Physical | Run-up | 30 | 32 | 6s | Damage only. |
 | 15 | Ignition Kata | Fire | Status | Support | — | 16 | 12s | Damage +20% for 8s |
 | 20 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 25 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 25 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 30 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 35 | Thunder Palm | Thunder | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 40 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
@@ -74,7 +74,7 @@
 | 40 | Nature’s Cry | Water | Status | Support | — | 17 | 14s | Brings rain for 12s |
 | 45 | Iron Fist | Steel | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 50 | Glacier Rush | Ice | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 55 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 55 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 60 | Typhoon Kicks | Water | Physical | Run-up | 32 | 26 | 6.5s | Damage only. |
 | 65 | Frost Palm | Ice | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 70 | Abyssal Hammer | Water | Physical | Run-up | 42 | 33 | 9.5s | Pushes back on a clean hit |
@@ -116,7 +116,7 @@
 | 50 | Thorn Cage | Flora | Physical | Ground strike | 32 | 26 | 7s | Target takes 18% more damage for 6s |
 | 55 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
 | 60 | Canopy Ward | Flora | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 65 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 65 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 70 | Sunfall | Flora | Physical | Ground strike | 42 | 33 | 10s | Brings sunlight for 12s |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
@@ -195,7 +195,7 @@
 | 25 | Thunder Fist | Thunder | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 30 | Lumen Slash | Light | Physical | Long range | 26 | 28 | 5.5s | Damage only. |
 | 35 | Iron Fist | Steel | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 40 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 40 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 45 | Ember Fist | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 50 | Inner Stillness | Neutral | Status | Support | — | 14 | 12s | Clears conditions · +15 Sync · Damage +15% for 8s |
 | 55 | Lumen Fist | Light | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
@@ -321,7 +321,7 @@
 | 20 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
-| 35 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 35 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 40 | Twin Gusts | Wind | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 45 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 50 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -346,9 +346,9 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 32 | 35 | 78 | 58 | 62 | 135 |
+| 70 | 32 | 26 | 78 | 46 | 62 | 135 |
 
-**Abilities:** Cosmic Resonance (from the start), Gravity Well (unlocks at Lv. 12), Starlit Calm (unlocks at bond level 6)
+**Abilities:** Cosmic Resonance (from the start), Boundless Sky (unlocks at Lv. 12), Gravity Well (unlocks at bond level 6)
 
 **Always has:** Basic: Binary Pulse (Long range) · Charged: Ribbon Whip (Counter) · Soul Burst: Astral Bloom (Long range)
 
@@ -359,22 +359,27 @@
 | 7 | Mirror Veil ★ | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 10 | Halo Glide ★ | Cosmic | Special | Run-up | 22 | 24 | 5.5s | Damage only. |
 | 15 | Starlight Mend | Cosmic | Status | Support | — | 22 | 14s | Restores 13% HP · Clears conditions |
-| 20 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 25 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 30 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 35 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
-| 40 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
-| 45 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 50 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 55 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
-| 60 | Event Horizon | Cosmic | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura |
-| 65 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
+| 20 | Borrowed Thunder | Thunder | Special | Ground strike | 28 | 24 | 6s | Disrupts 7 Sync |
+| 25 | Moonfall | Stone | Special | Ground strike | 31 | 26 | 7s | Damage only. |
+| 30 | Gravity Snap | Cosmic | Special | Counter | 40 | 24 | 8s | Pushes back on a clean hit |
+| 35 | New Moon | Dark | Special | Long range | 31 | 25 | 6.5s | Drains 8 Aura |
+| 40 | Event Horizon | Cosmic | Special | Ground strike | 32 | 26 | 7.5s | Drains 12 Aura |
+| 45 | Comet’s Tail | Ice | Special | Long range | 33 | 26 | 7s | Slow · 3s |
+| 50 | Solar Flare | Fire | Special | Ground strike | 36 | 29 | 8s | Burn · 4s |
+| 55 | Petal Nebula | Flora | Special | Ground strike | 36 | 29 | 8s | Slow · 2s |
+| 60 | Moon Tide | Water | Special | Ground strike | 39 | 31 | 9s | Pushes back on a clean hit |
+| 65 | Wishing Star | Light | Status | Support | — | 34 | 20s | Restores 28% HP |
 | 70 | Supernova | Cosmic | Special | Long range | 42 | 33 | 10s | Damage only. |
+| 999 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 999 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 999 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
@@ -599,21 +604,21 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Gleam Dash ★ | Light | Physical | Run-up | 18 | 18 | 3.5s | Damage only. |
-| 3 | Sun Spark ★ | Light | Special | Long range | 23 | 24 | 4.5s | Damage only. |
+| 3 | Sun Spark ★ | Light | Special | Long range | 23 | 24 | 4.5s | 15% chance to dazzle |
 | 7 | Solar Fang ★ | Light | Physical | Run-up | 26 | 30 | 6s | Damage only. |
-| 10 | Prism Flare ★ | Light | Special | Counter | 30 | 26 | 8s | Disrupts 8 Sync |
+| 10 | Prism Flare ★ | Light | Special | Counter | 30 | 26 | 8s | 15% chance to dazzle · Disrupts 8 Sync |
 | 15 | Sunbathe | Light | Status | Support | — | 17 | 14s | Restores 6% HP · Brings sunlight for 12s |
-| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 25 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 30 | Prism Claw | Light | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 35 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
-| 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 45 | Arc Claw | Thunder | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 55 | Slipstream Rush | Wind | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 60 | Flash Fang | Light | Physical | Run-up | 32 | 26 | 6.5s | Disrupts 8 Sync |
-| 65 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
-| 70 | High Noon | Light | Special | Long range | 42 | 33 | 10s | Brings sunlight for 12s |
+| 65 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
+| 70 | High Noon | Light | Special | Long range | 42 | 33 | 10s | Brings sunlight for 12s · 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
@@ -698,7 +703,7 @@
 | 30 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 35 | Parting Gift | Light | Status | Support | — | 22 | 16s | The next partner to step in heals 35% |
 | 40 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
-| 45 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 45 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 50 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
 | 55 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
 | 60 | Wishing Star | Cosmic | Status | Support | — | 21 | 14s | Restores 10% HP · Damage +15% for 8s |
@@ -737,7 +742,7 @@
 | 20 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Frost Dart | Ice | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 30 | Spark Knuckle | Thunder | Physical | Run-up | 24 | 24 | 4s | Damage only. |
-| 35 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 35 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 40 | Twin Sparks | Thunder | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 45 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
 | 50 | Voltage Wave | Thunder | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -823,7 +828,7 @@
 | 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
 | 35 | Rime Feather | Ice | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 40 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 45 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 45 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
 | 50 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 55 | Twin Sparks | Thunder | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 60 | Whirlpool | Water | Special | Ground strike | 31 | 25 | 7s | Slow · 3s |
@@ -867,7 +872,7 @@
 | 10 | Shard Barrage ★ | Stone | Special | Long range | 29 | 31 | 7.5s | Damage only. |
 | 15 | Prism Skin | Cosmic | Status | Support | — | 15 | 12s | Damage taken −20% for 8s |
 | 20 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 25 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 25 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 30 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 35 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
 | 40 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
@@ -952,16 +957,16 @@
 | 10 | Crystal Resonance ★ | Stone | Special | Ground strike | 30 | 30 | 7.5s | Disrupts 8 Sync |
 | 15 | Prism Field | Cosmic | Status | Support | — | 14 | 12s | Damage taken −22% for 8s |
 | 20 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 25 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 25 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 30 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 35 | Twin Icicles | Ice | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 40 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 45 | Twin Rivets | Steel | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 50 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
-| 55 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 55 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 60 | Mirror Storm | Stone | Special | Long range | 32 | 25 | 7s | Damage only. |
 | 65 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
-| 70 | Spectrum Collapse | Light | Special | Long range | 43 | 32 | 10s | Damage only. |
+| 70 | Spectrum Collapse | Light | Special | Long range | 43 | 32 | 10s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
@@ -1154,24 +1159,24 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Glow Punch ★ | Light | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
-| 3 | Daybeam ★ | Light | Special | Long range | 23 | 23 | 4.5s | Damage only. |
-| 7 | Halo Tail ★ | Light | Special | Counter | 24 | 24 | 6s | Pushes back on a clean hit |
-| 10 | Kindle ★ | Light | Special | Ground strike | 26 | 30 | 8s | Heals for 40% of the damage |
+| 3 | Daybeam ★ | Light | Special | Long range | 23 | 23 | 4.5s | 15% chance to dazzle |
+| 7 | Halo Tail ★ | Light | Special | Counter | 24 | 24 | 6s | Pushes back on a clean hit · 15% chance to dazzle |
+| 10 | Kindle ★ | Light | Special | Ground strike | 26 | 30 | 8s | Heals for 40% of the damage · 15% chance to dazzle |
 | 15 | Good Morning | Light | Status | Support | — | 17 | 14s | Restores 7% HP · Brings sunlight for 12s |
-| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 25 | Dawn Ground | Light | Status | Support | — | 18 | 14s | Light attacks +25% for 15s, for everyone |
-| 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 35 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
 | 40 | Lumen Palm | Light | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 45 | Slipstream Rush | Wind | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 55 | Thunder Fist | Thunder | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 60 | Comet Hug | Light | Special | Run-up | 32 | 26 | 7s | Damage only. |
+| 60 | Comet Hug | Light | Special | Run-up | 32 | 26 | 7s | 15% chance to dazzle |
 | 65 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 70 | Dawn Chorus | Light | Special | Long range | 42 | 34 | 10s | Damage only. |
+| 70 | Dawn Chorus | Light | Special | Long range | 42 | 34 | 10s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
@@ -1202,7 +1207,7 @@
 | 20 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 30 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 35 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 35 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 40 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 45 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 50 | Aurora Verse | Cosmic | Special | Long range | 32 | 25 | 7s | Damage only. |
@@ -1240,10 +1245,10 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Lunar Needle ★ | Light | Special | Long range | 17 | 16 | 3s | Damage only. |
+| 1 | Lunar Needle ★ | Light | Special | Long range | 17 | 16 | 3s | 15% chance to dazzle |
 | 3 | Gravity Well ★ | Cosmic | Special | Ground strike | 24 | 25 | 6s | Pushes back on a clean hit · Slow · 3s |
-| 7 | Orbit Kick ★ | Light | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit |
-| 10 | Crescent Beam ★ | Light | Special | Long range | 32 | 33 | 8s | Damage only. |
+| 7 | Orbit Kick ★ | Light | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit · 15% chance to dazzle |
+| 10 | Crescent Beam ★ | Light | Special | Long range | 32 | 33 | 8s | 15% chance to dazzle |
 | 15 | Mirror Halo | Light | Status | Support | — | 16 | 12s | Damage taken −25% for 8s |
 | 20 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
@@ -1255,19 +1260,19 @@
 | 55 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
 | 60 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
 | 65 | Heavy Moon | Cosmic | Special | Ground strike | 32 | 27 | 7.5s | Target takes 15% more damage for 6s · Pushes back on a clean hit |
-| 70 | Moonfall Nova | Light | Special | Ground strike | 45 | 36 | 11s | Stun · 0.3s |
+| 70 | Moonfall Nova | Light | Special | Ground strike | 45 | 36 | 11s | Stun · 0.3s · 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 999 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
+| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
 ## Spinlet
@@ -1292,24 +1297,28 @@
 | 10 | Ember Quake ★ | Fire | Physical | Ground strike | 27 | 28 | 7.5s | Burn · 4s |
 | 15 | Silk Armor | Fire | Status | Support | — | 15 | 12s | Damage taken −22% for 8s |
 | 20 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 25 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
+| 25 | Weaver’s Pounce | Fire | Physical | Run-up | 32 | 26 | 7s | Damage only. |
 | 30 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 35 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 40 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 45 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
-| 50 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 55 | Weaver’s Pounce | Fire | Physical | Run-up | 32 | 26 | 7s | Damage only. |
-| 60 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 65 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | Burn · 4s |
-| 70 | Volcano Nest | Fire | Special | Ground strike | 43 | 34 | 10s | Burn · 5s |
+| 35 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
+| 40 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
+| 45 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
+| 50 | Ashwing Gale | Wind | Special | Long range | 33 | 25 | 5.5s | Pushes back on a clean hit |
+| 55 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
+| 60 | Skyfall Talon | Wind | Physical | Run-up | 41 | 29 | 7.5s | Damage only. |
+| 65 | Volcano Nest | Fire | Special | Ground strike | 43 | 34 | 10s | Burn · 5s |
+| 70 | Cinder Cyclone | Wind | Special | Ground strike | 46 | 33 | 9.5s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | Burn · 4s |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 999 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
 ## Corali
@@ -1340,7 +1349,7 @@
 | 40 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 45 | Polar Breath | Ice | Special | Long range | 28 | 28 | 6s | Slow · 3s |
 | 50 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 55 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 55 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 60 | Undertow | Water | Special | Long range | 31 | 25 | 7s | Pushes back on a clean hit · Slow · 3s |
 | 65 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 70 | Leviathan Breath | Water | Special | Long range | 43 | 34 | 10s | Damage only. |
@@ -1415,7 +1424,7 @@
 | 20 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
 | 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
-| 35 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 35 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
 | 40 | Twin Sparks | Thunder | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 45 | Steel Quill | Steel | Special | Long range | 24 | 23 | 4.5s | Damage only. |
 | 50 | Thunder Feathers | Thunder | Special | Long range | 32 | 25 | 7s | Damage only. |
@@ -1463,7 +1472,7 @@
 | 50 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
 | 55 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 60 | Battery Drain | Thunder | Special | Long range | 30 | 25 | 7.5s | Drains 12 Aura |
-| 65 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 65 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 70 | Thousand Stings | Thunder | Special | Ground strike | 42 | 34 | 10s | Stun · 0.3s |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -1610,34 +1619,34 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Sunbeam ★ | Light | Special | Long range | 20 | 19 | 3.6s | Damage only. |
-| 3 | Comet Dive ★ | Light | Special | Run-up | 22 | 21 | 5s | Damage only. |
-| 7 | Twirl Tail ★ | Light | Special | Counter | 23 | 22 | 6s | Pushes back on a clean hit |
-| 10 | Solar Breath ★ | Light | Special | Long range | 28 | 29 | 7.5s | Burn · 3s |
+| 1 | Sunbeam ★ | Light | Special | Long range | 20 | 19 | 3.6s | 15% chance to dazzle |
+| 3 | Comet Dive ★ | Light | Special | Run-up | 22 | 21 | 5s | 15% chance to dazzle |
+| 7 | Twirl Tail ★ | Light | Special | Counter | 23 | 22 | 6s | Pushes back on a clean hit · 15% chance to dazzle |
+| 10 | Solar Breath ★ | Light | Special | Long range | 28 | 29 | 7.5s | Burn · 3s · 15% chance to dazzle |
 | 15 | Golden Wings | Light | Status | Support | — | 17 | 13s | Restores 8% HP · Damage taken −18% for 8s |
-| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
 | 30 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 35 | Razor Feather | Wind | Special | Long range | 24 | 24 | 4.5s | Damage only. |
-| 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 45 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | Burn · 4s |
-| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 55 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 60 | Camera Flash | Light | Special | Ground strike | 30 | 25 | 7s | Stun · 0.25s · Disrupts 6 Sync |
+| 60 | Camera Flash | Light | Special | Ground strike | 30 | 25 | 7s | Stun · 0.25s · 15% chance to dazzle · Disrupts 6 Sync |
 | 65 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 70 | Sunrise Encore | Light | Special | Long range | 43 | 34 | 10s | Damage only. |
+| 70 | Sunrise Encore | Light | Special | Long range | 43 | 34 | 10s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
 | 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 999 | Dawn Breath | Light | Special | Long range | 28 | 28 | 6s | Disrupts 7 Sync |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dawn Breath | Light | Special | Long range | 28 | 28 | 6s | 15% chance to dazzle · Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 999 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
 ## Monarum
@@ -1654,8 +1663,8 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Star Sneeze ★ | Light | Special | Long range | 20 | 19 | 3.8s | Damage only. |
-| 3 | Happy Stampede ★ | Light | Special | Run-up | 22 | 21 | 5s | Damage only. |
+| 1 | Star Sneeze ★ | Light | Special | Long range | 20 | 19 | 3.8s | 15% chance to dazzle |
+| 3 | Happy Stampede ★ | Light | Special | Run-up | 22 | 21 | 5s | 15% chance to dazzle |
 | 7 | Planet Swing ★ | Cosmic | Special | Counter | 24 | 23 | 6s | Slow · 3s |
 | 10 | Moon Stomp ★ | Cosmic | Special | Ground strike | 28 | 29 | 8s | Damage only. |
 | 15 | Butterfly Ears | Light | Status | Support | — | 16 | 13s | Clears conditions · Damage taken −20% for 8s |
@@ -1669,18 +1678,18 @@
 | 55 | Spore Garden | Flora | Special | Ground strike | 26 | 30 | 7s | Poison · 5s |
 | 60 | Stardust Shower | Cosmic | Special | Long range | 31 | 26 | 7s | Damage only. |
 | 65 | Gravity Field | Cosmic | Special | Ground strike | 26 | 30 | 7s | Drains 10 Aura |
-| 70 | Trumpet of Dawn | Light | Special | Long range | 43 | 34 | 10s | Damage only. |
+| 70 | Trumpet of Dawn | Light | Special | Long range | 43 | 34 | 10s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 999 | Orbit Ward | Cosmic | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
+| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
 ## Flareodon
@@ -1741,7 +1750,7 @@
 | 20 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Gloom Dart | Dark | Special | Long range | 18 | 15 | 3.2s | Damage only. |
 | 30 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 35 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 35 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 40 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 45 | Air Palm | Wind | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 50 | Mind Crush | Cosmic | Special | Long range | 31 | 25 | 7.5s | Disrupts 10 Sync |
@@ -1782,7 +1791,7 @@
 | 1 | Foxfire Bolt ★ | Fire | Special | Long range | 20 | 19 | 3.6s | Damage only. |
 | 3 | Mending Flame ★ | Light | Status | Support | — | 25 | 11s | Restores 17% HP |
 | 7 | Tail Lantern ★ | Fire | Special | Counter | 23 | 22 | 6s | Burn · 3s |
-| 10 | Sacred Breath ★ | Light | Special | Long range | 28 | 29 | 7.5s | Damage only. |
+| 10 | Sacred Breath ★ | Light | Special | Long range | 28 | 29 | 7.5s | 15% chance to dazzle |
 | 15 | Morning Sun | Light | Status | Support | — | 17 | 14s | Brings sunlight for 12s |
 | 20 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -1791,23 +1800,23 @@
 | 40 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 45 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 50 | Cleansing Fire | Fire | Status | Support | — | 22 | 14s | Restores 12% HP · Clears conditions |
-| 55 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 55 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 60 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | Burn · 4s |
 | 65 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | Burn · 4s |
 | 70 | Seraph Flare | Fire | Special | Ground strike | 43 | 34 | 10s | Burn · 4s |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Dawn Breath | Light | Special | Long range | 28 | 28 | 6s | Disrupts 7 Sync |
+| 999 | Dawn Breath | Light | Special | Long range | 28 | 28 | 6s | 15% chance to dazzle · Disrupts 7 Sync |
 | 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
+| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
 ## Lunyx
@@ -1859,9 +1868,9 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Prank Claw ★ | Dark | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
-| 3 | Moon Spit ★ | Light | Special | Long range | 21 | 20 | 4.5s | Damage only. |
+| 3 | Moon Spit ★ | Light | Special | Long range | 21 | 20 | 4.5s | 15% chance to dazzle |
 | 7 | Spiked Tail ★ | Dark | Physical | Counter | 23 | 21 | 6s | Slow · 3s |
-| 10 | Moonlight Breath ★ | Light | Special | Long range | 28 | 29 | 7.5s | Damage only. |
+| 10 | Moonlight Breath ★ | Light | Special | Long range | 28 | 29 | 7.5s | 15% chance to dazzle |
 | 15 | Cheeky Grin | Dark | Status | Support | — | 14 | 12s | Damage +15%, Speed +15% for 8s |
 | 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
 | 25 | Starlit Ground | Cosmic | Status | Support | — | 17 | 14s | Cosmic attacks +25% for 15s, for everyone |
@@ -1879,12 +1888,12 @@
 | 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 999 | Dawn Breath | Light | Special | Long range | 28 | 28 | 6s | Disrupts 7 Sync |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dawn Breath | Light | Special | Long range | 28 | 28 | 6s | 15% chance to dazzle · Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Dread Breath | Dark | Special | Long range | 28 | 28 | 6s | Disrupts 10 Sync |
 | 999 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 999 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Night Feather | Dark | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
@@ -1892,10 +1901,10 @@
 | 999 | Prism Claw | Light | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
-| 999 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
-| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
+| 999 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 999 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
 | 999 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
@@ -1916,26 +1925,26 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Glow Feather ★ | Light | Special | Long range | 18 | 17 | 3.3s | Damage only. |
+| 1 | Glow Feather ★ | Light | Special | Long range | 18 | 17 | 3.3s | 15% chance to dazzle |
 | 3 | Quiet Prayer ★ | Light | Status | Support | — | 24 | 11s | Restores 17% HP |
 | 7 | Petal Waltz ★ | Neutral | Special | Counter | 23 | 22 | 6s | Pushes back on a clean hit |
-| 10 | Pillar of Light ★ | Light | Special | Ground strike | 28 | 29 | 7.5s | Damage only. |
+| 10 | Pillar of Light ★ | Light | Special | Ground strike | 28 | 29 | 7.5s | 15% chance to dazzle |
 | 15 | Guardian Petals | Light | Status | Support | — | 16 | 13s | Damage taken −25% for 8s |
-| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
-| 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 35 | Binary Stars | Cosmic | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 40 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 40 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 45 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 50 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 50 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
 | 55 | Spore Garden | Flora | Special | Ground strike | 26 | 30 | 7s | Poison · 5s |
 | 60 | Forgiveness | Neutral | Special | Long range | 30 | 25 | 7s | Pushes back on a clean hit |
 | 65 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 70 | Heaven’s Door | Light | Special | Long range | 42 | 34 | 10s | Damage only. |
+| 70 | Heaven’s Door | Light | Special | Long range | 42 | 34 | 10s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
@@ -2029,22 +2038,24 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Twin Tide Blades ★ | Water | Physical | Run-up | 21 | 19 | 3.6s | Damage only. |
-| 3 | Surf Rush ★ | Water | Physical | Run-up | 24 | 22 | 5s | Damage only. |
+| 1 | Splash Tackle ★ | Water | Physical | Run-up | 22 | 19 | 3.8s | Damage only. |
+| 3 | Spring Jets ★ | Water | Special | Long range | 22 | 21 | 5s | Damage only. |
 | 7 | Tail Whirlpool ★ | Water | Physical | Counter | 24 | 22 | 6s | Pushes back on a clean hit |
-| 10 | Tide Whip ★ | Water | Physical | Mid-range | 26 | 25 | 7s | Damage only. |
+| 10 | Puddle Jump ★ | Water | Physical | Run-up | 27 | 25 | 6.5s | Damage only. |
 | 15 | Riptide Dance | Water | Status | Support | — | 15 | 12s | Damage +10%, Speed +25% for 8s |
 | 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 25 | Rime Claw | Ice | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 30 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 35 | Slipstream Rush | Wind | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 40 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 40 | Twin Tide Blades | Water | Physical | Run-up | 30 | 22 | 4.5s | Damage only. |
 | 45 | Alloy Claw | Steel | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 | 50 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 55 | Breaker Dive | Water | Physical | Run-up | 33 | 26 | 7s | Damage only. |
-| 60 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 60 | Tide Whip | Water | Physical | Mid-range | 38 | 27 | 7s | Damage only. |
 | 65 | Undertow Claw | Water | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 70 | Seven Seas Cut | Water | Physical | Run-up | 44 | 34 | 10s | Damage only. |
+| 70 | Seven Seas Cut | Water | Physical | Run-up | 48 | 34 | 10s | Damage only. |
+| 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 
 ## Aquari
 
@@ -2074,7 +2085,7 @@
 | 40 | Pearl Volley | Water | Special | Long range | 32 | 26 | 7s | Damage only. |
 | 45 | Frost Dart | Ice | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 50 | Tidal Push | Water | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 55 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 55 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 60 | Undertow Field | Water | Special | Ground strike | 26 | 30 | 7s | Slow · 2.5s |
 | 65 | Frost Field | Ice | Special | Ground strike | 26 | 29 | 7s | Slow · 3s |
 | 70 | Trench Pressure | Water | Special | Ground strike | 44 | 35 | 10.5s | Slow · 4s |
@@ -2102,25 +2113,25 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Sonar Ring ★ | Water | Special | Long range | 18 | 17 | 3.2s | Damage only. |
-| 3 | Star Breach ★ | Light | Special | Run-up | 23 | 22 | 5.5s | Damage only. |
+| 3 | Star Breach ★ | Light | Special | Run-up | 23 | 22 | 5.5s | 15% chance to dazzle |
 | 7 | Healing Song ★ | Light | Status | Support | — | 22 | 13s | Restores 16% HP |
 | 10 | Silver Tail ★ | Water | Special | Counter | 25 | 23 | 6.5s | Pushes back on a clean hit |
 | 15 | Pearl Veil | Light | Status | Support | — | 15 | 12s | Damage taken −24% for 8s |
-| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 25 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
-| 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 35 | Parting Gift | Light | Status | Support | — | 22 | 16s | The next partner to step in heals 35% |
-| 40 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 40 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 45 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
-| 50 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 50 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
 | 55 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 60 | Echo Chorus | Water | Special | Long range | 32 | 26 | 7s | Damage only. |
 | 65 | Astral Dart | Cosmic | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 70 | Dawn Breach | Light | Special | Long range | 43 | 34 | 10s | Damage only. |
+| 70 | Dawn Breach | Light | Special | Long range | 43 | 34 | 10s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
@@ -2155,7 +2166,7 @@
 | 20 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Polar Breath | Ice | Special | Long range | 28 | 28 | 6s | Slow · 3s |
 | 30 | Tidal Ram | Water | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 35 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 35 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 40 | Opal Gale | Wind | Special | Long range | 26 | 24 | 6s | Pushes back on a clean hit |
 | 45 | Fang Snap | Dark | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync |
 | 50 | Sunken Spiral | Water | Special | Ground strike | 32 | 27 | 7.5s | Pushes back on a clean hit |
@@ -2327,7 +2338,7 @@
 | 20 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
 | 30 | Gale Claw | Wind | Physical | Run-up | 22 | 21 | 4s | Damage only. |
-| 35 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 35 | Sun Feather | Light | Special | Long range | 24 | 24 | 4.5s | 15% chance to dazzle |
 | 40 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
 | 45 | Sleet Wave | Ice | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 50 | Twin Gusts | Wind | Special | Long range | 22 | 22 | 4.5s | Damage only. |
@@ -2431,27 +2442,27 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Halo Spark ★ | Light | Special | Long range | 17 | 16 | 3.2s | Damage only. |
+| 1 | Halo Spark ★ | Light | Special | Long range | 17 | 16 | 3.2s | 15% chance to dazzle |
 | 3 | Lotus Rest ★ | Light | Status | Support | — | 22 | 13s | Restores 17% HP |
 | 7 | Petal Pinwheel ★ | Wind | Special | Counter | 22 | 20 | 6s | Pushes back on a clean hit |
 | 10 | Morning Breeze ★ | Wind | Special | Long range | 24 | 25 | 6.5s | Pushes back on a clean hit |
 | 15 | Clear Sky | Light | Status | Support | — | 17 | 14s | Brings sunlight for 12s |
-| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to dazzle |
 | 25 | Parting Gift | Light | Status | Support | — | 22 | 16s | The next partner to step in heals 35% |
 | 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
 | 35 | Second Dawn | Light | Status | Support | — | 30 | 30s | The user faints. A fainted partner returns with 50% HP |
-| 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 40 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to dazzle |
 | 45 | Lotus Gale | Wind | Special | Long range | 27 | 24 | 5.5s | Pushes back on a clean hit |
-| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 50 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to dazzle |
 | 55 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 60 | Halo Round | Light | Special | Long range | 31 | 25 | 7s | Damage only. |
+| 60 | Halo Round | Light | Special | Long range | 31 | 25 | 7s | 15% chance to dazzle |
 | 65 | Twin Droplets | Water | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 70 | High Noon Lotus | Light | Special | Ground strike | 42 | 34 | 10.5s | Damage only. |
+| 70 | High Noon Lotus | Light | Special | Ground strike | 42 | 34 | 10.5s | 15% chance to dazzle |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Cyclone Field | Wind | Special | Ground strike | 26 | 30 | 7s | Disrupts 6 Sync |
-| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | Disrupts 7 Sync |
+| 999 | Dazzle Field | Light | Special | Ground strike | 26 | 30 | 7s | 30% chance to blind, 45% to dazzle · Disrupts 7 Sync |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Gust Bolt | Wind | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |

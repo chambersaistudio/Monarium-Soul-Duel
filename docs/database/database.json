@@ -1858,11 +1858,11 @@
    "role": "Cosmic ranged attacker",
    "fights": "Special",
    "stats": {
-    "hp": 92,
+    "hp": 70,
     "attack": 32,
-    "defense": 35,
+    "defense": 26,
     "specialAttack": 78,
-    "specialDefense": 58,
+    "specialDefense": 46,
     "speed": 62,
     "aura": 135
    },
@@ -1873,13 +1873,13 @@
      "unlock": "From the start"
     },
     {
-     "id": "gravity-well",
-     "name": "Gravity Well",
+     "id": "boundless-sky",
+     "name": "Boundless Sky",
      "unlock": "Unlocks at Lv. 12"
     },
     {
-     "id": "starlit-calm",
-     "name": "Starlit Calm",
+     "id": "gravity-well",
+     "name": "Gravity Well",
      "unlock": "Unlocks at bond level 6"
     }
    ],
@@ -1937,68 +1937,74 @@
     },
     {
      "level": 20,
-     "id": "library-cosmic-0",
-     "name": "Astral Dart",
+     "id": "uvee-borrowed-thunder",
+     "name": "Borrowed Thunder",
      "start": false
     },
     {
      "level": 25,
-     "id": "library-light-2",
-     "name": "Radiant Wave",
+     "id": "uvee-moonfall",
+     "name": "Moonfall",
      "start": false
     },
     {
      "level": 30,
-     "id": "library-cosmic-1",
-     "name": "Binary Stars",
+     "id": "uvee-gravity-snap",
+     "name": "Gravity Snap",
      "start": false
     },
     {
      "level": 35,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
+     "id": "uvee-new-moon",
+     "name": "New Moon",
      "start": false
     },
     {
      "level": 40,
-     "id": "library-cosmic-2",
-     "name": "Orbital Push",
-     "start": false
-    },
-    {
-     "level": 45,
-     "id": "library-wind-2",
-     "name": "Crosswind",
-     "start": false
-    },
-    {
-     "level": 50,
-     "id": "prism-bolt",
-     "name": "Prism Bolt",
-     "start": false
-    },
-    {
-     "level": 55,
-     "id": "library-light-8",
-     "name": "Dazzle Field",
-     "start": false
-    },
-    {
-     "level": 60,
      "id": "uvee-event-horizon",
      "name": "Event Horizon",
      "start": false
     },
     {
+     "level": 45,
+     "id": "uvee-comet-tail",
+     "name": "Comet’s Tail",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "uvee-solar-flare",
+     "name": "Solar Flare",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "uvee-petal-nebula",
+     "name": "Petal Nebula",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "uvee-moon-tide",
+     "name": "Moon Tide",
+     "start": false
+    },
+    {
      "level": 65,
-     "id": "library-cosmic-8",
-     "name": "Gravity Field",
+     "id": "uvee-wishing-star",
+     "name": "Wishing Star",
      "start": false
     },
     {
      "level": 70,
      "id": "uvee-supernova",
      "name": "Supernova",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-cosmic-0",
+     "name": "Astral Dart",
      "start": false
     },
     {
@@ -2015,8 +2021,20 @@
     },
     {
      "level": 999,
+     "id": "library-cosmic-1",
+     "name": "Binary Stars",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-cosmic-8",
+     "name": "Gravity Field",
      "start": false
     },
     {
@@ -2027,8 +2045,20 @@
     },
     {
      "level": 999,
+     "id": "library-cosmic-2",
+     "name": "Orbital Push",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "library-neutral-8",
      "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "prism-bolt",
+     "name": "Prism Bolt",
      "start": false
     },
     {
@@ -6973,8 +7003,8 @@
     },
     {
      "level": 25,
-     "id": "burrow-break",
-     "name": "Burrow Break",
+     "id": "spinlet-pounce-weaver",
+     "name": "Weaver’s Pounce",
      "start": false
     },
     {
@@ -6985,50 +7015,50 @@
     },
     {
      "level": 35,
+     "id": "burrow-break",
+     "name": "Burrow Break",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "take-flight",
+     "name": "Take Flight",
+     "start": false
+    },
+    {
+     "level": 45,
      "id": "library-light-0",
      "name": "Gleam Bolt",
      "start": false
     },
     {
-     "level": 40,
-     "id": "library-fire-3",
-     "name": "Scorch Claw",
+     "level": 50,
+     "id": "spinlet-ashwing-gale",
+     "name": "Ashwing Gale",
      "start": false
     },
     {
-     "level": 45,
+     "level": 55,
      "id": "library-light-8",
      "name": "Dazzle Field",
      "start": false
     },
     {
-     "level": 50,
-     "id": "library-fire-1",
-     "name": "Cinder Twins",
-     "start": false
-    },
-    {
-     "level": 55,
-     "id": "spinlet-pounce-weaver",
-     "name": "Weaver’s Pounce",
-     "start": false
-    },
-    {
      "level": 60,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
+     "id": "spinlet-skyfall-talon",
+     "name": "Skyfall Talon",
      "start": false
     },
     {
      "level": 65,
-     "id": "library-fire-7",
-     "name": "Fire Breath",
+     "id": "spinlet-volcano-nest",
+     "name": "Volcano Nest",
      "start": false
     },
     {
      "level": 70,
-     "id": "spinlet-volcano-nest",
-     "name": "Volcano Nest",
+     "id": "spinlet-cinder-cyclone",
+     "name": "Cinder Cyclone",
      "start": false
     },
     {
@@ -7057,14 +7087,32 @@
     },
     {
      "level": 999,
+     "id": "library-fire-1",
+     "name": "Cinder Twins",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "library-fire-9",
      "name": "Ember Ward",
      "start": false
     },
     {
      "level": 999,
+     "id": "library-fire-7",
+     "name": "Fire Breath",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-2",
+     "name": "Heat Wave",
      "start": false
     },
     {
@@ -7077,6 +7125,12 @@
      "level": 999,
      "id": "library-neutral-3",
      "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-3",
+     "name": "Scorch Claw",
      "start": false
     },
     {
@@ -10932,13 +10986,13 @@
     {
      "level": 1,
      "id": "tidelet-0",
-     "name": "Twin Tide Blades",
+     "name": "Splash Tackle",
      "start": true
     },
     {
      "level": 3,
      "id": "tidelet-1",
-     "name": "Surf Rush",
+     "name": "Spring Jets",
      "start": true
     },
     {
@@ -10950,7 +11004,7 @@
     {
      "level": 10,
      "id": "tidelet-3",
-     "name": "Tide Whip",
+     "name": "Puddle Jump",
      "start": true
     },
     {
@@ -10985,8 +11039,8 @@
     },
     {
      "level": 40,
-     "id": "library-neutral-0",
-     "name": "Aura Blast",
+     "id": "tidelet-twin-tide-blades",
+     "name": "Twin Tide Blades",
      "start": false
     },
     {
@@ -11009,8 +11063,8 @@
     },
     {
      "level": 60,
-     "id": "library-neutral-3",
-     "name": "Raking Claw",
+     "id": "tidelet-tide-whip",
+     "name": "Tide Whip",
      "start": false
     },
     {
@@ -11023,6 +11077,18 @@
      "level": 70,
      "id": "tidelet-riptide-flurry",
      "name": "Seven Seas Cut",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
      "start": false
     }
    ]
@@ -14050,7 +14116,7 @@
    "aura": 16,
    "cooldown": 3.2,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Fires one shot of light at the target.",
    "source": "Shared library",
    "playable": true,
@@ -14143,7 +14209,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 35
+     "level": 45
     },
     {
      "id": "sproutodon",
@@ -14190,7 +14256,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 50
+     "level": 999
     },
     {
      "id": "wispiki",
@@ -14368,7 +14434,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 60
+     "level": 999
     },
     {
      "id": "wispiki",
@@ -14472,7 +14538,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 65
+     "level": 999
     }
    ]
   },
@@ -14788,7 +14854,7 @@
     {
      "id": "tidelet",
      "name": "Tidelet",
-     "level": 40
+     "level": 999
     },
     {
      "id": "umbrelette",
@@ -18364,7 +18430,7 @@
     {
      "id": "uvee",
      "name": "Uvee",
-     "level": 40
+     "level": 999
     }
    ]
   },
@@ -18464,11 +18530,6 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 55
-    },
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 35
     },
     {
      "id": "voltrix",
@@ -18819,7 +18880,7 @@
     {
      "id": "tidelet",
      "name": "Tidelet",
-     "level": 60
+     "level": 999
     },
     {
      "id": "umbrelette",
@@ -19799,7 +19860,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 25
+     "level": 35
     },
     {
      "id": "voltiger",
@@ -21195,11 +21256,6 @@
      "id": "sylphox",
      "name": "Sylphox",
      "level": 60
-    },
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 45
     }
    ]
   },
@@ -21562,6 +21618,248 @@
    ]
   },
   {
+   "id": "uvee-borrowed-thunder",
+   "name": "Borrowed Thunder",
+   "element": "Thunder",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 28,
+   "aura": 24,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Disrupts 7 Sync",
+   "description": "Asks a storm somewhere far away for one bolt, and points. Shakes the target’s Sync by 7.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 20
+    }
+   ]
+  },
+  {
+   "id": "uvee-moonfall",
+   "name": "Moonfall",
+   "element": "Stone",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 31,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Drops a very small moon. The arena does not enjoy it.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 25
+    }
+   ]
+  },
+  {
+   "id": "uvee-gravity-snap",
+   "name": "Gravity Snap",
+   "element": "Cosmic",
+   "category": "Special",
+   "delivery": "Counter",
+   "power": 40,
+   "aura": 24,
+   "cooldown": 8,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Waits with open hands. Whoever runs in gets everything back at once, and flies. Timing is the whole trick.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 30
+    }
+   ]
+  },
+  {
+   "id": "uvee-new-moon",
+   "name": "New Moon",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 31,
+   "aura": 25,
+   "cooldown": 6.5,
+   "hits": 1,
+   "effect": "Drains 8 Aura",
+   "description": "A beam from the side of the moon nobody sees. Pulls 8 Aura out of the target.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 35
+    }
+   ]
+  },
+  {
+   "id": "uvee-event-horizon",
+   "name": "Event Horizon",
+   "element": "Cosmic",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 32,
+   "aura": 26,
+   "cooldown": 7.5,
+   "hits": 1,
+   "effect": "Drains 12 Aura",
+   "description": "Opens a tiny black hole under the target. The target loses 12 Aura.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 40
+    }
+   ]
+  },
+  {
+   "id": "uvee-comet-tail",
+   "name": "Comet’s Tail",
+   "element": "Ice",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 33,
+   "aura": 26,
+   "cooldown": 7,
+   "hits": 3,
+   "effect": "Slow · 3s",
+   "description": "Three pieces of a comet, straight from its tail. So cold that they slow.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 45
+    }
+   ]
+  },
+  {
+   "id": "uvee-solar-flare",
+   "name": "Solar Flare",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 36,
+   "aura": 29,
+   "cooldown": 8,
+   "hits": 1,
+   "effect": "Burn · 4s",
+   "description": "Opens a window to the sun, right under the target. Burns.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "uvee-petal-nebula",
+   "name": "Petal Nebula",
+   "element": "Flora",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 36,
+   "aura": 29,
+   "cooldown": 8,
+   "hits": 1,
+   "effect": "Slow · 2s",
+   "description": "Somewhere out there is a cloud made of flowers. For a moment it is here. Slows.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 55
+    }
+   ]
+  },
+  {
+   "id": "uvee-moon-tide",
+   "name": "Moon Tide",
+   "element": "Water",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 39,
+   "aura": 31,
+   "cooldown": 9,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "The moon pulls the sea. Uvee pulls the moon. Pushes back.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "id": "uvee-wishing-star",
+   "name": "Wishing Star",
+   "element": "Light",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 34,
+   "cooldown": 20,
+   "hits": 1,
+   "effect": "Restores 28% HP",
+   "description": "Makes a wish on a star. Heals 10% HP and hits 15% harder for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "uvee-supernova",
+   "name": "Supernova",
+   "element": "Cosmic",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 42,
+   "aura": 33,
+   "cooldown": 10,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Makes three stars and throws them one after another.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 70
+    }
+   ]
+  },
+  {
    "id": "library-cosmic-0",
    "name": "Astral Dart",
    "element": "Cosmic",
@@ -21644,94 +21942,7 @@
     {
      "id": "uvee",
      "name": "Uvee",
-     "level": 20
-    }
-   ]
-  },
-  {
-   "id": "library-light-2",
-   "name": "Radiant Wave",
-   "element": "Light",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 26,
-   "cooldown": 5,
-   "hits": 1,
-   "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of light that knocks the target back.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "aquari",
-     "name": "Aquari",
-     "level": 55
-    },
-    {
-     "id": "aurelle",
-     "name": "Aurelle",
-     "level": 40
-    },
-    {
-     "id": "celphin",
-     "name": "Celphin",
-     "level": 40
-    },
-    {
-     "id": "glintcub",
-     "name": "Glintcub",
-     "level": 50
-    },
-    {
-     "id": "halotus",
-     "name": "Halotus",
-     "level": 50
-    },
-    {
-     "id": "kitserah",
-     "name": "Kitserah",
      "level": 999
-    },
-    {
-     "id": "vivix-light",
-     "name": "Light Vivix",
-     "level": 50
-    },
-    {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 999
-    },
-    {
-     "id": "monarum",
-     "name": "Monarum",
-     "level": 999
-    },
-    {
-     "id": "mu",
-     "name": "Mu",
-     "level": 999
-    },
-    {
-     "id": "prismaris",
-     "name": "Prismaris",
-     "level": 25
-    },
-    {
-     "id": "solynx",
-     "name": "Solynx",
-     "level": 50
-    },
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 25
-    },
-    {
-     "id": "zapolotl",
-     "name": "Zapolotl",
-     "level": 35
     }
    ]
   },
@@ -21823,183 +22034,12 @@
     {
      "id": "uvee",
      "name": "Uvee",
-     "level": 30
+     "level": 999
     },
     {
      "id": "wispiki",
      "name": "Wispiki",
      "level": 35
-    }
-   ]
-  },
-  {
-   "id": "prism-bolt",
-   "name": "Prism Bolt",
-   "element": "Cosmic",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 28,
-   "aura": 28,
-   "cooldown": 5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "Fires a bright beam of light.",
-   "source": "Codex catalog",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "gemora",
-     "name": "Gemora",
-     "level": 60
-    },
-    {
-     "id": "glacia",
-     "name": "Glacia",
-     "level": 60
-    },
-    {
-     "id": "monarum",
-     "name": "Monarum",
-     "level": 50
-    },
-    {
-     "id": "mu",
-     "name": "Mu",
-     "level": 50
-    },
-    {
-     "id": "nimbli",
-     "name": "Nimbli",
-     "level": 50
-    },
-    {
-     "id": "noctyst",
-     "name": "Noctyst",
-     "level": 60
-    },
-    {
-     "id": "prismaris",
-     "name": "Prismaris",
-     "level": 50
-    },
-    {
-     "id": "pyrumew",
-     "name": "Pyrumew",
-     "level": 60
-    },
-    {
-     "id": "stellison",
-     "name": "Stellison",
-     "level": 50
-    },
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 50
-    }
-   ]
-  },
-  {
-   "id": "library-light-8",
-   "name": "Dazzle Field",
-   "element": "Light",
-   "category": "Special",
-   "delivery": "Ground strike",
-   "power": 26,
-   "aura": 30,
-   "cooldown": 7,
-   "hits": 1,
-   "effect": "Disrupts 7 Sync",
-   "description": "A blast of light comes up from the ground under the target.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "aurelle",
-     "name": "Aurelle",
-     "level": 999
-    },
-    {
-     "id": "celphin",
-     "name": "Celphin",
-     "level": 999
-    },
-    {
-     "id": "glintcub",
-     "name": "Glintcub",
-     "level": 65
-    },
-    {
-     "id": "halotus",
-     "name": "Halotus",
-     "level": 999
-    },
-    {
-     "id": "kitserah",
-     "name": "Kitserah",
-     "level": 55
-    },
-    {
-     "id": "vivix-light",
-     "name": "Light Vivix",
-     "level": 999
-    },
-    {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 999
-    },
-    {
-     "id": "monarum",
-     "name": "Monarum",
-     "level": 999
-    },
-    {
-     "id": "mu",
-     "name": "Mu",
-     "level": 999
-    },
-    {
-     "id": "prismaris",
-     "name": "Prismaris",
-     "level": 55
-    },
-    {
-     "id": "solynx",
-     "name": "Solynx",
-     "level": 999
-    },
-    {
-     "id": "spinlet",
-     "name": "Spinlet",
-     "level": 45
-    },
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 55
-    }
-   ]
-  },
-  {
-   "id": "uvee-event-horizon",
-   "name": "Event Horizon",
-   "element": "Cosmic",
-   "category": "Special",
-   "delivery": "Ground strike",
-   "power": 32,
-   "aura": 26,
-   "cooldown": 7.5,
-   "hits": 1,
-   "effect": "Drains 12 Aura",
-   "description": "Opens a tiny black hole under the target. The target loses 12 Aura.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 60
     }
    ]
   },
@@ -22066,29 +22106,7 @@
     {
      "id": "uvee",
      "name": "Uvee",
-     "level": 65
-    }
-   ]
-  },
-  {
-   "id": "uvee-supernova",
-   "name": "Supernova",
-   "element": "Cosmic",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 42,
-   "aura": 33,
-   "cooldown": 10,
-   "hits": 3,
-   "effect": "Damage only.",
-   "description": "Makes three stars and throws them one after another.",
-   "source": "Mastery",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 70
+     "level": 999
     }
    ]
   },
@@ -22151,6 +22169,73 @@
      "id": "stellison",
      "name": "Stellison",
      "level": 999
+    },
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 999
+    }
+   ]
+  },
+  {
+   "id": "prism-bolt",
+   "name": "Prism Bolt",
+   "element": "Cosmic",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 28,
+   "aura": 28,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Fires a bright beam of light.",
+   "source": "Codex catalog",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 60
+    },
+    {
+     "id": "glacia",
+     "name": "Glacia",
+     "level": 60
+    },
+    {
+     "id": "monarum",
+     "name": "Monarum",
+     "level": 50
+    },
+    {
+     "id": "mu",
+     "name": "Mu",
+     "level": 50
+    },
+    {
+     "id": "nimbli",
+     "name": "Nimbli",
+     "level": 50
+    },
+    {
+     "id": "noctyst",
+     "name": "Noctyst",
+     "level": 60
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 50
+    },
+    {
+     "id": "pyrumew",
+     "name": "Pyrumew",
+     "level": 60
+    },
+    {
+     "id": "stellison",
+     "name": "Stellison",
+     "level": 50
     },
     {
      "id": "uvee",
@@ -22409,6 +22494,11 @@
      "id": "sparail",
      "name": "Sparail",
      "level": 25
+    },
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 40
     },
     {
      "id": "zephyroo",
@@ -24183,7 +24273,7 @@
    "aura": 24,
    "cooldown": 4.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Soaks up sunlight and flicks a star off its tail.",
    "source": "Native",
    "playable": true,
@@ -24227,7 +24317,7 @@
    "aura": 26,
    "cooldown": 8,
    "hits": 1,
-   "effect": "Disrupts 8 Sync",
+   "effect": "15% chance to dazzle · Disrupts 8 Sync",
    "description": "Flashes as bright as the sun. Anyone close loses Sync.",
    "source": "Native",
    "playable": true,
@@ -24299,7 +24389,7 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 40
+     "level": 999
     },
     {
      "id": "voltrix",
@@ -24323,7 +24413,7 @@
    "aura": 22,
    "cooldown": 4.5,
    "hits": 2,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Fires two quick shots of light. Each one does half the damage.",
    "source": "Shared library",
    "playable": true,
@@ -24401,6 +24491,88 @@
    ]
   },
   {
+   "id": "library-light-2",
+   "name": "Radiant Wave",
+   "element": "Light",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 26,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit · 15% chance to dazzle",
+   "description": "Sends out a wide wave of light that knocks the target back.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "aquari",
+     "name": "Aquari",
+     "level": 55
+    },
+    {
+     "id": "aurelle",
+     "name": "Aurelle",
+     "level": 40
+    },
+    {
+     "id": "celphin",
+     "name": "Celphin",
+     "level": 40
+    },
+    {
+     "id": "glintcub",
+     "name": "Glintcub",
+     "level": 50
+    },
+    {
+     "id": "halotus",
+     "name": "Halotus",
+     "level": 50
+    },
+    {
+     "id": "kitserah",
+     "name": "Kitserah",
+     "level": 999
+    },
+    {
+     "id": "vivix-light",
+     "name": "Light Vivix",
+     "level": 50
+    },
+    {
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 999
+    },
+    {
+     "id": "monarum",
+     "name": "Monarum",
+     "level": 999
+    },
+    {
+     "id": "mu",
+     "name": "Mu",
+     "level": 999
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 25
+    },
+    {
+     "id": "solynx",
+     "name": "Solynx",
+     "level": 50
+    },
+    {
+     "id": "zapolotl",
+     "name": "Zapolotl",
+     "level": 35
+    }
+   ]
+  },
+  {
    "id": "glintcub-flash-fang",
    "name": "Flash Fang",
    "element": "Light",
@@ -24423,6 +24595,83 @@
    ]
   },
   {
+   "id": "library-light-8",
+   "name": "Dazzle Field",
+   "element": "Light",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 26,
+   "aura": 30,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "30% chance to blind, 45% to dazzle · Disrupts 7 Sync",
+   "description": "A blast of light comes up from the ground under the target.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "aurelle",
+     "name": "Aurelle",
+     "level": 999
+    },
+    {
+     "id": "celphin",
+     "name": "Celphin",
+     "level": 999
+    },
+    {
+     "id": "glintcub",
+     "name": "Glintcub",
+     "level": 65
+    },
+    {
+     "id": "halotus",
+     "name": "Halotus",
+     "level": 999
+    },
+    {
+     "id": "kitserah",
+     "name": "Kitserah",
+     "level": 55
+    },
+    {
+     "id": "vivix-light",
+     "name": "Light Vivix",
+     "level": 999
+    },
+    {
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 999
+    },
+    {
+     "id": "monarum",
+     "name": "Monarum",
+     "level": 999
+    },
+    {
+     "id": "mu",
+     "name": "Mu",
+     "level": 999
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 55
+    },
+    {
+     "id": "solynx",
+     "name": "Solynx",
+     "level": 999
+    },
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 55
+    }
+   ]
+  },
+  {
    "id": "glintcub-high-noon",
    "name": "High Noon",
    "element": "Light",
@@ -24432,7 +24681,7 @@
    "aura": 33,
    "cooldown": 10,
    "hits": 2,
-   "effect": "Brings sunlight for 12s",
+   "effect": "Brings sunlight for 12s · 15% chance to dazzle",
    "description": "Throws two pieces of sunlight. The sky stays sunny afterwards.",
    "source": "Mastery",
    "playable": true,
@@ -25986,7 +26235,7 @@
    "aura": 24,
    "cooldown": 4.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Flicks a wing and throws one sharp feather of light.",
    "source": "Shared library",
    "playable": true,
@@ -26905,7 +27154,7 @@
    "aura": 32,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Gathers every color in the arena and fires them as one white beam.",
    "source": "Mastery",
    "playable": true,
@@ -27944,7 +28193,7 @@
    "aura": 23,
    "cooldown": 4.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Holds up both paws and fires a warm beam of light.",
    "source": "Native",
    "playable": true,
@@ -27966,7 +28215,7 @@
    "aura": 24,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Pushes back on a clean hit",
+   "effect": "Pushes back on a clean hit · 15% chance to dazzle",
    "description": "Spins once and makes a ring of light. Knocks back anyone close.",
    "source": "Native",
    "playable": true,
@@ -27988,7 +28237,7 @@
    "aura": 30,
    "cooldown": 8,
    "hits": 1,
-   "effect": "Heals for 40% of the damage",
+   "effect": "Heals for 40% of the damage · 15% chance to dazzle",
    "description": "Light bursts up under the target. Heals for 40% of the damage.",
    "source": "Native",
    "playable": true,
@@ -28054,7 +28303,7 @@
    "aura": 26,
    "cooldown": 7,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Runs, jumps and hugs the target a little too hard.",
    "source": "Mastery",
    "playable": true,
@@ -28076,7 +28325,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 3,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Three bright calls, each one stronger than the last.",
    "source": "Mastery",
    "playable": true,
@@ -28438,7 +28687,7 @@
    "aura": 16,
    "cooldown": 3,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "A thin beam of moonlight from one fingertip. It’s very hard to dodge.",
    "source": "Native",
    "playable": true,
@@ -28482,7 +28731,7 @@
    "aura": 23,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Pushes back on a clean hit",
+   "effect": "Pushes back on a clean hit · 15% chance to dazzle",
    "description": "Mu spins on the spot and kicks away anyone who gets close.",
    "source": "Native",
    "playable": true,
@@ -28504,7 +28753,7 @@
    "aura": 33,
    "cooldown": 8,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "The moon on Mu’s forehead lights up and fires one big beam.",
    "source": "Native",
    "playable": true,
@@ -28570,7 +28819,7 @@
    "aura": 36,
    "cooldown": 11,
    "hits": 1,
-   "effect": "Stun · 0.3s",
+   "effect": "Stun · 0.3s · 15% chance to dazzle",
    "description": "A whole moon’s worth of light falls on one spot. Stuns for a moment.",
    "source": "Mastery",
    "playable": true,
@@ -28776,7 +29025,51 @@
     {
      "id": "spinlet",
      "name": "Spinlet",
-     "level": 55
+     "level": 25
+    }
+   ]
+  },
+  {
+   "id": "spinlet-ashwing-gale",
+   "name": "Ashwing Gale",
+   "element": "Wind",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 33,
+   "aura": 25,
+   "cooldown": 5.5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Beats both wings at once. The wind is hot, full of ash, and very hard to stand up in.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "spinlet-skyfall-talon",
+   "name": "Skyfall Talon",
+   "element": "Wind",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 41,
+   "aura": 29,
+   "cooldown": 7.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Climbs until it’s a spark in the sky, then falls on the target claws first.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 60
     }
    ]
   },
@@ -28792,6 +29085,28 @@
    "hits": 1,
    "effect": "Burn · 5s",
    "description": "Turns the ground into a burning web. Burns the target.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "spinlet-cinder-cyclone",
+   "name": "Cinder Cyclone",
+   "element": "Wind",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 46,
+   "aura": 33,
+   "cooldown": 9.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Flies in circles so fast that the air catches fire and stands up by itself.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -30533,7 +30848,7 @@
    "aura": 19,
    "cooldown": 3.6,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Spits out a small, very bright ball of sunlight.",
    "source": "Native",
    "playable": true,
@@ -30555,7 +30870,7 @@
    "aura": 21,
    "cooldown": 5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Flies up, waves, and dives right onto the target.",
    "source": "Native",
    "playable": true,
@@ -30577,7 +30892,7 @@
    "aura": 22,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Pushes back on a clean hit",
+   "effect": "Pushes back on a clean hit · 15% chance to dazzle",
    "description": "Spins the glowing orb on her tail. Pushes back anyone close.",
    "source": "Native",
    "playable": true,
@@ -30599,7 +30914,7 @@
    "aura": 29,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Burn · 3s",
+   "effect": "Burn · 3s · 15% chance to dazzle",
    "description": "Takes a deep breath and lets all the sunshine out. Burns the target.",
    "source": "Native",
    "playable": true,
@@ -30643,7 +30958,7 @@
    "aura": 25,
    "cooldown": 7,
    "hits": 1,
-   "effect": "Stun · 0.25s · Disrupts 6 Sync",
+   "effect": "Stun · 0.25s · 15% chance to dazzle · Disrupts 6 Sync",
    "description": "One blinding flash. Stuns for a moment and Shakes Sync.",
    "source": "Mastery",
    "playable": true,
@@ -30665,7 +30980,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 3,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Three suns, because one was never enough.",
    "source": "Mastery",
    "playable": true,
@@ -30687,7 +31002,7 @@
    "aura": 28,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Disrupts 7 Sync",
+   "effect": "15% chance to dazzle · Disrupts 7 Sync",
    "description": "Takes a deep breath and blows out a stream of light.",
    "source": "Shared library",
    "playable": true,
@@ -30785,7 +31100,7 @@
    "aura": 19,
    "cooldown": 3.8,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Achoo! One very sparkly sneeze.",
    "source": "Native",
    "playable": true,
@@ -30807,7 +31122,7 @@
    "aura": 21,
    "cooldown": 5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Runs at the target with its ears flapping.",
    "source": "Native",
    "playable": true,
@@ -30917,7 +31232,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "One note so bright that you can see it.",
    "source": "Mastery",
    "playable": true,
@@ -31511,7 +31826,7 @@
    "aura": 29,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Breathes out a stream of golden light.",
    "source": "Native",
    "playable": true,
@@ -31934,7 +32249,7 @@
    "aura": 20,
    "cooldown": 4.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Spits a glowing ball of moonlight.",
    "source": "Native",
    "playable": true,
@@ -31978,7 +32293,7 @@
    "aura": 29,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Breathes out cold, bright moonlight.",
    "source": "Native",
    "playable": true,
@@ -32181,7 +32496,7 @@
    "aura": 17,
    "cooldown": 3.3,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "One glowing petal flies at the target.",
    "source": "Native",
    "playable": true,
@@ -32247,7 +32562,7 @@
    "aura": 29,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "A tall column of light rises under the target.",
    "source": "Native",
    "playable": true,
@@ -32313,7 +32628,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "A door of light opens, and everything behind it comes out.",
    "source": "Mastery",
    "playable": true,
@@ -32833,16 +33148,16 @@
   },
   {
    "id": "tidelet-0",
-   "name": "Twin Tide Blades",
+   "name": "Splash Tackle",
    "element": "Water",
    "category": "Physical",
    "delivery": "Run-up",
-   "power": 21,
+   "power": 22,
    "aura": 19,
-   "cooldown": 3.6,
-   "hits": 2,
+   "cooldown": 3.8,
+   "hits": 1,
    "effect": "Damage only.",
-   "description": "Two water blades grow out of its paws. One slash, then a second one on the way back.",
+   "description": "Wraps its whole body in water and throws itself at the target.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -32855,16 +33170,16 @@
   },
   {
    "id": "tidelet-1",
-   "name": "Surf Rush",
+   "name": "Spring Jets",
    "element": "Water",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 24,
-   "aura": 22,
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 22,
+   "aura": 21,
    "cooldown": 5,
-   "hits": 1,
+   "hits": 3,
    "effect": "Damage only.",
-   "description": "Slides in on a little wave and slams into the target.",
+   "description": "Spits three quick jets of water from its mouth, one after another.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -32899,16 +33214,16 @@
   },
   {
    "id": "tidelet-3",
-   "name": "Tide Whip",
+   "name": "Puddle Jump",
    "element": "Water",
    "category": "Physical",
-   "delivery": "Mid-range",
-   "power": 26,
+   "delivery": "Run-up",
+   "power": 27,
    "aura": 25,
-   "cooldown": 7,
-   "hits": 2,
+   "cooldown": 6.5,
+   "hits": 1,
    "effect": "Damage only.",
-   "description": "Stands still and cracks both blades like whips. They stretch, so they reach a lot further than they look.",
+   "description": "Jumps as high as it can and lands on the target with a very big splash.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -32942,6 +33257,28 @@
    ]
   },
   {
+   "id": "tidelet-twin-tide-blades",
+   "name": "Twin Tide Blades",
+   "element": "Water",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 30,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two water blades grow out of its paws. One slash, then a second one on the way back. It has to stand on two feet, so only Tidelash can do it.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "tidelet",
+     "name": "Tidelet",
+     "level": 40
+    }
+   ]
+  },
+  {
    "id": "tidelet-breaker-dive",
    "name": "Breaker Dive",
    "element": "Water",
@@ -32960,6 +33297,28 @@
      "id": "tidelet",
      "name": "Tidelet",
      "level": 55
+    }
+   ]
+  },
+  {
+   "id": "tidelet-tide-whip",
+   "name": "Tide Whip",
+   "element": "Water",
+   "category": "Physical",
+   "delivery": "Mid-range",
+   "power": 38,
+   "aura": 27,
+   "cooldown": 7,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Stands still and cracks both blades like whips. They stretch, so they reach a lot further than they look. Only Tidelash can do it.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "tidelet",
+     "name": "Tidelet",
+     "level": 60
     }
    ]
   },
@@ -32991,12 +33350,12 @@
    "element": "Water",
    "category": "Physical",
    "delivery": "Run-up",
-   "power": 44,
+   "power": 48,
    "aura": 34,
    "cooldown": 10,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Slash, slash, spin. The last cut brings the whole wave with it.",
+   "description": "Slash, slash, spin. The last cut brings the whole wave with it. Only Tidelash can do it.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -33325,7 +33684,7 @@
    "aura": 22,
    "cooldown": 5.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Jumps out of nothing and dives, shining all the way down.",
    "source": "Native",
    "playable": true,
@@ -33435,7 +33794,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Opens its mouth and sings a beam of sunrise.",
    "source": "Mastery",
    "playable": true,
@@ -35173,7 +35532,7 @@
    "aura": 16,
    "cooldown": 3.2,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "A small ring of light.",
    "source": "Native",
    "playable": true,
@@ -35305,7 +35664,7 @@
    "aura": 25,
    "cooldown": 7,
    "hits": 3,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "Three rings of light, one inside the other.",
    "source": "Mastery",
    "playable": true,
@@ -35327,7 +35686,7 @@
    "aura": 34,
    "cooldown": 10.5,
    "hits": 1,
-   "effect": "Damage only.",
+   "effect": "15% chance to dazzle",
    "description": "A giant lotus opens in the sky and looks down.",
    "source": "Mastery",
    "playable": true,
@@ -36062,6 +36421,21 @@
    ]
   },
   {
+   "id": "boundless-sky",
+   "name": "Boundless Sky",
+   "description": "During Astral Bloom his moves cost no Aura at all. He gives up the 15% extra damage for it.",
+   "rules": [
+    "In Astral Bloom: moves cost 0 Aura, no extra damage"
+   ],
+   "usedBy": [
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "unlock": "Unlocks at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "bright-spirit",
    "name": "Bright Spirit",
    "description": "Every critical hit restores 8 Sync and 10 Soul.",
@@ -36768,7 +37142,7 @@
     {
      "id": "uvee",
      "name": "Uvee",
-     "unlock": "Unlocks at Lv. 12"
+     "unlock": "Unlocks at bond level 6"
     }
    ]
   },
@@ -38058,21 +38432,6 @@
    ]
   },
   {
-   "id": "starlit-calm",
-   "name": "Starlit Calm",
-   "description": "While Sync is 80% or higher, Aura refills 35% faster.",
-   "rules": [
-    "While at 80+ Sync: Aura recovery +35%"
-   ],
-   "usedBy": [
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "unlock": "Unlocks at bond level 6"
-    }
-   ]
-  },
-  {
    "id": "budzap-passive",
    "name": "Static Bloom",
    "description": "3% more likely to land a critical hit.",
@@ -38662,6 +39021,10 @@
     "name": "Stun",
     "duration": 0.25,
     "immunity": 4
+   },
+   "blind": {
+    "name": "Blind",
+    "duration": 4
    }
   },
   "weather": {

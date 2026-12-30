@@ -31,6 +31,12 @@ function arrange(chosen) {
   const own = chosen.findIndex(fixed); if (own > 0) chosen.unshift(...chosen.splice(own, 1));
   const sword = chosen.findIndex(t => SWORDS.includes(t.id)); if (sword >= 0) chosen.splice(1, 0, ...chosen.splice(sword, 1));
 }
+// A move that needs a grown body is never learned before that body.
+const BODY_AT = { 2: 20, 3: 40 };
+function waitForStage(chosen) {
+  const early = (t, i) => t.needs && FIRST + i * GAP < BODY_AT[t.needs];
+  for (let i = 0; i < chosen.length; i++) if (early(chosen[i], i)) { const j = chosen.findIndex((t, n) => n > i && !early(chosen[i], n) && !t.needs); if (j > 0) [chosen[i], chosen[j]] = [chosen[j], chosen[i]]; }
+}
 export function spreadLevels(moves, natives = []) {
   const old = oldLevels(moves.filter(t => !t.coverage)), before = t => old.get(t.id) ?? t.level, level = new Map();
   const rest = moves.filter(t => !natives.includes(t.id) && t.available !== false && !t.variantOf).sort((a, b) => before(a) - before(b) || a.id.localeCompare(b.id));
@@ -42,7 +48,7 @@ export function spreadLevels(moves, natives = []) {
   chosen.sort((a, b) => before(a) - before(b) || a.id.localeCompare(b.id)); arrange(chosen);
   // Other elements are spread through the whole climb, never two in a row.
   others.forEach((t, i) => chosen.splice([2, 4, 6, 8, 10][i], 0, t));
-  chosen.forEach((t, i) => level.set(t.id, FIRST + i * GAP));
+  waitForStage(chosen); chosen.forEach((t, i) => level.set(t.id, FIRST + i * GAP));
   const third = ownOnlyLevels(moves, natives, before), was = t => t.coverage ? { firstLevel: NEVER, secondLevel: NEVER, thirdLevel: NEVER } : { firstLevel: t.level, secondLevel: before(t), thirdLevel: natives.includes(t.id) ? t.level : third.get(t.id) ?? NEVER };
   return moves.map(t => ({ ...t, ...was(t), level: natives.includes(t.id) ? t.level : level.get(t.id) ?? NEVER }));
 }

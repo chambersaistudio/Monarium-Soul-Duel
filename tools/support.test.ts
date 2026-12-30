@@ -30,6 +30,6 @@ test('in the air nothing close-up lands, shots do, and it swoops down to hit',()
  d.e.aura=99;d.startAction(d.e,'tech1');run(d,2);assert.ok(d.p.hp<1000);run(d,6);assert.equal(d.p.aloft,null);assert.equal(combatPose(d.p).y,0);clean(d);
 });
 test('every flier has wings, healers bring support, and no move of theirs repeats',()=>{
- for(const id of FLIERS){assert.ok((monari as any)[id].profile.capabilities.includes('Wings'),id);assert.ok(practiceLibrary(id).some((t:any)=>t.flight),id);}
+ for(const id of FLIERS){const fly:any=practiceLibrary(id).find((t:any)=>t.flight);assert.ok(fly,id);assert.ok(fly.needs>1||(monari as any)[id].profile.capabilities.includes('Wings'),id);}
  for(const id of ['stellison','bloomfawn','halotus'])assert.ok(practiceLibrary(id).filter((t:any)=>t.kind==='support').length>=4,id);for(const rows of Object.values(COVERAGE) as any)assert.ok(rows.length<=5);
 });

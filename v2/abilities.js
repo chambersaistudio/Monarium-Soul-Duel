@@ -58,8 +58,7 @@ export const NEW_ABILITIES = [
     { while: [{ when: { hpAbove: .7 }, speed: 1.12 }, { when: { hpAbove: .7 }, for: { element: "Wind" }, power: 1.08 }] }),
   A("gravity-well", "Gravity Well", "Everything leans toward it. Each attack that lands pulls 3 Aura out of the target.",
     { on: [{ event: "hit", do: { foe: { aura: 3 } } }] }),
-  A("starlit-calm", "Starlit Calm", "While Sync is 80 or higher, Aura returns 35% faster.",
-    { while: [{ when: { syncAbove: 80 }, regen: 1.35 }] }),
+  A("boundless-sky", "Boundless Sky", "During Astral Bloom his moves cost no Aura at all. He gives up the 15% extra damage for it.", { freeBloom: true }),
   A("momentum", "Momentum", "What starts moving keeps moving. Run-up attacks hit 12% harder.",
     { while: [{ for: { delivery: "rush" }, power: 1.12 }] }),
   A("conductor", "Conductor", "Landing a Thunder attack makes it 20% faster for 4 seconds.",
@@ -108,7 +107,7 @@ const NEW = Object.fromEntries(NEW_ABILITIES.map(a => [a.id, a]));
 const GROWS_INTO = {
   flarepaw: ["inner-ignition", "flare-step"], droplet: ["riptide", "tidal-fury"], sproutodon: ["verdant-veins", "solar-bloom"],
   umbrelette: ["night-feeder", "abyss-nerve"], miko: ["counter-rhythm", "unwavering"], voltkit: ["static-coat", "storm-heart"],
-  pangnor: ["bulwark", "last-wall"], pufflet: ["featherweight", "updraft"], uvee: ["gravity-well", "starlit-calm"],
+  pangnor: ["bulwark", "last-wall"], pufflet: ["featherweight", "updraft"], uvee: ["boundless-sky", "gravity-well"],
   sparail: ["momentum", "conductor"], budzap: ["spore-socket", "quick-bloom"], bloomfawn: ["healing-step", "kind-soul"],
   duskhare: ["ambusher", "hunters-moon"], chipcub: ["thick-hide", "stubborn"], glintcub: ["solar-charge", "bright-spirit"],
   lavyke: ["molten-blood", "dragon-pride"], nimbli: ["lucky-mote", "moonrest"], zapolotl: ["rain-dancer", "wet-wire"], lambeau: ["cushion", "rebound"],
@@ -127,6 +126,10 @@ export function activeAbility(monari, id, partner, chosen) {
   const list = abilitiesOf(monari, id);
   return list.find(a => a.id === chosen && abilityUnlocked(a, partner)) || list[0];
 }
+
+// Astral Bloom either hits harder (Cosmic Resonance) or makes every move free (Boundless Sky).
+export const blooming = actor => actor.formTime > 0 && !actor.trait?.freeBloom;
+export const costOf = (actor, technique) => actor.formTime > 0 && actor.trait?.freeBloom ? 0 : technique.cost;
 
 // ---- in battle ----------------------------------------------------------
 export function wakeAbility(actor, ability) { actor.trait = ability; actor.ability = ability.modifiers || {}; actor.traitUsed = {}; actor.boosts = []; }
@@ -225,6 +228,7 @@ const MODIFIER = { cooldown: v => "technique cooldowns −" + percent(1 - v), au
 export function effectLines(ability) {
   const lines = Object.entries(ability.modifiers || {}).map(([k, v]) => "Always: " + (MODIFIER[k] ? MODIFIER[k](v) : k + " " + v));
   for (const rule of ability.while || []) lines.push((rule.when ? "While " + whenText(rule.when) : "Always") + ": " + bonusText(rule, which(rule.for || rule.against)));
+  if (ability.freeBloom) lines.push("In Astral Bloom: moves cost 0 Aura, no extra damage");
   if (ability.skyborne) lines.push("In the air: ground attacks miss, run-up attacks do 75% damage. Lands for 9s after 4 hits or 20% HP");
   if (ability.curse) lines.push("When touched as a doll: the attacker is " + CURSE.name.toLowerCase() + ", damage −" + percent(CURSE.weaken) + " for each, up to " + CURSE.max + ". At " + CURSE.max + " it transforms");
   for (const rule of ability.on || []) {

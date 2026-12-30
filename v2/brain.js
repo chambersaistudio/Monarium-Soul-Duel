@@ -9,6 +9,8 @@ import { COMBAT, combatPose, elementMatchup, moveProfile, planted, basicLimit } 
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
+import { BLIND, blindness } from "./blind.js";
+import { costOf } from "./abilities.js";
 import { isDoll } from "./curse.js";
 import { beamsLeft } from "./hover.js";
 import { flying, leapable, outOfReach } from "./support.js";
@@ -19,6 +21,8 @@ export const SKILL = Object.freeze({
   2: { tell: .55, pause: [.35, .60], notice: .42, react: .28, punish: .45, smart: .55, answer: .55 },
   3: { tell: .42, pause: [.24, .44], notice: .66, react: .22, punish: .85, smart: .90, answer: .72 },
 });
+// Whoever is blinded sees less coming, and later.
+const squint = (rule, level) => level ? { ...rule, notice: rule.notice * BLIND[level].notice, react: rule.react + BLIND[level].late, answer: rule.answer * BLIND[level].notice } : rule;
 export const skillFor = (kind, record, level = 99) => record?.skill ?? (kind === "wild" || kind === "renzo" ? level < 8 ? 0 : 1 : level < 8 ? 1 : 2);
 const between = (d, [a, b]) => a + (b - a) * d.random();
 const gapOf = d => Math.abs(combatPose(d.p).x - combatPose(d.e).x);
@@ -41,7 +45,7 @@ export function arrival(d) {
   return { threat: act, kind: "melee", eta: act.phase === "attack" ? contact : run / .9 + (act.phase === "startup" ? Math.max(0, .18 - t) * act.duration : 0) + .10 };
 }
 
-const usableMoves = d => d.e.techniques.map((t, i) => ({ t, i, type: moveType(monari[d.e.id], t) })).filter(({ t, i }) => t.level <= d.e.level && d.e.cooldowns[i] <= 0 && d.e.aura >= t.cost && d.worthIt(d.e, t));
+const usableMoves = d => d.e.techniques.map((t, i) => ({ t, i, type: moveType(monari[d.e.id], t) })).filter(({ t, i }) => t.level <= d.e.level && d.e.cooldowns[i] <= 0 && d.e.aura >= costOf(d.e, t) && d.worthIt(d.e, t));
 const reaches = (d, { t }) => { const p = moveProfile(d.e.id, t.clip, t), kind = t.kind || "melee"; return kind !== "melee" || p.travel > 0 || gapOf(d) <= p.reach + COMBAT.bodyX; };
 const standing = (d, usable) => [...usable.filter(({ type }) => type === "stand").map(({ i }) => "tech" + i), ...(slotType(monari[d.e.id], "heavy") === "stand" && d.e.basicLock <= 0 ? ["heavy"] : [])];
 
@@ -110,7 +114,7 @@ function answerFlier(d, rule) {
 }
 
 export function think(d, dt) {
-  const me = d.e, foe = d.p, rule = SKILL[d.skill] || SKILL[2], b = d.brain;
+  const me = d.e, foe = d.p, rule = squint(SKILL[d.skill] || SKILL[2], blindness(me)), b = d.brain;
   // A test or a lesson parks the opponent by giving it a very long wait.
   if (d.ai < 10 && d.ready(me) && defend(d, rule)) return;
   if (d.tellLeft > 0) {

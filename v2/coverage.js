@@ -20,7 +20,7 @@ const MOVES = {
   voltkit: [['Light', 'claws'], ['Stone', 'dig'], ['Wind', 'ram'], ['Steel', 'claws']],
   pangnor: [['Stone', 'dig'], ['Stone', 'ram'], ['Wind', 'ram']],
   pufflet: [['Flora', 'wave'], ['Light', 'bolt'], ['Water', 'twins'], ['Ice', 'breath']],
-  uvee: [['Light', 'wave'], ['Dark', 'bolt'], ['Wind', 'wave'], ['Light', 'field']],
+  uvee: [],
   sparail: [['Wind', 'ram'], ['Wind', 'feather'], ['Light', 'ram']],
   budzap: [['Water', 'bolt'], ['Wind', 'twins'], ['Light', 'wave']],
   bloomfawn: [['Light', 'wave'], ['Water', 'twins'], ['Wind', 'wave'], ['Light', 'field']],
@@ -51,7 +51,9 @@ const TEAM = {
   budzap: [['Thunder', 'terrain']], noctyst: [['Dark', 'terrain']], quartzen: [['Stone', 'terrain']], nimbli: [['Cosmic', 'terrain'], ['Light', 'gift']], lunepi: [['Cosmic', 'terrain']], corali: [['Water', 'terrain']],
 };
 // Everyone with real wings can take to the air.
-export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravarok', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo'];
+export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravarok', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'spinlet'];
+// Whoever only grows wings later can only fly later.
+const WINGS_AT = { spinlet: 3 };
 // The most a Monari picks up from outside: the team's moves come early, then flight, then the rest.
 const MOST = 5;
 export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, more]) => { const rows = [...(SHOW[id] || []), ...more]; const extra = [...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));
@@ -68,7 +70,7 @@ const BODY = {
   bite: { id: 'fang-snap', name: 'Fang Snap', element: 'Dark', category: 'Physical', power: 24, cost: 22, cooldown: 4.5, clip: 'strike', kind: 'melee', icon: 'paw', motion: 'claws', contacts: [.46], duration: 1.0, profile: { range: 'Close', reach: .16, travel: .56 }, effect: { syncDrain: 8 }, summary: 'Rushes in and clamps down with its jaws.' },
 };
 export const coverageFor = id => (COVERAGE[id] || []).map(([element, shape]) => {
-  const own = shape === 'terrain' ? terrainMove(element) : TEAM_MOVES[shape] || BODY[shape]; if (own) return { level: 20, accuracy: 1, available: true, coverage: true, ...own };
+  const own = shape === 'terrain' ? terrainMove(element) : TEAM_MOVES[shape] || BODY[shape]; if (own) return { level: 20, accuracy: 1, available: true, coverage: true, ...own, ...(own.flight && WINGS_AT[id] ? { needs: WINGS_AT[id] } : {}) };
   const i = MOVE_ELEMENTS.indexOf(element) * SHAPES.length + SHAPES.indexOf(shape), t = UNIVERSAL_MOVES[i], fist = shape === 'palm' && FISTS.includes(id);
   return { ...t, animationClip: 'move-' + t.motion, coverage: true, ...(fist ? { name: t.name.replace('Palm', 'Fist'), summary: t.summary.replace('palm strike', 'fist') } : {}) };
 });
