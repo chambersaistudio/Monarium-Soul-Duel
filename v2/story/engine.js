@@ -1,4 +1,5 @@
 // Keeps the player's place in the story. No drawing here, so it runs in tests.
+import { giveItems } from '../items.js';
 import { BEATS, CHAPTERS } from './chapters.js';
 import { CAST, PILLARS } from './cast.js';
 import { REGIONS } from '../regions.js';
@@ -32,6 +33,8 @@ export function spotOf(save, pos = null) {
   return pos ? left.sort((a, b) => Math.hypot(a.x - pos.x, a.y - pos.y) - Math.hypot(b.x - pos.x, b.y - pos.y))[0] : left[0];
 }
 export function next(save) { const story = storyOf(save); story.at++; story.step = SAY; story.got = []; if (story.at >= BEATS.length) story.done = true; return beatOf(save); }
+// Something handed over in a talk. Once each, however often the talk is heard.
+export const takeGift = (save, key, items) => { if ((save.gifts ||= []).includes(key)) return null; save.gifts.push(key); return giveItems(save, items); };
 export const earnSeal = (save, seal) => { const story = storyOf(save); if (!story.seals.includes(seal)) story.seals.push(seal); };
 // Everyone in the story keeps pace with the player, inside the range their chapter allows.
 export function storyFight(save, beat = beatOf(save)) {
@@ -44,7 +47,9 @@ export function storyFight(save, beat = beatOf(save)) {
   return { kind: f.wild ? f.boss ? 'story' : 'wild' : f.kind || 'story', record: { ...team[0], ...common, team, trainerName: f.wild ? '' : who.name, title: f.wild ? f.name : '', sprite: f.wild ? null : who.sprite } };
 }
 // After the credits the Pillars can be found again, and fought again.
-export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254], ['dwayne', 660, 330]] });
+export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254], ['dwayne', 660, 330], ['moon', 640, 420]], verge: [['lucian', 900, 316]] });
+// Once the story is over the gate stays open: from the shrine in town to the Quiet Between and back.
+export const GATES = Object.freeze({ town: [900, 345, 'verge'], verge: [200, 640, 'town'] });
 export function castOf(save) {
   const story = storyOf(save), beat = beatOf(save), out = [];
   if (beat && beat.map === save.map) { const busy = story.step === DOING && taskOf(beat); if (!(busy && beat.fight)) for (const [who, x, y] of beat.cast || []) if (CAST[who].sprite) out.push({ id: CAST[who].sprite, spot: 'story', x, y }); if (beat.friend) out.push({ id: story.flags.withErix ? 'erix' : 'amari', spot: 'friend', x: beat.friend[0], y: beat.friend[1] }); }

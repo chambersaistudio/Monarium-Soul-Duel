@@ -12,7 +12,7 @@
 // here are First Rift balance; names come from the creator's evolution sheets
 // (data/monari-intake). `art: false` means the stage is known but has no battle
 // drawings yet: it is listed, and it cannot be entered.
-import { fromLines } from "./new-lines.js";
+import { NEW_LINES, fromLines } from "./new-lines.js";
 import { STAGE_WORDS } from "./words.js";
 export const STAGE_LEVEL = Object.freeze({ 2: 20, 3: 40 });
 const LINES = {
@@ -23,16 +23,20 @@ const LINES = {
   sparail: [["voltrike", "Voltrike", true, "Built like a railgun with legs. It is already past you."], ["railshrike", "Railshrike", true, "Every feather is a blade. It leaves thunder where it was standing."]], budzap: [["stormpetal", "Stormpetal", true, "The bud finally opened. It only blooms when the sky turns black."]],
   bloomfawn: [["bloomhart", "Bloomhart", true, "Spring in the shape of a deer. The antlers are for healing. Mostly."]], pangnor: [["aegarthund", "Aegarthund", true, "A fortress with two thunder towers. Nobody has found the door."]], chipcub: [["riftusk", "Riftusk", true, "The ground opens where it walks. It considers that polite."]],
   glintcub: [["gleamfang", "Gleamfang", true, "Sunlight with a heartbeat. You see the flash first and the claws second."]], nimbli: [["veilumi", "Veilumi", true, "It guides lost souls with a gentle light. It is less gentle with whoever lost them."]], zapolotl: [["reefflash", "Reefflash", true, "It outgrew its legs and never looked back. The storm swims behind it."]], lambeau: [["rambuoy", "Rambuoy", true, "The lamb stood up, found his fists and liked them."], ["tidaltor", "Tidaltor", true, "High tide with horns. He asks you once to move."]],
-  ...fromLines(line => line.stages.map(([id, name, summary]) => [id, name, true, summary])),
+  droplet: [["frostrend", "Frostrend", true, "He got taller, and so did his punches. Ice grows on his fists when he’s excited."], ["glaciarion", "Glaciarion", true, "A calm giant of the snow. He only gets angry once, and once is enough."]],
+  flarepaw: [["pyrotorch", "Pyrotorch", true, "His palms burn all the time now. He has stopped shaking hands."], ["inferlore", "Inferlore", true, "A grandmaster of fire. Every strike is slow to start and impossible to stop."]],
+  sproutodon: [["thornadon", "Thornadon", true, "The little sprout became a whole bush. He still says sorry after every hit."], ["sylvatitan", "Sylvatitan", true, "A walking forest. Birds build nests on him, and he lets them."]],
+  umbrelette: [["umbrevane", "Umbrevane", true, "The shadows used to follow Umbrelet. Now they listen."], ["umbralord", "Umbralord", true, "Strong enough to scare anyone, and still Amari’s best friend."]],
+  ...fromLines(line => line.stages.map(([id, name, summary, , extra]) => [id, name, true, summary, extra])),
 };
 export const STAGES = Object.freeze(Object.fromEntries(Object.entries(LINES).map(([base, forms]) =>
-  [base, forms.map(([id, name, art, summary = ""], n) => ({ id, name, art, summary: STAGE_WORDS[name] || summary, base, stage: n + 2, level: STAGE_LEVEL[n + 2] }))])));
+  [base, forms.map(([id, name, art, summary = "", extra = {}], n) => ({ id, name, art, summary: STAGE_WORDS[id] || STAGE_WORDS[name] || summary, base, stage: n + 2, level: STAGE_LEVEL[n + 2], ...extra }))])));
 export const STAGE_BASE = Object.freeze(Object.fromEntries(Object.values(STAGES).flat().filter(s => s.art).map(s => [s.id, s.base])));
 export const stagesOf = id => STAGES[id] || [];
-const playable = id => { let n = 1; for (const s of stagesOf(id)) { if (!s.art) break; n = s.stage; } return n; };
+const playable = (id, level = Infinity) => { let n = 1; for (const s of stagesOf(id)) { if (!s.art || level < s.level) break; n = s.stage; } return n; };
 // The highest stage a partner of this level can enter.
-export const openStage = (id, level) => Math.min(playable(id), level >= STAGE_LEVEL[3] ? 3 : level >= STAGE_LEVEL[2] ? 2 : 1);
-export const highestStage = playable;
+export const openStage = (id, level) => playable(id, level);
+export const highestStage = id => playable(id);
 export const anchorStage = (id, level, chosen) => Math.max(1, Math.min(openStage(id, level), Math.floor(Number(chosen)) || 1));
 export const stageOf = (id, stage) => stagesOf(id).find(s => s.stage === stage) || null;
 export const stageSkin = (id, stage) => stage > 1 && stageOf(id, stage)?.art ? stageOf(id, stage).id : id;
@@ -43,6 +47,14 @@ export const STAGE_RULES = Object.freeze({
   2: { power: 1.12, guard: .94, regen: .74, speed: .96, body: 1.12 },
   3: { power: 1.25, guard: .88, regen: .52, speed: .92, body: 1.24 },
 });
+// A few Monari have battle forms: the same body fighting another way. Changing between
+// forms is a Form Shift. It costs nothing and drains nothing, so `form` steps don't count
+// as steps up. A form brings its own rule, and any stage can lean its line's stats another way.
+export const ruleFor = (id, stage) => stageOf(id, stage)?.rule || STAGE_RULES[stage] || STAGE_RULES[1];
+export const isForm = (id, stage) => Boolean(stageOf(id, stage)?.form);
+export const formName = (id, stage) => stage > 1 ? stageOf(id, stage)?.short || "" : NEW_LINES[id]?.short || "";
+export const stageLabel = (id, stage) => formName(id, stage) || "Stage " + stage;
+export const statsAt = (id, stage, base) => { const lean = stageOf(id, stage)?.stats || (isForm(id, stage) ? stageOf(id, stage - 1)?.stats : null); return lean ? Object.fromEntries(Object.entries(base).map(([k, v]) => [k, lean[k] ? Math.round(v * lean[k]) : v])) : { ...base }; };
 export const ASCENSION = Object.freeze({
   cost: 12, minSync: 50,         // to step up one stage
   surge: 1.18,                   // fresh power, per stage above the anchor
@@ -53,13 +65,13 @@ export const ASCENSION = Object.freeze({
   cooldown: 6, exhaustion: 3, exhaustedPower: .88,
   compression: 1.12,             // a grown Monari resting small recovers Aura faster
 });
-export const stageRule = actor => STAGE_RULES[actor.stage] || STAGE_RULES[1];
-export const stepsAbove = actor => Math.max(0, (actor.stage || 1) - (actor.anchor || 1));
+export const stageRule = actor => ruleFor(actor.id, actor.stage);
+export const stepsAbove = actor => { let n = 0; for (let s = (actor.anchor || 1) + 1; s <= (actor.stage || 1); s++) if (!isForm(actor.id, s)) n++; return n; };
 export function whyNotAscend(actor) {
   if (actor.stage >= actor.topStage) return "This is its highest open stage";
   if (actor.exhausted > 0) return "Exhausted";
   if (actor.stageLock > 0) return "Ready in " + Math.ceil(actor.stageLock) + "s";
-  const free = actor.stage < actor.anchor;
+  const free = actor.stage < actor.anchor || isForm(actor.id, actor.stage + 1);
   if (!free && actor.aura < ASCENSION.cost) return "Needs " + ASCENSION.cost + " Aura";
   if (!free && actor.rhythm < ASCENSION.minSync) return "Needs " + ASCENSION.minSync + " Sync";
   return "";

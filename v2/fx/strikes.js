@@ -2,7 +2,7 @@
 // that made it — a fist, a tail, a pair of jaws — on that hit's own timing.
 // Units follow kit.js: feet at the origin, +x forward, 1 = on-screen size.
 import { TAU, clamp01, mix, phase, smooth, easeOut, pulse, rand, drawSlash, drawBurst, diamond, ringStroke, softDisc } from "./kit.js";
-import { hitCues } from "../choreo.js";
+import { bodyId, hitCues } from "../choreo.js";
 import { GEM } from "./shots.js";
 import { ACCENT } from "./elements.js";
 
@@ -172,7 +172,7 @@ function travel(c, action, gait, ink, time) {
 
 // Draws one melee action. Returns false when the move keeps its older effect.
 export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
-  const cues = hitCues(actor.id, action, actor.basicCount);
+  const cues = hitCues(bodyId(actor), action, actor.basicCount);
   if (!cues) return false;
   // Umbrelet's edge is black with a violet rim, like the blade itself.
   const ink = actor.id === "umbrelette" && action.element === "dark" ? SHADOW : paint(p), d = action.duration, t = clamp01(action.t / d);

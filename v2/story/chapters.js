@@ -12,10 +12,14 @@
 const P = (id, level) => ({ pillar: id, level });
 export const CHAPTERS = Object.freeze([
   { n: 1, title: 'The Day the Gate Sang', beats: [
-    { id: 'hello', map: 'town', at: [300, 432], goal: 'Talk to Dr. Ellis at the field station', cast: [['ellis', 300, 420]], say: [
+    { id: 'hello', map: 'town', at: [300, 432], goal: 'Talk to Dr. Ellis at the field station', cast: [['ellis', 300, 420], ['tamara', 356, 446]], say: [
       ['ellis', 'Good morning! How are you and your new partner getting along?'],
       ['ellis', 'I’m glad to hear it. That makes you my newest Field Bonder.'],
       ['ellis', 'I have a job for you. Wild Monari have been showing up in places where they don’t normally live, and I want to know why.'],
+      ['ellis', 'Take these with you, too. Even the best Bonders need a few healing berries.'],
+      ['gift', 'kit', { sunberry: 3, auradrop: 2, wakebell: 1 }],
+      ['tamara', 'Is this the new Bonder? Hi! I’m Tamara, and Vivix is my partner. We teach boxing at the training field, right next to the station.'],
+      ['tamara', 'If you want to learn how duels work, come and see us. It only takes a minute, and I’ll give you something for it!'],
       ['ellis', 'Before I send you out there, Renzo wants to test you in a duel. He’s waiting at the training court, across the bridge.'] ] },
     { id: 'spar', map: 'town', at: [900, 712], goal: 'Meet Renzo at the training court', skip: s => s.renzoDone, cast: [['renzo', 900, 704]], say: [
       ['renzo', 'Hey, you must be the new Bonder! Dr. Ellis says you’re a natural.'],
@@ -294,7 +298,7 @@ export const CHAPTERS = Object.freeze([
       ['moon', 'The boy’s name is Lucian. He’s the leader of the Order. He uses the energy they steal to keep the first half alive.'],
       ['moon', 'He thinks he can put the two halves back together if he gets {light} back. He sent me to bring you to him.'],
       ['moon', 'I don’t want to do it. So please beat me. Then I can tell him I tried.'] ], 
-      fight: { who: 'moon', team: [['lambeau', 27, 2], ['glintcub', 27, 2], ['prismaris', 28]] }, 
+      fight: { who: 'moon', team: [['lambeau', 27, 2], ['glintcub', 27, 2], ['mu', 28]] }, 
       won: [
         ['moon', 'Thank you.'],
         ['', 'He sits down on the boardwalk. He looks tired, and very young.'],
@@ -393,7 +397,7 @@ export const CHAPTERS = Object.freeze([
       ['lucian', 'I can’t take that chance. I’m sorry. I can’t lose Luminox again.'],
       ['you', 'Then we’ll help you let go.'],
       ['lucian', 'You’ll have to make me.'] ], 
-      fight: { who: 'lucian', team: [['uvee', 34], ['duskhare', 35, 2], ['gemora', 36]] }, 
+      fight: { who: 'lucian', team: [['quartzen', 34], ['gemora', 35, 2], ['prismaris', 36, 2]] }, 
       won: [
         ['', 'Lucian finally lets go.'],
         ['', 'For the first time in years, the other half of Luminox breathes on its own.'] ] },
@@ -403,7 +407,7 @@ export const CHAPTERS = Object.freeze([
       ['', 'It looks at him like he’s a stranger.'],
       ['light', 'It’s just scared. Can you calm it down, like you did with me? Then I can get close to it.'],
       ['light', 'I’ll be quick.'] ], 
-      fight: { wild: true, name: 'Luminox', team: [['prismaris', 40, 3]], boss: true }, 
+      fight: { wild: true, name: 'Luminox', team: [['luminox', 40]], boss: true }, 
       won: [
         ['', 'Luminox stops with its hand right in front of your face. You don’t move.'],
         ['', '{light} floats up between you.'],

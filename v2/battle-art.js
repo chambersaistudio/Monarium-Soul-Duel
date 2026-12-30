@@ -45,7 +45,7 @@ const ink = {
     white: "#f1ffb7",
   },
 };
-const surveyPalette={blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],crimson:['#14060b','#7d0f1c','#f0303a','#ff9a8c'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],cosmic:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
+const surveyPalette={moon:['#26304f','#6d7fb4','#cfdcff','#ffffff'],prism:['#1c2550','#5f7fe0','#b9d4ff','#ffffff'],rainbow:['#5a2a14','#e2632c','#ffc64d','#fff6d8'],blade:['#334156','#687c9c','#c5dbed','#eff8ff'],petal:['#365b35','#6dad54','#d8ed63','#fff9b2'],flora:['#345f43','#65a75e','#aee387','#ecffd2'],ghost:['#1d0b2c','#7a1c5a','#ff2e84','#ffb3d3'],shadow:['#211b36','#514368','#9780ba','#d7c2fb'],crimson:['#14060b','#7d0f1c','#f0303a','#ff9a8c'],stone:['#514035','#96785f','#d3b18b','#ffe2ad'],solar:['#775c2c','#cf9c44','#ffe27e','#fff6c9'],volt:['#5a4310','#c9921d','#ffd83a','#fff8c9'],frost:['#1d4a7a','#4aa3e0','#bdefff','#f4fdff'],lava:['#8c2d29','#da4b25','#ff9a38','#ffe391'],cosmic:['#433068','#8665bc','#c5a0fa','#f1deff'],current:['#1b647d','#39aac4','#88eaf3','#edffff'],wool:['#235f8a','#59b4dd','#a9e7ff','#f1ffff']};
 for(const [id,m]of Object.entries(surveyMonari)){const [deep,dark,mid,light]=surveyPalette[m.fx];ink[id]={deep,dark,mid,light,white:'#ffffff'};}
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a));
@@ -968,7 +968,7 @@ export function drawLiveActionFX(ctx, args) {
       } else if(actor.id==='sproutodon') {
         for(let i=0;i<4;i++)leaf(ctx,.15+Math.cos(time*4+i*1.57)*.13,-.60+Math.sin(time*4+i*1.57)*.08,.13,time+i,p);
         ellipse(ctx,.20,-.48,.065*build,.085*build,p.light);
-      } else if(a.motion!=='slash') charge(ctx,actor.id,p,Math.min(.37,t/(a.shots?.[0]??.3)*.37),a.move);
+      } else if(a.motion!=='slash'&&!a.cannon) charge(ctx,actor.id,p,Math.min(.37,t/(a.shots?.[0]??.3)*.37),a.move);
     }
     ctx.restore();return;
   }

@@ -215,7 +215,7 @@ export const MOVE_WORDS = {
   'Skybreaker': 'Calls down one huge bolt of lightning on the target. Stuns.',
   // Pangnor
   'Horn Hook': 'Charges in and swings its horn upward.',
-  'Shock Stomp': 'Stomps with both front feet and sends electricity through the ground.',
+  'Thunder Cannon': 'Digs in, charges up and fires two blasts of thunder. Light hits can’t stop it, and it pushes the target back.',
   'Iron Roll': 'Curls into a steel ball and rolls into the target.',
   'Tail Hammer': 'Turns around and swings its armored tail like a hammer.',
   'Lightning Rod': 'Raises its horn to the sky. It takes 20% less damage for 8 seconds and restores 18 Aura.',

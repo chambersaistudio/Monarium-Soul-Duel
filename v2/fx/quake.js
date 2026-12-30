@@ -51,6 +51,18 @@ export function drawQuake(c, element, radius, t, hit, time, ink, look = "") {
     for (let i = 0; i < 16; i++) { const u = (time * .8 + rand(i)) % 1, x = (rand(i + 3) - .5) * radius * 2.3, y = -.02 - u * .75, s = .016 + .014 * rand(i + 11); c.globalAlpha = gone * swell * Math.sin(Math.PI * u); path(c, [[x, y - s * 2], [x + s * .5, y - s * .5], [x + s * 2, y], [x + s * .5, y + s * .5], [x, y + s * 2], [x - s * .5, y + s * .5], [x - s * 2, y], [x - s * .5, y - s * .5]], "#fff"); }
     c.restore(); return;
   }
+  if (look === "hole") {
+    // Gravity: a hard black ball with a white rim, white mist bending in round it.
+    const open = out(phase(t, hit - .24, hit)) * (1 - phase(t, hit + .16, hit + .36)), r = radius * .62 * open;
+    if (r > .001) {
+      c.translate(0, -.44); c.lineCap = "round";
+      for (let i = 0; i < 26; i++) { const u = (time * .8 + rand(i)) % 1, a = rand(i + 9) * TAU + u * u * 3.2, d = radius * 1.75 * (1 - u) + r, b = a - .22 * (1 - u) - .05; c.globalAlpha = Math.sin(Math.PI * u) * open; c.strokeStyle = i % 4 ? "#dfe5f4" : "#fff"; c.lineWidth = .012 + .014 * rand(i + 4); c.beginPath(); c.moveTo(Math.cos(a) * d, Math.sin(a) * d * .82); c.quadraticCurveTo(Math.cos((a + b) / 2) * d * 1.05, Math.sin((a + b) / 2) * d * .86, Math.cos(b) * d * 1.10, Math.sin(b) * d * .90); c.stroke(); }
+      for (let i = 0; i < 7; i++) { const u = (time * .55 + i / 7) % 1, a = i * 2.4 + u * 2.6, d = radius * 1.6 * (1 - u) + r * .5, s = .035 * (1 - u * .7); c.globalAlpha = Math.min(1, u * 4) * open; path(c, [[Math.cos(a) * d - s, Math.sin(a) * d * .8], [Math.cos(a) * d - s * .2, Math.sin(a) * d * .8 - s], [Math.cos(a) * d + s, Math.sin(a) * d * .8 - s * .2], [Math.cos(a) * d + s * .2, Math.sin(a) * d * .8 + s]], i % 2 ? "#5b6072" : "#9aa1b5"); }
+      c.globalAlpha = 1; for (const [k, color] of [[1.30, "rgba(255,255,255,.35)"], [1.15, "#ffffff"], [1, "#000000"]]) { c.beginPath(); c.arc(0, 0, r * k, 0, TAU); c.fillStyle = color; c.fill(); }
+      c.rotate(-.24); c.beginPath(); c.ellipse(0, 0, r * 1.95, r * .42, 0, Math.PI * .04, Math.PI * .96); c.strokeStyle = "#ffffff"; c.lineWidth = r * .13; c.stroke();
+    }
+    c.restore(); return;
+  }
   if (look === "crystal" || element === "ice") {
     // Spikes of crystal or ice split the ground, the tallest in the middle.
     if (rise > 0 && fade > 0) {

@@ -8,6 +8,9 @@ import { PEOPLE, metPeople, personOf, placeOf, recordOf } from './records.js';
 import { CHAPTERS } from './story/chapters.js';
 import { beatOf, goalOf, storyOf } from './story/engine.js';
 import { sealRow } from './story/seals.js';
+import { bagSize, held, itemIds, itemSVG, ITEMS, whyNotUse, healedTo } from './items.js';
+import { maximumHP } from './campaign.js';
+import { gauge } from './chips.js';
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const head = title => '<div class="sheet-head"><h2>' + escapeHTML(title) + '</h2></div>';
 const btn = (id, label, kind, sign = '') => '<button type="button" class="' + kind + '" data-do="' + id + '">' + (sign ? glyph(sign) : '') + '<span>' + label + '</span></button>';
@@ -25,7 +28,7 @@ export function menuView(save) {
   return head('Menu') + '<div class="tiles">' +
     tile('team', '#3fb65a', 'paw', 'Monari', save.collection.length + ' partner' + (save.collection.length === 1 ? '' : 's')) +
     tile('codex', '#8b5cf6', 'book', 'Codex', save.seen.length + ' found') +
-    tile('bag', '#f08a24', 'bag', 'Items') +
+    tile('bag', '#f08a24', 'bag', 'Items', bagSize(save) + ' in your bag') +
     tile('map', '#1fa7d8', 'map', 'Map', escapeHTML(REGIONS[save.map].name)) +
     tile('records', '#e5484d', 'swords', 'Battle records', met + ' met') +
     tile('journal', '#d9a11b', 'quest', 'Journal', beatOf(save) ? 'Chapter ' + beatOf(save).chapter : 'Complete') +
@@ -33,13 +36,24 @@ export function menuView(save) {
     tile('settings', '#64748b', 'gear', 'Settings') +
     '</div><div class="menu-foot">' + btn('title', 'Title screen', 'secondary', 'exit') + btn('resume', 'Back to the game', 'gold', 'play') + '</div>';
 }
-export function bagView() {
-  return head('Items') + '<div class="empty-note"><i>' + glyph('bag') + '</i><h3>No items yet</h3><p>Anything you pick up will show up here. To heal your team, visit Dr. Ellis or rest at a camp.</p></div>';
+const use = item => [item.field ? '<em class="use-road">On the road</em>' : '', item.duel ? '<em class="use-duel">In a duel</em>' : ''].join('');
+export function bagView(save) {
+  const mine = itemIds.filter(id => held(save, id));
+  return head('Items') + (mine.length ? '<div class="bag-list">' + mine.map(id => '<button type="button" class="bag-row" style="--tile:' + ITEMS[id].color + '" data-do="item-' + id + '"><i>' + itemSVG(id) + '</i><span><b>' + ITEMS[id].name + '</b><small>' + ITEMS[id].text + '</small><span class="uses">' + use(ITEMS[id]) + '</span></span><strong>×' + held(save, id) + '</strong></button>').join('') + '</div><p class="hush">Look for things that shine on the ground. They grow back after a few duels. Bonders you beat share their items too.</p>'
+    : '<div class="empty-note"><i>' + glyph('bag') + '</i><h3>Your bag is empty</h3><p>Look for things that shine on the ground, or win something from another Bonder. Dr. Ellis can always heal your team for free.</p></div>');
+}
+// Who should have it? Everyone it would do nothing for says why.
+export function useItemView(save, id) {
+  const item = ITEMS[id];
+  return head(item.name) + '<div class="item-hero" style="--tile:' + item.color + '"><i>' + itemSVG(id) + '</i><div><b>×' + held(save, id) + '</b><p>' + item.text + '</p></div></div>' + (item.field ? '<h3 class="part">Who gets it?</h3><div class="bag-list">' + save.collection.filter(m => save.team.includes(m)).concat(save.collection.filter(m => !save.team.includes(m))).map(m => {
+    const hp = Math.max(0, Math.round(save.health[m])), max = maximumHP(save, m), why = held(save, id) ? whyNotUse(id, hp, max) : 'You have none left';
+    return '<button type="button" class="bag-row heal-row" data-do="give-' + m + '"' + (why ? ' disabled' : '') + '><i><img src="' + portrait(m) + '" alt=""></i><span><b>' + monari[m].name + '</b>' + gauge('hp', hp, max, { label: 'Health' }) + '<small>' + (why || 'Up to ' + healedTo(id, hp, max) + ' health') + '</small></span></button>';
+  }).join('') + '</div>' : '<p class="hush">Use this one during a duel. Tap the bag next to the pause button.</p>');
 }
 const toggle = (id, color, sign, label, note, on) => '<button type="button" class="switch-row" role="switch" aria-checked="' + on + '" data-do="' + id + '" style="--tile:' + color + '"><i>' + glyph(sign) + '</i><span><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span><em aria-hidden="true"></em></button>';
-export function settingsView({ sound, voices, movies, launch }, build) {
+export function settingsView({ sound, voices, movies, launch, logs = true }, build) {
   return head('Settings') + '<div class="switches">' + toggle('sound', '#1fa7d8', 'sound', 'Sound', 'Music and effects', sound) + toggle('voices', '#ec5fa0', 'voice', 'Story voices', 'Characters speak out loud', voices) + toggle('movies', '#f08a24', 'film', 'Soul Burst movies', 'Play the full scene in battle', movies) +
-    toggle('launch', '#8b5cf6', 'hidden', 'Hide what you haven’t found', 'Demo option: this is how players will see it at launch', launch) + '</div><h3 class="part">Move your game</h3><div class="pair">' + btn('export-save', 'Export save', 'secondary', 'file') + btn('import-save', 'Import save', 'secondary', 'save') + '</div><p class="hush">Your game is saved on this device. Export it to play on another one.</p><p class="hush build">' + build + '</p>';
+    toggle('launch', '#8b5cf6', 'hidden', 'Hide what you haven’t found', 'Demo option: this is how players will see it at launch', launch) + toggle('logs', '#4b9b63', 'file', 'Send battle records', 'Moves and damage only, never your name. They help fix the game', logs) + '</div><h3 class="part">Move your game</h3><div class="pair">' + btn('export-save', 'Export save', 'secondary', 'file') + btn('import-save', 'Import save', 'secondary', 'save') + '</div><p class="hush">Your game is saved on this device. Export it to play on another one.</p><p class="hush build">' + build + '</p>';
 }
 // ── Journal: the story so far, one line a chapter ──
 export function journalView(save) {

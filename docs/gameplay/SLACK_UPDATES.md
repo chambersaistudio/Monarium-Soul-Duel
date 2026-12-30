@@ -78,8 +78,14 @@ All story, NPC, Monari, ability and move text rewritten in plain natural languag
 
 ## Dec 30, 2026 · Version 3.6: voices, walk-ins, wider move lists
 
+Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798612307753029
+
 - The terrace scene: the player speaks each chosen reply aloud, with a new close-up that talks and blinks; two new replies from Erix, one more choice, and the partner joins the last shot
 - Voices and effects no longer go silent on an iPhone after a call, a locked screen or with the ring switch off, and the music steps aside for scenes
 - Everyone who speaks is on screen first: 13 characters got a twelve-frame side walk (Cade runs), and people walk off when a scene is over
 - Every Monari learns three or four moves of other elements that fit its body (29 lists), including Burrow Break, a real dig under the arena
 - A grown Monari is never drawn as its earlier stage while its sheets load; the health bar refills the moment Dr. Ellis heals the team; "Bond level"; the evolution card shows what evolving in the duel and starting evolved each cost
+
+## Dec 30, 2026 · Version 3.7: the main characters' own Monari, evolutions, items, Tamara, the battle log
+
+Unsent until the release is live.

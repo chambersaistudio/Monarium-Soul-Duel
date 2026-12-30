@@ -79,3 +79,8 @@ The creator's older designs have no bold outline and sometimes washed-out colour
 3. Everyone faces right. A pose drawn facing left goes in `MIRROR` in `cut.py`; a whole picture facing left is flipped before `portraits/cut.py`.
 4. Body, tail and limb count are written out in every prompt (Shadynt has one eye and no arms, his grown forms have two arms and no legs).
 
+## One sheet of sixteen (3.7)
+
+New lines and grown stages are drawn on one 4 x 4 sheet with Nano Banana 3 (4K, transparent, 1:1) from the creator's picture, always in this order: a1 crouch, a2 main strike, a3 run or glide, a4 hop, a5 tail or turn, a6 gather, a7 guard, a8 hurt, b1 ready, b2 second strike, b3 slam or kneel, b4 spin, b5 cast, b6 to the sky, b7 dive, float or overhead, b8 win. `split.py` makes the two masters, `cut.py` cuts them. Because the order never changes, a body type in `v2/team-lines.js` (`claws`, `fists`, `kicks`, `beast`, `winged`, `baby`, `float`) gives a whole line its tracks, and `GROWN` gives an evolution whose body moves differently its own.
+
+`quick.py portraits <masters> <skin>` cuts the small picture from the ready pose with the box in `HEAD`; the same box makes the Soul Burst close-up, and `EYES` in `v2/cinema/quick.js` marks the eyes on it.

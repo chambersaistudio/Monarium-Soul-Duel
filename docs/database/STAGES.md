@@ -6,6 +6,10 @@
 
 | Monari | Stage 2 | Stage 3 |
 |---|---|---|
+| Flarepaw | Pyrotorch · Lv. 20 | Inferlore · Lv. 40 |
+| Droplet | Frostrend · Lv. 20 | Glaciarion · Lv. 40 |
+| Sproutodon | Thornadon · Lv. 20 | Sylvatitan · Lv. 40 |
+| Umbrelet | Umbrevane · Lv. 20 | Umbralord · Lv. 40 |
 | Miko | Mirox · Lv. 20 | — |
 | Pangnor | Aegarthund · Lv. 20 | — |
 | Pufflet | Galefang · Lv. 20 | Tempestik · Lv. 40 |
@@ -20,9 +24,22 @@
 | Zapolotl | Reefflash · Lv. 20 | — |
 | Lambeau | Rambuoy · Lv. 20 | Tidaltor · Lv. 40 |
 | Foamlet | Crestwave · Lv. 20 | Aqualume · Lv. 40 |
+| Gemora | Gemorax · Lv. 20 | — |
 | Prismaris | Prismaris Prime · Lv. 20 | — |
 | Wispiki | Vexmaki · Lv. 20 | Malakuro · Lv. 40 |
 | Shadynt | Shadrift · Lv. 20 | Shadereave · Lv. 40 |
+| Mu | Mueclis · Lv. 20 | — |
+| Spinlet | Webburn · Lv. 20 | Arachnixor · Lv. 40 |
+| Corali | Coravyn · Lv. 20 | Coralyth · Lv. 40 |
+| Voltiger | Thundrileon · Lv. 20 | Thundrileon · Lv. 20 |
+| Boltling | Stormtalon · Lv. 20 | — |
+| Stellison | Amplaris · Lv. 20 | — |
+| Pyrumew | Pyranima · Lv. 20 | — |
+| Kitserah | Seraphox · Lv. 20 | — |
+| Lunyx | Lunarok · Lv. 20 | — |
+| Lunepi | Lunepir · Lv. 20 | Lunovir · Lv. 40 |
+| Aurelle | Aurelis · Lv. 20 | Aurelion · Lv. 40 |
+| InferX | InferX · Lv. 1 | Hell Sovereign · Lv. 40 |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|
@@ -46,4 +63,5 @@ Ascending costs 12 Aura and needs 50 Sync. Each stage above the Soul Anchor adds
 | Weather | Lasts | Effect |
 |---|---|---|
 | Rain | 12s | Water attacks hit 25% harder, Fire attacks 30% softer. |
+| Snowstorm | 8s | Slows everyone but Ice Monari and whoever called it. Their attacks come out 14% slower and Aura returns 25% slower. Ice attacks hit 20% harder, Fire attacks 20% softer. |
 | Sunlight | 12s | Fire and Light attacks hit 15% harder, Flora 10% harder, Water 20% softer. |

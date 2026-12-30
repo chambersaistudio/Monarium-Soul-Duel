@@ -27,7 +27,7 @@ PEOPLE = ROOT / "v2/assets/hd/bonders"
 # Height on the map, out of a 480 frame. A grown man is about 450.
 TALL = dict(marina=418, cade=436, zyren=432, taren=430, vaela=432, lucian=442, marcel=440, moon=414, amir=404, amari=382, erix=404, renzo=386,
             barrage=458, vaelor=456, blackhawk=436, dwayne=446, damon=446, kai=374, caleb=368, windbro=366, nibbleguy=404, flameboy=364,
-            purple=430, ninja=390, runes=388)
+            tamara=398, liora=408, match=352, purple=430, ninja=390, runes=388)
 SHARP = 1.5  # file pixels per unit of the frame
 
 

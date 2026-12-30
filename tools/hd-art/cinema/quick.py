@@ -21,24 +21,32 @@ import cut  # noqa: E402
 OUT = ROOT / "v2/assets/cinema/quick"
 # The pose each line shows for power, and the one it finishes with. Grown stages use the same two.
 LINES = {
-    "voltkit": ("b2", "a5"), "pangnor": ("a4", "a5"), "pufflet": ("a2", "a7"), "sparail": ("b2", "a3"), "budzap": ("b6", "b5"),
+    "voltkit": ("b2", "a5"), "pangnor": ("a4", "b7"), "pufflet": ("a2", "a7"), "sparail": ("b2", "a3"), "budzap": ("b6", "b5"),
     "bloomfawn": ("a6", "b5"), "duskhare": ("b6", "a4"), "chipcub": ("a4", "b6"), "glintcub": ("b5", "b7"), "lavyke": ("b4", "a6"),
     "nimbli": ("a4", "b4"), "zapolotl": ("b4", "b5"), "lambeau": ("b2", "b5"), "foamlet": ("b8", "b6"), "gemora": ("b6", "b5"),
     "fernix": ("a4", "b7"), "prismaris": ("b4", "a6"), "miko": ("b4", "a7"), "wispiki": ("b6", "a2"),
     "shadynt": ("b6", "a2"), "voltigra": ("a6", "b5"), "vivix-dark": ("b6", "b3"), "vivix-light": ("b6", "a4"), "glacia": ("b6", "b3"),
+    # Version 3.7
+    "mu": ("b6", "b7"), "spinlet": ("b8", "b6"), "corali": ("b6", "b7"), "voltiger": ("b6", "a2"), "boltling": ("b6", "b7"), "stellison": ("b8", "b6"), "luminox": ("b1", "b5"), "quartzen": ("b1", "b2"), "gravarok": ("b6", "b2"), "solynx": ("b6", "b5"), "monarum": ("b8", "b6"), "flareodon": ("b6", "a2"), "pyrumew": ("b8", "b6"), "kitserah": ("b8", "b6"), "lunyx": ("b6", "a2"), "lunepi": ("b6", "b5"), "aurelle": ("b8", "b6"), "vivix": ("b8", "a2"), "inferx": ("b1", "a2"),
+    # Only for the grown starters: they share their young form's hand-made movie idea, drawn in code.
+    "droplet": ("b6", "b7"), "flarepaw": ("b6", "b5"), "sproutodon": ("b6", "b2"), "umbrelette": ("b1", "a2"),
 }
 STAGES = {"miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "shadynt": ["shadrift", "shadereave"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
           "chipcub": ["riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
-          "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"]}
-SKINS = {skin: line for line in LINES for skin in ([] if line == "miko" else [line]) + STAGES.get(line, [])}
+          "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"], "gemora": ["gemorax"],
+          "mu": ["mueclis"], "spinlet": ["webburn", "arachnixor"], "corali": ["coravyn", "coralyth"], "voltiger": ["thundrileon", "thundrileon-attack"], "boltling": ["stormtalon"], "stellison": ["amplaris"], "pyrumew": ["pyranima"], "kitserah": ["seraphox"], "lunyx": ["lunarok"], "lunepi": ["lunepir", "lunovir"], "aurelle": ["aurelis", "aurelion"], "inferx": ["inferx-reaper", "hell-sovereign"], "droplet": ["frostrend", "glaciarion"], "flarepaw": ["pyrotorch", "inferlore"], "sproutodon": ["thornadon", "sylvatitan"], "umbrelette": ["umbrevane", "umbralord"]}
+GROWN_ONLY = {"miko", "droplet", "flarepaw", "sproutodon", "umbrelette"}  # the young form has its own movie
+SKINS = {skin: line for line in LINES for skin in ([] if line in GROWN_ONLY else [line]) + STAGES.get(line, [])}
 # Head box on the ready stance: left, top, side, as shares of the figure's longer edge.
 HEAD = {"voltkit": (180, 10, 160), "pangnor": (195, 30, 145), "pufflet": (135, 0, 205), "sparail": (130, 0, 210), "budzap": (95, 70, 187), "bloomfawn": (0, 10, 187),
         "duskhare": (20, 30, 140), "chipcub": (130, 10, 210), "glintcub": (130, 5, 194), "lavyke": (175, 95, 165), "nimbli": (70, 50, 210), "zapolotl": (125, 30, 215), "lambeau": (80, 0, 230),
         "wispiki": (62, 70, 155), "vexmaki": (102, 51, 126), "malakuro": (102, 54, 116),
-        "shadynt": (55, 80, 170), "shadrift": (70, 25, 108), "shadereave": (85, 28, 78), "voltigra": (85, 15, 95), "vivix-dark": (105, 35, 125), "vivix-light": (100, 30, 125), "glacia": (95, 20, 80)}
+        "shadynt": (55, 80, 170), "shadrift": (70, 25, 108), "shadereave": (85, 28, 78), "voltigra": (85, 15, 95), "vivix-dark": (105, 35, 125), "vivix-light": (100, 30, 125), "glacia": (95, 20, 80),
+        # Version 3.7
+        "mu": (52, -12, 180), "mueclis": (55, -5, 120), "spinlet": (130, 20, 175), "webburn": (10, 0, 222), "arachnixor": (130, 10, 130), "corali": (95, 5, 195), "coravyn": (170, 0, 165), "coralyth": (125, 0, 130), "voltiger": (115, 0, 215), "thundrileon": (150, 0, 190), "thundrileon-attack": (85, 0, 160), "boltling": (50, 0, 190), "stormtalon": (140, 15, 125), "stellison": (-2, -40, 290), "amplaris": (95, -5, 160), "luminox": (25, 0, 160), "quartzen": (70, 0, 135), "gravarok": (165, -5, 135), "solynx": (70, 0, 205), "monarum": (65, -5, 270), "flareodon": (140, 0, 205), "pyrumew": (80, 0, 165), "pyranima": (95, 0, 125), "kitserah": (170, 0, 175), "seraphox": (105, 20, 110), "lunyx": (180, -5, 165), "lunarok": (215, -8, 120), "lunepi": (75, 0, 200), "lunepir": (95, 0, 145), "lunovir": (175, 5, 125), "aurelle": (35, -5, 225), "aurelis": (40, -5, 185), "aurelion": (60, -5, 170), "vivix": (80, -5, 155), "inferx": (195, 60, 145), "inferx-reaper": (115, -5, 140), "hell-sovereign": (130, -5, 115), "frostrend": (70, -5, 160), "glaciarion": (105, -5, 125), "pyrotorch": (60, -5, 160), "inferlore": (70, -5, 145), "thornadon": (100, -5, 165), "sylvatitan": (50, -5, 165), "umbrevane": (65, -5, 160), "umbralord": (95, -5, 120), "gemorax": (70, -5, 175), "noxvane": (70, -5, 170)}
 
 # The same for grown stages, measured on a 512 px battle canvas.
-PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), "noxvane": (150, 48, 212),
+PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), 
             "aegarthund": (270, 175, 195), "aqualume": (225, 30, 150), "bloomhart": (125, 25, 300), "crestwave": (200, 120, 185), "fernix": (205, 25, 205),
             "foamlet": (165, 40, 235), "gemora": (160, 30, 230), "gleamfang": (250, 112, 170), "prismaris": (133, 50, 235), "prismaris-prime": (165, 25, 190),
             "railshrike": (255, 145, 175), "rambuoy": (145, 38, 230), "reefflash": (290, 58, 180), "riftusk": (255, 130, 225),
@@ -67,7 +75,7 @@ def bigger(rgba, side):
     return np.dstack([rgb, edge]).astype(np.uint8)
 
 
-def head(masters, skin):
+def head(masters, skin, side_px=900):
     cel = pose(masters, skin, "b1"); h, w = cel.shape[:2]
     if skin in HEAD:
         k = max(w, h) / 340; x, y, side = (v * k for v in HEAD[skin])
@@ -80,7 +88,7 @@ def head(masters, skin):
     canvas = np.zeros((side, side, 4), np.uint8)
     x0, y0, x1, y1 = max(0, x), max(0, y), min(w, x + side), min(h, y + side)
     canvas[y0 - y:y1 - y, x0 - x:x1 - x] = cel[y0:y1, x0:x1]
-    return bigger(canvas, 900)
+    return bigger(canvas, side_px)
 
 
 def ghosts(folder, only):
@@ -101,8 +109,16 @@ def ghosts(folder, only):
         print(path.stem, [Image.open(out / f"g{i}.webp").size for i in range(1, 7)])
 
 
+def portraits(masters, only):
+    """The small round picture of a Monari that has no portrait drawing of its own: its head from the ready pose."""
+    for skin in only:
+        art = head(masters, skin, 512)
+        Image.fromarray(art, "RGBA").save(cut.KEYS / skin / "portrait.webp", "WEBP", quality=92, alpha_quality=100, method=4)
+
+
 def main():
     if sys.argv[1] == "ghosts": return ghosts(Path(sys.argv[2]), sys.argv[3:])
+    if sys.argv[1] == "portraits": return portraits(Path(sys.argv[2]), sys.argv[3:])
     masters = Path(sys.argv[1]); only = sys.argv[2:]
     for skin, line in SKINS.items():
         if only and skin not in only: continue

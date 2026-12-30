@@ -3,6 +3,7 @@
 // Every grown stage plays it with its own drawings (tools/hd-art/cinema/quick.py).
 // Placeholders until a line gets a filmed ultimate, and the fallback after that.
 import { TAU, clamp01, mix, phase, smooth, easeOut, easeIn, easeOutBack, pulse, rand } from "../fx/kit.js";
+import { TEAM_LINES } from "../team-lines.js";
 import { WHITE, twos, shake, fill, flat, glow, radial, streaks, embers, pin, solid, foeShape, hero, shatter } from "./shots.js";
 const unitOf = (w, h) => Math.min(w, h), far = (w, h) => Math.hypot(w, h);
 const PALETTE = {
@@ -20,6 +21,10 @@ const PALETTE = {
   fire: { ink: "#1a0503", deep: "#5a0d04", mid: "#c7340a", hot: "#ff8a1f", rgb: "255,150,50", flash: "#ffe0ac", spark: ["#ffd36b", "#ff7a1a", "#ff3d0a"] },
   cosmic: { ink: "#07041a", deep: "#1f1255", mid: "#6a49d8", hot: "#c9a6ff", rgb: "200,165,255", flash: "#f3ebff", spark: ["#ffffff", "#c9a6ff", "#8fe6ff"] },
   ice: { ink: "#03101f", deep: "#0b3560", mid: "#4aa3e0", hot: "#bdefff", rgb: "190,240,255", flash: "#f0fcff", spark: ["#ffffff", "#bdefff", "#b9a4ff"] },
+  void: { ink: "#000000", deep: "#101118", mid: "#8f95a8", hot: "#ffffff", rgb: "235,240,255", flash: "#ffffff", spark: ["#ffffff", "#d5daea", "#8f95a8"] },
+  moon: { ink: "#050817", deep: "#141d4a", mid: "#4f63c4", hot: "#c9d8ff", rgb: "200,215,255", flash: "#f1f5ff", spark: ["#ffffff", "#c9d8ff", "#8ea4ff"] },
+  prism: { ink: "#0c0b1e", deep: "#2a2a5e", mid: "#8c9be8", hot: "#e6f0ff", rgb: "225,235,255", flash: "#ffffff", spark: ["#ffffff", "#ffb8e6", "#9fe8ff", "#fff0a8"] },
+  rainbow: { ink: "#1a0a26", deep: "#46206e", mid: "#ff6f91", hot: "#ffd65c", rgb: "255,225,140", flash: "#fffbe6", spark: ["#ff6f91", "#ffb44a", "#ffe65c", "#7ee08a", "#63c8ff", "#b48cff"] },
   water: { ink: "#020c24", deep: "#06286b", mid: "#1c74e8", hot: "#7fd4ff", rgb: "130,215,255", flash: "#d9f6ff", spark: ["#ffffff", "#7fd4ff", "#2f8dff"] },
 };
 // One piece of the element, pointing right, `s` long.
@@ -97,6 +102,30 @@ const FINISH = {
       for (let i = 0; i < 26; i++) { const u = (rand(i, 4) + t * 3.2) % 1; piece(c, L, i, u * R, (rand(i, 5) - .5) * wide * 2.3, U * .10 * mix(.6, 1.3, rand(i, 6)), 0, .95); } c.restore(); glow(c, ...from, U * .6, L.rgb, .9); burstOf(c, L, ...to, (f - fire) * 2.2 % 1, U * .8, { seed: 3 + Math.floor((f - fire) * 2.2), count: 18 }); }
     else glow(c, ...from, U * mix(.15, .7, phase(f, 0, fire)), L.rgb, .95); c.restore();
     flat(c, w, h, WHITE, Math.max(on ? 1 - phase(f, fire, fire + .09) : 0, easeIn(phase(f, 1.22, 1.42)))); if (f > .60 && !on) flat(c, w, h, L.ink, phase(f, .60, .66) * .75);
+  } },
+  // Digs in, charges until the ground lifts, and fires every barrel it has.
+  cannon: { sound: "uvee", finish: 2.05, open: 1.42, draw(c, w, h, f, t, art, foe, L) {
+    const U = unitOf(w, h), tall = h > w, first = .70, second = 1.00, on = f >= first, big = f >= second, ground = h * (tall ? .82 : .92), barrels = L.barrels, to = tall ? [w * .60, h * .18] : [w * .82, h * .24];
+    const kick = on ? U * (.07 * (1 - phase(f, first, first + .22)) + .11 * (big ? 1 - phase(f, second, second + .26) : 0)) : 0, [sx, sy] = shake(t, U * (big ? .06 : on ? .035 : .004 + .018 * phase(f, .1, first)));
+    fill(c, w, h, on ? L.hot : L.mid, on ? L.deep : L.ink, to[0] / w, to[1] / h, .8); radial(c, w, h, ...to, twos(t), { color: on ? WHITE : L.hot, alpha: on ? .55 : .22 * phase(f, .2, first), inner: .2, width: .03 });
+    c.save(); c.translate(sx, sy); foeShape(c, foe, ...to, U * .42, on ? L.ink : L.deep, { wide: w * .6, rot: big ? .14 : 0 });
+    c.fillStyle = L.ink; c.fillRect(-w * .1, ground, w * 1.2, h);
+    const size = spanFor(art.strike, h * (tall ? .46 : .76), w * (tall ? .94 : .50)), high = size * art.strike.height / art.strike.width, left = (tall ? w * .46 : w * .28) - size / 2 - kick, top = ground + U * .03 - high + kick * .3;
+    const mouths = barrels.map(([x, y]) => [left + x * size, top + y * high]);
+    // Stones float up while it loads.
+    if (!on) for (let i = 0; i < 16; i++) { const u = (rand(i, 4) + f * 1.1) % 1; piece(c, { ...L, pieces: ["rock"] }, i, w * rand(i, 6), ground - U * .5 * u * phase(f, .1, .5), U * .06 * mix(.5, 1.3, rand(i, 7)), u * 3, 1 - u); }
+    const shotOf = (m, at, wide) => { const k = easeOut(phase(f, at, at + .10)), out = 1 - phase(f, at + .26, at + .40); if (k <= 0 || out <= 0) return; const a = Math.atan2(to[1] - m[1], to[0] - m[0]), R = far(w, h) * 1.2 * k, W = U * wide * out * (1 + .12 * Math.sin(t * 60));
+      c.save(); c.translate(...m); c.rotate(a); for (const [color, n] of [[L.mid, 1.5], [L.hot, 1.05], [WHITE, .58]]) { c.fillStyle = color; c.beginPath(); c.moveTo(0, -W * .32 * n); c.quadraticCurveTo(R * .10, -W * n, R, -W * n * 1.1); c.lineTo(R, W * n * 1.1); c.quadraticCurveTo(R * .10, W * n, 0, W * .32 * n); c.fill(); }
+      for (let i = 0; i < 12; i++) { const u = (rand(i, 4) + t * 3.4) % 1; piece(c, L, i, u * R, (rand(i, 5) - .5) * W * 3.2, U * .12 * mix(.6, 1.3, rand(i, 6)), 0, .95); } c.restore(); };
+    pin(c, solid(art.strike, L.ink), 0, 0, left - U * .012, top + U * .012, size, { alpha: .6 }); pin(c, art.strike, 0, 0, left, top, size);
+    if (!on) mouths.forEach((m, n) => {
+      const k = phase(f, .04 + n * .06, first - .04), r = U * mix(.012, .075, k) * (1 + .10 * Math.sin(t * 44 + n)); glow(c, ...m, U * mix(.10, .42, k), L.rgb, .95);
+      for (let i = 0; i < 18; i++) { const u = (rand(i, 2 + n) + f * 1.8) % 1, d = U * .46 * (1 - easeIn(u)), b = rand(i, 3 + n) * TAU + u; piece(c, L, i, m[0] + Math.cos(b) * d, m[1] + Math.sin(b) * d, U * .07 * (1 - u * .6), b + Math.PI, u * 1.6); }
+      for (const [color, q] of [[L.hot, 1], [WHITE, .62]]) { c.fillStyle = color; c.beginPath(); c.arc(...m, r * q, 0, TAU); c.fill(); }
+    });
+    mouths.forEach((m, n) => shotOf(m, first + (mouths.length > 1 ? n * .13 : 0), .10)); mouths.forEach(m => shotOf(m, second, mouths.length > 1 ? .17 : .26));
+    if (on) { mouths.forEach(m => glow(c, ...m, U * .34, L.rgb, .9)); burstOf(c, L, ...to, phase(f, first + .08, second), U * .7, { seed: 3, count: 20 }); if (big) { burstOf(c, L, ...to, phase(f, second + .04, second + .7), U * 1.2, { seed: 9, count: 34, size: .13 }); for (const [d, wd] of [[.04, .08], [.12, .04]]) ring(c, ...to, U * 1.2 * easeOut(phase(f, second + d, second + .5)), U * wd * (1 - phase(f, second + d, second + .5)), WHITE); } }
+    c.restore(); flat(c, w, h, WHITE, Math.max(on && !big ? 1 - phase(f, first, first + .07) : 0, big ? 1 - phase(f, second, second + .10) : 0, easeIn(phase(f, 1.24, 1.42)))); if (f > .62 && !on) flat(c, w, h, L.ink, phase(f, .62, .67) * .7);
   } },
   // A sky full of it, one hit after another.
   storm: { sound: "flarepaw", finish: 1.95, open: 1.38, draw(c, w, h, f, t, art, foe, L) {
@@ -176,6 +205,33 @@ const FINISH = {
     const laugh = easeOutBack(phase(q, .22, .40)); if (laugh > 0) seats.slice(1).forEach(([ax, ay], i) => { const px = i < 2 ? w * (i ? .90 : .10) : i < 4 ? w * (i % 2 ? .93 : .07) : w * .5, py = i < 2 ? h * .16 : i < 4 ? h * .88 : h * .07; ghost("g2", px, py + (1 - laugh) * U * .3 - Math.abs(Math.sin(t * 16 + i)) * U * .02, tall * .34, { flip: px > cx, alpha: laugh }); });
     flat(c, w, h, WHITE, 1 - phase(q, .04, .14));
   } },
+  // Gravity lets go of everything, then all of it falls into one black point.
+  hole: { sound: "uvee", finish: 2.05, open: 1.42, draw(c, w, h, f, t, art, foe, L) {
+    const U = unitOf(w, h), R = far(w, h), tall = h > w, cx = w * (tall ? .5 : .62), cy = h * (tall ? .32 : .42), shut = 1.08, grow = easeOut(phase(f, .06, .62)), fall = easeIn(phase(f, .30, 1.02)), r = U * .30 * grow * (1 - easeIn(phase(f, .98, shut))), [sx, sy] = shake(t, U * (.006 + .03 * phase(f, .3, 1)));
+    if (f < shut) {
+      fill(c, w, h, "#3a3f52", L.ink, cx / w, cy / h, .9); c.save(); c.translate(sx, sy);
+      // Light bends round it before it goes in.
+      for (let i = 0; i < 90; i++) { const u = (rand(i, 2) + f * mix(.35, .9, rand(i, 6))) % 1, a = rand(i, 1) * TAU + easeIn(u) * 3.4, d = mix(R * .62, r, easeIn(u)), a2 = a - .10 * (1 - u) - .04, d2 = d * 1.10; c.globalAlpha = Math.sin(Math.PI * Math.min(1, u * 1.1)) * .9; c.strokeStyle = i % 4 ? "#dfe5f5" : WHITE; c.lineWidth = U * mix(.003, .010, rand(i, 5)); c.beginPath(); c.moveTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); c.lineTo(cx + Math.cos(a2) * d2, cy + Math.sin(a2) * d2); c.stroke(); } c.globalAlpha = 1;
+      for (let i = 0; i < 16; i++) { const go = phase(fall, rand(i, 9) * .5, .5 + rand(i, 9) * .5), a = rand(i, 8) * TAU + go * 2.4, d = mix(R * mix(.24, .48, rand(i, 7)), 0, easeIn(go)); piece(c, { ...L, mid: "#6d7388", hot: "#c8cfdf", pieces: ["rock"] }, i, cx + Math.cos(a) * d, cy + Math.sin(a) * d - U * .05 * Math.sin(t * 2 + i), U * mix(.05, .11, rand(i, 4)) * (1 - go), t * 2 + i); }
+      glow(c, cx, cy, r * 2.5 + 1, "255,255,255", .8); ring(c, cx, cy, r * 1.16, r * .16, WHITE); ring(c, cx, cy, r * 1.75, r * .07, "#e8ecf8", .8, .30); c.fillStyle = "#000"; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill();
+      const pull = easeIn(phase(f, .22, .96)); foeShape(c, foe, mix(w * (tall ? .5 : .80), cx, pull), mix(h * (tall ? .56 : .66), cy, pull), U * .42 * (1 - pull * .97), WHITE, { wide: w * .6 * (1 - pull * .97), rot: pull * 5 });
+      const size = spanFor(art.strike, h * (tall ? .40 : .66), w * (tall ? .74 : .38)), bob = Math.sin(t * 3) * U * .012, x = w * (tall ? .5 : .22), y = h * (tall ? .80 : .62) + bob; glow(c, x, y, size * .7, "255,255,255", .45); pin(c, solid(art.strike, WHITE), .5, .5, x, y, size * 1.03, { alpha: .9 }); pin(c, art.strike, .5, .5, x, y, size); c.restore();
+      const dark = phase(f, 1.0, shut); if (dark) { flat(c, w, h, "#000", dark); piece(c, { ...L, pieces: ["star"] }, 0, cx, cy, U * .22 * dark, t * 3); } return;
+    }
+    const k = easeOut(phase(f, shut, 1.42)); flat(c, w, h, "#000"); for (const [d, wd] of [[0, .16], [.05, .07], [.10, .03]]) ring(c, cx, cy, R * 1.05 * easeOut(phase(f, shut + d, 1.44 + d)), U * wd * (1 - k * .6), WHITE); burstOf(c, L, cx, cy, phase(f, shut, 1.6), R * .7, { seed: 6, count: 30, size: .07 }); flat(c, w, h, WHITE, k * k);
+  } },
+  // Six orbs, one after another, then all six at once.
+  orbs: { sound: "uvee", finish: 2.05, open: 1.42, draw(c, w, h, f, t, art, foe, L) {
+    const U = unitOf(w, h), tall = h > w, from = tall ? [w * .40, h * .70] : [w * .27, h * .56], to = tall ? [w * .62, h * .22] : [w * .80, h * .40], a = Math.atan2(to[1] - from[1], to[0] - from[0]), SHOTS = [.22, .32, .42, .52, .62, .72], big = 1.02, last = SHOTS.filter(at => f >= at).pop() ?? -9, on = f >= big, [sx, sy] = shake(t, U * (on ? .045 : .03 * (1 - phase(f - last, 0, .10)))), gather = smooth(phase(f, .80, big));
+    fill(c, w, h, on ? WHITE : L.mid, on ? L.mid : L.ink, to[0] / w, to[1] / h, .85); radial(c, w, h, ...to, twos(t), { alpha: on ? .7 : .25, inner: .2, width: .03 }); c.save(); c.translate(sx, sy); foeShape(c, foe, ...to, U * .46, on ? L.ink : L.deep, { wide: w * .6, rot: on ? .14 : 0 });
+    const ray = (x0, y0, at, wide, hue) => { const k = easeOut(phase(f, at, at + .07)), out = 1 - phase(f, at + .10, at + .24); if (k <= 0 || out <= 0) return; const b = Math.atan2(to[1] - y0, to[0] - x0), len = far(w, h) * 1.2 * k, W = U * wide * out; c.save(); c.translate(x0, y0); c.rotate(b); for (const [color, m] of [[hue, 1.7], [WHITE, .9]]) { c.fillStyle = color; c.beginPath(); c.moveTo(0, -W * .3 * m); c.lineTo(len, -W * m); c.lineTo(len, W * m); c.lineTo(0, W * .3 * m); c.fill(); } c.restore(); };
+    const size = spanFor(art.strike, h * (tall ? .44 : .80), w * (tall ? .84 : .46)), HUES = ["#ff9ad5", "#ffd27a", "#b6f09c", "#8fe6ff", "#a9b4ff", "#e2a8ff"], seats = HUES.map((_, i) => { const b = i / 6 * TAU + t * mix(1.1, 7, gather), r = U * mix(.36, .15, gather), hx = mix(from[0], from[0] + Math.cos(a) * U * .34, gather), hy = mix(from[1] - U * .06, from[1] + Math.sin(a) * U * .34, gather); return [hx + Math.cos(b) * r, hy + Math.sin(b) * r * mix(.62, 1, gather)]; });
+    pin(c, solid(art.strike, L.ink), .5, .5, from[0] - U * .012, from[1] + U * .012, size, { alpha: .6 }); pin(c, art.strike, .5, .5, ...from, size);
+    if (!on) SHOTS.forEach((at, i) => ray(...seats[i], at, .035, HUES[i])); else { const m = [from[0] + Math.cos(a) * U * .34, from[1] + Math.sin(a) * U * .34], k = easeOut(phase(f, big, big + .10)), len = far(w, h) * 1.3 * k, wide = U * mix(.12, .30, k) * (1 + .08 * Math.sin(t * 50)); c.save(); c.translate(...m); c.rotate(a); HUES.forEach((color, i) => { const y0 = (i / 5 - .5) * 2; c.fillStyle = color; c.beginPath(); c.moveTo(0, y0 * wide * .3 - wide * .12); c.lineTo(len, y0 * wide * 1.1 - wide * .26); c.lineTo(len, y0 * wide * 1.1 + wide * .26); c.lineTo(0, y0 * wide * .3 + wide * .12); c.fill(); }); c.fillStyle = WHITE; c.beginPath(); c.moveTo(0, -wide * .26); c.lineTo(len, -wide * .84); c.lineTo(len, wide * .84); c.lineTo(0, wide * .26); c.fill(); c.restore(); glow(c, ...m, U * .5, L.rgb, .9); }
+    seats.forEach(([x, y], i) => { const r = U * .045 * easeOutBack(phase(f, i * .03, .16 + i * .03)); if (r <= 0) return; glow(c, x, y, r * 2.6, L.rgb, .8); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = HUES[i]; c.fill(); c.beginPath(); c.arc(x - r * .2, y - r * .22, r * .55, 0, TAU); c.fillStyle = WHITE; c.fill(); ring(c, x, y, r, r * .16, L.ink); });
+    SHOTS.forEach((at, i) => burstOf(c, L, to[0] + (rand(i, 3) - .5) * U * .2, to[1] + (rand(i, 4) - .5) * U * .2, phase(f, at + .05, at + .40), U * .5, { seed: i + 3, count: 10 })); if (on) burstOf(c, L, ...to, phase(f, big + .05, big + .7), U * 1.1, { seed: 19, count: 32, size: .13 }); c.restore();
+    flat(c, w, h, WHITE, Math.max(on ? 1 - phase(f, big, big + .08) : 0, easeIn(phase(f, 1.24, 1.42)))); if (!on) flat(c, w, h, L.ink, phase(f, .94, big) * .7);
+  } },
 };
 // The power pose, in front of its own element.
 function heroShot(c, w, h, u, t, art, L) {
@@ -186,7 +242,7 @@ function heroShot(c, w, h, u, t, art, L) {
 // `mouth` is where a beam leaves the finishing pose, as a share of the drawing.
 const line = (kind, tone, pieces, words, mouth = [.92, .30]) => ({ kind, tone, pieces, words, mouth });
 const LINES = {
-  voltkit: line("drop", "thunder", ["bolt"], ["THUNDER", "POUNCE"]), pangnor: line("rise", "steel", ["rock", "bolt"], ["IRON", "THUNDER"]), pufflet: line("beam", "wind", ["gust"], ["SPIRAL", "GALE"], [.95, .24]),
+  voltkit: line("drop", "thunder", ["bolt"], ["THUNDER", "POUNCE"]), pangnor: line("cannon", "thunder", ["bolt"], ["IRON", "THUNDER"]), pufflet: line("beam", "wind", ["gust"], ["SPIRAL", "GALE"], [.95, .24]),
   sparail: line("rush", "steel", ["feather", "bolt"], ["THUNDER", "SLICER"]), budzap: line("storm", "storm", ["petal", "bolt"], ["STORM", "BLOOM"]), bloomfawn: line("bloom", "petal", ["petal"], ["BLOOMING", "SANCTUARY"]),
   duskhare: line("slash", "dark", ["gust"], ["ECLIPSE", "PURSUIT"]), chipcub: line("rise", "stone", ["rock"], ["RIFT", "UPHEAVAL"]), glintcub: line("beam", "light", ["star"], ["SOLAR", "FANG"], [.95, .27]), lavyke: line("beam", "fire", ["flame"], ["LAVA", "WING"], [.97, .42]),
   nimbli: line("bloom", "cosmic", ["star"], ["NEBULA", "CASCADE"]), zapolotl: line("drop", "water", ["drop", "bolt"], ["REEF", "STORM"]), lambeau: line("drop", "water", ["drop"], ["TIDAL", "CRASH"]),
@@ -196,15 +252,23 @@ const LINES = {
   "vivix-light": line("bloom", "light", ["star"], ["FIRST", "DAWN"]), glacia: line("storm", "ice", ["crystal"], ["ABSOLUTE", "ZERO"]),
   // Only for Miko's grown stage; Miko himself has his own movie.
   miko: line("rush", "light", ["star"], ["LIGHT SWORD", "BARRAGE"]),
+  // The same for the starters: the young form has a movie of its own, the grown ones play this.
+  droplet: line("drop", "ice", ["crystal", "drop"], ["WATER WHEEL", "SMASH"]), flarepaw: line("beam", "fire", ["flame"], ["FLAME PAW", "BARRAGE"], [.96, .30]), sproutodon: line("rise", "leaf", ["leaf"], ["WILDWOOD", "ERUPTION"]), umbrelette: line("slash", "dark", ["shade"], ["ECLIPSE", "REND"]),
+  ...Object.fromEntries(Object.entries(TEAM_LINES).map(([id, l]) => [id, line(...l.finish)])),
 };
+const GROWN_ONLY = ["miko", "droplet", "flarepaw", "sproutodon", "umbrelette"];
 // Where each skin looks: its eyes on the close-up, and how much closer to go.
+// Where each barrel ends on the firing pose of a line that fights with cannons.
+const BARRELS = { pangnor: [[.94, .14]], aegarthund: [[.471, .067], [.871, .110]] };
 const EYES = {
   voltkit: [[.555, .73], [.815, .72]], pangnor: [[.56, .69]], aegarthund: [[.50, .53], 1.2], pufflet: [[.52, .70], [.795, .70]], galefang: [[.72, .545], 1.7], tempestik: [[.685, .43], 1.8], sparail: [[.66, .70]], voltrike: [[.685, .68], 1.3], railshrike: [[.69, .70], 1.3],
-  budzap: [[.53, .73], [.80, .71]], stormpetal: [[.575, .69], [.79, .69], 1.2], bloomfawn: [[.60, .70], [.83, .69]], bloomhart: [[.59, .52], [.685, .52], 2.2], duskhare: [[.52, .655]], noxvane: [[.55, .27], 2], chipcub: [[.54, .665]], riftusk: [[.41, .595]],
+  budzap: [[.53, .73], [.80, .71]], stormpetal: [[.575, .69], [.79, .69], 1.2], bloomfawn: [[.60, .70], [.83, .69]], bloomhart: [[.59, .52], [.685, .52], 2.2], duskhare: [[.52, .655]], noxvane: [[.406, .741], [.565, .741], 1.4], chipcub: [[.54, .665]], riftusk: [[.41, .595]],
   glintcub: [[.51, .735], [.79, .72]], gleamfang: [[.60, .49], [.78, .48], 1.6], lavyke: [[.605, .645], [.91, .67]], volkrax: [[.665, .295], 1.8], volkarax: [[.735, .27], 1.9], nimbli: [[.545, .505], [.77, .495]], veilumi: [[.63, .655], [.79, .655], 1.4],
   zapolotl: [[.405, .605], [.775, .595]], reefflash: [[.715, .48], 1.5], lambeau: [[.575, .59], [.88, .59]], rambuoy: [[.48, .51], [.70, .51], 1.3], tidaltor: [[.48, .495], [.69, .49], 1.3], foamlet: [[.45, .61], [.81, .605]], crestwave: [[.64, .445], [.83, .455], 1.4], aqualume: [[.57, .475], 1.6],
   gemora: [[.44, .665], [.77, .705]], fernix: [[.495, .70], [.77, .69]], prismaris: [[.49, .765], [.785, .775]], "prismaris-prime": [[.49, .665], [.665, .655], 1.4], mirox: [[.46, .445], [.64, .44], 1.7], wispiki: [[.49, .66], [.755, .62]], vexmaki: [[.54, .62], [.74, .61], 1.2], malakuro: [[.44, .59], [.59, .59], 1.5],
   shadynt: [[.585, .48]], shadrift: [[.62, .68], 1.2], shadereave: [[.705, .57], 1.4], voltigra: [[.56, .63], [.82, .64]], "vivix-dark": [[.52, .55], [.775, .55]], "vivix-light": [[.465, .56], [.777, .56]], glacia: [[.515, .545], [.785, .595]],
+  // Version 3.7
+  mu: [[.478, .5], [.783, .5]], mueclis: [[.483, .592], [.667, .575], 1.4], spinlet: [[.429, .714], [.789, .669]], webburn: [[.419, .752], [.599, .752], 1.4], arachnixor: [[.469, .669], [.646, .669], 1.4], corali: [[.374, .687], [.687, .677]], coravyn: [[.533, .697], [.776, .703]], coralyth: [[.5, .585], 1.3], voltiger: [[.447, .595], [.73, .595]], thundrileon: [[.695, .511], [.884, .511], 1.4], boltling: [[.542, .579], [.816, .558]], stormtalon: [[.488, .6], 1.3], stellison: [[.524, .524], [.783, .524]], amplaris: [[.512, .425], [.738, .425]], luminox: [[.487, .594], [.775, .594]], quartzen: [[.489, .556], [.719, .541]], gravarok: [[.474, .57], 1.3], solynx: [[.468, .566], [.751, .556]], monarum: [[.489, .537], [.781, .522]], flareodon: [[.493, .595], [.805, .595]], pyrumew: [[.57, .564], [.836, .564]], pyranima: [[.56, .632], [.76, .648], 1.4], kitserah: [[.549, .669], [.823, .657]], seraphox: [[.491, .673], [.718, .664]], lunyx: [[.485, .558], [.812, .539]], lunarok: [[.517, .55], [.775, .542]], lunepi: [[.49, .65], [.805, .64]], lunepir: [[.566, .669], [.8, .655]], lunovir: [[.6, .704], 1.3], aurelle: [[.507, .662], [.791, .653]], aurelis: [[.481, .622], [.714, .622]], aurelion: [[.459, .671], [.653, .671], 1.4], vivix: [[.471, .613], [.729, .613]], inferx: [[.51, .579], [.759, .566]], frostrend: [[.494, .681], [.719, .681]], glaciarion: [[.488, .584], [.664, .584], 1.4], pyrotorch: [[.512, .669], [.794, .662]], inferlore: [[.572, .545], [.759, .545], 1.4], thornadon: [[.485, .612], 1.3], sylvatitan: [[.32, .55], [.49, .53], 1.4], umbrevane: [[.531, .675], [.738, .656], 1.4], umbralord: [[.475, .675], [.642, .675], 1.4], gemorax: [[.491, .651], [.749, .663]], "thundrileon-attack": [[.575, .45], [.756, .45], 1.4], "inferx-reaper": [[.479, .536], [.729, .521]], "hell-sovereign": [[.557, .452], [.722, .443], 1.4],
 };
 export const quickSkins = Object.keys(EYES);
 const made = new Map();
@@ -212,7 +276,7 @@ const made = new Map();
 export function quickMovie(id, skin = id) {
   if (!LINES[id] || !EYES[skin]) return null; const key = id + ":" + skin;
   if (!made.has(key)) {
-    const spec = LINES[id], tone = PALETTE[spec.tone], end = FINISH[spec.kind], eyes = EYES[skin].filter(Array.isArray), zoom = EYES[skin].find(Number.isFinite) || 1, L = { ...tone, pieces: spec.pieces, mouth: spec.mouth };
+    const spec = LINES[id], tone = PALETTE[spec.tone], end = FINISH[spec.kind], eyes = EYES[skin].filter(Array.isArray), zoom = EYES[skin].find(Number.isFinite) || 1, L = { ...tone, pieces: spec.pieces, mouth: spec.mouth, barrels: BARRELS[skin] };
     made.set(key, { ...L, words: spec.words, sound: end.sound, finish: end.finish, open: end.open, quick: skin, eyes, gaze: [eyes.reduce((n, e) => n + e[0], 0) / eyes.length, eyes.reduce((n, e) => n + e[1], 0) / eyes.length], gazeZoom: zoom,
       hero: (c, w, h, u, t, art) => heroShot(c, w, h, u, t, art, L), finisher: (c, w, h, f, t, art, foe) => end.draw(c, w, h, f, t, art, foe, L), leave: (c, w, h, k, still) => shatter(c, w, h, k, still, L.hot, L.flash) });
   }
@@ -221,4 +285,4 @@ export function quickMovie(id, skin = id) {
 // Skins with ghosts of their own: grin, laugh, run, gather, leap, claw.
 const GHOSTS = ["wispiki", "vexmaki", "malakuro"];
 export const quickArt = skin => { const at = `/v2/assets/cinema/quick/${skin}/`; return { eyes: at + "eyes.webp", hero: at + "hero.webp", strike: at + "strike.webp", ...(GHOSTS.includes(skin) ? Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => ["g" + n, at + "g" + n + ".webp"])) : {}) }; };
-export const quickLines = Object.keys(LINES).filter(id => id !== "miko");
+export const quickLines = Object.keys(LINES).filter(id => !GROWN_ONLY.includes(id));

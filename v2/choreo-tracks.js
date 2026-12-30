@@ -110,11 +110,11 @@ export const TRACKS = {
     charged: "a1 a1 | b2 gallop | b2 | b5.lunge.body | b1",
     moves: {
       "pangnor-0": "a1 | b2 gallop | b2 | a2.rise.horn | b1",
-      "pangnor-1": "b4 a4.hop | | | a5.plant.stomp | b1",
+      "pangnor-1": "b4 b7 b7.brace | | | b7.recoil b7.recoil | b1",
       "pangnor-2": "a7 b3 | a3 roll | a3.roll | a3.roll.body | b3 b1",
       "pangnor-3": "a1 | | b6 | a6.sweep.tail | b1",
     },
-    burst: "b4 b4 a4.hop | | | a5.plant.stomp | b7 b1",
+    burst: "b4 b7 b7.brace | | | b7.recoil b7.recoil b7.recoil | b8 b1",
     shoot: "b4 | | | b7.recoil | b1", breath: "b4 | | | b7.brace | b1", field: "b4 a4.hop | | | a5.plant.stomp | b1",
     strike: "a1 | b2 gallop | b1 | a2.lunge.horn b5.lunge.body | b1", ram: "a1 | b2 gallop | b2 | a2.lunge.horn | b1",
   },

@@ -1,3 +1,6 @@
+import { ITEMS } from "../v2/items.js";
+import { BONDERS } from "../v2/bonders.js";
+import { monari as roster } from "../v2/data.js";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
@@ -20,7 +23,7 @@ const every = (visit: (l: any, b: any) => void) => BEATS.forEach((b: any) => [b.
 const start = () => { const s = createCampaign(); selectStarter(s, "sproutodon"); return s; };
 
 test("every line has a speaker with art, and every choice that is looked up later was offered earlier", () => {
-  const offered = new Set<string>(); every((l, b) => { if (l[0] === "enter") { assert.ok(CAST[l[1]]?.sprite && b.cast.some((c: any) => c[0] === l[1]), `${b.id}: ${l[1]} walks in`); return; } if (["fx", "ask", "name", "seal", "end", "if", ""].includes(l[0])) { if (l[0] === "ask") l[1].forEach((a: any) => { assert.ok(a[0] && a[1].length); if (a[2]) offered.add(a[2]); }); if (l[0] === "if") assert.ok(offered.has(l[1]), `${b.id}: ${l[1]}`); return; } const c = CAST[l[0]]; assert.ok(c, `${b.id}: ${l[0]}`); assert.ok(typeof l[1] === "string" && l[1].length < 230, l[1]); });
+  const offered = new Set<string>(); every((l, b) => { if (l[0] === "enter") { assert.ok(CAST[l[1]]?.sprite && b.cast.some((c: any) => c[0] === l[1]), `${b.id}: ${l[1]} walks in`); return; } if (l[0] === "gift") { assert.ok(l[1] && Object.keys(l[2]).every(id => ITEMS[id]), `${b.id}: gift`); return; } if (["fx", "ask", "name", "seal", "end", "if", ""].includes(l[0])) { if (l[0] === "ask") l[1].forEach((a: any) => { assert.ok(a[0] && a[1].length); if (a[2]) offered.add(a[2]); }); if (l[0] === "if") assert.ok(offered.has(l[1]), `${b.id}: ${l[1]}`); return; } const c = CAST[l[0]]; assert.ok(c, `${b.id}: ${l[0]}`); assert.ok(typeof l[1] === "string" && l[1].length < 230, l[1]); });
   for (const c of Object.values(CAST) as any[]) if (c.sprite) for (const f of ["portrait.webp", "down/00.webp"]) assert.ok(existsSync(`v2/assets/hd/bonders/${c.sprite}/${f}`), c.sprite + "/" + f);
   assert.deepEqual(CHAPTERS.map((c: any) => c.n), [1, 2, 3, 4, 5, 6, 7, 8]); assert.equal(new Set(BEATS.map((b: any) => b.id)).size, BEATS.length);
 });
@@ -41,3 +44,8 @@ test("the place in the story survives a save, and an older save starts it withou
   const old: any = start(); delete old.story; old.renzoDone = true; const next = migrateCampaign(JSON.parse(JSON.stringify(old))); assert.equal(engine.beatOf(next).id, "hello"); engine.next(next); assert.equal(engine.beatOf(next).id, "gate"); assert.equal(engine.cleanName("<b>Zed</b> the 3rd!!"), "bZedb the 3r");
 });
 test("following the trail across maps always leads to the current step", () => { const s = start(); s.story.at = BEATS.findIndex((b: any) => b.map === "ridge"); s.map = "town"; const steps = []; for (let i = 0; i < 6 && s.map !== "ridge"; i++) { s.map = engine.wayTo(s.map, "ridge"); steps.push(s.map); } assert.deepEqual(steps, ["forest", "meadow", "ridge"]); });
+test("after the ending the gate opens both ways, and everyone out in the world has a team and a place to stand", () => {
+  for (const [map, [x, y, to]] of Object.entries(engine.GATES) as any) { assert.ok(engine.GATES[to]); const end = route(map, mapOf(map).spawn, { x, y }).at(-1); assert.ok(Math.hypot(end.x - x, end.y - y) < 26, `${map} gate: ${Math.round(end.x)},${Math.round(end.y)}`); }
+  for (const [map, list] of Object.entries(engine.PILLAR_POSTS) as any) for (const [who, x, y] of list) { assert.ok(BONDERS[who]?.post, who); assert.ok(BONDERS[who].team.length === 4 && BONDERS[who].team.every((id: string) => (roster as any)[id]), who); const end = route(map, mapOf(map).spawn, { x, y }).at(-1); assert.ok(Math.hypot(end.x - x, end.y - y) < 34, `${who}: ${Math.round(end.x)},${Math.round(end.y)}`); }
+  for (const b of Object.values(BONDERS) as any[]) assert.ok(b.team.every((id: string) => (roster as any)[id]), b.name);
+});

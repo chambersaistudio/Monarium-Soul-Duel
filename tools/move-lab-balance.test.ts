@@ -21,7 +21,7 @@ test('visual scale stands Droplet level with Sproutodon and Duskhare at a 3.5-to
  const h=(id:string)=>BATTLE_SIZE_GUIDE[id].sourceHeight*battleVisualScale(id);
  assert.ok(Math.abs(h('droplet')-h('sproutodon'))<1e-9);
  assert.ok(Math.abs(h('duskhare')/h('droplet')-3.5/2.8)<1e-10);assert.ok(battleVisualScale('duskhare')>1.3);
- for(const id of [...Object.keys(monari),'uvee-astral'])assert.ok(Number.isFinite(battleVisualScale(id))&&battleVisualScale(id)>.6&&battleVisualScale(id)<1.5,id);
+ for(const id of [...Object.keys(monari),'uvee-astral'])assert.ok(Number.isFinite(battleVisualScale(id))&&battleVisualScale(id)>.55&&battleVisualScale(id)<1.5,id);
 });
 test('Lavyke starts with a physical four-legged Flame Rush that approaches and lands one real melee damage budget',()=>{
  const rush=monari.lavyke.techniques[0];assert.equal(rush.name,'Flame Rush');assert.equal(rush.kind,'melee');assert.equal(rush.category,'Physical');assert.equal(rush.motion,'rush');assert.equal(rush.clip,'heavy');

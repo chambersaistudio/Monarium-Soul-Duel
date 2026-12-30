@@ -3,6 +3,7 @@
 // poses perform each move. The shared tables (survey-species, archetypes,
 // abilities, choreo-tracks, mastery-moves, stages) read their rows from here, so
 // adding a line is adding one entry plus its drawings. No imports: read-only data.
+import { TEAM_LINES } from "./team-lines.js";
 const run = (contacts, rest) => ({ clip: "strike", kind: "melee", category: "Physical", icon: "swords", motion: "combo", contacts, ...rest, profile: { range: "Close", reach: .16, travel: .58, ...rest.profile } });
 const hold = (contacts, rest) => ({ clip: "heavy", kind: "melee", category: "Physical", icon: "shield", motion: "slam", contacts, ...rest, profile: { range: "Close", reach: .32, travel: 0, ...rest.profile } });
 const shot = (shots, rest) => ({ clip: "cast", kind: "projectile", category: "Special", icon: "burst", motion: shots.length > 1 ? "twins" : "bolt", shots, ...rest, profile: { range: "Long", travel: 0, ...rest.profile } });
@@ -79,7 +80,8 @@ export const NEW_LINES = {
       ["geode-slam", "Geode Slam", "Stone", "a1 a4.hop | | | b7.slam.claw | b1", tune(28, 32, 26, 7, quake(.58, { icon: "shield", summary: "Jumps and drives a claw into the floor. A geode splits open under the target." }))],
       ["starcore-cannon", "Starcore Cannon", "Cosmic", "a6 b4.turn a1 | | | b5.recoil | b1", tune(45, 43, 34, 10, shot([.58], { duration: 1.6, projectileSpeed: .9, summary: "Everything the tail has stored, out of one shard, all at once." }))],
     ],
-    look: { style: "crystal", muzzle: .30, home: "cosmic" }, feet: 2.9, stages: [],
+    look: { style: "crystal", muzzle: .30, home: "cosmic" }, feet: 2.9,
+    stages: [["gemorax", "Gemorax", "The crystals on its tail finished growing. Now they aim by themselves.", 4.3]],
   },
   fernix: {
     name: "Fernix", elements: ["Flora", "Wind"], role: "Canopy striker", taxonomy: "Feral", color: "#96dd5f", fx: "flora", archetype: "Physical",
@@ -339,7 +341,7 @@ export const NEW_LINES = {
     ],
     basic: { name: "Crown Dive", contacts: [.36, .62], duration: 1.1, motion: "combo", category: "Special", summary: "Glides in and drives the crystals of her crown straight through, then the tail comes round." },
     charged: "Glacier Step", burst: "Absolute Zero",
-    burstSpec: { kind: "area", contacts: [.64], motion: "field", element: "Ice", duration: 2.3, effect: { condition: "slow", duration: 4 }, profile: { range: "Area", travel: 0 } },
+    burstSpec: { kind: "area", contacts: [.64], motion: "field", element: "Ice", duration: 2.3, weather: "snow", profile: { range: "Area", travel: 0 } },
     techniques: [
       native("Frost Ribbon", "Ice", 19, 18, 3.5, shot([.46], { motion: "wave", effect: { condition: "slow", duration: 2 }, summary: "A ribbon of cold air crosses the arena at walking pace. Slows." })),
       native("Winter’s Kiss", "Ice", 23, 24, 4.8, shot([.52], { motion: "breath", duration: 1.35, summary: "Blows it off her palm. It is not meant kindly." })),
@@ -362,12 +364,13 @@ export const NEW_LINES = {
     ],
     look: { style: "ice", muzzle: .30, home: "ice" }, feet: 4.3, stages: [],
   },
+  ...TEAM_LINES,
 };
 export const newLineIds = Object.keys(NEW_LINES);
 export const fromLines = pick => Object.fromEntries(Object.entries(NEW_LINES).map(([id, line]) => [id, pick(line, id)]));
 export const lineMonari = (id, line) => {
   const [hp, attack, defense, specialAttack, specialDefense, speed] = line.base;
-  const ability = { id: id + "-passive", name: line.ability[0], description: line.ability[2], modifiers: line.ability[1] };
+  const ability = { id: id + "-passive", name: line.ability[0], description: line.ability[2], modifiers: line.ability[1], ...line.ability[3] };
   return { id, name: line.name, elements: line.elements, element: line.elements[0].toLowerCase(), elementLabel: line.elements.join(" / "), color: line.color, code: line.elements[0],
     className: line.role, role: line.role, fx: line.fx, moves: [line.basic.name, line.charged, line.techniques[1].name, line.burst], ability,
     recovery: speed >= 60 ? .88 : speed < 40 ? 1.05 : .97, affinity: ability.name, notes: line.notes, description: line.notes,

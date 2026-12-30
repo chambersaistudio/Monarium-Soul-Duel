@@ -202,7 +202,7 @@ export function trigger(actor, event, { foe = null, action = {}, weather = "", i
 // ---- in words -----------------------------------------------------------
 const percent = n => Math.round(Math.abs(n) * 100) + "%";
 const WHEN = { hpBelow: n => "below " + percent(n) + " HP", hpAbove: n => "above " + percent(n) + " HP", auraAbove: n => "at " + n + "+ Aura", syncAbove: n => "at " + n + "+ Sync",
-  weather: w => w === "sun" ? "in sunlight" : "in the rain", ascended: () => "ascended", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeCondition: c => "the target has " + c };
+  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeCondition: c => "the target has " + c };
 const EVENT = { start: "At the start of a duel", hit: "On landing an attack", critical: "On a critical hit", hurt: "When hit", dodge: "On slipping past an attack", guard: "On guarding a hit", perfectGuard: "On a perfect guard", counter: "On a counter", ascend: "On ascending", faint: "On a knockout blow" };
 const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
 const whenText = (when = {}) => Object.entries(when).map(([k, v]) => WHEN[k](v)).join(" and ");

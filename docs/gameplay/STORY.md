@@ -8,7 +8,7 @@
 - `view.js`: dialogue, choices, seals and chapter cards.
 - `walk-on.js`: nobody speaks from outside the picture. Whoever is off camera walks in first, and people no longer needed walk off. `['enter', who]` keeps someone hidden until that line. Side walks are twelve frames in `v2/assets/hd/bonders/<id>/side/`, redrawn from Amari's cycle with Nano Banana 3 and baked by `tools/hd-art/bonders/stroll.py`; add the id to `STROLLERS`.
 
-Character art: everyone is redrawn from the creator's own pictures (his Drive folder "Characters") with GPT Image 2.6 Sunburst, solo, as WebP. `tools/hd-art/portraits/cut.py people <masters>` makes `portrait.webp` (768 x 768) and `down/00.webp` (480 x 720, the same proportions as 320 x 480). Darcel is now called Marcel. The Pillars' own partners (Aquari, Tidelash, Seraphox, Ignirith, Cubrillion and the rest) and Luminox have no game art yet; existing Monari stand in for them.
+Character art: everyone is redrawn from the creator's own pictures (his Drive folder "Characters") with GPT Image 2.6 Sunburst, solo, as WebP. `tools/hd-art/portraits/cut.py people <masters>` makes `portrait.webp` (768 x 768) and `down/00.webp` (480 x 720, the same proportions as 320 x 480). Darcel is now called Marcel.
 
 Names (Dec 29): Dwayne is Dwayne "Wayne" Holloway, no relation to Marina Vale. Vaela's little brother is Kit Soren (id `windbro`). The boy in black is Riven (id `nibbleguy`) and his ghost partner is Nebul, who has no game art yet, so Riven says he is sitting out. The ids stay as they are for saves.
 
@@ -23,3 +23,9 @@ A new beat in the middle of the list moves every saved place after it. Add it to
 - One idea per sentence, correct grammar, words a ten-year-old knows.
 - Each person sounds like themselves, but nobody talks in riddles. Jokes are welcome once the facts are clear.
 - Card text (Monari, abilities, moves) lives in `v2/words.js` and follows the same rules. `tools/records.test.ts` fails on rulebook words such as "technique" or "cooldown" there.
+
+Teams (Dec 30): the Pillars and main characters fight with their own Monari from the creator's Drive folder where the art is in the game. Rows are in `PILLARS`, in the `fight` of a beat and in `v2/bonders.js`. Marina, Taren, Vaela, Erix, Damon, Dwayne, Marcel and Blackhawk still use stand-ins until theirs are drawn.
+
+Tamara and Vivix (`v2/training.js`) teach at the field next to Dr. Ellis: five short steps, a gift the first time, a normal duel after that. After the last beat the gate opens both ways (`GATES` in `engine.js`), and everyone in `PILLAR_POSTS` can be fought again.
+
+Still to write: the stone-armoured boy and Gravarok. It has to be playable on a finished save, so it needs its own small story line beside the main one, not a beat in the middle.

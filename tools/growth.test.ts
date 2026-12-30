@@ -1,7 +1,7 @@
 import './balance-dom.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {existsSync,readFileSync} from 'node:fs';
 import {Duel,skinOf} from '../v2/duel.js';import {monari,ids} from '../v2/data.js';import {moveLibrary,lessonsOf,opponentLoadout,equipTechnique,defaultLoadout,knows} from '../v2/loadouts.js';
-import {abilitiesOf,effectLines} from '../v2/abilities.js';import {STAGES,ASCENSION,openStage,stageSkin,whyNotAscend} from '../v2/stages.js';import {MASTERY_MOVES} from '../v2/mastery-moves.js';
+import {abilitiesOf,effectLines} from '../v2/abilities.js';import {STAGES,ASCENSION,openStage,stageSkin,whyNotAscend} from '../v2/stages.js';import {STAGE_TRACKS} from '../v2/team-lines.js';import {MASTERY_MOVES} from '../v2/mastery-moves.js';
 import {validTrack,trackFor,posesUsed,sheetsFor} from '../v2/choreo.js';import {createCampaign,selectStarter,joinPartner,migrateCampaign,applyBattleResult,chooseAbility,reanchor,encounterOptions} from '../v2/campaign.js';
 import {databaseFiles} from '../v2/database.js';import {partnerView,teachView,movePickerView} from '../v2/rpg-views.js';import {awardExperience,partnerRecord} from '../v2/progression.js';
 const events={hint(){},finish(){}};const run=(d:any,s:number)=>{for(let n=0;n<s*120;n++)d.update(1/120);};
@@ -28,8 +28,10 @@ test('abilities change the numbers they promise',()=>{
  const l=duel('lavyke',{ability:'molten-blood'});l.attack(l.e,'strike');l.damage(l.e,l.p,'strike',l.e.act);assert.ok(l.e.conditions.burn);
 });
 test('stages open by level, need art, and every drawn stage has all the poses its young form uses',()=>{
- assert.equal(openStage('lavyke',19),1);assert.equal(openStage('lavyke',20),2);assert.equal(openStage('lavyke',40),3);assert.equal(openStage('chipcub',90),2);assert.equal(openStage('foamlet',40),3);assert.equal(openStage('gemora',90),1);assert.equal(openStage('flarepaw',90),1);
- for(const [base,forms] of Object.entries(STAGES) as any)for(const f of forms.filter((x:any)=>x.art)){assert.equal(sheetsFor(f.id),sheetsFor(base));for(const pose of posesUsed(base))assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/pose-'+pose[0]+'/0'+pose[1]+'.webp'),f.id+' '+pose);assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/portrait.webp'));}
+ assert.equal(openStage('lavyke',19),1);assert.equal(openStage('lavyke',20),2);assert.equal(openStage('lavyke',40),3);assert.equal(openStage('chipcub',90),2);assert.equal(openStage('foamlet',40),3);assert.equal(openStage('gemora',90),2);assert.equal(openStage('flarepaw',90),3);assert.equal(openStage('umbrelette',19),1);assert.equal(openStage('solynx',90),1);
+ // A battle form opens at its own level: InferX is born with both of its forms.
+ assert.equal(openStage('inferx',5),2);assert.equal(openStage('inferx',40),3);assert.equal(openStage('voltiger',20),3);
+ for(const [base,forms] of Object.entries(STAGES) as any)for(const f of forms.filter((x:any)=>x.art)){const own=Object.hasOwn(STAGE_TRACKS,f.id);if(!own)assert.equal(sheetsFor(f.id),sheetsFor(base));for(const pose of own?['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8']:posesUsed(base))assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/pose-'+pose[0]+'/0'+pose[1]+'.webp'),f.id+' '+pose);assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/portrait.webp'));}
 });
 test('Ascension costs Aura, hits harder, drains Sync and ends in exhaustion if it is held too long',()=>{
  const d=duel('miko');assert.equal(whyNotAscend(d.p),'');const aura=d.p.aura;assert.ok(d.ascend());assert.equal(d.p.stage,2);assert.equal(skinOf(d.p),'mirox');assert.equal(d.p.aura,aura-ASCENSION.cost);
@@ -56,7 +58,8 @@ test('levelling up reports each lesson, ability and stage once',()=>{
 });
 test('the screens show levels, locks and choices without leaking code',()=>{
  const s:any=createCampaign();selectStarter(s,'droplet');joinPartner(s,'lavyke',22);for(const html of [partnerView(s,'lavyke','moves'),partnerView(s,'lavyke','stages'),partnerView(s,'lavyke'),teachView(s,'lavyke','lavyke-magma-skin',{fresh:true}),movePickerView(s,'lavyke',0),partnerView(s,'droplet','moves')])assert.ok(!/undefined|NaN|\[object/.test(html));
- assert.match(partnerView(s,'lavyke','stages'),/Volkrax[\s\S]*Anchor here[\s\S]*40/);assert.match(partnerView(s,'lavyke','moves'),/data-do="move-lavyke-0"/);assert.ok(!partnerView(s,'droplet','moves').includes('data-do="stages"'));
+ assert.match(partnerView(s,'lavyke','stages'),/Volkrax[\s\S]*Anchor here[\s\S]*40/);assert.match(partnerView(s,'lavyke','moves'),/data-do="move-lavyke-0"/);assert.ok(partnerView(s,'droplet','moves').includes('data-do="stages"'));joinPartner(s,'solynx',10);assert.ok(!partnerView(s,'solynx','moves').includes('data-do="stages"'));
+ joinPartner(s,'inferx',45);const cat=partnerView(s,'inferx','stages');assert.match(cat,/Ravager Form[\s\S]*Reaper Form[\s\S]*Hell Sovereign/);assert.match(cat,/Form Shift/);assert.ok(!/undefined|NaN|transform/i.test(cat));
 });
 test('docs/database matches the game',()=>{for(const [name,text] of Object.entries(databaseFiles()) as any)assert.equal(readFileSync('docs/database/'+name,'utf8'),text,'run npm run codex:database');});
 test('a move that already waits in a slot wakes up there, without asking for a slot',()=>{

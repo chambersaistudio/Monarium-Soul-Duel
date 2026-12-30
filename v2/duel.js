@@ -3,8 +3,8 @@ import {battleVisualScale,battleGroundY} from './battle-scale.js';
 import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
 import {initializeConditions,tickConditions,movementScale,applyMoveEffect,cleanse} from './conditions.js';
 import { activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost } from "./abilities.js";
-import { ASCENSION, anchorStage, highestStage, openStage, stageName, stagePower, stageRegen, stageRule, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
-import { WEATHER, weatherBoost, drawWeather } from "./weather.js";
+import { ASCENSION, isForm, statsAt, anchorStage, highestStage, openStage, stageName, stagePower, stageLabel, stageRegen, stageRule, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
+import { WEATHER, weatherBoost, drawWeather, chilled } from "./weather.js";
 import { drawMorph, MORPH_TIME, MORPH_SWAP } from "./fx/ascend.js";
 import { equippedTechniques, opponentLoadout } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
@@ -19,7 +19,10 @@ import { drawLiveActionFX, drawLiveBackFX, drawLiveImpact, drawLiveProjectile, I
 import { drawBackdrop } from "./world-art.js";
 import { poseFrame } from "./release-sync.js";
 import { MUZZLE, REACH } from "./fx/shots.js";
-import { actionPose, restPose, choreographed, trackFor } from "./choreo.js";
+import { barrel, drawCannons } from "./cannons.js";
+import { drawOrbs, drawOrbRay, drawOrbShot } from "./orbs.js";
+import { duelItem } from "./items.js";
+import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
 import { reserveOf, auraRegen, startingAura } from "./aura.js";
 import { drawPrison } from "./fx/quake.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
@@ -41,7 +44,7 @@ function fighter(id, hp, x, record, extra = {}) {
   wakeAbility(actor, activeAbility(monari, id, actor, extra.ability));
   actor.topStage = extra.allStages ? highestStage(id) : openStage(id, actor.level);
   actor.stage = actor.anchor = Math.min(actor.topStage, extra.allStages ? Math.max(1, extra.anchor || 1) : anchorStage(id, actor.level, extra.anchor));
-  actor.body = stageRule(actor).body; actor.stageLock = 0; actor.exhausted = 0; actor.mend = 0;
+  actor.stats = statsAt(id, actor.stage, monari[id].stats); actor.body = stageRule(actor).body; actor.stageLock = 0; actor.exhausted = 0; actor.mend = 0;
   return actor;
 }
 export const skinOf = actor => actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : stageSkin(actor.id, actor.stage);
@@ -71,6 +74,8 @@ export class Duel {
     this.sky = null; // { type, left } while a move has changed the weather
     for(const actor of [this.p,this.e,...this.bench,...this.enemyBench])trigger(actor,"start");
   }
+  // The battle log listens here (battle-log.js). It can't break or change a duel.
+  watch(what, ...facts) { this.coach?.heard(what, ...facts); if (!this.log) return; try { this.log[what](...facts); } catch (error) { console.warn("battle log", error); this.log = null; } }
   get aura() { return this.p.aura; }
   set aura(value) { this.p.aura = value; }
   get sync() { return this.p.burst; }
@@ -78,8 +83,13 @@ export class Duel {
   get stepLock() { return this.p.stepLock; }
   set stepLock(value) { this.p.stepLock = value; }
   ready(actor) { return !this.loading && !this.over && actor.hp > 0 && !actor.act && actor.lock <= 0 && !(actor.conditions?.stun?.left>0); }
+  chilled(actor) { return chilled(this.sky, actor, monari[actor.id].element); }
+  cannonOf(actor, act) { return act?.kind === "projectile" && (act.technique ? act.technique.cannon : act.move === "signature" && monari[actor.id].burst?.cannon) ? skinOf(actor) : ""; }
+  // How many crystal orbs this move calls up (orbs.js).
+  orbsOf(actor, act) { return act ? act.technique ? act.technique.orbs || 0 : act.move === "signature" ? monari[actor.id].burst?.orbs || 0 : 0 : 0; }
+  skyOf(actor, act) { return act.technique ? act.technique.weather : act.move === "signature" ? monari[actor.id].burst?.weather : ""; }
   get skyType() { return this.sky?.type || ""; }
-  setSky(type) { this.sky = { type, left: WEATHER[type].time }; this.label = WEATHER[type].name; this.labelLeft = 1.2; }
+  setSky(type, by = null) { this.watch("word", "sky", by, type); this.sky = { type, left: WEATHER[type].time, by }; this.label = WEATHER[type].name; this.labelLeft = 1.2; }
   // What a target feels besides the hit itself: burns, stuns, drained Sync.
   inflict(actor, target, effect) {
     if (this.practice?.noConditions || target.hp <= 0) return;
@@ -88,7 +98,8 @@ export class Duel {
   }
   // Something happened to this fighter; its ability may answer.
   react(actor, event, foe, action = null) {
-    const answer = trigger(actor, event, { foe, action: action ? this.attackFacts(foe && event === "hurt" ? foe : actor, action) : {}, weather: this.skyType, inflict: (target, effect) => this.inflict(actor, target, effect) });
+    const hp = actor.hp, answer = trigger(actor, event, { foe, action: action ? this.attackFacts(foe && event === "hurt" ? foe : actor, action) : {}, weather: this.skyType, inflict: (target, effect) => this.inflict(actor, target, effect) });
+    this.watch("hp", actor, actor.hp - hp, "ability"); if (answer.words.length || answer.survive) this.watch("word", "ability", actor, actor.trait.id, event);
     for (const text of answer.words) this.pop.push({ x: combatPose(actor).x, text, life: 1, color: "#ffe9b8", low: true });
     return answer;
   }
@@ -105,27 +116,37 @@ export class Duel {
   // Ascension (stages.js): step up a stage, or back down, whenever it is ready.
   ascend(actor = this.p) {
     if (!this.ready(actor) || whyNotAscend(actor)) return false;
-    if (actor.stage >= actor.anchor) actor.aura -= ASCENSION.cost;
+    if (actor.stage >= actor.anchor && !isForm(actor.id, actor.stage + 1)) actor.aura -= ASCENSION.cost;
     this.changeStage(actor, actor.stage + 1); return true;
   }
   revert(actor = this.p) {
     if (!this.ready(actor) || actor.stage <= 1 || actor.stageLock > 0) return false;
-    this.changeStage(actor, actor.stage > actor.anchor ? actor.anchor : actor.stage - 1); return true;
+    this.changeStage(actor, isForm(actor.id, actor.stage) ? actor.stage - 1 : actor.stage > actor.anchor ? actor.anchor : actor.stage - 1); return true;
   }
   changeStage(actor, stage, broken = false) {
-    const from = skinOf(actor), up = stage > actor.stage;
+    const from = skinOf(actor), up = stage > actor.stage, shift = isForm(actor.id, Math.max(stage, actor.stage)) && Math.abs(stage - actor.stage) === 1;
     if (actor === this.p) { this.cancelCharge(); this.started = true; }
-    actor.stage = stage; actor.body = stageRule(actor).body; actor.returning = null;
-    actor.stageLock = up ? 1.2 : ASCENSION.cooldown;
+    actor.stage = stage; actor.stats = statsAt(actor.id, stage, monari[actor.id].stats); actor.body = stageRule(actor).body; actor.returning = null;
+    actor.stageLock = shift ? 2 : up ? 1.2 : ASCENSION.cooldown;
     if (broken) { actor.exhausted = ASCENSION.exhaustion; actor.lock = Math.max(actor.lock, .4); }
+    this.watch("word", "stage", actor, stage, skinOf(actor), broken ? 1 : 0);
     const mine = actor === this.p, name = stageName(monari, actor.id, stage);
-    this.label = broken ? monari[actor.id].name + " is exhausted" : (up && stage > actor.anchor ? "Ascension · " : up ? "" : "Reversion · ") + name; this.labelLeft = 1.4;
+    this.label = broken ? monari[actor.id].name + " is exhausted" : (shift ? "Form Shift · " + stageLabel(actor.id, stage) : (up && stage > actor.anchor ? "Ascension · " : up ? "" : "Reversion · ") + name); this.labelLeft = 1.4;
     actor.morph = { t: 0, from, to: skinOf(actor), up };
     // Everyone holds still for the change; it can never be a free hit.
     if (up) { this.stop = Math.max(this.stop, MORPH_TIME * .8); this.shake = 5; }
-    if (up) this.react(actor, "ascend", mine ? this.e : this.p);
+    if (up && !shift) this.react(actor, "ascend", mine ? this.e : this.p);
     tone(up ? 180 : 420, up ? 920 : 150, up ? .5 : .28, "triangle", .1);
     this.events.stage?.(actor, up);
+  }
+  // One item a duel. The Monari stops to use it, and a clean hit in that moment
+  // means it never got to: the item stays in the bag and can be tried again.
+  useItem(id) {
+    const technique = duelItem(id);
+    if (!technique || this.itemUsed || !this.ready(this.p)) return false;
+    this.cancelCharge(); this.guardHeld = false; this.started = true;
+    this.attack(this.p, "cast", technique); this.label = technique.name; this.labelLeft = 1.1;
+    tone(520, 780, .16, "sine"); return true;
   }
   relay() {
     if (!this.ready(this.p) || !this.bench.some(f => f.hp > 0) || this.swapLock > 0) return false;
@@ -133,6 +154,7 @@ export class Duel {
     const index = this.bench.findIndex(f => f.hp > 0);
     const [incoming] = this.bench.splice(index, 1);
     this.bench.push(this.p); this.p = incoming;
+    this.watch("word", "relay", this.p, this.p.id);
     this.swapLock = 4; this.p.lock = .4; this.started = true;
     this.label = "Soul Relay · " + monari[incoming.id].name; this.labelLeft = .9;
     tone(370, 670, .25, "sine"); return true;
@@ -148,8 +170,9 @@ export class Duel {
   }
   cancelCharge() { this.charging = false; this.charge = 0; }
   move(input) {
-    if (!this.ready(this.p)) return false;
-    const accepted = this.startAction(this.p, input);
+    this.watch("remember");
+    if (!this.ready(this.p)) { this.watch("input", input, false); return false; }
+    const accepted = this.startAction(this.p, input); this.watch("input", input, accepted);
     if (accepted) {
       this.cancelCharge(); this.started = true;
       this.basicChain = input === "strike" ? this.basicChain + 1 : 0;
@@ -174,12 +197,12 @@ export class Duel {
     if (move === "signature" && actor.burst < 100) return false;
     if (move === "step" && actor.stepLock > 0) return false;
     if (basic) { actor.basicCount++; actor.basicRest = 0; }
-    actor.aura -= cost;
+    const had = actor.aura; actor.aura -= cost;
     if (technique) actor.cooldowns[slot] = technique.cooldown * speedRecovery(actor.stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
     if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(actor.stats.speed);
     // A Soul Burst can open with its movie; the fight waits until it is over.
     if (move === "signature") { actor.burst = 0; if (!this.events.burst?.(actor)) signatureSound(actor.id); }
-    this.attack(actor, move, technique);
+    this.attack(actor, move, technique); this.watch("start", actor, actor.act, had);
     maintainPractice(actor,actor.practice);
     if (move === "guard") tone(210, 295, .16, "triangle");
     return true;
@@ -212,7 +235,8 @@ export class Duel {
       this.labelLeft = duration;
     }
   }
-  miss(actor, x) {
+  miss(actor, x, action = actor.act) {
+    this.watch("word", "miss", actor, action?.technique?.id || action?.move || "?");
     shiftSync(actor, -3);
     this.pop.push({ x, text: "MISS", life: .65, color: "#d8e2ed" });
   }
@@ -231,6 +255,7 @@ export class Duel {
       this.pop.push({ x: combatPose(target).x, text: "EVADED", life: .72, color: "#bcf1ff" });
       // One defensive reward per attack, including a multi-contact combination.
       if (!action.evadeRewarded) {
+        this.watch("word", "dodge", actor, action.technique?.id || move);
         action.evadeRewarded = true; shiftSync(target, 5); shiftSync(actor, -3);
         target.contribution++; target.burst = clamp(target.burst + 8, 0, 100);
         this.react(target, "dodge", actor);
@@ -242,7 +267,7 @@ export class Duel {
     const fake = action.fooled ? null : target.boosts?.find(b => b.decoys > 0);
     if (action.fooled) return false;
     if (fake && target.act?.move !== "guard" && move !== "signature" && this.attackFacts(actor, action).delivery !== "ground") {
-      action.fooled = true; fake.decoys--; if (!fake.decoys) target.boosts = target.boosts.filter(b => b !== fake);
+      action.fooled = true; this.watch("word", "illusion", target, action.technique?.id || move); fake.decoys--; if (!fake.decoys) target.boosts = target.boosts.filter(b => b !== fake);
       target.vanish = .45; this.pop.push({ x: combatPose(target).x, text: "ILLUSION!", life: .9, color: "#ff8fc0" });
       target.burst = clamp(target.burst + 6, 0, 100); target.contribution++;
       return false;
@@ -260,21 +285,23 @@ export class Duel {
     const critical = !blocked && this.random() < Math.min(.20, odds.critical + (actor.ability.critical ?? 0));
     let value = action.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
     if (!Number.isFinite(value)) return false;
-    if (actor.id === "droplet" && ["heavy", "strike"].includes(move)) value += 3;
+    // Heavy hands: his basic and charged attacks only. A move does what its card says.
+    if (actor.id === "droplet" && !action.technique && ["heavy", "strike"].includes(move)) value += 3;
     const facts = this.attackFacts(actor, action), special = facts.category === "Special";
     const attackStat = actor.stats[special ? "specialAttack" : "attack"];
     const defenseStat = target.stats[special ? "specialDefense" : "defense"];
     const modifier = elementMatchup(action.element ?? attackElement(monari[actor.id], action), monari[target.id]);
     // Ability and move bonuses are read once, when the attack first connects, so
     // a combination carries one bonus through all of its hits.
-    if (action.bonus === undefined) { action.bonus = attackBonus(actor, target, facts, this.skyType); action.recoil = spendBoosts(actor, facts); }
+    if (action.bonus === undefined) { action.bonus = attackBonus(actor, target, facts, this.skyType); this.watch("bonus", actor, target, action, facts, this.skyType, action.bonus); action.recoil = spendBoosts(actor, facts); }
     const growth = stagePower(actor) * stageRule(target).guard;
-    const extras = action.bonus * growth * weatherBoost(this.skyType, facts.element) * damageTaken(target, actor, facts, this.skyType);
+    const taken = damageTaken(target, actor, facts, this.skyType), extras = action.bonus * growth * weatherBoost(this.skyType, facts.element) * taken;
     // Carry fractional combo damage, rather than rounding every tap upward.
     const total = value * extras * damageScale(actor, target, attackStat, defenseStat) * COMBAT.pace * modifier * (critical ? 1.4 : 1) * (counter ? COMBAT.counterDamage : 1) * (special && action.astral ? ASTRAL_BLOOM.specialDamage : 1);
     action.damageRemainder = (action.damageRemainder ?? 0) + total * weight;
     value = Math.floor(action.damageRemainder);
     action.damageRemainder -= value;
+    const seen = { element: facts.element, category: facts.category, sky: this.skyType, bonus: action.bonus, taken, critical, counter, weight, raw: total * weight, carried: value, sync: actor.rhythm, blocked: false, perfect, guardBonus: 1 };
     let guardBreak = false;
     if (blocked) {
       const pressure = 5 + value * .45;
@@ -286,6 +313,7 @@ export class Duel {
         const phase = target.act.t / target.act.duration;
         const coiled = special && window && phase >= window.start && phase < window.end;
         const guardMultiplier = (guard?.guardReduction ?? 1) * (coiled ? window.multiplier : 1);
+        seen.blocked = true; seen.guardBonus = (target.ability.guardDamage ?? 1) * guardMultiplier;
         value = Math.max(1, Math.round(value * (perfect ? .1 : .35) * (target.ability.guardDamage ?? 1) * guardMultiplier));
         if (!action.guardRewarded) {
           action.guardRewarded = true; target.contribution++; shiftSync(target, perfect ? 7 : 3);
@@ -309,18 +337,19 @@ export class Duel {
     const shown=value;
     if(target.practice?.infiniteHP)value=0;
     if (value >= target.hp && target.hp > 0 && this.react(target, "faint", actor, action).survive) value = target.hp - 1;
-    target.hp = Math.max(0, target.hp - value);
+    const hpBefore = target.hp; target.hp = Math.max(0, target.hp - value);
+    this.watch("hp", target, target.hp - hpBefore, "hit"); this.watch("hit", actor, target, action, { ...seen, shown });
     if (value > 0 && action.technique?.drain && actor.hp > 0) {
       action.drained = (action.drained || 0) + value * action.technique.drain; const gain = Math.min(actor.max - actor.hp, Math.floor(action.drained)); action.drained -= Math.floor(action.drained);
-      if (gain > 0) { actor.hp += gain; this.pop.push({ x: combatPose(actor).x, text: "+" + gain + " HP", life: .8, color: "#b9f5be" }); }
+      if (gain > 0) { actor.hp += gain; this.watch("hp", actor, gain, "drain"); this.pop.push({ x: combatPose(actor).x, text: "+" + gain + " HP", life: .8, color: "#b9f5be" }); }
     }
-    if (value > 0 && action.recoil && actor.hp > 0) actor.hp = Math.max(1, actor.hp - Math.round(value * action.recoil));
+    if (value > 0 && action.recoil && actor.hp > 0) { const was = actor.hp; actor.hp = Math.max(1, actor.hp - Math.round(value * action.recoil)); this.watch("hp", actor, actor.hp - was, "recoil"); }
     if (value > 0 && !blocked) {
       if (!action.told) { action.told = true; this.react(actor, "hit", target, action); if (target.hp > 0) this.react(target, "hurt", actor, action); }
       if (critical && !action.criticalTold) { action.criticalTold = true; this.react(actor, "critical", target, action); }
       if (counter && !action.counterTold) { action.counterTold = true; this.react(actor, "counter", target, action); }
     }
-    if(!blocked&&shown>0){for(const text of (this.practice?.noConditions?[]:applyMoveEffect(actor,target,action,firm)))this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
+    if(!blocked&&shown>0){const told=this.practice?.noConditions?[]:applyMoveEffect(actor,target,action,firm);this.watch("effect",actor,target,action,told,firm);for(const text of told)this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
       if(target.conditions?.stun?.left>0){this.interrupt(target,target.conditions.stun.left);}
       if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;const from=clamp(combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.04,.96);this.interrupt(target,.22);target.returning={from,t:0};}
     } target.hurt = blocked ? 0 : .25; target.flash = .12;
@@ -375,9 +404,11 @@ export class Duel {
     if (this.charging) this.charge = Math.min(1.3, this.charge + dt);
     this.swapLock = Math.max(0, this.swapLock - dt);
     if (this.sky && (this.sky.left -= dt) <= 0) this.sky = null;
+    // The cold holds on for as long as the snow falls.
+    for (const a of [this.p, this.e]) if (this.chilled(a) && a.hp > 0 && !this.practice?.noConditions) a.conditions.slow = { ...a.conditions.slow, left: Math.max(a.conditions.slow?.left || 0, .25) };
     const before = new Map([this.p, this.e].map(a => [a, combatPose(a)]));
     for (const a of [this.p, this.e, ...this.bench,...this.enemyBench]) {
-      if(!this.practice?.noConditions)tickConditions(a,dt,a===this.p||a===this.e);
+      const hurt=a.hp;if(!this.practice?.noConditions)tickConditions(a,dt,a===this.p||a===this.e);this.watch("hp",a,a.hp-hurt,"burn");
       maintainPractice(a,a.practice);
       a.formTime = Math.max(0, a.formTime - dt);
       a.cooldowns = a.cooldowns.map(t => Math.max(0, t - dt));
@@ -393,9 +424,9 @@ export class Duel {
       a.pinned = Math.max(0, (a.pinned || 0) - dt);
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
-      if (!a.act || a.act.move !== "guard") a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(a.auraMax) * stageRegen(a) * steadyBonus(a, "regen", this.skyType));
+      if (!a.act || a.act.move !== "guard") a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(a.auraMax) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
       const mending = a.hp > 0 && (a === this.p || a === this.e) ? steadyBonus(a, "mend", this.skyType) : 0;
-      if (mending) { a.mend += a.max * mending * dt; const n = Math.floor(a.mend); a.mend -= n; a.hp = Math.min(a.max, a.hp + n); }
+      if (mending) { a.mend += a.max * mending * dt; const n = Math.floor(a.mend); a.mend -= n; const was = a.hp; a.hp = Math.min(a.max, a.hp + n); this.watch("hp", a, a.hp - was, "mend"); }
       const above = stepsAbove(a);
       if (above && this.started && !a.practice?.lockSync) {
         a.rhythm = Math.max(0, a.rhythm - ASCENSION.syncDrain * above * dt);
@@ -430,7 +461,7 @@ export class Duel {
         // charged strike has already done its waiting.
         const rush = pace && !(act.technique && planted(act)) && act.kind !== "support" && act.kind !== "defense" ? COMBAT.windup[pace === "technique" && act.kind === "area" ? "area" : pace] : 1;
         const first = act.kind === "projectile" ? act.shots[0] : act.contact;
-        act.t += dt * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1) * (act.t / act.duration < first ? rush : 1);
+        act.t += dt * (this.chilled(a) ? WEATHER.snow.chill.pace : 1) * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1) * (act.t / act.duration < first ? rush : 1);
       }
       if (act.move === "guard") {
         act.heldTime = (act.heldTime ?? 0) + dt;
@@ -454,19 +485,21 @@ export class Duel {
       const act = a.act; if (!act||a.hp<=0) continue;
       const t = act.t / act.duration;
       if(act.kind==='support'&&!act.hit&&t>=act.contact){
-        act.hit=true;act.contactIndex=1;const help=act.technique,share=(this.skyType==='sun'&&help.sunHeal)||help.heal||0,heal=Math.min(a.max-a.hp,Math.round(a.max*share*(a.ability.healing??1)));
+        act.hit=true;act.contactIndex=1;const was={hp:a.hp,aura:a.aura},skyWas=this.skyType;const help=act.technique,share=(this.skyType==='sun'&&help.sunHeal)||help.heal||0,heal=Math.min(a.max-a.hp,Math.round(a.max*share*(a.ability.healing??1)));
         const say=(text,n)=>this.pop.push({x:combatPose(a).x,text,life:.9-n*.1,color:'#b9f5be'});
-        a.hp+=heal;if(heal>0){a.contribution++;say('+'+heal+' HP',0);}else if(share&&!help.boost&&!help.weather&&!help.cleanse)say('HP FULL',2);
+        a.hp+=heal;this.watch("hp",a,heal,"heal");if(heal>0){a.contribution++;say('+'+heal+' HP',0);}else if(share&&!help.boost&&!help.weather&&!help.cleanse)say('HP FULL',2);
         if(help.cleanse&&cleanse(a))say('CLEANSED',1);
         if(help.aura)a.aura=Math.min(a.auraMax,a.aura+help.aura);
         if(help.sync)shiftSync(a,help.sync);
         if(help.boost){addBoost(a,{...help.boost},help.name);say(help.name.toUpperCase(),1);}
-        if(help.weather)this.setSky(help.weather);
+        if(help.weather)this.setSky(help.weather,a);
+        if(help.item){this.itemUsed=help.item;this.events.item?.(help.item);}
+        this.watch("support",a,act,was,skyWas);
       }
       if (act.kind === "projectile") {
        while(act.shotIndex<act.shots.length&&t>=act.shots[act.shotIndex]){
         act.shotIndex++;
-        if(act.technique?.weather&&act.shotIndex===act.shots.length)this.setSky(act.technique.weather);
+        if(this.skyOf(a,act)&&act.shotIndex===act.shots.length)this.setSky(this.skyOf(a,act),a);
         act.released = true;
         if (a.id === "uvee" && act.move === "signature") {
           a.formTime = ASTRAL_BLOOM.duration; act.astral = true;
@@ -479,7 +512,7 @@ export class Duel {
         const speed = act.technique?.projectileSpeed ?? COMBAT.projectileSpeed;
         const travel = Math.max(.12, Math.abs(aim.x - x) / speed);
         this.projectiles.push({ actor: a, side: a === this.p ? "player" : "enemy", action: act, x, y, vx: dir * speed,
-          vy: (aim.y + COMBAT.bodyCenter - y) / travel, radius: projectileRadiusFor(a.id, act.technique), distance: 0, maxDistance: .78, life: 1.5,weight:1/act.shots.length });
+          vy: (aim.y + COMBAT.bodyCenter - y) / travel, radius: projectileRadiusFor(a.id, act.technique), distance: 0, maxDistance: .78, life: 1.5,weight:1/act.shots.length, n: (act.fired = (act.fired ?? -1) + 1), cannon: this.cannonOf(a, act), orb: this.orbsOf(a, act) ? act.motion === "breath" ? "ray" : "ball" : "" });
        }
       } else if (act.kind === "melee" || act.kind === "area") {
         while (act.contactIndex < act.contacts.length && t >= act.contacts[act.contactIndex]) {
@@ -494,7 +527,7 @@ export class Duel {
           }
           if (thrown) act.throwing = true;
           act.contactIndex++; act.hit = true;
-          if(act.technique?.weather&&act.contactIndex===act.contacts.length)this.setSky(act.technique.weather);
+          if(this.skyOf(a,act)&&act.contactIndex===act.contacts.length)this.setSky(this.skyOf(a,act),a);
           if (touches) pending.push([a, b, act.move, act, 1 / act.contacts.length]);
           else if (act.contactIndex === act.contacts.length && !act.landed) this.miss(a, act.aimX);
         }
@@ -522,11 +555,12 @@ export class Duel {
           continue;
         }
         pending.push([shot.actor, target, shot.action.move, shot.action, shot.weight??1]); shot.life = 0; shot.resolved = true;
-      } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0 || shot.distance >= shot.maxDistance) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9)); }
+      } else if (shot.x < -.06 || shot.x > 1.06 || shot.life <= 0 || shot.distance >= shot.maxDistance) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9), shot.action); }
     }
     this.projectiles = this.projectiles.filter(s => s.life > 0);
     // Contacts already earned in this tick can trade, even when the first is lethal.
     for (const args of pending) this.damage(...args);
+    this.watch("tick");
     for (const [a, act] of finished) if (a.act === act) {
       a.act = null;
       const basic = !act.technique && ["strike", "heavy"].includes(act.move);
@@ -549,6 +583,7 @@ export class Duel {
       if(this.e.hp<=0){this.defeatedEnemies.push(this.e);this.e=this.enemyBench.shift();names.push(monari[this.e.id].name);}
       for(const a of [this.p,this.e]){a.act=null;a.returning=null;a.x=a.homeX;a.lock=.65;}
       this.cancelCharge();this.guardHeld=false;this.projectiles=[];this.tell='';this.tellLeft=0;this.ai=.85;this.stop=.35;this.rosterRevision++;
+      this.watch("word","next",null,this.p.id,this.e.id);
       this.label=names.join(' / ')+' takes the field';this.labelLeft=1.4;return;
     }
     if (!this.started) return;
@@ -594,14 +629,15 @@ export class Duel {
   // authored clip. Astral Bloom has its own drawings of the same poses.
   bodyPose(actor, enemy, skin) {
     if (!choreographed(skin)) return null;
+    const who = bodyId(actor);
     const side = actor === this.p ? 0 : 1;
     if (this.over) {
       const since = KNOCKOUT_HOLD - this.endDelay;
-      if (actor.hp <= 0) return restPose(actor.id, { clock: this.clock, down: since, side });
-      if (enemy.hp <= 0 && since > .3) return restPose(actor.id, { clock: this.clock, won: since - .3, side });
+      if (actor.hp <= 0) return restPose(who, { clock: this.clock, down: since, side });
+      if (enemy.hp <= 0 && since > .3) return restPose(who, { clock: this.clock, won: since - .3, side });
     }
-    if (actor.act) return actionPose(actor.id, actor.act, actor.basicCount);
-    return restPose(actor.id, { clock: this.clock, side, hurt: actor.conditions?.stun?.prison ? .2 : actor.hurt, reeling: actor.returning ? actor.returning.t : -1,
+    if (actor.act) return actionPose(who, actor.act, actor.basicCount);
+    return restPose(who, { clock: this.clock, side, hurt: actor.conditions?.stun?.prison ? .2 : actor.hurt, reeling: actor.returning ? actor.returning.t : -1,
       charging: actor === this.p && this.charging ? this.charge : -1 });
   }
   drawPose(ctx, image, pose, { actor, x, y, dir, tilt, size, ground }) {
@@ -694,7 +730,7 @@ export class Duel {
     const visualSize = actor => size * battleVisualScale(skinOf(actor));
     // Choreographed contact moves bring their own leaps, so the simulation's
     // generic arc is not added on top of a roll, a stomp or a sweep.
-    const grounded = actor => actor.act?.kind === "melee" && Boolean(trackFor(actor.id, actor.act, actor.basicCount));
+    const grounded = actor => actor.act?.kind === "melee" && Boolean(trackFor(bodyId(actor), actor.act, actor.basicCount));
     const fxArgs = (actor, enemy) => {
       const pos = combatPose(actor), aim = combatPose(enemy);
       return { actor, action: actor.act, x: screenX(pos.x) + inward(actor), y: horizon - (grounded(actor) ? 0 : pos.y * span), aimX: screenX(actor.act.aimX),
@@ -781,7 +817,7 @@ export class Duel {
       }
       if (this.charging && actor === this.p) this.drawCharge(ctx, x, y, size);
     }
-    drawWeather(ctx, w, h, this.sky, this.clock);
+    drawWeather(ctx, w, h, this.sky, this.clock, horizon);
     // Detailed motifs decorate actual reach, aimed regions and live projectiles.
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
       if (actor.act && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
@@ -791,13 +827,26 @@ export class Duel {
       const tall = size * battleVisualScale(skinOf(actor));
       ctx.save(); ctx.translate(screenX(combatPose(actor).x) + inward(actor), horizon); ctx.scale(tall, tall); drawPrison(ctx, held.prison, held.left, held.full, this.clock); ctx.restore();
     }
+    for (const actor of [this.p, this.e]) { const count = this.orbsOf(actor, actor.act); if (count && actor.hp > 0) for (const front of [false, true]) drawOrbs(ctx, actor.act, count, screenX(combatPose(actor).x) + inward(actor), horizon, size * battleVisualScale(skinOf(actor)), actor.act.dir, this.clock, front); }
+    for (const actor of [this.p, this.e]) {
+      const skin = this.cannonOf(actor, actor.act); if (!skin || actor.hp <= 0) continue;
+      drawCannons(ctx, skin, actor.act, screenX(combatPose(actor).x) + inward(actor), horizon, size * battleVisualScale(skin), actor.act.dir, this.clock);
+    }
     for (const shot of this.projectiles) {
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
       const settle = clamp(shot.distance / .22, 0, 1), muzzle = MUZZLE[shot.actor.id];
       const grown = battleVisualScale(skinOf(shot.actor)) / battleVisualScale(shot.actor.id);
       const drop = muzzle && !shot.reflected ? (COMBAT.bodyCenter * span - muzzle * size * grown) * (1 - settle * settle * (3 - 2 * settle)) : 0;
       const ahead = shot.reflected ? 0 : Math.sign(shot.vx) * (REACH[shot.actor.id] || 0) * span * (1 - settle);
-      drawLiveProjectile(ctx, shot, x + ahead, y + Math.max(0, drop), r, this.clock);
+      const from = shot.cannon && !shot.reflected ? barrel(shot.cannon, shot.n) : null;
+      if (from) {
+        // Out of its own barrel, then down onto the line it can hit along.
+        const cel = size * battleVisualScale(shot.cannon), late = clamp(shot.distance / .30, 0, 1), k = 1 - late * late * (3 - 2 * late), side = Math.sign(shot.vx);
+        const bx = screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * from.x * cel, by = horizon - from.up * cel;
+        drawLiveProjectile(ctx, shot, x + (bx - x) * k * k, y + (by - y) * k, r, this.clock);
+      } else if (shot.orb === "ray") { const cel = size * battleVisualScale(skinOf(shot.actor)), side = Math.sign(shot.vx); drawOrbRay(ctx, screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * .34, horizon - cel * .44, x, y, r, this.clock); }
+      else if (shot.orb) drawOrbShot(ctx, x + ahead, y + Math.max(0, drop), r * .5, Math.sign(shot.vx), shot.n, this.clock);
+      else drawLiveProjectile(ctx, shot, x + ahead, y + Math.max(0, drop), r, this.clock);
     }
     for (const hit of this.impacts) {
       drawLiveImpact(ctx, hit, screenX(hit.x), horizon-hit.y*span, span);

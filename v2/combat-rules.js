@@ -28,7 +28,6 @@ const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
 export function attackElement(monari, action) {
   // Miko's starting martial arts carry Neutral Aura; Light Sword is a later move.
-  if (monari.profile?.slug === "pangnor" && !action?.technique?.mastery && ["cast", "signature"].includes(action?.move)) return "thunder";
   const spec = action?.move === "signature" ? BURST_SPEC[monari.profile?.slug] : null;
   return (action?.technique?.element ?? action?.basic?.element ?? spec?.element ?? monari.profile?.elements?.[0] ?? monari.element ?? "neutral").toLowerCase();
 }
@@ -45,8 +44,7 @@ export function attackKind(actor, action) {
   if (surveyMonari[actor.id]&&["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(actor.id)&&action.move==="signature")return "projectile";
   if (id === "seed-shot") return "projectile";
   if (["vine-snare", "root-pulse"].includes(id) ||
-      (actor.id === "sproutodon" && ["cast", "signature"].includes(action.move)) ||
-      (actor.id === "pangnor" && ["cast", "signature"].includes(action.move))) return "area";
+      (actor.id === "sproutodon" && ["cast", "signature"].includes(action.move))) return "area";
   return action.move === "cast" ? "projectile" : "melee";
 }
 export function evading(actor) {
@@ -124,7 +122,7 @@ export function moveProfile(id, move, technique) {
   if ((id === "uvee"||["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(id)) && move === "signature") profile.range = "Long";
   if (move === "cast") Object.assign(profile, { range: "Long", travel: 0 });
   if (["vine-snare", "root-pulse"].includes(key) ||
-      ((id === "pangnor" || (id === "sproutodon" && !technique)) && ["cast", "signature"].includes(move))) profile.range = "Area";
+      (id === "sproutodon" && !technique && ["cast", "signature"].includes(move))) profile.range = "Area";
   if ((id === "pangnor" && move === "heavy") || key === "breaker-ram" ||
       (id === "droplet" && move === "signature")) profile.armor = 2;
   if (!technique && move === "heavy") Object.assign(profile, CHARGED_SPEC[id]?.profile);

@@ -3,9 +3,11 @@
 // hard or sharp, fists can carry a charge, wings can carry frost or light, wool holds
 // static. Nothing here goes against what a Monari is: Voltkit never breathes fire.
 // Each row is [element, shape], in the order they are learned.
+import { fromLines } from './new-lines.js';
 import { UNIVERSAL_MOVES, MOVE_ELEMENTS } from './move-library.js';
 const SHAPES = ['bolt', 'twins', 'wave', 'claws', 'palm', 'ram', 'feather', 'breath', 'field', 'ward'];
 export const COVERAGE = Object.freeze({
+  ...fromLines(line => line.coverage || []),
   flarepaw: [['Light', 'bolt'], ['Thunder', 'palm'], ['Wind', 'palm'], ['Stone', 'field']],
   droplet: [['Stone', 'palm'], ['Wind', 'palm'], ['Steel', 'palm'], ['Light', 'bolt']],
   sproutodon: [['Water', 'twins'], ['Stone', 'field'], ['Light', 'bolt'], ['Stone', 'ram']],
@@ -37,7 +39,7 @@ export const COVERAGE = Object.freeze({
   glacia: [['Water', 'wave'], ['Light', 'twins'], ['Wind', 'wave'], ['Water', 'field']],
 });
 // Whoever fights with closed fists throws a fist, not an open palm.
-export const FISTS = Object.freeze(['miko', 'droplet', 'vivix-dark', 'vivix-light']);
+export const FISTS = Object.freeze(['miko', 'droplet', 'vivix-dark', 'vivix-light', 'vivix', 'quartzen']);
 // Two moves that belong to a body rather than an element.
 const BODY = {
   dig: { id: 'burrow-break', name: 'Burrow Break', element: 'Stone', category: 'Physical', power: 27, cost: 25, cooldown: 5.5, clip: 'strike', kind: 'melee', icon: 'paw', motion: 'claws', dig: true, contacts: [.60], duration: 1.25, profile: { range: 'Close', reach: .16, travel: .62, approachSpeed: 1.1 }, push: .05, summary: 'Dives underground, tunnels over, and bursts up right under the target.' },

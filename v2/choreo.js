@@ -3,7 +3,8 @@
 // here is read back by collision, damage or AI, and the same action time always
 // gives the same picture, so pausing, hitstop and slow motion stay in step.
 import { TRACKS } from "./choreo-tracks.js";
-import { STAGE_BASE } from "./stages.js";
+import { STAGE_TRACKS } from "./team-lines.js";
+import { STAGE_BASE, stageSkin } from "./stages.js";
 import { techniqueIdentity } from "./technique-identity.js";
 import { poseEdits } from "./pose-edits.js";
 
@@ -19,7 +20,10 @@ export const choreographed = id => Object.hasOwn(TRACKS, id) || Object.hasOwn(ST
 export const poseCel = code => ({ clip: "pose-" + code[0], frame: Number(code[1]) - 1 });
 // Approved art that already shows its own full action keeps playing as drawn.
 const AUTHORED = /^move-reviewed/;
-export const sheetsFor = id => TRACKS[STAGE_BASE[id] || id]?.sheets || "ab";
+const tracksOf = id => TRACKS[id] || STAGE_TRACKS[id];
+export const sheetsFor = id => (STAGE_TRACKS[id] || TRACKS[STAGE_BASE[id] || id])?.sheets || "ab";
+// Whose tracks a fighter plays right now: its grown body's own, where it has them.
+export const bodyId = actor => { const skin = stageSkin(actor.id, actor.stage || 1); return Object.hasOwn(STAGE_TRACKS, skin) ? skin : actor.id; };
 
 const parsed = new Map();
 const words = part => part.trim().split(/\s+/).filter(Boolean);
@@ -45,7 +49,7 @@ export function validTrack(id, text) {
 // The name a move's track is kept under, for the Move animator.
 export function trackSlot(id, action, count = 1) {
   if (action.technique) return techniqueIdentity(action.technique);
-  if (action.move === "strike") return "basic-" + (Math.max(1, count) - 1) % TRACKS[id].basic.length;
+  if (action.move === "strike") return "basic-" + (Math.max(1, count) - 1) % tracksOf(id).basic.length;
   return { heavy: "charged", signature: "burst" }[action.move] || null;
 }
 const LIBRARY = { bolt: "shoot", twins: "shoot", wave: "wave", feather: "wave", breath: "breath", field: "field", claws: "strike", palm: "strike", combo: "strike", paw: "strike", kick: "strike", ram: "ram", rush: "ram" };
@@ -57,7 +61,7 @@ export function trackFor(id, action, count = 1) {
   return mine && validTrack(id, mine) ? mine : text;
 }
 export function drawnTrack(id, action, count = 1) {
-  const s = TRACKS[id];
+  const s = tracksOf(id);
   if (!s || !action || AUTHORED.test(action.animationClip || "")) return null;
   const technique = action.technique;
   if (technique) {
@@ -142,7 +146,7 @@ export function hitTimes(action) {
 }
 
 export function actionPose(id, action, count = 1) {
-  const s = TRACKS[id];
+  const s = tracksOf(id);
   if (!s || !action) return null;
   const t = clamp(action.t / action.duration), d = action.duration;
   if (action.move === "step") {
@@ -193,7 +197,7 @@ export function hitCues(id, action, count = 1) {
 
 // Every state outside an action: ready, charging, hurt, knocked out, cheering.
 export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, down = -1, won = -1, side = 0 } = {}) {
-  const s = TRACKS[id];
+  const s = tracksOf(id);
   if (!s) return null;
   const lift = s.floats ? .035 + .02 * Math.sin(clock * 2.1 + side) : 0;
   if (down >= 0) {
@@ -214,7 +218,7 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
 }
 // Every cel a species can be asked for; used to preload and to test.
 export function posesUsed(id) {
-  const s = TRACKS[id];
+  const s = tracksOf(id);
   if (!s) return [];
   const texts = [...s.basic, s.charged, s.burst, ...Object.values(s.moves), ...["shoot", "wave", "breath", "field", "strike", "ram"].map(k => s[k]).filter(Boolean)];
   const used = new Set([...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);

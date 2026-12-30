@@ -1,0 +1,42 @@
+// Six crystal orbs that only exist while a move uses them (`orbs: 6` on the move).
+// They aren't part of the body: they appear, do the move's job and are gone. Drawn over
+// the fighter, in units of its battle cel, feet at (0, 0), facing right.
+import { TAU, clamp01, phase, easeOut, smooth } from "./fx/kit.js";
+const HUE = ["#ff9ad5", "#ffd27a", "#b6f09c", "#8fe6ff", "#a9b4ff", "#e2a8ff"];
+// Where orb i is. Every job starts and ends as a slow circle round the chest.
+export function orbPlace(job, i, count, t, act, time) {
+  const a = i / count * TAU + time * 1.5, home = [Math.cos(a) * .33, .42 + Math.sin(a) * .15, Math.sin(a) > 0 ? -1 : 1], contact = act.contacts?.[0] ?? act.shots?.[0] ?? .5;
+  if (job === "volley") return (act.shots || []).some((at, n) => n === i && t >= at) ? null : home; // this one has left as a shot
+  if (job === "beam") { const k = smooth(phase(t, .10, contact - .06)), out = 1 - smooth(phase(t, .84, .98)), q = k * out, x = .32, y = .44, b = i / count * TAU + time * 5; return [home[0] + (x + Math.cos(b) * .03 - home[0]) * q, home[1] + (y + Math.sin(b) * .15 - home[1]) * q, 1]; }
+  if (job === "smash") { const k = smooth(phase(t, contact - .22, contact)) * (1 - smooth(phase(t, contact + .16, contact + .34))), b = i / count * TAU + time * mixSpeed(t, contact); return [Math.cos(b) * (.33 + .20 * k), .36 + Math.sin(b) * (.15 - .05 * k), Math.sin(b) > 0 ? -1 : 1]; }
+  if (job === "shield") { const k = smooth(phase(t, .12, .45)), b = i / count * TAU + Math.PI / 6 + time * .4; return [home[0] + (Math.cos(b) * .34 - home[0]) * k, home[1] + (.38 + Math.sin(b) * .36 - home[1]) * k, 1]; }
+  const r = 1 + .25 * Math.sin(time * 4 + i); return [home[0] * r, home[1] + .06, home[2]];
+}
+const mixSpeed = (t, at) => t > at - .22 && t < at + .30 ? 13 : 4;
+const JOB = { "luminox-0": "volley", "luminox-1": "beam", "luminox-2": "smash", "sixfold-shield": "shield", "mirror-orbs": "gather", "judgment-ray": "beam" };
+export const orbJob = act => JOB[act.technique?.id] || (act.move === "signature" ? "volley" : "gather");
+export function orb(c, x, y, r, hue, spin) {
+  c.save(); c.translate(x, -y); c.globalCompositeOperation = "lighter"; const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 2.6); g.addColorStop(0, "rgba(220,235,255,.55)"); g.addColorStop(1, "rgba(160,190,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 2.6, 0, TAU); c.fill(); c.globalCompositeOperation = "source-over";
+  c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = "#f4f8ff"; c.fill(); c.save(); c.clip(); c.rotate(spin);
+  for (const [k, color] of [[0, hue], [1, "#bcd0ff"], [2, "#ffffff"]]) { c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(k * 2.1) * r * 1.4, Math.sin(k * 2.1) * r * 1.4); c.lineTo(Math.cos(k * 2.1 + 1.2) * r * 1.4, Math.sin(k * 2.1 + 1.2) * r * 1.4); c.closePath(); c.fillStyle = color; c.globalAlpha = .85; c.fill(); }
+  c.restore(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.lineWidth = r * .16; c.strokeStyle = "#1a1c38"; c.stroke(); c.beginPath(); c.arc(-r * .34, -r * .36, r * .22, 0, TAU); c.fillStyle = "#fff"; c.fill(); c.restore();
+}
+// `front` picks the half of the circle that passes in front of the body.
+export function drawOrbs(c, act, count, x, y, size, dir, time, front) {
+  const t = clamp01(act.t / act.duration), job = orbJob(act), show = easeOut(phase(t, .02, .16)) * (1 - phase(t, .90, 1)); if (show <= 0) return;
+  c.save(); c.translate(x, y); c.scale(dir * size, size); c.globalAlpha *= show; const seats = [];
+  for (let i = 0; i < count; i++) { const p = orbPlace(job, i, count, t, act, time); if (p) seats.push([p, i]); }
+  if (job === "shield" && front && seats.length === count) { const k = smooth(phase(t, .34, .52)); c.save(); c.globalAlpha *= .34 * k; c.beginPath(); seats.forEach(([[ox, oy]], n) => c[n ? "lineTo" : "moveTo"](ox, -oy)); c.closePath(); c.fillStyle = "#cfe2ff"; c.fill(); c.globalAlpha *= 2.4; c.lineWidth = .012; c.strokeStyle = "#ffffff"; c.stroke(); c.restore(); }
+  for (const [[ox, oy, side], i] of seats) if ((side > 0) === front) orb(c, ox, oy, .052 * show, HUE[i % HUE.length], time * 2 + i);
+  c.restore();
+}
+// One of the six on its way to the target, with a short tail of light.
+export function drawOrbShot(c, x, y, r, dir, n, time) {
+  c.save(); c.translate(x, y); for (let i = 5; i > 0; i--) { c.globalAlpha = .16 * (6 - i) / 5; c.fillStyle = HUE[n % HUE.length]; c.beginPath(); c.arc(-dir * i * r * .75, 0, r * (1 - i * .13), 0, TAU); c.fill(); } c.globalAlpha = 1; orb(c, 0, 0, r, HUE[n % HUE.length], time * 9); c.restore();
+}
+// A bright beam from the place the orbs meet to wherever its front has got to.
+export function drawOrbRay(c, x0, y0, x, y, r, time) {
+  const a = Math.atan2(y - y0, x - x0), len = Math.hypot(x - x0, y - y0), w = r * 1.05 * (1 + .10 * Math.sin(time * 55));
+  c.save(); c.translate(x0, y0); c.rotate(a); HUE.forEach((hue, i) => { const off = (i / 5 - .5) * w * 1.3; c.strokeStyle = hue; c.lineWidth = w * .42; c.lineCap = "round"; c.beginPath(); c.moveTo(0, off * .4); c.lineTo(len, off); c.stroke(); });
+  c.strokeStyle = "#ffffff"; c.lineWidth = w * 1.05; c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke(); c.globalCompositeOperation = "lighter"; const g = c.createRadialGradient(len, 0, 0, len, 0, r * 3.2); g.addColorStop(0, "rgba(235,242,255,.9)"); g.addColorStop(1, "rgba(170,195,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(len, 0, r * 3.2, 0, TAU); c.fill(); c.restore();
+}

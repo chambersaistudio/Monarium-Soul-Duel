@@ -6,6 +6,7 @@ import {partnerRecord,levelHealth,migratePartners,awardExperience} from './progr
 import {REGIONS,region,regionId} from './regions.js';
 import {arrival,walkable} from './maps/build.js';
 import {createStory,migrateStory} from './story/engine.js';
+import {STARTER_KIT,cleanBag,cleanFinds} from './items.js';
 import {migrateMet,migrateRecords,writeRecord} from './records.js';
 import {normalizeLoadout,moveLibrary,opponentLoadout} from './loadouts.js';
 // Which version of the learnsets a save was made with.
@@ -15,7 +16,7 @@ export const SAVE_KEY='monarium:first-rift:2';
 const valid=id=>ids.includes(id);
 const count=n=>Number.isFinite(Number(n))?Math.max(0,Math.min(9999,Math.floor(Number(n)))):0;
 const list=value=>Array.isArray(value)?[...new Set(value.filter(valid))]:[];
-export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},records:{},met:[],known:{},abilities:{},anchors:{},lessons:LESSONS,ids:IDS,renzoDone:false,rescued:false,story:createStory(),...REGIONS.town.spawn};}
+export function createCampaign(){return {version:2,campaignRevision:1,worldRevision:3,bonderRevision:4,avatar:'player',map:'town',stage:0,starter:null,active:null,team:[],collection:[],partners:{},loadouts:{},health:{},seen:[],researched:[],wins:0,erixWins:0,amariWins:0,trainerWins:0,bonderWins:{},records:{},met:[],known:{},abilities:{},anchors:{},items:{},finds:{},gifts:[],lessons:LESSONS,ids:IDS,renzoDone:false,rescued:false,story:createStory(),...REGIONS.town.spawn};}
 // Dark Vivix shipped for a few hours as "Fire Vivix". Saves from then keep him,
 // and his old ID stays free for the real Fire Vivix.
 // Version 3: the Aether type is called Cosmic, and its shared moves with it.
@@ -37,7 +38,7 @@ export function migrateCampaign(source){
  const partners=migratePartners(collection,starter,source.partners);
  const known=knownMoves(collection,partners,source);
  const health=Object.fromEntries(collection.map(id=>{const max=levelHealth(monari[id].stats.hp,partners[id].level),hp=source.health?.[id];return[id,Number.isFinite(hp)?Math.max(0,Math.min(max,Math.floor(hp))):max]}));
- return {...next,starter,collection,team,partners,known,loadouts:Object.fromEntries(collection.map(id=>[id,normalizeLoadout(id,source.loadouts?.[id],partners[id].level,known[id])])),abilities:pickAbilities(collection,partners,source.abilities),anchors:Object.fromEntries(collection.map(id=>[id,anchorStage(id,partners[id].level,source.anchors?.[id])])),lessons:LESSONS,health,map,renzoDone,stage:starter?(renzoDone?2:1):0,active:team.includes(source.active)?source.active:team[0]||null,seen:[...new Set([...list(source.seen),...collection])],researched:list(source.researched),wins:count(source.wins),erixWins:count(source.erixWins),amariWins:count(source.amariWins),trainerWins:count(source.trainerWins),bonderWins:Object.fromEntries(Object.keys(BONDERS).filter(id=>!['amari','erix'].includes(id)&&(Object.hasOwn(source.bonderWins||{},id)||(id==='sera'&&count(source.trainerWins)>0))).map(id=>[id,count(source.bonderWins?.[id]??(id==='sera'?source.trainerWins:0))])),records:migrateRecords(source),met:migrateMet(source),rescued:Boolean(source.rescued),story:migrateStory(source.story),...(source.worldRevision===3&&walkable(map,source.x,source.y)?{x:source.x,y:source.y}:region(map).spawn)};
+ return {...next,starter,collection,team,partners,known,loadouts:Object.fromEntries(collection.map(id=>[id,normalizeLoadout(id,source.loadouts?.[id],partners[id].level,known[id])])),abilities:pickAbilities(collection,partners,source.abilities),anchors:Object.fromEntries(collection.map(id=>[id,anchorStage(id,partners[id].level,source.anchors?.[id])])),items:source.items?cleanBag(source.items):starter?{...STARTER_KIT}:{},finds:cleanFinds(source.finds),gifts:source.items?(Array.isArray(source.gifts)?source.gifts.filter(g=>typeof g==='string').slice(0,60):[]):starter?['kit']:[],lessons:LESSONS,health,map,renzoDone,stage:starter?(renzoDone?2:1):0,active:team.includes(source.active)?source.active:team[0]||null,seen:[...new Set([...list(source.seen),...collection])],researched:list(source.researched),wins:count(source.wins),erixWins:count(source.erixWins),amariWins:count(source.amariWins),trainerWins:count(source.trainerWins),bonderWins:Object.fromEntries(Object.keys(BONDERS).filter(id=>!['amari','erix'].includes(id)&&(Object.hasOwn(source.bonderWins||{},id)||(id==='sera'&&count(source.trainerWins)>0))).map(id=>[id,count(source.bonderWins?.[id]??(id==='sera'?source.trainerWins:0))])),records:migrateRecords(source),met:migrateMet(source),rescued:Boolean(source.rescued),story:migrateStory(source.story),...(source.worldRevision===3&&walkable(map,source.x,source.y)?{x:source.x,y:source.y}:region(map).spawn)};
 }
 // Moves have got new levels twice. Whatever a partner had already learned by then,
 // it still knows.

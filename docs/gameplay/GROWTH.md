@@ -44,3 +44,11 @@ Rain and sunlight last 12 seconds and change how elements hit (`v2/weather.js`).
 ## Balance check
 
 `node --import tsx --import ./tools/balance-dom.mjs tools/balance-sim.ts roster|ability|stage|natives` plays the same simple fighter on both sides, so only the thing under test differs.
+
+## Battle forms (3.7)
+
+Some Monari have two bodies for one stage of life: Thundrileon (Speed Form, Attack Form) and InferX (Ravager Form, Reaper Form). In `team-lines.js` the second one is a stage with `form: true`, its own `rule` and its own `level`. Changing between them is a **Form Shift**: free, no Sync drain, two seconds before the next. It never counts as a step up. A stage can also carry `stats`, multipliers that lean its line's numbers another way: Mueclis gives up some special attack for a real punch.
+
+## Items (3.7)
+
+`v2/items.js`. Seven items, nine of each at most. Road items work from the bag; one item a duel, and a clean hit while it is being used means it stays in the bag. They lie on every map, come from beaten Bonders, from Dr. Ellis on the first day and from Tamara's lesson.

@@ -5,9 +5,9 @@ import { SPECIES_TECHNIQUES, NATIVE_KITS } from "./signature-techniques.js";
 // attacker's are special, and only a genuinely balanced body mixes the two.
 // Off-type moves stay learnable, but there are only a few of them.
 export const ARCHETYPE = Object.freeze({
-  miko: "Physical", droplet: "Physical", pangnor: "Physical", sparail: "Physical", chipcub: "Physical", duskhare: "Physical", lambeau: "Physical",
+  miko: "Physical", droplet: "Physical", sparail: "Physical", chipcub: "Physical", duskhare: "Physical", lambeau: "Physical",
   sproutodon: "Special", pufflet: "Special", uvee: "Special", budzap: "Special", bloomfawn: "Special", nimbli: "Special", zapolotl: "Special",
-  flarepaw: "Balanced", umbrelette: "Balanced", voltkit: "Balanced", glintcub: "Balanced", lavyke: "Balanced",
+  flarepaw: "Balanced", umbrelette: "Balanced", voltkit: "Balanced", pangnor: "Balanced", glintcub: "Balanced", lavyke: "Balanced",
   ...fromLines(line => line.archetype),
 });
 export const archetypeOf = id => ARCHETYPE[id] || "Balanced";
@@ -23,7 +23,7 @@ export function learnableFor(archetype, technique) {
 // Attack and Special Attack move toward the archetype; their total is kept, so
 // nobody simply becomes stronger. HP, defenses and Speed are untouched.
 const ATTACK = {
-  miko: [68, 37], pangnor: [57, 32], sparail: [63, 37], lambeau: [57, 35],
+  miko: [68, 37], pangnor: [46, 43], sparail: [63, 37], lambeau: [57, 35],
   pufflet: [34, 67], budzap: [36, 64], bloomfawn: [32, 52], zapolotl: [35, 63],
 };
 
@@ -63,7 +63,8 @@ const KITS = {
   },
   pangnor: {
     0: { name: "Horn Hook", summary: "Gallops in and hooks upward with its horn." },
-    1: { name: "Shock Stomp", category: "Physical", motion: "stomp", summary: "Rears up and brings both front feet down. The shock runs through the ground to where the target stood." },
+    // He plants his feet, loads up and fires. Grown up, from both cannons (cannons.js).
+    1: { name: "Thunder Cannon", kind: "projectile", clip: "cast", category: "Special", element: "Thunder", icon: "bolt", motion: "bolt", cannon: true, contacts: undefined, shots: [.50, .64], duration: 1.55, power: 25, cost: 24, push: .05, profile: { range: "Long", travel: 0, armor: 1, armorStart: .10, armorEnd: .50 }, summary: "Digs in and charges until the air hums, then fires twice. Light hits can’t stop the charge. Pushes back on a clean hit." },
     2: melee([.56], { name: "Iron Roll", icon: "shield", motion: "roll", duration: 1.15, profile: { armor: 2, reach: .15, travel: .6, approachSpeed: 1.25 }, summary: "Curls into a ball of steel plates and rolls straight through." }),
     3: stand([.42], { name: "Tail Hammer", element: "Thunder", icon: "swords", motion: "tail", duration: 1.15, cost: 25, profile: { reach: .34, armor: 2 }, summary: "Turns its armored back and swings the plated tail like a hammer. Thunder goes off where it lands." }),
   },
@@ -114,6 +115,8 @@ export const CHARGED_SPEC = {
 export const BURST_SPEC = {
   // Miko draws the Light Sword and throws its edge: three flying crescents.
   miko: { kind: "projectile", shots: [.30, .47, .66], motion: "slash", element: "Light", duration: 2.2, profile: { range: "Long", travel: 0 } },
+  // Pangnor digs in and fires everything he has stored.
+  pangnor: { kind: "projectile", cannon: true, shots: [.44, .54, .68], motion: "bolt", element: "Thunder", duration: 2.2, push: .08, profile: { range: "Long", travel: 0, armor: 2, armorStart: .08, armorEnd: .60 } },
   // Umbrelet runs in behind the Dark Blade.
   umbrelette: { contacts: [.36, .52, .70], motion: "sword", duration: 2.2, profile: { range: "Mid", reach: .29, travel: .6 } },
   ...fromLines(line => line.burstSpec),

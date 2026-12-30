@@ -43,6 +43,10 @@ MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
           ("bloomhart", "b", 2), ("aegarthund", "b", 4), ("riftusk", "a", 4), ("riftusk", "a", 6), ("riftusk", "a", 7), ("reefflash", "a", 4), ("reefflash", "a", 8),
           ("shadynt", "a", 6), ("shadynt", "a", 8), ("shadynt", "b", 1), ("shadynt", "b", 8), ("shadrift", "b", 1),
           ("shadereave", "a", 8), ("shadereave", "b", 1), ("shadereave", "b", 8)}
+# Version 3.7 sheets: hits drawn falling the wrong way, and slams that face away.
+MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane arachnixor frostrend glaciarion pyrotorch inferlore thundrileon-attack boltling stormtalon quartzen
+    gravarok lunovir pyrumew pyranima seraphox aurelis vivix inferx-reaper hell-sovereign noxvane""".split()}
+MIRROR |= {("voltiger", "b", 3), ("thornadon", "b", 3)}
 # Evolved stages (v2/stages.js). They have no idle clip to be measured against, so
 # the biggest pose fills the canvas and battle-scale.js sets the size in a duel.
 STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
@@ -51,6 +55,8 @@ STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
           # First stages that joined after the idle clips were retired: poses are all they have.
           "foamlet", "gemora", "fernix", "prismaris", "wispiki", "vexmaki", "malakuro",
           "shadynt", "shadrift", "shadereave", "voltigra", "vivix-dark", "vivix-light", "glacia"}
+# Version 3.7: one sheet of sixteen poses each (split.py).
+STAGES |= set("""mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax""".split())
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia"}
 

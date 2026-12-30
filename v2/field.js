@@ -3,7 +3,7 @@ import {fieldObjective} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
-import { DOING, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
+import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
@@ -11,6 +11,7 @@ import { BATTLE_SIZE_GUIDE } from "./battle-scale.js";
 import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, stroller, creature } from "./media.js";
 import { STROLLERS, WalkOns } from "./story/walk-on.js";
+import { findsOn } from "./items.js";
 
 import { drawCel, MONARI_FRAME, BONDER_FRAME, STROLL_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
 
@@ -64,6 +65,12 @@ function diamond(ctx, x, y, scale, color) {
   ctx.fillRect(-1, -2, 2, 4);
   ctx.restore();
 }
+// Something small in the grass that catches the light.
+function shine(ctx, x, y, t) {
+  const k = .5 + .5 * Math.sin(t * 3.1), r = 5 + k * 2.4; ctx.save(); ctx.translate(x, y - 5);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 15); g.addColorStop(0, "rgba(255,238,160,.75)"); g.addColorStop(1, "rgba(255,214,90,0)"); ctx.fillStyle = g; ctx.fillRect(-15, -15, 30, 30);
+  ctx.rotate(Math.sin(t * .9) * .25); ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? r * .34 : r; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); } ctx.closePath(); ctx.fillStyle = "#fff3b0"; ctx.strokeStyle = "#8a5a12"; ctx.lineWidth = .9; ctx.stroke(); ctx.fill(); ctx.restore();
+}
 export class Field {
   constructor(save, events) {
     this.save = save;
@@ -110,7 +117,7 @@ export class Field {
     const beat = beatOf(this.save), story = storyOf(this.save);
     this.spot = beat ? spotOf(this.save, this.pos) : null;
     if (this.spot && story.step === DOING && beat.chase && this.runner) this.spot = { x: this.runner.x, y: this.runner.y };
-    this.landmarks = { ...this.region.landmarks, ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}) };
+    this.landmarks = { ...this.region.landmarks, ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}), ...(story.done && GATES[this.map] ? { gate: { x: GATES[this.map][0], y: GATES[this.map][1] } } : {}) };
     return beat;
   }
   target() {
@@ -241,6 +248,8 @@ export class Field {
       if (past > 4 && aside < 44) { this.exitWait = 2.5; this.events.interact(name); break; }
     }
     this.live(dt, traveled);
+    // Something shining is picked up by walking over it. A full bag leaves it there.
+    if (this.save.starter && traveled > 0) { const f = this.finds().find(f => distance(this.pos, f) < 15); if (!f) this.passed = ""; else if (this.passed !== f.key) { this.passed = f.key; if (this.events.find?.(f.key)) { this.found = null; note(784, .12, .05, "sine"); } } }
     const places=this.save.campaignRevision?Object.keys(this.landmarks):["camp","shrine","arena",...(this.save.stage>=3?["erix"]:[])];
     this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34).sort((a,b)=>(b==="story")-(a==="story")||distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
     if(this.save.campaignRevision&&this.save.renzoDone&&traveled>0&&this.encounterGrace===0&&inHabitat(this.map,this.pos.x,this.pos.y)&&!this.encounterPending){
@@ -251,6 +260,8 @@ export class Field {
   }
   // While people talk the world goes on: water runs, and whoever is on their way walks.
   linger(dt) { this.time += dt; this.walkOns.update(dt); }
+  // The list only changes with a pickup or a duel, so it is made once.
+  finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
   // Everyone standing in this region right now.
   people() {
     const key = [this.save.rescued, this.save.story?.at, this.save.story?.step].join();
@@ -342,7 +353,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g })), ...this.stagecraft()];
+    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g })), ...this.stagecraft(), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {

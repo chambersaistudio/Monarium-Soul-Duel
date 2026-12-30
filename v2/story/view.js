@@ -1,7 +1,8 @@
 // The story on screen: who is speaking, what they say, and the moments in between.
 import { CAST } from './cast.js';
 import { avatar } from '../data.js';
-import { cleanName, earnSeal, linesOf, spoken, storyOf } from './engine.js';
+import { cleanName, earnSeal, linesOf, spoken, storyOf, takeGift } from './engine.js';
+import { itemName, itemSVG } from '../items.js';
 import { sharedAudio, soundEnabled } from '../media.js';
 import { SEALS, sealArt } from './seals.js';
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -24,14 +25,14 @@ export class StoryTalk {
   key(k) { if (k === 'Escape') this.skip(); else if (this.answers && /^[1-9]$/.test(k)) this.pick(Number(k) - 1); else if (['Enter', ' ', 'e', 'a', 'j'].includes(k) && !this.answers && !this.naming) this.tap(); }
   tap() { if (this.answers || this.naming) return; if (this.typing) { this.show(this.full.length); return; } if (this.waiting) return; this.advance(); }
   // Skipping still stops for a choice, a name or a seal: those change the game.
-  skip() { if (this.answers || this.naming) return; clearTimeout(this.waiting); this.waiting = 0; this.walkOns?.settle(); while (this.queue.length && !['ask', 'name', 'seal', 'end'].includes(this.queue[0][0])) { const line = this.queue.shift(); if (line[0] === 'fx') this.effect(line[1], true); } this.advance(); }
+  skip() { if (this.answers || this.naming) return; clearTimeout(this.waiting); this.waiting = 0; this.walkOns?.settle(); while (this.queue.length && !['ask', 'name', 'seal', 'end'].includes(this.queue[0][0])) { const line = this.queue.shift(); if (line[0] === 'fx') this.effect(line[1], true); if (line[0] === 'gift') takeGift(this.save, line[1], line[2]); } this.advance(); }
   advance() {
     clearInterval(this.typing); this.typing = 0; const line = this.queue.shift(); if (!line) return this.close(); const [who, words] = line;
     if (who === 'fx') { this.effect(words); const hold = { rift: 1500, memory: 900, back: 700, join: 2600 }[words] || 600; this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, hold); return; }
     const comer = CAST[who === 'enter' ? words : who];
     if (comer?.sprite && this.walkOns && !this.here.has(comer.sprite)) { this.here.add(comer.sprite); const wait = this.walkOns.enter(comer.sprite); if (wait > 0) { if (who !== 'enter') this.queue.unshift(line); this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, wait * 1000); return; } }
     if (who === 'enter') return this.advance();
-    if (who === 'ask') return this.ask(words); if (who === 'name') return this.name(); if (who === 'seal') return this.seal(words); if (who === 'end') return this.end();
+    if (who === 'ask') return this.ask(words); if (who === 'name') return this.name(); if (who === 'seal') return this.seal(words); if (who === 'end') return this.end(); if (who === 'gift') return this.gift(line[1], line[2]);
     const cast = CAST[who], text = spoken(this.save, words); this.full = text; this.who = who;
     const face = !cast ? '' : cast.light ? '<div class="story-face orb"><i></i></div>' : cast.shade ? '<div class="story-face shade"><i></i></div>' : `<img class="story-face${this.last === who ? '' : ' in'}" src="${avatar(cast.you ? this.save.avatar : cast.sprite)}" alt="">`;
     this.stage.innerHTML = `${face}<div class="story-box${cast ? '' : ' told'}" style="--tone:${cast?.tone || '#cfd6f5'}">${cast ? `<b>${esc(spoken(this.save, cast.name))}${cast.title && !this.met?.has(who) ? `<small>${cast.title}</small>` : ''}</b>` : ''}<p aria-live="polite"></p><i class="story-more"></i></div>`; this.last = who; (this.met ||= new Set()).add(who); this.p = this.stage.querySelector('p');
@@ -43,6 +44,7 @@ export class StoryTalk {
   name() { this.naming = true; this.stage.innerHTML = '<div class="story-face orb"><i></i></div><form class="story-name"><h3>What will you call it?</h3><div>' + ['Wick', 'Pip', 'Nova'].map(n => `<button type="button" data-name="${n}">${n}</button>`).join('') + '</div><label>Or a name of your own<input maxlength="12" autocomplete="off" autocapitalize="words" placeholder="Type a name"></label><button type="submit" class="go">That’s the one</button></form>'; }
   named(value) { const name = cleanName(value); if (!name) return; storyOf(this.save).light = name; this.naming = false; SONG.forEach((p, i) => setTimeout(() => note(p, .3, .05, 'sine'), i * 110)); this.advance(); }
   seal(key) { earnSeal(this.save, key); this.waiting = setTimeout(() => { this.waiting = 0; }, 700); this.full = ''; this.stage.innerHTML = `<div class="story-seal" style="--tone:${SEALS[key][0]}">${sealArt(key, 170)}<h3>Seal of ${SEALS[key][2]}</h3><p>${storyOf(this.save).seals.length} of 5</p></div>`; [523, 659, 784, 1047].forEach((p, i) => setTimeout(() => note(p, .5, .05), i * 120)); }
+  gift(key, items) { const got = takeGift(this.save, key, items); if (!got || !Object.keys(got).length) { this.advance(); return; } this.waiting = setTimeout(() => { this.waiting = 0; }, 500); this.full = ''; this.stage.innerHTML = `<div class="story-gift"><h3>You got</h3><div>${Object.entries(got).map(([id, n]) => `<span><i>${itemSVG(id)}</i><b>${itemName(id, n)}</b></span>`).join('')}</div><p>They’re in your bag. Open it from the menu.</p></div>`; [523, 784].forEach((p, i) => setTimeout(() => note(p, .35, .05), i * 120)); }
   end() { this.waiting = setTimeout(() => { this.waiting = 0; }, 1600); this.stage.innerHTML = '<div class="story-end"><small>MONARIUM</small><h2>The First Rift</h2><p>Thank you for playing.</p><p>The Pillars are out in the world again, and they would each like a rematch.</p></div>'; }
   effect(name, quiet = false) { this.fx.className = 'story-fx'; void this.fx.offsetWidth; if (name === 'memory') this.el.classList.add('memory'); else if (name === 'back') this.el.classList.remove('memory'); if (!quiet) { this.fx.classList.add(name); if (name === 'rift') [110, 165, 220, 330].forEach((p, i) => setTimeout(() => note(p, 1.1, .06, 'sine'), i * 140)); if (name === 'join') SONG.forEach((p, i) => setTimeout(() => note(p, 1.4, .05, 'sine'), i * 420)); } }
   close() { this.walkOns?.settle(); clearInterval(this.typing); clearTimeout(this.waiting); this.el.remove(); delete this.root.dataset.talk; const done = this.done; this.done = null; done?.(); }

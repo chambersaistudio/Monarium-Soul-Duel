@@ -223,3 +223,32 @@
 .versus ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .versus li{display:grid;grid-template-columns:18px 1fr;gap:7px;font:600 14px/1.35 var(--body);color:var(--ink-hi)}
 .versus svg{width:15px;height:15px;margin-top:2px;fill:currentColor}.versus .good svg{color:#7be08d}.versus .bad svg{color:#ff8d9b}.versus b{color:#fff}
+
+/* ── The bag: what you carry, who gets it, and what you were given ── */
+.bag-list{display:grid;gap:9px;margin:10px 0}
+#overlay .bag-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:72px;padding:9px 13px 9px 9px;text-align:left;color:#fff;background:linear-gradient(var(--plate-hi),var(--plate));border:2px solid color-mix(in srgb,var(--tile,#7c6bd6) 62%,#fff);border-radius:17px;box-shadow:0 4px 0 #0d0a22}
+#overlay .bag-row:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0d0a22}
+.bag-row>i,.item-hero>i{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:color-mix(in srgb,var(--tile,#7c6bd6) 30%,#120d2e)}
+.bag-row>i svg,.bag-row>i img{width:44px;height:44px;object-fit:contain}
+.bag-row>span{min-width:0}.bag-row b{display:block;font:400 18px/1.15 var(--display)}.bag-row small{display:block;margin-top:3px;font:600 13.5px/1.35 var(--body);color:var(--hush)}
+.bag-row>strong{font:400 20px/1 var(--display);color:#ffe27a}
+.uses{display:flex;gap:6px;margin-top:6px}.uses em{padding:2px 9px;border-radius:20px;font:700 12px/1.45 var(--body);font-style:normal;background:#120d2e}.uses .use-road{color:#9df0b0}.uses .use-duel{color:#ffb8c8}
+.item-hero{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:6px 0 16px}.item-hero>i{width:84px;height:84px;border-radius:20px}.item-hero svg{width:66px;height:66px}.item-hero b{font:400 24px/1 var(--display);color:#ffe27a}.item-hero p{margin:6px 0 0}
+.heal-row .gauge{margin:5px 0 0}
+.got-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.got-row span{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 7px;border-radius:30px;background:#1a1440;font:400 17px/1 var(--display)}.got-row i,.story-gift i{display:grid;place-items:center}.got-row svg{width:32px;height:32px}.got-row small{flex-basis:100%;text-align:center;font:600 13.5px/1.2 var(--body);color:var(--hush)}
+.story-gift{align-self:center;text-align:center;color:#fff;padding:0 18px 20vh;animation:story-in .45s cubic-bezier(.2,.9,.3,1.2)}.story-gift h3{margin:0 0 14px;font:400 26px/1 var(--display)}.story-gift>div{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.story-gift span{display:grid;justify-items:center;gap:9px;width:104px;padding:13px 6px;border-radius:19px;border:2px solid var(--rim);background:linear-gradient(#251c58f5,#130f2bf5)}.story-gift svg{width:58px;height:58px}.story-gift b{font:400 15.5px/1.2 var(--display)}.story-gift p{font:600 15px/1.35 var(--body);text-shadow:0 2px 5px #000}
+@media (orientation:landscape) and (max-height:560px){.bag-list{grid-template-columns:1fr 1fr}.got-row{margin:7px 0}.got-row small{flex-basis:auto;align-self:center}.uses{flex-wrap:nowrap}.uses em{white-space:nowrap;font-size:11px;padding:2px 7px}.story-gift{padding-bottom:6vh}}
+.moves-pill:disabled{opacity:.55}
+@media (prefers-reduced-motion:reduce){.story-gift{animation:none}}
+/* Tamara's lesson: what to do next, right under the health bars, and the button that does it glows. */
+.coach{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 150px);width:min(92vw,460px);display:flex;gap:10px;align-items:center;padding:8px 14px 9px 8px;border-radius:18px;background:#fffdf6;color:#2a2440;box-shadow:0 0 0 3px #2a2440,0 10px 24px rgba(20,14,40,.35);pointer-events:none;transition:box-shadow .2s,background .2s}
+.coach img{width:58px;height:58px;object-fit:cover;object-position:50% 12%;border-radius:14px;background:#ffd9ae;flex:none}.coach b{display:block;font-family:var(--display);font-weight:400;font-size:15px;color:#d96a12;line-height:1.1}.coach p{margin:2px 0 6px;font-size:14.5px;line-height:1.28}
+.coach i{display:flex;gap:5px}.coach u{width:20px;height:6px;border-radius:4px;background:#ddd6e8;text-decoration:none}.coach u.is-done{background:#3fae6a}.coach u.is-now{background:#ff9c4a}.coach.is-good{background:#eafff0;box-shadow:0 0 0 3px #2f9a58,0 10px 24px rgba(20,14,40,.35)}
+@keyframes coach-key{0%,100%{box-shadow:0 0 0 3px #ffd84a,0 0 8px 2px rgba(255,216,74,.5)}50%{box-shadow:0 0 0 5px #ffd84a,0 0 22px 6px rgba(255,216,74,.75)}}
+[data-hint=strike] [data-attack=strike],[data-hint=guard] [data-attack=guard],[data-hint=tech] [data-attack^=tech],[data-hint=signature] [data-attack=signature]{animation:coach-key 1s ease-in-out infinite}
+@media(orientation:landscape){.coach{top:calc(env(safe-area-inset-top) + 62px);width:min(56vw,430px);padding:6px 12px 7px 7px}.coach img{width:46px;height:46px}.coach p{font-size:13px;margin:1px 0 4px}}
+[data-hint] [data-do=practice-moves]{display:none}
+@media(prefers-reduced-motion:reduce){[data-hint] [data-attack]{animation:none!important}}
+/* Two-word stage and form names fit on two lines, and stepping back never sits on a move. */
+.battle-circle.ascend strong{max-width:100%;white-space:normal;line-height:1.02;text-align:center;text-wrap:balance}
+@media(orientation:portrait){.stage-controls .stage-back{top:auto;bottom:-38px;left:50%;right:auto;transform:translateX(-50%)}}
