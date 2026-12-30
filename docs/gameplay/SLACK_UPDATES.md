@@ -88,4 +88,4 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179861230775302
 
 ## Dec 30, 2026 · Version 3.7: the main characters' own Monari, evolutions, items, Tamara, the battle log
 
-Unsent until the release is live.
+Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798642094399659 (includes 3.7.1, the versus screen fix).
