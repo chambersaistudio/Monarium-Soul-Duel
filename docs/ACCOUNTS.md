@@ -26,3 +26,5 @@ Both use the publishable key, which is public. **The secret key is not needed an
 - Every save has a revision. If two devices played the same slot, nothing is overwritten: the title screen asks, and can keep both.
 - A different person signing in on the same device never gets the other one's game. Signing out clears only what is safely online.
 - The game is uploaded 12 seconds after it saved, and when the page is left. Without a connection it keeps playing and catches up.
+- Clerk is loaded from its own address as two files, `clerk-js@6` and `ui@1`. New Clerk applications refuse sign-ups from version 5.
+- Since Dec 30, 2026 the game runs on the test instance of the "Monarium" application (Google, Twitch, e-mail; at most 100 people). Its accounts do not move to a live instance.

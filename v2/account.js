@@ -10,12 +10,14 @@ export const accountsOn = Boolean(host && ART_API);
 export const account = { state: accountsOn ? 'loading' : 'off', id: '', name: '', cloud: '', questions: [], sync: null };
 let clerk = null, changed = () => {}, storage = null, ready = null;
 const tell = () => { try { changed(account); } catch (error) { console.error(error); } };
-const LOOK = { variables: { colorPrimary: '#8b5cf6', colorBackground: '#1b1442', colorText: '#ffffff', colorTextSecondary: '#c9c1ee', colorInputBackground: '#2a2060', colorInputText: '#ffffff', colorNeutral: '#ffffff', borderRadius: '14px', fontSize: '16px' } };
-function script() {
-  return new Promise((done, fail) => { if (window.Clerk) { done(); return; } const s = document.createElement('script'); s.src = 'https://' + host + '/npm/@clerk/clerk-js@5/dist/clerk.browser.js'; s.async = true; s.crossOrigin = 'anonymous'; s.dataset.clerkPublishableKey = KEY; s.onload = done; s.onerror = () => { s.remove(); fail(Error('offline')); }; document.head.append(s); });
-}
+const LOOK = { variables: { colorPrimary: '#8b5cf6', colorPrimaryForeground: '#ffffff', colorBackground: '#1b1442', colorForeground: '#ffffff', colorMutedForeground: '#c9c1ee', colorInput: '#2a2060', colorInputForeground: '#ffffff', colorNeutral: '#ffffff', borderRadius: '14px', fontSize: '16px' }, elements: { alertText: { overflowWrap: 'anywhere' } } };
+// Clerk comes in two files since its version 6: who is signed in, and the windows for it.
+// Its server refuses sign-ups from the version before.
+const load = (path, key) => new Promise((done, fail) => { const s = document.createElement('script'); s.src = 'https://' + host + '/npm/@clerk/' + path; s.async = true; s.crossOrigin = 'anonymous'; if (key) s.dataset.clerkPublishableKey = key; s.onload = done; s.onerror = () => { s.remove(); fail(Error('offline')); }; document.head.append(s); });
+const script = () => Promise.all([window.Clerk || load('clerk-js@6/dist/clerk.browser.js', KEY), window.__internal_ClerkUICtor || load('ui@1/dist/ui.browser.js')]);
 async function api(method, path, body, keepalive = false) {
-  const token = await clerk?.session?.getToken(); if (!token) return { ok: false, status: 401, body: { error: 'Please sign in again.' } };
+  const token = await clerk?.session?.getToken(); // without a connection this throws, like the call below
+  if (!token) return { ok: false, status: 401, body: { error: 'Please sign in again.' } };
   const answer = await fetch(ART_API + '/api/players' + path, { method, keepalive, headers: { Authorization: 'Bearer ' + token, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(15000) });
   return { ok: answer.ok, status: answer.status, body: await answer.json().catch(() => null) };
 }
@@ -33,14 +35,14 @@ export async function refresh() {
 export function startAccount({ disk, onChange, onPlaced, playing }) {
   if (!accountsOn) return Promise.resolve(); storage = disk; changed = onChange; account.placed = onPlaced; account.playing = playing;
   return ready ||= (async () => {
-    try { await script(); clerk = window.Clerk; await clerk.load({ appearance: LOOK }); clerk.addListener(() => { arrive().catch(console.error); }); await arrive(); } catch { account.state = 'error'; ready = null; tell(); }
+    try { await script(); clerk = window.Clerk; await clerk.load({ appearance: LOOK, ui: { ClerkUI: window.__internal_ClerkUICtor } }); clerk.addListener(() => { arrive().catch(console.error); }); await arrive(); } catch { account.state = 'error'; ready = null; tell(); }
   })();
 }
-export const signIn = () => clerk?.openSignIn({ appearance: LOOK, afterSignInUrl: location.href, afterSignUpUrl: location.href });
+export const signIn = () => clerk?.openSignIn({ appearance: LOOK, fallbackRedirectUrl: location.href, signUpFallbackRedirectUrl: location.href });
 export const manageAccount = () => clerk?.openUserProfile({ appearance: LOOK });
 export async function signOut(clear) { if (clear) account.sync?.leave(); await clerk?.signOut(); }
-export async function rename(name) { const answer = await api('PUT', '/me', { name }); if (answer.ok) { account.name = answer.body.name; tell(); return ''; } return answer.body?.error || 'That did not work. Try again.'; }
-export async function forgetMe() { const answer = await api('DELETE', '/me'); return answer.ok; }
+export async function rename(name) { const answer = await api('PUT', '/me', { name }).catch(() => ({ ok: false })); if (answer.ok) { account.name = answer.body.name; tell(); return ''; } return answer.body?.error || 'That did not work. Try again.'; }
+export async function forgetMe() { const answer = await api('DELETE', '/me').catch(() => ({ ok: false })); return answer.ok; }
 // After every save: a little later, so a busy minute is one upload. Leaving sends it at once.
 let timer = 0, due = 0;
 export function savedHere(slot) { if (account.state !== 'in' || account.cloud === 'ask') return; due = slot; clearTimeout(timer); timer = setTimeout(flush, 12000); }

@@ -161,3 +161,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.22: guard has its own strength, Sync drives Aura, accounts on
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.22.1: sign-ups work
+
+Posted in #monarium-game right after the release.
