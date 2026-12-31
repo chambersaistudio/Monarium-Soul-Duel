@@ -307,7 +307,7 @@ function modal(name, html, callback, nav = null) {
 }
 function useMode(next) {
   if (next !== "battle") { closeLog("left"); duel?.coach?.end(); if (duel?.coach) training = null; }
-  mode = next;
+  mode = next; onward = null; strandedFor = 0;
   delete app.dataset.loading;
   app.dataset.mode = next;
   lastHud = "";
@@ -806,7 +806,8 @@ function teach(id,key,{fresh=false,done=()=>partnerPanel(id,"moves")}={}){
     modal("moves",compareView(save,id,key,slot),choice=>{
       if(choice!=="swap"){again();return;}
       const error=equip(save,id,slot,key);if(error)hint(error);else{persist();chime();}done();
-    },{back:again,backLabel:"Back"});
+    // Right after a duel the X keeps the four moves and goes on to whatever comes next.
+    },{back:again,backLabel:"Back",...(fresh?{close:done,closeLabel:"Keep my four moves"}:{})});
   },fresh?null:{back:done,backLabel:"Back to moves"});
 }
 // One move in full, with whatever can be done with it from here.
@@ -820,10 +821,19 @@ function moveDetail(id,key,back,{manage=true}={}){
 }
 // What a level brought: new moves to teach, a new ability, a new stage. One at a
 // time, then back to the field.
+// A duel that is over always has a next step. If its last screen was closed some other way,
+// this is where it goes on; tick() looks after it.
+let onward=null,strandedFor=0;
+function neverStranded(elapsed){
+  strandedFor=duel?.over&&!panel&&!movie&&!talk&&!card&&(duel.reported||duel.ended)?strandedFor+elapsed:0;if(strandedFor<.25)return;strandedFor=0;
+  if(duel.kind==="online"){if(duel.outcome)showOnlineResult(duel);else{endOnline();title();}return;}
+  if(onward){onward();return;}
+  if(duel.kind==="practice")title();else beginField();
+}
 function growthMoments(rewards,done){
   const steps=rewards.flatMap(r=>[...(r.stage?[{r,kind:"stage"}]:[]),...(r.ability?[{r,kind:"ability"}]:[]),...(r.lessons||[]).map(key=>({r,kind:"move",key}))]);
   const next=()=>{
-    const step=steps.shift();if(!step){done();return;}
+    onward=next;const step=steps.shift();if(!step){onward=null;done();return;}
     const {r,kind,key}=step,name=monari[r.id].name;
     if(kind==="move"){teach(r.id,key,{fresh:true,done:next});return;}
     if(kind==="stage"){
@@ -1628,6 +1638,7 @@ function tick(t) {
     for (let i = 0; i < steps && (!panel || duel.kind === "online") && !movie; i++) { duel.update(dt); duel?.coach?.tick(dt); if (!duel) break; }
     drawBattle();
     updateBattleHUD();
+    neverStranded(elapsed);
   }
 }
 resize();

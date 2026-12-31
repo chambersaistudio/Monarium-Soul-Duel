@@ -173,3 +173,7 @@ Posted in #monarium-game right after the release.
 ## Dec 31, 2026 · Version 3.23: online duels with friends, guard bar over the head
 
 Posted in #monarium-game right after the release.
+
+## Dec 31, 2026 · Version 3.23.1: no more getting stuck after learning a move
+
+Posted in #monarium-game right after the release.
