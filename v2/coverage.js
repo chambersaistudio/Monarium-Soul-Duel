@@ -27,7 +27,7 @@ const MOVES = {
   duskhare: [['Stone', 'dig'], ['Wind', 'ram'], ['Cosmic', 'claws'], ['Steel', 'claws']],
   chipcub: [['Stone', 'dig'], ['Flora', 'ram'], ['Steel', 'ram']],
   glintcub: [['Fire', 'claws'], ['Stone', 'dig'], ['Thunder', 'claws'], ['Wind', 'ram']],
-  lavyke: [['Stone', 'claws'], ['Dark', 'bite'], ['Wind', 'wave'], ['Stone', 'dig']],
+  lavyke: [['Stone', 'twins'], ['Dark', 'breath'], ['Wind', 'wave'], ['Stone', 'field']],
   nimbli: [['Light', 'twins'], ['Dark', 'bolt'], ['Ice', 'wave'], ['Wind', 'field']],
   zapolotl: [['Ice', 'bolt'], ['Light', 'wave'], ['Stone', 'field']],
   lambeau: [['Thunder', 'ram'], ['Wind', 'ram'], ['Ice', 'ram'], ['Stone', 'ram']],

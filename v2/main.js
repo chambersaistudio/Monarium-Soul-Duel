@@ -27,7 +27,7 @@ import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from 
 import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
 import { abilitiesOf, costOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
-import { DEX, dexEntry } from "./rpg.js";
+import { DEX, dexEntry, orderedPartners } from "./rpg.js";
 import { ASCENSION, anchorStage, asStage, formName, isForm, needsStage, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
 import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
@@ -78,7 +78,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.17";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.18";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -244,7 +244,18 @@ function scenes() {
 let onNav = null;
 const exitMenus = () => { closePanel(); if (mode === "field") renderFieldHUD(); };
 // Back is always in the left corner, Close always in the right one, the title between.
-const navBar = (nav, title) => '<nav class="sheet-nav" aria-label="Menu navigation">' + (nav.back ? round("nav-back", nav.backLabel || "Back", "arrow") : "<span></span>") + "<h2>" + title + "</h2>" + round("nav-close", nav.closeLabel || "Close", "close") + '</nav>';
+const turnButton = (id, label, path) => '<button type="button" class="turn" data-do="' + id + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+// A sideways swipe turns the page too. It has to be long, quick and clearly sideways, so
+// scrolling, tapping and a slip of the thumb never do it.
+let swipe = null;
+overlay.addEventListener("touchstart", e => { const t = e.touches[0]; swipe = onNav?.turn && e.touches.length === 1 && !e.target.closest("input,textarea,select") ? { x: t.clientX, y: t.clientY, at: e.timeStamp } : null; }, { passive: true });
+overlay.addEventListener("touchcancel", () => { swipe = null; }, { passive: true });
+overlay.addEventListener("touchend", e => {
+  const from = swipe; swipe = null; if (!from || !onNav?.turn || e.touches.length) return;
+  const t = e.changedTouches[0], dx = t.clientX - from.x, dy = t.clientY - from.y;
+  if (Math.abs(dx) >= 80 && Math.abs(dx) > Math.abs(dy) * 2.5 && e.timeStamp - from.at < 600) onNav.turn(dx < 0 ? 1 : -1);
+}, { passive: true });
+const navBar = (nav, title) => '<nav class="sheet-nav" aria-label="Menu navigation">' + (nav.back ? round("nav-back", nav.backLabel || "Back", "arrow") : "<span></span>") + (nav.turn && nav.arrows !== false ? '<div class="nav-turn">' + turnButton("nav-prev", "Previous partner", "m15 5-7 7 7 7") + "<h2>" + title + "</h2>" + turnButton("nav-next", "Next partner", "m9 5 7 7-7 7") + "</div>" : "<h2>" + title + "</h2>") + round("nav-close", nav.closeLabel || "Close", "close") + '</nav>';
 const TITLE = /^<div class="sheet-head">(?:<div>)?(?:<div class="kicker">[^<]*<\/div>)?<h2>(.*?)<\/h2>(?:<\/div>)?<\/div>/;
 function closePanel() {
   panel = "";
@@ -762,6 +773,9 @@ function team(){
 }
 function partnerPanel(id,tab="stats"){
   if(!save?.collection.includes(id))return;
+  // The same order as the list: the team first, then the reserve.
+  const all=orderedPartners(save),order=[...all.filter(p=>save.team.includes(p)),...all.filter(p=>!save.team.includes(p))],at=order.indexOf(id);
+  const turn=order.length>1?way=>{partnerPanel(order[(at+way+order.length)%order.length],tab);overlay.querySelector(".sheet").classList.add(way>0?"turned-next":"turned-prev");}:null;
   modal("partner",partnerView(save,id,tab),act=>{
     if(act==="team"){team();return;}
     if(["stats","moves","ability","stages"].includes(act)){partnerPanel(id,act);return;}
@@ -769,7 +783,7 @@ function partnerPanel(id,tab="stats"){
     if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();chime();partnerPanel(id,"ability");}return;}
     if(act.startsWith("anchor-")){const stage=Number(act.slice(7)),error=reanchor(save,id,stage);if(error)hint(error);else{persist();chime();hint("Soul Anchor · "+stageName(monari,id,stage));partnerPanel(id,"stages");}return;}
     if(act.startsWith("codex-"))codexEntry(id,"stats",()=>partnerPanel(id,tab));
-  },{back:team,backLabel:"Back to your Monari"});
+  },{back:team,backLabel:"Back to your Monari",turn});
 }
 function teach(id,key,{fresh=false,done=()=>partnerPanel(id,"moves")}={}){
   const again=()=>teach(id,key,{fresh,done});
@@ -844,7 +858,7 @@ function codexEntry(key,tab="stats",back=null){
     else if(act==="entry-next")go(order[(at+1)%order.length]);
     else if(act.startsWith("move-"))moveDetail(id,act.slice(5),()=>codexEntry(key,"moves",back),{manage:false});
     else if(act.startsWith("partner-"))partnerPanel(id);
-  },{back:back||codex,backLabel:back?"Back to the summary":"Back to the Codex"});
+  },{back:back||codex,backLabel:back?"Back to the summary":"Back to the Codex",arrows:false,turn:order.length>1?way=>go(order[(at+way+order.length)%order.length]):null});
 }
 function bag(){modal("bag",bagView(save),act=>{if(act.startsWith("item-"))bagItem(act.slice(5));},{back:startMenu,backLabel:"Back to the menu"});}
 function bagItem(id){
@@ -1198,6 +1212,7 @@ function doAction(act) {
   unlockAudio();
   if (panel) {
     if (onNav && act === "nav-back") (onNav.back || onNav.close || exitMenus)();
+    else if (onNav?.turn && (act === "nav-prev" || act === "nav-next")) onNav.turn(act === "nav-next" ? 1 : -1);
     else if (onNav && act === "nav-close") (onNav.close || exitMenus)();
     else onModal?.(act);
     return;

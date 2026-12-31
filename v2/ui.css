@@ -315,3 +315,9 @@
 @media(orientation:portrait){.battle-head{align-items:start}.foe-meters{margin-top:2px;gap:2px}.battle-head .moves-pill{margin-top:69px}.battle-head.training + #callout{margin-top:66px}}
 /* Tapped a moment early: it goes off as soon as it can (flow.js) */
 .battle-deck .technique.is-next{box-shadow:0 0 0 3px #ffe08a,0 0 14px 2px #ffd05a99}
+/* Turning from one partner to the next: arrows beside the name, or a swipe */
+.nav-turn{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;width:100%;max-width:290px;min-width:0;justify-self:center}
+#overlay .nav-turn h2{min-width:0}
+#overlay .turn{flex:none;width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:#ffd97a;box-shadow:none}
+#overlay .turn svg{width:26px;height:26px}#overlay .turn:active{background:#ffffff24}
+@media(prefers-reduced-motion:no-preference){.turned-next .hero,.turned-prev .hero{animation:turned .2s ease-out}.turned-prev .hero{--from:-28px}@keyframes turned{from{opacity:.2;transform:translateX(var(--from,28px))}}}

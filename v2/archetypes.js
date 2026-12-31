@@ -6,8 +6,8 @@ import { SPECIES_TECHNIQUES, NATIVE_KITS } from "./signature-techniques.js";
 // Off-type moves stay learnable, but there are only a few of them.
 export const ARCHETYPE = Object.freeze({
   miko: "Physical", droplet: "Physical", sparail: "Physical", chipcub: "Physical", duskhare: "Physical", lambeau: "Physical", sproutodon: "Physical",
-  pufflet: "Special", uvee: "Special", budzap: "Special", bloomfawn: "Special", nimbli: "Special", zapolotl: "Special",
-  flarepaw: "Balanced", umbrelette: "Balanced", voltkit: "Balanced", pangnor: "Balanced", glintcub: "Balanced", lavyke: "Balanced",
+  pufflet: "Special", uvee: "Special", budzap: "Special", bloomfawn: "Special", nimbli: "Special", zapolotl: "Special", lavyke: "Special",
+  flarepaw: "Balanced", umbrelette: "Balanced", voltkit: "Balanced", pangnor: "Balanced", glintcub: "Balanced",
   ...fromLines(line => line.archetype),
 });
 export const archetypeOf = id => ARCHETYPE[id] || "Balanced";
@@ -25,6 +25,8 @@ export function learnableFor(archetype, technique) {
 const ATTACK = {
   miko: [68, 37], pangnor: [46, 43], sparail: [63, 37], lambeau: [57, 35],
   pufflet: [34, 67], budzap: [36, 64], bloomfawn: [32, 52], zapolotl: [35, 63],
+  // The creator's call (Dec 30): the lava does the work, not the claws.
+  lavyke: [42, 74],
 };
 
 const melee = (contact, rest) => ({ kind: "melee", clip: "heavy", category: "Physical", shots: undefined, contacts: contact, ...rest });
@@ -85,7 +87,8 @@ const KITS = {
     3: stand([.42], { name: "Prism Flare", category: "Special", icon: "burst", motion: "nova", duration: 1.05, cost: 26, effect: { syncDrain: 8 }, profile: { reach: .33 }, summary: "Rears up and flashes like a small sun. Blinds anyone close enough and shakes their Sync." }),
   },
   lavyke: {
-    2: melee([.44, .64], { clip: "strike", icon: "fire", motion: "wing", duration: 1.2, profile: { range: "Mid", reach: .22, travel: .55 }, summary: "Beats the target with both molten wings. Power is shared across the two hits." }),
+    0: { category: "Special", summary: "Drops to all fours, sets itself on fire and bursts forward. It’s the flames that hurt." },
+    2: melee([.44, .64], { clip: "strike", category: "Special", icon: "fire", motion: "wing", duration: 1.2, profile: { range: "Mid", reach: .22, travel: .55 }, summary: "Beats the target with both molten wings. Power is shared across the two hits." }),
   },
   pufflet: {
     0: { name: "Tail Fan", clip: "cast", kind: "projectile", category: "Special", icon: "step", motion: "wave", push: .07, summary: "Whirls around and fans a wall of wind off its tail. Pushes back on a clean hit." },

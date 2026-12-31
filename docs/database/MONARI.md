@@ -631,11 +631,11 @@
 
 ## Lavyke
 
-`lavyke` · Fire · Volcanic drake · Balanced · Drake
+`lavyke` · Fire · Volcanic drake · Special · Drake
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 102 | 61 | 48 | 55 | 42 | 43 | 100 |
+| 102 | 42 | 48 | 74 | 42 | 43 | 100 |
 
 **Abilities:** Magma Core (from the start), Molten Blood (unlocks at Lv. 12), Dragon Pride (unlocks at bond level 6)
 
@@ -645,21 +645,21 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Flame Rush ★ | Fire | Physical | Run-up | 23 | 18 | 5s | Damage only. |
+| 1 | Flame Rush ★ | Fire | Special | Run-up | 23 | 18 | 5s | Damage only. |
 | 3 | Lava Breath ★ | Fire | Special | Long range | 23 | 24 | 4.5s | Damage only. |
-| 7 | Lava Wing ★ | Fire | Physical | Run-up | 26 | 30 | 6s | Damage only. |
+| 7 | Lava Wing ★ | Fire | Special | Run-up | 26 | 30 | 6s | Damage only. |
 | 10 | Molten Shard ★ | Fire | Special | Long range | 30 | 34 | 8s | Damage only. |
 | 15 | Magma Skin | Fire | Status | Support | — | 14 | 13s | Damage +8%, Damage taken −18% for 8s |
 | 20 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
 | 30 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 35 | Crag Claw | Stone | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 40 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 45 | Fang Snap | Dark | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync |
-| 50 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 35 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 40 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 45 | Dread Breath | Dark | Special | Long range | 28 | 28 | 6s | Disrupts 10 Sync |
+| 50 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 55 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 60 | Cinder Dive | Fire | Physical | Run-up | 33 | 26 | 7s | 100% chance to Burn for 4s |
-| 65 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
+| 60 | Cinder Dive | Fire | Special | Run-up | 33 | 26 | 7s | 100% chance to Burn for 4s |
+| 65 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | 100% chance to Slow for 2.5s |
 | 70 | Caldera | Fire | Special | Ground strike | 42 | 33 | 10s | 100% chance to Burn for 4s |
 | 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
@@ -670,10 +670,8 @@
 | 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 | 999 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | 100% chance to Burn for 4s |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
@@ -1694,11 +1692,11 @@
 
 ## Flareodon
 
-`flareodon` · Fire · Wildfire pup · Physical · Feral
+`flareodon` · Fire · Wildfire pup · Special · Feral
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 94 | 66 | 42 | 46 | 38 | 58 | 92 |
+| 94 | 44 | 42 | 68 | 38 | 58 | 92 |
 
 **Abilities:** Never Quit (from the start), Wildfire Heart (unlocks at Lv. 12), Hype Train (unlocks at bond level 6)
 
@@ -1708,23 +1706,27 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Flame Fang ★ | Fire | Physical | Run-up | 20 | 18 | 3.4s | Damage only. |
-| 3 | Blaze Dash ★ | Fire | Physical | Run-up | 24 | 23 | 5s | Damage only. |
-| 7 | Torch Tail ★ | Fire | Physical | Counter | 23 | 21 | 6s | 100% chance to Burn for 3s |
+| 1 | Flame Fang ★ | Fire | Special | Run-up | 20 | 18 | 3.4s | Damage only. |
+| 3 | Blaze Dash ★ | Fire | Special | Run-up | 24 | 23 | 5s | Damage only. |
+| 7 | Torch Tail ★ | Fire | Special | Counter | 23 | 21 | 6s | 100% chance to Burn for 3s |
 | 10 | Inferno Bark ★ | Fire | Special | Long range | 27 | 28 | 7.5s | Damage only. |
 | 15 | Campfire Howl | Fire | Status | Support | — | 15 | 12s | Damage +20% for 8s |
 | 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 25 | Prism Claw | Light | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 30 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
-| 35 | Arc Claw | Thunder | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 40 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
-| 45 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
-| 50 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 25 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 30 | Cinder Bolt | Fire | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 35 | Static Breath | Thunder | Special | Long range | 28 | 28 | 6s | 100% chance to Stun for 0.25s |
+| 40 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 45 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 50 | Meteor Pounce | Fire | Special | Run-up | 33 | 27 | 7.5s | Damage only. |
 | 55 | Slipstream Rush | Wind | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 60 | Meteor Pounce | Fire | Physical | Run-up | 33 | 27 | 7.5s | Damage only. |
-| 65 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
-| 70 | Burning Heart | Fire | Physical | Run-up | 44 | 34 | 10s | 100% chance to Burn for 4s |
-| 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 60 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 65 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
+| 70 | Burning Heart | Fire | Special | Run-up | 44 | 34 | 10s | 100% chance to Burn for 4s |
+| 999 | Aura Blast | Neutral | Special | Long range | 18 | 16 | 3.2s | Damage only. |
+| 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
+| 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 
 ## Pyrumew
 

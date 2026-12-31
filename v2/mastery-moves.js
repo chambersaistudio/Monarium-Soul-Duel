@@ -163,7 +163,7 @@ const ROWS = {
     ["magma-skin", "Magma Skin", "Fire", "a1 a7 | | | a7.brace | b1",
       tune(15, 0, 14, 13, focus({ icon: "fire", boost: { guard: .82, power: 1.08, left: 8 }, summary: "Lets the lava rise to the surface. Takes 18% less damage and hits 8% harder for 8 seconds." }))],
     ["cinder-dive", "Cinder Dive", "Fire", "b4 | a4 glide | b4.hop | b7.fly.body | b1",
-      tune(28, 33, 26, 7, run([.55], { clip: "heavy", motion: "dive", icon: "fire", duration: 1.3, effect: { condition: "burn", duration: 4 }, summary: "Takes off, folds both wings and comes down like a meteor. Burns." }))],
+      tune(28, 33, 26, 7, run([.55], { clip: "heavy", category: "Special", motion: "dive", icon: "fire", duration: 1.3, effect: { condition: "burn", duration: 4 }, summary: "Takes off, folds both wings and comes down like a meteor. Burns." }))],
     ["caldera", "Caldera", "Fire", "a5 a5 | | | a6.brace | b1",
       tune(45, 42, 33, 10, quake(.58, { icon: "fire", duration: 1.6, effect: { condition: "burn", duration: 4 }, summary: "Breathes into the ground until it gives. A volcano opens under the target. Burns." }))],
   ],

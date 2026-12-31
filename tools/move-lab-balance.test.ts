@@ -23,8 +23,8 @@ test('visual scale stands Droplet level with Sproutodon and Duskhare at a 3.5-to
  assert.ok(Math.abs(h('duskhare')/h('droplet')-3.5/2.8)<1e-10);assert.ok(battleVisualScale('duskhare')>1.3);
  for(const id of [...Object.keys(monari),'uvee-astral'])assert.ok(Number.isFinite(battleVisualScale(id))&&battleVisualScale(id)>.55&&battleVisualScale(id)<1.8,id);
 });
-test('Lavyke starts with a physical four-legged Flame Rush that approaches and lands one real melee damage budget',()=>{
- const rush=monari.lavyke.techniques[0];assert.equal(rush.name,'Flame Rush');assert.equal(rush.kind,'melee');assert.equal(rush.category,'Physical');assert.equal(rush.motion,'rush');assert.equal(rush.clip,'heavy');
+test('Lavyke starts with a four-legged Flame Rush that burns like the special attacker he is, and that approaches and lands one real melee damage budget',()=>{
+ const rush=monari.lavyke.techniques[0];assert.equal(rush.name,'Flame Rush');assert.equal(rush.kind,'melee');assert.equal(rush.category,'Special');assert.equal(rush.motion,'rush');assert.equal(rush.clip,'heavy');
  const d=new Duel('lavyke','droplet','practice',events,[],{random:()=>.5,practice:{behavior:'idle',player:{infiniteAura:true},enemy:{infiniteHP:false,stats:{hp:1000}}}});assert.ok(d.move('tech0'));advance(d,2.2);assert.ok(d.e.hp<d.e.max);assert.ok(d.e.max-d.e.hp<50);assert.equal(d.p.act,null);
  assert.equal(animationMoves('lavyke').find(t=>t.id===rush.id)?.animationClip,'tech-0');
 });

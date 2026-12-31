@@ -211,3 +211,7 @@ Aura and each move's cooldown are the limits. `tools/flow.test.ts` covers all of
 ## Stages open at the same level for everyone (3.17)
 
 Level 20 for the second stage, 40 for the third, Pillars and bosses included. `storyFight()` caps the stage by level, and `tools/story.test.ts` checks every story fight.
+
+## Who fights with what (3.18)
+
+Lavyke and Flareodon are Special attackers now (the creator's call: the fire does the work, not the claws). Their totals are unchanged; Attack and Special Attack changed places, and their moves count as Special. The roster: 19 Physical, 25 Special, 17 Balanced. A partner's page says which one it is.

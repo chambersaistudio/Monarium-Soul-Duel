@@ -235,8 +235,8 @@ export const TEAM_LINES = {
   }),
   // ── Renzo ──
   flareodon: line("beast", {
-    name: "Flareodon", elements: ["Fire"], role: "Wildfire pup", taxonomy: "Feral", color: "#ff6a21", fx: "lava", archetype: "Physical", tempo: 4.4,
-    base: [94, 66, 42, 46, 38, 58], caps: ["Paws", "Claws", "Mouth", "Agile", "Tails"], rarity: "Super Rare", reserve: 92,
+    name: "Flareodon", elements: ["Fire"], role: "Wildfire pup", taxonomy: "Feral", color: "#ff6a21", fx: "lava", archetype: "Special", tempo: 4.4,
+    base: [94, 44, 42, 68, 38, 58], caps: ["Paws", "Claws", "Mouth", "Agile", "Tails"], rarity: "Super Rare", reserve: 92,
     notes: "Renzo’s partner. Flareodon runs everywhere, barks at everything and has never once given up.",
     ability: ["Never Quit", { syncRecovery: 1.2 }, "Passive recovery toward starting Sync is 20% faster."],
     abilities: [["wildfire-heart", "Wildfire Heart", "Below half health, Fire attacks hit 18% harder.", while_({ when: { hpBelow: .5 }, for: { element: "Fire" }, power: 1.18 })],
@@ -249,7 +249,7 @@ export const TEAM_LINES = {
     lessons: [["campfire-howl", 15, "Campfire Howl", "Fire", 0, 15, 12, "sing", "Howls at the sky. He hits 20% harder for 8 seconds.", { boost: { power: 1.2, left: 8 } }],
       ["meteor-pounce", 28, "Meteor Pounce", "Fire", 33, 27, 7.5, "dive", "Jumps out of sight and comes back as a fireball."],
       ["burning-heart", 45, "Burning Heart", "Fire", 44, 34, 10, "flurry", "Claw, bite, tail, and he’s still wagging it.", { duration: 1.6, effect: { condition: "burn", duration: 4 } }]],
-    coverage: [["Light", "claws"], ["Thunder", "claws"], ["Stone", "dig"], ["Wind", "ram"]], finish: ["rush", "fire", ["flame"], ["UNSTOPPABLE", "BLAZE"]],
+    coverage: [["Light", "bolt"], ["Thunder", "breath"], ["Stone", "twins"], ["Wind", "ram"]], finish: ["rush", "fire", ["flame"], ["UNSTOPPABLE", "BLAZE"]],
     look: { style: "lava", muzzle: .28, home: "fire" }, feet: 2.2,
     stages: [["scorchodon", "Scorchodon", "He got big, he got calm, and he still sleeps at the foot of Renzo’s bed.", 4.1]],
   }),

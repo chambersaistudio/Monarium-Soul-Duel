@@ -3396,12 +3396,12 @@
     "Drake"
    ],
    "role": "Volcanic drake",
-   "fights": "Balanced",
+   "fights": "Special",
    "stats": {
     "hp": 102,
-    "attack": 61,
+    "attack": 42,
     "defense": 48,
-    "specialAttack": 55,
+    "specialAttack": 74,
     "specialDefense": 42,
     "speed": 43,
     "aura": 100
@@ -3518,26 +3518,26 @@
     },
     {
      "level": 35,
-     "id": "library-stone-3",
-     "name": "Crag Claw",
+     "id": "library-stone-1",
+     "name": "Twin Pebbles",
      "start": false
     },
     {
      "level": 40,
-     "id": "library-fire-3",
-     "name": "Scorch Claw",
+     "id": "library-fire-1",
+     "name": "Cinder Twins",
      "start": false
     },
     {
      "level": 45,
-     "id": "fang-snap",
-     "name": "Fang Snap",
+     "id": "library-dark-7",
+     "name": "Dread Breath",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-fire-1",
-     "name": "Cinder Twins",
+     "id": "library-fire-2",
+     "name": "Heat Wave",
      "start": false
     },
     {
@@ -3554,8 +3554,8 @@
     },
     {
      "level": 65,
-     "id": "burrow-break",
-     "name": "Burrow Break",
+     "id": "library-stone-8",
+     "name": "Fault Field",
      "start": false
     },
     {
@@ -3620,12 +3620,6 @@
     },
     {
      "level": 999,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
-     "start": false
-    },
-    {
-     "level": 999,
      "id": "library-neutral-8",
      "name": "Pressure Field",
      "start": false
@@ -3634,12 +3628,6 @@
      "level": 999,
      "id": "pulse-drive",
      "name": "Pulse Drive",
-     "start": false
-    },
-    {
-     "level": 999,
-     "id": "library-neutral-3",
-     "name": "Raking Claw",
      "start": false
     },
     {
@@ -9139,12 +9127,12 @@
     "Feral"
    ],
    "role": "Wildfire pup",
-   "fights": "Physical",
+   "fights": "Special",
    "stats": {
     "hp": 94,
-    "attack": 66,
+    "attack": 44,
     "defense": 42,
-    "specialAttack": 46,
+    "specialAttack": 68,
     "specialDefense": 38,
     "speed": 58,
     "aura": 92
@@ -9237,38 +9225,38 @@
     },
     {
      "level": 25,
-     "id": "library-light-3",
-     "name": "Prism Claw",
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
      "start": false
     },
     {
      "level": 30,
-     "id": "pulse-paw",
-     "name": "Pulse Paw",
-     "start": false
-    },
-    {
-     "level": 35,
-     "id": "library-thunder-3",
-     "name": "Arc Claw",
-     "start": false
-    },
-    {
-     "level": 40,
      "id": "library-fire-0",
      "name": "Cinder Bolt",
      "start": false
     },
     {
+     "level": 35,
+     "id": "library-thunder-7",
+     "name": "Static Breath",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-fire-1",
+     "name": "Cinder Twins",
+     "start": false
+    },
+    {
      "level": 45,
-     "id": "burrow-break",
-     "name": "Burrow Break",
+     "id": "library-stone-1",
+     "name": "Twin Pebbles",
      "start": false
     },
     {
      "level": 50,
-     "id": "library-neutral-0",
-     "name": "Aura Blast",
+     "id": "flareodon-meteor-pounce",
+     "name": "Meteor Pounce",
      "start": false
     },
     {
@@ -9279,14 +9267,14 @@
     },
     {
      "level": 60,
-     "id": "flareodon-meteor-pounce",
-     "name": "Meteor Pounce",
+     "id": "library-fire-2",
+     "name": "Heat Wave",
      "start": false
     },
     {
      "level": 65,
-     "id": "library-fire-3",
-     "name": "Scorch Claw",
+     "id": "library-fire-7",
+     "name": "Fire Breath",
      "start": false
     },
     {
@@ -9297,8 +9285,32 @@
     },
     {
      "level": 999,
-     "id": "library-neutral-3",
-     "name": "Raking Claw",
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-7",
+     "name": "Aura Breath",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
      "start": false
     }
    ]
@@ -14057,7 +14069,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 40
+     "level": 30
     },
     {
      "id": "flarepaw",
@@ -14140,6 +14152,11 @@
      "id": "droplet",
      "name": "Droplet",
      "level": 55
+    },
+    {
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 25
     },
     {
      "id": "flarepaw",
@@ -14234,6 +14251,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 40
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 30
@@ -14246,7 +14268,7 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 50
+     "level": 40
     },
     {
      "id": "pyrumew",
@@ -14412,6 +14434,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 60
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 50
@@ -14424,7 +14451,7 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 999
+     "level": 50
     },
     {
      "id": "pyrumew",
@@ -14469,6 +14496,11 @@
      "level": 999
     },
     {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 65
+    },
+    {
      "id": "luminox",
      "name": "Luminox",
      "level": 65
@@ -14510,6 +14542,11 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
+    {
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 65
+    },
     {
      "id": "flarepaw",
      "name": "Flarepaw",
@@ -14664,7 +14701,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 50
+     "level": 999
     },
     {
      "id": "flarepaw",
@@ -14934,6 +14971,11 @@
      "level": 999
     },
     {
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 999
+    },
+    {
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 999
@@ -15048,6 +15090,11 @@
     {
      "id": "vivix-dark",
      "name": "Dark Vivix",
+     "level": 999
+    },
+    {
+     "id": "flareodon",
+     "name": "Flareodon",
      "level": 999
     },
     {
@@ -16155,7 +16202,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 30
+     "level": 999
     },
     {
      "id": "flarepaw",
@@ -16491,6 +16538,11 @@
     {
      "id": "vivix-dark",
      "name": "Dark Vivix",
+     "level": 999
+    },
+    {
+     "id": "flareodon",
+     "name": "Flareodon",
      "level": 999
     },
     {
@@ -18828,11 +18880,6 @@
      "level": 999
     },
     {
-     "id": "flareodon",
-     "name": "Flareodon",
-     "level": 999
-    },
-    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 999
@@ -18845,11 +18892,6 @@
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 999
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
      "level": 999
     },
     {
@@ -19724,11 +19766,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "flareodon",
-     "name": "Flareodon",
-     "level": 25
-    },
-    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 30
@@ -19781,11 +19818,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "flareodon",
-     "name": "Flareodon",
-     "level": 35
-    },
-    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 45
@@ -19828,11 +19860,6 @@
      "level": 25
     },
     {
-     "id": "flareodon",
-     "name": "Flareodon",
-     "level": 45
-    },
-    {
      "id": "gemora",
      "name": "Gemora",
      "level": 35
@@ -19846,11 +19873,6 @@
      "id": "inferx",
      "name": "InferX",
      "level": 55
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
-     "level": 65
     },
     {
      "id": "pangnor",
@@ -20212,6 +20234,11 @@
      "id": "budzap",
      "name": "Budzap",
      "level": 999
+    },
+    {
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 35
     },
     {
      "id": "voltkit",
@@ -24367,11 +24394,6 @@
    "playable": true,
    "learnedBy": [
     {
-     "id": "flareodon",
-     "name": "Flareodon",
-     "level": 65
-    },
-    {
      "id": "glintcub",
      "name": "Glintcub",
      "level": 25
@@ -24380,11 +24402,6 @@
      "id": "inferx",
      "name": "InferX",
      "level": 45
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
-     "level": 40
     },
     {
      "id": "spinlet",
@@ -24763,7 +24780,7 @@
    "id": "lavyke-0",
    "name": "Flame Rush",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 23,
    "aura": 18,
@@ -24807,7 +24824,7 @@
    "id": "lavyke-2",
    "name": "Lava Wing",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 26,
    "aura": 30,
@@ -24902,23 +24919,28 @@
    ]
   },
   {
-   "id": "library-stone-3",
-   "name": "Crag Claw",
+   "id": "library-stone-1",
+   "name": "Twin Pebbles",
    "element": "Stone",
-   "category": "Physical",
-   "delivery": "Run-up",
+   "category": "Special",
+   "delivery": "Long range",
    "power": 22,
    "aura": 22,
-   "cooldown": 4,
+   "cooldown": 4.5,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Two claw swipes powered by stone.",
+   "description": "Fires two quick shots of stone. Each one does half the damage.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
     {
-     "id": "gravarok",
-     "name": "Gravarok",
+     "id": "flareodon",
+     "name": "Flareodon",
+     "level": 45
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
      "level": 999
     },
     {
@@ -24927,25 +24949,35 @@
      "level": 35
     },
     {
-     "id": "zephyroo",
-     "name": "Zephyroo",
-     "level": 35
+     "id": "luminox",
+     "name": "Luminox",
+     "level": 40
+    },
+    {
+     "id": "noctyst",
+     "name": "Noctyst",
+     "level": 999
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 999
     }
    ]
   },
   {
-   "id": "fang-snap",
-   "name": "Fang Snap",
+   "id": "library-dark-7",
+   "name": "Dread Breath",
    "element": "Dark",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 24,
-   "aura": 22,
-   "cooldown": 4.5,
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 28,
+   "aura": 28,
+   "cooldown": 6,
    "hits": 1,
-   "effect": "Disrupts 8 Sync",
-   "description": "Rushes in and clamps down with its jaws.",
-   "source": "Signature",
+   "effect": "Disrupts 10 Sync",
+   "description": "Takes a deep breath and blows out a stream of shadow.",
+   "source": "Shared library",
    "playable": true,
    "learnedBy": [
     {
@@ -24954,9 +24986,14 @@
      "level": 45
     },
     {
-     "id": "serpentide",
-     "name": "Serpentide",
-     "level": 45
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 999
+    },
+    {
+     "id": "shadynt",
+     "name": "Shadynt",
+     "level": 55
     }
    ]
   },
@@ -24964,7 +25001,7 @@
    "id": "lavyke-cinder-dive",
    "name": "Cinder Dive",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 33,
    "aura": 26,
@@ -26658,43 +26695,6 @@
    ]
   },
   {
-   "id": "library-stone-1",
-   "name": "Twin Pebbles",
-   "element": "Stone",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 22,
-   "aura": 22,
-   "cooldown": 4.5,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Fires two quick shots of stone. Each one does half the damage.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "gemora",
-     "name": "Gemora",
-     "level": 999
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 40
-    },
-    {
-     "id": "noctyst",
-     "name": "Noctyst",
-     "level": 999
-    },
-    {
-     "id": "prismaris",
-     "name": "Prismaris",
-     "level": 999
-    }
-   ]
-  },
-  {
    "id": "basic:fernix",
    "name": "Vine Jabs",
    "element": "Neutral",
@@ -27559,33 +27559,6 @@
      "id": "shadynt",
      "name": "Shadynt",
      "level": 15
-    }
-   ]
-  },
-  {
-   "id": "library-dark-7",
-   "name": "Dread Breath",
-   "element": "Dark",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 28,
-   "aura": 28,
-   "cooldown": 6,
-   "hits": 1,
-   "effect": "Disrupts 10 Sync",
-   "description": "Takes a deep breath and blows out a stream of shadow.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 999
-    },
-    {
-     "id": "shadynt",
-     "name": "Shadynt",
-     "level": 55
     }
    ]
   },
@@ -30773,6 +30746,33 @@
    ]
   },
   {
+   "id": "library-stone-3",
+   "name": "Crag Claw",
+   "element": "Stone",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two claw swipes powered by stone.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "gravarok",
+     "name": "Gravarok",
+     "level": 999
+    },
+    {
+     "id": "zephyroo",
+     "name": "Zephyroo",
+     "level": 35
+    }
+   ]
+  },
+  {
    "id": "basic:solynx",
    "name": "Star Swipe",
    "element": "Neutral",
@@ -31248,7 +31248,7 @@
    "id": "basic:flareodon",
    "name": "Pup Claw",
    "element": "Neutral",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 11,
    "aura": 0,
@@ -31292,7 +31292,7 @@
    "id": "burst:flareodon",
    "name": "Unstoppable Blaze",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Long range",
    "power": 35,
    "aura": 0,
@@ -31314,7 +31314,7 @@
    "id": "flareodon-0",
    "name": "Flame Fang",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 20,
    "aura": 18,
@@ -31336,7 +31336,7 @@
    "id": "flareodon-1",
    "name": "Blaze Dash",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 24,
    "aura": 23,
@@ -31358,7 +31358,7 @@
    "id": "flareodon-2",
    "name": "Torch Tail",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Counter",
    "power": 23,
    "aura": 21,
@@ -31424,7 +31424,7 @@
    "id": "flareodon-meteor-pounce",
    "name": "Meteor Pounce",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 33,
    "aura": 27,
@@ -31438,7 +31438,7 @@
     {
      "id": "flareodon",
      "name": "Flareodon",
-     "level": 60
+     "level": 50
     }
    ]
   },
@@ -31446,7 +31446,7 @@
    "id": "flareodon-burning-heart",
    "name": "Burning Heart",
    "element": "Fire",
-   "category": "Physical",
+   "category": "Special",
    "delivery": "Run-up",
    "power": 44,
    "aura": 34,
@@ -34001,6 +34001,28 @@
      "id": "serpentide",
      "name": "Serpentide",
      "level": 40
+    }
+   ]
+  },
+  {
+   "id": "fang-snap",
+   "name": "Fang Snap",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 24,
+   "aura": 22,
+   "cooldown": 4.5,
+   "hits": 1,
+   "effect": "Disrupts 8 Sync",
+   "description": "Rushes in and clamps down with its jaws.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "serpentide",
+     "name": "Serpentide",
+     "level": 45
     }
    ]
   },
