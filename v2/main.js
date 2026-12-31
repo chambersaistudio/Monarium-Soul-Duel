@@ -549,8 +549,13 @@ function beginField() {
     warmWalker(save.avatar),
     appearanceReady.then(()=>Promise.all(partners.flatMap(id=>[...new Set([id,save.partners?.[id]?stageSkin(id,anchorStage(id,save.partners[id].level,save.anchors?.[id])):id])]).map(warmCreature))),
   ]).then(() => {
-    if (mode === "field" && field === scene) { delete app.dataset.loading; resumeStory(); scene.open = true; }
+    if (mode === "field" && field === scene) { delete app.dataset.loading; resumeStory(); scene.open = true; warmFaces(); }
   });
+}
+// The faces in the menus are fetched and decoded while the player walks, not when a list opens.
+const faces = new Map();
+function warmFaces() {
+  for (const id of save?.collection || []) if (!faces.has(id)) { const img = new Image(); faces.set(id, img); img.src = portrait(id); img.decode?.().catch(() => faces.delete(id)); }
 }
 // The ground is painted a square at a time, so the page never locks up.
 async function warmField(scene) {

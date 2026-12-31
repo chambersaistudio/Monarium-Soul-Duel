@@ -145,3 +145,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.20: health cards and symbols
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.20.1: portraits in the menus paint at once on iPhones
+
+Posted in #monarium-game right after the release.
