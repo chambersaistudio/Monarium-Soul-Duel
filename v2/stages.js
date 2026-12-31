@@ -12,6 +12,7 @@
 // here are First Rift balance; names come from the creator's evolution sheets
 // (data/monari-intake). `art: false` means the stage is known but has no battle
 // drawings yet: it is listed, and it cannot be entered.
+import { times } from "./exact.js";
 import { NEW_LINES, fromLines } from "./new-lines.js";
 import { STAGE_WORDS } from "./words.js";
 export const STAGE_LEVEL = Object.freeze({ 2: 20, 3: 40 });
@@ -83,7 +84,7 @@ export function whyNotAscend(actor) {
   if (!free && actor.rhythm < ASCENSION.minSync) return "Needs " + ASCENSION.minSync + " Sync";
   return "";
 }
-export const stagePower = actor => stageRule(actor).power * ASCENSION.surge ** stepsAbove(actor) * (actor.exhausted > 0 ? ASCENSION.exhaustedPower : 1);
+export const stagePower = actor => stageRule(actor).power * times(ASCENSION.surge, stepsAbove(actor)) * (actor.exhausted > 0 ? ASCENSION.exhaustedPower : 1);
 // Aura recovery per second is multiplied by this.
 export function stageRegen(actor) {
   if (actor.exhausted > 0) return 0;

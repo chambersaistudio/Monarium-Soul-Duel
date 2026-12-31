@@ -10,7 +10,7 @@ const count = z.number().finite();
 const row = z.object({ use: count, hit: count, guard: count, perfect: count, miss: count, dodge: count, crit: count, counter: count, dmg: count, want: count });
 const shape = z.object({
   v: z.number().int(), id: z.string().uuid(), device: z.string().uuid(), at: z.string().max(40), app: z.string().max(60).default(''),
-  result: z.enum(['win', 'lose', 'left', 'closed', 'practice']), kind: z.string().max(20), seconds: z.number().min(0).max(36000),
+  result: z.enum(['win', 'lose', 'left', 'closed', 'practice', 'draw']), kind: z.string().max(20), seconds: z.number().min(0).max(36000),
   sides: z.array(z.array(z.object({ id: z.string().max(40), lv: count, bond: count, st: count, hp: count, max: count, ab: z.string().max(60), mv: z.array(z.string().max(60)).max(6) })).min(1).max(6)).length(2),
   crit: z.tuple([count, count]), tally: z.record(z.string().max(160), row), flags: z.array(z.object({ code: z.string().max(40), n: count, at: count, detail: z.unknown(), more: z.array(z.unknown()).max(6) })).max(60), events: z.array(z.array(z.unknown()).max(30)).max(1700),
 }).passthrough();

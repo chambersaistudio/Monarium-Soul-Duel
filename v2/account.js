@@ -16,6 +16,8 @@ const LOOK = { variables: { colorPrimary: '#8b5cf6', colorPrimaryForeground: '#f
 // Its server refuses sign-ups from the version before.
 const load = (path, key) => new Promise((done, fail) => { const s = document.createElement('script'); s.src = 'https://' + host + '/npm/@clerk/' + path; s.async = true; s.crossOrigin = 'anonymous'; if (key) s.dataset.clerkPublishableKey = key; s.onload = done; s.onerror = () => { s.remove(); fail(Error('offline')); }; document.head.append(s); });
 const script = () => Promise.all([window.Clerk || load('clerk-js@6/dist/clerk.browser.js', KEY), window.__internal_ClerkUICtor || load('ui@1/dist/ui.browser.js')]);
+// For the server that brings two players together (online.js).
+export const sessionToken = () => clerk?.session?.getToken();
 async function api(method, path, body, keepalive = false) {
   const token = await clerk?.session?.getToken(); // without a connection this throws, like the call below
   if (!token) return { ok: false, status: 401, body: { error: 'Please sign in again.' } };

@@ -2,6 +2,7 @@
 // finish. Aura and each move's own cooldown decide how long somebody can keep going.
 import { COMBAT, planted } from "./combat-rules.js";
 
+import { times } from "./exact.js";
 export const FLOW = Object.freeze({
   gap: .10,      // seconds between a launch or a hit and whatever comes next
   guard: .12,    // a guard is up this long before something can come out of it
@@ -35,4 +36,4 @@ export function follows(act, input, technique = null) {
 }
 const attacks = act => ["melee", "projectile", "area"].includes(act?.kind);
 export const chainOf = (act, way) => !attacks(act) ? act?.chain || 0 : way === "after" ? (act.chain || 0) + 1 : act.chain || 0;
-export const chainShare = act => act?.chain ? Math.max(FLOW.least, FLOW.share ** act.chain) : 1;
+export const chainShare = act => act?.chain ? Math.max(FLOW.least, times(FLOW.share, act.chain)) : 1;

@@ -5,7 +5,7 @@ import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTe
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
-import {account,accountsOn,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';
+import {account,accountsOn,sessionToken,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';import {NetDuel,readTeam,teamOf} from './net-duel.js';import {Online,dropInvite,dropSeat,inviteLink,keptInvite,keptSeat,readInvite} from './online.js';import {WHY,connecting,nameFirst,onlineHome,onlinePauseSheet,onlineResult,roomSheet,searchSheet,signFirst} from './online-view.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
@@ -64,7 +64,7 @@ import { GUARD, canGuard, guardOf } from "./guard.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 import { BattleLog, keep, logsEnabled, sendLogs, setLogs } from "./battle-log.js";
-import { creature, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
+import { creature, signatureSound, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
 import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { hasMovie, MOVIES } from "./cinema/bursts.js";
 
@@ -79,7 +79,9 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.22";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.23";
+// Two phones can only play the same duel with exactly the same game.
+const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -338,6 +340,7 @@ function title() {
     (save ? '<p class="cover-slot">Slot ' + slot + ' · ' + escapeHTML(chapterLine(save)) + '</p>' : "") +
     '<div class="sub-actions">' +
     (anySave(disk) ? button("load-game", "Load game", "ghost", "book") + button("new-game", "New game", "ghost", "crest") : "") +
+    (accountsOn ? button("online", "Play online", "ghost", "burst") : "") +
     button("practice", "Practice duel", "ghost", "swords") +
     button("codex", "Codex", "ghost", "book") +
     button("erix-test", "Challenge Erix", "ghost", "crest") +
@@ -374,8 +377,8 @@ function keepPanel(error = "") {
 function reloadSlot() { slot = lastSlot(disk); save = load(); commitSave = writerFor(slot, save); playedSince = 0; }
 const accountHooks = { disk, playing: n => n === slot && mode !== "title",
   // Signed in: straight on to the player name, when there is none yet.
-  onDoor: inside => { if (inside && mode === "title" && !panel) accountPanel(); }, onPlaced: n => { if (mode === "title") { if (n === slot || !save) reloadSlot(); if (!panel) title(); } },
-  onChange: now => { if (mode === "title") { const box = document.getElementById("account-chip"); if (box) box.innerHTML = accountChip(now) + soundButton(); if (panel === "account" && !overlay.querySelector("#player-name:focus")) accountPanel(); if (now.questions.length && !panel) keepPanel(); } else if (now.cloud === "ask" && !accountHooks.told) { accountHooks.told = true; hint("This game was also played on another device. The title screen lets you choose."); } } };
+  onDoor: inside => { if (!inside) wantOnline = false; if (inside && mode === "title" && !panel) wantOnline ? onlinePanel() : accountPanel(); }, onPlaced: n => { if (mode === "title") { if (n === slot || !save) reloadSlot(); if (!panel) title(); } },
+  onChange: now => { if (mode === "title") { const box = document.getElementById("account-chip"); if (box) box.innerHTML = accountChip(now) + soundButton(); if (panel === "account" && !overlay.querySelector("#player-name:focus")) accountPanel(); if (now.questions.length && !panel) keepPanel(); else if (now.cloud !== "saving") onlineAtStart(); } else if (now.cloud === "ask" && !accountHooks.told) { accountHooks.told = true; hint("This game was also played on another device. The title screen lets you choose."); } } };
 // Load, start and delete games. `fresh` lists the same slots with starting over in mind.
 function slotScreen(starting = false) {
   const slots = listSlots(disk), full = slots.every(s => s.save);
@@ -892,6 +895,115 @@ function startMenu(){
   const go={team,codex,bag,map:()=>worldMap(),records,journal:fieldJournal,settings,save:saveScreen,title:()=>{persist();title();}};
   modal("menu",menuView(save),act=>{if(go[act])go[act]();else{closePanel();renderFieldHUD();}},{closeLabel:"Back to the game"});
 }
+/* ── Playing online: online.js is the way to the other player, net-duel.js the duel itself ── */
+let online = null, wantOnline = false, onlineEven = true, onlineState = "", onlineScore = { key: "", mine: 0, theirs: 0 };
+const LOAN = ["droplet", "flarepaw", "sproutodon"].map(id => ({ id, level: 12, bond: 3, loadout: null, known: [], ability: "", anchor: 0 }));
+const onlineTeam = () => { const own = save?.active && save.team?.length ? teamOf(save) : []; return own.length ? own : LOAN; };
+readInvite(location.href, sessionStorage); if (/[?&]duel=/.test(location.search)) history.replaceState(history.state, "", location.pathname + location.hash);
+function endOnline() { const link = online; online = null; onlineState = ""; link?.close(); dropSeat(sessionStorage); }
+function onlinePanel(note = "") {
+  if (mode !== "title") title(); wantOnline = true;
+  const close = () => { wantOnline = false; closePanel(); title(); }, nav = { closeLabel: "Back to the title screen", close }, invite = keptInvite(sessionStorage);
+  if (account.state === "loading") { modal("online", connecting(), close, nav); return; }
+  if (account.state !== "in") { modal("online", signFirst(Boolean(invite)), act => { if (act === "sign-in") { closePanel(); if (account.state === "error") startAccount(accountHooks); else signIn(); } }, nav); return; }
+  if (!account.name && account.cloud !== "offline") {
+    if (account.cloud === "saving") { modal("online", connecting(), close, nav); return; }
+    const ask = error => { modal("online", nameFirst(error), () => {}, nav); overlay.querySelector("form").addEventListener("submit", async event => { event.preventDefault(); const name = overlay.querySelector("#player-name").value.trim(), wrong = name.length < 2 ? "Use at least 2 letters." : await rename(name); if (panel === "online") wrong ? ask(wrong) : onlinePanel(); }); };
+    ask(""); return;
+  }
+  const team = onlineTeam();
+  modal("online", onlineHome({ team, borrowed: team === LOAN, code: invite, note }), act => {
+    if (act === "invite") reach({ t: "make", even: onlineEven });
+    else if (act === "find") reach({ t: "find" });
+    else if (act === "join-invite") { dropInvite(sessionStorage); reach({ t: "join", code: invite }); }
+    else if (act === "no-invite") { dropInvite(sessionStorage); onlinePanel(); }
+  }, nav);
+  overlay.querySelector(".online-code")?.addEventListener("submit", event => { event.preventDefault(); const code = overlay.querySelector("#duel-code").value.toUpperCase().replace(/[^A-Z]/g, ""); if (code.length === 4) reach({ t: "join", code }); else onlinePanel("A code has four letters."); });
+}
+// One connection for one visit. `first` is what to say once the server knows who we are.
+function reach(first, seat = null) {
+  online?.close(); onlineState = "";
+  const stop = why => { if (online !== link) return; const fight = duel?.kind === "online" ? duel : null; if (fight && !fight.ended && !["sign in", "slow", "late"].includes(why) && !fight.loading) { fight.finish("lost"); return; } endOnline(); onlinePanel(WHY[why] || WHY.offline); };
+  const link = online = new Online({ token: sessionToken, storage: sessionStorage, hello: () => ({ v: RULES, team: onlineTeam(), avatar: save?.avatar || "player" }), on: {
+    room: m => { if (m.open) { modal("online", searchSheet(), cancelRoom, { closeLabel: "Cancel", close: cancelRoom }); return; } onlineEven = m.even; roomPanel(m); },
+    no: m => stop(m.why), lost: stop, match: m => beginOnline(m), resume: m => comeBack(m),
+    go: () => { if (duel?.kind === "online") goOnline(duel); }, press: m => { if (duel?.kind === "online") duel.take(m); },
+    away: () => { if (duel?.kind === "online") duel.away = true; }, here: () => { if (duel?.kind === "online") duel.away = false; }, trying: () => { if (duel?.kind === "online") duel.offline = true; },
+    left: m => { const fight = duel?.kind === "online" ? duel : null; if (!fight) stop(m.why); else if (fight.ended) { onlineState = "gone"; showOnlineResult(fight); } else if (fight.loading) stop(m.why); else fight.finish("left"); },
+    again: () => { if (onlineState !== "sent") onlineState = "asked"; if (duel?.ended) showOnlineResult(duel); },
+  } });
+  if (seat) link.seat = seat; else modal("online", connecting(), cancelRoom, { closeLabel: "Cancel", close: cancelRoom });
+  link.open(first);
+}
+const cancelRoom = act => { if (act && act !== "cancel") return; endOnline(); onlinePanel(); };
+function roomPanel(room) {
+  modal("online", roomSheet(room), async act => {
+    if (act === "cancel") cancelRoom();
+    else if (act === "even" || act === "real") { onlineEven = act === "even"; online?.send({ t: "even", even: onlineEven }); }
+    else if (act === "share") { const words = { title: "Monarium", text: "Duel me in Monarium! The code is " + room.code + ".", url: inviteLink(room.code) }; try { if (navigator.share) await navigator.share(words); else { await navigator.clipboard.writeText(words.text + " " + words.url); hint("Invite copied"); } } catch {} }
+  }, { closeLabel: "Cancel", close: cancelRoom });
+}
+// Both teams are known: build the duel, fetch the drawings, and tell the server when it can start.
+function beginOnline(m, wait = false) {
+  const teams = (m.teams || []).map(readTeam), seat = m.seat ? 1 : 0; if (teams.length !== 2 || teams.some(t => !t.length)) { endOnline(); onlinePanel(WHY.offline); return null; }
+  training = null; onlineState = ""; useMode("battle"); wantOnline = false;
+  const fight = new NetDuel({ match: { teams, seed: m.seed, even: m.even }, seat, send: x => { if (duel === fight) online?.send(x); }, events: { hint }, sound: what => what.length === 1 ? signatureSound(what[0]) : tone(...what),
+    onEnd: (result, mark) => finishOnline(fight, result, mark), onApart: k => online?.send({ t: "apart", k }) });
+  const people = ["player", "player"], name = String(m.names[1 - seat] || "Bonder").slice(0, 18);
+  duel = fight; fight.code = m.code; fight.seed = m.seed; fight.trainerName = escapeHTML(name); fight.bonder = people[0]; fight.enemyBonder = people[1];
+  // One record of the duel is enough, and the one who invited writes it.
+  if (!seat) { openLog(fight.sure, null); }
+  const key = m.names.join("|") + m.code; if (onlineScore.key !== key) onlineScore = { key, mine: 0, theirs: 0 };
+  app.dataset.loading = String(m.names[seat] || "You") + " vs " + name; renderBattleHUD();
+  const all = [fight.shown.p, fight.shown.e, ...fight.shown.bench, ...fight.shown.enemyBench], deck = screen.querySelector(".battle-deck"), viewHeight = Math.min(height, (deck?.getBoundingClientRect().top || height) + 12);
+  Promise.all([appearanceReady.then(() => Promise.all([...new Set(all)].map(f => warmFighter(f)))), prepareArena(width < viewHeight)]).catch(() => {}).then(() => { if (duel !== fight) return; fight.warm = true; if (fight.rejoined) goOnline(fight); else if (!wait) online?.send({ t: "ready" }); });
+  return fight;
+}
+function goOnline(fight) { fight.loading = false; fight.away = false; delete app.dataset.loading; lastHud = ""; screen.querySelector(".battle-deck")?.removeAttribute("inert"); }
+// The connection is back. Either the duel is still here, or the whole page was new.
+function comeBack(m) {
+  let fight = duel?.kind === "online" && duel.code === m.code && duel.seed === m.seed ? duel : null;
+  // First what the other side missed, then everything new (`flow` in online.js).
+  if (fight && m.stage === "duel") { online.flow = true; for (const x of fight.mine.slice(m.mine.length)) online.send({ t: "i", ...x }); }
+  online.flow = true;
+  if (m.stage === "after") { if (!fight) { endOnline(); if (mode === "title") onlinePanel(WHY.gone); } else fight.offline = false; return; }
+  if (!fight) { fight = beginOnline(m, m.stage === "duel"); if (!fight) return; if (m.stage === "duel") { fight.catchUp(m); fight.loading = true; fight.rejoined = true; if (fight.warm) goOnline(fight); } fight.away = m.away; return; }
+  fight.offline = false; fight.away = m.away;
+  if (m.stage === "loading") { if (fight.warm) online.send({ t: "ready" }); return; }
+  for (const x of m.theirs.slice(fight.theirs.length)) fight.take({ t: "i", ...x }); fight.theirThrough = Math.max(fight.theirThrough, m.theirThrough);
+  if (fight.loading && fight.warm) goOnline(fight);
+  if (fight.ended && fight.ending) { online.send({ t: "h", k: fight.at + 1200, at: fight.at, lag: 0 }); online.send(fight.ending); }
+}
+// What the banner says about the connection, or nothing.
+function onlineWord(d) { return d.loading || d.over ? "" : d.count > 0 ? (d.count > 2 ? "3" : d.count > 1 ? "2" : "1") : d.offline ? "Reconnecting…" : d.away || d.waiting > .5 ? "Waiting for " + d.trainerName.replace(/&[^;]+;/g, "’") + "…" : ""; }
+function onlinePause() {
+  modal("pause", onlinePauseSheet(duel.trainerName, soundEnabled()), act => {
+    if (act === "sound") { setSound(!soundEnabled()); closePanel(); onlinePause(); return; }
+    if (act === "give-up") { closeLog("left"); endOnline(); title(); return; }
+    closePanel();
+  }, { closeLabel: "Keep fighting", close: closePanel });
+}
+function finishOnline(fight, result, mark) {
+  if (duel !== fight) return; closeLog(result === "left" || result === "lost" ? "left" : result);
+  if (result === "lost") { endOnline(); title(); onlinePanel(WHY.offline); return; }
+  if (result !== "left") { fight.ending = { t: "end", result, mark }; online?.send(fight.ending); }
+  if (result === "win" || result === "left") { onlineScore.mine++; chime(); } else if (result === "lose") onlineScore.theirs++;
+  fight.outcome = result; showOnlineResult(fight);
+}
+function showOnlineResult(fight) {
+  modal("result", onlineResult({ result: fight.outcome, name: fight.trainerName, id: fight.p.id, stage: fight.p.stage, score: [onlineScore.mine, onlineScore.theirs], state: onlineState }), act => {
+    if (act === "again") { online?.send({ t: "again" }); if (onlineState !== "asked") { onlineState = "sent"; showOnlineResult(fight); } }
+    else if (act === "leave") { endOnline(); title(); }
+  });
+}
+// Signed in and back on the title screen: is there a duel, or an invitation, still open?
+let lookedForDuel = false;
+function onlineAtStart() {
+  if (lookedForDuel || account.state !== "in" || panel || mode !== "title") return; lookedForDuel = true;
+  const seat = keptSeat(sessionStorage); if (seat) { reach(null, seat); return; } if (keptInvite(sessionStorage) || wantOnline) onlinePanel();
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) online?.wake(); });
+addEventListener("online", () => online?.wake()); addEventListener("pageshow", () => online?.wake());
 // Every duel is written down for whoever checks the game (battle-log.js).
 let battleLog=null;
 function openLog(match,record){closeLog("left");if(!logsEnabled())return;battleLog=match.log=new BattleLog(match,{app:BUILD,beat:record?.story||"",trainer:record?.trainerName||"",screen:[width,height]});}
@@ -977,7 +1089,7 @@ function statusBar(f, name, side) {
     (side === "you" ? bondChip(f.bondLevel) : "") +
     '</div><div class="hp"><i id="hp-' +
     side +
-    '"></i></div><div class="guard-bar" id="guard-' + side + '" role="img"><b></b></div><small id="health-' +
+    '"></i></div><small id="health-' +
     side +
     '">HP</small>' +
     // What the other side has left and what it is about to have: your own two are in the dock.
@@ -989,12 +1101,12 @@ function renderBattleHUD() {
   const m = monari[duel.p.id];
   screen.dataset.rosterRevision=String(duel.rosterRevision||0);
   screen.innerHTML =
-    '<div class="battle-head training">' +
+    '<div class="battle-head training' + (duel.kind === "online" ? ' online' : '') + '">' +
     statusBar(duel.p, "YOUR PARTNER", "you") +
-    '<div class="head-buttons">' + round("pause", "Pause duel", "pause") + (duel.kind === "practice" ? '<button class="moves-pill" data-do="practice-moves">' + icon("swords") + "Moves</button>" : '<button class="moves-pill bag-pill" data-do="duel-bag">' + icon("bag") + "Items</button>") + "</div>" +
+    '<div class="head-buttons">' + round("pause", "Pause duel", "pause") + (duel.kind === "practice" ? '<button class="moves-pill" data-do="practice-moves">' + icon("swords") + "Moves</button>" : duel.kind === "online" ? '<button class="moves-pill no-pill" disabled aria-hidden="true">–</button>' : '<button class="moves-pill bag-pill" data-do="duel-bag">' + icon("bag") + "Items</button>") + "</div>" +
     statusBar(
       duel.e,
-      duel.trainerName ? duel.trainerName.toUpperCase()+" · "+(duel.defeatedEnemies.length+1)+"/"+duel.enemyTeamSize : duel.enemyBonder === "erix"
+      duel.kind === "online" ? duel.trainerName + (duel.foeSize > 1 ? " · " + Math.min(duel.foeSize, duel.faintedFoes + (duel.e.hp > 0 ? 1 : 0)) + "/" + duel.foeSize : "") : duel.trainerName ? duel.trainerName.toUpperCase()+" · "+(duel.defeatedEnemies.length+1)+"/"+duel.enemyTeamSize : duel.enemyBonder === "erix"
         ? "ERIX"
         : duel.enemyBonder === "amari" ? "AMARI"
         : duel.enemyBonder === "obelisk_grunt" ? "OBELISK ORDER"
@@ -1030,7 +1142,7 @@ function tellAdvice(d) {
 }
 // Fetch a Soul Burst movie while the meter is still filling.
 function readyMovies() {
-  if (!moviesEnabled() || calm.matches) return;
+  if (duel.kind === "online" || !moviesEnabled() || calm.matches) return;
   for (const [f, bonder] of [[duel.p, duel.bonder], [duel.e, duel.enemyBonder]]) prepareBurst(f.id, bonder, stageSkin(f.id, f.stage));
 }
 // Bonuses a move or an ability has put on a fighter, short enough for the bar.
@@ -1051,8 +1163,8 @@ function updateBattleHUD() {
       d.started,
       d.charging && d.charge >= 0.43,
       d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
-      Math.round(guardOf(d.p)), Math.round(guardOf(d.e)), d.p.exerted > 0, d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
-      !!d.p.act, d.p.act?.move, d.queued?.input, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
+      Math.round(guardOf(d.p)), d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
+      !!d.p.act, d.p.act?.move, d.queued?.input, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over, d.kind === "online" ? onlineWord(d) : "",
     ];
   const sig = values.join("|");
   if (sig === lastHud) return;
@@ -1065,7 +1177,6 @@ function updateBattleHUD() {
       (100 * f.hp) / f.max + "%";
     document.getElementById("health-" + side).textContent =
       f.hp + "/" + f.max;
-    const strength = Math.round(guardOf(f)), wall = document.getElementById("guard-" + side); wall.firstChild.style.width = strength + "%"; wall.dataset.on = String(strength < 100 || f.act?.move === "guard"); wall.dataset.low = String(strength < GUARD.hint); wall.setAttribute("aria-label", "Guard " + strength + "%");
     const rhythm = document.getElementById("rhythm-" + side);
     const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(d.gifts?.[side==="you"?"p":"e"]?["Gift ready"]:[]),...(side==="you"&&d.ground?[terrainName(d.ground.type)+" "+Math.ceil(d.ground.left)+"s"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
     if (f.formTime > 0) conditions.unshift("Astral Bloom " + Math.ceil(f.formTime) + "s");
@@ -1140,6 +1251,7 @@ function updateBattleHUD() {
   c.className = d.tell ? "warning" : "";
   c.textContent = d.loading
     ? "Entering the arena…"
+    : d.kind === "online" && onlineWord(d) ? onlineWord(d)
     : d.tell
       ? "Incoming " +
         (d.tell.startsWith("tech") ? d.e.techniques[Number(d.tell.slice(4))].name : monari[d.e.id].moves[{ strike: 0, heavy: 1, cast: 2, signature: 3 }[d.tell]]) +
@@ -1174,6 +1286,7 @@ function finishBattle(outcome){
 }
 function pause() {
   if (panel) return;
+  if(duel?.kind==="online"){onlinePause();return;}
   if(mode==="field"){startMenu();return;}
   const inField = mode === "field";
   modal(
@@ -1238,6 +1351,7 @@ function doAction(act) {
     return;
   }
   if (act === "account") { accountPanel(); return; }
+  if (act === "online") { onlinePanel(); return; }
   if (act === "load-game" || act === "new-game") { slotScreen(act === "new-game"); return; }
   if (act === "start") {
     if (save) beginField();
@@ -1415,13 +1529,13 @@ window.addEventListener("keyup", (e) => {
 });
 window.addEventListener("blur", () => {
   cancelInput();
-  if (mode === "battle" && !panel && !movie && !duel?.over) pause();
+  if (mode === "battle" && duel?.kind !== "online" && !panel && !movie && !duel?.over) pause();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     persist();
     cancelInput();
-    if (mode === "battle" && !panel && !movie && !duel?.over) pause();
+    if (mode === "battle" && duel?.kind !== "online" && !panel && !movie && !duel?.over) pause();
   }
 });
 window.addEventListener("pagehide", persist);
@@ -1511,7 +1625,7 @@ function tick(t) {
     else if (panel === "talk") field.linger(elapsed);
     if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); if (fieldFrames % 3 === 1) { const mini = screen.querySelector(".hud-map canvas"); if (mini) field.drawMini(mini); } keepPace(t); }
   } else if (shows === "battle") {
-    for (let i = 0; i < steps && !panel && !movie; i++) { duel.update(dt); duel?.coach?.tick(dt); if (!duel) break; }
+    for (let i = 0; i < steps && (!panel || duel.kind === "online") && !movie; i++) { duel.update(dt); duel?.coach?.tick(dt); if (!duel) break; }
     drawBattle();
     updateBattleHUD();
   }

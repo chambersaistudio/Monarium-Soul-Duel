@@ -42,7 +42,7 @@ const place = process.env.VERCEL_ENV === "production" ? "" : process.env.VERCEL_
 
 export default defineConfig({
   base: "/",
-  define: { __BUILD__: JSON.stringify("VERSION " + release + place) },
+  define: { __RULES__: JSON.stringify(JSON.parse(readFileSync(resolve(__dirname, "package.json"), "utf8")).version), __BUILD__: JSON.stringify("VERSION " + release + place) },
   plugins: [
     {name:"monarium-official-vocabulary", async buildStart(){await assertPlayerVocabulary();}},
     localIntakeData(),

@@ -32,6 +32,7 @@ export const COMBAT = Object.freeze({
   stale: Object.freeze([1, .75, .55, .45]), punish: 1.25, openAfter: .45, openLock: .28,
   perfectGuard: .16,
 });
+import { arch } from "./exact.js";
 import { hoverHeight } from "./hover.js";
 import { flightHeight, leapHeight } from "./support.js";
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -75,10 +76,10 @@ export function combatPose(actor) {
         const back = a.finale?.length ? ease((t - end - .04) / Math.max(.06, a.finale[0].at - end - .07)) : ease((t - end - .08) / Math.max(.08, 1 - end - .08));
         x = a.positionX + (actor.homeX - a.positionX) * back;
       } else x = a.originX;
-      y = a.phase === "approach" ? 0 : Math.sin(Math.PI * t) * (a.move === "heavy" ? .052 : .014);
+      y = a.phase === "approach" ? 0 : arch(t) * (a.move === "heavy" ? .052 : .014);
     } else if (a.move === "step") {
-      x -= a.dir * .15 * Math.sin(Math.PI * t);
-      y = .055 * Math.sin(Math.PI * t);
+      x -= a.dir * .15 * arch(t);
+      y = .055 * arch(t);
     } else if (a.hover) y = hoverHeight(a);
   }
   // Heights of the other side are only read from its own flight, never back and forth.
@@ -107,7 +108,7 @@ export function projectileTouches(previous, next, oldTarget, target, radius = CO
   const by = (next.y - target.y - COMBAT.bodyCenter) / ry;
   const dx = bx - ax, dy = by - ay;
   const u = clamp(-(ax * dx + ay * dy) / (dx * dx + dy * dy || 1), 0, 1);
-  return (ax + dx * u) ** 2 + (ay + dy * u) ** 2 <= 1;
+  const nx = ax + dx * u, ny = ay + dy * u; return nx * nx + ny * ny <= 1;
 }
 
 // Fast martial fighters sustain four basics; heavier fighters sustain three.
