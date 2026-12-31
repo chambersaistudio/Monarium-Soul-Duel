@@ -105,7 +105,7 @@ export const PILLAR_LINES = {
       ["Bark Hammer", "Flora", 27, 26, 7, "spin", "Grows bark over its fists and swings all the way around.", { push: .08 }]],
     lessons: [["morning-dew", 15, "Morning Dew", "Flora", 0, 19, 14, "sing", "Drinks through its leaf. Heals 13% HP, or 20% in sunlight.", { heal: .13, sunHeal: .20 }],
       ["landslide-fist", 28, "Landslide Fist", "Stone", 34, 28, 7.5, "rush", "Once it starts running, it can’t really stop.", { profile: { armor: 2 } }],
-      ["old-growth", 45, "Old Growth", "Flora", 44, 35, 10.5, "smash", "A hundred years of roots come up at once. The target takes 15% more damage for 6 seconds.", { duration: 1.7, grand: "vines", grandScale: .8, effect: { weaken: { guard: 1.15, left: 6 } } }]],
+      ["old-growth", 45, "Old Growth", "Flora", 44, 35, 10.5, "smash", "A hundred years of roots come up at once. The target takes 15% more damage for 6 seconds.", { duration: 1.7, grand: "grove", grandScale: .8, effect: { weaken: { guard: 1.15, left: 6 } } }]],
     coverage: [["Steel", "palm"], ["Fire", "palm"], ["Steel", "ram"]], finish: ["rise", "stone", ["rock", "leaf"], ["HEART OF", "THE MOUNTAIN"]],
     look: { style: "stone", muzzle: .28, home: "stone" }, feet: 2.4,
     stages: [["golemoss", "Golemoss", "The seed grew into a mane, and the boulder learned kung fu.", 4.2, { stats: { speed: 1.5, defense: .92 } }],

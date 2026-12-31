@@ -78,7 +78,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.14";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.15";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {

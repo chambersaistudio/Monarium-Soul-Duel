@@ -19,8 +19,20 @@ const btn=(id,label,kind='secondary',{disabled=false,sign=''}={})=>'<button type
 const colorOf=id=>elementColor(monari[id].profile.elements[0]);
 const part=text=>'<h3 class="part">'+escapeHTML(text)+'</h3>';
 const tabs=(list,now)=>'<div class="tabs" role="tablist">'+list.map(([key,label,sign])=>'<button type="button" role="tab" aria-selected="'+(key===now)+'" data-do="'+key+'">'+glyph(sign)+'<span>'+label+'</span></button>').join('')+'</div>';
-export const STATS=[['hp','HP','hp',160],['attack','Attack','physical',100],['defense','Defense','shield',100],['specialAttack','Sp. Attack','special',100],['specialDefense','Sp. Defense','status',100],['speed','Speed','speed',100],['aura','Aura','aura',160]];
-const statBars=s=>'<div class="stat-bars">'+STATS.map(([key,label,sign,max])=>'<div class="stat stat-'+key+'"><i>'+glyph(sign)+'</i><span>'+label+'</span><b>'+s[key]+'</b><em><u style="width:'+Math.min(100,s[key]/max*100).toFixed(0)+'%"></u></em></div>').join('')+'</div>';
+// What a player sees: seven stats, each out of 200, 1400 all together (creator, Dec 30).
+// The rules work with other numbers (Speed 84 is as fast as anyone gets, HP goes to 399), so
+// each stat has its own ceiling here, the last number, and is shown as its share of 200.
+export const STATS=[['hp','HP','hp',400],['attack','Attack','physical',320],['defense','Defense','shield',90],['specialAttack','Sp. Attack','special',320],['specialDefense','Sp. Defense','status',90],['speed','Speed','speed',90],['aura','Aura','aura',150]];
+export const STAT_MAX=200,TOTAL_MAX=STAT_MAX*STATS.length;
+export const rated=s=>Object.fromEntries(STATS.map(([key,,,top])=>[key,Math.min(STAT_MAX,Math.round((Number(s[key])||0)/top*STAT_MAX))]));
+export const totalOf=r=>STATS.reduce((sum,[key])=>sum+r[key],0);
+const wide=(n,max)=>Math.min(100,n/max*100).toFixed(1)+'%';
+const statRow=(key,label,sign,now,top,max)=>'<div class="stat stat-'+key+'"><i>'+glyph(sign)+'</i><span>'+label+'</span><b>'+now+'</b><em>'+(top>now?'<s style="width:'+wide(top,max)+'"></s>':'')+'<u style="width:'+wide(now,max)+'"></u></em><small aria-label="out of '+max+'">'+max+'</small></div>';
+// `top`: the same Monari at its best, for the faded part of the bars.
+export const statRows=(raw,best=raw)=>{const now=rated(raw),top=rated(best);return STATS.map(([key,label,sign])=>statRow(key,label,sign,now[key],top[key],STAT_MAX)).join('')+statRow('total','Total','power',totalOf(now),totalOf(top),TOTAL_MAX);};
+// How hard a level makes everything hit (progression.js), so a partner's page says the same as the practice screen.
+export const grown=(s,level)=>{const hit=1+(level-7)*.022;return {...s,attack:Math.round(s.attack*hit),specialAttack:Math.round(s.specialAttack*hit)};};
+const statBars=s=>'<div class="stat-bars">'+statRows(s)+'</div><p class="hush">In a duel: '+s.hp+' HP and '+s.aura+' Aura.</p>';
 
 // ── Team ──
 function mate(save,id){
@@ -78,7 +90,7 @@ export function partnerView(save,id,tab='stats'){
   return top+'<div class="stage-list">'+card(1,m.name,portrait(id),m.notes,1,true)+forms.map(f=>card(f.stage,f.name,portrait(f.id),f.summary,f.level,f.art)).join('')+'</div>'+(forms.some(f=>f.form)?'<ul class="how"><li><b>Form Shift</b> is free. Change between '+[1,...forms.filter(f=>f.form||forms.some(g=>g.form&&g.stage===f.stage+1)).map(f=>f.stage)].map(n=>stageLabel(id,n)).filter(n=>!n.startsWith('Stage')).join(' and ')+' as often as you like in a duel.</li></ul>':'')+(forms.some(f=>!f.form)?part('Evolve in the duel, or start evolved?')+evolveCompare(growth,id)+'<ul class="how"><li><b>Ascend</b> costs '+ASCENSION.cost+' Aura and needs '+ASCENSION.minSync+' Sync.</li><li>Your <b>Soul Anchor</b> is the stage your partner starts every duel in. You can change it any time outside a duel.</li></ul>':'');
  }
  const active=activeAbility(monari,id,save.partners[id],save.abilities?.[id]).id;
- if(tab!=='ability')return top+statBars(p.stats)+part('Ability in use')+abilityCard(activeAbility(monari,id,save.partners[id],save.abilities?.[id]),{ok:true,on:true,action:btn('ability','Change ability','ghost',{sign:'swap'})})+'<div class="actions">'+btn('codex-'+id,'See Codex entry','secondary',{sign:'book'})+'</div>';
+ if(tab!=='ability')return top+statBars(grown(p.stats,p.level))+part('Ability in use')+abilityCard(activeAbility(monari,id,save.partners[id],save.abilities?.[id]),{ok:true,on:true,action:btn('ability','Change ability','ghost',{sign:'swap'})})+'<div class="actions">'+btn('codex-'+id,'See Codex entry','secondary',{sign:'book'})+'</div>';
  return top+part('Abilities')+'<p class="hush">Pick the one your partner fights with. Only one works at a time.</p><div class="ability-list">'+abilitiesOf(monari,id).map(a=>{const ok=abilityUnlocked(a,save.partners[id]);return abilityCard(a,{ok,on:a.id===active,note:ok?'':unlockText(a),action:ok&&a.id!==active?btn('ability-'+a.id,'Use this one','ghost'):''});}).join('')+'</div>';
 }
 const abilityCard=(a,{ok,on,note='',action=''})=>'<section class="ability-card'+(ok?'':' is-locked')+(on?' is-active':'')+'"><header><i>'+glyph(ok?on?'check':'special':'lock')+'</i><h3>'+escapeHTML(a.name)+'</h3>'+(on?'<span class="equipped-badge">Active</span>':note?'<small>'+escapeHTML(note)+'</small>':'')+'</header><p>'+escapeHTML(a.description)+'</p>'+action+'</section>';
@@ -117,6 +129,6 @@ export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=nu
   return start+'<div class="mvs">'+lessonsOf(id,known).map(t=>{const ok=owned&&knows(t,partner.level,known);return moveTile(t,'move-'+t.id,{badge:t.level>100?'':'Lv. '+t.level,locked:owned&&!ok});}).join('')+'</div>'+mine;
  }
  const rule=ruleFor(id,form.stage),home=Object.values(REGIONS).filter(r=>r.encounters?.some(([species])=>species===id)).map(r=>r.name);
- return start+'<p class="dex-notes">'+escapeHTML(form.stage>1?stagesOf(id)[form.stage-2].summary:m.notes)+'</p>'+statBars(stageStats(id,form.stage,owned?partnerDetails(save,id).stats:m.stats))+
+ return start+'<p class="dex-notes">'+escapeHTML(form.stage>1?stagesOf(id)[form.stage-2].summary:m.notes)+'</p>'+statBars(owned?grown(stageStats(id,form.stage,partnerDetails(save,id).stats),partnerDetails(save,id).level):stageStats(id,form.stage,m.stats))+
   '<dl class="dex-table"><div><dt>'+glyph('pin')+'Found in</dt><dd>'+escapeHTML(home.join(', ')||'Not found in the wild')+'</dd></div><div><dt>'+glyph('paw')+'Family</dt><dd>'+escapeHTML([...(CRYSTAL_BEASTS.has(id)?['Crystal Beast']:[]),...m.profile.taxonomies].join(', '))+'</dd></div><div><dt>'+glyph('swords')+'Fighting style</dt><dd>'+escapeHTML(ARCHETYPE_LABEL[m.archetype]||m.className)+'</dd></div><div><dt>'+glyph('exp')+'Soul Burst</dt><dd>'+escapeHTML(m.moves[3])+'</dd></div>'+(form.stage>1?'<div><dt>'+glyph('level')+'In battle</dt><dd>+'+Math.round((rule.power-1)*100)+'% damage, −'+Math.round((1-rule.guard)*100)+'% damage taken, slower Aura</dd></div>':'')+(forms.length>1?'<div><dt>'+glyph('level')+'Evolves</dt><dd>'+forms.slice(1).map(f=>isForm(id,f.stage)?escapeHTML(stageLabel(id,f.stage))+(f.level>1?' at Lv. '+f.level:''):escapeHTML(f.name)+' at Lv. '+f.level).join(', ')+'</dd></div>':id==='uvee'?'<div><dt>'+glyph('level')+'Astral Bloom</dt><dd>A temporary form from its Soul Burst</dd></div>':'')+'</dl>'+mine;
 }

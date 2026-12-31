@@ -1,5 +1,6 @@
 import { petalBlast } from "./fx/petals.js";
-import { drawQuake } from "./fx/quake.js";
+import { lookOf } from "./fx/looks.js";
+import { drawBlessing, drawGround, drawPattern } from "./fx/patterns.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
 import { drawRigFX, drawRigImpact } from "./fx/index.js";
@@ -805,7 +806,15 @@ export function drawMoveFX(
 
 // Physics owns the position; these motifs only decorate that position.
 // `path`: how far it has visibly come from the mouth or hand, in radii, and which way it points.
+// One move, one look: the pattern of its technique (fx/looks.js) decides how many fly and how.
 export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
+  const technique = shot.action.technique, look = lookOf(technique), motion = technique?.motion || shot.action.motion;
+  if (look === "plain" || !path || technique.web || technique.blast) return drawOneShot(ctx, shot, x, y, radius, time, path);
+  const ink = (technique.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element)) || elementInk(shot.action.element), little = { ...shot, distance: 9, action: { ...shot.action, technique: { ...technique, id: "part", variantOf: null, motion: "twins" } } };
+  drawPattern(ctx, look, { x, y, radius, path, side: Math.sign(shot.vx) || 1, time, ink, size: path.size || radius * 9, breath: motion === "breath", big: bigShot(shot.actor.id, shot.action), small: (px, py, r) => drawOneShot(ctx, little, px, py, r, time, { flown: 9 }) },
+    (px, py, r, at) => drawOneShot(ctx, shot, px, py, r, time, at));
+}
+function drawOneShot(ctx, shot, x, y, radius, time, path = null) {
   const p = shot.action.technique?.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element);
   if (!p) return;
   ctx.save(); ctx.translate(x, y); if (path?.angle) ctx.rotate(path.angle); ctx.scale(radius, radius);
@@ -912,7 +921,7 @@ export function drawLiveActionFX(ctx, args) {
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
     const forest = actor.id === 'sproutodon' && !a.technique?.shared && !a.technique?.mastery;
-    if (!forest) drawQuake(ctx, a.element, radius, t, hit, time, GEM.has(actor.id) || HOME[actor.id] === a.element ? p : elementInk(a.element), a.technique?.look || (a.technique?.shared && a.element === "fire" ? "tornado" : "") || (GEM.has(actor.id) && ["stone", "cosmic"].includes(a.element) ? "crystal" : ""));
+    if (!forest || lookOf(a.technique) !== "plain") drawGround(ctx, lookOf(a.technique), a.element, radius, t, hit, time, GEM.has(actor.id) || HOME[actor.id] === a.element ? p : elementInk(a.element), a.technique?.look || (a.technique?.shared && a.element === "fire" ? "tornado" : "") || (GEM.has(actor.id) && ["stone", "cosmic"].includes(a.element) ? "crystal" : ""));
     else if (actor.id === 'sproutodon') {
       const grow = burst(phase(t, hit - .20, hit));
       const fade = 1 - phase(t, Math.max(hit + .1, .78), 1);
@@ -945,13 +954,12 @@ export function drawLiveActionFX(ctx, args) {
     ctx.restore();return;
   }
   if(a.kind==='support'){
-    const life=Math.sin(Math.PI*t);ctx.globalAlpha*=life;
-    ring(ctx,0,-.05,.34,.12,p.light,.025,time*2,time*2+5.4);
-    for(let i=0;i<6;i++){const u=(t+i/6)%1;if(actor.id==='bloomfawn')leaf(ctx,Math.cos(i*1.04)*.23,-.15-u*.65,.12*(1-u*.4),time+i,p);else shard(ctx,Math.cos(i*1.04)*.25,-.15-u*.65,-1.57,.10,.04,p.white);}
+    drawBlessing(ctx,lookOf(a.technique),a.element,elementInk(a.element)&&HOME[actor.id]!==a.element?elementInk(a.element):p,t,time);
     ctx.restore();return;
   }
   if(a.move==='guard') {
     guard(ctx,actor.id,p,t,time);
+    if(a.technique?.shared){ctx.save();ctx.globalAlpha*=.8;drawBlessing(ctx,lookOf(a.technique),a.element,elementInk(a.element)||p,t,time);ctx.restore();}
     if(key==='uvee-mirror-veil') {
       ring(ctx,.17,-.43,.30,.41,p.white,.03,time*4,time*4+4.8);
       for(let i=0;i<4;i++)shard(ctx,.17+Math.cos(i*1.57)*.27,-.43+Math.sin(i*1.57)*.38,i*1.57,.08,.02,p.white);

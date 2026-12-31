@@ -128,6 +128,16 @@ const GRAND = {
     }
     c.restore(); debris(c, s, ink, { count: 18, reach: 1.2, high: 1.2, size: .05 });
   },
+  // A very small moon, and the hole it leaves.
+  moon(c, s, ink, time) { GRAND.crater(c, s, ink, time); const u = clamp01(s / .55), side = Math.sin(1.1); fade(c, 1 - u, () => { for (const k of [-1, 1]) { c.save(); c.translate(k * .55 * easeOut(u), -.42 - .5 * Math.sin(Math.PI * u) * side); c.rotate(k * u * 1.6); c.beginPath(); c.arc(0, 0, .50, k > 0 ? -Math.PI / 2 : Math.PI / 2, k > 0 ? Math.PI / 2 : Math.PI * 1.5); c.closePath(); c.fillStyle = "#e9ecf8"; c.fill(); c.lineWidth = .05; c.strokeStyle = "#2a2d4e"; c.stroke(); disc(c, k * .22, .12, .10, .09, "#b9bfdc"); c.restore(); } }); },
+  // Old trees, all their years at once: trunks shoot up, crowns open, leaves come down.
+  grove(c, s, ink, time) {
+    const down = phase(s, .62, .95); fade(c, 1 - down, () => { for (const [x, h, w, lean, late] of [[-.72, 1.05, .13, -.16, .05], [.74, 1.15, .13, .18, .08], [0, 1.65, .22, .04, 0]]) {
+      const g = pop(phase(s, late, late + .16)), top = -h * g, tx = x + lean * g; if (g <= 0) continue;
+      for (const [k, color] of [[1.25, "#24140c"], [1, "#6b4023"], [.45, "#a26a3b"]]) { c.beginPath(); c.moveTo(x - w * 1.7 * k, .03); c.quadraticCurveTo(x - w * .7 * k, -.10, x - w * .62 * k, -h * .35 * g); c.lineTo(tx - w * .42 * k, top); c.lineTo(tx + w * .42 * k, top); c.lineTo(x + w * .62 * k, -h * .35 * g); c.quadraticCurveTo(x + w * .7 * k, -.10, x + w * 1.7 * k, .03); c.closePath(); c.fillStyle = color; c.fill(); }
+      const open = pop(phase(s, late + .08, late + .26)); for (const [k, color] of [[1.12, ink.deep], [1, ink.dark], [.74, ink.mid], [.42, ink.light]]) for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + x, r = w * 2.0 * open; disc(c, tx + Math.cos(a) * r * .95 - (1 - k) * .06, top + Math.sin(a) * r * .62 - (1 - k) * .10, r * .80 * k, r * .70 * k, color); } } });
+    for (let i = 0; i < 22; i++) { const u = (s * 1.1 + rand(i, 4)) % 1, x = (rand(i, 2) - .5) * 2.4 + .2 * Math.sin(time * 5 + i); fade(c, Math.sin(Math.PI * u) * (1 - down), () => diamond(c, x, -1.7 + u * 1.7, time * 4 + i, .09, .035, i % 2 ? ink.light : ink.mid)); } debris(c, s, ink, { count: 16, reach: 1.3, high: 1.3, size: .06 });
+  },
   // Slabs of floor thrown up round one enormous blow.
   crater(c, s, ink) {
     const g = pop(s / .13), down = phase(s, .60, .92); fade(c, 1 - down, () => { disc(c, 0, .02, 1.15 * g, .19 * g, ink.deep); disc(c, 0, .03, .85 * g, .13 * g, "#120c08"); for (let i = 0; i < 11; i++) { const a = i / 11 * TAU + .3, r = .5 + .65 * rand(i, 2); c.beginPath(); c.moveTo(Math.cos(a) * .3, Math.sin(a) * .05); c.lineTo(Math.cos(a + .1) * r * g, Math.sin(a + .1) * r * .17 * g); c.lineTo(Math.cos(a - .05) * (r + .5) * g, Math.sin(a - .05) * (r + .5) * .17 * g); c.strokeStyle = ink.deep; c.lineWidth = .035; c.stroke(); } });
@@ -171,6 +181,7 @@ const GRAND = {
 const LASTS = 1;
 // Looks that are already on their way before they hit.
 const COMING = {
+  moon(c, s, ink, time) { const k = clamp01(1 + s / .42); if (k <= 0) return; c.save(); c.translate(-.9 * (1 - k), -3.6 * (1 - k * k) - .45); softDisc(c, 0, 0, 1.15, "#dfe6ff", .7); for (const [r, color] of [[.56, "#2a2d4e"], [.50, "#e9ecf8"]]) disc(c, 0, 0, r, r, color); c.rotate(time * 2); for (const [x, y, r] of [[-.18, -.12, .13], [.20, .06, .10], [-.04, .24, .08]]) disc(c, x, y, r, r * .9, "#b9bfdc"); c.restore(); },
   tsunami: (c, s, ink, time) => GRAND.tsunami(c, s, ink, time),
   storm: (c, s, ink, time) => { GRAND.clouds(c, phase(s, -.55, -.15), ink, time); GRAND.rainfall(c, phase(s, -.4, 0) * .6, ink, time); },
   downpour: (c, s, ink, time) => COMING.storm(c, s, ink, time), typhoon: (c, s, ink, time) => { GRAND.clouds(c, phase(s, -.5, -.1), ink, time); const k = phase(s, -.45, 0); for (let i = 0; i < 4; i++) ringStroke(c, 0, -.04 - i * .10 * k, (.7 - i * .1) * k, (.7 - i * .1) * k * .2, i % 2 ? "#fff" : ink.mid, .05, time * 12 + i, time * 12 + i + 4); },

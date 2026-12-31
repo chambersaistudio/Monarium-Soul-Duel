@@ -53,10 +53,14 @@ export function drawOrbShot(c, x, y, r, dir, n, time) {
   c.save(); c.translate(x, y); for (let i = 5; i > 0; i--) { c.globalAlpha = .16 * (6 - i) / 5; c.fillStyle = HUE[n % HUE.length]; c.beginPath(); c.arc(-dir * i * r * .75, 0, r * (1 - i * .13), 0, TAU); c.fill(); } c.globalAlpha = 1; orb(c, 0, 0, r, HUE[n % HUE.length], time * 9); c.restore();
 }
 // A bright beam from the place the orbs meet to wherever its front has got to.
-export function drawOrbRay(c, x0, y0, x, y, r, time) {
+// `wound`: Judgment Ray, six beams wrapped round a much wider one.
+export function drawOrbRay(c, x0, y0, x, y, r, time, wound = false) {
+  if (wound) { r *= 1.55; }
   const a = Math.atan2(y - y0, x - x0), len = Math.hypot(x - x0, y - y0), w = r * 1.05 * (1 + .10 * Math.sin(time * 55));
   c.save(); c.translate(x0, y0); c.rotate(a); HUE.forEach((hue, i) => { const off = (i / 5 - .5) * w * 1.3; c.strokeStyle = hue; c.lineWidth = w * .42; c.lineCap = "round"; c.beginPath(); c.moveTo(0, off * .4); c.lineTo(len, off); c.stroke(); });
-  c.strokeStyle = "#ffffff"; c.lineWidth = w * 1.05; c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke(); c.globalCompositeOperation = "lighter"; const g = c.createRadialGradient(len, 0, 0, len, 0, r * 3.2); g.addColorStop(0, "rgba(235,242,255,.9)"); g.addColorStop(1, "rgba(170,195,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(len, 0, r * 3.2, 0, TAU); c.fill(); c.restore();
+  c.strokeStyle = "#ffffff"; c.lineWidth = w * (wound ? .8 : 1.05); c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
+  if (wound) HUE.forEach((hue, i) => { for (const [color, k] of [["#1a1c38", .30], [hue, .20]]) { c.beginPath(); for (let n = 0; n <= 28; n++) { const u = n / 28; c.lineTo(len * u, Math.sin(u * 9 - time * 26 + i * TAU / 6) * w * 1.15 * Math.min(1, u * 5)); } c.strokeStyle = color; c.lineWidth = w * k; c.stroke(); } });
+  c.globalCompositeOperation = "lighter"; const g = c.createRadialGradient(len, 0, 0, len, 0, r * 3.2); g.addColorStop(0, "rgba(235,242,255,.9)"); g.addColorStop(1, "rgba(170,195,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(len, 0, r * 3.2, 0, TAU); c.fill(); c.restore();
 }
 // One orb's own beam: a hard crystal ray in that orb's color, with sparks where it lands.
 export function drawOrbBeam(c, x0, y0, x, y, r, time, n, alpha = 1) {

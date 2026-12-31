@@ -93,6 +93,20 @@ export function parseTrack(text) {
   return parsed.get(text);
 }
 
+// Two moves of one Monari with the same staging: the second one does it another way.
+const TWIST = { "library-flora-4": 1, "library-neutral-4": 2, "library-light-5": 2, "pulse-paw": 3, "library-steel-3": 3, "flarepaw-phoenix-upper": 1, "droplet-typhoon-kicks": 2, "droplet-abyssal-hammer": 3, "sparail-railgun": 2, "duskhare-moonlit-reaper": 1, "duskhare-last-shadow": 2, "duskhare-0-variant": 4, "duskhare-3-variant": 1, "spinlet-skyfall-talon": 1, "tidelet-breaker-dive": 1, "zephyroo-thunderhead-dive": 1, "voltrix-black-comet": 1 };
+// The same for attacks on the ground: another way to gather before the floor answers.
+const GATHER = { "sproutodon-thorn-cage": 1, "uvee-solar-flare": 1, "uvee-moon-tide": 2, "chipcub-continental-crush": 5, "mu-moonfall-nova": 1, "spinlet-cinder-cyclone": 2, "gravarok-heart-of-stone": 5, "aquari-trench-pressure": 2, "serpentide-whirlpool-grave": 1, "serpentide-thunderhead": 2, "serpentide-royal-typhoon": 3, "serpentide-drowned-kingdom": 4, "mosslet-old-growth": 5, "noctyst-hanging-mountain": 1, "blossom-tornado": 3 };
+function twist(id, technique, text) {
+  const area = text && GATHER[technique.id];
+  if (area) { const [wind, run, , hits, end] = text.split("|").map(p => p.trim()), stance = words(end).at(-1).split(".")[0], coil = words(wind)[0].split(".")[0], out = [area === 5 ? wind : wind + " " + coil, run, ["", stance + ".hop", stance + ".turn", stance + ".hop " + coil + ".coil", coil + ".coil " + stance + ".turn", coil + ".flip"][area], hits, end].join(" | "); return validTrack(id, out) ? out : text; }
+  const n = TWIST[technique.id] || TWIST[techniqueIdentity(technique)]; if (!n || !text) return text;
+  const [wind, run, pre, hits, end] = text.split("|").map(p => p.trim()), stance = words(end).at(-1).split(".")[0];
+  let out;
+  if (/\.hang\b/.test(pre)) out = [wind, run, pre.replace(/\.hang\b/, ".flip"), hits, end]; // over once in the air, then down
+  else { const list = words(hits), last = list.at(-1).split("."); if (n > 1 && list.length > 1) list.reverse(); else if (!list.at(-1).includes(">")) list[list.length - 1] = [last[0], last[1] === "rise" ? "twirl" : "rise", last[2]].filter(Boolean).join("."); out = [wind, run, stance + ["", ".turn", ".hop", ".flip", ".coil"][n], list.join(" "), end]; }
+  out = out.join(" | "); return validTrack(id, out) ? out : text;
+}
 // A track is playable when all five parts are there, the parts that must show
 // something do, and every pose exists for this Monari.
 export function validTrack(id, text) {
@@ -109,10 +123,42 @@ export function trackSlot(id, action, count = 1) {
   if (action.move === "strike") return "basic-" + (Math.max(1, count) - 1) % tracksOf(id).basic.length;
   return { heavy: "charged", signature: "burst" }[action.move] || null;
 }
+// Moves every body can learn share its strike, its charge and its throw. Each of them does it
+// another way: another of the body's own combinations, another way in, another last hit. The
+// drawings and the order of the arms stay the body's own.
+const TWELVE = ["Fire", "Water", "Flora", "Wind", "Thunder", "Stone", "Steel", "Light", "Dark", "Cosmic", "Ice", "Neutral"];
+const varied = new Map();
+function another(id, role, technique, text) {
+  if (!text || !["strike", "ram", "shoot", "wave", "field"].includes(role)) return text;
+  const key = [id, technique.id, text].join("/"); if (varied.has(key)) return varied.get(key);
+  const [wind, run, pre, hits, end] = text.split("|").map(p => p.trim()), el = Math.max(0, TWELVE.indexOf(technique.element)), stance = words(end).at(-1).split(".")[0], coil = words(wind)[0].split(".")[0];
+  const native = !technique.shared, form = { claws: 0, palm: 1, combo: 2, paw: 3 }[technique.motion] ?? 3;
+  const way = [pre, stance + ".hop", stance + ".turn", coil + ".coil"];
+  let out = text;
+  if (role === "strike") {
+    const rows = (COMBOS[id] ? COMBOS[id].map(hits_) : tracksOf(id).basic.map(b => words(b.split("|")[3]))).filter(row => row.length);
+    const n = el + form * 5 + (native ? 7 : 0), row = [...rows[n % rows.length]]; if ((form + (el > 5 ? 1 : 0)) % 2) row.reverse();
+    const last = row.at(-1).split("."), finish = [null, "rise", "lunge", null][(Math.floor(el / 3) + form) % 4]; if (finish && !row.at(-1).includes(">") && ["jab", "lunge", "low", "reach", "dip"].includes(last[1])) row[row.length - 1] = [last[0], finish, last[2]].filter(Boolean).join(".");
+    out = [wind, run, way[(Math.floor(el / 3) + form) % 4] || stance, row.join(" "), end].join(" | ");
+  } else if (role === "ram") {
+    const [first, ...more] = words(hits), [pose, motion, effect] = first.split(">").at(-1).split("."), ways = [motion, "lunge", "rise", "low"], plain = !["slam", "plant", "flip"].includes(motion) && !first.includes(">");
+    const hit = plain ? [[pose, ways[(Math.floor(el / 4) + (native ? 1 : 0)) % 4], effect].filter(Boolean).join("."), ...more].join(" ") : hits;
+    const [body, gait] = words(run), run2 = body && body !== "r" && el % 3 === 2 && ["dash", "gallop", "glide"].includes(gait) ? body + " leap" : run;
+    out = [wind, run2, way[(el + (native ? 2 : 0)) % 4] || stance, hit, end].join(" | ");
+  } else if (role === "field") {
+    const list = words(hits), [pose, motion, effect] = list.at(-1).split(">").at(-1).split("."), other = { plant: "slam", rise: "brace", brace: "rise" }[motion];
+    if (el % 2 && other && !list.at(-1).includes(">")) list[list.length - 1] = [pose, other, effect].filter(Boolean).join(".");
+    const [hop, turn, down] = [stance + ".hop", stance + ".turn", coil + ".coil"], lead = native ? "" : [[hop, hop], [hop], [down], [turn], [hop, down], [down, turn], [turn, hop], [down, hop], [turn, down], [hop, turn], [down, down], [hop, down, hop]][el].join(" ");
+    out = [wind, run, lead, list.join(" "), end].join(" | ");
+  } else out = [el % 2 ? wind : coil + " " + coil, run, ["", stance + ".hop", stance + ".turn", coil + ".coil"][(el + ({ bolt: 0, twins: 1, wave: 2, feather: 3 }[technique.motion] ?? 0) + (native ? 1 : 0)) % 4], hits, end].join(" | ");
+  if (!validTrack(id, out)) out = text;
+  varied.set(key, out); return out;
+}
+const hits_ = row => hits(row);
 const LIBRARY = { bolt: "shoot", twins: "shoot", wave: "wave", feather: "wave", breath: "breath", field: "field", claws: "strike", palm: "strike", combo: "strike", paw: "strike", kick: "strike", ram: "ram", rush: "ram" };
 // The track text for an action, or null when it should play its authored clip.
 export function trackFor(id, action, count = 1) {
-  const text = drawnTrack(id, action, count);
+  const drawn = drawnTrack(id, action, count), text = action?.technique ? twist(id, action.technique, drawn) : drawn;
   if (!text) return null;
   const mine = editsFor(id)[trackSlot(id, action, count)];
   return mine && validTrack(id, mine) ? mine : text;
@@ -128,9 +174,9 @@ export function drawnTrack(id, action, count = 1) {
     if (technique.dig) { const [wind, run, , hits, end] = s.ram.split("|"), pose = words(run)[0], under = pose && pose !== "r" ? pose : words(wind)[0].split(".")[0], out = words(hits)[0].split(">").at(-1).split(".")[0]; return `${wind.trim().split(/\s+/)[0].split(".")[0]}.sink | ${under} tunnel | ${under}.sink | ${out}.rise.claw | ${end.trim()}`; }
     if (action.kind === "defense") return null;
     const role = LIBRARY[technique.motion] || { strike: "strike", heavy: "ram", cast: "shoot" }[technique.clip] || "strike";
-    if (action.kind === "melee" && !["strike", "ram"].includes(role)) return s.ram;
-    if (action.kind !== "melee" && ["strike", "ram"].includes(role)) return action.kind === "area" ? s.field : s.shoot;
-    return s[role] || (role === "wave" ? s.shoot : s.strike);
+    if (action.kind === "melee" && !["strike", "ram"].includes(role)) return another(id, "ram", technique, s.ram);
+    if (action.kind !== "melee" && ["strike", "ram"].includes(role)) return another(id, action.kind === "area" ? "field" : "shoot", technique, action.kind === "area" ? s.field : s.shoot);
+    return another(id, role, technique, s[role] || (role === "wave" ? s.shoot : s.strike));
   }
   if (action.move === "strike") return s.basic[(Math.max(1, count) - 1) % s.basic.length];
   if (action.move === "heavy") return s.charged;

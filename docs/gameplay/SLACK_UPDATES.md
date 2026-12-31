@@ -121,3 +121,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.14.1: Flarepaw redrawn from his approved picture
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.15: every move has its own animation, stats out of 200
+
+Posted in #monarium-game right after the release (together with 3.14.1).

@@ -175,3 +175,11 @@ Lessons are looked up as `line-lesson` (`tidelet-twin-tide-blades`). `STAGE_TRAC
 ## Beams and the shield stones (3.14)
 
 A beam is drawn from its orb to the aimed spot (`rayTip` in `v2/orbs.js`), never from the body to the moving shot. A boost with `stones: true` keeps six stones circling until it runs out.
+
+## No two moves look the same (3.15)
+
+The creator's rule: moves with different names have different animations. `v2/fx/looks.js` gives each shot, breath, wave, ground attack, blessing and ward its pattern; `v2/fx/patterns.js` draws the patterns, and has whole drawings for moves whose name promises something of its own (Magnet Field, World Breaker, Whirlpool, Fault Field and others). `another()`, `TWIST` and `GATHER` in `v2/choreo.js` keep the body different too. `tools/move-looks.test.ts` fails when two moves match, so a new move needs its line in `looks.js`.
+
+## Stats out of 200 (3.15)
+
+Players see seven stats, each out of 200, 1400 in total (`rated()` in `v2/rpg-views.js`). The duel keeps its own numbers. Each stat's ceiling is the last number in `STATS`; `tools/stat-caps.test.ts` checks that nobody goes past it. The best total today is 1001.

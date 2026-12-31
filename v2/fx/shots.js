@@ -237,8 +237,9 @@ function bullet(c, p, time) {
 // A move without its own motion (a Soul Burst) flies as the grandest shape.
 const elementOf = action => String(action.element || "neutral").toLowerCase();
 const common = (id, action, element) => action.technique?.shared || (HOME[id] && element !== HOME[id] && !(element === "stone" && GEM.has(id)) && !(element === "fire" && STYLE[id] === "wisp"));
-const styleOf = (id, action) => { const element = elementOf(action); return common(id, action, element) ? ELEMENT[element] || "aura" : STYLE[id]; };
-const motionOf = (id, action) => action.technique?.motion || (action.move === "signature" && action.plan !== undefined ? action.motion : "") || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
+export const styleOf = (id, action) => { const element = elementOf(action); return common(id, action, element) ? ELEMENT[element] || "aura" : STYLE[id]; };
+export const motionOf = (id, action) => action.technique?.motion || (action.move === "signature" && action.plan !== undefined ? action.motion : "") || action.basic?.motion || (action.move === "signature" ? (id === "lavyke" ? "breath" : ["glintcub", "uvee"].includes(id) ? "bolt" : "wave") : "bolt");
+export const commonShot = (id, action) => Boolean(common(id, action, elementOf(action)));
 // Whether a shot is drawn by elements.js.
 export const bigShot = (id, action) => action.motion !== "slash" && Boolean(ELEMENTS[FAMILY[styleOf(id, action)]]?.[motionOf(id, action)]);
 // Aura Blast: a small bright ball of Aura with a long thin spear point, and a tight spiral

@@ -35,6 +35,7 @@ import { duelItem } from "./items.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
 import { reserveOf, auraRegen, startingAura } from "./aura.js";
 import { drawPrison } from "./fx/quake.js";
+import { lookOf } from "./fx/looks.js";
 import { SKILL, skillFor, think } from "./brain.js";
 import { drawBlades, usesBlades } from "./fx/water-blades.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
@@ -766,9 +767,9 @@ export class Duel {
     const goal = horizon - (shot.stray ? size * .62 : 0) - rise(enemy) - size * battleVisualScale(skinOf(enemy)) * .33, k = clamp(shot.distance / Math.max(.12, shot.reach || .45), 0, 1.25), motion = shot.action.technique?.motion || shot.action.motion;
     const near = clamp(shot.distance / .12, 0, 1), px = side > 0 ? Math.max(from.x, from.x + (x - from.x) * near) : Math.min(from.x, from.x + (x - from.x) * near);
     // Waves roll along the ground instead of flying at somebody.
-    if (motion === "wave") { const s = clamp(shot.distance / .20, 0, 1); return { x: px, y: from.y + (y - from.y) * s * s * (3 - 2 * s), flown: Math.abs(px - from.x) / r }; }
+    if (motion === "wave") { const s = clamp(shot.distance / .20, 0, 1); return { x: px, y: from.y + (y - from.y) * s * s * (3 - 2 * s), flown: Math.abs(px - from.x) / r, k, size, span: Math.abs(goal - from.y) + Math.abs(px - from.x) + size }; }
     const py = from.y + (goal - from.y) * k, tx = screenX(combatPose(enemy).x) + inward(enemy);
-    return { x: px, y: py, flown: Math.hypot(px - from.x, py - from.y) / r + .4, angle: clamp(Math.atan2(goal - from.y, Math.max(size * .3, Math.abs(tx - from.x))), -.9, .9) * side };
+    return { x: px, y: py, k, size, span: Math.max(size * .5, Math.abs(tx - from.x)), flown: Math.hypot(px - from.x, py - from.y) / r + .4, angle: clamp(Math.atan2(goal - from.y, Math.max(size * .3, Math.abs(tx - from.x))), -.9, .9) * side };
   }
   drawPose(ctx, image, pose, { actor, x, y, dir, tilt, size, ground }) {
     // A leap stays on the screen, however tall the one leaping is.
@@ -1005,7 +1006,7 @@ export class Duel {
       if (shot.reflected && !shot.turned) { shot.turned = true; shot.origin = null; }
       const at = shot.origin ||= { x: screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * from[0], y: horizon - (ray ? 0 : rise(shot.actor)) - cel * from[1] };
       const end = rayTip(shot, at, side, cel, { screenX, screenY: y => horizon - Math.max(0, y) * span }), c = ctx;
-      if (ray) { c.save(); c.globalAlpha *= Math.min(1, alpha * 1.3); drawOrbRay(c, at.x, at.y, end.x, end.y, span * shot.radius * (.4 + .6 * alpha), this.clock); c.restore(); }
+      if (ray) { c.save(); c.globalAlpha *= Math.min(1, alpha * 1.3); drawOrbRay(c, at.x, at.y, end.x, end.y, span * shot.radius * (.4 + .6 * alpha), this.clock, lookOf(shot.action.technique) !== "plain"); c.restore(); }
       else drawOrbBeam(c, at.x, at.y, end.x, end.y, span * shot.radius, this.clock, shot.n, alpha);
     };
     for (const b of this.beams || []) beam(b.shot, b.left / .22);
