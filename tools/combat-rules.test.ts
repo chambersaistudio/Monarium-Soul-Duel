@@ -50,8 +50,8 @@ test('moving target can leave a telegraphed area; home-position damage is imposs
   const still = duel('sproutodon', 'miko');
   still.move('tech2'); advance(still, 1.4); assert.ok(still.e.hp < still.e.max);
   const moving = duel('sproutodon', 'miko');
-  moving.move('tech2'); advance(moving, .55);
-  moving.startAction(moving.e, 'tech0'); advance(moving, .5);
+  moving.move('tech2'); advance(moving, .05);
+  moving.startAction(moving.e, 'tech0'); advance(moving, .45);
   assert.ok(combatPose(moving.e).x < .55, 'target visibly rushed away');
   assert.equal(moving.e.hp, moving.e.max, 'no damage at former standing position');
 });
@@ -263,7 +263,7 @@ test('the four moves stop only for something heavy, a Soul Burst for nothing, an
   assert.equal(hit('strike', 'strike'), false); assert.equal(hit('strike', 'tech0'), true); assert.equal(hit('strike', 'signature'), true);
   assert.equal(hit('heavy', 'tech0'), false); assert.equal(hit('heavy', 'heavy'), false); assert.equal(hit('heavy', 'signature'), true); assert.equal(hit('signature', 'tech0'), false);
   // A planted counter still beats whoever runs into it.
-  const d = duel('miko', 'flarepaw'); d.startAction(d.e, 'tech0'); advance(d, .3); const run = d.e.act; assert.ok(run); d.attack(d.p, 'strike', { ...d.p.techniques[1], kind: 'melee', profile: { travel: 0 } }); d.damage(d.p, d.e, 'strike'); assert.equal(d.e.act, null, 'countered on the way in');
+  const d = duel('miko', 'flarepaw'); d.startAction(d.e, 'tech0'); advance(d, .12); const run = d.e.act; assert.ok(run); d.attack(d.p, 'strike', { ...d.p.techniques[1], kind: 'melee', profile: { travel: 0 } }); d.damage(d.p, d.e, 'strike'); assert.equal(d.e.act, null, 'countered on the way in');
 });
 test('a committed run-up strikes on arrival; a tap keeps its readable beat', () => {
   const wait = (input: string) => { const d = duel('droplet', 'miko'); d.p.burst = 100; d.p.aura = 100; d.move(input); let arrived = -1; for (let i = 0; i < 360 && d.p.act; i++) { if (arrived < 0 && d.p.act.phase === 'attack') arrived = i; if (d.p.act.contactIndex > 0) return (i - arrived) / 120; advance(d, 1 / 120); } return 9; };

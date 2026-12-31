@@ -78,7 +78,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.15";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.16";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -956,7 +956,10 @@ function statusBar(f, name, side) {
     side +
     '"></i></div><small id="health-' +
     side +
-    '">HP</small><div class="live-sync" id="rhythm-' + side + '">Sync</div></div></div>'
+    '">HP</small>' +
+    // What the other side has left and what it is about to have: your own two are in the dock.
+    (side === "foe" ? '<div class="foe-meters"><div class="foe-meter foe-aura" id="foe-aura" role="img">' + icon(elIcon(f.id)) + '<i><b></b></i><em></em></div><div class="foe-meter foe-burst" id="foe-burst" role="img">' + icon("burst") + '<i><b></b></i><em></em></div></div>' : "") +
+    '<div class="live-sync" id="rhythm-' + side + '">Sync</div></div></div>'
   );
 }
 function renderBattleHUD() {
@@ -1017,7 +1020,7 @@ function updateBattleHUD() {
     values = [
       d.p.hp,
       d.e.hp,
-      Math.floor(d.aura), Math.floor(d.e.aura), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10), Math.ceil(d.p.basicLock * 10), d.p.basicCount,
+      Math.floor(d.aura), Math.floor(d.e.aura), Math.floor(d.e.burst), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10), Math.ceil(d.p.basicLock * 10), d.p.basicCount,
       Math.ceil(d.p.formTime), Math.ceil(d.e.formTime), Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
       conditionLabels(d.p).join(),conditionLabels(d.e).join(),
       d.tell,
@@ -1045,6 +1048,12 @@ function updateBattleHUD() {
     rhythm.dataset.cursed = String(f.boosts?.some(b => b.curse) || false);
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
+  const foeAura = document.getElementById("foe-aura"), foeBurst = document.getElementById("foe-burst"), left = Math.floor(d.e.aura), full = d.e.burst >= 100;
+  foeAura.querySelector("b").style.width = Math.min(100, left / d.e.auraMax * 100) + "%"; foeAura.querySelector("em").textContent = left;
+  // Low means it can't pay for any of its moves: the opening to look for.
+  foeAura.dataset.low = String(!d.e.techniques.some(t => costOf(d.e, t) <= left)); foeAura.setAttribute("aria-label", "Opponent’s Aura " + left + " of " + d.e.auraMax);
+  foeBurst.querySelector("b").style.width = Math.min(100, d.e.burst) + "%"; foeBurst.querySelector("em").textContent = full ? "Burst ready" : ""; foeBurst.dataset.ready = String(full);
+  foeBurst.setAttribute("aria-label", full ? "Opponent’s Soul Burst is ready" : "Opponent’s Soul Burst " + Math.floor(d.e.burst) + "%");
   document.getElementById("aura").style.width = d.aura / d.p.auraMax * 100 + "%";
   document.getElementById("aura-number").textContent = Math.floor(d.aura) + " / " + d.p.auraMax;
   document.getElementById("sync").style.width = d.sync + "%";

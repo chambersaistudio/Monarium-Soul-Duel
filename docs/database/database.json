@@ -31607,7 +31607,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Points at the ground. A second later it explodes.",
+   "description": "Points, and the ground under the target explodes.",
    "source": "Native",
    "playable": true,
    "learnedBy": [

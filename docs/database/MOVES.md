@@ -181,7 +181,7 @@
 | Comet Heel | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Voltrix |
 | Dawn Pounce | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Kitserah |
 | Ember Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by fire. | Flarepaw 40, Miko 45, Mosslet 55, Vivix 25, Voltigra 35, Wispiki 999 |
-| Ember Prophecy | Special | Ground strike | 28 | 28 | 7.5s | Damage only. | Points at the ground. A second later it explodes. | Pyrumew 10 |
+| Ember Prophecy | Special | Ground strike | 28 | 28 | 7.5s | Damage only. | Points, and the ground under the target explodes. | Pyrumew 10 |
 | Ember Quake | Physical | Ground strike | 27 | 28 | 7.5s | 100% chance to Burn for 4s | Slams all eight legs down. Lava cracks open under the target and burns them. | Spinlet 10 |
 | Ember Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Throws one small ball of fire. | Flareodon 999, Flarepaw 3, InferX 999, Kitserah 999, Lavyke 999, Pyrumew 999, Spinlet 999, Voltrix 999, Wispiki 999 |
 | Ember Tail | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lavyke |

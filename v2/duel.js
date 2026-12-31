@@ -40,7 +40,7 @@ import { SKILL, skillFor, think } from "./brain.js";
 import { drawBlades, usesBlades } from "./fx/water-blades.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { MOVE_TYPES, moveType, slotType } from "./move-type.js";
-import { COMBAT, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
+import { COMBAT, launchRate, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 // Long enough to see the fall and the winner celebrate.
@@ -565,11 +565,11 @@ export class Duel {
       } else {
         // Speed gives bounded startup advantage. Contact/recovery cels retain
         // their authored cadence; move startup still matters independently.
-        // Planted moves keep their own timing: the wait is the point of them. A
-        // charged strike has already done its waiting.
-        const rush = pace && !(act.technique && planted(act)) && act.kind !== "support" && act.kind !== "defense" ? COMBAT.windup[pace === "technique" && act.kind === "area" ? "area" : pace] : 1;
-        const first = act.kind === "projectile" ? act.shots[0] : act.contact;
-        act.t += dt * (this.chilled(a) ? WEATHER.snow.chill.pace : 1) * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1) * (act.t / act.duration < first ? rush : 1);
+        // Nobody stands there thinking: whatever it is, it launches (combat-rules.js).
+        const rush = launchRate(act), starting = act.kind === "melee" && act.phase === "startup" && !planted(act);
+        act.t += dt * (this.chilled(a) ? WEATHER.snow.chill.pace : 1) * (act.contactIndex === 0 && act.t / act.duration < act.contact ? 1 / speedRecovery(speed) : 1) * rush;
+        // The start of a run never steps over the run itself, however fast it goes.
+        if (starting) act.t = Math.min(act.t, .18 * act.duration + 1e-6);
         if (act.hover && holdHover(act, dt) === "end") this.pop.push({ x: combatPose(a).x, text: "TIME’S UP", life: .9, color: "#cfe0ff" });
       }
       if (act.move === "guard") {

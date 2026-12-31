@@ -5,7 +5,7 @@
 //   3  rivals, bosses and Pillars    reads habits, punishes openings, saves Aura
 // It only ever reacts to things on screen (a run-up, a shot in the air, a mark on the
 // ground), after a human delay. It never reads a button.
-import { COMBAT, combatPose, elementMatchup, moveProfile, planted, basicLimit } from "./combat-rules.js";
+import { COMBAT, combatPose, elementMatchup, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
@@ -35,14 +35,14 @@ export function arrival(d) {
   const act = foe.act; if (!act || !["melee", "projectile", "area"].includes(act.kind)) return null;
   const t = act.t / act.duration;
   if (act.hover) return null; // nothing to see until a beam is on its way
-  if (act.kind === "projectile") { if (act.shotIndex >= act.shots.length) return null; return { threat: act, kind: "projectile", eta: (act.shots[act.shotIndex] - t) * act.duration + Math.max(0, gapOf(d) - .16) / (act.technique?.projectileSpeed ?? COMBAT.projectileSpeed) }; }
+  if (act.kind === "projectile") { if (act.shotIndex >= act.shots.length) return null; return { threat: act, kind: "projectile", eta: untilMark(act, act.shots[act.shotIndex]) + Math.max(0, gapOf(d) - .16) / (act.technique?.projectileSpeed ?? COMBAT.projectileSpeed) }; }
   if (act.contactIndex >= act.contacts.length) return null;
-  const contact = (act.contacts[act.contactIndex] - t) * act.duration;
+  const contact = untilMark(act, act.contacts[act.contactIndex]);
   if (act.kind === "area") return { threat: act, kind: "area", eta: contact };
   const run = Math.max(0, gapOf(d) - act.profile.reach - COMBAT.bodyX);
   if (act.profile.travel <= 0) return run > .02 ? null : { threat: act, kind: "stand", eta: contact };
   if (run > act.profile.travel - act.travelled + .03) return null;
-  return { threat: act, kind: "melee", eta: act.phase === "attack" ? contact : run / .9 + (act.phase === "startup" ? Math.max(0, .18 - t) * act.duration : 0) + .10 };
+  return { threat: act, kind: "melee", eta: act.phase === "attack" ? contact : run / .9 + (act.phase === "startup" ? untilMark(act, .18) : 0) + .10 };
 }
 
 const usableMoves = d => d.e.techniques.map((t, i) => ({ t, i, type: moveType(monari[d.e.id], t) })).filter(({ t, i }) => t.level <= d.e.level && d.e.cooldowns[i] <= 0 && d.e.aura >= costOf(d.e, t) && d.worthIt(d.e, t));

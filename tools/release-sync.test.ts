@@ -20,10 +20,10 @@ test('a blast leaves on the launch pose, never while the body is still charging'
   assert.equal(shots,a.shots.length,'every shot was released');assert.equal(poseFrame(id,a,.99),7,'returns to rest at the end');
  }
 });
-test('release timing and balance are unchanged; only the pose is retimed',async()=>{
+test('a blast leaves the moment its button is pressed, and the move takes as long as it did',async()=>{
  const d=await cast('umbrelette','umbrelette-1'),a=d.p.act;assert.deepEqual(a.shots,[.3]);assert.equal(a.duration,1.475);
  let time=0;while(!d.projectiles.length&&time<2){d.update(1/120);time+=1/120;}
- assert.ok(time>.3&&time<.6,'Gloom Pulse still leaves in under 0.6 seconds, got '+time.toFixed(2));
+ assert.ok(time<.2,'Gloom Pulse leaves at once, got '+time.toFixed(2));
 });
 test('species that already launch on time, melee moves and guards keep the stock eight-step timing',async()=>{
  const {poseFrame,launchFrame}=await import('../v2/release-sync.js');

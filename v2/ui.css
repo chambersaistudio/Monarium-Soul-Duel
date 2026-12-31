@@ -298,3 +298,18 @@
 .account-name{display:grid;gap:7px;margin:14px 0 18px}.account-name label{font:800 15px/1 var(--body)}.account-name>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.account-name input{min-height:50px;padding:0 14px;border:2px solid #ffffff40;border-radius:14px;background:#0f0b28;color:#fff;font:600 17px/1 var(--body)}.account-name input:focus{outline:3px solid #8b5cf6;border-color:#c7a5ff}.account-name button{min-height:50px;margin:0;padding:0 18px}.account-name small{color:#c9c1ee;font:600 13.5px/1.35 var(--body)}.account-name small[role=alert]{color:#ffb4a8}
 .keep-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}.keep-card{display:grid;justify-items:center;gap:5px;padding:14px 10px;border:2px solid #ffffff30;border-radius:18px;background:#241a5c;color:#fff;font:600 14px/1.25 var(--body)}.keep-card small{font:800 13px/1 var(--body);color:#c7a5ff}.keep-card img{width:84px;height:84px;object-fit:contain}.keep-card strong{font:400 17px/1.1 var(--display)}.keep-card b{margin-top:6px;padding:8px 12px;border-radius:12px;background:#35b862;font:400 15px/1 var(--display)}.keep-card:active{transform:scale(.98)}
 #overlay .stat-bars>.stat-total{margin-top:3px;padding-top:9px;border-top:2px solid #ffffff2e;font-weight:900}#overlay .stat-bars>.stat-total b{color:#ffd76a;font-size:18px}.stat-total i{background:#c98a16}.stat-total u{background:linear-gradient(90deg,#d99a1c,#ffd76a)}.stat-total s{background:#ffd76a55}#overlay .stat-bars>.stat{grid-template-columns:26px 92px 34px minmax(0,1fr) 38px}#overlay .stat-bars>.stat small{font:700 13px/1 var(--body);text-align:right;color:#cbbcf0}
+/* The opponent's Aura and Soul Burst, under its health */
+.foe-meters{display:grid;gap:3px;margin-top:4px}
+.foe-meter{display:flex;align-items:center;gap:5px;min-width:0;color:#8dbcff}
+.foe-meter svg{width:12px;height:12px;flex:none}
+.foe-meter i{flex:1;min-width:0;height:6px;border-radius:4px;background:#0c0920;box-shadow:inset 0 0 0 1px #ffffff26;overflow:hidden}
+.foe-meter b{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(#a9cdff,#2f80f7);transition:width .15s linear}
+.foe-meter em{flex:none;min-width:20px;font:800 11px/12px var(--body);font-style:normal;color:#dbe9ff;text-align:right;font-variant-numeric:tabular-nums}
+.foe-meter em:empty{display:none}
+.foe-aura[data-low=true]{color:#ffb4a8}.foe-aura[data-low=true] b{background:linear-gradient(#ffc0ad,#f0624a)}.foe-aura[data-low=true] em{color:#ffc9bd}
+.foe-burst{color:#d3a6ff}.foe-burst b{background:linear-gradient(#e6c9ff,#9a55f0)}
+.foe-burst[data-ready=true]{color:#f3dcff}.foe-burst[data-ready=true] em{color:#f3dcff}.foe-burst[data-ready=true] i{box-shadow:inset 0 0 0 1px #ffffff55,0 0 8px 1px #b56bff}
+@media (prefers-reduced-motion:no-preference){.foe-burst[data-ready=true]{animation:foe-ready 1.1s ease-in-out infinite}@keyframes foe-ready{50%{filter:brightness(1.45)}}}
+@media(orientation:landscape){.battle-head .foe .foe-meters{grid-area:meters;grid-template-columns:1fr 1fr;gap:8px;margin:1px 0 0}.battle-head .foe .fighter-readout{grid-template-areas:"name health" "levels sync" "bar bar" "meters meters"}.foe-meter svg{width:10px;height:10px}.foe-meter i{height:5px}.foe-meter em{font-size:9.5px;line-height:10px}}
+@media(orientation:landscape) and (max-height:560px){.battle-head .foe .fighter-readout{grid-template-areas:"name levels ." "bar bar bar" "meters meters meters"}}
+@media(orientation:portrait){.battle-head{align-items:start}.foe-meters{margin-top:2px;gap:2px}.battle-head .moves-pill{margin-top:69px}.battle-head.training + #callout{margin-top:66px}}

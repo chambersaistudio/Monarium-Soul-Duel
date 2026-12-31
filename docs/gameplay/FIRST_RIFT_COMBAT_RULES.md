@@ -183,3 +183,13 @@ The creator's rule: moves with different names have different animations. `v2/fx
 ## Stats out of 200 (3.15)
 
 Players see seven stats, each out of 200, 1400 in total (`rated()` in `v2/rpg-views.js`). The duel keeps its own numbers. Each stat's ceiling is the last number in `STATS`; `tools/stat-caps.test.ts` checks that nobody goes past it. The best total today is 1001.
+
+## A move launches when its button is pressed (3.16)
+
+The creator's rule: no charging or thinking pose between the tap and the attack. `COMBAT.launch` in `v2/combat-rules.js` holds the seconds until a move leaves the body (shots .12, supports .20, strikes on the spot .16, the first step of a run .06, ground attacks erupt after .40 while the body hits at once and a streak races along the floor). `launchRate()` runs the action's clock at that pace whatever its drawings were timed for, and the time saved goes into the follow-through, so nobody attacks more often than before. `actionPose()` shows the attack pose from the first moment; only a jump or spin that is part of the move comes first. Holding Basic to charge is a choice and stays. `tools/launch.test.ts` checks every move.
+
+Opponents still show their warning before they act, so the player can react.
+
+## The opponent's Aura and Soul Burst (3.16)
+
+Both are under its health. Aura turns red when it can't pay for any of its moves, and the Soul Burst bar glows and says "Burst ready" when it is full.

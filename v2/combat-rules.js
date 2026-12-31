@@ -17,9 +17,13 @@ export const COMBAT = Object.freeze({
   // Seconds between arriving and the first hit. A tap keeps its short beat, so it
   // can be read; anything the player committed to strikes on arrival.
   arrival: { heavy: .07, technique: .10, signature: .07 },
-  // How much faster a committed move gets going than its drawings were timed for.
-  // Ground strikes don't hurry: the mark on the floor has to leave time to step off.
-  windup: { heavy: 1.7, technique: 1.35, area: 1, signature: 1.6 },
+  // The creator's rule (Dec 30): a move launches the moment its button is pressed. These are
+  // the seconds until it leaves the body, whatever its drawings were timed for: a shot, a
+  // heal, a strike on the spot, the first step of a run. The ground is the exception: the
+  // body hits at once, and the floor needs a moment to break open under the target.
+  launch: { projectile: .12, support: .20, stand: .16, run: .06, area: .40, stomp: .10 },
+  // Once a run arrives, how much faster than drawn the first hit comes.
+  windup: { heavy: 1.7, technique: 1.35, signature: 1.6 },
   stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
   // Repeating one plain attack: full, then 75%, 55% and 45%. Hitting someone who just
   // missed or was guarded: 25% more, for as long as they are open.
@@ -142,6 +146,24 @@ export function moveProfile(id, move, technique) {
 }
 // A melee move with no travel is planted: it waits for the opponent to come.
 export const planted = action => action?.kind === "melee" && action.profile?.travel === 0;
+const RUN_FROM = .18; // the part of a run-up before the first step
+// How fast an action's own clock runs until it launches (COMBAT.launch), and how many
+// seconds are left until then.
+export function launchRate(act) {
+  if (!act || act.hover || act.kind === "defense" || !COMBAT.launch[act.kind] && act.kind !== "melee") return 1;
+  if (act.kind === "melee" && !planted(act)) {
+    if (act.phase === "startup") return Math.max(1, RUN_FROM * act.duration / COMBAT.launch.run);
+    return act.t / act.duration < act.contact ? COMBAT.windup[act.move === "signature" ? "signature" : act.technique ? "technique" : act.move] ?? 1 : 1;
+  }
+  const marks = act.kind === "projectile" ? act.shots : act.contacts, t = act.t / act.duration, wait = COMBAT.launch[act.kind === "melee" ? "stand" : act.kind];
+  if (t < marks[0]) return Math.max(1, marks[0] * act.duration / wait);
+  // The time a move used to spend winding up goes into its follow-through, so nobody attacks
+  // more often than before: only the wait in front of the attack is gone.
+  if (!act.technique || act.kind === "melee" || t < marks.at(-1)) return 1;
+  const rest = (1 - marks.at(-1)) * act.duration, saved = Math.max(0, marks[0] * act.duration - wait);
+  return rest / (rest + saved);
+}
+export const untilMark = (act, at) => Math.max(0, (at - act.t / act.duration) * act.duration) / launchRate(act);
 // Still on the way in, with nothing landed yet: the moment to counter.
 export const runningIn = action => action?.kind === "melee" && action.profile?.travel > 0 && action.contactIndex === 0;
 export function approachSpeed(speed) { return clamp(.90 + (speed - 44) * .01, .65, 1.15); }

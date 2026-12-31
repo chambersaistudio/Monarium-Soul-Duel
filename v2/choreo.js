@@ -9,12 +9,16 @@ import { techniqueIdentity } from "./technique-identity.js";
 import { poseEdits } from "./pose-edits.js";
 import { COMBOS, hits } from "./combos.js";
 import { burstFor } from "./bursts.js";
+import { COMBAT, launchRate } from "./combat-rules.js";
 
 const TAU = Math.PI * 2;
 const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a || 1));
 const smooth = n => n * n * (3 - 2 * n);
 const easeOut = n => 1 - (1 - n) ** 3;
+// The short draw-back on the way to a launch, a different one for each kind of shot.
+const DRAW = { "": p => ({ dx: -.06 * easeOut(p), sx: 1 - .04 * p, sy: 1 + .04 * p }), hop: p => ({ dy: .07 * Math.sin(Math.PI * p), dx: -.03 * p, sy: 1.04 }), turn: p => ({ sx: .55 + .45 * p, dy: .03 * Math.sin(Math.PI * p) }), coil: p => ({ dx: -.05 * p, sx: 1 + .07 * Math.sin(Math.PI * p), sy: 1 - .09 * Math.sin(Math.PI * p) }) };
+const AIRBORNE = new Set(["soar", "twirl", "hop", "turn", "lift", "hang", "flip"]);
 const STARTUP = .18; // melee commits to its approach here (duel.js)
 
 // A grown stage fights with its own drawings of its young form's poses.
@@ -277,6 +281,15 @@ export function actionPose(id, action, count = 1) {
   if (melee && action.phase === "startup") return spread(track.wind, t, 0, STARTUP, d, "coil");
   if (melee && action.phase === "approach" && track.run) return stride(action.air && track.run.pose !== "r" && track.run.gait !== "slither" ? { pose: track.run.pose, gait: "glide" } : track.run, (action.approachTime || 0) + .02);
   const snaps = hitTimes(action);
+  if (t < snaps[0] && !melee && !action.hover) {
+    // No closing the eyes and thinking first: it is in its attack from the first moment, and
+    // only a jump or a spin that belongs to the move comes before (combat-rules.js, launch).
+    const lead = track.wind.at(-1), moving = track.wind.find(w => AIRBORNE.has(w.motion)), first = track.hits[0].lead || track.hits[0], area = action.kind === "area", s = t * d / launchRate(action);
+    if (area && moving) return spread(track.wind.filter(w => w.motion), t, 0, snaps[0], d, "coil");
+    if (area && s >= COMBAT.launch.stomp) return compose(first.pose, (MOTIONS[first.motion] || MOTIONS[""])(phase(s, COMBAT.launch.stomp, COMBAT.launch.area), s - COMBAT.launch.stomp, s - COMBAT.launch.stomp));
+    const p = clamp(s / (area ? COMBAT.launch.stomp : COMBAT.launch[action.kind] || .12));
+    return compose(first.pose, moving ? MOTIONS[lead.motion || moving.motion](p, s, -1) : DRAW[track.pre.at(-1)?.motion || ""](p));
+  }
   if (t < snaps[0]) {
     if (track.hits[0].lead && t > snaps[0] - .07) return compose(track.hits[0].lead.pose, MOTIONS[track.hits[0].lead.motion || "coil"](1, .2));
     if (melee && track.pre.length) return spread(track.pre, t, Math.min(STARTUP, snaps[0] - .01), snaps[0], d, "coil");
@@ -299,6 +312,8 @@ export function actionPose(id, action, count = 1) {
   return compose(item.pose, { dy: melee && track.run ? .07 * Math.sin(Math.PI * k) : 0, sx: 1 + .03 * Math.sin(Math.PI * k), sy: 1 - .03 * Math.sin(Math.PI * k) });
 }
 
+// Does a ground move open with a jump or a spin? Then nothing leaves it until it comes down.
+export const opensMoving = (id, action) => { const text = trackFor(id, action); return !text || parseTrack(text).wind.some(w => AIRBORNE.has(w.motion)); };
 // The effect cues of an action, for fx/strikes.js.
 export function hitCues(id, action, count = 1) {
   const text = trackFor(id, action, count);

@@ -170,7 +170,7 @@ export const TRACKS = {
     moves: {
       "budzap-0": "a6 a6 | | | b5.recoil | b1",
       "budzap-1": "a1 | | b4.twirl | a5.lunge.tail | b1",
-      "budzap-2": "b4.twirl a6 | | | b6.rise | b1",
+      "budzap-2": "b4.twirl a6 | | | b6.rise | a4 b1",
       "budzap-3": "a4.hop a6 | | | b5.recoil a5.recoil | b1",
     },
     burst: "a1 b4.twirl a6 | | | b6.rise | b6 b1",
@@ -244,7 +244,7 @@ export const TRACKS = {
     charged: "a1 a1 | | b2 | b6.sweep.tail | b1",
     moves: {
       "lavyke-0": "a1 a1 | a3 gallop | a3 | a3.fly.body | b1",
-      "lavyke-1": "a5 a5 | | | a6.brace | b1",
+      "lavyke-1": "a5 a5 | | | a6.brace | b4 b1",
       "lavyke-2": "b4 | a4 glide | b4 | b5.lunge.wing a4.rise.wing | b1",
       "lavyke-3": "a5 | | | a6.recoil b5.recoil | b1",
     },

@@ -7,8 +7,9 @@ import { drawRigFX, drawRigImpact } from "./fx/index.js";
 import { drawStrikes } from "./fx/strikes.js";
 import { drawShot, bigShot, hasShotArt, HOME, GEM } from "./fx/shots.js";
 import { ACCENT } from "./fx/elements.js";
-import { bodyId, choreographed } from "./choreo.js";
+import { bodyId, choreographed, opensMoving } from "./choreo.js";
 import { muzzleAt } from "./muzzle.js";
+import { COMBAT, launchRate } from "./combat-rules.js";
 // Effects use one creature-height as a drawing unit. All animation is sampled
 // from normalized action time, so pausing, mirroring, and hitstop stay in sync.
 export const IMPACT_TIME = Object.freeze({
@@ -920,6 +921,15 @@ export function drawLiveActionFX(ctx, args) {
     const radius = .115 * span / size;
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
+    // The attack leaves its owner at once and races along the floor to the target.
+    if (t < hit && !a.plan && !opensMoving(bodyId(actor), a)) {
+      const s = a.t / launchRate(a), u = phase(s, .07, COMBAT.launch.area - .04), q = HOME[actor.id] === a.element ? p : elementInk(a.element) || p;
+      if (u > 0) {
+        const from = Math.min(-radius, (x - aimX) * a.dir / size + .16), head = from * (1 - u), tail = from * (1 - Math.max(0, u - .5));
+        ellipse(ctx, (head + tail) / 2, -.02, (head - tail) / 2 + .02, .030, q.mid); ellipse(ctx, (head * 1.4 + tail * .6) / 2, -.022, (head - tail) / 2.8 + .01, .014, q.white || q.light);
+        for (let i = 0; i < 5; i++) { const at = head - i * .09; if (at > from) shard(ctx, at, -.05 - .05 * Math.abs(Math.sin(i * 2.1 + s * 40)), -1.2 - i * .12, .13 - i * .018, .030, i % 2 ? q.light : q.mid); }
+      }
+    }
     const forest = actor.id === 'sproutodon' && !a.technique?.shared && !a.technique?.mastery;
     if (!forest || lookOf(a.technique) !== "plain") drawGround(ctx, lookOf(a.technique), a.element, radius, t, hit, time, GEM.has(actor.id) || HOME[actor.id] === a.element ? p : elementInk(a.element), a.technique?.look || (a.technique?.shared && a.element === "fire" ? "tornado" : "") || (GEM.has(actor.id) && ["stone", "cosmic"].includes(a.element) ? "crystal" : ""));
     else if (actor.id === 'sproutodon') {
