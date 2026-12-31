@@ -37,7 +37,7 @@ SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
 SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952,
-         ("flarepaw", "c"): 1.37, ("pyrotorch", "c"): .84, ("inferlore", "c"): .68, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04}
+         ("pyrotorch", "c"): .84, ("inferlore", "c"): .68, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
@@ -176,11 +176,15 @@ def solid_size(cels):
     return np.median([np.sqrt((c[..., 3] > 127).sum()) for c in cels])
 
 
+# Every sheet drawn by the same hand at the same size: nothing to even out.
+UNIFORM = {"flarepaw"}
+
+
 def stage_scales(folder, name, wanted):
     """One body size across all of a stage's sheets, as large as the canvas allows."""
     sheets = {s: list(figures(Image.open(folder / s / f"{name}.png").convert("RGBA"), name in WISPY)) for s in wanted if (folder / s / f"{name}.png").exists()}
     body = solid_size(sheets["b"])
-    ratio = {s: body / solid_size(c) if s in "ab" else SCALE.get((name, s), 1) for s, c in sheets.items()}
+    ratio = {s: 1 if name in UNIFORM else body / solid_size(c) if s in "ab" else SCALE.get((name, s), 1) for s, c in sheets.items()}
     fit = min(min(490 * CEL / (c.shape[1] * ratio[s]), 434 * CEL / (c.shape[0] * ratio[s])) for s, cels in sheets.items() for c in cels)
     return {s: ratio[s] * fit for s in sheets}
 

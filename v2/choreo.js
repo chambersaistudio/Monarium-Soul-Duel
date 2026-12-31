@@ -67,7 +67,8 @@ const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane:
 // And where those poses go in the shared tracks.
 const RESTAGE = {
   // Real paws: the first drawings had human hands, so the new ones stand in for them.
-  flarepaw: [[/\bb5\.brace/g, "c1.brace"], [/\bb5\.recoil a2\.recoil/g, "c2.recoil c3.recoil"], [/\bb5\b/g, "c2"], [/\ba2\b/g, "c2"], [/\bb1\b/g, "c1"], [/\ba1\b/g, "c1"], [/\bb2\b/g, "c3"]],
+  // c2 and c3 are his two paws, c4 is low and c5 high. b5 is his open mouth: only breath uses it.
+  flarepaw: [[/\bb5\.recoil a2\.recoil/g, "c3.recoil c2.recoil"], [/\bb5\b(?!\.brace)/g, "c2"], [/\bb2\b/g, "c3"]],
   pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"], [/\b(a2|b5)\b/g, "c1"], [/\bb1\b/g, "b8"], [/\ba1\b/g, "b8"]],
   voltrikane: [[/\ba3 \w+/g, "r run"]], serpentide: [[/\ba3 \w+/g, "c1 slither"]],
   // Both wings in every pose: the five drawings without them stay out until they are redrawn.

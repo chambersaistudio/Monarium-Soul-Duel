@@ -48,3 +48,8 @@ test('a beam always points at the target, from its first moment, whichever side 
 test('the shield stones stay out exactly as long as the shield',async()=>{
  const {practiceLibrary}=await import('../v2/practice-moves.js');const t=practiceLibrary('luminox').find((x:any)=>x.name==='Sixfold Shield');assert.ok(t.boost.stones&&t.boost.left===7);const ray=practiceLibrary('luminox').find((x:any)=>x.name==='Crystal Ray');assert.ok(ray.projectileSpeed>2);
 });
+test('Flarepaw changes paw with every strike',async()=>{
+ const {trackFor}=await import('../v2/choreo.js'),{practiceLibrary}=await import('../v2/practice-moves.js');
+ const acts:any[]=[...['heavy','signature'].map(move=>({move})),...[1,2,3].map(n=>({move:'strike',n})),...practiceLibrary('flarepaw').map((t:any)=>({move:'cast',technique:t,kind:t.kind}))];
+ for(const act of acts){const hits=(trackFor('flarepaw',act,act.n)||'').split('|')[3]?.trim().split(' ').filter((h:string)=>/palm/.test(h)).map((h:string)=>h.startsWith('c3'))||[];hits.forEach((near:boolean,i:number)=>i&&assert.notEqual(near,hits[i-1],(act.technique?.name||act.move)+' uses one paw twice'));}
+});

@@ -25,7 +25,7 @@ export const COMBOS = {
   // The creator's first ones
   miko: ["a2:punch a3:punch a5:kick", "a3:punch a2:punch a4^punch", "b5.kick a2:punch a6~kick", "a5:kick a2:punch b4_kick"],
   mirox: ["a2:punch a3:punch a5:kick a6~kick", "b5.kick a4^punch a7!kick", "a3:punch a2:punch a6~kick b4_kick"],
-  flarepaw: ["c2:palm c3:palm c2/palm", "c2/palm c3:palm c2,palm", "c3:palm c2,palm c3/palm"],
+  flarepaw: ["c2:palm c3:palm c5:palm", "c5:palm c3:palm c4:palm", "c3:palm c4:palm c3/palm"],
   pyrotorch: ["a2:palm c3:palm c2:kick", "c3:palm a2:palm c1:kick", "c2:kick a5:tail c4!kick"],
   inferlore: ["c1:punch c2:punch c4:kick c3^fist", "c4:kick c2:punch c1:fist", "c2:punch c1:punch c3^fist b7_palm"],
   droplet: ["c2:punch a3:punch", "a2:claw b6!kick", "a3:punch a2:claw"],

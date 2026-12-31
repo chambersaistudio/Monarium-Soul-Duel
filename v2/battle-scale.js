@@ -2,7 +2,7 @@
 // A 350px silhouette is the 3-foot visual reference. Source
 // extents are sampled once from the idle take, never recomputed per pose.
 export const BATTLE_SIZE_GUIDE=Object.freeze({
- flarepaw:{feet:3.1,sourceHeight:419,basis:'Upright flame-eared palm fighter'},
+ flarepaw:{feet:3.1,sourceHeight:440,basis:'Upright flame-eared palm fighter'},
  droplet:{feet:2.8,sourceHeight:350,basis:'Same height as Sproutodon (creator, Dec 29)'},
  sproutodon:{feet:2.8,sourceHeight:417,basis:'Upright sprout dinosaur'},
  umbrelette:{feet:3.4,sourceHeight:300,basis:'Upright clawed skirmisher'},
