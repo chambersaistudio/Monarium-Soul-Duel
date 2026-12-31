@@ -372,7 +372,9 @@ function keepPanel(error = "") {
 }
 // The slot on the title screen changed underneath: show what is there now.
 function reloadSlot() { slot = lastSlot(disk); save = load(); commitSave = writerFor(slot, save); playedSince = 0; }
-const accountHooks = { disk, playing: n => n === slot && mode !== "title", onPlaced: n => { if (mode === "title") { if (n === slot || !save) reloadSlot(); if (!panel) title(); } },
+const accountHooks = { disk, playing: n => n === slot && mode !== "title",
+  // Signed in: straight on to the player name, when there is none yet.
+  onDoor: inside => { if (inside && mode === "title" && !panel) accountPanel(); }, onPlaced: n => { if (mode === "title") { if (n === slot || !save) reloadSlot(); if (!panel) title(); } },
   onChange: now => { if (mode === "title") { const box = document.getElementById("account-chip"); if (box) box.innerHTML = accountChip(now) + soundButton(); if (panel === "account" && !overlay.querySelector("#player-name:focus")) accountPanel(); if (now.questions.length && !panel) keepPanel(); } else if (now.cloud === "ask" && !accountHooks.told) { accountHooks.told = true; hint("This game was also played on another device. The title screen lets you choose."); } } };
 // Load, start and delete games. `fresh` lists the same slots with starting over in mind.
 function slotScreen(starting = false) {

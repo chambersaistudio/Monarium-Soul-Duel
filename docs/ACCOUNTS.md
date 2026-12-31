@@ -28,3 +28,4 @@ Both use the publishable key, which is public. **The secret key is not needed an
 - The game is uploaded 12 seconds after it saved, and when the page is left. Without a connection it keeps playing and catches up.
 - Clerk is loaded from its own address as two files, `clerk-js@6` and `ui@1`. New Clerk applications refuse sign-ups from version 5.
 - Since Dec 30, 2026 the game runs on the test instance of the "Monarium" application (Google, Twitch, e-mail; at most 100 people). Its accounts do not move to a live instance.
+- `v2/account-door.js` is the sign-in screen: a full page that only its X closes. Its step is in the address and kept on the device for 20 minutes, so leaving for an e-mail code, or a phone dropping the page, comes back to the same step without a new code.

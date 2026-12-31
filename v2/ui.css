@@ -377,3 +377,11 @@
 .utility-controls .battle-circle.guard>small{--fill:#1f7f9e;min-width:38px;background:linear-gradient(90deg,var(--fill) var(--left,100%),#0c0920 0)}
 .utility-controls .battle-circle.guard[data-low=true]>small{--fill:#a8481c}
 .battle-head .fighter-status:not(.foe) .fighter-readout{padding-bottom:6px}
+
+/* The sign-in screen: the whole page, closed only by its X */
+#account-door{position:fixed;inset:0;z-index:4000;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 70% at 50% 0,#3a2a86,#1b1442 62%);color:#fff;font-family:var(--body);-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:pan-y}
+.door-room{box-sizing:border-box;min-height:100%;max-width:440px;margin:auto;padding:calc(env(safe-area-inset-top) + 70px) 12px calc(env(safe-area-inset-bottom) + 30px);display:flex;flex-direction:column;justify-content:center}
+.door-close{position:fixed;z-index:1;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:48px;height:48px;padding:0;display:grid;place-items:center;border:2px solid #ffe6a5;border-radius:15px;background:#a8323a;color:#fff;box-shadow:0 3px 0 #5f1820}
+.door-close svg{width:22px;height:22px}.door-close:active{transform:translateY(2px);box-shadow:0 1px 0 #5f1820}
+.door-wait{margin:0;text-align:center;font:400 20px var(--display)}.ready .door-wait{display:none}
+.door-tip{margin:14px 18px 0;text-align:center;font:600 14px/1.4 var(--body);color:#c9c1ee}#account-door:not(.ready) .door-tip{display:none}
