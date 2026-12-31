@@ -37,7 +37,7 @@ SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
 SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952,
-         ("pyrotorch", "c"): .84, ("inferlore", "c"): .68, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04}
+         ("pyrotorch", "c"): .84, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
@@ -45,7 +45,7 @@ MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
           ("shadynt", "a", 6), ("shadynt", "a", 8), ("shadynt", "b", 1), ("shadynt", "b", 8), ("shadrift", "b", 1),
           ("shadereave", "a", 8), ("shadereave", "b", 1), ("shadereave", "b", 8)}
 # Version 3.7 sheets: hits drawn falling the wrong way, and slams that face away.
-MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane arachnixor frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
+MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
     gravarok lunovir pyrumew pyranima seraphox aurelis vivix noxvane""".split()}
 MIRROR |= {("voltiger", "b", 3)}
 # Drawn looking away from the opponent (version 3.11).
@@ -63,7 +63,7 @@ STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
           "shadynt", "shadrift", "shadereave", "voltigra", "vivix-dark", "vivix-light", "glacia"}
 # Version 3.7: one sheet of sixteen poses each (split.py).
 STAGES |= set("""ragrin harlegrin maligrin mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax
-    flarepaw sproutodon scorchodon voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide
+    flarepaw inferlore sproutodon scorchodon voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide
     mosslet golemoss gaialith noctyst vivix-flora sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia",
@@ -72,7 +72,7 @@ WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-pri
 
 # Drawn with Sunburst straight from the approved sheets (3.8): the line is already part of the
 # picture, and flames have a red one on purpose. Only a touch is added so they hold on the field.
-FINISHED = set("""ragrin harlegrin maligrin flarepaw pyrotorch inferlore flareodon scorchodon sproutodon thornadon sylvatitan inferx inferx-reaper hell-sovereign
+FINISHED = set("""arachnixor ragrin harlegrin maligrin flarepaw pyrotorch inferlore flareodon scorchodon sproutodon thornadon sylvatitan inferx inferx-reaper hell-sovereign
     voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide mosslet golemoss gaialith noctyst vivix-flora
     sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 # Already drawn with a bold line of their own; the creator wants nothing added.
@@ -142,11 +142,14 @@ def ink(cel, radius):
     """A smooth near-black line of this many pixels round the solid drawing."""
     if radius < .35:
         return cel
-    pad = int(np.ceil(radius)) + 3
+    pad, fine = int(np.ceil(radius)) + 3, 4
     rgba = np.pad(cel, ((pad, pad), (pad, pad), (0, 0))).astype(np.float32)
     alpha = rgba[..., 3:] / 255
-    outside = cv2.distanceTransform((rgba[..., 3] < 150).astype(np.uint8), cv2.DIST_L2, 5)
-    line = np.clip(radius + .5 - outside, 0, 1)[..., None]
+    # Measured on a four times finer grid: at drawing size the line came out in steps.
+    h, w = alpha.shape[:2]
+    big = cv2.resize(alpha[..., 0], (w * fine, h * fine), interpolation=cv2.INTER_CUBIC)
+    outside = cv2.distanceTransform((big < .5).astype(np.uint8), cv2.DIST_L2, 5) / fine
+    line = cv2.resize(np.clip((radius - outside) * fine + .5, 0, 1).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)[..., None]
     cover = alpha + line * (1 - alpha)
     rgba[..., :3] = np.where(cover > 0, (rgba[..., :3] * alpha + np.array(INK, np.float32) * line * (1 - alpha)) / np.maximum(cover, 1e-4), 0)
     rgba[..., 3:] = cover * 255
@@ -177,7 +180,7 @@ def solid_size(cels):
 
 
 # Every sheet drawn by the same hand at the same size: nothing to even out.
-UNIFORM = {"flarepaw"}
+UNIFORM = {"flarepaw", "inferlore", "arachnixor"}
 
 
 def stage_scales(folder, name, wanted):

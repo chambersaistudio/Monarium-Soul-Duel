@@ -20,7 +20,7 @@ export const mouthOf = (skin, pose, breath) => { const p = MOUTH[skin]?.[pose] |
 const BREATHED = /breath|roar|howl|song|chorus|scream|spit|sneeze|beam|ray/i;
 export function muzzleAt(skin, action, count = 1, index = 0) {
   const pose = hitCues(skin, action, count)?.hits[index]?.pose; if (!pose) return null;
-  const breath = action.motion === "breath" && (!/pyrotorch|inferlore/.test(skin) || BREATHED.test(action.technique?.name || "")) || BREATHED.test(action.technique?.name || "");
+  const breath = action.motion === "breath" && (!/pyrotorch/.test(skin) || BREATHED.test(action.technique?.name || "")) || BREATHED.test(action.technique?.name || "");
   return mouthOf(skin, pose, breath) || tipOf(skin, pose);
 }
 // Where a blow lands: an uppercut at the top of the fist, a slam at the bottom.

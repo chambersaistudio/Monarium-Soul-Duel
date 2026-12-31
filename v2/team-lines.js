@@ -403,14 +403,14 @@ export const TEAM_LINES = {
 const GROWN = {
   ...PILLAR_GROWN,
   webburn: ["spinlet", "float", { hand: "tail", second: "lunge.tail", gait: "hop", ground: "stomp", last: "a5.sweep.tail" }, 2.2],
-  arachnixor: ["spinlet", "claws", { hand: "blade", second: "lunge.claw", last: "a5.sweep.blade", dive: "claw", gait: "glide" }, 2.8],
+  arachnixor: ["spinlet", "claws", { hand: "claw", second: "lunge.claw", last: "a5.lunge.blade", dive: "claw", gait: "glide", floats: true }, 2.8],
   coralyth: ["corali", "winged", {}, 2.6], stormtalon: ["boltling", "winged", { gait: "glide", last: "a5.sweep.wing", dive: "kick" }, 2.8],
   "thundrileon-attack": ["voltiger", "claws", { second: "lunge.kick" }, 3], seraphox: ["kitserah", "winged", { dive: "body" }, 2.4],
   lunepir: ["lunepi", "winged", { dive: "claw" }, 3.2], lunovir: ["lunepi", "winged", { second: "lunge.bite", dive: "claw" }, 2],
   "inferx-reaper": ["inferx", "claws", {}, 2.8], "hell-sovereign": ["inferx", "claws", { ground: "fist" }, 1.9],
   // The creator's own starters and Gemora: their young forms have older sheets in another order.
   frostrend: ["droplet", "fists", { second: "lunge.kick", dive: "fist" }, 4], glaciarion: ["droplet", "fists", { second: "lunge.body", dive: "fist", ground: "fist" }, 2],
-  pyrotorch: ["flarepaw", "fists", { hand: "palm", second: "rise.palm", dive: "palm" }, 3.6], inferlore: ["flarepaw", "fists", { hand: "palm", second: "rise.palm", dive: "palm" }, 2.6],
+  pyrotorch: ["flarepaw", "fists", { hand: "palm", second: "rise.palm", dive: "palm" }, 3.6], inferlore: ["flarepaw", "fists", { hand: "fist", second: "rise.fist", dive: "fist", last: "c4.lunge.kick" }, 2.6],
   thornadon: ["sproutodon", "claws", { second: "lunge.horn", dive: "bite" }, 2.8], sylvatitan: ["sproutodon", "claws", { second: "lunge.body", dive: "bite", ground: "fist" }, 1.8],
   umbrevane: ["umbrelette", "claws", {}, 3], umbralord: ["umbrelette", "claws", {}, 2.2], gemorax: ["gemora", "claws", {}, 2.8],
   noxvane: ["duskhare", "claws", { last: "a5.sweep.blade" }, 2.6],

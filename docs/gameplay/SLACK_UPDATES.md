@@ -153,3 +153,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.20.2: people stay where they belong
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.21: Inferlore and Arachnixor redrawn
+
+Posted in #monarium-game right after the release.

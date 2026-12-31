@@ -306,7 +306,8 @@ export function palmFrame(t, contacts) {
   }
   return t < .82 ? 5 : t < .91 ? 6 : 7;
 }
-function palmCombination(c, p, t, d, move, technique) {
+// `fists`: a grown body without paws leaves no paw print.
+function palmCombination(c, p, t, d, move, technique, fists = false) {
   const contacts = palmContacts(move, technique);
   const bodyX = Math.max(0, d - .63) * meleeTravel(t, IMPACT_TIME[move], contacts.length > 1);
   const palmX = bodyX + .43;
@@ -318,7 +319,7 @@ function palmCombination(c, p, t, d, move, technique) {
     flame(c, palmX, y, .13 + (move === "heavy" ? .04 : 0), side * .10, p, Math.sin(u * 8));
     // Short contact arc stays by the extended paw, rather than flying alone.
     ring(c, palmX + .06, y, .12 + u * .10, .13, p.light, .022, -1.1, 1.1);
-    if (t >= hit) {
+    if (t >= hit && !fists) {
       const fade = 1 - phase(t, hit, hit + .10);
       c.globalAlpha *= fade;
       ellipse(c, d - .12, y, .065, .055, p.white);
@@ -1009,7 +1010,7 @@ export function drawLiveActionFX(ctx, args) {
       const reach=((a.profile?.reach??.145)+(a.profile?.reach>.46?across:0))*span/size,active=a.phase==='attack';
       if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
       if(key==='vine-lash'&&active)leafJab(ctx,p,t,reach,hit);
-      if(actor.id==='flarepaw'&&active&&!a.basic&&!a.plan)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique);
+      if(actor.id==='flarepaw'&&active&&!a.basic&&!a.plan)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique,(actor.stage||1)>2);
       ctx.save();const drawn=drawStrikes(ctx,{actor,action:a,reach,time,p,tools:{flame,leaf,bubble,shard}});ctx.restore();
       if(drawn){ctx.restore();return;}
     }

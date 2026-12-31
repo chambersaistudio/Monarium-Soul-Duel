@@ -62,7 +62,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'mueclis':{feet:4.2,sourceHeight:427,basis:"Mueclis, grown gravity controller"},
  'spinlet':{feet:2.1,sourceHeight:363,basis:"Lava spider"},
  'webburn':{feet:3.1,sourceHeight:425,basis:"Webburn, grown lava spider"},
- 'arachnixor':{feet:4.6,sourceHeight:420,basis:"Arachnixor, grown lava spider"},
+ 'arachnixor':{feet:4.6,sourceHeight:350,basis:"Arachnixor, grown lava spider, horns to toes without the wings"},
  'corali':{feet:2.2,sourceHeight:432,basis:"Coral dragon"},
  'coravyn':{feet:3.5,sourceHeight:422,basis:"Coravyn, grown coral dragon"},
  'coralyth':{feet:5,sourceHeight:413,basis:"Coralyth, grown coral dragon"},

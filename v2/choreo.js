@@ -73,12 +73,14 @@ const RESTAGE = {
   // Real paws: the first drawings had human hands, so the new ones stand in for them.
   // c2 and c3 are his two paws, c4 is low and c5 high. b5 is his open mouth: only breath uses it.
   flarepaw: [[/\bb5\.recoil a2\.recoil/g, "c3.recoil c2.recoil"], [/\bb5\b(?!\.brace)/g, "c2"], [/\bb2\b/g, "c3"]],
-  pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"], [/\b(a2|b5)\b/g, "c1"], [/\bb1\b/g, "b8"], [/\ba1\b/g, "b8"]],
+  pyrotorch: [[/\bb2\.\w+\.\w+/g, "c2.lunge.kick"]], 
+  // Fists and kicks only. c1 and c2 are his two straights, c3 the uppercut, c4 the kick. b5 is his open mouth: only breath uses it.
+  inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"], [/\bb5\b(?!\.brace)/g, "c2"], [/\ba2\b/g, "c1"], [/\.palm\b/g, ".fist"]],
   voltrikane: [[/\ba3 \w+/g, "r run"]], serpentide: [[/\ba3 \w+/g, "c1 slither"]],
-  // Both wings in every pose: the five drawings without them stay out until they are redrawn.
   // Swords, not kicks: b2 is a kick.
   tidelash: [[/\bb2\.\w+\.\w+/g, "b5.lunge.claw"]],
-  arachnixor: [[/\ba1\b/g, "b1"], [/\ba2\./g, "b2."], [/\ba5\.sweep/g, "b4.twirl"], [/\bb3\./g, "b7."], [/\ba5\b/g, "b4"]],
+  // He never touches the ground: a1 is his flying kick, not a crouch.
+  arachnixor: [[/\ba1\b(?!\.\w+\.kick)/g, "b1"]],
 };
 export const sheetsFor = id => EXTRA[id] || drawnFrom(id)?.sheets || "ab";
 // Whose tracks a fighter plays right now: always the body it is in.

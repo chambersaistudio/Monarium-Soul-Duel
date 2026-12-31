@@ -97,3 +97,10 @@ Tidelet and Tidelash carry water blades (`v2/fx/water-blades.js`). They are draw
 New lines and grown stages are drawn on one 4 x 4 sheet (4K, transparent, 1:1) from the creator's picture, always in this order: a1 crouch, a2 main strike, a3 run or glide, a4 hop, a5 tail or turn, a6 gather, a7 guard, a8 hurt, b1 ready, b2 second strike, b3 slam or kneel, b4 spin, b5 cast, b6 to the sky, b7 dive, float or overhead, b8 win. `split.py` makes the two masters, `cut.py` cuts them. Because the order never changes, a body type in `v2/line-kit.js` (`claws`, `fists`, `kicks`, `beast`, `winged`, `baby`, `float`) gives a whole line its tracks, and `GROWN` gives an evolution whose body moves differently its own.
 
 `quick.py portraits <masters> <skin>` cuts the small picture from the ready pose with the box in `HEAD`; the same box makes the Soul Burst close-up, and `EYES` in `v2/cinema/quick.js` marks the eyes on it.
+
+## Four poses per picture, and clean edges (3.21)
+
+- Inferlore, Arachnixor and Flarepaw are drawn four poses at a time (Sunburst, high, 1:1), so every pose has the size of a whole sheet of eight before.
+- Keep the edge the picture came with. Cutting along a hard threshold and smoothing afterwards leaves steps and blunt flame tips. A soft glow is removed by stretching the alpha (96 to 236), never by a mask.
+- `ink` in `cut.py` measures the added line on a four times finer grid.
+- Inferlore fights with closed fists and kicks: `a2`/`c1` and `b2`/`c2` are his straights, `c3` the uppercut, `c4` the kick, `a5`/`b4` the spinning kick, `b5` his open mouth. Arachnixor never lands: `a1` is a flying kick, `a5` stabs with both spider legs, `b3`/`b7` dive.

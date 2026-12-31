@@ -15,7 +15,7 @@ import { hit, hits } from "./combos.js";
 export const BURSTS = {
   mirox: "a2:punch a3:punch a5:kick / slash:s4,s5 / slash>s6>s7_blade",
   pyrotorch: "a2:palm c3:palm c2:kick c1:kick / breath:b5 / -",
-  inferlore: "c1:punch c2:punch c4:kick c3^fist / bolt:b5,a2 / pillar>b3_palm",
+  inferlore: "c1:punch c2:punch c4:kick c3^fist / bolt:b5,a2 / pillar>b3_fist",
   frostrend: "a2:punch b2:kick a5:tail b6^punch / - / geyser>b7>b3_fist",
   glaciarion: "a2:punch b4~punch b2:fist / wave:b5 / ice>b7>b3_fist",
   thornadon: "b2:horn a2:claw a5:tail / - / bloom>b6.rise",
@@ -58,7 +58,7 @@ export const BURSTS = {
   mu: "- / bolt:a2,b2 / hole>b6.rise",
   mueclis: "a2:claw b2^kick a5:tail / bolt:b5 / hole>b6.rise",
   webburn: "- / bolt:a2,b2,a2,b5 / pillar>b3_stomp",
-  arachnixor: "b2:claw b4~blade b5:claw b2^claw / bolt:b5,b5 / tornado>b7_claw",
+  arachnixor: "a2:claw b2:claw a5:blade a1^kick / bolt:b5,b5 / tornado>b7_claw",
   corali: "- / wave:b5,b5 / geyser>b6.rise",
   coravyn: "a2:claw a5:tail b2:horn / wave:b5 / geyser>b6.rise",
   coralyth: "a2:claw b2:kick a5:tail b7_claw / breath:b5 / geyser>b6.rise",
