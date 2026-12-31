@@ -367,3 +367,13 @@
 #overlay :is(.mate-face,.hero,.dex-card:not(.is-dark),.dex-hero,.pick-card:not(.is-dark),.specimen,.result-art,.slot-card,.stage-card:not(.is-locked))>img,#overlay .slot-lead{filter:none!important}
 /* A shape in the dark needs its filter, so it is painted on a layer of its own. */
 #overlay :is(.is-dark,.stage-card.is-locked) img{transform:translateZ(0);will-change:transform}
+
+/* How much guard is left: a strip along the health bar once it is worn, and the label of the guard button fills up with it */
+.battle-head .guard-bar{grid-area:bar;align-self:end;z-index:1;height:4px;margin:0 3px -5.5px;border-radius:3px;background:#0c0920;overflow:hidden;opacity:0;transition:opacity .2s}
+.battle-head .guard-bar[data-on=true]{opacity:1}
+.guard-bar b{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(#c9f6ff,#3cc3e8);transition:width .12s linear}
+.guard-bar[data-low=true] b{background:linear-gradient(#ffd0a6,#f0783a)}
+.battle-head .foe-meters{margin-top:6px}
+.utility-controls .battle-circle.guard>small{--fill:#1f7f9e;min-width:38px;background:linear-gradient(90deg,var(--fill) var(--left,100%),#0c0920 0)}
+.utility-controls .battle-circle.guard[data-low=true]>small{--fill:#a8481c}
+.battle-head .fighter-status:not(.foe) .fighter-readout{padding-bottom:6px}

@@ -69,13 +69,13 @@ export class BattleLog {
   // A button. `ok` is what the game answered; `why` is why it should have said no.
   input(move, ok) {
     const d = this.duel, a = d.p, slot = /^tech[0-3]$/.test(move) ? Number(move[4]) : -1, t = slot >= 0 ? a.techniques[slot] : null, was = this.before; this.before = null;
-    const why = !was ? "" : was.over ? "over" : was.busy || was.act && !was.goes[move] ? "busy" : was.stun ? "stunned" : t && was.cool[slot] > 0 ? "cooldown" : t && a.level < t.level ? "level" : t && was.young[slot] ? "stage" : t?.revive && !was.revive ? "nobody" : ["strike", "heavy"].includes(move) && was.basic > 0 ? "resting" : move === "signature" && was.soul < 100 ? "soul" : move === "step" && was.step > 0 ? "cooldown" : was.aura + (was.goes[move] === "run" ? was.half : 0) < ((t ? was.price[slot] : undefined) ?? (move === "guard" ? 8 : move === "cast" ? 28 : 0)) ? "aura" : "";
+    const why = !was ? "" : was.over ? "over" : was.busy || was.act && !was.goes[move] ? "busy" : was.stun ? "stunned" : t && was.cool[slot] > 0 ? "cooldown" : t && a.level < t.level ? "level" : t && was.young[slot] ? "stage" : t?.revive && !was.revive ? "nobody" : ["strike", "heavy"].includes(move) && was.basic > 0 ? "resting" : move === "signature" && was.soul < 100 ? "soul" : move === "step" && was.step > 0 ? "cooldown" : move === "guard" && was.wall <= 20 ? "broken" : was.aura + (was.goes[move] === "run" ? was.half : 0) < ((t ? was.price[slot] : undefined) ?? (move === "cast" ? 28 : 0)) ? "aura" : "";
     this.put("in", a, [t?.id || move, ok ? 1 : 0, ok ? "" : why]);
     if (was && ok === Boolean(why)) this.flag(ok ? "button-should-fail" : "button-ignored", { move: t?.id || move, why, was });
   }
-  remember() { const d = this.duel, a = d.p; this.before = { over: Boolean(d.over || d.loading), busy: a.lock > 0 || a.hp <= 0, act: Boolean(a.act), half: a.act?.technique ? Math.round(this.spent.get(a.act) * .5) || 0 : 0, goes: Object.fromEntries(["strike", "heavy", "guard", "step", "signature", "tech0", "tech1", "tech2", "tech3"].map(m => [m, goesOn(a.act, m)])), stun: a.conditions?.stun?.left > 0, cool: [...a.cooldowns], basic: a.basicLock, soul: a.burst, step: a.stepLock, aura: a.aura, revive: d.canRevive(a), young: a.techniques.map(t => needsStage(a, t)), price: a.techniques.map(t => costOf(a, t)) }; }
+  remember() { const d = this.duel, a = d.p; this.before = { over: Boolean(d.over || d.loading), busy: a.lock > 0 || a.hp <= 0, act: Boolean(a.act), half: a.act?.technique ? Math.round(this.spent.get(a.act) * .5) || 0 : 0, goes: Object.fromEntries(["strike", "heavy", "guard", "step", "signature", "tech0", "tech1", "tech2", "tech3"].map(m => [m, goesOn(a.act, m)])), stun: a.conditions?.stun?.left > 0, cool: [...a.cooldowns], basic: a.basicLock, soul: a.burst, step: a.stepLock, aura: a.aura, wall: a.guard ?? 100, revive: d.canRevive(a), young: a.techniques.map(t => needsStage(a, t)), price: a.techniques.map(t => costOf(a, t)) }; }
   start(a, act, aura) {
-    const cost = (act.technique ? costOf(a, act.technique) : undefined) ?? { guard: 8, cast: 28 }[act.move] ?? 0; this.spent.set(act, cost); this.row(a, moveId(act)).use++; this.put("act", a, [moveId(act), r2(aura), r2(a.aura)]);
+    const cost = (act.technique ? costOf(a, act.technique) : undefined) ?? { cast: 28 }[act.move] ?? 0; this.spent.set(act, cost); this.row(a, moveId(act)).use++; this.put("act", a, [moveId(act), r2(aura), r2(a.aura)]);
     if (!a.practice?.infiniteAura && !near(aura - a.aura, cost, .01) && Math.abs(aura - a.aura - cost) > .02) this.flag("aura-cost", { id: a.id, move: moveId(act), paid: r2(aura - a.aura), cost });
   }
   // Right before an attack spends its bonuses: which ones count?
@@ -119,7 +119,7 @@ export class BattleLog {
     for (const a of [d.p, d.e]) {
       if (!a.practice?.infiniteHP && this.ledger.has(a) && this.ledger.get(a) !== a.hp) { this.flag("health-moved", { id: a.id, is: a.hp, want: this.ledger.get(a) }); }
       this.ledger.set(a, a.hp);
-      for (const [k, v, top] of [["aura", a.aura, a.auraMax], ["soul", a.burst, 100], ["sync", a.rhythm, 100]]) if (!Number.isFinite(v) || v < -.001 || v > top + .001) this.flag("bar-broken", { id: a.id, bar: k, is: v, top });
+      for (const [k, v, top] of [["aura", a.aura, a.auraMax], ["soul", a.burst, 100], ["sync", a.rhythm, 100], ["guard", a.guard ?? 100, 100]]) if (!Number.isFinite(v) || v < -.001 || v > top + .001) this.flag("bar-broken", { id: a.id, bar: k, is: v, top });
     }
   }
   word(kind, a, ...data) { this.put(kind, a, data); if (kind === "miss") this.row(a, data[0]).miss++; if (kind === "dodge") this.row(a, data[0]).dodge++; if (kind === "stage") this.checkStats(a); }

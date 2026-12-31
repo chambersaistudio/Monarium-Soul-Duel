@@ -8,7 +8,20 @@ export const RESERVE = Object.freeze({
   glintcub: 95, voltkit: 95, "vivix-dark": 95, flarepaw: 90, pangnor: 90, sparail: 90, fernix: 90, shadynt: 90, sproutodon: 80, chipcub: 85, duskhare: 85, miko: 85, voltigra: 80,
   ...Object.fromEntries(Object.entries(NEW_LINES).filter(([, line]) => line.reserve).map(([id, line]) => [id, line.reserve])),
 });
-export const AURA = Object.freeze({ regen: 4, start: .85, usual: 100 });
+export const AURA = Object.freeze({
+  regen: 4.4, start: .85, usual: 100,
+  // Sync decides how well it flows: at 77, where most duels start, just as fast as written.
+  steady: 77, least: .35, most: 1.3,
+  // Attacking and gathering Aura don't go together: this much of it while attacking and for a moment after.
+  attacking: .4, breath: .45,
+});
+export const auraFlow = sync => Math.max(AURA.least, Math.min(AURA.most, AURA.least + sync / AURA.steady * (1 - AURA.least)));
+const attacks = act => ["melee", "projectile", "area"].includes(act?.kind);
+// Aura comes back like this right now, next to its own usual pace.
+export function auraPace(actor, dt = 0) {
+  actor.exerted = attacks(actor.act) ? AURA.breath : Math.max(0, (actor.exerted || 0) - dt);
+  return auraFlow(actor.rhythm) * (actor.exerted > 0 ? AURA.attacking : 1);
+}
 export const reserveOf = id => RESERVE[id] ?? AURA.usual;
 // A tank half again as deep refills a little over a fifth faster.
 export const auraRegen = reserve => AURA.regen * Math.sqrt(reserve / AURA.usual);

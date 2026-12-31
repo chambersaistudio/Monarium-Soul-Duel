@@ -27,8 +27,10 @@ export const COMBAT = Object.freeze({
   stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
   // Repeating one plain attack: full, then 75%, 55% and 45%. Hitting someone who just
   // missed or was guarded: 25% more, for as long as they are open.
+  // Running an attack chain into a raised guard costs Sync: this much for every link, up to three.
+  chainedIntoGuard: 4,
   stale: Object.freeze([1, .75, .55, .45]), punish: 1.25, openAfter: .45, openLock: .28,
-  guardCost: 8, guardDrain: 14, guardLimit: 2, perfectGuard: .16,
+  perfectGuard: .16,
 });
 import { hoverHeight } from "./hover.js";
 import { flightHeight, leapHeight } from "./support.js";

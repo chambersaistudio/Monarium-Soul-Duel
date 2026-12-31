@@ -18,8 +18,10 @@ This revision applies to the live 2D First Rift engine in `v2/`. It supersedes t
 
 ## Defense and resources
 
-- Each fighter owns its Aura, Soul charge, cooldowns, HP and Sync; relay preserves them. Aura regenerates at 4/second outside guard, capped at 100.
-- Guard costs 8 Aura to enter, drains 14/second and has a two-second hold limit before release. Contact drains additional Aura proportional to incoming damage. Insufficient Aura breaks guard and causes 0.65 seconds of recovery. Ordinary guard takes 35% chip before ability adjustments; the first 0.16 seconds takes 10% chip. Perfect guard rewards cannot be farmed once per contact of a combo.
+- Each fighter owns its Aura, Soul charge, cooldowns, HP and Sync; relay preserves them. Aura regenerates at 4.4/second for a usual reserve (deeper tanks a little faster), times what Sync allows: ×0.35 at 0, ×1 at 77, ×1.3 at the top (`auraFlow`). While attacking and for 0.45 seconds after, only 40% of that comes in (`auraPace` in `v2/aura.js`).
+- Guard costs no Aura (3.22, the creator's plan against mashing). It has a strength of its own, 100 at the start (`v2/guard.js`): holding it takes 18 a second, a guarded hit 8 plus 72% of its damage, a perfect guard nothing. Below 20 it can't be raised. It comes back 0.6 seconds after letting go, 22 a second. At zero it breaks: one second without any defence, and open. Holding the button brings it back up between attacks, but then never as a perfect guard. Ordinary guard takes 35% chip before ability adjustments; the first 0.16 seconds takes 10% chip. Perfect guard rewards cannot be farmed once per contact of a combo.
+- A clean hit costs its target 3 Sync, 8 when heavy, 14 when critical (before Bond). Running an attack chain into a raised guard costs the attacker 4 Sync for every link, up to three.
+- Opponents hold their guard while somebody keeps coming (`keepsGuard` in `v2/brain.js`): beginners let go early, masters wait the chain out and hit back.
 - Aura Step costs no Aura and has a 1.65-second Speed-adjusted cooldown. Evasion is active only from 0.10 to 0.33 seconds of its 0.57-second animation. Startup and landing are vulnerable.
 - Opponents use the same action admission, resource, level, cooldown and recovery checks, and telegraph their moves. Soul Burst requires 100 charge on either side.
 - The HUD shows recovery, step cooldown, both fighters' Aura and actual incoming technique names. The Field Guide explains these rules.
@@ -31,6 +33,8 @@ The same rules for both sides, all in `COMBAT` (`v2/combat-rules.js`):
 - **Predictable.** A plain attack repeated without anything in between does 100%, then 75%, 55% and 45% (`stale`): one step for every full run of taps (3 or 4), or every two charged attacks. A move, a guard, a step, an Ascension or the other plain attack starts the count again.
 - **Open.** A move, charged attack or Soul Burst that misses, or never lands cleanly because it was guarded, leaves its owner open until its animation ends and 0.45 seconds more, with 0.28 seconds in which it can't act. The next attack that catches it does 25% more (`punish`), for all of its hits.
 - **How opponents think** (`v2/brain.js`). Level 0 for the first duels, 1 for wild Monari, 2 for bonders, 3 for Pillars, bosses and anyone beaten four times. They react only to what is on screen (a run-up, a shot, a mark on the ground) after a human delay, never to a button. Higher levels notice more, dodge or guard at the right moment, punish openings, use the element chart, keep Aura back to guard and wait out a raised guard.
+
+With attacks that flow into each other, a bot that never stops attacking won 81% against bonders and 70% against bosses (3.21). Since 3.22 it wins 57% and 43%, while a bot that guards and picks its moments wins 86% and 58% (`tools/mash-sim.ts`).
 
 Tapping one button at an equal level wins about 40% of first duels and 10 to 20% later. Pressing everything at random won 97% before and wins about 60% against a Pillar now.
 

@@ -114,6 +114,7 @@ def monari(folder, names):
 FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (330, 10, 400), "flareodon": (305, 0, 560), "scorchodon": (30, 10, 420),
          "sproutodon": (245, 10, 590), "thornadon": (200, 40, 450), "sylvatitan": (250, 20, 430), "inferx": (85, 215, 500), "inferx-reaper": (250, 0, 410),
          "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370),
+         "puffri": (195, 8, 690), "airi": (400, 5, 480), "skyri": (320, 5, 450), "sylphox": (560, 60, 464), "zephyroo": (470, 85, 545),
          "ragrin": (200, 78, 590), "harlegrin": (300, 25, 520), "maligrin": (270, 15, 470)}
 
 

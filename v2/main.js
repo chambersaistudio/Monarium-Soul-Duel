@@ -60,6 +60,7 @@ import {
 import { prepareArena } from "./world-art.js";
 import { Field, partnerSkin } from "./field.js";
 import { COMBAT, basicLimit } from "./combat-rules.js";
+import { GUARD, canGuard, guardOf } from "./guard.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 import { BattleLog, keep, logsEnabled, sendLogs, setLogs } from "./battle-log.js";
@@ -78,7 +79,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.21";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.22";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -192,7 +193,7 @@ function cancelInput() {
   paintStick();
   press = null;
   duel?.cancelCharge();
-  if (duel) duel.guardHeld = false;
+  duel?.holdGuard(false);
   document.querySelectorAll(".held").forEach((e) => e.classList.remove("held"));
   screen.querySelector("[data-run]")?.setAttribute("aria-pressed", "false");
 }
@@ -974,7 +975,7 @@ function statusBar(f, name, side) {
     (side === "you" ? bondChip(f.bondLevel) : "") +
     '</div><div class="hp"><i id="hp-' +
     side +
-    '"></i></div><small id="health-' +
+    '"></i></div><div class="guard-bar" id="guard-' + side + '" role="img"><b></b></div><small id="health-' +
     side +
     '">HP</small>' +
     // What the other side has left and what it is about to have: your own two are in the dock.
@@ -1008,7 +1009,7 @@ function renderBattleHUD() {
     (duel.loading ? " inert" : "") +
     ' style="--fighter-color:' + m.color + '">' +
     '<div class="utility-controls"><button class="battle-circle basic" data-attack="strike" aria-label="Basic attack: ' + m.moves[0] + '. Hold to charge">' + icon("bolt") + '<strong>Basic</strong><small>Ready</small><span class="hold-hint">Hold to charge</span></button>' +
-    '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong><small>8 Aura</small></button>' +
+    '<button class="battle-circle guard" data-attack="guard">' + icon("shield") + '<strong>Guard</strong><small>100%</small></button>' +
     '<button class="battle-circle step" data-attack="step" aria-label="Aura Step">' + icon("step") + '<strong>Step</strong><small>Free</small></button></div>' +
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
@@ -1048,7 +1049,7 @@ function updateBattleHUD() {
       d.started,
       d.charging && d.charge >= 0.43,
       d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
-      d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
+      Math.round(guardOf(d.p)), Math.round(guardOf(d.e)), d.p.exerted > 0, d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
       !!d.p.act, d.p.act?.move, d.queued?.input, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
     ];
   const sig = values.join("|");
@@ -1062,6 +1063,7 @@ function updateBattleHUD() {
       (100 * f.hp) / f.max + "%";
     document.getElementById("health-" + side).textContent =
       f.hp + "/" + f.max;
+    const strength = Math.round(guardOf(f)), wall = document.getElementById("guard-" + side); wall.firstChild.style.width = strength + "%"; wall.dataset.on = String(strength < 100 || f.act?.move === "guard"); wall.dataset.low = String(strength < GUARD.hint); wall.setAttribute("aria-label", "Guard " + strength + "%");
     const rhythm = document.getElementById("rhythm-" + side);
     const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(d.gifts?.[side==="you"?"p":"e"]?["Gift ready"]:[]),...(side==="you"&&d.ground?[terrainName(d.ground.type)+" "+Math.ceil(d.ground.left)+"s"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
     if (f.formTime > 0) conditions.unshift("Astral Bloom " + Math.ceil(f.formTime) + "s");
@@ -1090,14 +1092,15 @@ function updateBattleHUD() {
   const held = d.loading || !!d.over || d.p.conditions.stun?.left > 0 || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
   for (const move of ["strike", "guard", "step"]) {
     const el = screen.querySelector('[data-attack="' + move + '"]');
-    const unavailable = held || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && d.aura < COMBAT.guardCost) ||
+    const unavailable = held || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && !canGuard(d.p)) ||
       (move === "step" && (d.stepLock > 0 || d.aura < COMBAT.stepCost));
     // aria-disabled retains pointer capture when a held guard starts.
     el.setAttribute("aria-disabled", String(unavailable));
     el.querySelector("small").textContent = move === "strike"
       ? d.p.basicLock > 0 ? d.p.basicLock.toFixed(1) + "s" : d.charging ? "Charge" : (basicLimit(d.p.id) - d.p.basicCount) + "/" + basicLimit(d.p.id)
-      : move === "step" && d.stepLock > 0 ? d.stepLock.toFixed(1) + "s" : (move === "guard" ? "8 Aura" : "Free");
+      : move === "step" && d.stepLock > 0 ? d.stepLock.toFixed(1) + "s" : (move === "guard" ? Math.round(guardOf(d.p)) + "%" : "Free");
   }
+  const wall = screen.querySelector('[data-attack="guard"]'), strength = Math.round(guardOf(d.p)); wall.style.setProperty("--left", strength + "%"); wall.dataset.low = String(strength < GUARD.hint);
   const burst = screen.querySelector('[data-attack="signature"]');
   burst.setAttribute("aria-disabled", String(held || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
@@ -1297,7 +1300,7 @@ screen.addEventListener("pointerdown", (e) => {
     if (duel.beginCharge()) press = e.pointerId;
   } else {
     const accepted = duel.move(el.dataset.attack) || duel.queued?.input === "guard";
-    if (accepted && el.dataset.attack === "guard") duel.guardHeld = true;
+    if (el.dataset.attack === "guard") { duel.holdGuard(true); if (accepted) duel.guardHeld = true; }
   }
 });
 screen.addEventListener("pointermove", (e) => {
@@ -1309,7 +1312,7 @@ function lift(e, cancel = false) {
   const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   runPointers.delete(e.pointerId);
   el?.classList.remove("held");
-  if (el?.dataset.attack === "guard" && duel) duel.guardHeld = false;
+  if (el?.dataset.attack === "guard") duel?.holdGuard(false);
   if (stick.end(e.pointerId)) paintStick();
   if (press === e.pointerId) {
     press = null;
@@ -1396,7 +1399,7 @@ window.addEventListener("keydown", (e) => {
     if (move === "strike") duel.beginCharge();
     else {
       const accepted = duel.move(move) || duel.queued?.input === "guard";
-      if (accepted && move === "guard") duel.guardHeld = true;
+      if (move === "guard") { duel.holdGuard(true); if (accepted) duel.guardHeld = true; }
     }
   }
 });
@@ -1404,7 +1407,7 @@ window.addEventListener("keyup", (e) => {
   const k = e.key.toLowerCase();
   if (k === "shift") keys.delete("Shift");
   if (k === "b") keys.delete("b");
-  if (k === "l" && duel) duel.guardHeld = false;
+  if (k === "l") duel?.holdGuard(false);
   keys.delete(keyboard[e.key] || keyboard[k]);
   if (mode === "battle" && !panel && (k === "j" || k === " ")) duel.release();
 });

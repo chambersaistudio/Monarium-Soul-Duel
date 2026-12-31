@@ -60,21 +60,21 @@ test('animation variants preserve projectile/area classification, reach and coll
  }
 });
 
-test('Eclipse Coil blocks Special chip, spends Aura and can break without dealing damage',async()=>{
+test('Eclipse Coil blocks Special chip, wears down and can break without dealing damage',async()=>{
  const {Duel}=await import('../v2/duel.js');
  const coil=moveLibrary('umbrelette').find(t=>t.id==='umbrelet-coil-guard');
  assert.equal(coil.cost,23);
  function hit(category:string,guard:any,aura=100,time=.45){
   const d=new Duel('umbrelette','droplet','practice',{hint(){},finish(){}},[],{random:()=>0});
-  d.attack(d.p,'guard',guard);d.p.act.t=time;d.p.aura=aura;
+  d.attack(d.p,'guard',guard);d.p.act.t=time;d.p.guard=aura;
   d.attack(d.e,'strike',{category,power:50,element:'Neutral',clip:'strike'});
   const before=d.p.hp;
   d.damage(d.e,d.p,'strike');
-  return {lost:before-d.p.hp,aura:d.p.aura,report:d.pop.map(p=>p.text).join(' ')};
+  return {lost:before-d.p.hp,aura:d.p.aura,guard:d.p.guard,report:d.pop.map(p=>p.text).join(' ')};
  }
  const normal=hit('Special',null),protectedHit=hit('Special',coil);
  assert.ok(Math.abs(protectedHit.lost-normal.lost/2)<=1);
- assert.equal(protectedHit.aura,normal.aura);
+ assert.equal(protectedHit.aura,normal.aura);assert.ok(protectedHit.guard>normal.guard,'a trained guard wears down less');
  for(const time of [.08,1.14])assert.equal(hit('Special',coil,100,time).lost,hit('Special',null,100,time).lost);
  assert.equal(hit('Physical',coil).lost,hit('Physical',null).lost);
  assert.match(hit('Special',coil,1).report,/GUARD BREAK/);

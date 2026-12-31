@@ -90,14 +90,30 @@ test('step works with zero Aura but retains its narrow evasion window and cooldo
   }
 });
 
-test('guard drains Aura, expires when held and breaks under insufficient pressure budget', () => {
-  const d = duel(); d.move('guard'); d.guardHeld = true;
-  advance(d, 1.5); assert.ok(d.aura < 60); assert.equal(d.p.act.move, 'guard');
-  advance(d, 1); assert.equal(d.p.act, null);
-  const b = duel(); b.move('guard'); b.aura = 1;
+test('guard costs no Aura: holding it and hits on it wear down a strength of its own', () => {
+  const d = duel(); d.p.aura = 0; assert.ok(d.move('guard')); d.guardHeld = true;
+  advance(d, 2.5); assert.equal(d.p.act?.move, 'guard', 'it stays up for as long as it is held'); assert.ok(d.p.guard < 60 && d.p.guard > 45);
+  advance(d, 4); assert.equal(d.p.act, null, 'and wears through by itself'); assert.ok(d.pop.some((p: any) => p.text === 'GUARD BROKEN') || d.p.guardRest > 0 || d.p.guard < 100);
+  const b = duel(); b.move('guard'); b.p.act.t = .3; b.p.guard = 5;
   b.attack(b.e, 'heavy'); b.damage(b.e, b.p, 'heavy');
-  assert.equal(b.p.act, null); assert.equal(b.aura, 0); assert.ok(b.p.lock >= .65);
+  assert.equal(b.p.act, null); assert.equal(b.p.guard, 0); assert.ok(b.p.lock >= .99 && b.p.open >= .99, 'a broken guard leaves its owner open'); assert.equal(b.move('guard'), false);
   assert.ok(b.pop.some((p: any) => p.text.includes('GUARD BREAK')));
+  const w = duel(); w.move('guard'); w.p.act.t = .3; const aura = w.p.aura; w.attack(w.e, 'heavy'); w.damage(w.e, w.p, 'heavy');
+  assert.ok(w.p.guard < 90 && w.p.act?.move === 'guard'); assert.equal(w.p.aura, aura, 'a hit on it takes no Aura');
+  const f = duel(); f.move('guard'); f.attack(f.e, 'heavy'); f.damage(f.e, f.p, 'heavy'); assert.equal(f.p.guard ?? 100, 100, 'a perfect guard loses nothing');
+});
+test('a held guard button brings the guard back between attacks, but never as a perfect one', () => {
+  const d = duel(); d.holdGuard(true); assert.ok(d.move('strike') || true); advance(d, 3);
+  assert.equal(d.p.act?.move, 'guard'); assert.ok(d.guardHeld); d.holdGuard(false); advance(d, 1.2); assert.equal(d.p.act, null);
+  const e = duel(); e.holdGuard(true); advance(e, 1 / 120); assert.equal(e.p.act?.move, 'guard'); assert.ok(e.p.act.t > .16);
+});
+test('Sync decides how fast Aura comes back, and it comes slowly while attacking', () => {
+  const gain = (sync: number, act = false) => { const d = duel(); d.p.practice = { lockSync: true, sync }; d.p.aura = 10; if (act) d.attack(d.p, 'heavy'); const n = act ? .3 : 1; for (let t = 0; t < n; t += 1 / 120) { d.p.rhythm = sync; d.update(1 / 120); } return (d.p.aura - 10) / n; };
+  assert.ok(gain(100) > gain(77) * 1.15 && gain(77) > gain(20) * 1.6, [gain(100), gain(77), gain(20)].join()); assert.ok(gain(77, true) < gain(77) * .5);
+});
+test('an attack chain into a raised guard costs Sync', () => {
+  const lost = (chain: number) => { const d = duel(); d.move('guard'); d.p.act.t = .3; d.attack(d.e, 'strike'); d.e.act.chain = chain; const before = d.e.rhythm; d.damage(d.e, d.p, 'strike'); return before - d.e.rhythm; };
+  assert.ok(lost(2) > lost(0) + 5);
 });
 
 test('AI uses the same Aura, level, action lock and technique cooldown validation', () => {

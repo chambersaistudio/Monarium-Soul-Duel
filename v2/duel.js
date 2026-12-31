@@ -34,10 +34,11 @@ import { muzzleAt, tipOf } from "./muzzle.js";
 import { FLIGHT, SKY, TERRAIN, beatDown, comeDown, drawFlight, drawTerrain, fallenOn, flying, leapable, takeOff, terrainBoost, terrainName, tickFlight, tickSky } from "./support.js";
 import { duelItem } from "./items.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
-import { reserveOf, auraRegen, startingAura } from "./aura.js";
+import { reserveOf, auraRegen, auraPace, startingAura } from "./aura.js";
+import { GUARD, canGuard, guardOf, guardWear, tickGuard } from "./guard.js";
 import { drawPrison } from "./fx/quake.js";
 import { lookOf } from "./fx/looks.js";
-import { SKILL, skillFor, think } from "./brain.js";
+import { SKILL, keepsGuard, skillFor, think } from "./brain.js";
 import { drawBlades, usesBlades } from "./fx/water-blades.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { MOVE_TYPES, moveType, slotType } from "./move-type.js";
@@ -109,7 +110,7 @@ export class Duel {
   affords(actor, input) {
     const slot = /^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1, t = actor.techniques[slot];
     if (slot >= 0) return Boolean(t) && actor.cooldowns[slot] <= 0 && actor.level >= t.level && !needsStage(actor, t) && actor.aura >= costOf(actor, t);
-    return input === "guard" ? actor.aura >= COMBAT.guardCost : input === "step" ? actor.stepLock <= 0 : input === "signature" ? actor.burst >= 100 : actor.basicLock <= 0;
+    return input === "guard" ? canGuard(actor) : input === "step" ? actor.stepLock <= 0 : input === "signature" ? actor.burst >= 100 : actor.basicLock <= 0;
   }
   chilled(actor) { return chilled(this.sky, actor, elementsAt(monari, actor.id, actor.stage).includes("Ice") ? "ice" : ""); }
   cannonOf(actor, act) { return act?.kind === "projectile" && (act.technique ? act.technique.cannon : act.move === "signature" && monari[actor.id].burst?.cannon) ? skinOf(actor) : ""; }
@@ -265,13 +266,14 @@ export class Duel {
     if (technique?.revive && !this.canRevive(actor)) { if (actor === this.p) this.events.hint?.(this.revived?.p ? "That only works once in a duel" : "Nobody on your team has fainted"); return false; }
     const basic = !technique && ["strike", "heavy"].includes(move);
     if (basic && actor.basicLock > 0) return false;
-    const cost = technique ? costOf(actor, technique) : (move === "cast" ? 28 : move === "guard" ? COMBAT.guardCost : move === "step" ? COMBAT.stepCost : 0);
+    const cost = technique ? costOf(actor, technique) : (move === "cast" ? 28 : move === "step" ? COMBAT.stepCost : 0);
     // Changing its mind in the middle of a run gives half of that run's Aura back.
     const was = actor.act, way = was ? follows(was, input) : "", back = way === "run" && was.technique ? Math.round((was.paid ?? 0) * FLOW.refund) : 0;
     if (actor.aura + back < cost) {
       if (actor === this.p) this.events.hint((technique?.name ?? move) + " needs " + cost + " Aura");
       return false;
     }
+    if (move === "guard" && !canGuard(actor)) return false;
     if (move === "signature" && actor.burst < 100) return false;
     if (move === "step" && actor.stepLock > 0) return false;
     if (was) {
@@ -369,6 +371,16 @@ export class Duel {
     if (target === this.p) { this.cancelCharge(); this.guardHeld = false; this.queued = null; }
     else { this.tell = ""; this.tellLeft = 0; if (this.ai < 10) this.ai = .5; }
   }
+  // The guard is worn through: a moment without any defence.
+  breakGuard(target) {
+    target.guard = 0; target.guardRest = GUARD.broken; this.interrupt(target, GUARD.broken); target.open = Math.max(target.open, GUARD.broken);
+    if (target === this.p) this.guardHeld = false;
+    this.watch("word", "guardbreak", target);
+    if (!this.pop.some(x => x.text === "GUARD BROKEN")) this.pop.push({ x: combatPose(target).x, text: "GUARD BROKEN", life: 1, color: "#ffb2ad", low: true });
+  }
+  // The button is still down: the guard comes back up as soon as the body is free again. It
+  // is a wall and not a parry, so it never counts as perfect.
+  holdGuard(on) { this.guardWanted = on; if (!on) this.guardHeld = false; }
   damage(actor, target, move, action = actor.act, weight = 1) {
     if (target.hp <= 0 || !action) return false;
     if (evading(target)) {
@@ -431,10 +443,12 @@ export class Duel {
     const seen = { element: facts.element, category: facts.category, sky: this.skyType, ground: this.ground?.type || "", bonus: action.bonus, taken, critical, counter, weight, raw: total * weight, carried: value, sync: actor.rhythm, blocked: false, perfect, guardBonus: 1, habit: action.habit || 0, punish: action.punish };
     let guardBreak = false;
     if (blocked) {
-      const pressure = 5 + value * .45;
-      if (target.aura < pressure) { target.aura = 0; blocked = false; guardBreak = true; this.interrupt(target, .65); }
+      const wear = guardWear(value, target.act.technique, perfect);
+      if (guardOf(target) <= wear) { blocked = false; guardBreak = true; this.breakGuard(target); }
       else {
-        target.aura -= pressure;
+        target.guard = guardOf(target) - wear;
+        // Somebody who just keeps going loses the beat against a guard.
+        if (action.chain && !action.outOfStep) { action.outOfStep = true; shiftSync(actor, -COMBAT.chainedIntoGuard * Math.min(3, action.chain)); }
         const guard = target.act.technique;
         const window = guard?.specialGuard;
         const phase = target.act.t / target.act.duration;
@@ -455,7 +469,7 @@ export class Duel {
     if (!action.landed) {
       actor.contribution++; shiftSync(actor, blocked ? 1 : modifier > 1 ? 6 : 4);
       actor.burst = clamp(actor.burst + (move === "signature" ? 0 : blocked ? 2 : move === "strike" && !action.technique ? Math.round(8 * stale) : 14), 0, 100);
-      if (!blocked) shiftSync(target, critical ? -9 : move === "heavy" || move === "signature" ? -5 : -2);
+      if (!blocked) shiftSync(target, critical ? -14 : move === "heavy" || move === "signature" ? -8 : -3);
     }
     action.landed = true;
     // A clean (unguarded) contact is what lets a grab keep hold of its target.
@@ -541,6 +555,7 @@ export class Duel {
     }
     if (this.charging) this.charge = Math.min(1.3, this.charge + dt);
     if (this.queued) { const q = this.queued; if (this.free(this.p, q.input)) this.move(q.input); else if ((q.left -= dt) <= 0) this.queued = null; }
+    if (this.guardWanted && !this.guardHeld && !this.queued && !this.charging && this.p.act?.move !== "guard" && !this.p.act && this.free(this.p, "guard") && canGuard(this.p) && this.move("guard")) { this.guardHeld = true; this.p.act.t = Math.max(this.p.act.t, COMBAT.perfectGuard + .01); }
     this.swapLock = Math.max(0, this.swapLock - dt);
     if (this.sky && (this.sky.left -= dt) <= 0) this.sky = null;
     if (this.ground && (this.ground.left -= dt) <= 0) this.ground = null;
@@ -567,7 +582,8 @@ export class Duel {
       a.pinned = Math.max(0, (a.pinned || 0) - dt); a.webbed = Math.max(0, (a.webbed || 0) - dt);
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
-      if (!a.act || a.act.move !== "guard") a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(a.auraMax) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
+      tickGuard(a, dt);
+      a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(a.auraMax) * auraPace(a, dt) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
       const mending = a.hp > 0 && (a === this.p || a === this.e) ? steadyBonus(a, "mend", this.skyType) : 0;
       if (mending) { a.mend += a.max * mending * dt; const n = Math.floor(a.mend); a.mend -= n; const was = a.hp; a.hp = Math.min(a.max, a.hp + n); this.watch("hp", a, a.hp - was, "mend"); }
       const above = stepsAbove(a);
@@ -611,9 +627,8 @@ export class Duel {
       }
       if (act.move === "guard") {
         act.heldTime = (act.heldTime ?? 0) + dt;
-        a.aura = Math.max(0, a.aura - COMBAT.guardDrain * dt);
-        if (a.aura <= 0) { this.interrupt(a, .65); continue; }
-        if (a === this.p && this.guardHeld && !act.technique?.specialGuard && act.heldTime < COMBAT.guardLimit) act.t = Math.min(act.t, act.duration * .75);
+        if (guardOf(a) <= 0) { this.breakGuard(a); continue; }
+        if (!act.technique?.specialGuard && (a === this.p ? this.guardHeld : keepsGuard(this))) act.t = Math.min(act.t, act.duration * .75);
       }
     }
     const pPos = combatPose(this.p), ePos = combatPose(this.e);

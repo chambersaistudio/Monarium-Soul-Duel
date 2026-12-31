@@ -15,6 +15,7 @@ import { costOf } from "./abilities.js";
 import { isDoll } from "./curse.js";
 import { beamsLeft } from "./hover.js";
 import { flying, leapable, outOfReach } from "./support.js";
+import { canGuard, guardOf } from "./guard.js";
 
 export const SKILL = Object.freeze({
   0: { tell: .95, pause: [.90, 1.5], notice: .06, react: .45, punish: .05, smart: .05, answer: .10 },
@@ -64,7 +65,7 @@ function defend(d, rule) {
   if (!b.plan) {
     const counters = seen.kind === "melee" && seen.threat.phase !== "attack" ? standing(d, usable) : [], roll = d.random();
     b.plan = counters.length && roll < rule.smart * .45 ? counters[Math.floor(d.random() * counters.length)]
-      : me.stepLock <= 0 && (seen.kind !== "melee" || roll < .45 || me.aura < 20) ? "step" : me.aura >= 20 ? "guard" : me.stepLock <= 0 ? "step" : "done";
+      : me.stepLock <= 0 && (seen.kind !== "melee" || roll < .45 || guardOf(me) < 35) ? "step" : canGuard(me) ? "guard" : me.stepLock <= 0 ? "step" : "done";
     if (b.plan === "done") return false;
     d.tell = ""; d.tellLeft = 0;
   }
@@ -94,7 +95,7 @@ function worth(d, { t, type }, rule) {
 function choose(d, rule) {
   const me = d.e, usable = usableMoves(d).filter(m => reaches(d, m) && m.type !== "stand" || reaches(d, m) && gapOf(d) < .4);
   if (me.burst >= 100) return "signature";
-  // The careful ones keep enough Aura back to guard with.
+  // The careful ones never empty their Aura.
   const spare = rule.smart > .5 && me.hp > me.max * .3 && !(d.p.open > 0) ? 8 : 0, ready = usable.filter(({ t }) => me.aura - t.cost >= spare);
   const heavyStands = slotType(monari[me.id], "heavy") === "stand", stale = me.habit?.key === "strike" && me.habit.n >= basicLimit(me.id);
   const best = ready.map(m => ({ key: "tech" + m.i, score: worth(d, m, rule) })).sort((a, b) => b.score - a.score)[0];
@@ -108,7 +109,7 @@ function choose(d, rule) {
 function answerFlier(d, rule) {
   const me = d.e, foe = d.p, ready = usableMoves(d).filter(({ t }) => me.aura - t.cost >= 10).sort((a, b) => worth(d, b, rule) - worth(d, a, rule)), jump = leapable(foe) || flying(me);
   const far = ready.find(({ t }) => t.kind === "projectile"), rush = jump && ready.find(({ t, type }) => t.kind === "melee" && type === "rush"), help = ready.find(({ t }) => t.kind === "support");
-  const plans = [[far && 3.2, () => "tech" + far.i], [rush && 1.8, () => "tech" + rush.i], [jump && me.basicLock <= 0 && 2, () => "strike"], [help && .8, () => "tech" + help.i], [me.stepLock <= 0 && 1.7, () => "step"], [me.aura >= 20 && 1.5, () => "guard"]].filter(p => p[0]);
+  const plans = [[far && 3.2, () => "tech" + far.i], [rush && 1.8, () => "tech" + rush.i], [jump && me.basicLock <= 0 && 2, () => "strike"], [help && .8, () => "tech" + help.i], [me.stepLock <= 0 && 1.7, () => "step"], [guardOf(me) > 40 && 1.5, () => "guard"]].filter(p => p[0]);
   if (me.burst >= 100 && jump && d.random() < .5) { d.startAction(me, "signature"); d.ai = .4; return; }
   let pick = d.random() * plans.reduce((n, p) => n + p[0], 0); const plan = plans.find(p => (pick -= p[0]) <= 0) || plans[0];
   if (plan) d.startAction(me, plan[1]()); d.ai = .16 + d.random() * (.55 - rule.smart * .25);
@@ -130,6 +131,13 @@ function flow(d, rule) {
   if (length >= (rule.smart > .8 ? 2 : 1) || d.random() > rule.smart * (way === "run" ? .7 : dodged ? .85 : .45)) return;
   const options = usableMoves(d).filter(m => m.type !== "stand" && (way !== "run" || m.t.kind === "projectile") && ["melee", "projectile", "area"].includes(m.t.kind || "melee") && me.aura - m.t.cost >= 12 && reaches(d, m)).sort((x, y) => worth(d, y, rule) - worth(d, x, rule));
   if (options[0]) b.next = { act, key: "tech" + options[0].i, at: d.clock + rule.react * .45 * (.8 + .4 * d.random()) };
+}
+
+// Its guard stays up for as long as somebody keeps coming, and comes down before it breaks.
+// A beginner lets go early; a master holds on and hits back when the chain is over.
+export function keepsGuard(d) {
+  const me = d.e, foe = d.p, rule = SKILL[d.skill] || SKILL[2], act = foe.act; if (d.practice?.behavior === "guard") return true;
+  return ["melee", "projectile", "area"].includes(act?.kind) && me.act.heldTime < .5 + rule.smart * 2 && guardOf(me) > 45 - rule.smart * 20;
 }
 
 export function think(d, dt) {
@@ -155,7 +163,7 @@ export function think(d, dt) {
   if (foe.act?.move === "guard" && (b.waits = (b.waits || 0) + 1) <= 2 && d.random() < rule.smart) { d.ai = .22; return; }
   b.waits = 0;
   // Someone who keeps throwing the same attack gets an answer to it.
-  if (foe.basicCount >= 2 && me.aura >= 20 && d.random() < rule.answer) {
+  if (foe.basicCount >= 2 && canGuard(me) && d.random() < rule.answer) {
     const counters = standing(d, usableMoves(d));
     if (counters.length && d.random() < .5) d.startAction(me, counters[d.beat % counters.length]); else d.startAction(me, "guard");
     d.ai = .35; return;
