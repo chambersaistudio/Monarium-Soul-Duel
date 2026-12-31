@@ -31,13 +31,12 @@ test('element chart uses move type including Ice, Neutral and dual-type defenses
   assert.ok(a.e.max - a.e.hp > (b.e.max - b.e.hp) * 1.6);
 });
 
-test('rapid taps cannot cancel the current animation', () => {
+test('plain attacks never cancel each other, however fast the taps', () => {
   const d = duel();
   assert.equal(d.move('strike'), true);
   const first = d.p.act;
   for (let n = 0; n < 40; n++) {
-    assert.equal(d.move('strike'), false); assert.equal(d.beginCharge(), false);
-    assert.equal(d.move('tech0'), false); d.update(1 / 120);
+    assert.equal(d.move('strike'), false); d.queued = null; d.update(1 / 120);
   }
   assert.equal(d.p.act, first);
   while (d.p.act) d.update(1 / 120);
@@ -141,11 +140,10 @@ test('simultaneous lethal contacts trade instead of favoring update order', () =
 });
 
 
-test('only the used technique cools down; a different ready slot works on the next animation tick', () => {
+test('only the used technique cools down; a different ready slot works as soon as the first has done its work', () => {
   for (const side of ['p', 'e']) {
     const d = duel('miko', 'miko'), actor = d[side]; actor.aura = 100;
     assert.ok(d.startAction(actor, 'tech0'));
-    assert.equal(d.startAction(actor, 'tech1'), false, 'cannot interrupt animation');
     while (actor.act) d.update(1 / 120);
     assert.ok(actor.cooldowns[0] > 0);
     assert.equal(d.startAction(actor, 'tech0'), false);

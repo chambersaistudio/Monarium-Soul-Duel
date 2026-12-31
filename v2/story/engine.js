@@ -1,4 +1,5 @@
 // Keeps the player's place in the story. No drawing here, so it runs in tests.
+import { openStage } from "../stages.js";
 import { giveItems } from '../items.js';
 import { BEATS, CHAPTERS } from './chapters.js';
 import { CAST, PILLARS } from './cast.js';
@@ -40,7 +41,10 @@ export const earnSeal = (save, seal) => { const story = storyOf(save); if (!stor
 export function storyFight(save, beat = beatOf(save)) {
   const f = beat?.fight; if (!f) return null; if (f.kind === 'renzo') return { kind: 'renzo', record: null };
   const lead = save.partners[save.active]?.level || 5, pillar = f.pillar && PILLARS[f.pillar], level = base => Math.max(3, Math.min(60, Math.round(Math.max(base - 14, Math.min(base + 9, lead + (pillar || f.boss ? 1 : 0))))));
-  const bond = Math.min(9, 2 + beat.chapter), row = ([id, base, stage = 1], n) => ({ id, level: level(base) + (n > 1 ? 1 : 0), bondLevel: bond, anchor: stage, grown: stage > 1 });
+  const bond = Math.min(9, 2 + beat.chapter), row = ([id, base, stage = 1], n) => {
+    // Nobody is above the rules, a Pillar least of all: a stage opens at the same level for everyone.
+    const lv = level(base) + (n > 1 ? 1 : 0); return { id, level: lv, bondLevel: bond, anchor: Math.min(stage, openStage(id, lv)) };
+  };
   const who = CAST[f.pillar || f.who || (f.kind === 'grunt' ? 'order' : f.kind)], common = { story: beat.id, bondLevel: bond, noRest: Boolean(f.noRest) };
   if (f.kind === 'amari' || f.kind === 'erix') { const own = bonderEncounter(save, f.kind), team = [[own.team[0].id, beat.chapter * 5], [f.kind === 'amari' ? 'bloomfawn' : 'voltkit', beat.chapter * 5]].map(row); return { kind: f.kind, record: { ...own, ...team[0], ...common, team } }; }
   const team = (pillar ? pillar.team.map(([id, stage]) => [id, f.level, stage]) : f.team).map(row);

@@ -193,3 +193,21 @@ Opponents still show their warning before they act, so the player can react.
 ## The opponent's Aura and Soul Burst (3.16)
 
 Both are under its health. Aura turns red when it can't pay for any of its moves, and the Soul Burst bar glows and says "Burst ready" when it is full.
+
+## Attacks flow into each other (3.17)
+
+The creator's idea: a duel is not turn-based. `v2/flow.js` says when something can come out of an action, for both sides.
+
+- **After**: once a shot has left, a heal has worked or the last hit has landed (plus a tenth of a second), any other move, Guard or Step can follow. The new move starts from wherever the body is.
+- **Run**: a run-up can turn into another move, a Guard or a Step at any point before it arrives. Half of the run's Aura comes back and that move rests at most 1.5 seconds.
+- Plain attacks still wait for each other, and nothing comes out of a Soul Burst.
+- Whoever missed or hit a guard can press on with a move, but not hide behind a Guard or a Step.
+- Each link of a chain hits for 85% of the one before it, never under 55%.
+- A tap that comes too early waits up to .45 seconds for its turn, and its button glows.
+- Opponents do it too (`flow()` in `v2/brain.js`): beginners almost never, Pillars often, most of all right after the player has spent a Step.
+
+Aura and each move's cooldown are the limits. `tools/flow.test.ts` covers all of this.
+
+## Stages open at the same level for everyone (3.17)
+
+Level 20 for the second stage, 40 for the third, Pillars and bosses included. `storyFight()` caps the stage by level, and `tools/story.test.ts` checks every story fight.

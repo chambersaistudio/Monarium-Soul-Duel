@@ -5,6 +5,7 @@
 //   3  rivals, bosses and Pillars    reads habits, punishes openings, saves Aura
 // It only ever reacts to things on screen (a run-up, a shot in the air, a mark on the
 // ground), after a human delay. It never reads a button.
+import { opening } from "./flow.js";
 import { COMBAT, combatPose, elementMatchup, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
@@ -113,6 +114,24 @@ function answerFlier(d, rule) {
   if (plan) d.startAction(me, plan[1]()); d.ai = .16 + d.random() * (.55 - rule.smart * .25);
 }
 
+// Its attacks flow into each other too (flow.js): most of all when a dodge has just been
+// spent. A beginner almost never does it, a master often, and nobody empties its Aura for it.
+function flow(d, rule) {
+  const me = d.e, foe = d.p, act = me.act, b = d.brain, way = opening(act);
+  if (b.next) {
+    if (b.next.act !== act) b.next = null;
+    else if (d.clock >= b.next.at) { const { key } = b.next; b.next = null; d.startAction(me, key); }
+    return;
+  }
+  if (!way || b.linked === act || !["melee", "projectile", "area"].includes(act.kind)) return;
+  // On the way in, only a fighter waiting with a counter makes it change its mind.
+  if (way === "run" && !(foe.act?.kind === "melee" && foe.act.profile?.travel === 0)) return;
+  b.linked = act; const dodged = foe.act?.move === "step", length = act.chain || 0;
+  if (length >= (rule.smart > .8 ? 2 : 1) || d.random() > rule.smart * (way === "run" ? .7 : dodged ? .85 : .45)) return;
+  const options = usableMoves(d).filter(m => m.type !== "stand" && (way !== "run" || m.t.kind === "projectile") && ["melee", "projectile", "area"].includes(m.t.kind || "melee") && me.aura - m.t.cost >= 12 && reaches(d, m)).sort((x, y) => worth(d, y, rule) - worth(d, x, rule));
+  if (options[0]) b.next = { act, key: "tech" + options[0].i, at: d.clock + rule.react * .45 * (.8 + .4 * d.random()) };
+}
+
 export function think(d, dt) {
   const me = d.e, foe = d.p, rule = squint(SKILL[d.skill] || SKILL[2], blindness(me)), b = d.brain;
   // A test or a lesson parks the opponent by giving it a very long wait.
@@ -122,6 +141,7 @@ export function think(d, dt) {
     if (d.tellLeft === 0) { d.startAction(me, d.tell); d.tell = ""; d.ai = between(d, rule.pause) * (isDoll(me) ? 3.6 : 1); }
     return;
   }
+  if (me.act && d.ai < 10) flow(d, rule);
   if (!d.ready(me)) return;
   // Someone who just swung at nothing is open for a moment.
   if (foe.open > .15) { if (b.open === undefined) b.open = d.random() < rule.punish; } else b.open = undefined;

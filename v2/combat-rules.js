@@ -75,7 +75,7 @@ export function combatPose(actor) {
       } else x = a.originX;
       y = a.phase === "approach" ? 0 : Math.sin(Math.PI * t) * (a.move === "heavy" ? .052 : .014);
     } else if (a.move === "step") {
-      x = a.originX - a.dir * .15 * Math.sin(Math.PI * t);
+      x -= a.dir * .15 * Math.sin(Math.PI * t);
       y = .055 * Math.sin(Math.PI * t);
     } else if (a.hover) y = hoverHeight(a);
   }

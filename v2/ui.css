@@ -313,3 +313,5 @@
 @media(orientation:landscape){.battle-head .foe .foe-meters{grid-area:meters;grid-template-columns:1fr 1fr;gap:8px;margin:1px 0 0}.battle-head .foe .fighter-readout{grid-template-areas:"name health" "levels sync" "bar bar" "meters meters"}.foe-meter svg{width:10px;height:10px}.foe-meter i{height:5px}.foe-meter em{font-size:9.5px;line-height:10px}}
 @media(orientation:landscape) and (max-height:560px){.battle-head .foe .fighter-readout{grid-template-areas:"name levels ." "bar bar bar" "meters meters meters"}}
 @media(orientation:portrait){.battle-head{align-items:start}.foe-meters{margin-top:2px;gap:2px}.battle-head .moves-pill{margin-top:69px}.battle-head.training + #callout{margin-top:66px}}
+/* Tapped a moment early: it goes off as soon as it can (flow.js) */
+.battle-deck .technique.is-next{box-shadow:0 0 0 3px #ffe08a,0 0 14px 2px #ffd05a99}

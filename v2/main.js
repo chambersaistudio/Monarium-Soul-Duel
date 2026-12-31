@@ -78,7 +78,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.16";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.17";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -1029,7 +1029,7 @@ function updateBattleHUD() {
       d.charging && d.charge >= 0.43,
       d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
       d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
-      !!d.p.act, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
+      !!d.p.act, d.p.act?.move, d.queued?.input, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over,
     ];
   const sig = values.join("|");
   if (sig === lastHud) return;
@@ -1063,18 +1063,21 @@ function updateBattleHUD() {
     .querySelector('[data-attack="signature"]')
     .classList.toggle("charged", d.sync >= 100);
   const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0 || d.p.conditions.stun?.left>0;
+  // Attacks flow into each other (flow.js), so a move under way only closes the buttons
+  // when nothing can come out of it.
+  const held = d.loading || !!d.over || d.p.conditions.stun?.left > 0 || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
   for (const move of ["strike", "guard", "step"]) {
     const el = screen.querySelector('[data-attack="' + move + '"]');
-    const unavailable = busy || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && d.aura < COMBAT.guardCost) ||
+    const unavailable = held || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && d.aura < COMBAT.guardCost) ||
       (move === "step" && (d.stepLock > 0 || d.aura < COMBAT.stepCost));
     // aria-disabled retains pointer capture when a held guard starts.
     el.setAttribute("aria-disabled", String(unavailable));
     el.querySelector("small").textContent = move === "strike"
-      ? d.p.basicLock > 0 ? d.p.basicLock.toFixed(1) + "s" : d.p.act ? "Acting" : d.charging ? "Charge" : (basicLimit(d.p.id) - d.p.basicCount) + "/" + basicLimit(d.p.id)
+      ? d.p.basicLock > 0 ? d.p.basicLock.toFixed(1) + "s" : d.charging ? "Charge" : (basicLimit(d.p.id) - d.p.basicCount) + "/" + basicLimit(d.p.id)
       : move === "step" && d.stepLock > 0 ? d.stepLock.toFixed(1) + "s" : (move === "guard" ? "8 Aura" : "Free");
   }
   const burst = screen.querySelector('[data-attack="signature"]');
-  burst.setAttribute("aria-disabled", String(busy || d.sync < 100));
+  burst.setAttribute("aria-disabled", String(held || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
   const air = d.p.act?.hover, orbs = screen.querySelector(".orb-fire"); orbs.hidden = !air || Boolean(d.over) || !beamsLeft(d.p.act); screen.classList.toggle("is-firing", !orbs.hidden);
   if (air) {
@@ -1085,7 +1088,8 @@ function updateBattleHUD() {
   d.p.techniques.forEach((t, i) => {
     const el = screen.querySelector('[data-attack="tech' + i + '"]');
     const left = d.p.cooldowns[i];
-    el.disabled = busy || left > 0 || d.aura < costOf(d.p, t) || d.p.level < t.level || needsStage(d.p, t) || Boolean(t.revive && !d.canRevive(d.p));
+    el.classList.toggle("is-next", d.queued?.input === "tech" + i);
+    el.disabled = held || left > 0 || d.aura < costOf(d.p, t) || d.p.level < t.level || needsStage(d.p, t) || Boolean(t.revive && !d.canRevive(d.p));
     el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : needsStage(d.p, t) ? "Stage " + t.needs : left > 0 ? left.toFixed(1) + "s" : costOf(d.p, t) ? t.cost + " Aura" : "Free";
   });
   const pocket = screen.querySelector('[data-do="duel-bag"]');
@@ -1268,7 +1272,7 @@ screen.addEventListener("pointerdown", (e) => {
   if (el.dataset.attack === "strike") {
     if (duel.beginCharge()) press = e.pointerId;
   } else {
-    const accepted = duel.move(el.dataset.attack);
+    const accepted = duel.move(el.dataset.attack) || duel.queued?.input === "guard";
     if (accepted && el.dataset.attack === "guard") duel.guardHeld = true;
   }
 });
@@ -1367,7 +1371,7 @@ window.addEventListener("keydown", (e) => {
     unlockAudio();
     if (move === "strike") duel.beginCharge();
     else {
-      const accepted = duel.move(move);
+      const accepted = duel.move(move) || duel.queued?.input === "guard";
       if (accepted && move === "guard") duel.guardHeld = true;
     }
   }

@@ -129,3 +129,7 @@ Posted in #monarium-game right after the release (together with 3.14.1).
 ## Dec 30, 2026 · Version 3.16: attacks launch on the tap, and you can read the opponent
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.17: attacks flow into each other, and Pillars follow the stage rules
+
+Posted in #monarium-game right after the release.

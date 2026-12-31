@@ -50,3 +50,5 @@ The same facts are printed to the service log as JSON lines (kept 30 days), so a
 Curses (3.9) are boosts named `Cursed` with a power below 1, so the damage check already counts them. Each new one is also written down as a `curse` word with the number of curses.
 
 Practice against somebody who stands still says nothing about balance (3.13). A record now carries `rival` (normal, idle or guard) and `helped` (infinite HP, Aura or Soul Burst, no cooldowns). `counts()` in `battleLogs.ts` keeps those duels, and older ones where the rival never attacked, out of the move numbers; `standingStill` in the digest says how many there were. Their rule checks still count. Win rates never used practice duels.
+
+Since 3.17 an attack may come out of another one (`v2/flow.js`). The log has its own copy of when that is allowed, of the Aura that comes back from a dropped run (half), and of what each link of a chain is worth (`.85` for each one before it, never under `.55`).

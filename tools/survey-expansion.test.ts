@@ -40,7 +40,7 @@ test('each bonder grows independently, adds partners at two-win intervals and st
 test('new attacks use collision, per-technique cooldowns and real defensive/support outcomes',()=>{
  for(const id of surveyIds)for(let slot=0;slot<4;slot++){
   const d=new Duel(id,'droplet','practice',events);d.ai=Infinity;d.aura=100;d.p.hp=Math.floor(d.p.max*.5);const beforeHP=d.p.hp,t=monari[id].techniques[slot];if(moveType(monari[id],t)==='stand')d.e.x=d.e.homeX=.46;
-  assert.ok(d.move('tech'+slot));assert.equal(d.aura,100-t.cost);assert.equal(d.p.cooldowns.filter(n=>n>0).length,1);assert.equal(d.move('tech'+((slot+1)%4)),false);
+  assert.ok(d.move('tech'+slot));assert.equal(d.aura,100-t.cost);assert.equal(d.p.cooldowns.filter(n=>n>0).length,1);assert.equal(d.move('tech'+slot),false);d.queued=null;
   for(let i=0;i<180;i++)d.update(1/60);assert.ok(Number.isFinite(d.e.hp));
   if(t.kind==='support'){assert.ok(d.p.hp>beforeHP);assert.equal(d.e.hp,d.e.max);}else if(t.clip!=='guard')assert.ok(d.e.hp<d.e.max,id+'/'+slot+' did not contact');
  }

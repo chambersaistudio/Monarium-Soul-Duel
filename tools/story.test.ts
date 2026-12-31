@@ -1,3 +1,4 @@
+import './balance-dom.mjs';
 import { ITEMS } from "../v2/items.js";
 import { BONDERS } from "../v2/bonders.js";
 import { monari as roster } from "../v2/data.js";
@@ -48,4 +49,11 @@ test("after the ending the gate opens both ways, and everyone out in the world h
   for (const [map, [x, y, to]] of Object.entries(engine.GATES) as any) { assert.ok(engine.GATES[to]); const end = route(map, mapOf(map).spawn, { x, y }).at(-1); assert.ok(Math.hypot(end.x - x, end.y - y) < 26, `${map} gate: ${Math.round(end.x)},${Math.round(end.y)}`); }
   for (const [map, list] of Object.entries(engine.PILLAR_POSTS) as any) for (const [who, x, y] of list) { assert.ok(BONDERS[who]?.post, who); assert.ok(BONDERS[who].team.length === 4 && BONDERS[who].team.every((id: string) => (roster as any)[id]), who); const end = route(map, mapOf(map).spawn, { x, y }).at(-1); assert.ok(Math.hypot(end.x - x, end.y - y) < 34, `${who}: ${Math.round(end.x)},${Math.round(end.y)}`); }
   for (const b of Object.values(BONDERS) as any[]) assert.ok(b.team.every((id: string) => (roster as any)[id]), b.name);
+});
+test('every opponent follows the stage rules: nobody is grown before its level',async()=>{
+ const {storyFight}=await import('../v2/story/engine.js') as any,{BEATS}=await import('../v2/story/chapters.js') as any,{openStage}=await import('../v2/stages.js') as any,{Duel}=await import('../v2/duel.js') as any;let seen=0;
+ for(const beat of BEATS)if(beat.fight)for(const level of [5,12,19,20,30,39,40,55]){const save:any={active:'flarepaw',partners:{flarepaw:{level}},party:['flarepaw'],story:{at:0,step:'say',got:[],flags:{},seals:[]}};let f:any;try{f=storyFight(save,beat);}catch{continue;}if(!f?.record?.team)continue;
+  for(const r of f.record.team){seen++;assert.ok(r.anchor<=openStage(r.id,r.level),`${beat.id}: ${r.id} is stage ${r.anchor} at level ${r.level}`);}
+  const first=f.record.team[0],d:any=new Duel('flarepaw',first.id,'trainer',{hint(){},finish(){}},[],{enemy:first,enemyTeam:f.record.team});assert.ok(d.e.topStage<=openStage(d.e.id,d.e.level)&&d.e.stage<=d.e.topStage);}
+ assert.ok(seen>50,'fights were checked: '+seen);
 });
