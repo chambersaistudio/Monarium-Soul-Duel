@@ -57,3 +57,9 @@ test('every opponent follows the stage rules: nobody is grown before its level',
   const first=f.record.team[0],d:any=new Duel('flarepaw',first.id,'trainer',{hint(){},finish(){}},[],{enemy:first,enemyTeam:f.record.team});assert.ok(d.e.topStage<=openStage(d.e.id,d.e.level)&&d.e.stage<=d.e.topStage);}
  assert.ok(seen>50,'fights were checked: '+seen);
 });
+
+test('nobody leaves the picture between two scenes in the same place',()=>{
+  // An upright phone shows about 146 units across and 316 down, with the player a little below the middle.
+  const out=(b:any,[,x,y]:any)=>Math.abs(x-b.at[0])>64||y-b.at[1]>120||y-b.at[1]<-150;let prev:any=null;
+  for(const b of BEATS as any[]){if(prev&&prev.map===b.map&&!prev.travel)for(const c of b.cast||[]){const was=(prev.cast||[]).find((p:any)=>p[0]===c[0]);if(was&&!out(prev,was))assert.ok(!out(b,c),`${prev.id} > ${b.id}: ${c[0]} walks out of the picture`);}prev=b;}
+});

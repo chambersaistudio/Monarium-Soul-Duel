@@ -401,7 +401,7 @@ export const CHAPTERS = Object.freeze([
       won: [
         ['', 'Lucian finally lets go.'],
         ['', 'For the first time in years, the other half of Luminox breathes on its own.'] ] },
-    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', auto: 400, friend: [820, 384], shake: true, cast: [['lucian', 1010, 350]], say: [
+    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', auto: 400, friend: [850, 372], shake: true, cast: [['lucian', 916, 306]], say: [
       ['', 'Luminox stands up. It’s enormous, and as dark as the night sky. It doesn’t recognize any of you.'],
       ['lucian', 'Luminox! It’s me! It’s Lucian!'],
       ['', 'It looks at him like he’s a stranger.'],

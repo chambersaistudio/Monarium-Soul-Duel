@@ -4,6 +4,7 @@ import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
 import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
+import { BONDERS } from "./bonders.js";
 import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
@@ -255,7 +256,7 @@ export class Field {
     // Something shining is picked up by walking over it. A full bag leaves it there.
     if (this.save.starter && traveled > 0) { const f = this.finds().find(f => distance(this.pos, f) < 15); if (!f) this.passed = ""; else if (this.passed !== f.key) { this.passed = f.key; if (this.events.find?.(f.key)) { this.found = null; note(784, .12, .05, "sine"); } } }
     const places=this.save.campaignRevision?Object.keys(this.landmarks):["camp","shrine","arena",...(this.save.stage>=3?["erix"]:[])];
-    this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34).sort((a,b)=>(b==="story")-(a==="story")||distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
+    this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34&&this.anyone(k)).sort((a,b)=>(b==="story")-(a==="story")||distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
     if(this.save.campaignRevision&&this.save.renzoDone&&traveled>0&&this.encounterGrace===0&&inHabitat(this.map,this.pos.x,this.pos.y)&&!this.encounterPending){
       this.encounterDistance+=traveled;
       if(this.encounterDistance>=this.encounterThreshold){this.encounterDistance=0;this.encounterPending=true;this.events.encounter?.();}
@@ -275,6 +276,12 @@ export class Field {
       const twice = new Set(); for (const p of this.folk.list) { if (twice.has(p.id)) p.key = p.id + ":" + p.x; twice.add(p.id); }
       if (before) this.walkOns.leave(before, this.folk.list); }
     return this.folk.list;
+  }
+  // Nobody can be talked to at a spot where nobody is standing. The field station and the emptied camp are places, so they always answer.
+  anyone(spot) {
+    if (!this.save.campaignRevision || ["camp", "grunt"].includes(spot)) return true;
+    const home = this.region.npcs.some(([, at]) => at === spot);
+    return !(home || Object.hasOwn(BONDERS, spot)) || this.people().some(p => p.spot === spot);
   }
   // Someone the story has elsewhere, or close by, is not also at their usual place.
   absent(p) { if (!this.save.story) return false; const beat = beatOf(this.save); if (["siege", "station", "lucian", "five"].includes(beat?.id)) return true; return castOf(this.save).some(c => c.id === p.id || distance(c, p) < 16); }
