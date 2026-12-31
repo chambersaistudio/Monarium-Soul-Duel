@@ -111,11 +111,14 @@ def monari(folder, names):
 
 
 # Where the face is on each 1024 px solo card: left, top, side.
+VIVID = set("frostrend glaciarion lavyke volkrax volkarax mosslet golemoss gaialith vivix-flora zephyrael halotus aquarion tidelash".split())
 FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (330, 10, 400), "flareodon": (305, 0, 560), "scorchodon": (30, 10, 420),
          "sproutodon": (245, 10, 590), "thornadon": (200, 40, 450), "sylvatitan": (250, 20, 430), "inferx": (85, 215, 500), "inferx-reaper": (250, 0, 410),
          "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370),
          "puffri": (195, 8, 690), "airi": (400, 5, 480), "skyri": (320, 5, 450), "sylphox": (560, 60, 464), "zephyroo": (470, 85, 545),
          "ragrin": (200, 78, 590), "harlegrin": (300, 25, 520), "maligrin": (270, 15, 470),
+         # Version 3.29
+         "frostrend": (345, 5, 460), "glaciarion": (375, 20, 400), "lavyke": (570, 110, 450), "volkrax": (610, 10, 400), "volkarax": (420, 90, 400), "mosslet": (170, 10, 600), "golemoss": (310, 10, 400), "gaialith": (310, 5, 400), "vivix-flora": (240, 20, 500), "zephyrael": (400, 20, 400), "halotus": (240, 10, 530), "aquarion": (290, 30, 390), "tidelash": (430, 50, 380),
          # Version 3.26
          "aevorite": (290, 0, 550), "ashkin": (480, 170, 510), "astravane": (480, 80, 400), "basalisk": (470, 10, 490), "boltit": (270, 0, 690), "borealune": (290, 40, 440),
          "brambuck": (330, 0, 540), "brushare": (320, 0, 620), "chronibun": (200, 10, 680), "cindermolt": (600, 250, 420), "coalboar": (380, 50, 640), "cosmit": (180, 20, 780),
@@ -146,7 +149,7 @@ def cards(folder, names):
             continue
         image = Image.open(path).convert("RGBA"); x, y, side = FACES[name]
         face = np.array(image.crop((x, y, x + side, y + side))); face[face[..., 3] < 24] = 0
-        if name in WILD: face = alone(face)
+        if name in WILD or name in VIVID: face = alone(face)
         save(Image.fromarray(face, "RGBA").resize((512, 512), Image.LANCZOS), KEYS / name / "portrait.webp")
         save(fit(tidy(image), 768, 768, (752, 752), None), KEYS / name / "art.webp")
         print(name, "card")

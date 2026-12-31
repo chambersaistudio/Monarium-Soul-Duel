@@ -203,3 +203,7 @@ Posted in #monarium-game right after the release. 202 Codex entries. New lines: 
 ## Dec 31, 2026 · Version 3.28: Ignirith, titles and ranks
 
 Posted in #monarium-game right after the release. Ignirith joins Cade (203 Codex entries). Lunaire is Wind and Light, and Blackhawk's whole team flies. `v2/standing.js` holds every title and the ladder: Rookie, Field Bonder, Ranger, Vanguard, Warden, Pillar. Contractors, freelancers and the unregistered stand outside it.
+
+## Dec 31, 2026 · Version 3.29: redraws, Destroyer Thunder, the axe and the giant
+
+Thirteen Monari redrawn in the official Clean Cel Anime style, Arclaw's Destroyer Thunder and purple Soul Burst, Thundrax's tail axe, Lunaire at third-evolution size with Black Hurricane, Obsidian Dive and a reworked Predator Current. 364 of 368 checks pass; the four known crisp art checks remain.

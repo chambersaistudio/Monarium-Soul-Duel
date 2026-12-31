@@ -67,7 +67,7 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc" };
+const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc" };
 // A move that is one motion over and over: a spinning top, two blades going up and down. The
 // poses take turns for as long as it lasts, on the way in and while it waits.
 const whirlOf = (id, action) => { const w = action.technique?.whirl; return w && sheetsFor(id).includes(w.poses[0][0]) ? w : null; };
@@ -80,8 +80,6 @@ const RESTAGE = {
   // Fists and kicks only. c1 and c2 are his two straights, c3 the uppercut, c4 the kick. b5 is his open mouth: only breath uses it.
   inferlore: [[/\bb2\.\w+\.\w+/g, "c3.rise.fist"], [/\ba2\.jab\.palm/g, "c1.lunge.fist"], [/\bb5\b(?!\.brace)/g, "c2"], [/\ba2\b/g, "c1"], [/\.palm\b/g, ".fist"]],
   voltrikane: [[/\ba3 \w+/g, "r run"]], serpentide: [[/\ba3 \w+/g, "c1 slither"]],
-  // Swords, not kicks: b2 is a kick.
-  tidelash: [[/\bb2\.\w+\.\w+/g, "b5.lunge.claw"]],
   // He never touches the ground: a1 is his flying kick, not a crouch.
   arachnixor: [[/\ba1\b(?!\.\w+\.kick)/g, "b1"]],
 };

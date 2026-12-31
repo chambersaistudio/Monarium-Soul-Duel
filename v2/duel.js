@@ -6,11 +6,12 @@ import { soulElement } from "./soul-element.js";
 import { GRAVITY, makeZones, pressed, tickZones, zoneAt } from "./zones.js";
 import { drawZones, drawBelt, drawAsleep } from "./fx/zones.js";
 import { ROCK_MOVE, awakeSkin, awakePower, awakeningOf, rockGuard, whyNotAwaken } from "./awaken.js";
+import { VIOLET } from "./status-moves.js";
 import { CURSE, addCurse, cursesOn, drawCurses, drawPin, isDoll, wokenStage } from "./curse.js";
-import { abilitiesOf, activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost, blooming, costOf } from "./abilities.js";
+import { abilitiesOf, activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost, sharp, blooming, costOf } from "./abilities.js";
 import { dazzle, drawDazed, drawGlare, strayOf } from "./blind.js";
 import { drawShell, shellStrength } from "./fx/shell.js";
-import { drawSignature } from "./fx/signature.js";
+import { drawLock, drawOvercharge, drawSignature } from "./fx/signature.js";
 import { ASCENSION, asStage, elementsAt, isForm, statsAt, anchorStage, highestStage, openStage, needsStage, stageName, stagePower, stageLabel, stageRegen, stageRule, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER, weatherBoost, drawWeather, chilled } from "./weather.js";
 import { drawMorph, MORPH_TIME, MORPH_SWAP } from "./fx/ascend.js";
@@ -397,7 +398,7 @@ export class Duel {
   attack(actor, move, technique = null) {
     // Internal action constructor; gameplay inputs (including AI) use startAction.
     const opponent = actor === this.p ? this.e : this.p;
-    const origin = combatPose(actor), aim = combatPose(opponent), stray = technique?.kind === "support" || move === "guard" || move === "step" ? 0 : strayOf(actor, () => this.random());
+    const origin = combatPose(actor), aim = combatPose(opponent), stray = technique?.kind === "support" || move === "guard" || move === "step" || actor.boosts?.some(b => b.lock) ? 0 : strayOf(actor, () => this.random());
     const basic = !technique && move==="strike" ? basicFor(skinOf(actor), actor.basicCount) : null;
     const plan = !technique && move === "signature" ? burstFor(skinOf(actor)) : null;
     const spec = technique ? null : move === "heavy" ? monari[actor.id].charged : move === "signature" ? plan ? { ...monari[actor.id].burst, ...plan } : monari[actor.id].burst : null;
@@ -416,6 +417,9 @@ export class Duel {
     // From the air it flies over; from the ground it can jump up at somebody floating.
     if (actor.act.kind === "melee" && actor.act.profile.travel > 0) { Object.defineProperty(actor.act, "foe", { value: opponent, enumerable: false }); actor.act.air = flying(actor); actor.act.leap = !actor.act.air && leapable(opponent); }
     actor.act.element = attackElement(monari[actor.id], actor.act);
+    // Destroyer Thunder: while it lasts, Basic and Charged attacks are Thunder as well.
+    const violet = actor.boosts?.some(b => b.violet); if (violet && ["strike", "heavy"].includes(move)) actor.act.element = "thunder";
+    if ((violet || technique?.boost?.violet || move === "signature" && VIOLET.has(actor.id)) && actor.act.element === "thunder") actor.act.violet = true;
     actor.act.motion = technique?.motion ?? basic?.motion ?? spec?.motion ?? null;
     if (spec?.hover) startHover(actor.act, spec.hover);
     actor.act.web = Boolean(spec?.web);
@@ -481,7 +485,7 @@ export class Duel {
     }
     // An illusion takes the whole attack. The ground is everywhere at once and a
     // Soul Burst feels for the Soul, so neither is ever fooled.
-    const fake = action.fooled ? null : target.boosts?.find(b => b.decoys > 0);
+    const fake = action.fooled || actor.ability.sees ? null : target.boosts?.find(b => b.decoys > 0);
     if (action.fooled) return false;
     if (fake && target.act?.move !== "guard" && move !== "signature" && this.attackFacts(actor, action).delivery !== "ground") {
       action.fooled = true; this.watch("word", "illusion", target, action.technique?.id || move); fake.decoys--; if (!fake.decoys) target.boosts = target.boosts.filter(b => b !== fake);
@@ -503,7 +507,7 @@ export class Duel {
     // Spatial contact is authoritative. Sync affects strength/crit, never makes
     // an on-screen collision mysteriously miss or guarantees a spatial miss hits.
     const closing = action.basic && action.contactIndex >= action.contacts.length && action.kind === "melee" || action.basic && action.kind === "projectile" && action.shotIndex >= action.shots.length;
-    const sore = easyToCrit(target), critical = !blocked && this.random() < Math.min(.20 + sore, sore + odds.critical + (actor.ability.critical ?? 0) + (closing ? action.basic.gift?.critical ?? 0 : 0));
+    const sore = easyToCrit(target), critical = !blocked && this.random() < Math.min(.20 + sore + sharp(actor), sore + odds.critical + (actor.ability.critical ?? 0) + sharp(actor) + (closing ? action.basic.gift?.critical ?? 0 : 0));
     let value = action.technique?.power ?? { strike: 11, heavy: 19, cast: 22, signature: 35 }[move];
     if (!Number.isFinite(value)) return false;
     if (action.basic?.worth) value *= action.basic.worth;
@@ -598,7 +602,7 @@ export class Duel {
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + shown, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
     const impactLife = rigImpactLife(actor.id, action);
-    this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, element: action.element,
+    this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, element: action.element, violet: action.violet,
       life: impactLife, duration: impactLife, kind: action.kind, n: action.contactIndex, dir: action.dir, blocked });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
@@ -992,7 +996,7 @@ export class Duel {
     const place = placeOnScreen(this.p, this.e, this.room), screenX = x => left + place(x) * span;
     // A grown body stands a little further in, so its wings and tail stay on a phone screen.
     const inward = actor => (actor.stage || 1) > 1 && !this.room ? (actor === this.p ? 1 : -1) * size * .075 * (actor.stage - 1) : 0;
-    for (const a of [this.p, this.e]) { const act = a.act; if (act?.move !== "signature" || a.hp <= 0) continue; const sec = act.t, left = act.duration - act.t; drawSoulStage(ctx, { w, h, x: screenX(combatPose(a).x) + inward(a), ground: horizon, size: size * battleVisualScale(skinOf(a)), ink: inkFor(a.id, act.element), k: Math.min(1, sec / .22, left / .35), time: this.clock }); }
+    for (const a of [this.p, this.e]) { const act = a.act; if (act?.move !== "signature" || a.hp <= 0) continue; const sec = act.t, left = act.duration - act.t; drawSoulStage(ctx, { w, h, x: screenX(combatPose(a).x) + inward(a), ground: horizon, size: size * battleVisualScale(skinOf(a)), ink: inkFor(a.id, act.element, act.violet), k: Math.min(1, sec / .22, left / .35), time: this.clock }); }
     ctx.save();
     if (this.shake > 0)
       ctx.translate(
@@ -1132,7 +1136,7 @@ export class Duel {
       // The biggest moves borrow the same stage, at a smaller size.
       const act = actor.act, own = act?.kind === "area" ? act.technique?.grand : "", plan = own ? { look: own, kind: "area" } : act?.plan; if (!plan?.look) continue;
       const scale = own ? act.technique.grandScale ?? .66 : 1, end = plan.kind === "area" ? act.contacts[0] : plan.finale.at(-1).at, s = act.t - end * act.duration, unit = Math.min(span * .40, horizon * .46) * scale;
-      const grand = { look: plan.look, scale, ink: inkFor(actor.id, plan.element || act.element), at: plan.kind === "area" ? act.aimX : act.markX ?? combatPose(enemy).x, side: enemy === this.p ? 1 : -1, home: combatPose(actor).x, since: this.clock - s };
+      const grand = { look: plan.look, scale, ink: inkFor(actor.id, plan.element || act.element, act.violet), at: plan.kind === "area" ? act.aimX : act.markX ?? combatPose(enemy).x, side: enemy === this.p ? 1 : -1, home: combatPose(actor).x, since: this.clock - s };
       if (s < 0) drawGrand(ctx, { ...grand, x: screenX(grand.at) + inward(enemy), from: screenX(grand.home) + inward(actor), ground: horizon, unit, s, time: this.clock });
       else if (!act.shownGrand) { act.shownGrand = true; (this.grands ||= []).push({ ...grand, inward: inward(enemy) }); }
     }
@@ -1146,6 +1150,9 @@ export class Duel {
     }
     for (const actor of [this.p, this.e]) { const cursed = actor.boosts?.find(b => b.curse); if (cursed && actor.hp > 0) drawCurses(ctx, cursed, screenX(combatPose(actor).x) + inward(actor), Math.max(h * .19, horizon - size * battleVisualScale(skinOf(actor)) * 1.01), size, this.clock); }
     for (const actor of [this.p, this.e]) if (actor.act?.technique && actor.hp > 0) { drawSignature(ctx, actor.act, screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor)), actor.act.dir || (actor === this.p ? 1 : -1), this.clock); }
+    for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) { if (actor.hp <= 0) continue; const over = actor.boosts?.find(b => b.violet), lock = actor.boosts?.find(b => b.lock);
+      if (over) drawOvercharge(ctx, over, screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor)), this.clock);
+      if (lock && enemy.hp > 0) drawLock(ctx, lock, screenX(combatPose(enemy).x) + inward(enemy), enemy.box ? (enemy.box.top + horizon - rise(enemy)) / 2 : horizon - rise(enemy) - size * .4, size, this.clock); }
     drawZones(ctx, this.zones, { screenX, horizon, span, size, time: this.clock, sizeOf: visualSize, inward, rise });
     for (const actor of [this.p, this.e]) if (actor.hp > 0) { const at = [screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor))]; if (actor.awake?.rocks > 0) for (const front of [false, true]) drawBelt(ctx, actor.awake, ...at, this.clock, front); if (actor.conditions?.sleep?.left > 0) drawAsleep(ctx, ...at, this.clock, actor.box, h); }
     // The six stones of the shield stay out for as long as it protects him. While another move is using them, they do that.

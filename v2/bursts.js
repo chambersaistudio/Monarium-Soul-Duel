@@ -88,8 +88,8 @@ export const BURSTS = {
   arclaw: "a2:claw b2^claw a5:claw b4~claw / bolt:b5 / bolt>b7_claw",
   joltling: "a2:claw b2:horn a5:tail / - / bolt>b6.rise",
   drakolt: "a2:claw b2:horn a5:blade / breath:b5 / bolt>b6.rise",
-  thundrax: "a2:claw b2:horn a2:claw a5:blade / breath:b5 / storm>b6.rise",
-  lunaire: "a2:beak b2:kick a5~wing / feather:b5,a2 / tornado>b7_kick",
+  thundrax: "c4:axe c5^axe c7:axe c2>c3_axe / breath:b5 / thunderaxe>c8>c3_axe",
+  lunaire: "a2:beak b2:kick a5~wing / wave:c4 / eclipse>c2>c1_beak",
   cindralis: "- / feather:b5,a2 / pillar>b6.rise",
   ignirith: "a2:claw b2^claw a5:tail b4~kick / breath:b5 / pillar>b7>b3_fist",
   nebul: "a2:punch b2^punch a5:tail / breath:b5 / hole>b6.rise",
@@ -194,7 +194,7 @@ export const BURSTS = {
 // Seconds: the first hit, between hits, before the shots, between shots, before the end, after it.
 const T = { hit: .17, turn: .44, shot: .30, brew: .60, rest: .60 };
 const SHARE = { open: .45, shots: .28, end: .34 };
-const LOOKS = "peak pillar geyser bolt tornado ice crystal beam claws hole bloom blades shock slash petals leafstorm vines crater tsunami typhoon storm".split(" ");
+const LOOKS = "peak pillar geyser bolt tornado ice crystal beam claws hole bloom blades shock slash petals leafstorm vines crater tsunami typhoon storm thunderaxe eclipse".split(" ");
 const made = new Map();
 // Everything duel.js and choreo.js need to play it, or null for one without a row.
 export function burstFor(skin) {

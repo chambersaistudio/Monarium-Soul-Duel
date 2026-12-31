@@ -3651,7 +3651,7 @@
 | 3 | Palm Coil ★ | Thunder | Special | Long range | 21 | 20 | 4.8s | Damage only. |
 | 7 | Circuit Spin ★ | Thunder | Physical | Counter | 24 | 22 | 6s | 100% chance to Stun for 0.3s |
 | 10 | Thunder Talons ★ | Thunder | Physical | Run-up | 27 | 24 | 6.4s | Damage only. |
-| 15 | Charge the Coils | Thunder | Status | Support | — | 15 | 12s | Damage +24% for 7s |
+| 15 | Destroyer Thunder | Thunder | Status | Support | — | 24 | 20s | Damage +45% for 10s |
 | 20 | Spark Bolt | Thunder | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 25 | Crossing Talons | Dark | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 | 30 | Arc Claw | Thunder | Physical | Run-up | 22 | 22 | 4s | Damage only. |
@@ -3694,16 +3694,17 @@
 | 15 | Smell of Rain | Thunder | Status | Support | — | 16 | 14s | Damage +12% for 8s · Brings rain for 12s |
 | 20 | Spark Bolt | Thunder | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
-| 30 | Volt Rush | Thunder | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 30 | Skyfall Fang | Thunder | Physical | Run-up | 34 | 27 | 7.5s | Damage only. |
 | 35 | Static Ground | Thunder | Status | Support | — | 18 | 14s | Thunder attacks +25% for 15s, for everyone |
-| 40 | Arc Claw | Thunder | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 40 | Thunder Cleaver | Thunder | Physical | Run-up | 43 | 30 | 7.5s | Damage only. |
 | 45 | Fang Snap | Dark | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync |
-| 50 | Twin Sparks | Thunder | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 50 | Dragon’s Verdict | Dark | Physical | Run-up | 46 | 35 | 10s | 100% chance to Cut for 6s |
 | 55 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
-| 60 | Skyfall Fang | Thunder | Physical | Run-up | 34 | 27 | 7.5s | Damage only. |
+| 60 | Storm Wheel | Thunder | Physical | Counter | 40 | 28 | 9s | Damage only. |
 | 65 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 70 | Dragon’s Verdict | Dark | Physical | Run-up | 46 | 35 | 10s | 100% chance to Cut for 6s |
+| 70 | Worldsplitter | Thunder | Physical | Ground strike | 55 | 42 | 15s | 100% chance to Stun for 0.6s |
 | 90 | Thunder Court | Thunder | Special | Ground strike | 60 | 58 | 22s | 100% chance to Stun for 0.6s |
+| 999 | Arc Claw | Thunder | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
 | 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
@@ -3714,6 +3715,8 @@
 | 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 | 999 | Static Breath | Thunder | Special | Long range | 28 | 28 | 6s | 100% chance to Stun for 0.25s |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Twin Sparks | Thunder | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Volt Rush | Thunder | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Voltage Wave | Thunder | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 
 ## Lunaire
@@ -3735,21 +3738,23 @@
 | 7 | Crescent Turn ★ | Wind | Physical | Counter | 24 | 21 | 5.8s | 100% chance to Cut for 5s |
 | 10 | Talon Break ★ | Wind | Physical | Run-up | 28 | 25 | 6.6s | Damage only. |
 | 15 | Hawk’s Mark | Wind | Status | Support | — | 15 | 12s | Damage +20%, Speed +12% for 7s |
-| 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 20 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 25 | Flash Burst | Light | Status | Support | — | 18 | 12s | A guard keeps it out |
-| 30 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 30 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
 | 35 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
-| 40 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
+| 40 | Twin Suns | Light | Special | Long range | 33 | 26 | 7s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 45 | Dawn Ground | Light | Status | Support | — | 18 | 14s | Light attacks +25% for 15s, for everyone |
-| 50 | Twin Suns | Light | Special | Long range | 33 | 26 | 7s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 50 | Black Hurricane | Wind | Special | Ground strike | 37 | 28 | 9s | Pushes back on a clean hit |
 | 55 | Slipstream Rush | Wind | Physical | Run-up | 23 | 22 | 6.5s | Speed doesn’t matter: always this fast |
-| 60 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 60 | King of the Skies | Wind | Physical | Run-up | 46 | 35 | 10s | Target takes NaN% more damage for 6s |
 | 65 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 70 | King of the Skies | Wind | Physical | Run-up | 46 | 35 | 10s | Target takes NaN% more damage for 6s |
+| 70 | Obsidian Dive | Wind | Physical | Ground strike | 52 | 40 | 14s | Damage only. |
 | 90 | Sky Without End | Wind | Special | Ground strike | 60 | 58 | 22s | Pushes back on a clean hit |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Gust Bolt | Wind | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Wind Ward | Wind | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 
 ## Cindralis

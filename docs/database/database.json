@@ -19736,7 +19736,7 @@
     {
      "level": 15,
      "id": "arclaw-charge-up",
-     "name": "Charge the Coils",
+     "name": "Destroyer Thunder",
      "start": false
     },
     {
@@ -19975,8 +19975,8 @@
     },
     {
      "level": 30,
-     "id": "library-thunder-5",
-     "name": "Volt Rush",
+     "id": "joltling-skyfall-fang",
+     "name": "Skyfall Fang",
      "start": false
     },
     {
@@ -19987,8 +19987,8 @@
     },
     {
      "level": 40,
-     "id": "library-thunder-3",
-     "name": "Arc Claw",
+     "id": "joltling-thunder-cleaver",
+     "name": "Thunder Cleaver",
      "start": false
     },
     {
@@ -19999,8 +19999,8 @@
     },
     {
      "level": 50,
-     "id": "library-thunder-1",
-     "name": "Twin Sparks",
+     "id": "joltling-dragons-verdict",
+     "name": "Dragon’s Verdict",
      "start": false
     },
     {
@@ -20011,8 +20011,8 @@
     },
     {
      "level": 60,
-     "id": "joltling-skyfall-fang",
-     "name": "Skyfall Fang",
+     "id": "joltling-storm-wheel",
+     "name": "Storm Wheel",
      "start": false
     },
     {
@@ -20023,14 +20023,20 @@
     },
     {
      "level": 70,
-     "id": "joltling-dragons-verdict",
-     "name": "Dragon’s Verdict",
+     "id": "joltling-worldsplitter",
+     "name": "Worldsplitter",
      "start": false
     },
     {
      "level": 90,
      "id": "ultimate-thunder",
      "name": "Thunder Court",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-3",
+     "name": "Arc Claw",
      "start": false
     },
     {
@@ -20091,6 +20097,18 @@
      "level": 999,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-1",
+     "name": "Twin Sparks",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-5",
+     "name": "Volt Rush",
      "start": false
     },
     {
@@ -20193,8 +20211,8 @@
     },
     {
      "level": 20,
-     "id": "pulse-drive",
-     "name": "Pulse Drive",
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
      "start": false
     },
     {
@@ -20205,8 +20223,8 @@
     },
     {
      "level": 30,
-     "id": "library-light-0",
-     "name": "Gleam Bolt",
+     "id": "gale-shear",
+     "name": "Gale Shear",
      "start": false
     },
     {
@@ -20217,8 +20235,8 @@
     },
     {
      "level": 40,
-     "id": "gale-shear",
-     "name": "Gale Shear",
+     "id": "lunaire-twin-suns",
+     "name": "Twin Suns",
      "start": false
     },
     {
@@ -20229,8 +20247,8 @@
     },
     {
      "level": 50,
-     "id": "lunaire-twin-suns",
-     "name": "Twin Suns",
+     "id": "lunaire-black-hurricane",
+     "name": "Black Hurricane",
      "start": false
     },
     {
@@ -20241,8 +20259,8 @@
     },
     {
      "level": 60,
-     "id": "library-light-9",
-     "name": "Radiant Ward",
+     "id": "lunaire-king-of-the-skies",
+     "name": "King of the Skies",
      "start": false
     },
     {
@@ -20253,8 +20271,8 @@
     },
     {
      "level": 70,
-     "id": "lunaire-king-of-the-skies",
-     "name": "King of the Skies",
+     "id": "lunaire-obsidian-dive",
+     "name": "Obsidian Dive",
      "start": false
     },
     {
@@ -20279,6 +20297,18 @@
      "level": 999,
      "id": "library-wind-0",
      "name": "Gust Bolt",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-light-9",
+     "name": "Radiant Ward",
      "start": false
     },
     {
@@ -21694,7 +21724,7 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
-     "level": 30
+     "level": 20
     },
     {
      "id": "lunepi",
@@ -24205,7 +24235,7 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
-     "level": 20
+     "level": 999
     },
     {
      "id": "lunaraft",
@@ -28590,7 +28620,7 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
-     "level": 60
+     "level": 999
     },
     {
      "id": "lunepi",
@@ -29038,7 +29068,7 @@
     {
      "id": "joltling",
      "name": "Joltling",
-     "level": 40
+     "level": 999
     },
     {
      "id": "nubin",
@@ -29704,7 +29734,7 @@
     {
      "id": "joltling",
      "name": "Joltling",
-     "level": 50
+     "level": 999
     },
     {
      "id": "pangnor",
@@ -30352,7 +30382,7 @@
     {
      "id": "joltling",
      "name": "Joltling",
-     "level": 30
+     "level": 999
     },
     {
      "id": "lambeau",
@@ -30724,7 +30754,7 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
-     "level": 40
+     "level": 30
     },
     {
      "id": "pufflet",
@@ -52918,16 +52948,16 @@
   },
   {
    "id": "arclaw-charge-up",
-   "name": "Charge the Coils",
+   "name": "Destroyer Thunder",
    "element": "Thunder",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
-   "aura": 15,
-   "cooldown": 12,
+   "aura": 24,
+   "cooldown": 20,
    "hits": 1,
-   "effect": "Damage +24% for 7s",
-   "description": "Rubs its claws together until they glow. It hits 24% harder for 7 seconds.",
+   "effect": "Damage +45% for 10s",
+   "description": "The lightning in its claws turns purple. For 10 seconds all of its Thunder hits 45% harder, and its Basic and Charged attacks are Thunder too.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53176,7 +53206,29 @@
     {
      "id": "joltling",
      "name": "Joltling",
-     "level": 60
+     "level": 30
+    }
+   ]
+  },
+  {
+   "id": "joltling-thunder-cleaver",
+   "name": "Thunder Cleaver",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 43,
+   "aura": 30,
+   "cooldown": 7.5,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Takes its own tail in both hands, like an axe. One cut across, one cut up, and then the big one comes down. Only Thundrax can do it.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "joltling",
+     "name": "Joltling",
+     "level": 40
     }
    ]
   },
@@ -53192,6 +53244,50 @@
    "hits": 3,
    "effect": "100% chance to Cut for 6s",
    "description": "Claw, horn, tail. The tail is the verdict. Leaves a Cut.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "joltling",
+     "name": "Joltling",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "joltling-storm-wheel",
+   "name": "Storm Wheel",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 40,
+   "aura": 28,
+   "cooldown": 9,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Holds on to its tail and turns, and turns, and turns. Everybody at the table learns to duck. Only Thundrax can do it.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "joltling",
+     "name": "Joltling",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "id": "joltling-worldsplitter",
+   "name": "Worldsplitter",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 55,
+   "aura": 42,
+   "cooldown": 15,
+   "hits": 1,
+   "effect": "100% chance to Stun for 0.6s",
+   "description": "Holds the axe up until the storm sees it. Then he jumps, and the sky swings it with him. Stuns. Only Thundrax can do it.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53396,6 +53492,28 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
+     "level": 40
+    }
+   ]
+  },
+  {
+   "id": "lunaire-black-hurricane",
+   "name": "Black Hurricane",
+   "element": "Wind",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 37,
+   "aura": 28,
+   "cooldown": 9,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "It beats both wings. Once. Trees lean, roofs leave, and you go with them.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
      "level": 50
     }
    ]
@@ -53412,6 +53530,28 @@
    "hits": 3,
    "effect": "Target takes NaN% more damage for 6s",
    "description": "Beak, feet, wings. You never see it land, because it doesn’t.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "id": "lunaire-obsidian-dive",
+   "name": "Obsidian Dive",
+   "element": "Wind",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 52,
+   "aura": 40,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "The sky goes dark. That isn’t a cloud. That’s Lunaire, and it’s coming straight down.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -56822,9 +56962,10 @@
   {
    "id": "lunaire-passive",
    "name": "Predator Current",
-   "description": "It feels every move in the air. Attacks hit 14% harder while the target is below 40% health.",
+   "description": "It feels every move in the air, so illusions never fool it. A clean hit locks on for 8 seconds: nothing misses, everything hits 12% harder, and it lands 15% more critical hits. It can lock on again after 12 seconds.",
    "rules": [
-    "While the target is below 40% HP: damage +14%"
+    "Always: illusions don’t fool it",
+    "On landing an attack: damage +12%, critical chance +15 points, nothing misses for 8s, at most every 12s"
    ],
    "usedBy": [
     {

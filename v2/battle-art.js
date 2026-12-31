@@ -810,6 +810,7 @@ export function drawMoveFX(
 // `path`: how far it has visibly come from the mouth or hand, in radii, and which way it points.
 // One move, one look: the pattern of its technique (fx/looks.js) decides how many fly and how.
 export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
+  violet = Boolean(shot.action.violet);
   const technique = shot.action.technique, look = lookOf(technique), motion = technique?.motion || shot.action.motion;
   if (look === "plain" || !path || technique.web || technique.blast) return drawOneShot(ctx, shot, x, y, radius, time, path);
   const ink = (technique.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element)) || elementInk(shot.action.element), little = { ...shot, distance: 9, action: { ...shot.action, technique: { ...technique, id: "part", variantOf: null, motion: "twins" } } };
@@ -906,7 +907,7 @@ function drawOneShot(ctx, shot, x, y, radius, time, path = null) {
 // Presentation samples the live action, never a timer-created target position.
 // No opponent coordinate is accepted by this API: misses must look like misses.
 export function drawLiveActionFX(ctx, args) {
-  const {actor, action:a, x, y, aimX, groundY, size, span, across = 0, time} = args;
+  const {actor, action:a, x, y, aimX, groundY, size, span, across = 0, time} = args; violet = Boolean(a?.violet);
   const p = a && ink[actor.id] ? inkFor(actor.id, a.element) : null;
   if (!p || !a || !(size > 0) || !(span > 0)) return;
   // Species with an authored rig draw their own choreography for the move.
@@ -1081,7 +1082,7 @@ export function drawLiveBackFX(ctx, args) {
 const time0=hit=>hit.x*7+1-hit.life;
 // Only collision-earned impacts get a flash; no effect can invent a hit.
 export function drawLiveImpact(ctx, hit, x, y, span) {
-  const p=ink[hit.id]&&inkFor(hit.id,hit.element);if(!p)return;
+  violet=Boolean(hit.violet);const p=ink[hit.id]&&inkFor(hit.id,hit.element);if(!p)return;
   if(drawRigImpact(ctx,hit,x,y,span))return;
   const u=clamp(1-hit.life/(hit.duration||.2)),r=span*(hit.move==='signature'?.02+.06*burst(u):.012+.040*burst(u));
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-u;
@@ -1131,5 +1132,8 @@ const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b
 // Neutral body blow, wears that element's colours, so a Thunder move from a
 // steel bird is yellow and a plain bite never looks like fire.
 const elementInks=new Map();
-export function inkFor(id,element){const key=String(element||HOME[id]||'neutral').toLowerCase();if(!HOME[id]||key===HOME[id]||(key==='stone'&&GEM.has(id)))return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
-function elementInk(element){const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}
+// Destroyer Thunder: the same lightning, in purple. Set by each drawing from its own attack.
+let violet=false;
+const VIOLET_INK=Object.freeze({deep:'#1b0540',dark:'#4c12b8',mid:'#a044ff',light:'#dcb0ff',white:'#ffffff'});
+export function inkFor(id,element,purple=violet){const key=String(element||HOME[id]||'neutral').toLowerCase();if(purple&&key==='thunder')return VIOLET_INK;if(!HOME[id]||key===HOME[id]||(key==='stone'&&GEM.has(id)))return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
+function elementInk(element){if(violet&&element==='thunder')return VIOLET_INK;const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}

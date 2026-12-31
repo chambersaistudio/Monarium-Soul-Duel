@@ -5,6 +5,23 @@ import { TAU, clamp01, diamond, easeOut, phase, rand, ringStroke, smooth, softDi
 const fade = (c, k, draw) => { if (k <= 0) return; c.save(); c.globalAlpha *= Math.min(1, k); draw(); c.restore(); };
 const star = (c, x, y, r, time, n) => { softDisc(c, x, y, r * 3, "#c79bff", .7); for (const [q, color] of [[1.2, "#3a1f78"], [1, "#a66bff"], [.74, "#e9d4ff"], [.46, "#ffffff"]]) { c.fillStyle = color; c.beginPath(); c.arc(x, y, r * q, 0, TAU); c.fill(); } c.lineCap = "round"; for (let i = 0; i < 2; i++) ringStroke(c, x, y, r * 1.7, r * .5, i ? "#ffffff" : "#ffd98a", r * .14, time * 6 + n + i * 3, time * 6 + n + i * 3 + 2.3); };
 const tongue = (c, x, y, w, h, bend, color) => { c.beginPath(); c.moveTo(x - w, y); c.quadraticCurveTo(x - w * .9, y - h * .5, x + bend, y - h); c.quadraticCurveTo(x + w * 1.1, y - h * .45, x + w, y); c.closePath(); c.fillStyle = color; c.fill(); };
+// Destroyer Thunder: purple lightning runs over the whole body until it has burnt out.
+export function drawOvercharge(c, boost, x, y, size, time) {
+  const k = Math.min(1, boost.left / .8), beat = Math.floor(time * 20); fade(c, k, () => {
+    softDisc(c, x, y - size * .42, size * .62, "#8a2bff", .20); c.lineCap = "round"; c.lineJoin = "round";
+    for (let i = 0; i < 2; i++) { const u = (time * 1.1 + i / 2) % 1; fade(c, 1 - u, () => ringStroke(c, x, y, size * (.18 + .42 * u), size * (.035 + .07 * u), i ? "#e6c4ff" : "#a044ff", size * .018)); }
+    for (let i = 0; i < 6; i++) { if (rand(i, beat) < .35) continue; const a = rand(i, beat + 1) * TAU, px = x + Math.cos(a) * size * .24, py = y - size * (.42 + .30 * Math.sin(a)), turn = a + (rand(i, beat + 2) - .5) * 2.4;
+      const path = []; for (let n = 0; n < 5; n++) path.push([px + Math.cos(turn) * size * .075 * n + (rand(n + i * 7, beat) - .5) * size * .09, py + Math.sin(turn) * size * .075 * n + (rand(n + i * 7, beat + 3) - .5) * size * .09]);
+      for (const [w, color] of [[.030, "#3d0a96"], [.017, "#b060ff"], [.007, "#ffffff"]]) { c.beginPath(); for (const p of path) c.lineTo(...p); c.strokeStyle = color; c.lineWidth = size * w; c.stroke(); } }
+    for (let i = 0; i < 8; i++) { const q = (time * 1.3 + rand(i)) % 1; fade(c, 1 - q, () => diamond(c, x + (rand(i, 2) - .5) * size * .7, y - size * (.05 + .85 * q), Math.PI / 2, size * .05, size * .010, i % 2 ? "#ffffff" : "#c07bff")); }
+  });
+}
+// Predator Current: two golden brackets that close on the target and stay there.
+export function drawLock(c, boost, x, y, size, time) {
+  const in_ = easeOut(phase(8 - boost.left, 0, .35)), k = Math.min(in_, boost.left / .5), r = size * (.30 + .55 * (1 - in_)) * (1 + .03 * Math.sin(time * 6)); fade(c, k * .75, () => { c.lineCap = "butt";
+    for (const [w, color] of [[.036, "#2a1a04"], [.018, "#ffc93a"]]) { for (let i = 0; i < 4; i++) { const a = time * .8 + i * TAU / 4; ringStroke(c, x, y, r, r, color, size * w, a + .22, a + TAU / 4 - .22); } for (let i = 0; i < 4; i++) { const a = -time * .5 + i * TAU / 4 + .78; c.beginPath(); c.moveTo(x + Math.cos(a) * r * .80, y + Math.sin(a) * r * .80); c.lineTo(x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55); c.strokeStyle = color; c.lineWidth = size * w; c.stroke(); } }
+  });
+}
 export function drawSignature(c, act, x, y, size, dir, time, hand) {
   const t = act?.technique; if (!t || act.phase === "approach" && !t.revs && !t.claws) return; const u = act.t / act.duration;
   if (t.spheres) {

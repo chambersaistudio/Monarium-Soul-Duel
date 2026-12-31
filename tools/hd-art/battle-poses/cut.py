@@ -39,7 +39,7 @@ SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
 SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952,
          ("pyrotorch", "c"): .84, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04,
          # Drawn four to a picture, so twice as big as the rest.
-         ("noctfel", "c"): .52, ("peblune", "c"): .69}
+         ("noctfel", "c"): .52, ("peblune", "c"): .69, ("thundrax", "c"): .71, ("lunaire", "c"): .60}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
@@ -47,7 +47,7 @@ MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
           ("shadynt", "a", 6), ("shadynt", "a", 8), ("shadynt", "b", 1), ("shadynt", "b", 8), ("shadrift", "b", 1),
           ("shadereave", "a", 8), ("shadereave", "b", 1), ("shadereave", "b", 8)}
 # Version 3.7 sheets: hits drawn falling the wrong way, and slams that face away.
-MIRROR |= {(skin, "a", 8) for skin in """mu mueclis frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
+MIRROR |= {(skin, "a", 8) for skin in """mu mueclis thundrileon-attack boltling stormtalon quartzen
     gravarok lunovir pyrumew pyranima seraphox aurelis vivix noxvane""".split()}
 MIRROR |= {("voltiger", "b", 3)}
 # Drawn looking away from the opponent (version 3.11).
@@ -77,6 +77,7 @@ WILD = set("""nubin duskle ashkin boltit pebblit frostkit mossprig shadowkit cos
 WILD |= set("""lumikid rubilith solenoris fernling verdrake gladiaroth lynxor voltlynx voltabby monarion monarium breezfur
      skystrike rhinkit ferrohorn bastorhin arclaw splashit ripperun shadowfin joltling drakolt thundrax lunaire cindralis nebul astriven astriven-divine gravlet gravenor umbrevane umbralord ignirith""".split())
 STAGES |= WILD
+STAGES |= {"lavyke"}  # 3.29: its old everyday clips are gone, poses are all it has
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia",
          "inferx", "inferx-reaper", "hell-sovereign", "flarevoltus", "sylphox", "halotus", "noctyst", "astriven", "astriven-divine"}
@@ -88,6 +89,8 @@ FINISHED = set("""arachnixor ragrin harlegrin maligrin flarepaw pyrotorch inferl
     voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide mosslet golemoss gaialith noctyst vivix-flora
     sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
 FINISHED |= WILD
+# Version 3.29: redrawn with Sunburst 2.6 to match the vivid ones.
+FINISHED |= set("""frostrend glaciarion lavyke volkrax volkarax""".split())
 # Already drawn with a bold line of their own; the creator wants nothing added.
 BARE = {"droplet", "flarepaw", "sproutodon", "luminox"}
 

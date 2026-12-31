@@ -28,3 +28,5 @@ export const STATUS_FOR = Object.freeze({
   ashkin: ["kindle"], flareodon: ["kindle"], coalboar: ["kindle"], cindralis: ["kindle"],
   shadowkit: ["eye"], duskhare: ["eye"],
 });
+// Whose Soul Burst is always purple lightning (Destroyer Thunder does the same for its moves).
+export const VIOLET = new Set(["arclaw"]);

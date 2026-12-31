@@ -3,9 +3,13 @@
   "duel": 0.99,
   "card": 1.01
  },
+ "aevorite": {
+  "duel": 1.0,
+  "card": 1.01
+ },
  "airi": {
   "duel": 0.99,
-  "card": 1.01
+  "card": 1.24
  },
  "amplaris": {
   "duel": 1.07,
@@ -20,12 +24,32 @@
   "card": 1.01
  },
  "aquarion": {
-  "duel": 1.06,
-  "card": 1.01
+  "duel": 1.01,
+  "card": 0.45
  },
  "arachnixor": {
-  "duel": 1.07,
+  "duel": 2.1,
   "card": 1.01
+ },
+ "arclaw": {
+  "duel": 1.02,
+  "card": 1.01
+ },
+ "ashkin": {
+  "duel": 1.0,
+  "card": 1.01
+ },
+ "astravane": {
+  "duel": 1.05,
+  "card": 1.01
+ },
+ "astriven": {
+  "duel": 1.02,
+  "card": 0.9
+ },
+ "astriven-divine": {
+  "duel": 0.86,
+  "card": 0.9
  },
  "aurelion": {
   "duel": 0.96,
@@ -39,6 +63,14 @@
   "duel": 1.0,
   "card": 1.01
  },
+ "basalisk": {
+  "duel": 1.06,
+  "card": 1.01
+ },
+ "bastorhin": {
+  "duel": 0.96,
+  "card": 1.01
+ },
  "bloomfawn": {
   "duel": 1.04,
   "card": 1.01
@@ -47,8 +79,28 @@
   "duel": 0.97,
   "card": 0.9
  },
+ "boltit": {
+  "duel": 1.04,
+  "card": 1.01
+ },
  "boltling": {
   "duel": 1.06,
+  "card": 1.01
+ },
+ "borealune": {
+  "duel": 1.15,
+  "card": 1.01
+ },
+ "brambuck": {
+  "duel": 1.02,
+  "card": 1.01
+ },
+ "breezfur": {
+  "duel": 1.1,
+  "card": 1.01
+ },
+ "brushare": {
+  "duel": 1.02,
   "card": 1.01
  },
  "budzap": {
@@ -63,6 +115,22 @@
   "duel": 1.02,
   "card": 1.01
  },
+ "chronibun": {
+  "duel": 1.15,
+  "card": 1.01
+ },
+ "cindermolt": {
+  "duel": 1.08,
+  "card": 1.01
+ },
+ "cindralis": {
+  "duel": 1.05,
+  "card": 1.01
+ },
+ "coalboar": {
+  "duel": 1.13,
+  "card": 1.01
+ },
  "corali": {
   "duel": 0.99,
   "card": 1.01
@@ -75,8 +143,20 @@
   "duel": 1.04,
   "card": 1.01
  },
+ "cosmit": {
+  "duel": 1.24,
+  "card": 1.01
+ },
+ "cragmole": {
+  "duel": 1.03,
+  "card": 1.01
+ },
  "crestwave": {
   "duel": 0.89,
+  "card": 1.01
+ },
+ "drakolt": {
+  "duel": 1.06,
   "card": 1.01
  },
  "droplet": {
@@ -87,16 +167,32 @@
   "duel": 0.94,
   "card": 1.01
  },
+ "duskle": {
+  "duel": 1.05,
+  "card": 1.01
+ },
  "fernix": {
   "duel": 0.94,
   "card": 1.01
+ },
+ "fernling": {
+  "duel": 0.99,
+  "card": 1.01
+ },
+ "ferrimantis": {
+  "duel": 0.91,
+  "card": 1.01
+ },
+ "ferrohorn": {
+  "duel": 1.06,
+  "card": 0.9
  },
  "flareodon": {
   "duel": 1.0,
   "card": 1.01
  },
  "flarepaw": {
-  "duel": 1.01,
+  "duel": 1.13,
   "card": 1.01
  },
  "flarevoltus": {
@@ -107,12 +203,20 @@
   "duel": 1.08,
   "card": 1.01
  },
+ "frostkit": {
+  "duel": 1.05,
+  "card": 1.01
+ },
  "frostrend": {
-  "duel": 0.99,
+  "duel": 1.0,
+  "card": 1.01
+ },
+ "furnatusk": {
+  "duel": 1.04,
   "card": 1.01
  },
  "gaialith": {
-  "duel": 1.03,
+  "duel": 1.0,
   "card": 1.01
  },
  "galefang": {
@@ -132,7 +236,11 @@
   "card": 1.01
  },
  "glaciarion": {
-  "duel": 1.1,
+  "duel": 1.15,
+  "card": 1.01
+ },
+ "gladiaroth": {
+  "duel": 0.98,
   "card": 1.01
  },
  "gleamfang": {
@@ -144,15 +252,27 @@
   "card": 1.01
  },
  "golemoss": {
-  "duel": 0.93,
+  "duel": 0.86,
   "card": 1.01
  },
  "gravarok": {
-  "duel": 1.0,
+  "duel": 1.2,
+  "card": 1.01
+ },
+ "gravenor": {
+  "duel": 1.03,
+  "card": 1.01
+ },
+ "gravlet": {
+  "duel": 1.02,
+  "card": 1.01
+ },
+ "grovehart": {
+  "duel": 1.05,
   "card": 1.01
  },
  "halotus": {
-  "duel": 1.02,
+  "duel": 0.99,
   "card": 1.01
  },
  "harlegrin": {
@@ -163,8 +283,12 @@
   "duel": 0.98,
   "card": 0.9
  },
+ "ignirith": {
+  "duel": 1.01,
+  "card": 1.01
+ },
  "inferlore": {
-  "duel": 0.99,
+  "duel": 0.0,
   "card": 1.01
  },
  "inferx": {
@@ -175,7 +299,15 @@
   "duel": 0.98,
   "card": 1.01
  },
+ "joltling": {
+  "duel": 1.01,
+  "card": 1.01
+ },
  "kitserah": {
+  "duel": 1.05,
+  "card": 1.01
+ },
+ "kryss": {
   "duel": 1.05,
   "card": 1.01
  },
@@ -184,11 +316,23 @@
   "card": 1.01
  },
  "lavyke": {
-  "duel": 0.91,
+  "duel": 1.01,
+  "card": 1.46
+ },
+ "lumikid": {
+  "duel": 1.06,
   "card": 1.01
  },
  "luminox": {
   "duel": 1.01,
+  "card": 1.01
+ },
+ "lunaire": {
+  "duel": 0.42,
+  "card": 1.01
+ },
+ "lunaraft": {
+  "duel": 1.05,
   "card": 1.01
  },
  "lunarok": {
@@ -211,6 +355,10 @@
   "duel": 1.09,
   "card": 1.01
  },
+ "lynxor": {
+  "duel": 1.05,
+  "card": 1.01
+ },
  "malakuro": {
   "duel": 0.89,
   "card": 1.01
@@ -227,12 +375,32 @@
   "duel": 0.94,
   "card": 1.01
  },
+ "mistowl": {
+  "duel": 1.04,
+  "card": 1.01
+ },
+ "monarion": {
+  "duel": 0.96,
+  "card": 1.01
+ },
+ "monarium": {
+  "duel": 0.92,
+  "card": 1.01
+ },
  "monarum": {
   "duel": 1.05,
   "card": 1.01
  },
+ "monolisk": {
+  "duel": 1.02,
+  "card": 1.01
+ },
  "mosslet": {
-  "duel": 1.03,
+  "duel": 0.92,
+  "card": 1.01
+ },
+ "mossprig": {
+  "duel": 1.06,
   "card": 1.01
  },
  "mu": {
@@ -243,21 +411,69 @@
   "duel": 0.96,
   "card": 1.01
  },
+ "nebul": {
+  "duel": 0.96,
+  "card": 1.01
+ },
+ "nebulisk": {
+  "duel": 1.08,
+  "card": 1.01
+ },
  "nimbli": {
   "duel": 1.07,
+  "card": 1.01
+ },
+ "noctfel": {
+  "duel": 1.02,
+  "card": null
+ },
+ "noctolin": {
+  "duel": 1.01,
   "card": 1.01
  },
  "noctyst": {
   "duel": 1.12,
   "card": 1.01
  },
+ "noxkra": {
+  "duel": 1.07,
+  "card": 1.01
+ },
  "noxvane": {
   "duel": 1.08,
   "card": null
  },
+ "nubin": {
+  "duel": 1.1,
+  "card": 1.01
+ },
+ "nubolt": {
+  "duel": 1.1,
+  "card": 1.01
+ },
+ "nubrant": {
+  "duel": 1.02,
+  "card": 1.01
+ },
  "pangnor": {
   "duel": 1.01,
   "card": 1.01
+ },
+ "pebblit": {
+  "duel": 1.06,
+  "card": 1.01
+ },
+ "peblune": {
+  "duel": 1.0,
+  "card": 1.01
+ },
+ "pinmant": {
+  "duel": 1.02,
+  "card": 1.01
+ },
+ "praisong": {
+  "duel": 1.04,
+  "card": 0.9
  },
  "prismaris": {
   "duel": 0.97,
@@ -273,14 +489,14 @@
  },
  "puffri": {
   "duel": 1.03,
-  "card": 1.01
+  "card": 1.69
  },
  "pyranima": {
   "duel": 1.01,
   "card": 1.01
  },
  "pyrotorch": {
-  "duel": 1.08,
+  "duel": 1.37,
   "card": 1.01
  },
  "pyrumew": {
@@ -303,12 +519,40 @@
   "duel": 1.05,
   "card": 1.01
  },
+ "raveloop": {
+  "duel": 1.05,
+  "card": 1.01
+ },
+ "reedstep": {
+  "duel": 1.05,
+  "card": 1.01
+ },
  "reefflash": {
   "duel": 1.03,
   "card": 1.01
  },
+ "rhinkit": {
+  "duel": 1.07,
+  "card": 1.01
+ },
  "riftusk": {
   "duel": 0.98,
+  "card": 1.01
+ },
+ "ripperun": {
+  "duel": 0.98,
+  "card": 1.01
+ },
+ "rivenspar": {
+  "duel": 1.01,
+  "card": 1.01
+ },
+ "rubblet": {
+  "duel": 1.06,
+  "card": 1.01
+ },
+ "rubilith": {
+  "duel": 1.03,
   "card": 1.01
  },
  "scorchodon": {
@@ -320,11 +564,19 @@
   "card": 1.01
  },
  "serpentide": {
-  "duel": 0.99,
-  "card": 1.01
+  "duel": 2.07,
+  "card": 0.56
  },
  "shadereave": {
   "duel": 0.92,
+  "card": null
+ },
+ "shadowfin": {
+  "duel": 1.1,
+  "card": 1.01
+ },
+ "shadowkit": {
+  "duel": 1.03,
   "card": null
  },
  "shadrift": {
@@ -335,9 +587,25 @@
   "duel": 1.04,
   "card": 1.01
  },
+ "shearmantis": {
+  "duel": 1.01,
+  "card": 1.01
+ },
  "skyri": {
   "duel": 0.99,
+  "card": 1.12
+ },
+ "skystrike": {
+  "duel": 1.25,
   "card": 1.01
+ },
+ "sleetrin": {
+  "duel": 1.01,
+  "card": 1.01
+ },
+ "solenoris": {
+  "duel": 1.06,
+  "card": 0.9
  },
  "solynx": {
   "duel": 0.98,
@@ -349,6 +617,10 @@
  },
  "spinlet": {
   "duel": 0.93,
+  "card": 1.01
+ },
+ "splashit": {
+  "duel": 0.99,
   "card": 1.01
  },
  "sproutodon": {
@@ -369,18 +641,34 @@
  },
  "sylphox": {
   "duel": 0.94,
-  "card": 1.24
+  "card": 1.12
  },
  "sylvatitan": {
   "duel": 1.03,
+  "card": 1.01
+ },
+ "tallcrest": {
+  "duel": 0.97,
   "card": 1.01
  },
  "tempestik": {
   "duel": 1.02,
   "card": 1.01
  },
+ "temporun": {
+  "duel": 1.02,
+  "card": 1.01
+ },
  "thornadon": {
   "duel": 0.97,
+  "card": 1.01
+ },
+ "thornfawn": {
+  "duel": 1.15,
+  "card": 1.01
+ },
+ "thundrax": {
+  "duel": 0.9,
   "card": 1.01
  },
  "thundrileon": {
@@ -396,15 +684,19 @@
   "card": 1.01
  },
  "tidelash": {
-  "duel": 0.96,
-  "card": 1.01
+  "duel": 1.28,
+  "card": 0.45
  },
  "tidelet": {
   "duel": 1.05,
   "card": 1.01
  },
  "umbralord": {
-  "duel": 0.91,
+  "duel": 0.99,
+  "card": 1.01
+ },
+ "umbraplate": {
+  "duel": 1.06,
   "card": 1.01
  },
  "umbrelette": {
@@ -412,7 +704,7 @@
   "card": 1.01
  },
  "umbrevane": {
-  "duel": 0.98,
+  "duel": 1.01,
   "card": 1.01
  },
  "uvee": {
@@ -425,6 +717,26 @@
  },
  "veilumi": {
   "duel": 0.87,
+  "card": 1.01
+ },
+ "velmere": {
+  "duel": 0.95,
+  "card": 1.01
+ },
+ "veltin": {
+  "duel": 1.03,
+  "card": 1.01
+ },
+ "veltorn": {
+  "duel": 0.98,
+  "card": 1.01
+ },
+ "venshad": {
+  "duel": 1.01,
+  "card": 1.01
+ },
+ "verdrake": {
+  "duel": 0.99,
   "card": 1.01
  },
  "vexmaki": {
@@ -440,35 +752,43 @@
   "card": null
  },
  "vivix-flora": {
-  "duel": 1.0,
-  "card": 1.01
+  "duel": 0.98,
+  "card": 0.9
  },
  "vivix-light": {
   "duel": 1.02,
   "card": 1.01
  },
  "volkarax": {
-  "duel": 1.01,
-  "card": 1.01
+  "duel": 1.16,
+  "card": 0.79
  },
  "volkrax": {
-  "duel": 0.99,
+  "duel": 1.18,
   "card": 1.01
+ },
+ "voltabby": {
+  "duel": 1.02,
+  "card": 0.9
  },
  "voltiger": {
   "duel": 1.03,
   "card": 1.01
  },
  "voltigra": {
-  "duel": 1.05,
+  "duel": 1.37,
   "card": 1.01
  },
  "voltkit": {
   "duel": 0.98,
   "card": 1.01
  },
+ "voltlynx": {
+  "duel": 0.99,
+  "card": 1.01
+ },
  "voltrikane": {
-  "duel": 0.93,
+  "duel": 1.85,
   "card": 1.01
  },
  "voltrike": {
@@ -492,8 +812,8 @@
   "card": 1.01
  },
  "zephyrael": {
-  "duel": 0.97,
-  "card": 1.01
+  "duel": 0.94,
+  "card": 0.9
  },
  "zephyroo": {
   "duel": 0.97,

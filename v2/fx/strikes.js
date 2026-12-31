@@ -10,7 +10,7 @@ import { blowAt } from "../muzzle.js";
 
 const paint = p => ({ glow: p.mid, rim: p.mid, body: p.light, light: p.light, white: p.white });
 // How long each effect stays, in seconds, around its contact.
-const LIFE = { jab: .20, sweep: .28, nova: .46, blade: .28, whip: .32, tide: TIDE_LIFE, default: .25 };
+const LIFE = { jab: .20, sweep: .28, nova: .46, blade: .28, axe: .36, whip: .32, tide: TIDE_LIFE, default: .25 };
 
 function speedLines(c, x, y, q, ink, { count = 4, length = .3, spread = .16, seed = 1 } = {}) {
   c.save(); c.globalAlpha *= pulse(q);
@@ -97,6 +97,16 @@ const DRAW = {
     drawSlash(c, { radius: .54, from: cut[1], to: cut[2], width: .088, q, ink });
     c.restore();
     starburst(c, x + .12, y + (motion === "slam" ? .06 : 0), phase(q, .28, .85), ink, .11);
+  },
+  // A battle axe: one very wide, very heavy crescent, and what the edge leaves in the air.
+  axe(c, q, ink, { x, y, motion, time }) {
+    const cut = { rise: [.10, 1.75, -1.55, 1], slam: [-.05, -2.35, 1.05, 1] }[motion] || [-.05, -2.3, .75, .44], cx = x - .30, cy = motion === "slam" ? -.42 : motion === "rise" ? y - .02 : Math.min(-.22, y + .16);
+    c.save(); c.translate(cx, cy); c.rotate(cut[0]); c.scale(1.2, cut[3] * 1.12);
+    drawSlash(c, { radius: .56, from: cut[1], to: cut[2], width: .165, q, ink }); drawSlash(c, { radius: .70, from: cut[1] * .9, to: cut[2] * .9, width: .030, q: clamp01(q * .94), ink });
+    c.restore();
+    const beat = Math.floor(time * 26), k = pulse(q); c.save(); c.globalAlpha *= k; c.lineJoin = "round"; c.lineCap = "round";
+    for (let i = 0; i < 6; i++) { const a = mix(cut[1], cut[2], (i + .5) / 6), px = cx + Math.cos(a) * .66, py = cy + Math.sin(a) * .62 * cut[3]; c.beginPath(); c.moveTo(px, py); for (let n = 1; n < 5; n++) c.lineTo(px + Math.cos(a) * .055 * n + (rand(n + i * 5, beat) - .5) * .09, py + Math.sin(a) * .055 * n + (rand(n + i * 5, beat + 1) - .5) * .09); c.strokeStyle = ink.rim; c.lineWidth = .028; c.stroke(); c.strokeStyle = ink.white; c.lineWidth = .011; c.stroke(); } c.restore();
+    starburst(c, x + .14, motion === "slam" ? -.10 : y, phase(q, .28, .9), ink, .19); if (motion === "slam") ground(c, x + .10, phase(q, .28, 1), ink, .52);
   },
   // Two whips of water crossing on the target.
   whip(c, q, ink, { x, y, n, motion }) {

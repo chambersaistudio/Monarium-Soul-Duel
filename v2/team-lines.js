@@ -435,7 +435,7 @@ const STAGED = {
   sylvatitan: { "vine-snare": "a6 b6 | | | b3.plant.fist | b1" }, thornadon: { "vine-snare": "a6 b6 | | | b3.plant.fist | b1" },
 };
 // A grown body that performs its line’s Soul Burst its own way.
-const OWN_BURST = { tidelash: "a1 a6 | a3 dash | b1 | a2.lunge.tide b5.jab.tide b4.twirl.tide b7.slam.tide | b1" };
+const OWN_BURST = { tidelash: "a1 a6 | a3 dash | b1 | a2.lunge.tide b2.rise.tide b4.twirl.tide b7.slam.tide | b1" };
 export const STAGE_TRACKS = Object.fromEntries(Object.entries(GROWN).map(([skin, [base, body, extra, tempo]]) => {
   const b = { ...BODIES[body], ...extra }, from = TEAM_LINES[base], moves = { ...STAGED[skin] };
   // Moves and lessons are both looked up as "tidelet-…". A move staged by hand keeps its staging: every sheet has the same sixteen poses.

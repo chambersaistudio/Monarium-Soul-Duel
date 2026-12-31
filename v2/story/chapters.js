@@ -297,7 +297,7 @@ export const CHAPTERS = Object.freeze([
       ['fx', 'back'],
       ['light', 'That was me.'],
       ['light', 'I’m the other half.'],
-      ['moon', 'The boy’s name is Lucian. He’s the leader of the Order. He uses the energy they steal to keep the first half alive.'],
+      ['moon', 'The boy’s name is Lucian. He’s one of the leaders of the Order. He uses the energy they steal to keep the first half alive.'],
       ['moon', 'He thinks he can put the two halves back together if he gets {light} back. He sent me to bring you to him.'],
       ['moon', 'I don’t want to do it. So please beat me. Then I can tell him I tried.'] ], 
       fight: { who: 'moon', team: [['lambeau', 27, 2], ['glintcub', 27, 2], ['mu', 28]] }, 

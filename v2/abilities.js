@@ -165,6 +165,8 @@ export function steadyBonus(actor, field, weather) {
   for (const boost of actor.boosts || []) if (boost[field]) value *= boost[field];
   return value;
 }
+// Extra chance of a critical hit while something lasts.
+export const sharp = actor => (actor.boosts || []).reduce((n, b) => n + (b.critical || 0), 0);
 export function addBoost(actor, boost, name) {
   const key = boost.name || name;
   actor.boosts = [...(actor.boosts || []).filter(b => b.name !== key), { ...boost, name: key }];
@@ -220,12 +222,13 @@ function bonusText(b, scope) {
   if (b.guard) out.push((scope && !b.power ? scope + " " : "") + "damage taken " + (b.guard < 1 ? "−" : "+") + percent(b.guard - 1));
   if (b.decoys) out.push("an illusion takes the next " + (b.decoys > 1 ? b.decoys + " attacks" : "attack"));
   if (b.speed) out.push("speed +" + percent(b.speed - 1));
+  if (b.critical) out.push("critical chance +" + Math.round(b.critical * 100) + " points"); if (b.lock) out.push("nothing misses");
   if (b.regen) out.push("Aura recovery +" + percent(b.regen - 1));
   if (b.mend) out.push("heals " + (b.mend * 100).toFixed(1) + "% HP a second");
   return out.join(", ");
 }
 export const boostText = b => bonusText(b, b.element) + (b.hits ? " (next hit)" : "") + (b.left < 100 ? " for " + b.left + "s" : "");
-const MODIFIER = { cooldown: v => "technique cooldowns −" + percent(1 - v), auraCost: v => "technique Aura cost −" + percent(1 - v), critical: v => "critical chance +" + Math.round(v * 100) + " points", syncLoss: v => "Sync loss −" + percent(1 - v),
+const MODIFIER = { sees: () => "illusions don’t fool it", cooldown: v => "technique cooldowns −" + percent(1 - v), auraCost: v => "technique Aura cost −" + percent(1 - v), critical: v => "critical chance +" + Math.round(v * 100) + " points", syncLoss: v => "Sync loss −" + percent(1 - v),
   syncRecovery: v => "Sync recovery +" + percent(v - 1), guardDamage: v => "guard chip damage −" + percent(1 - v), healing: v => "healing +" + percent(v - 1) };
 export function effectLines(ability) {
   const lines = Object.entries(ability.modifiers || {}).map(([k, v]) => "Always: " + (MODIFIER[k] ? MODIFIER[k](v) : k + " " + v));

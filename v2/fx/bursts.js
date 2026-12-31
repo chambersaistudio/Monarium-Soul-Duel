@@ -68,7 +68,7 @@ const GRAND = {
   // A tornado that keeps turning until the sky is empty.
   tornado(c, s, ink, time) {
     const g = easeOut(s / .22), dim = 1 - phase(s, .62, .95), n = 13; c.lineCap = "round"; softDisc(c, 0, -.9, 1.3, ink.light, .35 * dim);
-    fade(c, dim, () => { for (let i = 0; i < n; i++) { const q = i / (n - 1), y = -.03 - q * 2.05 * g, r = (.16 + .74 * q ** 1.25) * g, x = Math.sin(time * 5 + q * 5) * .10 * q; for (const [w, color, off] of [[.15, ink.dark, 0], [.11, ink.mid, .1], [.045, "#fff", .5]]) ringStroke(c, x, y, r, r * .24, color, w * (.6 + .6 * q), time * (15 - q * 4) + i * .9 + off, time * (15 - q * 4) + i * .9 + off + 4.3); }
+    fade(c, dim, () => { for (let i = 0; i < n; i++) { const q = i / (n - 1), y = -.03 - q * 2.05 * g, r = (.16 + .74 * q ** 1.25) * g, x = Math.sin(time * 5 + q * 5) * .10 * q; for (const [w, color, off] of [[.15, ink.dark, 0], [.11, ink.mid, .1], [.045, ink.core || "#fff", .5]]) ringStroke(c, x, y, r, r * .24, color, w * (.6 + .6 * q), time * (15 - q * 4) + i * .9 + off, time * (15 - q * 4) + i * .9 + off + 4.3); }
       for (let i = 0; i < 16; i++) { const a = time * 9 + i * 1.9, q = (rand(i) + time * .5) % 1, r = (.3 + .85 * q) * g; at(c, Math.cos(a) * r, -.05 - q * 2 * g + Math.sin(a) * r * .22, a, () => diamond(c, 0, 0, 0, .10, .03, i % 2 ? "#fff" : ink.light)); } });
   },
   // Light straight down from above, wide enough to stand in.
@@ -249,12 +249,65 @@ const GRAND = {
     const k = 1 - phase(s, .66, .96), g = pop(phase(s, .10, .34)), y = -1.05, HUES = ["#ff9a8a", "#ffd76a", "#a8f08c", "#7fe4ff", "#a9a4ff", "#ff9fe0"]; fade(c, k, () => { softDisc(c, 0, y, 1.5 * g, "#ffffff", .8); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + time * .8, d = (.95 + .12 * Math.sin(time * 6 + i)) * g; at(c, Math.cos(a) * d, y + Math.sin(a) * d * .8, a, () => { diamond(c, 0, 0, 0, .19, .085, ink.dark); diamond(c, 0, 0, 0, .15, .058, HUES[i % 6]); diamond(c, 0, 0, 0, .07, .024, "#fff"); }); }
       for (const [q, color] of [[1.14, ink.dark], [1, ink.mid], [.78, "#fff"]]) for (const turn of [0, 1, 2, 3]) diamond(c, 0, y, turn * Math.PI / 2, .62 * g * q, .17 * g * q, color); disc(c, 0, y, .17 * g, .17 * g, "#fff"); });
   },
+  // Thundrax's axe, as big as the sky can hold it, and the floor in two halves.
+  thunderaxe(c, s, ink, time) {
+    const k = 1 - phase(s, .70, .97), beat = Math.floor(time * 24), run = easeOut(s / .26); GRAND.clouds(c, k, ink, time);
+    fade(c, k, () => { softDisc(c, 0, -.8, 2.3, ink.light, .55);
+      // The crack it leaves: light coming out of the ground, both ways.
+      for (const side of [-1, 1]) for (const [w, color] of [[.20, ink.deep], [.13, ink.mid], [.05, "#fff"]]) { c.beginPath(); c.moveTo(0, -w * .25); for (let i = 1; i <= 7; i++) c.lineTo(side * i * .30 * run, (rand(i, side + 5) - .5) * .10 - w * .25 * (1 - i / 7)); for (let i = 7; i >= 0; i--) c.lineTo(side * i * .30 * run, (rand(i, side + 5) - .5) * .10 + w * .35 * (1 - i / 7)); c.closePath(); c.fillStyle = color; c.fill(); }
+      for (let i = 0; i < 8; i++) { const x = (i - 3.5) * .52 * run, h = (.5 + .9 * rand(i, beat)) * (1 - Math.abs(i - 3.5) * .10); bolt(c, x, 0, x + (rand(i, beat + 2) - .5) * .5, -h, beat + i, .055, i % 2 ? "#fff" : ink.mid, .10, 5); }
+      thunderAxe(c, .06, .06 + .05 * phase(s, 0, .1), 1.12, ink, beat); });
+    if (s < .22) for (const [w, color] of [[.44, ink.dark], [.28, ink.mid], [.12, "#fff"]]) fade(c, 1 - s / .22, () => bolt(c, .1, -4.2, 0, -.1, beat, w, color, .20, 10));
+    debris(c, s, ink, { count: 28, reach: 1.7, high: 2.0, size: .075 });
+  },
+  // Two black tornadoes with gold in them, tearing away from each other.
+  blackwind(c, s, ink, time) {
+    const dark = { ...ink, deep: "#07060c", dark: "#0c0a12", mid: "#3a3350", light: "#ffc93a", core: "#ffc93a" }, apart = easeOut(s / .7), k = 1 - phase(s, .70, .97); softDisc(c, 0, -.8, 2.1 * k, "#07060c", .55);
+    for (const side of [-1, 1]) { c.save(); c.translate(side * (.18 + .85 * apart), 0); c.scale(side * .86, .96); GRAND.tornado(c, s * .95, dark, time * 1.2 + side); c.restore(); }
+    fade(c, k, () => { c.lineCap = "round"; for (let i = 0; i < 7; i++) { const u = (time * 1.7 + rand(i)) % 1, r = .4 + 1.6 * u; fade(c, 1 - u, () => ringStroke(c, 0, -.15 - i * .27, r, r * .20, i % 2 ? "#ffc93a" : "#14111d", .05, time * 11 + i, time * 11 + i + 2.6)); }
+      for (let i = 0; i < 22; i++) { const u = (time * 1.1 + rand(i, 2)) % 1, a = time * 7 + i * 1.7, r = .3 + 1.5 * u; at(c, Math.cos(a) * r, -.2 - 1.9 * rand(i, 4) + Math.sin(a) * r * .2, a, () => { diamond(c, 0, 0, 0, .16, .050, "#0c0a12"); diamond(c, 0, 0, 0, .10, .016, i % 2 ? "#ffc93a" : "#6b6280"); }); } });
+    debris(c, s, { ...ink, deep: "#1a1622" }, { count: 22, reach: 1.8, high: 2.2, size: .06 });
+  },
+  // The bird in front of the sun: black wind, gold light, and the cut it leaves in the floor.
+  eclipse(c, s, ink, time) {
+    const k = 1 - phase(s, .72, .98), out = easeOut(s / .34); darkSun(c, k, 1, time);
+    fade(c, k, () => { softDisc(c, 0, -.6, 2.0, "#ffd36a", .55 * (1 - phase(s, .2, .6))); c.lineCap = "round";
+      for (let i = 0; i < 6; i++) { const q = i / 5, r = (.25 + 1.25 * out) * (1 - q * .6), y = -.05 - q * 1.9 * out; for (const [w, color, off] of [[.10 * (1 - out * .6), "#0c0a12", 0], [.035, i % 2 ? "#ffc93a" : "#4a4458", .5]]) ringStroke(c, Math.sin(time * 6 + q * 5) * .06, y, r, r * .22, color, w, time * 14 + i * .9 + off, time * 14 + i * .9 + off + 4); }
+      // Three talons, straight through the floor.
+      for (let i = -1; i <= 1; i++) { const u = phase(s, .02 + (i + 1) * .03, .20 + (i + 1) * .03); if (u <= 0) continue; const long = 1.5 * easeOut(u); at(c, i * .34, -.02, .10 + i * .05, () => { for (const [q, color] of [[1.25, "#0c0a12"], [.85, "#ffc93a"], [.35, "#fff"]]) diamond(c, 0, 0, 0, long * (.8 + .2 * q), .075 * q, color); }); }
+      for (let i = 0; i < 26; i++) { const u = clamp01(s / (.6 + .35 * rand(i, 3))), a = -Math.PI * rand(i, 1), d = 1.9 * easeOut(u); fade(c, 1 - u * .8, () => at(c, Math.cos(a) * d, -.2 + Math.sin(a) * d * .9 + .9 * u * u, a + time * 4 + i, () => { diamond(c, 0, 0, 0, .17, .055, "#0c0a12"); diamond(c, .02, 0, 0, .11, .020, i % 2 ? "#ffc93a" : "#5a5468"); })); } });
+    if (s < .16) fade(c, 1 - s / .16, () => { poly(c, [[-.34, -5], [.34, -5], [.10, 0], [-.10, 0]], "#ffc93a"); poly(c, [[-.16, -5], [.16, -5], [.05, 0], [-.05, 0]], "#fff"); });
+    debris(c, s, { ...ink, deep: "#1a1622" }, { count: 24, reach: 1.6, high: 1.7, size: .07 });
+  },
 };
+// Thundrax's own axe, giant: a black crescent with a burning edge, tipped over as if it was thrown.
+function thunderAxe(c, x, y, size, ink, beat) {
+  c.save(); c.translate(x, y); c.rotate(.30); c.scale(size, size); c.lineJoin = "round"; c.lineCap = "round";
+  for (const [w, color] of [[.17, ink.deep], [.11, "#17141f"], [.035, ink.mid]]) { c.beginPath(); c.moveTo(0, -.40); c.quadraticCurveTo(.10, -1.5, -.06, -3.4); c.strokeStyle = color; c.lineWidth = w; c.stroke(); }
+  const blade = (k, color) => { c.save(); c.translate(0, -.20); c.scale(k, k); c.translate(0, .20); c.beginPath(); c.moveTo(-1.02, -1.02); c.bezierCurveTo(-.98, -.34, -.50, .06, 0, .06); c.bezierCurveTo(.50, .06, .98, -.34, 1.02, -1.02); c.bezierCurveTo(.80, -.62, .52, -.46, .30, -.50); c.lineTo(.20, -.70); c.lineTo(.10, -.44); c.lineTo(-.10, -.44); c.lineTo(-.20, -.70); c.lineTo(-.30, -.50); c.bezierCurveTo(-.52, -.46, -.80, -.62, -1.02, -1.02); c.closePath(); c.fillStyle = color; c.fill(); c.restore(); };
+  blade(1.10, ink.deep); blade(1.03, ink.mid);
+  // The black inside sits up from the edge, so the edge is what shines.
+  c.save(); c.translate(0, -.09); blade(.84, "#17141f"); c.restore();
+  poly(c, [[-.34, -.50], [.06, -.40], [-.04, -.30], [.34, -.26], [-.10, -.02], [-.02, -.18], [-.30, -.24], [-.18, -.36]], ink.mid);
+  for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * Math.PI, px = Math.cos(a) * 1.0, py = -.62 + Math.sin(a) * .70; bolt(c, px, py, px + (rand(i, beat) - .5) * .5, py + .10 + .25 * rand(i, beat + 1), beat + i, .035, i % 2 ? "#fff" : ink.light, .08, 5); }
+  c.beginPath(); c.moveTo(-.92, -.72); c.bezierCurveTo(-.78, -.26, -.42, -.02, 0, -.01); c.strokeStyle = "#fff"; c.lineWidth = .035; c.stroke();
+  c.restore();
+}
+// Something very big between you and the sun.
+function darkSun(c, k, size, time) {
+  fade(c, k, () => { softDisc(c, 0, -1.4, 3.4, "#07060c", .88); softDisc(c, 0, -2.15, 1.25 * size, "#ffc93a", .75);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + time * .4; at(c, 0, -2.15, a, () => diamond(c, .62 * size, 0, 0, (i % 2 ? .22 : .38) * size, .030, i % 2 ? "#fff" : "#ffc93a")); }
+    disc(c, 0, -2.15, .56 * size, .56 * size, "#ffdf80"); disc(c, 0, -2.15, .50 * size, .50 * size, "#07060c"); });
+}
 const LASTS = 1;
+// Lunaire's wind is black, with the gold of its feathers in it.
+const GOLDEN = Object.freeze({ deep: "#07060c", dark: "#0c0a12", mid: "#ffc93a", light: "#ffe69a", white: "#ffffff" });
 // Looks that are already on their way before they hit.
 const COMING = {
   moon(c, s, ink, time) { const k = clamp01(1 + s / .42); if (k <= 0) return; c.save(); c.translate(-.9 * (1 - k), -3.6 * (1 - k * k) - .45); softDisc(c, 0, 0, 1.15, "#dfe6ff", .7); for (const [r, color] of [[.56, "#2a2d4e"], [.50, "#e9ecf8"]]) disc(c, 0, 0, r, r, color); c.rotate(time * 2); for (const [x, y, r] of [[-.18, -.12, .13], [.20, .06, .10], [-.04, .24, .08]]) disc(c, x, y, r, r * .9, "#b9bfdc"); c.restore(); },
   tsunami: (c, s, ink, time) => GRAND.tsunami(c, s, ink, time),
+  thunderaxe: (c, s, ink, time) => { COMING.storm(c, s, ink, time); const up = pop(phase(s, -.50, -.26)), fall = phase(s, -.12, 0) ** 2; if (up > 0) thunderAxe(c, mix(.5, .06, fall), mix(-1.55, .06, fall), 1.12 * up, ink, Math.floor(time * 24)); },
+  eclipse: (c, s, ink, time) => { const k = phase(s, -.58, -.28); darkSun(c, k, k, time); const u = phase(s, -.20, 0) ** 2; if (u > 0) at(c, 0, mix(-2.2, -.1, u), Math.PI / 2, () => { for (const [q, color] of [[1.5, "#07060c"], [1, "#ffc93a"], [.4, "#fff"]]) diamond(c, -.5, 0, 0, .95, .16 * q, color); }); },
   storm: (c, s, ink, time) => { GRAND.clouds(c, phase(s, -.55, -.15), ink, time); GRAND.rainfall(c, phase(s, -.4, 0) * .6, ink, time); },
   // The last lessons can be seen coming from a long way off.
   meteors(c, s, ink, time) { const k = phase(s, -.55, 0); softDisc(c, 0, -2.6, 2.4 * k, ink.dark, .7); GRAND.meteors(c, s, ink, time); for (let i = 0; i < 9; i++) { const u = phase(s, -.55 + i * .03, .1); diamond(c, 1.3 + (rand(i, 3) - .5) * 2.6 - u * .6, -3.1 + u * .5, 0, .10 * Math.sin(Math.PI * u), .03, "#fff"); } },
@@ -270,6 +323,7 @@ const SHARP = { peak: "rock", crystal: "gem", ice: "gem" };
 // The grand ending, from its first warning to the last falling piece.
 export function drawGrand(ctx, { look, ink, x, from, ground, unit, s, time, warn = .62 }) {
   if (s < -warn || s > LASTS || !GRAND[look]) return;
+  if (look === "eclipse" || look === "blackwind") ink = GOLDEN;
   const ahead = Math.sign(x - from) || 1, paint = (table, time) => { ctx.save(); if (FACING.has(look)) ctx.scale(ahead, 1); table[look](ctx, s, ink, time); ctx.restore(); };
   ctx.save(); ctx.translate(x, ground); ctx.scale(unit, unit);
   const near = phase(s, -warn, 0);

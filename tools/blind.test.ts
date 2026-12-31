@@ -37,7 +37,7 @@ test('every screen shows the same chances the duel uses, and sunlight raises the
 });
 test('Flarepaw never strikes with both paws, and Tidelash cuts instead of kicking',async()=>{
  const {trackFor}=await import('../v2/choreo.js'),{practiceLibrary}=await import('../v2/practice-moves.js');
- for(const [id,base,never] of [['flarepaw','flarepaw',/c6/],['tidelash','tidelet',/b2|kick/]] as any)for(const act of [...['heavy','signature'].map(move=>({move})),...[1,2,3].map(n=>({move:'strike',n})),...practiceLibrary(base).map((t:any)=>({move:'cast',technique:t,kind:t.kind}))] as any[])assert.doesNotMatch(trackFor(id,act,act.n)||'',never,id+' '+(act.technique?.name||act.move));
+ for(const [id,base,never] of [['flarepaw','flarepaw',/c6/],['tidelash','tidelet',/kick/]] as any)for(const act of [...['heavy','signature'].map(move=>({move})),...[1,2,3].map(n=>({move:'strike',n})),...practiceLibrary(base).map((t:any)=>({move:'cast',technique:t,kind:t.kind}))] as any[])assert.doesNotMatch(trackFor(id,act,act.n)||'',never,id+' '+(act.technique?.name||act.move));
  const blades=practiceLibrary('tidelet').find((t:any)=>t.id==='tidelet-twin-tide-blades');assert.match(trackFor('tidelash',{move:'cast',technique:blades,kind:'melee'}),/tide.*tide.*tide.*tide/,'a lesson keeps its own staging on the grown body');
 });
 test('a beam always points at the target, from its first moment, whichever side fires',async()=>{

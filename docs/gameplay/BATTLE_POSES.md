@@ -121,3 +121,13 @@ Noctfel, Peblune and Ferrimantis have four more poses (`pose-c`), drawn four to 
 A move with `patient: true` keeps its wind-up instead of launching on the tap. Only the last lessons and Celestial Judgment have it.
 
 An awakened skin (`AWAKE_SKINS` in `v2/stages.js`) needs everything a stage needs, including its line in `STAGES` of `cinema/quick.py`, or its Soul Burst has no close-up.
+
+## Redraws and extra poses (3.29)
+
+Drawn with GPT Image 2.6 Sunburst in the official style ([ART_STYLE.md](ART_STYLE.md)): Frostrend, Glaciarion, the Lavyke line, the Mosslet line, Flora Vivix, Zephyrael, Halotus, Aquarion and Tidelash. All sixteen poses, portraits, anchors, eyes and cinema art were replaced together.
+
+- The bottom row of a 3-3-2 sheet comes out bigger than the rest. Even it out before cutting, or the body grows when it guards, gets hit or wins.
+- Lavyke's ready pose stands tall like the other dragons. The crouch is only `a1`.
+- No breath, claw streaks or water in the drawings: the game draws those.
+- Tidelash `b2` is a rising slash now, not a kick. Its water blades start at the hands listed in `PAWS` in `v2/fx/water-blades.js`.
+- Thundrax has a "c" sheet with his own tail in both hands as an axe. Lunaire has one for Black Hurricane and Obsidian Dive. These poses are only used by moves of that body.

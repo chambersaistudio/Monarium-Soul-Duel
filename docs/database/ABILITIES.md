@@ -166,7 +166,7 @@ Every Monari has three and uses one at a time.
 | Patient Hunter | A dodge shows it the opening: its next attack hits 28% harder. | On slipping past an attack: damage +28% (next hit) for 5s | Fernling (unlocks at Lv. 12) |
 | Perfect Facet | A perfect guard makes the next hit 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Luminox (unlocks at bond level 6) |
 | Predator | Every critical hit makes InferX 25% faster for 5 seconds. | On a critical hit: speed +25% for 5s | InferX (unlocks at bond level 6) |
-| Predator Current | It feels every move in the air. Attacks hit 14% harder while the target is below 40% health. | While the target is below 40% HP: damage +14% | Lunaire (from the start) |
+| Predator Current | It feels every move in the air, so illusions never fool it. A clean hit locks on for 8 seconds: nothing misses, everything hits 12% harder, and it lands 15% more critical hits. It can lock on again after 12 seconds. | Always: illusions don’t fool it; On landing an attack: damage +12%, critical chance +15 points, nothing misses for 8s, at most every 12s | Lunaire (from the start) |
 | Pressure Cooker | Every hit it takes makes its next Fire attack 15% stronger. | When hit: Fire attacks +15% (next hit) for 8s | Ignirith (unlocks at bond level 6) |
 | Prism Scales | Guarded hits hurt 14% less. | Always: guard chip damage −14% | Serpentide (from the start) |
 | Proud Mane | Passive recovery toward starting Sync is 20% faster. | Always: Sync recovery +20% | Voltiger (from the start) |

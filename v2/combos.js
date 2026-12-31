@@ -11,7 +11,7 @@ import { STAGE_BASE, STAGES } from "./stages.js";
 import { monari } from "./data.js";
 
 const SIGN = { "^": "rise", "_": "slam", "~": "twirl", "!": "fly", ".": "low", "/": "reach", ",": "dip" };
-const PLAIN = { bite: "lunge", horn: "lunge", body: "lunge", kick: "lunge", blade: "lunge", fist: "lunge", tail: "sweep", wing: "sweep", whip: "sweep" };
+const PLAIN = { bite: "lunge", horn: "lunge", body: "lunge", kick: "lunge", blade: "lunge", fist: "lunge", tail: "sweep", wing: "sweep", whip: "sweep", axe: "sweep" };
 const HIT = /^(?:([a-z]\d)>)?([a-z]\d)([:^_~!./,])([a-z]+)$/;
 // One written hit as choreo.js reads it.
 export function hit(word) {
@@ -121,7 +121,7 @@ export const COMBOS = {
   arclaw: ["a2:claw b2^claw a5:claw", "a5:claw b4~claw a2:claw", "b2^claw a2:claw b7_claw"],
   joltling: ["a2:claw b2:horn", "a5:tail a2:claw", "b4~tail b2:horn"],
   drakolt: ["a2:claw b2:horn a5:blade", "a5:blade a2:claw b2:horn", "b2:horn b4~blade a2:claw"],
-  thundrax: ["a2:claw b2:horn a2:claw a5:blade", "a5:blade a2:claw b4~blade", "b2:horn a2:claw b7_claw a5:blade"],
+  thundrax: ["a2:claw b2:horn a2:claw a5:blade", "c4:axe c5^axe c2>c3_axe", "b2:horn a2:claw b7_claw c4:axe"],
   lunaire: ["a2:beak b2:kick a5~wing", "a5:wing a2:beak b2:kick", "b4~wing b2:kick a2:beak"],
   ignirith: ["a2:claw b2^claw", "a5:tail b4~kick", "b2^claw a2:claw b7>b3_fist"],
   cindralis: ["a2:beak b2:kick", "a5:wing a2:beak", "b4~wing b2:kick"],
@@ -205,7 +205,7 @@ export const COMBOS = {
   aevorite: ["a2:claw a5:wing b2:horn b7_kick", "b4~wing b2:horn a2:claw", "a5:wing a2:claw b2:horn b7_kick"],
   // The Pillars
   tidelet: ["b2:bite a5:tail", "b3:body a5:tail", "a5:tail b4~tail"],
-  tidelash: ["a2:claw b5:claw a5:tail", "b5:claw a2:claw b4~tail", "b4~tail a2:claw b7_claw"],
+  tidelash: ["a2:claw b2^claw a5~claw", "b2^claw a2:claw b4~claw", "a5:claw b2^claw b7_claw"],
   aquari: ["a2:palm b2:body", "a5:tail a2:palm", "b4~tail b2:body"],
   aquarion: ["a2:palm b2^kick a5~wing", "b5:palm b4~tail b2^kick", "a5~wing a2:palm b7!body"],
   celphin: ["a2:wing b2:body", "a5:tail b2:body", "b4~tail a2:wing"],
@@ -269,7 +269,7 @@ export function basicFor(skin, count = 1) {
   }
   return made.get(key);
 }
-const NAMES = { punch: "punches", fist: "heavy punches", kick: "kicks", palm: "palm strikes", claw: "claws", paw: "paw swipes", bite: "bites", tail: "tail swings", wing: "wing strikes", horn: "headbutts", body: "body blows", beak: "beak jabs", blade: "blade cuts", leaf: "leaf swipes", whip: "whips", stomp: "stomps" };
+const NAMES = { axe: "axe swings", punch: "punches", fist: "heavy punches", kick: "kicks", palm: "palm strikes", claw: "claws", paw: "paw swipes", bite: "bites", tail: "tail swings", wing: "wing strikes", horn: "headbutts", body: "body blows", beak: "beak jabs", blade: "blade cuts", leaf: "leaf swipes", whip: "whips", stomp: "stomps" };
 // "Punches, kicks and tail swings", read from the hits themselves so it is never out of date.
 export function basicSays(skin) {
   const rows = COMBOS[skin]; if (!rows) return "";

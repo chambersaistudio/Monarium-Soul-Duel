@@ -78,6 +78,10 @@ HEAD |= {"aevorite": (144, 11, 149), "ashkin": (184, 23, 155), "astravane": (184
 # Version 3.27
 HEAD |= {"ignirith": (142, 0, 135), "lumikid": (101, 64, 197), "rubilith": (106, 32, 154), "solenoris": (101, 74, 117), "fernling": (74, 0, 175), "verdrake": (143, 5, 138), "gladiaroth": (128, 5, 138), "lynxor": (175, 21, 170), "voltlynx": (212, 11, 133), "voltabby": (159, 0, 154), "monarion": (106, 21, 181), "monarium": (128, 5, 159), "breezfur": (181, 0, 159), "skystrike": (96, 0, 143), "rhinkit": (42, 0, 212), "ferrohorn": (96, 21, 154), "bastorhin": (138, 5, 133), "arclaw": (85, 11, 154), "splashit": (96, 80, 218), "ripperun": (186, 96, 154), "shadowfin": (212, 74, 128), "joltling": (133, 42, 197), "drakolt": (181, 32, 143), "thundrax": (170, 16, 122), "lunaire": (143, 0, 112), "cindralis": (133, 21, 154), "nebul": (32, 11, 186), "astriven": (159, 16, 133), "astriven-divine": (170, 11, 133), "gravlet": (138, 0, 202), "gravenor": (181, 0, 165), "umbrevane": (80, 16, 138), "umbralord": (96, 11, 133), "ferrimantis": (128, 32, 122), "velmere": (159, 58, 143)}
 
+# Version 3.29: the redrawn ones.
+HEAD |= {"lavyke": (190, 35, 150), "volkrax": (195, 0, 145), "volkarax": (145, 30, 125), "zephyrael": (150, -5, 120), "vivix-flora": (100, -5, 165), "aquarion": (65, -3, 130), "tidelash": (150, -3, 130),
+         "frostrend": (70, -5, 160), "glaciarion": (107, -5, 125), "mosslet": (15, -5, 215), "golemoss": (75, -3, 130), "gaialith": (105, -3, 125), "halotus": (25, -5, 200)}
+
 # The same for grown stages, measured on a 512 px battle canvas.
 PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), 
             "aegarthund": (270, 175, 195), "aqualume": (225, 30, 150), "bloomhart": (125, 25, 300), "crestwave": (200, 120, 185), "fernix": (205, 25, 205),
