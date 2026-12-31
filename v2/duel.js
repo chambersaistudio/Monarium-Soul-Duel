@@ -35,7 +35,7 @@ import { FLIGHT, SKY, TERRAIN, beatDown, comeDown, drawFlight, drawTerrain, fall
 import { duelItem } from "./items.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
 import { reserveOf, auraRegen, auraPace, startingAura } from "./aura.js";
-import { GUARD, canGuard, drawGuardBar, guardOf, guardWear, tickGuard } from "./guard.js";
+import { GUARD, canGuard, drawGuardBar, freshGuard, guardOf, guardWear, lowered, tickGuard } from "./guard.js";
 import { length, roll } from "./exact.js";
 import { drawPrison } from "./fx/quake.js";
 import { lookOf } from "./fx/looks.js";
@@ -313,7 +313,7 @@ export class Duel {
     if (chain && chain > (was.chain || 0) && actor.act.kind !== "defense" && actor.act.kind !== "support" && move !== "step") this.pop.push({ x: combatPose(actor).x, text: "CHAIN ×" + (chain + 1), life: .8, color: "#ffe08a", low: true });
     if (basic) actor.act.habit = staleness(actor); this.watch("start", actor, actor.act, had);
     maintainPractice(actor,actor.practice);
-    if (move === "guard") this.tone(210, 295, .16, "triangle");
+    if (move === "guard") { this.tone(210, 295, .16, "triangle"); if (!technique && !freshGuard(actor)) actor.act.t = COMBAT.perfectGuard + .01; }
     return true;
   }
   // Three or four plain attacks, and then the arms need a moment.
@@ -650,7 +650,9 @@ export class Duel {
       if (act.move === "guard") {
         act.heldTime = (act.heldTime ?? 0) + dt;
         if (guardOf(a) <= 0) { this.breakGuard(a); continue; }
-        if (!act.technique?.specialGuard && (a === this.p || this.versus ? this.hands[this.sideOf(a)].guardHeld : keepsGuard(this))) act.t = Math.min(act.t, act.duration * .75);
+        // A person's guard is up exactly as long as the button is down. An opponent has no button.
+        if ((a === this.p || this.versus) && !act.technique) { if (lowered(a, this.hands[this.sideOf(a)].guardHeld)) { a.act = null; a.lock = 0; a.x = a.homeX; continue; } act.t = Math.min(act.t, act.duration * .75); }
+        else if (!act.technique?.specialGuard && (a === this.p || this.versus ? this.hands[this.sideOf(a)].guardHeld : keepsGuard(this))) act.t = Math.min(act.t, act.duration * .75);
       }
     }
     const pPos = combatPose(this.p), ePos = combatPose(this.e);

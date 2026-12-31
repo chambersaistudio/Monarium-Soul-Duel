@@ -8,7 +8,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 97 | 51 | 36 | 57 | 35 | 47 | 90 |
+| 97 | 51 | 38 | 57 | 36 | 48 | 90 |
 
 **Abilities:** Flow State (from the start), Inner Ignition (unlocks at Lv. 12), Flare Step (unlocks at bond level 6)
 
@@ -52,7 +52,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 98 | 61 | 51 | 45 | 34 | 44 | 100 |
+| 98 | 60 | 46 | 43 | 33 | 44 | 95 |
 
 **Abilities:** Steady Heart (from the start), Riptide (unlocks at Lv. 12), Tidal Fury (unlocks at bond level 6)
 
@@ -92,7 +92,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 120 | 58 | 72 | 24 | 56 | 14 | 80 |
+| 120 | 58 | 71 | 25 | 54 | 14 | 80 |
 
 **Abilities:** Rooted Resolve (from the start), Verdant Veins (unlocks at Lv. 12), Solar Bloom (unlocks at bond level 6)
 

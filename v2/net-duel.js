@@ -83,7 +83,7 @@ export function press(duel, side, what) {
   if (what === "charge") duel.beginCharge(side);
   else if (what === "release") duel.release(side);
   else if (what === "cancel") duel.cancelCharge(side);
-  else if (what === "guard+") { const up = duel.move("guard", side) || duel.hands[side].queued?.input === "guard"; duel.holdGuard(true, side); if (up) duel.hands[side].guardHeld = true; }
+  else if (what === "guard+") { const up = duel[side].act?.move === "guard" || duel.move("guard", side) || duel.hands[side].queued?.input === "guard"; duel.holdGuard(true, side); if (up) duel.hands[side].guardHeld = true; }
   else if (what === "guard-") duel.holdGuard(false, side);
   else if (what === "relay") duel.relay(side);
   else if (what === "ascend") duel.ascend(duel[side]);

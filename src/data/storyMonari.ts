@@ -31,7 +31,7 @@ export const STORY_MONARI: Record<StoryMonariDef['id'], StoryMonariDef> = {
       fullBody: 'assets/monari/flarepaw/reference/neutral.png',
       battleIdle: 'assets/monari/flarepaw/idle/frame_002.png',
     },
-    stats: { hp: 97, attack: 51, defense: 36, specialAttack: 57, specialDefense: 35, speed: 47, aura: 55, soulSync: 70, level: 7 },
+    stats: { hp: 97, attack: 51, defense: 38, specialAttack: 57, specialDefense: 36, speed: 48, aura: 55, soulSync: 70, level: 7 },
   },
   droplet: {
     id: 'droplet',
@@ -44,7 +44,7 @@ export const STORY_MONARI: Record<StoryMonariDef['id'], StoryMonariDef> = {
     assets: {
       battleIdle: 'assets/monari/droplet/idle/frame_002.png',
     },
-    stats: { hp: 98, attack: 61, defense: 51, specialAttack: 45, specialDefense: 34, speed: 44, aura: 52, soulSync: 70, level: 7 },
+    stats: { hp: 98, attack: 60, defense: 46, specialAttack: 43, specialDefense: 33, speed: 44, aura: 52, soulSync: 70, level: 7 },
   },
   sproutodon: {
     id: 'sproutodon',
@@ -60,7 +60,7 @@ export const STORY_MONARI: Record<StoryMonariDef['id'], StoryMonariDef> = {
       fullBody: 'assets/monari/sproutodon/reference/fullbody.png',
       battleIdle: 'assets/monari/sproutodon/reference/battle_ref.png',
     },
-    stats: { hp: 120, attack: 58, defense: 72, specialAttack: 24, specialDefense: 56, speed: 14, aura: 51, soulSync: 70, level: 7 },
+    stats: { hp: 120, attack: 58, defense: 71, specialAttack: 25, specialDefense: 54, speed: 14, aura: 51, soulSync: 70, level: 7 },
   },
 };
 

@@ -8,7 +8,7 @@ import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts"
 export const COMBAT = Object.freeze({
   tick: 1 / 120, bodyX: .072, bodyY: .155, bodyCenter: .19,
   meleeReach: .145, projectileRadius: .025, projectileSpeed: .85,
-  recovery: { strike: 0, heavy: 0, cast: 0, signature: .9, guard: .18, step: .22 },
+  recovery: { strike: 0, heavy: 0, cast: 0, signature: .9, guard: 0, step: .22 },
   basicReset: .9, basicRecovery: .8,
   // A planted strike stays live this long, so it can be timed against a run-up.
   // Everything hits a little softer, so a duel has room for reading and timing.

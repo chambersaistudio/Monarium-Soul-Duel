@@ -107,6 +107,12 @@ test('a held guard button brings the guard back between attacks, but never as a 
   assert.equal(d.p.act?.move, 'guard'); assert.ok(d.guardHeld); d.holdGuard(false); advance(d, 1.2); assert.equal(d.p.act, null);
   const e = duel(); e.holdGuard(true); advance(e, 1 / 120); assert.equal(e.p.act?.move, 'guard'); assert.ok(e.p.act.t > .16);
 });
+test('the guard goes up when the button is pressed and down when it is let go', () => {
+  const press = (d: any) => { const ok = d.move('guard'); d.holdGuard(true); if (ok) d.guardHeld = true; }, frame = 1 / 60;
+  const d = duel(); press(d); assert.equal(d.p.act?.move, 'guard', 'at once'); advance(d, .5); assert.equal(d.p.act?.move, 'guard'); d.holdGuard(false); advance(d, frame); assert.equal(d.p.act, null, 'down in the next frame'); assert.equal(d.p.lock, 0); assert.ok(d.move('tech0'), 'and free to attack');
+  const tap = duel(); press(tap); tap.holdGuard(false); advance(tap, .05); assert.equal(tap.p.act?.move, 'guard', 'the quickest tap still guards for a moment'); advance(tap, .07); assert.equal(tap.p.act, null);
+  advance(tap, .1); press(tap); assert.ok(tap.p.act.t > .16, 'tapping very fast is no perfect guard every time'); tap.holdGuard(false); advance(tap, 1); press(tap); assert.ok(tap.p.act.t < .01, 'after a rest it can be perfect again');
+});
 test('Sync decides how fast Aura comes back, and it comes slowly while attacking', () => {
   const gain = (sync: number, act = false) => { const d = duel(); d.p.practice = { lockSync: true, sync }; d.p.aura = 10; if (act) d.attack(d.p, 'heavy'); const n = act ? .3 : 1; for (let t = 0; t < n; t += 1 / 120) { d.p.rhythm = sync; d.update(1 / 120); } return (d.p.aura - 10) / n; };
   assert.ok(gain(100) > gain(77) * 1.15 && gain(77) > gain(20) * 1.6, [gain(100), gain(77), gain(20)].join()); assert.ok(gain(77, true) < gain(77) * .5);

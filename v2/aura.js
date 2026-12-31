@@ -4,7 +4,7 @@ import { NEW_LINES } from "./new-lines.js";
 // keep using their moves; pure strikers hit harder but run dry sooner.
 export const RESERVE = Object.freeze({
   bloomfawn: 145, nimbli: 140, uvee: 135, prismaris: 135, glacia: 130, gemora: 120, "vivix-light": 120,
-  lambeau: 115, zapolotl: 115, foamlet: 115, wispiki: 115, pufflet: 110, budzap: 110, umbrelette: 105, droplet: 100, lavyke: 100,
+  lambeau: 115, zapolotl: 115, foamlet: 115, wispiki: 115, pufflet: 110, budzap: 110, umbrelette: 105, droplet: 95, lavyke: 100,
   glintcub: 95, voltkit: 95, "vivix-dark": 95, flarepaw: 90, pangnor: 90, sparail: 90, fernix: 90, shadynt: 90, sproutodon: 80, chipcub: 85, duskhare: 85, miko: 85, voltigra: 80,
   ...Object.fromEntries(Object.entries(NEW_LINES).filter(([, line]) => line.reserve).map(([id, line]) => [id, line.reserve])),
 });

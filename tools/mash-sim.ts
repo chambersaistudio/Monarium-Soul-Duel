@@ -12,13 +12,14 @@ function fight(id:string,foe:string,level:number,skill:number,style:string){
  for(let n=0;n<120*180&&!d.over;n++){d.update(1/120);t+=1/120;const me=d.p,e=d.e;
   if(e.hp<hp){strk+=hp-e.hp;hits++;quiet=0;}else quiet+=1/120;if(quiet>.8||e.act?.kind&&e.act.move!=='guard'&&e.act!==last){best=Math.max(best,strk);strk=0;}hp=e.hp;
   if(e.act&&e.act!==last){foeActs++;}last=e.act;if(me.aura<18)dry+=1/120;if(e.act?.move==='guard')guardT+=1/120;
+  if(d.guardHeld&&!(e.act&&e.act.kind!=='defense'&&!e.act.hit))d.guardHeld=false; // the finger leaves the button when the attack is over
   wait-=1/120;if(wait>0)continue;
   const free=(k:string)=>d.free(me,k)&&d.affords(me,k);
   if(style==='fair'){if(!d.ready(me)&&rnd()<.97)continue;}
   const techs=[0,1,2,3].filter(i=>me.techniques[i]&&['melee','projectile','area'].includes(me.techniques[i].kind||'melee')&&d.worthIt(me,me.techniques[i])&&free('tech'+i));
   let did=false;
   if(me.burst>=100&&free('signature'))did=d.startAction(me,'signature');
-  else if(style==='fair'&&e.act&&e.act.kind!=='defense'&&!e.act.hit&&rnd()<.5&&free('guard'))did=d.startAction(me,'guard');
+  else if(style==='fair'&&e.act&&e.act.kind!=='defense'&&!e.act.hit&&rnd()<.5&&free('guard'))d.guardHeld=did=d.startAction(me,'guard');
   else if(techs.length)did=d.startAction(me,'tech'+techs[Math.floor(rnd()*techs.length)]);
   else if(free('strike'))did=d.startAction(me,'strike');
   else if(free('heavy'))did=d.startAction(me,'heavy');

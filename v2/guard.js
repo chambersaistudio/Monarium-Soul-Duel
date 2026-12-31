@@ -7,6 +7,7 @@ export const GUARD = Object.freeze({
   touch: 8, share: .72,  // lost for each hit on it: a little, and more for a hard one
   trained: .6,           // the guard moves on a Monari's list wear down this much of that
   rest: .6, refill: 22,  // seconds after letting go until it returns, and how fast
+  tap: .10,              // the shortest guard there is: a quick tap of the button
   broken: 1,             // seconds without a defence after it breaks
   hint: 45,              // below this the screen warns
 });
@@ -14,6 +15,11 @@ export const guardOf = actor => actor.guard ?? GUARD.full;
 export const canGuard = actor => guardOf(actor) > GUARD.least;
 // What one hit takes out of it. A perfect guard loses nothing.
 export const guardWear = (damage, technique, perfect) => perfect ? 0 : (GUARD.touch + damage * GUARD.share) * (technique ? GUARD.trained : 1);
+// Let go and it is down, with nothing left to wait for. The guard moves on a Monari's list
+// are moves: they run their course.
+export const lowered = (actor, held) => actor.act?.move === "guard" && !actor.act.technique && !held && actor.act.t >= GUARD.tap;
+// Up again right after it came down is a wall, not a parry, so tapping very fast isn't a perfect guard every time.
+export const freshGuard = actor => !(actor.guardRest > 0);
 export function tickGuard(actor, dt) {
   if (actor.act?.move === "guard") { actor.guard = Math.max(0, guardOf(actor) - GUARD.hold * dt); actor.guardRest = GUARD.rest; return; }
   actor.guardRest = Math.max(0, (actor.guardRest || 0) - dt);

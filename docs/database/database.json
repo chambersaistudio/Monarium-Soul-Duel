@@ -14,10 +14,10 @@
    "stats": {
     "hp": 97,
     "attack": 51,
-    "defense": 36,
+    "defense": 38,
     "specialAttack": 57,
-    "specialDefense": 35,
-    "speed": 47,
+    "specialDefense": 36,
+    "speed": 48,
     "aura": 90
    },
    "abilities": [
@@ -257,12 +257,12 @@
    "fights": "Physical",
    "stats": {
     "hp": 98,
-    "attack": 61,
-    "defense": 51,
-    "specialAttack": 45,
-    "specialDefense": 34,
+    "attack": 60,
+    "defense": 46,
+    "specialAttack": 43,
+    "specialDefense": 33,
     "speed": 44,
-    "aura": 100
+    "aura": 95
    },
    "abilities": [
     {
@@ -480,9 +480,9 @@
    "stats": {
     "hp": 120,
     "attack": 58,
-    "defense": 72,
-    "specialAttack": 24,
-    "specialDefense": 56,
+    "defense": 71,
+    "specialAttack": 25,
+    "specialDefense": 54,
     "speed": 14,
     "aura": 80
    },
