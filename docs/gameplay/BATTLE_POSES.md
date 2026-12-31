@@ -104,3 +104,12 @@ New lines and grown stages are drawn on one 4 x 4 sheet (4K, transparent, 1:1) f
 - Keep the edge the picture came with. Cutting along a hard threshold and smoothing afterwards leaves steps and blunt flame tips. A soft glow is removed by stretching the alpha (96 to 236), never by a mask.
 - `ink` in `cut.py` measures the added line on a four times finer grid.
 - Inferlore fights with closed fists and kicks: `a2`/`c1` and `b2`/`c2` are his straights, `c3` the uppercut, `c4` the kick, `a5`/`b4` the spinning kick, `b5` his open mouth. Arachnixor never lands: `a1` is a flying kick, `a5` stabs with both spider legs, `b3`/`b7` dive.
+
+## A whole batch at once (3.26)
+
+The 49 stages of `v2/wild-lines.js` were made in one go, two pictures each (Sunburst 2.6, high, $0.0725 a picture):
+
+1. A solo picture from the creator's sheet, transparent, facing right. Describe it as "the same original creature"; the words "official game art" can trip the provider's safety check.
+2. The sheet of sixteen poses from that solo. Sunburst 2.6 answers at 1024 px even when 4K is asked for, so `tools/hd-art/sharpen.py` (Real-ESRGAN's anime model, runs on this machine, costs nothing) makes it four times larger before `split.py`. Do not buy bigger pictures instead.
+3. Remove loose speed lines first: keep only the sixteen biggest shapes. A soft glow round a whole sheet is cut off by raising its alpha floor.
+4. `split.py`, `cut.py`, then `scale` from the new `pose-b/01.webp` into `v2/battle-scale.js`, `portraits/cut.py cards`, `stroke/apply.py`, `install.mjs`, `anchors/mouths.json` + `anchors/measure.py`, `cinema/quick.py` and the eyes.

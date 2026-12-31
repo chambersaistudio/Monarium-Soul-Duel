@@ -48,6 +48,26 @@
 | Zephyroo | Zephyrael · Lv. 20 | — |
 | Voltrix | Voltrikane · Lv. 20 | Flarevoltus · Lv. 40 |
 | Ragrin | Harlegrin · Lv. 20 | Maligrin · Lv. 40 |
+| Nubin | Nubolt · Lv. 20 | Nubrant · Lv. 40 |
+| Duskle | Raveloop · Lv. 20 | — |
+| Ashkin | Cindermolt · Lv. 20 | — |
+| Boltit | Rivenspar · Lv. 20 | — |
+| Pebblit | Cragmole · Lv. 20 | — |
+| Frostkit | Sleetrin · Lv. 20 | — |
+| Mossprig | Brushare · Lv. 20 | — |
+| Shadowkit | Noctfel · Lv. 20 | — |
+| Cosmit | Nebulisk · Lv. 20 | — |
+| Reedstep | Tallcrest · Lv. 20 | Praisong · Lv. 40 |
+| Rubblet | Basalisk · Lv. 20 | Monolisk · Lv. 40 |
+| Mistowl | Borealune · Lv. 20 | — |
+| Thornfawn | Brambuck · Lv. 20 | Grovehart · Lv. 40 |
+| Pinmant | Shearmantis · Lv. 20 | Ferrimantis · Lv. 40 |
+| Coalboar | Furnatusk · Lv. 20 | — |
+| Veltin | Veltorn · Lv. 20 | Velmere · Lv. 40 |
+| Noctolin | Umbraplate · Lv. 20 | — |
+| Kryss | Venshad · Lv. 20 | Noxkra · Lv. 40 |
+| Lunaraft | Astravane · Lv. 20 | — |
+| Chronibun | Temporun · Lv. 20 | Aevorite · Lv. 40 |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|

@@ -193,3 +193,5 @@ Posted in #monarium-game right after the release.
 ## Dec 31, 2026 · Version 3.25.1: filter the Codex by rarity
 
 Posted in #monarium-game right after the release.
+
+- Dec 31 version 3.26: the first batch of everyday Monari. 21 new lines, 49 stages (10 Common and 11 Rare lines on their sheets), made from the creator's 11 approved sheets and 10 picks from his Drive pictures. Each has 16 battle poses, a Codex picture, seven moves of its own, three abilities, combos, a Soul Burst and a place in the wild. 82 lines and 173 Codex entries now. 353 checks pass (4 known picture-library failures on this machine).

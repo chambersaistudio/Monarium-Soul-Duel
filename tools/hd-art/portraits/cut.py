@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/hd-art/battle-poses"))
-from cut import KEYS, WISPY, figures, ink  # noqa: E402
+from cut import KEYS, WILD, WISPY, figures, ink  # noqa: E402
 
 PEOPLE = ROOT / "v2/assets/hd/bonders"
 # Height on the map, out of a 480 frame. A grown man is about 450.
@@ -115,7 +115,25 @@ FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (33
          "sproutodon": (245, 10, 590), "thornadon": (200, 40, 450), "sylvatitan": (250, 20, 430), "inferx": (85, 215, 500), "inferx-reaper": (250, 0, 410),
          "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370),
          "puffri": (195, 8, 690), "airi": (400, 5, 480), "skyri": (320, 5, 450), "sylphox": (560, 60, 464), "zephyroo": (470, 85, 545),
-         "ragrin": (200, 78, 590), "harlegrin": (300, 25, 520), "maligrin": (270, 15, 470)}
+         "ragrin": (200, 78, 590), "harlegrin": (300, 25, 520), "maligrin": (270, 15, 470),
+         # Version 3.26
+         "aevorite": (290, 0, 550), "ashkin": (480, 170, 510), "astravane": (480, 80, 400), "basalisk": (470, 10, 490), "boltit": (270, 0, 690), "borealune": (290, 40, 440),
+         "brambuck": (330, 0, 540), "brushare": (320, 0, 620), "chronibun": (200, 10, 680), "cindermolt": (600, 250, 420), "coalboar": (380, 50, 640), "cosmit": (180, 20, 780),
+         "cragmole": (530, 220, 460), "duskle": (300, 110, 590), "ferrimantis": (420, 0, 380), "frostkit": (405, 0, 615), "furnatusk": (440, 90, 584), "grovehart": (470, 0, 470),
+         "kryss": (360, 0, 540), "lunaraft": (300, 90, 420), "mistowl": (250, 0, 680), "monolisk": (520, 30, 470), "mossprig": (260, 0, 700), "nebulisk": (400, 20, 520),
+         "noctfel": (460, 0, 540), "noctolin": (600, 290, 420), "noxkra": (420, 0, 500), "nubin": (290, 0, 670), "nubolt": (440, 0, 510), "nubrant": (500, 0, 480),
+         "pebblit": (405, 50, 615), "peblune": (190, 170, 680), "pinmant": (330, 0, 640), "praisong": (480, 0, 430), "raveloop": (440, 310, 420), "reedstep": (400, 0, 500),
+         "rivenspar": (470, 0, 510), "rubblet": (410, 60, 610), "shadowkit": (290, 0, 690), "shearmantis": (290, 10, 440), "sleetrin": (500, 0, 500), "tallcrest": (430, 0, 460),
+         "temporun": (340, 0, 520), "thornfawn": (320, 0, 570), "umbraplate": (460, 0, 430), "velmere": (440, 0, 520), "veltin": (400, 0, 530), "veltorn": (500, 30, 490),
+         "venshad": (420, 0, 470)}
+
+
+def alone(face):
+    """Without the tip of a tail or a leaf that pokes into the corner of the picture."""
+    count, labels, stats, _ = cv2.connectedComponentsWithStats((face[..., 3] > 60).astype(np.uint8), connectivity=8)
+    size = stats[:, cv2.CC_STAT_AREA].copy(); size[0] = 0; keep = cv2.dilate((labels == size.argmax()).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    face = face.copy(); face[~keep] = 0
+    return face
 
 
 def cards(folder, names):
@@ -126,6 +144,7 @@ def cards(folder, names):
             continue
         image = Image.open(path).convert("RGBA"); x, y, side = FACES[name]
         face = np.array(image.crop((x, y, x + side, y + side))); face[face[..., 3] < 24] = 0
+        if name in WILD: face = alone(face)
         save(Image.fromarray(face, "RGBA").resize((512, 512), Image.LANCZOS), KEYS / name / "portrait.webp")
         save(fit(tidy(image), 768, 768, (752, 752), None), KEYS / name / "art.webp")
         print(name, "card")

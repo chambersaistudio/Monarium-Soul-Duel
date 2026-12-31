@@ -51,9 +51,9 @@ const TEAM = {
   budzap: [['Thunder', 'terrain']], noctyst: [['Dark', 'terrain']], quartzen: [['Stone', 'terrain']], nimbli: [['Cosmic', 'terrain'], ['Light', 'gift']], lunepi: [['Cosmic', 'terrain']], corali: [['Water', 'terrain']],
 };
 // Everyone with real wings can take to the air.
-export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravarok', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'spinlet'];
+export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravarok', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'spinlet', 'duskle', 'boltit', 'mistowl', 'lunaraft'];
 // Whoever only grows wings later can only fly later.
-const WINGS_AT = { spinlet: 3 };
+const WINGS_AT = { spinlet: 3, mistowl: 2 };
 // The most a Monari picks up from outside: the team's moves come early, then flight, then the rest.
 const MOST = 5;
 export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, more]) => { const rows = [...(SHOW[id] || []), ...more]; const extra = [...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));

@@ -65,6 +65,13 @@ STAGES = {"mirox", "volkrax", "volkarax", "galefang", "tempestik", "noxvane",
 STAGES |= set("""ragrin harlegrin maligrin mu mueclis spinlet webburn arachnixor corali coravyn coralyth voltiger thundrileon thundrileon-attack boltling stormtalon stellison amplaris luminox quartzen gravarok solynx monarum flareodon pyrumew pyranima kitserah seraphox lunyx lunarok lunepi lunepir lunovir aurelle aurelis aurelion vivix inferx inferx-reaper hell-sovereign frostrend glaciarion pyrotorch inferlore thornadon sylvatitan umbrevane umbralord gemorax
     flarepaw inferlore sproutodon scorchodon voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide
     mosslet golemoss gaialith noctyst vivix-flora sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
+# Version 3.26: the first batch of everyday Monari. Drawn with Sunburst 2.6 and sharpened four times.
+WILD = set("""nubin duskle ashkin boltit pebblit frostkit mossprig shadowkit cosmit peblune reedstep rubblet
+    mistowl thornfawn pinmant coalboar veltin noctolin kryss lunaraft chronibun nubolt nubrant raveloop
+    cindermolt rivenspar cragmole sleetrin brushare noctfel nebulisk tallcrest praisong basalisk monolisk borealune
+    brambuck grovehart shearmantis ferrimantis furnatusk veltorn velmere umbraplate venshad noxkra astravane temporun
+    aevorite""".split())
+STAGES |= WILD
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia",
          "inferx", "inferx-reaper", "hell-sovereign", "flarevoltus", "sylphox", "halotus", "noctyst"}
@@ -75,6 +82,7 @@ WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-pri
 FINISHED = set("""arachnixor ragrin harlegrin maligrin flarepaw pyrotorch inferlore flareodon scorchodon sproutodon thornadon sylvatitan inferx inferx-reaper hell-sovereign
     voltrix voltrikane flarevoltus tidelet tidelash aquari aquarion celphin serpentide mosslet golemoss gaialith noctyst vivix-flora
     sylphox zephyroo zephyrael puffri airi skyri halotus""".split())
+FINISHED |= WILD
 # Already drawn with a bold line of their own; the creator wants nothing added.
 BARE = {"droplet", "flarepaw", "sproutodon", "luminox"}
 

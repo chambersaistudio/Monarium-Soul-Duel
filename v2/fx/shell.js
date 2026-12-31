@@ -2,7 +2,7 @@
 // in it (`shell` on a technique). Drawn around the body in duel.js: +x is the way it runs,
 // one unit is the drawing's size, the ground is 0 and up is negative.
 import { TAU, clamp01, rand } from "./kit.js";
-const INK = { water: ["#0b4f9e", "#2f9df2", "#8fdcff", "#ffffff"] };
+const INK = { water: ["#0b4f9e", "#2f9df2", "#8fdcff", "#ffffff"], fire: ["#a3210a", "#ff6a17", "#ffc03d", "#fff2b8"] };
 const drop = (c, r, long, wave) => { c.beginPath(); c.moveTo(r, 0); c.bezierCurveTo(r, -r * .62, r * .45, -r * 1.05, -r * .15, -r); c.bezierCurveTo(-r * .9, -r * .92 + wave, -long * .7, -r * .42 - wave, -long, wave * 1.6); c.bezierCurveTo(-long * .7, r * .34 + wave, -r * .9, r * .86 - wave, -r * .15, r * .90); c.bezierCurveTo(r * .45, r * .90, r, r * .55, r, 0); c.closePath(); };
 export function shellStrength(act) {
   if (!act?.technique?.shell) return 0;

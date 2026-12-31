@@ -11,6 +11,7 @@
 //   b1 ready   b2 second strike  b3 slam  b4 spin | b5 cast  b6 to the sky  b7 dive or float  b8 win
 import { SKYBORNE, BODIES, BURST, SHAPES, bodyTracks, boost, line, on_, while_ } from "./line-kit.js";
 import { PILLAR_GROWN, PILLAR_LINES } from "./pillar-lines.js";
+import { WILD_GROWN, WILD_LINES } from "./wild-lines.js";
 export const TEAM_LINES = {
   // ── Moon ──
   mu: line("kicks", {
@@ -395,6 +396,7 @@ export const TEAM_LINES = {
       ["hell-sovereign", "Hell Sovereign", "This isn’t a form. This is what InferX was always going to become.", 5.6, { level: 40 }]],
   }),
   ...PILLAR_LINES,
+  ...WILD_LINES,
 };
 
 // Grown stages whose body moves differently from their young form: a cub that learns to
@@ -402,6 +404,7 @@ export const TEAM_LINES = {
 // else keeps their young form's tracks (choreo.js).
 const GROWN = {
   ...PILLAR_GROWN,
+  ...WILD_GROWN,
   webburn: ["spinlet", "float", { hand: "tail", second: "lunge.tail", gait: "hop", ground: "stomp", last: "a5.sweep.tail" }, 2.2],
   arachnixor: ["spinlet", "claws", { hand: "claw", second: "lunge.claw", last: "a5.lunge.blade", dive: "claw", gait: "glide", floats: true }, 2.8],
   coralyth: ["corali", "winged", {}, 2.6], stormtalon: ["boltling", "winged", { gait: "glide", last: "a5.sweep.wing", dive: "kick" }, 2.8],
