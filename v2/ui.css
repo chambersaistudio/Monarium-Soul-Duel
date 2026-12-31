@@ -2,7 +2,7 @@
    colour per idea (see chips.js), and a chunky headline face. */
 :root{--display:"Lilita One","Trebuchet MS",system-ui,sans-serif;--body:"Nunito Variable","Trebuchet MS",system-ui,sans-serif;
  --night:#130f2b;--dusk:#2a2060;--plate:#241c52;--plate-hi:#33276f;--rim:#e9c27b;--line:#ffffff1f;--ink-hi:#fbf8ff;--hush:#bdb3e0;
- --c-power:#e5484d;--c-aura:#2f80f7;--c-time:#5d6b93;--c-level:#8b5cf6;--c-bond:#ec5fa0;--c-hp:#3fb65a;--c-physical:#c2622d;--c-special:#e59a12;--c-status:#16a08c;--c-exp:#d9a11b}
+ --c-power:#e5484d;--c-aura:#2f80f7;--c-time:#5d6b93;--c-level:#8b5cf6;--c-bond:#ec5fa0;--c-hp:#3fb65a;--c-physical:#c2622d;--c-special:#e59a12;--c-status:#16a08c;--c-exp:#9b6bff}
 #overlay.open{background:#0b0820cc;font-family:var(--body)}
 #overlay .sheet{position:relative;width:min(100%,600px);padding:18px;color:var(--ink-hi);font-family:var(--body);background:radial-gradient(120% 60% at 50% 0,#43309a 0,#2a206000 70%),linear-gradient(#251c58,var(--night) 60%);border:2px solid var(--rim);border-radius:20px;box-shadow:inset 0 0 0 3px #130f2b,inset 0 0 0 4px #e9c27b4d,0 18px 50px #05031499;scrollbar-width:thin;scrollbar-color:#6b56c9 transparent}
 #overlay .sheet:has(>.sheet-nav){padding-top:0}
@@ -40,7 +40,7 @@
 .chip:has(b:empty){padding:0 3px}.chip b:empty{display:none}
 .chip-gives{--chip:#a8347e}b.gives{display:block;margin-top:3px;font-family:inherit;font-size:14px;line-height:1.35;font-weight:700;color:#ffb3de}
 .condition-guide{list-style:none;margin:0;padding:0;display:grid;gap:8px}.condition-guide li{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:center}.condition-guide i{grid-row:1/3;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#a8347e;color:#fff}.condition-guide svg{width:17px;height:17px}.condition-guide b{font-size:16px}.condition-guide small{font-size:14px;line-height:1.35;color:inherit;opacity:.88}
-.chip-power{--chip:var(--c-power)}.chip-aura{--chip:var(--c-aura)}.chip-time{--chip:var(--c-time)}.chip-level{--chip:var(--c-level)}.chip-stage{--chip:#e0752d}.chip-bond{--chip:var(--c-bond)}.chip-physical{--chip:var(--c-physical)}.chip-special{--chip:var(--c-special)}.chip-status{--chip:var(--c-status)}.chip-exp{--chip:#b98308}.chip-win{--chip:#2f9e4c}.chip-loss{--chip:#b8353b}.chip-paw{--chip:#2f9e4c}.chip-speed{--chip:#1487b4}
+.chip-power{--chip:var(--c-power)}.chip-aura{--chip:var(--c-aura)}.chip-time{--chip:var(--c-time)}.chip-level{--chip:var(--c-level)}.chip-stage{--chip:#e0752d}.chip-bond{--chip:var(--c-bond)}.chip-physical{--chip:var(--c-physical)}.chip-special{--chip:var(--c-special)}.chip-status{--chip:var(--c-status)}.chip-exp{--chip:#7d4be0}.chip-win{--chip:#2f9e4c}.chip-loss{--chip:#b8353b}.chip-paw{--chip:#2f9e4c}.chip-speed{--chip:#1487b4}
 .chip-element,#overlay .element-chip{background:color-mix(in srgb,var(--el,var(--type-color)) 88%,#fff);color:#16112e;text-shadow:none}
 .chip-element i{background:#161130;width:20px;height:20px}.chip-element i img{width:14px;height:14px}
 #overlay .element-chip{display:inline-flex;height:24px;padding:0 9px 0 3px;gap:4px;border:0;border-radius:12px;font:800 13px/1 var(--body)}
@@ -48,7 +48,7 @@
 .el-mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#161130;box-shadow:0 0 0 2px var(--el);flex:none}.el-mark img{width:16px!important;height:16px!important;filter:none!important}
 .gauge{display:grid;grid-template-columns:17px minmax(30px,1fr) auto;align-items:center;gap:6px;font:800 12px/1 var(--body);color:#fff;font-variant-numeric:tabular-nums}
 .gauge>i{font-size:15px;color:var(--bar)}.gauge>span{height:10px;border-radius:6px;background:#0c0920;box-shadow:inset 0 0 0 1px #ffffff26;overflow:hidden}.gauge em{display:block;height:100%;border-radius:6px;background:linear-gradient(color-mix(in srgb,var(--bar) 60%,#fff),var(--bar))}.gauge b{min-width:44px;text-align:right}
-.gauge-hp{--bar:#4fcf6b}.gauge-hp.is-low{--bar:#f0524a}.gauge-aura{--bar:#4b95ff}.gauge-exp{--bar:#ffc53d}.gauge-bond{--bar:#ff77b4}
+.gauge-hp{--bar:#4fcf6b}.gauge-hp.is-low{--bar:#f0524a}.gauge-aura{--bar:#4b95ff}.gauge-exp{--bar:#9b6bff}.gauge-bond{--bar:#ff77b4}
 /* menu */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{display:grid;grid-template-columns:30% minmax(0,1fr);min-height:74px;padding:0;overflow:hidden;text-align:left;color:#fff;background:linear-gradient(var(--plate-hi),var(--plate));border:2px solid color-mix(in srgb,var(--tile) 70%,#fff);border-radius:16px;box-shadow:0 4px 0 #0d0a22;cursor:pointer}
@@ -90,7 +90,8 @@
 .is-firing .battle-deck :is(.utility-controls,.techs,.energy){opacity:.28;transition:opacity .15s}
 .mv.is-set{box-shadow:inset 0 0 0 2px #4fd37a99}.mv.is-set .mv-more{background:#35b862;color:#fff}.in-slot{color:#7be39b;font-weight:800}
 .ability-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.ability-pick button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:6px;border-radius:14px;border:2px solid #ffffff24;background:#241a5c;color:#fff;font:400 14px/1.1 var(--display)}.ability-pick button[aria-pressed=true]{border-color:#4fd37a;background:#1f5a3c}.ability-pick svg{width:16px;height:16px;flex:none;color:#8df0ad}.ability-say{margin:8px 2px 4px;font-weight:600}
-.mv.is-on{border-color:var(--rim);box-shadow:0 0 0 2px #e9c27b66}.mv.is-locked{border-style:dashed;background:#1a1440}.mv.is-locked .mv-band{filter:saturate(.35) brightness(.62)}.mv.is-locked :is(strong,.chips){opacity:.6}
+.mv.is-on{border-color:var(--rim);box-shadow:0 0 0 2px #e9c27b66}.mv.is-locked{border-style:dashed;background:#1a1440}/* Dimmed with plain colours: iPhones leave filtered boxes in a scrolling list blank until they are touched. */
+.mv.is-locked .mv-band{background:linear-gradient(160deg,color-mix(in srgb,var(--el) 42%,#4a4468),color-mix(in srgb,var(--el) 34%,#2f2a4a))}.mv.is-locked strong{color:#a9a1cc}.mv.is-locked .chip{background:color-mix(in srgb,var(--chip) 52%,#1a1440);color:#d3ccee}
 .next-move{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:13px;background:#8b5cf633;font-weight:700}.next-move .gl{color:#b79bff;font-size:18px}
 .mv-full{border-radius:18px;overflow:hidden;background:linear-gradient(color-mix(in srgb,var(--el) 20%,var(--plate)),#1a1440);border:2px solid color-mix(in srgb,var(--el) 70%,#fff);padding-bottom:12px}.mv-full>:not(header){margin-left:14px!important;margin-right:14px!important}
 .mv-full header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;min-height:58px;padding:8px 12px;margin-bottom:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--el) 72%,#fff),var(--el));}#overlay .mv-full header h3{color:#16112e;font-size:22px}.mv-full header .el-mark{width:38px;height:38px;box-shadow:none}.mv-full header .el-mark img{width:24px!important;height:24px!important}
@@ -310,8 +311,6 @@
 .foe-burst{color:#d3a6ff}.foe-burst b{background:linear-gradient(#e6c9ff,#9a55f0)}
 .foe-burst[data-ready=true]{color:#f3dcff}.foe-burst[data-ready=true] em{color:#f3dcff}.foe-burst[data-ready=true] i{box-shadow:inset 0 0 0 1px #ffffff55,0 0 8px 1px #b56bff}
 @media (prefers-reduced-motion:no-preference){.foe-burst[data-ready=true]{animation:foe-ready 1.1s ease-in-out infinite}@keyframes foe-ready{50%{filter:brightness(1.45)}}}
-@media(orientation:landscape){.battle-head .foe .foe-meters{grid-area:meters;grid-template-columns:1fr 1fr;gap:8px;margin:1px 0 0}.battle-head .foe .fighter-readout{grid-template-areas:"name health" "levels sync" "bar bar" "meters meters"}.foe-meter svg{width:10px;height:10px}.foe-meter i{height:5px}.foe-meter em{font-size:9.5px;line-height:10px}}
-@media(orientation:landscape) and (max-height:560px){.battle-head .foe .fighter-readout{grid-template-areas:"name levels ." "bar bar bar" "meters meters meters"}}
 @media(orientation:portrait){.battle-head{align-items:start}.foe-meters{margin-top:2px;gap:2px}.battle-head .moves-pill{margin-top:69px}.battle-head.training + #callout{margin-top:66px}}
 /* Tapped a moment early: it goes off as soon as it can (flow.js) */
 .battle-deck .technique.is-next{box-shadow:0 0 0 3px #ffe08a,0 0 14px 2px #ffd05a99}
@@ -321,3 +320,43 @@
 #overlay .turn{flex:none;width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:#ffd97a;box-shadow:none}
 #overlay .turn svg{width:26px;height:26px}#overlay .turn:active{background:#ffffff24}
 @media(prefers-reduced-motion:no-preference){.turned-next .hero,.turned-prev .hero{animation:turned .2s ease-out}.turned-prev .hero{--from:-28px}@keyframes turned{from{opacity:.2;transform:translateX(var(--from,28px))}}}
+/* The duel cards: Sync on the left and HP on the right inside the health bar, upright and
+   sideways alike. Whatever a fighter is suffering from or boosted by stands beside or below. */
+.battle-head .fighter-readout{display:grid;align-items:center}
+.battle-head .hp{grid-area:bar;width:100%}
+.battle-head .fighter-readout :is(small,.live-sync){grid-area:bar;z-index:1;margin:0;color:#fff;font-weight:800;white-space:nowrap;letter-spacing:0;pointer-events:none;text-shadow:0 1px 2px #0c0920,0 0 3px #0c0920,0 0 3px #0c0920}
+.battle-head .fighter-readout small:not(.x){justify-self:end;margin-right:7px}
+.battle-head .fighter-readout .live-sync:not(.x){justify-self:start;margin-left:7px;overflow:visible}
+.battle-head .live-marks{grid-area:marks;min-width:0;font:800 11px/1.25 var(--body);color:#ffe2a4;overflow:hidden;text-overflow:ellipsis}
+.battle-head .live-marks:empty{display:none}.battle-head .live-marks[data-cursed=true]{color:#ff9d8f}
+.battle-head .foe-meters{grid-area:meters}
+.foe-meter em{min-width:0}
+@media(orientation:portrait){
+ .battle-head .fighter-readout{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "levels" "bar" "meters" "marks";gap:0}
+ .battle-head .partner-levels{margin-bottom:4px}
+ .battle-head .hp{height:17px;border-radius:9px}.battle-head .hp i{border-radius:9px}
+ .battle-head .fighter-readout :is(small,.live-sync):not(.x){font-size:10.5px;line-height:17px}.battle-head .fighter-readout small:not(.x){margin-right:6px}.battle-head .fighter-readout .live-sync:not(.x){margin-left:6px;letter-spacing:-.02em}
+ .battle-head .foe-meters{margin-top:5px;gap:4px}
+ .battle-head .live-marks{margin-top:3px}.battle-head .foe .live-marks{text-align:right}
+}
+@media(orientation:landscape){
+ .battle-head .fighter-readout{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"name levels ." "bar bar bar";gap:3px 8px}
+ .battle-head .foe .fighter-readout{grid-template-areas:"name levels ." "bar bar bar" "meters meters meters"}
+ .battle-head .hp{height:16px;border-radius:8px}.battle-head .hp i{border-radius:8px}
+ .battle-head .fighter-readout :is(small,.live-sync){font-size:11.5px;line-height:16px}
+ .battle-head .foe-meters{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+ /* No room for effects in the thin card, so they hang under it. */
+ .battle-head .fighter-status{position:relative}
+ .battle-head .live-marks{position:absolute;top:calc(100% + 4px);left:34px;max-width:88%;padding:2px 9px;border-radius:9px;background:#130f2bd9;white-space:nowrap}
+ .battle-head .foe .live-marks{left:auto;right:34px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .battle-head .fighter-readout{gap:2px 6px}
+ .battle-head .hp{height:12px}.battle-head .fighter-readout :is(small,.live-sync){font-size:10px;line-height:12px}
+ .battle-head .live-marks{font-size:10px}
+ .foe-meter svg{width:10px;height:10px}.foe-meter i{height:5px}.foe-meter em{font-size:9.5px;line-height:10px}
+}
+/* The relay button shows who would come in. */
+.battle-circle.relay .next-face{width:30px;height:30px;object-fit:contain;filter:none}
+@media(orientation:landscape){.battle-circle.relay .next-face{width:34px;height:34px}}
+@media(orientation:portrait){.battle-circle.relay{width:52px;height:64px;min-height:64px;border-radius:15px;gap:2px}.battle-circle.relay::before{border-radius:12px}}

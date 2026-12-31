@@ -225,3 +225,9 @@ The creator's rule: whatever flies at the opponent hits with Special Attack, who
 `feet` in `v2/battle-scale.js` decides a Monari's height both in a duel and on the map (`fieldHeight()`), beside a player of about 5'3". Bigger partners keep more distance (`room()` in `v2/field.js`). Voltigra is 4.7 feet.
 
 A fainted partner never leads and never walks along. `restFainted()` in `v2/campaign.js` moves it to the bottom of the team, and the next one awake takes the lead. It runs after every duel, after team changes and healing items, and when a save is opened.
+
+## The duel cards (3.20)
+
+Inside the health bar: Sync on the left, HP on the right, for both sides, upright and sideways. The opponent's Aura shows what is left out of its maximum; its Soul Burst has a bar and no number. Conditions and boosts have a line of their own (sideways they hang under the card). Experience is purple everywhere.
+
+Don't put `filter` or `opacity` on boxes inside scrolling lists: iPhones can leave them blank until they are touched. Dim with colours instead.

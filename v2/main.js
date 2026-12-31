@@ -78,7 +78,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.19";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.20";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -974,7 +974,7 @@ function statusBar(f, name, side) {
     '">HP</small>' +
     // What the other side has left and what it is about to have: your own two are in the dock.
     (side === "foe" ? '<div class="foe-meters"><div class="foe-meter foe-aura" id="foe-aura" role="img">' + icon(elIcon(f.id)) + '<i><b></b></i><em></em></div><div class="foe-meter foe-burst" id="foe-burst" role="img">' + icon("burst") + '<i><b></b></i><em></em></div></div>' : "") +
-    '<div class="live-sync" id="rhythm-' + side + '">Sync</div></div></div>'
+    '<div class="live-sync" id="rhythm-' + side + '">Sync</div><div class="live-marks" id="marks-' + side + '"></div></div></div>'
   );
 }
 function renderBattleHUD() {
@@ -1012,7 +1012,7 @@ function renderBattleHUD() {
     ).join("") + '</div></div>' +
     '<div class="relay-controls">' + (duel.p.topStage > 1 ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
     '<button class="orb-fire" data-attack="fire" hidden><span class="orb-row"></span><strong>Tap to fire!</strong><small></small><i><b></b></i></button>' +
-    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (duel.p.topStage > 1 ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch partner" ' + (duel.bench.length ? '' : 'disabled') + '>' + icon("crest") + '<strong>Relay</strong><small>' + (duel.bench.length ? monari[duel.bench[0].id].name : 'Solo') + '</small></button></div></div>';
+    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (duel.p.topStage > 1 ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch to ' + (duel.bench.length ? monari[duel.bench[0].id].name : 'another partner') + '" ' + (duel.bench.length ? '' : 'disabled') + '>' + (duel.bench.length ? '<img class="next-face" src="' + portrait(stageSkin(duel.bench[0].id, duel.bench[0].stage)) + '" alt="">' : icon("crest")) + '<strong>Relay</strong></button></div></div>';
 
 }
 // The tell says what is coming and what beats it, so timing can be learned.
@@ -1059,12 +1059,14 @@ function updateBattleHUD() {
       f.hp + "/" + f.max;
     const rhythm = document.getElementById("rhythm-" + side);
     const conditions=[...conditionLabels(f),...boostLabels(f),...(f.exhausted>0?["Exhausted"]:[]),...(d.gifts?.[side==="you"?"p":"e"]?["Gift ready"]:[]),...(side==="you"&&d.ground?[terrainName(d.ground.type)+" "+Math.ceil(d.ground.left)+"s"]:[]),...(side==="you"&&d.sky?[WEATHER[d.sky.type].name+" "+Math.ceil(d.sky.left)+"s"]:[])];
-    rhythm.textContent = f.formTime > 0 ? "Astral Bloom " + Math.ceil(f.formTime) + "s" : conditions.length ? conditions.join(", ") : side === "you" ? "Sync " + Math.round(f.rhythm) + "%" : "";
-    rhythm.dataset.cursed = String(f.boosts?.some(b => b.curse) || false);
+    if (f.formTime > 0) conditions.unshift("Astral Bloom " + Math.ceil(f.formTime) + "s");
+    const marks = document.getElementById("marks-" + side); marks.textContent = conditions.join(", ");
+    rhythm.textContent = "Sync " + Math.round(f.rhythm) + "%";
+    marks.dataset.cursed = String(f.boosts?.some(b => b.curse) || false);
     rhythm.dataset.tier = f.rhythm >= 80 ? "high" : f.rhythm < 50 ? "low" : "steady";
   }
   const foeAura = document.getElementById("foe-aura"), foeBurst = document.getElementById("foe-burst"), left = Math.floor(d.e.aura), full = d.e.burst >= 100;
-  foeAura.querySelector("b").style.width = Math.min(100, left / d.e.auraMax * 100) + "%"; foeAura.querySelector("em").textContent = left;
+  foeAura.querySelector("b").style.width = Math.min(100, left / d.e.auraMax * 100) + "%"; foeAura.querySelector("em").textContent = left + "/" + d.e.auraMax;
   // Low means it can't pay for any of its moves: the opening to look for.
   foeAura.dataset.low = String(!d.e.techniques.some(t => costOf(d.e, t) <= left)); foeAura.setAttribute("aria-label", "Opponent’s Aura " + left + " of " + d.e.auraMax);
   foeBurst.querySelector("b").style.width = Math.min(100, d.e.burst) + "%"; foeBurst.querySelector("em").textContent = full ? "Burst ready" : ""; foeBurst.dataset.ready = String(full);
