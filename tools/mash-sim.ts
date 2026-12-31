@@ -7,7 +7,7 @@ let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/
 const ev={hint(){},finish(){}};
 // style: mash = never stops; fair = mixes guard, waits between attacks
 function fight(id:string,foe:string,level:number,skill:number,style:string){
- const d:any=new Duel(id,foe,'trainer',ev,[],{partners:{[id]:{level,bondLevel:5}},loadouts:{[id]:opponentLoadout(id,level)},skill,enemy:{level,bondLevel:5}});
+ const d:any=new Duel(id,foe,'trainer',ev,[],{partners:{[id]:{level,bondLevel:5}},loadouts:{[id]:opponentLoadout(id,level)},skill,enemy:{level:level+Number(process.env.GAP||0),bondLevel:5}});
  d.random=rnd;d.started=true;let wait=.3,t=0,streak=0,best=0,quiet=0,foeActs=0,last:any=null,dry=0,hits=0,hp=d.e.hp,strk=0,dealt=0,guardT=0;
  for(let n=0;n<120*180&&!d.over;n++){d.update(1/120);t+=1/120;const me=d.p,e=d.e;
   if(e.hp<hp){strk+=hp-e.hp;hits++;quiet=0;}else quiet+=1/120;if(quiet>.8||e.act?.kind&&e.act.move!=='guard'&&e.act!==last){best=Math.max(best,strk);strk=0;}hp=e.hp;
@@ -30,7 +30,7 @@ function fight(id:string,foe:string,level:number,skill:number,style:string){
 const list=(process.env.IDS||'miko,flarepaw,droplet,sproutodon,umbrelette,uvee,voltkit,duskhare,spinlet,corali').split(',');
 const N=+(process.env.N||6);
 const out:any={};
-for(const style of ['mash','fair'])for(const skill of [1,2,3]){const r:any[]=[];for(const level of [15,40])for(const id of list)for(let i=0;i<N;i++)r.push({id,...fight(id,list[Math.floor(rnd()*list.length)],level,skill,style)});
+for(const style of ['mash','fair'])for(const skill of [1,2,3]){const r:any[]=[];for(const level of (process.env.LEVELS||'15,40').split(',').map(Number))for(const id of list)for(let i=0;i<N;i++)r.push({id,...fight(id,list[Math.floor(rnd()*list.length)],level,skill,style)});
  const m=(k:string,f=r)=>f.reduce((s,x)=>s+x[k],0)/f.length;out[style+skill]=m;const mk=r.filter(x=>x.id==='miko');
  console.log(style,'skill'+skill,'win',String(Math.round(m('win')*100)).padStart(3)+'%','time',m('t').toFixed(0)+'s','hp',String(Math.round(m('left')*100)).padStart(2)+'%','run',Math.round(m('best')*100)+'%','dry',Math.round(m('dry')*100)+'%','guard',Math.round(m('guardT')*100)+'%','miko',Math.round(m('win',mk)*100)+'%');}
 }

@@ -20,15 +20,15 @@ export function matchupView(player,enemy){
   conditions:'<ul class="condition-guide">'+conditionGuide().map(c=>'<li><i>'+glyph(c.sign)+'</i><b>'+c.name+'</b><small>'+c.means+' Lasts '+(c.id==='stun'?'a quarter of a second':(c.time===1?'up to 1 second':c.time+' seconds'))+'.</small></li>').join('')+'</ul><p class="hush">A percentage on a move is how likely a clean hit is to do it. Guarding stops all of them. In sunlight, Light attacks are 10% likelier to dazzle or blind, and it lasts 1 second longer.</p>',
   moves:'<h3 class="part">'+m.name+'’s basic attacks and Soul Burst</h3><ul class="matchup-moves">'+row('Tap',m.basic.name,{element:m.basic.element||element,category:m.basic.category||'Physical'},slotType(m,'strike'),basicGuide(player))+row('Hold',m.moves[1],{element,category:'Physical'},slotType(m,'heavy'),'Hold Basic, then let go.')+row('★',m.moves[3],{element:m.burst?.element||element,category:m.burstCategory,burst:true},slotType(m,'signature'),'Soul Burst. Ready when the Soul meter is full.'+(burstGives?' <b class="gives">'+burstGives+'.</b>':''))+'</ul>'};
 }
-// What this fighter is worth at any level. Two things grow with a level in the rules
-// (progression.js): health, by 3, and how hard everything it does hits, by 2.2%.
+// What this fighter is worth at any level. Every stat grows with a level
+// (progression.js, YOUNG and shareAt).
 export const LEVEL_CAP=100;
 export const statsAtLevel=(id,level,stage=1)=>{const s=stageStats(id,stage);return grown({...s,hp:levelHealth(s.hp,level)},level);};
 const levelRows=(id,level,stage)=>statRows(statsAtLevel(id,level,stage),statsAtLevel(id,LEVEL_CAP,stage));
 const inDuel=(id,level,stage)=>{const s=statsAtLevel(id,level,stage);return 'In a duel: '+s.hp+' HP and '+s.aura+' Aura.';};
 export function levelStats(id,level,stage=1){
  const forms=stagesOf(id).filter(s=>s.art),faces=forms.length?'<div class="stat-forms" role="group" aria-label="Stage">'+[{id,name:monari[id].name,stage:1},...forms].map(f=>'<button type="button" data-stat-stage="'+f.stage+'" aria-pressed="'+(f.stage===stage)+'"><img src="'+portrait(f.id)+'" alt=""><span>'+f.name+'</span></button>').join('')+'</div>':'';
- return '<section class="level-stats" data-stats="'+id+'" data-stage="'+stage+'"><h3 class="part">Stats</h3>'+faces+'<label class="level-slide"><span>Level <output>'+level+'</output></span><input type="range" min="1" max="'+LEVEL_CAP+'" step="1" value="'+level+'" aria-label="Level"></label><div class="stat-head" aria-hidden="true"><span>Now</span><span>Max</span></div><div class="stat-bars">'+levelRows(id,level,stage)+'</div><p class="hush"><span class="in-duel">'+inDuel(id,level,stage)+'</span> The faded part of a bar is where this Monari gets to at level '+LEVEL_CAP+'. Levels raise HP, Attack and Sp. Attack.</p></section>';
+ return '<section class="level-stats" data-stats="'+id+'" data-stage="'+stage+'"><h3 class="part">Stats</h3>'+faces+'<label class="level-slide"><span>Level <output>'+level+'</output></span><input type="range" min="1" max="'+LEVEL_CAP+'" step="1" value="'+level+'" aria-label="Level"></label><div class="stat-head" aria-hidden="true"><span>Now</span><span>Max</span></div><div class="stat-bars">'+levelRows(id,level,stage)+'</div><p class="hush"><span class="in-duel">'+inDuel(id,level,stage)+'</span> The faded part of a bar is where this Monari gets to at level '+LEVEL_CAP+'. Every stat grows with each level.</p></section>';
 }
 // The slider moves the bars at once, and it is the level your fighter brings to the duel.
 export function mountLevelStats(host,onLevel){

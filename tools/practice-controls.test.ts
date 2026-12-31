@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {statAt} from '../v2/progression.js';
 import test,{before} from 'node:test';
 Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve();}pause(){}},document:{addEventListener(){}}});
 let Duel:any,monari:any;
@@ -39,7 +40,7 @@ test('practice opens every move at level 1, swaps slots, remembers them per Mona
 });
 test('a deep Aura reserve pays for more moves and refills faster than a shallow one',()=>{
  const fight=(id:string)=>new Duel(id,'droplet','practice',events,[],{practice:{behavior:'idle',enemy:{infiniteHP:true}},random:()=>.5});const deep=fight('bloomfawn'),shallow=fight('voltigra');
- assert.ok(deep.p.auraMax>=1.5*shallow.p.auraMax);assert.equal(monari.bloomfawn.stats.aura,deep.p.auraMax);assert.ok(deep.p.aura>shallow.p.aura);
+ assert.ok(deep.p.auraMax>=1.5*shallow.p.auraMax);assert.equal(statAt('aura',monari.bloomfawn.stats.aura,deep.p.level),deep.p.auraMax);assert.ok(deep.p.aura>shallow.p.aura);
  for(const d of [deep,shallow]){d.p.aura=0;advance(d,5);}assert.ok(deep.p.aura>shallow.p.aura*1.3);
  for(const d of [deep,shallow]){d.p.aura=d.p.auraMax-1;advance(d,5);assert.equal(d.p.aura,d.p.auraMax,'never over the tank');}
 });

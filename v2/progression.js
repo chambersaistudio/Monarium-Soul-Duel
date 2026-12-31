@@ -46,6 +46,16 @@ export function awardExperience(record, { won, enemyLevel, contribution, kind, o
 }
 export const syncTier = sync => sync >= 80 ? 'Locked in' : sync >= 50 ? 'Steady' : sync >= 25 ? 'Shaken' : 'Broken';
 export const levelHealth = (hp, level) => Math.max(30, Math.round(hp + (level - 7) * 3));
+// Everything about a Monari grows with its level (the creator, Dec 31): quickly at first, then
+// slower, up to its full strength at level 100. HP and how hard it hits have always grown, by
+// 3 and by 2.2% a level. These are the shares of the other stats it has at level 1.
+export const YOUNG = Object.freeze({ defense: .4, specialDefense: .4, speed: .55, aura: .7 });
+const growing = (level, from) => { const left = (MAX_LEVEL - clamp(level, 1, MAX_LEVEL)) / (MAX_LEVEL - 1); return 1 - (1 - from) * left * Math.sqrt(left); };
+export const shareAt = (stat, level) => YOUNG[stat] ? growing(level, YOUNG[stat]) : 1;
+export const statAt = (stat, full, level) => Math.round(full * shareAt(stat, level));
+// How much better one side has grown than the other. Two of the same level are always even, so
+// a level never makes an equal fight shorter or longer, only an unequal one.
+export const levelGap = (attacker, defender) => Math.sqrt(shareAt('defense', attacker) / shareAt('defense', defender));
 export const speedRecovery = speed => clamp(1 - (speed - 44) * .004, .88, 1.12);
 export const cooldownScale = bond => 1 - (bond - 1) * .012;
 export function shiftSync(fighter, amount) {
@@ -63,7 +73,7 @@ export function damageScale(actor, target, attackStat, defenseStat) {
   const strength = (1 + (actor.level - 7) * .022);
   const matchup = clamp(Math.sqrt(attackStat / Math.max(1, defenseStat)), .8, 1.2);
   const connection = .88 + actor.bondLevel * .02 + actor.rhythm * .001;
-  return strength * matchup * connection;
+  return strength * matchup * connection * levelGap(actor.level, target.level);
 }
 export function encounterRecord(kind, playerLevel) {
   return partnerRecord('opponent', {}, {

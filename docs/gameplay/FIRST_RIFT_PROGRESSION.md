@@ -52,6 +52,14 @@ tracks the selected partner from 7 through 12. Shrine wild level is 6.
   to the move. The matchup factor is `sqrt(attack/defense)`, bounded to 0.8–1.2.
   Strength scales by `1 + (level−7) × 0.022`; connection scales by
   `0.88 + bond × 0.02 + Sync × 0.001`. HP gains 3 per level above 7.
+- **Every stat grows (3.24).** Defense, Sp. Defense, Speed and Aura used to be at their
+  final value from level 1. They now start at 40%, 40%, 55% and 70% of it and reach it at level
+  100, quickly at first (`YOUNG`, `shareAt` in `v2/progression.js`). Speed and the Aura tank
+  are used as they are; how fast Aura refills stays the Monari's own. For Defense a duel
+  compares levels: damage is multiplied by √(attacker's share ÷ defender's share)
+  (`levelGap`), which is 1 between equal levels.
+- **Totals at level 100, fully grown** (the creator, Dec 31): the starters 850 each (Super Rare),
+  Ultra Rare in the high 900s, Legendary around 1000. The other lines don't follow this yet.
 - Existing tutorial enemy damage adjustment and guard chip rules remain.
 
 For the user's example, equal base stats and neutral type interactions at level

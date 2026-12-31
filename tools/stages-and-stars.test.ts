@@ -25,6 +25,6 @@ test('Uvee learns moves of at least eight elements that nobody else has',()=>{
 });
 test('the stats before a practice duel are the ones the duel uses',()=>{
  for(const level of [1,10,55,100]){const d=duel('tidelet',{practice:{player:{level},enemy:{level:10}}});assert.equal(statsAtLevel('tidelet',level).hp,Math.max(30,d.p.max));}
- const now=statsAtLevel('tidelet',10),top=statsAtLevel('tidelet',100);assert.ok(top.attack>now.attack&&top.hp>now.hp);assert.equal(top.defense,now.defense);assert.equal(statsAtLevel('tidelet',7).attack,monari.tidelet.stats.attack);
+ const now=statsAtLevel('tidelet',10),top=statsAtLevel('tidelet',100);assert.ok(top.attack>now.attack&&top.hp>now.hp);assert.ok(top.defense>now.defense&&top.speed>now.speed&&top.aura>now.aura);assert.equal(statsAtLevel('tidelet',7).attack,monari.tidelet.stats.attack);assert.equal(top.defense,monari.tidelet.stats.defense);
  assert.match(levelStats('tidelet',10),/type="range" min="1" max="100"/);assert.match(levelStats('tidelet',10),/Tidelash/);
 });

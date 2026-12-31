@@ -1,6 +1,6 @@
 {
   "name": "monarium-soul-duel",
-  "version": "3.23.2",
+  "version": "3.24.0",
   "private": true,
   "engines": {
     "node": ">=18"

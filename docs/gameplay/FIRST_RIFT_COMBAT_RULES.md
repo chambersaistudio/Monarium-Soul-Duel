@@ -167,7 +167,7 @@ He learns twelve moves nobody else has, in nine elements, with two heals and a t
 
 ## Stats before a practice duel (3.13)
 
-`levelStats` in `v2/practice-view.js` shows every stat now and at level 100, for each stage. A level adds 3 HP and 2.2% damage; Defense, Speed and Aura come with the Monari and its stage.
+`levelStats` in `v2/practice-view.js` shows every stat now and at level 100, for each stage. Every stat grows with the level, see FIRST_RIFT_PROGRESSION.md.
 
 ## Conditions and their chances on screen (3.14)
 

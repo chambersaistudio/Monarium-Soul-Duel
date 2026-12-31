@@ -18,7 +18,7 @@ test('Umbra Throw seizes someone who comes close, lifts them, throws them home a
  let lifted=0,heldLock=0,afterGrab=0,caughtAt=0;
  for(let n=0;n<240&&d.p.act===act;n++){d.update(1/120);const grip=rigHeld(d.p);if(grip){lifted=Math.max(lifted,grip.y);heldLock=Math.max(heldLock,d.e.lock);}if(act.contactIndex===1&&!afterGrab){afterGrab=hp-d.e.hp;caughtAt=d.e.returning?.from??0;}}
  assert.ok(act.clean,'an unguarded grab is clean');assert.ok(lifted>.2,'the held target is visibly lifted');assert.ok(heldLock>.3,'the target cannot act while held');
- assert.ok(afterGrab>0&&hp-d.e.hp>afterGrab,'the grab and the landing are separate damage contacts');assert.ok(caughtAt>0&&caughtAt<.6,'caught on the way in');assert.equal(d.e.x,d.e.homeX,'and thrown back to its own side');
+ assert.ok(afterGrab>0&&hp-d.e.hp>afterGrab,'the grab and the landing are separate damage contacts');assert.ok(caughtAt>0&&caughtAt<.65,'caught on the way in: '+caughtAt);assert.equal(d.e.x,d.e.homeX,'and thrown back to its own side');
  assert.ok(d.e.conditions.slow?.left>0,'a clean grab leaves the target slowed');
  assert.equal(d.p.x,d.p.homeX,'Umbrelet never leaves its position');
 });

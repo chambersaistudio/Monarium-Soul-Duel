@@ -11,7 +11,7 @@ import { WEATHER, weatherBoost, drawWeather, chilled } from "./weather.js";
 import { drawMorph, MORPH_TIME, MORPH_SWAP } from "./fx/ascend.js";
 import { equippedTechniques, opponentLoadout } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
-import { partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
+import { statAt, partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { solid } from "./cinema/shots.js";
 import { FLOW, opening, follows, chainOf, chainShare } from "./flow.js";
 import { sideRoom, runSlow, flySlow, placeOnScreen } from "./arena-space.js";
@@ -54,17 +54,20 @@ const TOLD = new Set();
 // 0 while an attack is still fresh, then up to 3: one step for every full run of it.
 export const staleness = actor => actor.habit?.key ? Math.min(COMBAT.stale.length - 1, Math.floor((actor.habit.n - 1) / (actor.habit.key === "heavy" ? 2 : basicLimit(actor.id)))) : 0;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// The stats of the stage it is in, with the Speed of its level. Attack against Defense is one
+// Monari's nature against another's; what the levels do to it is in levelGap (progression.js).
+function bodyStats(actor) { const stats = statsAt(actor.id, actor.stage, monari[actor.id].stats); return { ...stats, speed: statAt("speed", stats.speed, actor.level) }; }
 function fighter(id, hp, x, record, extra = {}) {
   hp = levelHealth(hp, record.level);
   const actor={ stats:{...monari[id].stats}, ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
-    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, open: 0, habit: { key: "", n: 0 }, id, hp, max: hp, x, homeX: x, auraMax: reserveOf(id), aura: startingAura(reserveOf(id)), burst: 38,
+    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, open: 0, habit: { key: "", n: 0 }, id, hp, max: hp, x, homeX: x, auraMax: statAt("aura", reserveOf(id), record.level), aura: startingAura(statAt("aura", reserveOf(id), record.level)), burst: 38,
     formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
   initializeConditions(actor);
   wakeAbility(actor, extra.anyAbility && abilitiesOf(monari, id).find(a => a.id === extra.ability) || activeAbility(monari, id, actor, extra.ability));
   actor.topStage = extra.allStages ? highestStage(id) : openStage(id, actor.level);
   actor.stage = actor.anchor = Math.min(actor.topStage, extra.allStages ? Math.max(1, extra.anchor || 1) : anchorStage(id, actor.level, extra.anchor));
-  actor.stats = statsAt(id, actor.stage, monari[id].stats); actor.body = stageRule(actor).body; actor.stageLock = 0; actor.exhausted = 0; actor.mend = 0;
+  actor.stats = bodyStats(actor); actor.body = stageRule(actor).body; actor.stageLock = 0; actor.exhausted = 0; actor.mend = 0;
   return actor;
 }
 export const skinOf = actor => actor.id === "uvee" && actor.formTime > 0 ? "uvee-astral" : stageSkin(actor.id, actor.stage);
@@ -186,7 +189,7 @@ export class Duel {
   changeStage(actor, stage, broken = false) {
     const from = skinOf(actor), up = stage > actor.stage, shift = isForm(actor.id, Math.max(stage, actor.stage)) && Math.abs(stage - actor.stage) === 1;
     if (actor === this.p || this.versus) { this.cancelCharge(this.sideOf(actor)); this.started = true; }
-    this.keepHabit(actor, ""); actor.stage = stage; actor.stats = statsAt(actor.id, stage, monari[actor.id].stats); actor.body = stageRule(actor).body; actor.returning = null;
+    this.keepHabit(actor, ""); actor.stage = stage; actor.stats = bodyStats(actor); actor.body = stageRule(actor).body; actor.returning = null;
     actor.stageLock = shift ? 2 : up ? 1.2 : ASCENSION.cooldown;
     if (broken) { actor.exhausted = ASCENSION.exhaustion; actor.lock = Math.max(actor.lock, .4); }
     this.watch("word", "stage", actor, stage, skinOf(actor), broken ? 1 : 0);
@@ -605,7 +608,7 @@ export class Duel {
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
       tickGuard(a, dt);
-      a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(a.auraMax) * auraPace(a, dt) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
+      a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(reserveOf(a.id)) * auraPace(a, dt) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
       const mending = a.hp > 0 && (a === this.p || a === this.e) ? steadyBonus(a, "mend", this.skyType) : 0;
       if (mending) { a.mend += a.max * mending * dt; const n = Math.floor(a.mend); a.mend -= n; const was = a.hp; a.hp = Math.min(a.max, a.hp + n); this.watch("hp", a, a.hp - was, "mend"); }
       const above = stepsAbove(a);

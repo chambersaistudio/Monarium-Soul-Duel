@@ -181,3 +181,7 @@ Posted in #monarium-game right after the release.
 ## Dec 31, 2026 · Version 3.23.2: guard follows the button, equal starters
 
 Posted in #monarium-game right after the release.
+
+## Dec 31, 2026 · Version 3.24: every stat grows with the level
+
+Posted in #monarium-game right after the release.
