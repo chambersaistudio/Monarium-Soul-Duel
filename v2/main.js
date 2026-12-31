@@ -71,7 +71,7 @@ import { hasMovie, MOVIES } from "./cinema/bursts.js";
 const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames(),loadRarities()]);
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
-let codexState={search:"",filter:"all",element:""};
+let codexState={search:"",filter:"all",element:"",rarity:""};
 
 const canvas = document.querySelector("#scene"),
   ctx = canvas.getContext("2d");
@@ -863,6 +863,7 @@ function codex(){
     if(act.startsWith("entry-")){codexEntry(act.slice(6));return;}
     if(act.startsWith("filter-")){codexState.filter=act.slice(7);codex();}
     if(act.startsWith("element-")){const pick=act.slice(8);codexState.element=pick===codexState.element?"":pick;codex();}
+    if(act.startsWith("rarity-")){const pick=act.slice(7);codexState.rarity=pick===codexState.rarity?"":pick;codex();}
   },mode==="field"?{back:startMenu,backLabel:"Back to the menu"}:{});
   overlay.querySelector("#codex-search").addEventListener("input",event=>{
     codexState.search=event.target.value;

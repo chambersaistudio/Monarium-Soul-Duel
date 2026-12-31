@@ -3,14 +3,14 @@ import {chip,bondChip,elementChips,elementColor,elementMark,gauge,glyph,levelChi
 import {effectDescription} from './move-library.js';
 import {REGIONS} from './regions.js';
 import {monari,ids,portrait} from './data.js';
-import {orderedPartners,partnerDetails,codexForms,DEX,DEX_ELEMENTS} from './rpg.js';
+import {orderedPartners,partnerDetails,codexForms,dexCount,DEX,DEX_ELEMENTS} from './rpg.js';
 import {ARCHETYPE_LABEL} from './archetypes.js';
 import {moveLibrary,lessonsOf,equippedTechniques,knows} from './loadouts.js';
 import {abilitiesOf,abilityUnlocked,activeAbility,unlockText} from './abilities.js';
 import {genderChip,genderFacts,genderMark,genderOf} from './genders.js';
 import {STATS,STAT_MAX,TOTAL_MAX,grown,rated,sheetAt,sheetAtLevel,totalOf} from './stat-sheet.js';
 export {STATS,STAT_MAX,TOTAL_MAX,grown,rated,totalOf} from './stat-sheet.js';
-import {rarityOf,tierOf} from './rarity.js';
+import {TIERS,rarityOf,tierOf} from './rarity.js';
 import {ASCENSION,anchorStage,asStage,formName,highestStage,isForm,openStage,ruleFor,stageLabel,stagesOf,statsAt} from './stages.js';
 import {MOVE_TYPES,moveType,moveDemo,typeTag} from './move-type.js';
 import {PARTY_LIMIT} from './campaign.js';
@@ -104,9 +104,18 @@ export const codexOrder=(save,state,id)=>{const lines=[...new Set(codexForms(sav
 export function codexCards(save,state){
  const query=(state.search||'').trim(),forms=codexForms(save,state).filter(f=>!query||!isHidden(save,f.id));
  return forms.length?forms.map(f=>{const owned=save?.collection.includes(f.id),seen=save?.seen.includes(f.id),open=f.stage===1||owned&&openStage(f.id,save.partners[f.id].level)>=f.stage,dark=isHidden(save,f.id)||launchView()&&f.stage>1&&!open;
-  return '<button type="button" class="dex-card'+(owned&&open?' is-owned':'')+(dark?' is-dark':'')+'" style="--el:'+elementColor(f.elements[0])+'" data-do="'+(dark?'unknown':'entry-'+f.key)+'"'+(dark?' disabled':'')+'><small>'+number(f.number)+'</small><img src="'+portrait(f.key)+'" alt="" loading="lazy"><strong>'+(dark?'???':escapeHTML(f.name))+'</strong><span class="dex-marks">'+(dark?'':f.elements.map(elementMark).join(''))+'</span>'+(owned&&open?'<em class="got" title="Partner">'+glyph('paw')+'</em>':seen&&f.stage===1?'<em class="saw" title="Seen">'+glyph('hidden')+'</em>':'')+'</button>';}).join(''):'<p class="hush">No Monari here. Try another name or element.</p>';}
+  return '<button type="button" class="dex-card'+(owned&&open?' is-owned':'')+(dark?' is-dark':'')+'" style="--el:'+elementColor(f.elements[0])+'" data-do="'+(dark?'unknown':'entry-'+f.key)+'"'+(dark?' disabled':'')+'><small>'+number(f.number)+'</small><img src="'+portrait(f.key)+'" alt="" loading="lazy"><strong>'+(dark?'???':escapeHTML(f.name))+'</strong><span class="dex-marks">'+(dark?'':f.elements.map(elementMark).join(''))+'</span>'+(owned&&open?'<em class="got" title="Partner">'+glyph('paw')+'</em>':seen&&f.stage===1?'<em class="saw" title="Seen">'+glyph('hidden')+'</em>':'')+'</button>';}).join(''):'<p class="hush">No Monari here. Try another name, element or rarity.</p>';}
+// The two rows of buttons count for each other: with Rare on, every element shows how many
+// Rare ones it has, and the other way round.
+const rarityFilter=state=>'<div class="dex-rarities" role="group" aria-label="Show one rarity">'+TIERS.map(t=>{const n=dexCount({element:state.element,rarity:t.name}).count;return '<button type="button" style="--tier:'+t.color+'" data-do="rarity-'+t.name+'" aria-pressed="'+(state.rarity===t.name)+'"'+(n?'':' class="is-none"')+' aria-label="'+t.name+', '+n+' Monari"><b>'+n+'</b><span>'+t.name+'</span></button>';}).join('')+'</div>';
+const elementFilter=state=>'<div class="dex-elements" role="group" aria-label="Show one element">'+DEX_ELEMENTS.filter(e=>e.count).map(e=>{const n=dexCount({element:e.element,rarity:state.rarity}).count;return '<button type="button" style="--el:'+elementColor(e.element)+'" data-do="element-'+e.element+'" aria-pressed="'+(state.element===e.element)+'"'+(n?'':' class="is-none"')+' aria-label="'+e.element+', '+n+' Monari">'+elementMark(e.element)+'<b>'+n+'</b></button>';}).join('')+'</div>';
+const families=n=>'<b>'+n+'</b>'+(n===1?' family':' families');
+function dexSummary(state){
+ if(!state.element&&!state.rarity)return '';const {count,lines}=dexCount(state),e=state.element&&!state.rarity&&DEX_ELEMENTS.find(e=>e.element===state.element);
+ return '<p class="dex-count">'+families(lines)+' of '+[state.rarity,state.element].filter(Boolean).join(' ')+' Monari, '+count+' with every stage counted.'+(e?' '+e.element+' is the first element of '+e.first+'.':'')+'</p>';
+}
 export function codexView(save,state){
- return head('Codex')+(save?'<div class="score"><span class="score-seen"><b>'+save.seen.length+'</b>seen</span><span class="score-won"><b>'+save.collection.length+'</b>partners</span><span class="score-all"><b>'+DEX.length+'</b>in all</span></div>':'')+'<label class="search">'+glyph('search')+'<input type="search" id="codex-search" placeholder="Name or element" aria-label="Find a Monari" value="'+escapeHTML(state.search)+'"></label>'+(save?'<div class="filters">'+[['all','All'],['observed','Seen'],['partners','Partners']].map(([id,label])=>'<button type="button" data-do="filter-'+id+'" aria-pressed="'+(state.filter===id)+'">'+label+'</button>').join('')+'</div>':'')+'<div class="dex-elements" role="group" aria-label="Show one element">'+DEX_ELEMENTS.filter(e=>e.count).map(e=>'<button type="button" style="--el:'+elementColor(e.element)+'" data-do="element-'+e.element+'" aria-pressed="'+(state.element===e.element)+'" aria-label="'+e.element+', '+e.count+' Monari">'+elementMark(e.element)+'<b>'+e.count+'</b></button>').join('')+'</div>'+(state.element?'<p class="dex-count">'+(e=>'<b>'+e.count+'</b> '+e.element+' Monari in '+e.lines+(e.lines===1?' family':' families')+'. '+e.element+' is the first element of '+e.first+'.')(DEX_ELEMENTS.find(e=>e.element===state.element))+'</p>':'')+'<div id="codex-results" class="dex-grid">'+codexCards(save,state)+'</div>';
+ return head('Codex')+(save?'<div class="score"><span class="score-seen"><b>'+save.seen.length+'</b>seen</span><span class="score-won"><b>'+save.collection.length+'</b>partners</span><span class="score-all"><b>'+DEX.length+'</b>in all</span></div>':'')+'<label class="search">'+glyph('search')+'<input type="search" id="codex-search" placeholder="Name or element" aria-label="Find a Monari" value="'+escapeHTML(state.search)+'"></label>'+(save?'<div class="filters">'+[['all','All'],['observed','Seen'],['partners','Partners']].map(([id,label])=>'<button type="button" data-do="filter-'+id+'" aria-pressed="'+(state.filter===id)+'">'+label+'</button>').join('')+'</div>':'')+rarityFilter(state)+elementFilter(state)+dexSummary(state)+'<div id="codex-results" class="dex-grid">'+codexCards(save,state)+'</div>';
 }
 // A grown stage fights with the same training, scaled by the stage rules, so its
 // numbers are the young form's numbers with those rules applied.

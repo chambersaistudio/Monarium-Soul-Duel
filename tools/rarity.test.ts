@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { ids, monari } from '../v2/data.js';
 import { RARITIES, TIERS, acceptRarities, balanced, loadRarities, rarityMark, rarityOf, sheetRarity, tierOf } from '../v2/rarity.js';
 import { fullTotal } from '../v2/stat-sheet.js';
+import { DEX_ELEMENTS, codexForms, dexCount } from '../v2/rpg.js';
+import { codexView } from '../v2/rpg-views.js';
 import { validateRarities } from '../server/src/monariDesign.js';
 test('everybody has a rarity, and is worth exactly what it says when fully grown', () => {
   for (const id of ids) { assert.ok(RARITIES.includes(rarityOf(id)), id); assert.equal(fullTotal(id, monari[id].stats), tierOf(id).total, id); }
@@ -23,4 +25,10 @@ test('the creator’s choice moves the stats, and taking it back brings the old 
 test('the service takes only real rarities', () => {
   assert.deepEqual(validateRarities({ changes: [{ id: 'vivix-dark', rarity: 'Legendary' }, { id: 'miko', rarity: null }] }), [{ id: 'vivix-dark', rarity: 'Legendary' }, { id: 'miko', rarity: null }]);
   for (const bad of [null, {}, { changes: [] }, { changes: [{ id: 'miko' }] }, { changes: [{ id: 'miko', rarity: 'Mythic' }] }, { changes: [{ id: "a';--", rarity: 'Rare' }] }]) assert.throws(() => validateRarities(bad));
+});
+test('the Codex filters by rarity and by element, and the counts fit what it shows', () => {
+  let families = 0; for (const rarity of RARITIES) { const all = dexCount({ rarity }); families += all.lines; assert.equal(codexForms(null as any, { rarity } as any).length, all.count, rarity); assert.ok(codexForms(null as any, { rarity } as any).every((f: any) => rarityOf(f.id) === rarity));
+    for (const { element } of DEX_ELEMENTS) assert.equal(codexForms(null as any, { rarity, element } as any).length, dexCount({ rarity, element }).count, rarity + ' ' + element); }
+  assert.equal(families, ids.length); assert.equal(dexCount({ element: 'Water' }).count, DEX_ELEMENTS.find(e => e.element === 'Water')!.count);
+  const page = codexView(null as any, { search: '', filter: 'all', element: 'Water', rarity: 'Rare' } as any); assert.match(page, /<b>3<\/b> families of Rare Water Monari/); assert.match(page, /data-do="rarity-Rare" aria-pressed="true"/);
 });

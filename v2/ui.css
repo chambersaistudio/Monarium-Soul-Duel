@@ -392,3 +392,8 @@
 .moves-pill.no-pill{visibility:hidden}
 .battle-head.online .foe{position:relative;overflow:visible}.battle-head.online .foe .owner{display:block;position:absolute;top:calc(100% + 4px);right:14px;max-width:calc(100% - 20px);margin:0;padding:4px 9px;border-radius:9px;background:#120c30cc;overflow:hidden;color:#ffe08a;font:800 12px/1.1 var(--body);letter-spacing:0;text-transform:none;text-overflow:ellipsis;white-space:nowrap}
 @media(orientation:landscape) and (max-height:520px){.cover-actions .sub-actions .ghost{flex:1 1 calc(33% - 8px);font-size:15px;padding-inline:8px}}
+.dex-rarities{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+#overlay .dex-rarities>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:5px 2px;color:#fff;background:color-mix(in srgb,var(--tier) 34%,var(--plate));border:2px solid color-mix(in srgb,var(--tier) 62%,transparent);border-radius:14px}
+#overlay .dex-rarities>button b{font:400 19px/1 var(--display);color:#fff}#overlay .dex-rarities>button span{font:800 11px/1.05 var(--body);text-align:center;color:#fff}
+#overlay .dex-rarities>button[aria-pressed=true]{background:color-mix(in srgb,var(--tier) 80%,var(--plate));border-color:#fff}
+#overlay :is(.dex-rarities,.dex-elements)>.is-none{opacity:.45}
