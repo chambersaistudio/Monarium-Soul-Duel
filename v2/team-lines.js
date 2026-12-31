@@ -15,7 +15,7 @@ export const TEAM_LINES = {
   // ── Moon ──
   mu: line("kicks", {
     name: "Mu", elements: ["Cosmic", "Light"], role: "Gravity controller", taxonomy: "Astral", color: "#e8ecff", fx: "moon", archetype: "Special", tempo: 2.2, body: { gait: "glide", floats: true },
-    base: [82, 24, 24, 98, 40, 78], caps: ["Hands", "Floating", "Caster", "Aura", "Precision", "Agile"], rarity: "Ancient", reserve: 125,
+    base: [82, 24, 24, 98, 40, 78], caps: ["Hands", "Floating", "Caster", "Aura", "Precision", "Agile"], rarity: "Ultra Rare", reserve: 125,
     notes: "An ancient Monari who can bend gravity. Mu hits incredibly hard from far away, but one good punch really hurts it.",
     ability: ["Moon’s Pull", { critical: .02 }, "Adds 2 percentage points of critical chance, within the 20% cap."],
     abilities: [["gravity-drift", "Gravity Drift", "Mu weighs nothing at all. After a dodge it moves 25% faster for 5 seconds.", on_(boost("dodge", { speed: 1.25, left: 5 }))],
@@ -139,7 +139,7 @@ export const TEAM_LINES = {
   // ── Lucian ──
   luminox: line("kicks", {
     name: "Luminox", elements: ["Stone"], role: "Crystal sage", taxonomy: "Golem", color: "#9fc4ff", fx: "prism", archetype: "Special", tempo: 2.2, body: { hand: "punch", last: "a5.sweep.blade", gait: "glide" },
-    base: [88, 40, 48, 78, 56, 52], caps: ["Hands", "Caster", "Aura", "Precision", "Barrier", "Armor"], rarity: "Ancient", reserve: 130,
+    base: [88, 40, 48, 78, 56, 52], caps: ["Hands", "Caster", "Aura", "Precision", "Barrier", "Armor"], rarity: "Ultra Rare", reserve: 130,
     notes: "A black crystal sage who hardly ever talks. When Luminox gets serious, six crystal orbs appear and do whatever it wants.",
     ability: ["Crystal Core", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
     abilities: [["six-paths", "Six Paths", "Above 70 Aura, special attacks hit 12% harder.", while_({ when: { auraAbove: 70 }, for: { category: "Special" }, power: 1.12 })],
@@ -376,7 +376,7 @@ export const TEAM_LINES = {
   // ── The Order’s ──
   inferx: line("beast", {
     name: "InferX", elements: ["Dark", "Fire"], role: "Nightmare hellcat", taxonomy: "Feral", color: "#ff3030", fx: "crimson", archetype: "Physical", tempo: 3.4,
-    base: [104, 78, 46, 52, 42, 70], caps: ["Paws", "Claws", "Mouth", "Agile", "Tails", "Armor"], rarity: "Ancient", reserve: 100,
+    base: [104, 78, 46, 52, 42, 70], caps: ["Paws", "Claws", "Mouth", "Agile", "Tails", "Armor"], rarity: "Ultra Rare", reserve: 100,
     notes: "People only talk about InferX in whispers. It can shift between two forms in the middle of a fight, and both of them are scary.",
     ability: ["Nightmare", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
     abilities: [["smell-of-fear", "Smell of Fear", "Attacks hit 20% harder when the target is below 40% health.", while_({ when: { foeHpBelow: .4 }, power: 1.2 })],

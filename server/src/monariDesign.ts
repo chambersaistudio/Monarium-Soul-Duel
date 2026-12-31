@@ -50,3 +50,10 @@ export async function suggestNames(about:{elements:string[];look:string;line:str
  for(const value of names){try{const name=cleanMonariName(value);if(!taken.has(name.toLowerCase())){taken.add(name.toLowerCase());out.push(name);}}catch{}}
  return out.slice(0,8);
 }
+
+export const RARITIES = ['Common', 'Rare', 'Super Rare', 'Ultra Rare', 'Legendary'];
+// A list of { id, rarity }, rarity null meaning "as on its design sheet".
+export function validateRarities(value: unknown): { id: string; rarity: string | null }[] {
+  const list = (value as { changes?: unknown } | null)?.changes; if (!Array.isArray(list) || !list.length || list.length > 300) throw Error('Choose at least one Monari.');
+  return list.map(item => { const { id, rarity } = (item ?? {}) as { id?: unknown; rarity?: unknown }; if (typeof id !== 'string' || !/^[a-z][a-z0-9-]{1,39}$/.test(id) || rarity !== null && !RARITIES.includes(rarity as string)) throw Error('That is not a rarity.'); return { id, rarity: rarity as string | null }; });
+}

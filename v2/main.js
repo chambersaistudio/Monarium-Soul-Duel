@@ -5,7 +5,7 @@ import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTe
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
 import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
-import {account,accountsOn,sessionToken,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';import {NetDuel,readTeam,teamOf} from './net-duel.js';import {Online,dropInvite,dropSeat,inviteLink,keptInvite,keptSeat,readInvite} from './online.js';import {WHY,connecting,nameFirst,onlineHome,onlinePauseSheet,onlineResult,roomSheet,searchSheet,signFirst} from './online-view.js';
+import {account,accountsOn,sessionToken,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';import {loadRarities,rarityMark} from './rarity.js';import {NetDuel,readTeam,teamOf} from './net-duel.js';import {Online,dropInvite,dropSeat,inviteLink,keptInvite,keptSeat,readInvite} from './online.js';import {WHY,connecting,nameFirst,onlineHome,onlinePauseSheet,onlineResult,roomSheet,searchSheet,signFirst} from './online-view.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
 import {BONDERS,bonderEncounter,bonderWins} from './bonders.js';
@@ -68,7 +68,7 @@ import { creature, signatureSound, moviesEnabled, setMovies, voicesEnabled, setV
 import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { hasMovie, MOVIES } from "./cinema/bursts.js";
 
-const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames()]);
+const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames(),loadRarities()]);
 const stick = new Thumbstick();
 protectDisplayVocabulary(document.querySelector("#app"));
 let codexState={search:"",filter:"all",element:""};
@@ -79,7 +79,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.24";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.25";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -934,7 +934,7 @@ function onlinePanel(note = "") {
 function reach(first, seat = null) {
   online?.close(); onlineState = "";
   const stop = why => { if (online !== link) return; const fight = duel?.kind === "online" ? duel : null; if (fight && !fight.ended && !["sign in", "slow", "late"].includes(why) && !fight.loading) { fight.finish("lost"); return; } endOnline(); onlinePanel(WHY[why] || WHY.offline); };
-  const link = online = new Online({ token: sessionToken, storage: sessionStorage, hello: () => ({ v: RULES, team: onlineTeam(), avatar: save?.avatar || "player" }), on: {
+  const link = online = new Online({ token: sessionToken, storage: sessionStorage, hello: () => ({ v: RULES + (rarityMark() && " " + rarityMark()), team: onlineTeam(), avatar: save?.avatar || "player" }), on: {
     room: m => { if (m.open) { modal("online", searchSheet(), cancelRoom, { closeLabel: "Cancel", close: cancelRoom }); return; } onlineEven = m.even; roomPanel(m); },
     no: m => stop(m.why), lost: stop, match: m => beginOnline(m), resume: m => comeBack(m),
     go: () => { if (duel?.kind === "online") goOnline(duel); }, press: m => { if (duel?.kind === "online") duel.take(m); },

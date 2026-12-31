@@ -51,7 +51,7 @@ export const PILLAR_LINES = {
   }),
   celphin: line("winged", {
     name: "Celphin", elements: ["Water", "Light"], role: "Sky dolphin", taxonomy: "Feral", color: "#6f8cff", fx: "current", archetype: "Special", tempo: 3, body: { hand: "wing", second: "lunge.body", last: "a5.sweep.tail", floats: true },
-    base: [104, 34, 46, 58, 60, 48], caps: ["Wings", "Floating", "Tails", "Aura", "Fluid"], rarity: "Ancient", reserve: 140,
+    base: [104, 34, 46, 58, 60, 48], caps: ["Wings", "Floating", "Tails", "Aura", "Fluid"], rarity: "Ultra Rare", reserve: 140,
     notes: "It swims through the sky as easily as the sea. Sailors say that if a Celphin follows your boat, you’ll get home safe.",
     ability: ["Guiding Song", { healing: 1.2 }, "Its own healing restores 20% more."],
     abilities: [["sea-breeze", "Sea Breeze", "Above 70 Aura it moves 15% faster.", while_({ when: { auraAbove: 70 }, speed: 1.15 })],
@@ -69,7 +69,7 @@ export const PILLAR_LINES = {
   }),
   serpentide: line("beast", {
     name: "Serpentide", elements: ["Water"], role: "Prism serpent", taxonomy: "Drake", color: "#4f7dff", fx: "current", archetype: "Balanced", tempo: 2.6, body: { hand: "bite", second: "lunge.bite", gait: "glide", dive: "bite", ground: "body" },
-    base: [118, 64, 60, 74, 54, 40], caps: ["Mouth", "Tails", "Fluid", "Armor", "Horn", "Wings", "Caster"], rarity: "Ancient", reserve: 110,
+    base: [118, 64, 60, 74, 54, 40], caps: ["Mouth", "Tails", "Fluid", "Armor", "Horn", "Wings", "Caster"], rarity: "Ultra Rare", reserve: 110,
     notes: "The most beautiful thing in the sea, and the last thing a lot of ships ever saw. Rain, waves and thunder come when it calls. It let Marina ride it exactly once.",
     ability: ["Prism Scales", { guardDamage: .86 }, "Guarded hits hurt 14% less."],
     abilities: [["coil-tension", "Coil Tension", "A guard makes its next attack 25% stronger.", on_(boost("guard", { power: 1.25, left: 5, hits: 1 }, { every: 3 }))],
@@ -113,7 +113,7 @@ export const PILLAR_LINES = {
   }),
   noctyst: line("float", {
     name: "Noctyst", elements: ["Stone", "Cosmic"], role: "Floating gem spirit", taxonomy: "Wisp", color: "#a873ff", fx: "cosmic", archetype: "Special", tempo: 2.3, body: { hand: "claw", floats: true },
-    base: [86, 36, 58, 72, 52, 40], caps: ["Hands", "Floating", "Caster", "Aura", "Barrier"], rarity: "Ancient", reserve: 125,
+    base: [86, 36, 58, 72, 52, 40], caps: ["Hands", "Floating", "Caster", "Aura", "Barrier"], rarity: "Ultra Rare", reserve: 125,
     notes: "It lives in the deepest cave on Taren’s land and never touches the floor. Rocks don’t either, when it’s in a bad mood.",
     ability: ["Gem Heart", { guardDamage: .88 }, "Guarded hits hurt 12% less."],
     abilities: [["weightless", "Weightless", "After a dodge it moves 25% faster for 5 seconds.", on_(boost("dodge", { speed: 1.25, left: 5 }))],
@@ -208,7 +208,7 @@ export const PILLAR_LINES = {
   }),
   halotus: line("float", {
     name: "Halotus", elements: ["Wind", "Light"], role: "Lotus healer", taxonomy: "Sylph", color: "#c9a2ff", fx: "wind", archetype: "Special", tempo: 2.2, body: { hand: "palm", floats: true },
-    base: [106, 26, 50, 56, 68, 38], caps: ["Hands", "Floating", "Caster", "Aura", "Leaves"], rarity: "Ancient", reserve: 145,
+    base: [106, 26, 50, 56, 68, 38], caps: ["Hands", "Floating", "Caster", "Aura", "Leaves"], rarity: "Ultra Rare", reserve: 145,
     notes: "A cloud that fell in love with a lotus. It hums while it heals, and it’s always a little off-key.",
     ability: ["Kind Air", { healing: 1.25 }, "Its own healing restores 25% more."],
     abilities: [["soft-halo", "Soft Halo", "Aura returns 25% faster above 70% health.", while_({ when: { hpAbove: .7 }, regen: 1.25 })],
@@ -227,7 +227,7 @@ export const PILLAR_LINES = {
   // ── Damon
   voltrix: line("kicks", {
     name: "Voltrix", elements: ["Fire", "Dark"], role: "Flame-foot runner", taxonomy: "Feral", color: "#ff4a26", fx: "crimson", archetype: "Physical", tempo: 4.6, body: { hand: "claw", second: "lunge.kick", dive: "kick", last: "b2.sweep.kick" },
-    base: [84, 68, 38, 40, 36, 80], caps: ["Feet", "Claws", "Agile", "Tails", "Precision"], rarity: "Ancient", reserve: 90,
+    base: [84, 68, 38, 40, 36, 80], caps: ["Feet", "Claws", "Agile", "Tails", "Precision"], rarity: "Ultra Rare", reserve: 90,
     notes: "Damon’s partner. Its feet catch fire when it runs, so it never leaves footprints, only little scorch marks.",
     ability: ["Fire Feet", {}, "Its feet never cool down. It’s always 8% faster.", { while: [{ when: {}, speed: 1.08 }] }],
     abilities: [["afterburn", "Afterburn", "After a dodge, its next attack hits 25% harder, and it moves 20% faster for 4 seconds.", on_(boost("dodge", { power: 1.25, speed: 1.2, left: 4, hits: 1 }))],

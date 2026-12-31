@@ -34,7 +34,7 @@ import { muzzleAt, tipOf } from "./muzzle.js";
 import { FLIGHT, SKY, TERRAIN, beatDown, comeDown, drawFlight, drawTerrain, fallenOn, flying, leapable, takeOff, terrainBoost, terrainName, tickFlight, tickSky } from "./support.js";
 import { duelItem } from "./items.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
-import { reserveOf, auraRegen, auraPace, startingAura } from "./aura.js";
+import { auraRegen, auraPace, startingAura } from "./aura.js";
 import { GUARD, canGuard, drawGuardBar, freshGuard, guardOf, guardWear, lowered, tickGuard } from "./guard.js";
 import { length, roll } from "./exact.js";
 import { drawPrison } from "./fx/quake.js";
@@ -60,7 +60,7 @@ function bodyStats(actor) { const stats = statsAt(actor.id, actor.stage, monari[
 function fighter(id, hp, x, record, extra = {}) {
   hp = levelHealth(hp, record.level);
   const actor={ stats:{...monari[id].stats}, ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
-    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, open: 0, habit: { key: "", n: 0 }, id, hp, max: hp, x, homeX: x, auraMax: statAt("aura", reserveOf(id), record.level), aura: startingAura(statAt("aura", reserveOf(id), record.level)), burst: 38,
+    basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, open: 0, habit: { key: "", n: 0 }, id, hp, max: hp, x, homeX: x, auraMax: statAt("aura", monari[id].stats.aura, record.level), aura: startingAura(statAt("aura", monari[id].stats.aura, record.level)), burst: 38,
     formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
   initializeConditions(actor);
@@ -608,7 +608,7 @@ export class Duel {
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
       tickGuard(a, dt);
-      a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(reserveOf(a.id)) * auraPace(a, dt) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
+      a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(monari[a.id].stats.aura) * auraPace(a, dt) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
       const mending = a.hp > 0 && (a === this.p || a === this.e) ? steadyBonus(a, "mend", this.skyType) : 0;
       if (mending) { a.mend += a.max * mending * dt; const n = Math.floor(a.mend); a.mend -= n; const was = a.hp; a.hp = Math.min(a.max, a.hp + n); this.watch("hp", a, a.hp - was, "mend"); }
       const above = stepsAbove(a);

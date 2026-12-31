@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test,{before} from 'node:test';
 const memory=new Map<string,string>();
 Object.assign(globalThis,{Image:class{},Audio:class{},document:{addEventListener(){}},localStorage:{getItem:(k:string)=>memory.get(k)??null,setItem:(k:string,v:string)=>void memory.set(k,v),removeItem:(k:string)=>void memory.delete(k)}});
-let names:any,monari:any,DEX:any,RARITY:any,stageOf:any,RECIPES:any,promptFor:any,recipeFor:any,lineOf:any,REGIONS:any,rollEncounter:any;
-before(async()=>{names=await import('../v2/monari-names.js');({monari}=await import('../v2/data.js') as any);({DEX,RARITY}=await import('../v2/rpg.js') as any);({stageOf}=await import('../v2/stages.js') as any);
+let names:any,monari:any,DEX:any,rarityOf:any,stageOf:any,RECIPES:any,promptFor:any,recipeFor:any,lineOf:any,REGIONS:any,rollEncounter:any;
+before(async()=>{names=await import('../v2/monari-names.js');({monari}=await import('../v2/data.js') as any);({DEX}=await import('../v2/rpg.js') as any);({rarityOf}=await import('../v2/rarity.js') as any);({stageOf}=await import('../v2/stages.js') as any);
  ({RECIPES,promptFor,recipeFor,lineOf}=await import('../v2/admin/evolution.js') as any);({REGIONS,rollEncounter}=await import('../v2/regions.js') as any);});
 test('a rename changes what people read everywhere and never an id',()=>{
  names.setPublishedNames({shadynt:'Pocketwisp',shadrift:'Duskreach',nobody:'Ghost',glacia:'<b>'});
@@ -22,7 +22,7 @@ test('the evolution editor offers the next empty stage and a complete prompt for
  assert.equal(recipeFor(2,false,1),'grow');assert.equal(recipeFor(1,false,2),'young');assert.equal(recipeFor(2,true,2),'redraw');
  for(const recipe of Object.keys(RECIPES)){const text=promptFor(recipe,monari.glacia,2,1);assert.match(text,/outline/);assert.match(text,/Transparent background/);assert.ok(text.length<3000);}
 });
-test('the two mythic Monari stay out of the grass until the story is over',()=>{
- for(const map of ['meadow','fen']){const seen=(done:boolean)=>new Set(Array.from({length:400},(_,i)=>rollEncounter(map,()=>i/400,done).id));const id=map==='meadow'?'vivix-light':'glacia';assert.ok(!seen(false).has(id));assert.ok(seen(true).has(id));assert.equal(RARITY[id],'Mythic');}
+test('the two rarest wild Monari stay out of the grass until the story is over',()=>{
+ for(const map of ['meadow','fen']){const seen=(done:boolean)=>new Set(Array.from({length:400},(_,i)=>rollEncounter(map,()=>i/400,done).id));const id=map==='meadow'?'vivix-light':'glacia';assert.ok(!seen(false).has(id));assert.ok(seen(true).has(id));assert.equal(rarityOf(id),'Ultra Rare');}
  assert.ok(REGIONS.fen.encounters.some(([id]:any)=>id==='shadynt'));
 });

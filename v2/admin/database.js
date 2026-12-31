@@ -8,6 +8,7 @@ import './database.css';
 import { ELEMENT_COLORS, elementIcon } from '../element-assets.js';
 import { buildDatabase } from '../database.js';
 import { evolutionSlot, listenEvolution, mountEvolution } from './evolution.js';
+import { mountRarityBoard } from './rarity-board.js';
 import { protectDisplayVocabulary } from '../vocabulary.js';
 
 const app = document.querySelector('#admin-app'); protectDisplayVocabulary(app);
@@ -34,7 +35,8 @@ function monariPage() {
 const abilityCard = (a, unlock) => '<article><h4>' + esc(a.name) + (unlock ? ' <small>' + unlock + '</small>' : '') + '</h4><p>' + esc(a.description) + '</p>' + (a.rules.length ? '<ul>' + a.rules.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '') + (unlock ? '' : '<p class="db-users">' + a.usedBy.map(u => '<span><img src="' + face(u.id) + '" alt="" width="24" height="24">' + esc(u.name) + ' <small>' + u.unlock + '</small></span>').join('') + '</p>') + '</article>';
 const abilityPage = () => { const list = db.abilities.filter(a => hit(a.name, a.description, ...a.usedBy.map(u => u.name))); return '<p class="db-count">' + list.length + ' of ' + db.abilities.length + ' abilities</p><div class="db-abilities wide">' + list.map(a => abilityCard(a)).join('') + '</div>'; };
 function body() {
-  app.querySelector('#db-body').innerHTML = state.tab === 'abilities' ? abilityPage() : monariPage();
+  const old = app.querySelector('#db-body'), room = old.cloneNode(false); old.replaceWith(room);
+  if (state.tab === 'rarity') mountRarityBoard(room); else room.innerHTML = state.tab === 'abilities' ? abilityPage() : monariPage();
   const slot = app.querySelector('#evolution');
   if (slot) mountEvolution(slot, db.monari.find(x => x.id === state.id), () => { db = buildDatabase(); body(); });
   app.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
@@ -45,9 +47,9 @@ if (!enabled) app.innerHTML = '<main><h1>Admin tools are disabled</h1></main>';
 else {
   app.innerHTML = '<header class="studio-header"><a class="brand" href="/admin">◆ <span>MONARIUM <b>STUDIO</b></span></a><nav><a href="/admin/appearance">Appearance</a><a href="/admin/frames">Frame editor</a><a href="/admin/animator">Move animator</a><a href="/admin/moves">Move pool</a><a class="active" href="/admin/database">Database</a><a href="/" target="_blank" rel="noopener">Play test game ↗</a></nav></header>' +
     '<main class="pool-page"><section class="pool-intro"><span class="eyebrow">GAME DATA</span><h1>Database</h1><p>' + db.monari.length + ' Monari, ' + db.moves.filter(m => m.playable && m.learnedBy.length).length + ' playable moves and ' + db.abilities.length + ' abilities, read straight from the battle data.</p></section>' +
-    '<div class="db-tabs"><button type="button" data-tab="monari">Monari</button><button type="button" data-tab="abilities">Abilities</button><a href="/admin/moves">All moves ↗</a><input id="db-query" type="search" aria-label="Search" placeholder="Search moves, effects, abilities" value="' + esc(state.query) + '"></div><div id="db-body"></div></main>';
+    '<div class="db-tabs"><button type="button" data-tab="monari">Monari</button><button type="button" data-tab="rarity">Rarity</button><button type="button" data-tab="abilities">Abilities</button><a href="/admin/moves">All moves ↗</a><input id="db-query" type="search" aria-label="Search" placeholder="Search moves, effects, abilities" value="' + esc(state.query) + '"></div><div id="db-body"></div></main>';
   body();
   listenEvolution(app);
   app.addEventListener('input', e => { if (e.target.id === 'db-query') { state.query = e.target.value; body(); } });
-  app.addEventListener('click', e => { const b = e.target.closest('button'); if (b?.dataset.tab) { state.tab = b.dataset.tab; body(); } else if (b?.dataset.monari) { state.id = b.dataset.monari; body(); } });
+  app.addEventListener('click', e => { const b = e.target.closest('button'); if (b?.dataset.tab) { state.tab = b.dataset.tab; db = buildDatabase(); body(); } else if (b?.dataset.monari) { state.id = b.dataset.monari; body(); } });
 }

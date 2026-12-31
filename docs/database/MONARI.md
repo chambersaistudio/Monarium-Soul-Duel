@@ -128,7 +128,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 96 | 54 | 39 | 58 | 42 | 53 | 105 |
+| 96 | 47 | 35 | 53 | 38 | 48 | 105 |
 
 **Abilities:** Aura Thrift (from the start), Night Feeder (unlocks at Lv. 12), Abyss Nerve (unlocks at bond level 6)
 
@@ -176,7 +176,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 68 | 38 | 37 | 44 | 60 | 85 |
+| 90 | 69 | 38 | 37 | 45 | 61 | 85 |
 
 **Abilities:** Lumen Focus (from the start), Counter Rhythm (unlocks at Lv. 12), Unwavering (unlocks at bond level 6)
 
@@ -214,7 +214,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 56 | 36 | 53 | 37 | 65 | 95 |
+| 90 | 53 | 35 | 51 | 36 | 64 | 95 |
 
 **Abilities:** Flow State (from the start), Static Coat (unlocks at Lv. 12), Storm Heart (unlocks at bond level 6)
 
@@ -257,7 +257,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 112 | 46 | 64 | 43 | 49 | 28 | 90 |
+| 112 | 44 | 61 | 41 | 47 | 27 | 90 |
 
 **Abilities:** Shell Stance (from the start), Bulwark (unlocks at Lv. 12), Last Wall (unlocks at bond level 6)
 
@@ -303,7 +303,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 88 | 34 | 36 | 67 | 44 | 67 | 110 |
+| 88 | 28 | 29 | 57 | 36 | 55 | 110 |
 
 **Abilities:** Second Wind (from the start), Featherweight (unlocks at Lv. 12), Updraft (unlocks at bond level 6)
 
@@ -346,7 +346,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 70 | 32 | 26 | 78 | 46 | 62 | 135 |
+| 70 | 37 | 30 | 92 | 54 | 73 | 135 |
 
 **Abilities:** Cosmic Resonance (from the start), Boundless Sky (unlocks at Lv. 12), Gravity Well (unlocks at bond level 6)
 
@@ -389,7 +389,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 88 | 63 | 38 | 37 | 41 | 65 | 90 |
+| 88 | 56 | 33 | 33 | 36 | 59 | 90 |
 
 **Abilities:** Rail Charge (from the start), Momentum (unlocks at Lv. 12), Conductor (unlocks at bond level 6)
 
@@ -425,7 +425,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 86 | 36 | 35 | 64 | 42 | 67 | 110 |
+| 86 | 32 | 31 | 57 | 37 | 60 | 110 |
 
 **Abilities:** Static Bloom (from the start), Spore Socket (unlocks at Lv. 12), Quick Bloom (unlocks at bond level 6)
 
@@ -475,7 +475,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 100 | 32 | 48 | 52 | 59 | 40 | 145 |
+| 100 | 24 | 36 | 39 | 46 | 30 | 145 |
 
 **Abilities:** Forest Heart (from the start), Healing Step (unlocks at Lv. 12), Kind Soul (unlocks at bond level 6)
 
@@ -516,7 +516,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 91 | 60 | 37 | 49 | 45 | 62 | 85 |
+| 91 | 59 | 37 | 48 | 44 | 62 | 85 |
 
 **Abilities:** Night Veil (from the start), Ambusher (unlocks at Lv. 12), Hunter’s Moon (unlocks at bond level 6)
 
@@ -558,7 +558,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 109 | 58 | 60 | 33 | 43 | 34 | 85 |
+| 109 | 60 | 57 | 32 | 42 | 33 | 85 |
 
 **Abilities:** Rift Runner (from the start), Thick Hide (unlocks at Lv. 12), Stubborn (unlocks at bond level 6)
 
@@ -593,7 +593,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 87 | 50 | 35 | 51 | 44 | 66 | 95 |
+| 87 | 46 | 31 | 46 | 40 | 62 | 95 |
 
 **Abilities:** Sunlit Step (from the start), Solar Charge (unlocks at Lv. 12), Bright Spirit (unlocks at bond level 6)
 
@@ -635,7 +635,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 102 | 42 | 48 | 74 | 42 | 43 | 100 |
+| 102 | 37 | 42 | 67 | 37 | 38 | 100 |
 
 **Abilities:** Magma Core (from the start), Molten Blood (unlocks at Lv. 12), Dragon Pride (unlocks at bond level 6)
 
@@ -681,7 +681,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 87 | 32 | 39 | 62 | 60 | 61 | 140 |
+| 87 | 33 | 40 | 63 | 60 | 64 | 140 |
 
 **Abilities:** Aether Flow (from the start), Lucky Mote (unlocks at Lv. 12), Moonrest (unlocks at bond level 6)
 
@@ -722,7 +722,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 94 | 35 | 40 | 63 | 45 | 60 | 115 |
+| 94 | 31 | 35 | 54 | 39 | 54 | 115 |
 
 **Abilities:** Current Surge (from the start), Rain Dancer (unlocks at Lv. 12), Wet Wire (unlocks at bond level 6)
 
@@ -770,7 +770,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 108 | 57 | 56 | 35 | 49 | 35 | 115 |
+| 108 | 48 | 46 | 29 | 41 | 29 | 115 |
 
 **Abilities:** Tidal Wool (from the start), Cushion (unlocks at Lv. 12), Rebound (unlocks at bond level 6)
 
@@ -806,7 +806,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 37 | 36 | 61 | 47 | 63 | 115 |
+| 92 | 30 | 29 | 50 | 38 | 53 | 115 |
 
 **Abilities:** Sea Breeze (from the start), Bubble Coat (unlocks at Lv. 12), Following Wind (unlocks at bond level 6)
 
@@ -854,7 +854,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 86 | 43 | 38 | 62 | 46 | 57 | 120 |
+| 86 | 40 | 35 | 58 | 43 | 53 | 120 |
 
 **Abilities:** Facet Eye (from the start), Overcharge (unlocks at Lv. 12), Shatterpoint (unlocks at bond level 6)
 
@@ -900,7 +900,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 60 | 41 | 38 | 42 | 66 | 90 |
+| 90 | 60 | 40 | 37 | 41 | 63 | 90 |
 
 **Abilities:** Canopy Runner (from the start), Tailwind (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
@@ -939,7 +939,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 80 | 31 | 43 | 66 | 57 | 56 | 135 |
+| 80 | 32 | 45 | 69 | 59 | 59 | 135 |
 
 **Abilities:** Refraction (from the start), Mirror Mind (unlocks at Lv. 12), Total Reflection (unlocks at bond level 6)
 
@@ -984,7 +984,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 80 | 48 | 36 | 62 | 43 | 65 | 115 |
+| 80 | 50 | 37 | 64 | 44 | 68 | 115 |
 
 **Abilities:** Ghost Fire (from the start), Left Behind (unlocks at Lv. 12), Last Laugh (unlocks at bond level 6)
 
@@ -1033,7 +1033,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 78 | 52 | 35 | 60 | 42 | 68 | 90 |
+| 78 | 48 | 32 | 53 | 39 | 65 | 90 |
 
 **Abilities:** Sticky Fingers (from the start), Shiny Things (unlocks at Lv. 12), Gone Already (unlocks at bond level 6)
 
@@ -1074,7 +1074,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 84 | 66 | 40 | 34 | 38 | 73 | 80 |
+| 84 | 69 | 43 | 36 | 40 | 79 | 80 |
 
 **Abilities:** First Strike (from the start), Thunder Stance (unlocks at Lv. 12), One Breath (unlocks at bond level 6)
 
@@ -1109,7 +1109,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 83 | 61 | 38 | 56 | 40 | 60 | 95 |
+| 83 | 76 | 46 | 68 | 48 | 72 | 95 |
 
 **Abilities:** Awakened Dark (from the start), Grudge (unlocks at Lv. 12), Same Heartbeat (unlocks at bond level 6)
 
@@ -1148,7 +1148,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 88 | 50 | 41 | 58 | 48 | 55 | 120 |
+| 88 | 58 | 47 | 68 | 55 | 63 | 120 |
 
 **Abilities:** First Light (from the start), Warm Hands (unlocks at Lv. 12), Never Alone (unlocks at bond level 6)
 
@@ -1189,7 +1189,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 84 | 30 | 46 | 72 | 58 | 50 | 130 |
+| 84 | 33 | 51 | 80 | 65 | 55 | 130 |
 
 **Abilities:** Cryo Divinity (from the start), Absolute Zero Aura (unlocks at Lv. 12), Deep Winter (unlocks at bond level 6)
 
@@ -1233,7 +1233,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 82 | 24 | 24 | 98 | 40 | 78 | 125 |
+| 82 | 23 | 23 | 94 | 38 | 75 | 125 |
 
 **Abilities:** Moon’s Pull (from the start), Gravity Drift (unlocks at Lv. 12), Gravitic Aura (unlocks at bond level 6)
 
@@ -1279,7 +1279,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 94 | 54 | 50 | 54 | 42 | 44 | 95 |
+| 94 | 47 | 45 | 47 | 37 | 38 | 95 |
 
 **Abilities:** Warm Shell (from the start), Sticky Heat (unlocks at Lv. 12), Last Ember (unlocks at bond level 6)
 
@@ -1325,7 +1325,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 38 | 42 | 64 | 50 | 52 | 120 |
+| 92 | 33 | 36 | 57 | 43 | 45 | 120 |
 
 **Abilities:** Reef Skin (from the start), High Tide (unlocks at Lv. 12), Living Reef (unlocks at bond level 6)
 
@@ -1369,7 +1369,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 66 | 42 | 42 | 42 | 60 | 92 |
+| 92 | 61 | 38 | 38 | 38 | 54 | 92 |
 
 **Abilities:** Proud Mane (from the start), Storm Chaser (unlocks at Lv. 12), King of Thunder (unlocks at bond level 6)
 
@@ -1404,7 +1404,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 84 | 56 | 38 | 54 | 40 | 68 | 95 |
+| 84 | 50 | 34 | 47 | 35 | 61 | 95 |
 
 **Abilities:** Tail Breeze (from the start), Storm Wings (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
@@ -1446,7 +1446,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 98 | 28 | 40 | 62 | 64 | 46 | 145 |
+| 98 | 30 | 42 | 65 | 68 | 49 | 145 |
 
 **Abilities:** Gentle Current (from the start), Static Veil (unlocks at Lv. 12), Soothing Glow (unlocks at bond level 6)
 
@@ -1492,7 +1492,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 88 | 40 | 48 | 78 | 56 | 52 | 130 |
+| 88 | 41 | 50 | 84 | 56 | 54 | 130 |
 
 **Abilities:** Crystal Core (from the start), Six Paths (unlocks at Lv. 12), Perfect Facet (unlocks at bond level 6)
 
@@ -1532,7 +1532,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 108 | 64 | 66 | 38 | 52 | 28 | 90 |
+| 108 | 78 | 81 | 47 | 64 | 34 | 90 |
 
 **Abilities:** Diamond Hide (from the start), Unbreakable (unlocks at Lv. 12), Cold Stone (unlocks at bond level 6)
 
@@ -1571,7 +1571,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 118 | 66 | 68 | 40 | 46 | 26 | 90 |
+| 118 | 81 | 85 | 49 | 56 | 32 | 90 |
 
 **Abilities:** Old Armor (from the start), Still Standing (unlocks at Lv. 12), Nothing to Lose (unlocks at bond level 6)
 
@@ -1609,7 +1609,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 40 | 42 | 64 | 52 | 54 | 125 |
+| 90 | 45 | 48 | 74 | 59 | 60 | 125 |
 
 **Abilities:** Sunny Side (from the start), Spotlight (unlocks at Lv. 12), Guardian Glow (unlocks at bond level 6)
 
@@ -1653,7 +1653,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 112 | 38 | 48 | 60 | 56 | 32 | 135 |
+| 112 | 37 | 46 | 60 | 53 | 31 | 135 |
 
 **Abilities:** Big Heart (from the start), Star Map (unlocks at Lv. 12), Never Forgets (unlocks at bond level 6)
 
@@ -1696,7 +1696,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 94 | 44 | 42 | 68 | 38 | 58 | 92 |
+| 94 | 43 | 41 | 68 | 37 | 56 | 92 |
 
 **Abilities:** Never Quit (from the start), Wildfire Heart (unlocks at Lv. 12), Hype Train (unlocks at bond level 6)
 
@@ -1734,7 +1734,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 84 | 44 | 38 | 68 | 48 | 60 | 115 |
+| 84 | 47 | 41 | 74 | 52 | 64 | 115 |
 
 **Abilities:** Sharp Mind (from the start), Hot Headed (unlocks at Lv. 12), Read Your Mind (unlocks at bond level 6)
 
@@ -1780,7 +1780,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 94 | 40 | 40 | 62 | 58 | 54 | 130 |
+| 94 | 42 | 42 | 65 | 60 | 56 | 130 |
 
 **Abilities:** Kind Flame (from the start), Warm Hearth (unlocks at Lv. 12), Kind Heart (unlocks at bond level 6)
 
@@ -1827,7 +1827,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 66 | 40 | 38 | 42 | 68 | 88 |
+| 90 | 65 | 39 | 37 | 41 | 67 | 88 |
 
 **Abilities:** Silent Paws (from the start), Night Stalker (unlocks at Lv. 12), Full Moon (unlocks at bond level 6)
 
@@ -1859,7 +1859,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 88 | 56 | 42 | 58 | 44 | 54 | 105 |
+| 88 | 49 | 37 | 53 | 39 | 46 | 105 |
 
 **Abilities:** Moon Mischief (from the start), Two-Faced Moon (unlocks at Lv. 12), Bad Luck (unlocks at bond level 6)
 
@@ -1917,7 +1917,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 96 | 26 | 42 | 56 | 68 | 46 | 150 |
+| 96 | 26 | 41 | 55 | 69 | 45 | 150 |
 
 **Abilities:** Blessing (from the start), Halo (unlocks at Lv. 12), Miracle (unlocks at bond level 6)
 
@@ -1959,7 +1959,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 66 | 44 | 40 | 42 | 60 | 95 |
+| 92 | 80 | 53 | 48 | 51 | 73 | 95 |
 
 **Abilities:** Good Footwork (from the start), One, Two (unlocks at Lv. 12), Second Wind (unlocks at bond level 6)
 
@@ -1989,7 +1989,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 104 | 78 | 46 | 52 | 42 | 70 | 100 |
+| 104 | 73 | 42 | 48 | 39 | 65 | 100 |
 
 **Abilities:** Nightmare (from the start), Smell of Fear (unlocks at Lv. 12), Predator (unlocks at bond level 6)
 
@@ -2030,7 +2030,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 64 | 44 | 44 | 44 | 56 | 95 |
+| 92 | 63 | 42 | 42 | 42 | 53 | 95 |
 
 **Abilities:** Slippery (from the start), Rip Current (unlocks at Lv. 12), High Surf (unlocks at bond level 6)
 
@@ -2065,7 +2065,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 32 | 44 | 70 | 56 | 50 | 130 |
+| 90 | 28 | 39 | 62 | 50 | 44 | 130 |
 
 **Abilities:** Water Body (from the start), Calm Water (unlocks at Lv. 12), Deep Current (unlocks at bond level 6)
 
@@ -2106,7 +2106,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 104 | 34 | 46 | 58 | 60 | 48 | 140 |
+| 104 | 37 | 50 | 64 | 67 | 53 | 140 |
 
 **Abilities:** Guiding Song (from the start), Sea Breeze (unlocks at Lv. 12), Safe Harbor (unlocks at bond level 6)
 
@@ -2152,7 +2152,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 118 | 64 | 60 | 74 | 54 | 40 | 110 |
+| 118 | 62 | 60 | 76 | 54 | 40 | 110 |
 
 **Abilities:** Prism Scales (from the start), Coil Tension (unlocks at Lv. 12), Cold Blooded (unlocks at bond level 6)
 
@@ -2198,7 +2198,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 118 | 74 | 68 | 34 | 50 | 28 | 85 |
+| 118 | 61 | 56 | 28 | 42 | 23 | 85 |
 
 **Abilities:** Packed Earth (from the start), Deep Roots (unlocks at Lv. 12), Core Glow (unlocks at bond level 6)
 
@@ -2241,7 +2241,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 86 | 36 | 58 | 72 | 52 | 40 | 125 |
+| 86 | 40 | 65 | 80 | 58 | 44 | 125 |
 
 **Abilities:** Gem Heart (from the start), Weightless (unlocks at Lv. 12), Heavy Hearted (unlocks at bond level 6)
 
@@ -2285,7 +2285,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 94 | 58 | 48 | 54 | 46 | 46 | 100 |
+| 94 | 60 | 48 | 55 | 46 | 46 | 100 |
 
 **Abilities:** Green Thumb (from the start), Full Bloom (unlocks at Lv. 12), Thorny Tail (unlocks at bond level 6)
 
@@ -2322,7 +2322,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 90 | 56 | 42 | 58 | 48 | 58 | 105 |
+| 90 | 48 | 36 | 49 | 41 | 49 | 105 |
 
 **Abilities:** Silent Feathers (from the start), Tailwind (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
@@ -2362,7 +2362,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 84 | 56 | 40 | 58 | 44 | 74 | 100 |
+| 84 | 54 | 38 | 54 | 41 | 70 | 100 |
 
 **Abilities:** Featherfoot (from the start), Second Wind (unlocks at Lv. 12), Chasing Breeze (unlocks at bond level 6)
 
@@ -2400,7 +2400,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 102 | 66 | 52 | 44 | 42 | 46 | 90 |
+| 102 | 62 | 50 | 41 | 39 | 43 | 90 |
 
 **Abilities:** Cliff Born (from the start), Thermal (unlocks at Lv. 12), Downdraft (unlocks at bond level 6)
 
@@ -2436,7 +2436,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 106 | 26 | 50 | 56 | 68 | 38 | 145 |
+| 106 | 29 | 57 | 63 | 76 | 42 | 145 |
 
 **Abilities:** Kind Air (from the start), Soft Halo (unlocks at Lv. 12), Lotus Heart (unlocks at bond level 6)
 
@@ -2481,7 +2481,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 84 | 68 | 38 | 40 | 36 | 80 | 90 |
+| 84 | 68 | 38 | 39 | 36 | 81 | 90 |
 
 **Abilities:** Fire Feet (from the start), Afterburn (unlocks at Lv. 12), Cornered (unlocks at bond level 6)
 
@@ -2516,7 +2516,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 50 | 48 | 50 | 48 | 38 | 100 |
+| 92 | 45 | 42 | 42 | 42 | 33 | 100 |
 
 **Abilities:** Cursed Doll (from the start), Tight Stitches (unlocks at Lv. 12), Fear Eater (unlocks at bond level 6)
 

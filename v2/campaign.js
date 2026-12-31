@@ -1,3 +1,4 @@
+import { tierOf } from './rarity.js';
 import {abilitiesOf,abilityUnlocked,activeAbility,unlockText} from './abilities.js';
 import {anchorStage,openStage} from './stages.js';
 import {BONDERS,bonderEncounter,recordBonderWin} from './bonders.js';
@@ -79,7 +80,7 @@ export function applyBattleResult(save,duel,outcome){
  for(const fighter of [duel.p,...duel.bench]){
   if(!save.partners[fighter.id])continue;
   const prior=save.partners[fighter.id],oldMax=maximumHP(save,fighter.id);
-  const reward=awardExperience(prior,{won,enemyLevel:Math.round(duel.e.level),contribution:fighter.contribution,kind:duel.kind,opponents:duel.enemyTeamSize||1,boost:duel.encounterRecord?.story?3:1});
+  const reward=awardExperience(prior,{won,enemyLevel:Math.round(duel.e.level),contribution:fighter.contribution,kind:duel.kind,opponents:duel.enemyTeamSize||1,boost:(duel.encounterRecord?.story?3:1)*tierOf(fighter.id).xp});
   save.partners[fighter.id]=reward.record;
   save.health[fighter.id]=fighter.hp<=0?0:Math.min(maximumHP(save,fighter.id),fighter.hp+maximumHP(save,fighter.id)-oldMax);
   if(reward.xp||reward.bondXP)rewards.push({id:fighter.id,...reward,leveled:reward.record.level>prior.level,learned:moveLibrary(fighter.id).filter(t=>t.available&&t.level>prior.level&&t.level<=reward.record.level).map(t=>t.name),lessons:fresh(fighter.id,prior.level,reward.record.level).filter(t=>!save.loadouts?.[fighter.id]?.includes(t.id)).map(t=>t.id),ready:fresh(fighter.id,prior.level,reward.record.level).filter(t=>save.loadouts?.[fighter.id]?.includes(t.id)).map(t=>({name:t.name,slot:save.loadouts[fighter.id].indexOf(t.id)+1})),stage:openStage(fighter.id,reward.record.level)>openStage(fighter.id,prior.level)?openStage(fighter.id,reward.record.level):0,ability:abilitiesOf(monari,fighter.id).find(a=>abilityUnlocked(a,reward.record)&&!abilityUnlocked(a,prior))?.id||''});

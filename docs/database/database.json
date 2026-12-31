@@ -675,11 +675,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 96,
-    "attack": 54,
-    "defense": 39,
-    "specialAttack": 58,
-    "specialDefense": 42,
-    "speed": 53,
+    "attack": 47,
+    "defense": 35,
+    "specialAttack": 53,
+    "specialDefense": 38,
+    "speed": 48,
     "aura": 105
    },
    "abilities": [
@@ -944,11 +944,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 90,
-    "attack": 68,
+    "attack": 69,
     "defense": 38,
     "specialAttack": 37,
-    "specialDefense": 44,
-    "speed": 60,
+    "specialDefense": 45,
+    "speed": 61,
     "aura": 85
    },
    "abilities": [
@@ -1143,11 +1143,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 90,
-    "attack": 56,
-    "defense": 36,
-    "specialAttack": 53,
-    "specialDefense": 37,
-    "speed": 65,
+    "attack": 53,
+    "defense": 35,
+    "specialAttack": 51,
+    "specialDefense": 36,
+    "speed": 64,
     "aura": 95
    },
    "abilities": [
@@ -1374,11 +1374,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 112,
-    "attack": 46,
-    "defense": 64,
-    "specialAttack": 43,
-    "specialDefense": 49,
-    "speed": 28,
+    "attack": 44,
+    "defense": 61,
+    "specialAttack": 41,
+    "specialDefense": 47,
+    "speed": 27,
     "aura": 90
    },
    "abilities": [
@@ -1621,11 +1621,11 @@
    "fights": "Special",
    "stats": {
     "hp": 88,
-    "attack": 34,
-    "defense": 36,
-    "specialAttack": 67,
-    "specialDefense": 44,
-    "speed": 67,
+    "attack": 28,
+    "defense": 29,
+    "specialAttack": 57,
+    "specialDefense": 36,
+    "speed": 55,
     "aura": 110
    },
    "abilities": [
@@ -1859,11 +1859,11 @@
    "fights": "Special",
    "stats": {
     "hp": 70,
-    "attack": 32,
-    "defense": 26,
-    "specialAttack": 78,
-    "specialDefense": 46,
-    "speed": 62,
+    "attack": 37,
+    "defense": 30,
+    "specialAttack": 92,
+    "specialDefense": 54,
+    "speed": 73,
     "aura": 135
    },
    "abilities": [
@@ -2089,11 +2089,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 88,
-    "attack": 63,
-    "defense": 38,
-    "specialAttack": 37,
-    "specialDefense": 41,
-    "speed": 65,
+    "attack": 56,
+    "defense": 33,
+    "specialAttack": 33,
+    "specialDefense": 36,
+    "speed": 59,
     "aura": 90
    },
    "abilities": [
@@ -2288,11 +2288,11 @@
    "fights": "Special",
    "stats": {
     "hp": 86,
-    "attack": 36,
-    "defense": 35,
-    "specialAttack": 64,
-    "specialDefense": 42,
-    "speed": 67,
+    "attack": 32,
+    "defense": 31,
+    "specialAttack": 57,
+    "specialDefense": 37,
+    "speed": 60,
     "aura": 110
    },
    "abilities": [
@@ -2559,11 +2559,11 @@
    "fights": "Special",
    "stats": {
     "hp": 100,
-    "attack": 32,
-    "defense": 48,
-    "specialAttack": 52,
-    "specialDefense": 59,
-    "speed": 40,
+    "attack": 24,
+    "defense": 36,
+    "specialAttack": 39,
+    "specialDefense": 46,
+    "speed": 30,
     "aura": 145
    },
    "abilities": [
@@ -2775,10 +2775,10 @@
    "fights": "Physical",
    "stats": {
     "hp": 91,
-    "attack": 60,
+    "attack": 59,
     "defense": 37,
-    "specialAttack": 49,
-    "specialDefense": 45,
+    "specialAttack": 48,
+    "specialDefense": 44,
     "speed": 62,
     "aura": 85
    },
@@ -2997,11 +2997,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 109,
-    "attack": 58,
-    "defense": 60,
-    "specialAttack": 33,
-    "specialDefense": 43,
-    "speed": 34,
+    "attack": 60,
+    "defense": 57,
+    "specialAttack": 32,
+    "specialDefense": 42,
+    "speed": 33,
     "aura": 85
    },
    "abilities": [
@@ -3177,11 +3177,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 87,
-    "attack": 50,
-    "defense": 35,
-    "specialAttack": 51,
-    "specialDefense": 44,
-    "speed": 66,
+    "attack": 46,
+    "defense": 31,
+    "specialAttack": 46,
+    "specialDefense": 40,
+    "speed": 62,
     "aura": 95
    },
    "abilities": [
@@ -3399,11 +3399,11 @@
    "fights": "Special",
    "stats": {
     "hp": 102,
-    "attack": 42,
-    "defense": 48,
-    "specialAttack": 74,
-    "specialDefense": 42,
-    "speed": 43,
+    "attack": 37,
+    "defense": 42,
+    "specialAttack": 67,
+    "specialDefense": 37,
+    "speed": 38,
     "aura": 100
    },
    "abilities": [
@@ -3657,11 +3657,11 @@
    "fights": "Special",
    "stats": {
     "hp": 87,
-    "attack": 32,
-    "defense": 39,
-    "specialAttack": 62,
+    "attack": 33,
+    "defense": 40,
+    "specialAttack": 63,
     "specialDefense": 60,
-    "speed": 61,
+    "speed": 64,
     "aura": 140
    },
    "abilities": [
@@ -3874,11 +3874,11 @@
    "fights": "Special",
    "stats": {
     "hp": 94,
-    "attack": 35,
-    "defense": 40,
-    "specialAttack": 63,
-    "specialDefense": 45,
-    "speed": 60,
+    "attack": 31,
+    "defense": 35,
+    "specialAttack": 54,
+    "specialDefense": 39,
+    "speed": 54,
     "aura": 115
    },
    "abilities": [
@@ -4133,11 +4133,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 108,
-    "attack": 57,
-    "defense": 56,
-    "specialAttack": 35,
-    "specialDefense": 49,
-    "speed": 35,
+    "attack": 48,
+    "defense": 46,
+    "specialAttack": 29,
+    "specialDefense": 41,
+    "speed": 29,
     "aura": 115
    },
    "abilities": [
@@ -4330,11 +4330,11 @@
    "fights": "Special",
    "stats": {
     "hp": 92,
-    "attack": 37,
-    "defense": 36,
-    "specialAttack": 61,
-    "specialDefense": 47,
-    "speed": 63,
+    "attack": 30,
+    "defense": 29,
+    "specialAttack": 50,
+    "specialDefense": 38,
+    "speed": 53,
     "aura": 115
    },
    "abilities": [
@@ -4601,11 +4601,11 @@
    "fights": "Special",
    "stats": {
     "hp": 86,
-    "attack": 43,
-    "defense": 38,
-    "specialAttack": 62,
-    "specialDefense": 46,
-    "speed": 57,
+    "attack": 40,
+    "defense": 35,
+    "specialAttack": 58,
+    "specialDefense": 43,
+    "speed": 53,
     "aura": 120
    },
    "abilities": [
@@ -4850,10 +4850,10 @@
    "stats": {
     "hp": 90,
     "attack": 60,
-    "defense": 41,
-    "specialAttack": 38,
-    "specialDefense": 42,
-    "speed": 66,
+    "defense": 40,
+    "specialAttack": 37,
+    "specialDefense": 41,
+    "speed": 63,
     "aura": 90
    },
    "abilities": [
@@ -5055,11 +5055,11 @@
    "fights": "Special",
    "stats": {
     "hp": 80,
-    "attack": 31,
-    "defense": 43,
-    "specialAttack": 66,
-    "specialDefense": 57,
-    "speed": 56,
+    "attack": 32,
+    "defense": 45,
+    "specialAttack": 69,
+    "specialDefense": 59,
+    "speed": 59,
     "aura": 135
    },
    "abilities": [
@@ -5297,11 +5297,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 80,
-    "attack": 48,
-    "defense": 36,
-    "specialAttack": 62,
-    "specialDefense": 43,
-    "speed": 65,
+    "attack": 50,
+    "defense": 37,
+    "specialAttack": 64,
+    "specialDefense": 44,
+    "speed": 68,
     "aura": 115
    },
    "abilities": [
@@ -5573,11 +5573,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 78,
-    "attack": 52,
-    "defense": 35,
-    "specialAttack": 60,
-    "specialDefense": 42,
-    "speed": 68,
+    "attack": 48,
+    "defense": 32,
+    "specialAttack": 53,
+    "specialDefense": 39,
+    "speed": 65,
     "aura": 90
    },
    "abilities": [
@@ -5799,11 +5799,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 84,
-    "attack": 66,
-    "defense": 40,
-    "specialAttack": 34,
-    "specialDefense": 38,
-    "speed": 73,
+    "attack": 69,
+    "defense": 43,
+    "specialAttack": 36,
+    "specialDefense": 40,
+    "speed": 79,
     "aura": 80
    },
    "abilities": [
@@ -5980,11 +5980,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 83,
-    "attack": 61,
-    "defense": 38,
-    "specialAttack": 56,
-    "specialDefense": 40,
-    "speed": 60,
+    "attack": 76,
+    "defense": 46,
+    "specialAttack": 68,
+    "specialDefense": 48,
+    "speed": 72,
     "aura": 95
    },
    "abilities": [
@@ -6185,11 +6185,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 88,
-    "attack": 50,
-    "defense": 41,
-    "specialAttack": 58,
-    "specialDefense": 48,
-    "speed": 55,
+    "attack": 58,
+    "defense": 47,
+    "specialAttack": 68,
+    "specialDefense": 55,
+    "speed": 63,
     "aura": 120
    },
    "abilities": [
@@ -6403,11 +6403,11 @@
    "fights": "Special",
    "stats": {
     "hp": 84,
-    "attack": 30,
-    "defense": 46,
-    "specialAttack": 72,
-    "specialDefense": 58,
-    "speed": 50,
+    "attack": 33,
+    "defense": 51,
+    "specialAttack": 80,
+    "specialDefense": 65,
+    "speed": 55,
     "aura": 130
    },
    "abilities": [
@@ -6639,11 +6639,11 @@
    "fights": "Special",
    "stats": {
     "hp": 82,
-    "attack": 24,
-    "defense": 24,
-    "specialAttack": 98,
-    "specialDefense": 40,
-    "speed": 78,
+    "attack": 23,
+    "defense": 23,
+    "specialAttack": 94,
+    "specialDefense": 38,
+    "speed": 75,
     "aura": 125
    },
    "abilities": [
@@ -6886,11 +6886,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 94,
-    "attack": 54,
-    "defense": 50,
-    "specialAttack": 54,
-    "specialDefense": 42,
-    "speed": 44,
+    "attack": 47,
+    "defense": 45,
+    "specialAttack": 47,
+    "specialDefense": 37,
+    "speed": 38,
     "aura": 95
    },
    "abilities": [
@@ -7142,11 +7142,11 @@
    "fights": "Special",
    "stats": {
     "hp": 92,
-    "attack": 38,
-    "defense": 42,
-    "specialAttack": 64,
-    "specialDefense": 50,
-    "speed": 52,
+    "attack": 33,
+    "defense": 36,
+    "specialAttack": 57,
+    "specialDefense": 43,
+    "speed": 45,
     "aura": 120
    },
    "abilities": [
@@ -7386,11 +7386,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 92,
-    "attack": 66,
-    "defense": 42,
-    "specialAttack": 42,
-    "specialDefense": 42,
-    "speed": 60,
+    "attack": 61,
+    "defense": 38,
+    "specialAttack": 38,
+    "specialDefense": 38,
+    "speed": 54,
     "aura": 92
    },
    "abilities": [
@@ -7577,11 +7577,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 84,
-    "attack": 56,
-    "defense": 38,
-    "specialAttack": 54,
-    "specialDefense": 40,
-    "speed": 68,
+    "attack": 50,
+    "defense": 34,
+    "specialAttack": 47,
+    "specialDefense": 35,
+    "speed": 61,
     "aura": 95
    },
    "abilities": [
@@ -7801,11 +7801,11 @@
    "fights": "Special",
    "stats": {
     "hp": 98,
-    "attack": 28,
-    "defense": 40,
-    "specialAttack": 62,
-    "specialDefense": 64,
-    "speed": 46,
+    "attack": 30,
+    "defense": 42,
+    "specialAttack": 65,
+    "specialDefense": 68,
+    "speed": 49,
     "aura": 145
    },
    "abilities": [
@@ -8048,11 +8048,11 @@
    "fights": "Special",
    "stats": {
     "hp": 88,
-    "attack": 40,
-    "defense": 48,
-    "specialAttack": 78,
+    "attack": 41,
+    "defense": 50,
+    "specialAttack": 84,
     "specialDefense": 56,
-    "speed": 52,
+    "speed": 54,
     "aura": 130
    },
    "abilities": [
@@ -8260,11 +8260,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 108,
-    "attack": 64,
-    "defense": 66,
-    "specialAttack": 38,
-    "specialDefense": 52,
-    "speed": 28,
+    "attack": 78,
+    "defense": 81,
+    "specialAttack": 47,
+    "specialDefense": 64,
+    "speed": 34,
     "aura": 90
    },
    "abilities": [
@@ -8466,11 +8466,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 118,
-    "attack": 66,
-    "defense": 68,
-    "specialAttack": 40,
-    "specialDefense": 46,
-    "speed": 26,
+    "attack": 81,
+    "defense": 85,
+    "specialAttack": 49,
+    "specialDefense": 56,
+    "speed": 32,
     "aura": 90
    },
    "abilities": [
@@ -8665,11 +8665,11 @@
    "fights": "Special",
    "stats": {
     "hp": 90,
-    "attack": 40,
-    "defense": 42,
-    "specialAttack": 64,
-    "specialDefense": 52,
-    "speed": 54,
+    "attack": 45,
+    "defense": 48,
+    "specialAttack": 74,
+    "specialDefense": 59,
+    "speed": 60,
     "aura": 125
    },
    "abilities": [
@@ -8901,11 +8901,11 @@
    "fights": "Special",
    "stats": {
     "hp": 112,
-    "attack": 38,
-    "defense": 48,
+    "attack": 37,
+    "defense": 46,
     "specialAttack": 60,
-    "specialDefense": 56,
-    "speed": 32,
+    "specialDefense": 53,
+    "speed": 31,
     "aura": 135
    },
    "abilities": [
@@ -9130,11 +9130,11 @@
    "fights": "Special",
    "stats": {
     "hp": 94,
-    "attack": 44,
-    "defense": 42,
+    "attack": 43,
+    "defense": 41,
     "specialAttack": 68,
-    "specialDefense": 38,
-    "speed": 58,
+    "specialDefense": 37,
+    "speed": 56,
     "aura": 92
    },
    "abilities": [
@@ -9329,11 +9329,11 @@
    "fights": "Special",
    "stats": {
     "hp": 84,
-    "attack": 44,
-    "defense": 38,
-    "specialAttack": 68,
-    "specialDefense": 48,
-    "speed": 60,
+    "attack": 47,
+    "defense": 41,
+    "specialAttack": 74,
+    "specialDefense": 52,
+    "speed": 64,
     "aura": 115
    },
    "abilities": [
@@ -9577,11 +9577,11 @@
    "fights": "Special",
    "stats": {
     "hp": 94,
-    "attack": 40,
-    "defense": 40,
-    "specialAttack": 62,
-    "specialDefense": 58,
-    "speed": 54,
+    "attack": 42,
+    "defense": 42,
+    "specialAttack": 65,
+    "specialDefense": 60,
+    "speed": 56,
     "aura": 130
    },
    "abilities": [
@@ -9830,11 +9830,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 90,
-    "attack": 66,
-    "defense": 40,
-    "specialAttack": 38,
-    "specialDefense": 42,
-    "speed": 68,
+    "attack": 65,
+    "defense": 39,
+    "specialAttack": 37,
+    "specialDefense": 41,
+    "speed": 67,
     "aura": 88
    },
    "abilities": [
@@ -9993,11 +9993,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 88,
-    "attack": 56,
-    "defense": 42,
-    "specialAttack": 58,
-    "specialDefense": 44,
-    "speed": 54,
+    "attack": 49,
+    "defense": 37,
+    "specialAttack": 53,
+    "specialDefense": 39,
+    "speed": 46,
     "aura": 105
    },
    "abilities": [
@@ -10325,10 +10325,10 @@
    "stats": {
     "hp": 96,
     "attack": 26,
-    "defense": 42,
-    "specialAttack": 56,
-    "specialDefense": 68,
-    "speed": 46,
+    "defense": 41,
+    "specialAttack": 55,
+    "specialDefense": 69,
+    "speed": 45,
     "aura": 150
    },
    "abilities": [
@@ -10558,11 +10558,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 92,
-    "attack": 66,
-    "defense": 44,
-    "specialAttack": 40,
-    "specialDefense": 42,
-    "speed": 60,
+    "attack": 80,
+    "defense": 53,
+    "specialAttack": 48,
+    "specialDefense": 51,
+    "speed": 73,
     "aura": 95
    },
    "abilities": [
@@ -10710,11 +10710,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 104,
-    "attack": 78,
-    "defense": 46,
-    "specialAttack": 52,
-    "specialDefense": 42,
-    "speed": 70,
+    "attack": 73,
+    "defense": 42,
+    "specialAttack": 48,
+    "specialDefense": 39,
+    "speed": 65,
     "aura": 100
    },
    "abilities": [
@@ -10938,11 +10938,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 92,
-    "attack": 64,
-    "defense": 44,
-    "specialAttack": 44,
-    "specialDefense": 44,
-    "speed": 56,
+    "attack": 63,
+    "defense": 42,
+    "specialAttack": 42,
+    "specialDefense": 42,
+    "speed": 53,
     "aura": 95
    },
    "abilities": [
@@ -11118,11 +11118,11 @@
    "fights": "Special",
    "stats": {
     "hp": 90,
-    "attack": 32,
-    "defense": 44,
-    "specialAttack": 70,
-    "specialDefense": 56,
-    "speed": 50,
+    "attack": 28,
+    "defense": 39,
+    "specialAttack": 62,
+    "specialDefense": 50,
+    "speed": 44,
     "aura": 130
    },
    "abilities": [
@@ -11335,11 +11335,11 @@
    "fights": "Special",
    "stats": {
     "hp": 104,
-    "attack": 34,
-    "defense": 46,
-    "specialAttack": 58,
-    "specialDefense": 60,
-    "speed": 48,
+    "attack": 37,
+    "defense": 50,
+    "specialAttack": 64,
+    "specialDefense": 67,
+    "speed": 53,
     "aura": 140
    },
    "abilities": [
@@ -11582,9 +11582,9 @@
    "fights": "Balanced",
    "stats": {
     "hp": 118,
-    "attack": 64,
+    "attack": 62,
     "defense": 60,
-    "specialAttack": 74,
+    "specialAttack": 76,
     "specialDefense": 54,
     "speed": 40,
     "aura": 110
@@ -11830,11 +11830,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 118,
-    "attack": 74,
-    "defense": 68,
-    "specialAttack": 34,
-    "specialDefense": 50,
-    "speed": 28,
+    "attack": 61,
+    "defense": 56,
+    "specialAttack": 28,
+    "specialDefense": 42,
+    "speed": 23,
     "aura": 85
    },
    "abilities": [
@@ -12071,11 +12071,11 @@
    "fights": "Special",
    "stats": {
     "hp": 86,
-    "attack": 36,
-    "defense": 58,
-    "specialAttack": 72,
-    "specialDefense": 52,
-    "speed": 40,
+    "attack": 40,
+    "defense": 65,
+    "specialAttack": 80,
+    "specialDefense": 58,
+    "speed": 44,
     "aura": 125
    },
    "abilities": [
@@ -12306,9 +12306,9 @@
    "fights": "Balanced",
    "stats": {
     "hp": 94,
-    "attack": 58,
+    "attack": 60,
     "defense": 48,
-    "specialAttack": 54,
+    "specialAttack": 55,
     "specialDefense": 46,
     "speed": 46,
     "aura": 100
@@ -12499,11 +12499,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 90,
-    "attack": 56,
-    "defense": 42,
-    "specialAttack": 58,
-    "specialDefense": 48,
-    "speed": 58,
+    "attack": 48,
+    "defense": 36,
+    "specialAttack": 49,
+    "specialDefense": 41,
+    "speed": 49,
     "aura": 105
    },
    "abilities": [
@@ -12719,11 +12719,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 84,
-    "attack": 56,
-    "defense": 40,
-    "specialAttack": 58,
-    "specialDefense": 44,
-    "speed": 74,
+    "attack": 54,
+    "defense": 38,
+    "specialAttack": 54,
+    "specialDefense": 41,
+    "speed": 70,
     "aura": 100
    },
    "abilities": [
@@ -12918,11 +12918,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 102,
-    "attack": 66,
-    "defense": 52,
-    "specialAttack": 44,
-    "specialDefense": 42,
-    "speed": 46,
+    "attack": 62,
+    "defense": 50,
+    "specialAttack": 41,
+    "specialDefense": 39,
+    "speed": 43,
     "aura": 90
    },
    "abilities": [
@@ -13105,11 +13105,11 @@
    "fights": "Special",
    "stats": {
     "hp": 106,
-    "attack": 26,
-    "defense": 50,
-    "specialAttack": 56,
-    "specialDefense": 68,
-    "speed": 38,
+    "attack": 29,
+    "defense": 57,
+    "specialAttack": 63,
+    "specialDefense": 76,
+    "speed": 42,
     "aura": 145
    },
    "abilities": [
@@ -13349,9 +13349,9 @@
     "hp": 84,
     "attack": 68,
     "defense": 38,
-    "specialAttack": 40,
+    "specialAttack": 39,
     "specialDefense": 36,
-    "speed": 80,
+    "speed": 81,
     "aura": 90
    },
    "abilities": [
@@ -13539,11 +13539,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 92,
-    "attack": 50,
-    "defense": 48,
-    "specialAttack": 50,
-    "specialDefense": 48,
-    "speed": 38,
+    "attack": 45,
+    "defense": 42,
+    "specialAttack": 42,
+    "specialDefense": 42,
+    "speed": 33,
     "aura": 100
    },
    "abilities": [

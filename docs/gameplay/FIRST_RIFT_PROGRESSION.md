@@ -58,8 +58,15 @@ tracks the selected partner from 7 through 12. Shrine wild level is 6.
   are used as they are; how fast Aura refills stays the Monari's own. For Defense a duel
   compares levels: damage is multiplied by √(attacker's share ÷ defender's share)
   (`levelGap`), which is 1 between equal levels.
-- **Totals at level 100, fully grown** (the creator, Dec 31): the starters 850 each (Super Rare),
-  Ultra Rare in the high 900s, Legendary around 1000. The other lines don't follow this yet.
+- **Rarity (3.25, `v2/rarity.js`).** Common 775, Rare 810, Super Rare 850, Ultra Rare 950,
+  Legendary 1000: all stats together, fully grown at level 100, exact for every line. A Monari
+  keeps its own spread; `balanced` only gives it more or less of it, and never touches HP or Aura, so an everyday
+  Monari can have a deeper tank than a legend. At
+  equal skill a Super Rare still beats a Legendary about one time in three, a Common a Super Rare
+  two in five. Common ones gain 30% more experience, Rare ones 15%. The rarities are those of the
+  design sheets (Ancient and Mythic became Ultra Rare); the creator changes them in the Studio,
+  Database → Rarity, saved in `game_monari_rarity`. The game reads them when it opens, and two
+  players can only duel with the same set (`rarityMark`).
 - Existing tutorial enemy damage adjustment and guard chip rules remain.
 
 For the user's example, equal base stats and neutral type interactions at level

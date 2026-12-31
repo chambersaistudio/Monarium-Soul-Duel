@@ -3,12 +3,14 @@ import {chip,bondChip,elementChips,elementColor,elementMark,gauge,glyph,levelChi
 import {effectDescription} from './move-library.js';
 import {REGIONS} from './regions.js';
 import {monari,ids,portrait} from './data.js';
-import {orderedPartners,partnerDetails,codexForms,DEX,DEX_ELEMENTS,RARITY} from './rpg.js';
+import {orderedPartners,partnerDetails,codexForms,DEX,DEX_ELEMENTS} from './rpg.js';
 import {ARCHETYPE_LABEL} from './archetypes.js';
 import {moveLibrary,lessonsOf,equippedTechniques,knows} from './loadouts.js';
 import {abilitiesOf,abilityUnlocked,activeAbility,unlockText} from './abilities.js';
 import {genderChip,genderFacts,genderMark,genderOf} from './genders.js';
-import {levelHealth,statAt} from './progression.js';
+import {STATS,STAT_MAX,TOTAL_MAX,grown,rated,sheetAt,sheetAtLevel,totalOf} from './stat-sheet.js';
+export {STATS,STAT_MAX,TOTAL_MAX,grown,rated,totalOf} from './stat-sheet.js';
+import {rarityOf,tierOf} from './rarity.js';
 import {ASCENSION,anchorStage,asStage,formName,highestStage,isForm,openStage,ruleFor,stageLabel,stagesOf,statsAt} from './stages.js';
 import {MOVE_TYPES,moveType,moveDemo,typeTag} from './move-type.js';
 import {PARTY_LIMIT} from './campaign.js';
@@ -20,21 +22,13 @@ const btn=(id,label,kind='secondary',{disabled=false,sign=''}={})=>'<button type
 const colorOf=id=>elementColor(monari[id].profile.elements[0]);
 const part=text=>'<h3 class="part">'+escapeHTML(text)+'</h3>';
 const tabs=(list,now)=>'<div class="tabs" role="tablist">'+list.map(([key,label,sign])=>'<button type="button" role="tab" aria-selected="'+(key===now)+'" data-do="'+key+'">'+glyph(sign)+'<span>'+label+'</span></button>').join('')+'</div>';
-// What a player sees: seven stats, each out of 200, 1400 all together (creator, Dec 30).
-// The rules work with other numbers (Speed 84 is as fast as anyone gets, HP goes to 399), so
-// each stat has its own ceiling here, the last number, and is shown as its share of 200.
-export const STATS=[['hp','HP','hp',400],['attack','Attack','physical',320],['defense','Defense','shield',90],['specialAttack','Sp. Attack','special',320],['specialDefense','Sp. Defense','status',90],['speed','Speed','speed',90],['aura','Aura','aura',150]];
-export const STAT_MAX=200,TOTAL_MAX=STAT_MAX*STATS.length;
-export const rated=s=>Object.fromEntries(STATS.map(([key,,,top])=>[key,Math.min(STAT_MAX,Math.round((Number(s[key])||0)/top*STAT_MAX))]));
-export const totalOf=r=>STATS.reduce((sum,[key])=>sum+r[key],0);
+// The seven stats and what they add up to (stat-sheet.js).
 const wide=(n,max)=>Math.min(100,n/max*100).toFixed(1)+'%';
 const statRow=(key,label,sign,now,top,max)=>'<div class="stat stat-'+key+'"><i>'+glyph(sign)+'</i><span>'+label+'</span><b>'+now+'</b><em>'+(top>now?'<s style="width:'+wide(top,max)+'"></s>':'')+'<u style="width:'+wide(now,max)+'"></u></em><small aria-label="out of '+max+'">'+max+'</small></div>';
 // `top`: the same Monari at its best, for the faded part of the bars.
 export const statRows=(raw,best=raw)=>{const now=rated(raw),top=rated(best);return STATS.map(([key,label,sign])=>statRow(key,label,sign,now[key],top[key],STAT_MAX)).join('')+statRow('total','Total','power',totalOf(now),totalOf(top),TOTAL_MAX);};
-// How hard a level makes everything hit (progression.js), so a partner's page says the same as the practice screen.
-export const grown=(s,level)=>{const hit=1+(level-7)*.022;return {...s,attack:Math.round(s.attack*hit),specialAttack:Math.round(s.specialAttack*hit),...Object.fromEntries(['defense','specialDefense','speed','aura'].map(key=>[key,statAt(key,s[key],level)]))};};
 // Now, and faded behind it where it ends up at level 100.
-const peak=(id,stage)=>{const s=stageStats(id,stage);return grown({...s,hp:levelHealth(s.hp,100)},100);};
+const peak=(id,stage)=>sheetAtLevel(id,100,stage,monari[id].stats);
 const statBars=(s,best=s)=>'<div class="stat-bars">'+statRows(s,best)+'</div><p class="hush">In a duel: '+s.hp+' HP and '+s.aura+' Aura.</p>';
 
 // ── Team ──
@@ -116,14 +110,14 @@ export function codexView(save,state){
 }
 // A grown stage fights with the same training, scaled by the stage rules, so its
 // numbers are the young form's numbers with those rules applied.
-export function stageStats(id,stage,base=monari[id].stats){const r=ruleFor(id,stage);base=statsAt(id,stage,base);return {hp:base.hp,attack:Math.round(base.attack*r.power),defense:Math.round(base.defense/r.guard),specialAttack:Math.round(base.specialAttack*r.power),specialDefense:Math.round(base.specialDefense/r.guard),speed:Math.round(base.speed*r.speed),aura:base.aura};}
+export const stageStats=(id,stage,base=monari[id].stats)=>sheetAt(id,stage,base);
 const step=(act,label,path)=>'<button type="button" class="round dex-step" data-do="'+act+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg></button>';
 export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=null}={}){
  const m=monari[id],owned=Boolean(save?.collection.includes(id)),seen=save?.seen.includes(id),partner=owned?save.partners[id]:null,known=save?.known?.[id]||[];
  const forms=DEX.filter(entry=>entry.id===id),form=forms.find(entry=>entry.stage===stage)||forms[0],top=owned?openStage(id,partner.level):0;
  const line=forms.length>1?'<div class="dex-line">'+forms.map((f,n)=>(n?'<span aria-hidden="true">›</span>':'')+'<button type="button" class="dex-stage'+(f===form?' is-on':'')+(owned&&f.stage>top?' is-locked':'')+'" data-do="stage-'+f.stage+'" aria-pressed="'+(f===form)+'"><img src="'+portrait(f.key)+'" alt=""><strong>'+escapeHTML(formName(id,f.stage)||f.name)+'</strong>'+(f.stage>1&&!(owned&&f.stage<=top)?levelChip(f.level):'')+'</button>').join('')+'</div>':'';
  const hero='<div class="dex-hero" style="--el:'+elementColor(form.elements[0])+'"><small>'+number(form.number)+'</small>'+(place?step('entry-prev','Previous Monari','m15 5-7 7 7 7'):'')+'<img src="'+body(form.key)+'" alt="'+escapeHTML(form.name)+'">'+(place?step('entry-next','Next Monari','m9 5 7 7-7 7'):'')+'</div>';
- const facts='<div class="chips dex-facts">'+elementChips(asStage(monari,id,form.stage))+genderFacts(id)+(RARITY[id]?chip('exp',RARITY[id]):'')+(owned?chip('paw','Partner'):seen?chip('hidden','Seen'):chip('lock','Not found yet'))+'</div>';
+ const facts='<div class="chips dex-facts">'+elementChips(asStage(monari,id,form.stage))+genderFacts(id)+'<span class="chip chip-rarity" style="--chip:'+tierOf(id).color+'"><i>'+glyph('crown')+'</i><b>'+rarityOf(id)+'</b></span>'+(owned?chip('paw','Partner'):seen?chip('hidden','Seen'):chip('lock','Not found yet'))+'</div>';
  const start=head(form.name)+hero+line+facts+tabs([['tab-stats','Stats','special'],['tab-abilities','Abilities','status'],['tab-moves','Moves','swords']],'tab-'+tab);
  const mine=owned&&manage?'<div class="actions">'+btn('partner-'+id,'Open your '+m.name,'secondary',{sign:'paw'})+'</div>':'';
  if(tab==='abilities'){

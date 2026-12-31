@@ -2,16 +2,29 @@ import express,{Router,type RequestHandler} from 'express';
 import type {Pool} from 'pg';
 import {ART_SCOPE} from '../gameArtPolicy.js';
 import {openKey} from '../frameAi.js';
-import {drawDesign,suggestNames,validateDesign,validateProfile,validKey,validUuid} from '../monariDesign.js';
+import {drawDesign,suggestNames,validateDesign,validateProfile,validateRarities,validKey,validUuid} from '../monariDesign.js';
 // Names, review status and evolution drawings from the admin Database.
 export function createMonariDesignRouter(store:Pick<Pool,'query'|'connect'>,requireAdmin:RequestHandler,config:{secret:string;apiKey?:string;nameModel?:string},draw=drawDesign,suggest=suggestNames){
  const router=Router();
  const quiet:RequestHandler=(_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();};
  // The game reads names from any address, so this one is open and holds nothing private.
  router.get('/names',quiet,async(_req,res,next)=>{res.setHeader('Access-Control-Allow-Origin','*');try{const r=await store.query('SELECT monari_key,name FROM game_monari_profiles WHERE scope=$1 AND name IS NOT NULL',[ART_SCOPE]);res.json({scope:ART_SCOPE,names:Object.fromEntries(r.rows.map((x:any)=>[x.monari_key,x.name]))});}catch(e){next(e);}});
+ // How rare each Monari is, where the creator chose something else than its design sheet (v2/rarity.js). Open for the same reason.
+ router.get('/rarities',quiet,async(_req,res,next)=>{res.setHeader('Access-Control-Allow-Origin','*');try{const r=await store.query('SELECT monari_id AS id,rarity FROM game_monari_rarity WHERE scope=$1 ORDER BY monari_id',[ART_SCOPE]);res.json({rarities:r.rows});}catch(e){next(e);}});
  router.use(requireAdmin,quiet);
  const json=express.json({limit:'9mb'});
  async function key(){if(config.apiKey)return config.apiKey;const r=await store.query('SELECT encrypted_key FROM game_art_ai_settings WHERE scope=$1',[ART_SCOPE]);return r.rows[0]?openKey(r.rows[0].encrypted_key,config.secret):'';}
+ // Several at once, all or nothing. A rarity of null goes back to the design sheet.
+ router.put('/rarities',json,async(req,res,next)=>{
+  let changes;try{changes=validateRarities(req.body);}catch(e){res.status(400).json({error:(e as Error).message});return;}
+  const client=await store.connect();
+  try{
+   await client.query('BEGIN');
+   for(const {id,rarity} of changes)rarity===null?await client.query('DELETE FROM game_monari_rarity WHERE scope=$1 AND monari_id=$2',[ART_SCOPE,id]):await client.query('INSERT INTO game_monari_rarity(scope,monari_id,rarity) VALUES($1,$2,$3) ON CONFLICT(scope,monari_id) DO UPDATE SET rarity=EXCLUDED.rarity,updated_at=NOW()',[ART_SCOPE,id,rarity]);
+   const r=await client.query('SELECT monari_id AS id,rarity FROM game_monari_rarity WHERE scope=$1 ORDER BY monari_id',[ART_SCOPE]);
+   await client.query('COMMIT');res.json({rarities:r.rows});
+  }catch(e){await client.query('ROLLBACK').catch(()=>undefined);next(e);}finally{client.release();}
+ });
  const profile=(x:any)=>({key:x.monari_key,name:x.name??null,status:x.status??null});
  const shape=(x:any,picture=false)=>({id:x.id,line:x.line_id,stage:x.stage,model:x.model,prompt:x.prompt,status:x.status,chosen:Boolean(x.chosen),error:x.error??null,createdAt:x.created_at,...(picture&&x.result?{picture:'data:image/webp;base64,'+x.result.toString('base64')}:{})});
  router.get('/profiles',async(_req,res,next)=>{try{const r=await store.query('SELECT monari_key,name,status FROM game_monari_profiles WHERE scope=$1',[ART_SCOPE]);res.json({profiles:r.rows.map(profile)});}catch(e){next(e);}});

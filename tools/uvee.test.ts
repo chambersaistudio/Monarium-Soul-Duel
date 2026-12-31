@@ -60,7 +60,7 @@ test('late Mirror Veil guards or takes damage without reflecting; a returned sho
  assert.equal(shot.actor,sender);assert.ok(mirror.hp<mirror.max);
 });
 test('Astral Bloom requires a full Soul meter, lasts eight simulation seconds, adds no HP or immunity and expires on the bench',()=>{
- const d=duel('uvee','flarepaw',['uvee','droplet']);d.p.hp-=25;const hp=d.p.hp;
+ const natural=monari.uvee.stats.specialAttack,d=duel('uvee','flarepaw',['uvee','droplet']);d.p.hp-=25;const hp=d.p.hp;
  assert.equal(d.move('signature'),false);
  d.sync=100;assert.ok(d.move('signature'));assert.equal(d.sync,0);
  waitFor(d,()=>d.p.formTime>0);
@@ -71,7 +71,7 @@ test('Astral Bloom requires a full Soul meter, lasts eight simulation seconds, a
  const attacker=d.e;d.attack(attacker,'cast');d.damage(attacker,d.p,'cast');assert.ok(d.p.hp<hp,'form grants no damage immunity');
  while(d.p.lock>0)d.update(1/120);
  assert.ok(d.relay());advance(d,8);assert.equal(transformed.formTime,0);
- assert.equal(monari.uvee.stats.specialAttack,78,'no permanent stat mutation');
+ assert.equal(monari.uvee.stats.specialAttack,natural,'no permanent stat mutation');
 });
 test('Astral Bloom increases special damage by 15% subject to integer rounding; physical attacks retain their strength',()=>{
  for(const move of ['cast','heavy']){
