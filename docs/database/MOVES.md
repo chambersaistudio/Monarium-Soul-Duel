@@ -279,7 +279,7 @@
 | Rootbreaker Stomp | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Sproutodon |
 | Seed Dart | Special | Long range | 18 | 16 | 3.2s | Damage only. | Fires one shot of leaves at the target. | Bloomfawn 20, Budzap 20, Fernix 20, Flora Vivix 20, Mosslet 20, Sproutodon 30 |
 | Seed Fastball | Special | Long range | 24 | 23 | 5s | Damage only. | Winds up and throws a hard seed. | Flora Vivix 7 |
-| Seed Shot | Physical | Long range | 22 | 22 | 4s | Damage only. | Fills his cheeks and spits out one heavy seed. | Flora Vivix 999, Sproutodon 3 |
+| Seed Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Fills his cheeks and spits out one heavy seed. | Flora Vivix 999, Sproutodon 3 |
 | Spore Breath | Special | Long range | 28 | 28 | 6s | 100% chance to Poison for 5s | Takes a deep breath and blows out a stream of leaves. | Budzap 999 |
 | Spore Garden | Special | Ground strike | 26 | 30 | 7s | 100% chance to Poison for 5s | A blast of leaves comes up from the ground under the target. | Aurelle 55, Bloomfawn 60, Budzap 999, Monarum 55 |
 | Storm Bloom | Special | Long range | 26 | 30 | 6s | Damage only. | Spins, opens its flower and lets out a wall of electric petals. | Budzap 7 |
@@ -373,7 +373,7 @@
 | Light Sword Barrage | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Miko |
 | Lotus Rest | Status | Support | — | 22 | 13s | Restores 17% HP | Opens its petals. Heals 17% HP. | Halotus 3 |
 | Lumen Fist | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising fist powered by light. | Flora Vivix 65, Light Vivix 40, Miko 55, Quartzen 45, Vivix 55, Voltigra 25 |
-| Lumen Slash | Physical | Long range | 26 | 28 | 5.5s | Damage only. | Swings a sword of light and sends a glowing crescent flying at the target. | Miko 30 |
+| Lumen Slash | Special | Long range | 26 | 28 | 5.5s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | Swings a sword of light and sends a glowing crescent flying at the target. | Miko 30 |
 | Lunar Needle | Special | Long range | 17 | 16 | 3s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | A thin beam of moonlight from one fingertip. It’s very hard to dodge. | Mu 1 |
 | Mending Flame | Status | Support | — | 25 | 11s | Restores 17% HP | Warm light closes her wounds. Heals 17% of her health. | Kitserah 3 |
 | Mirror Halo | Status | Support | — | 16 | 12s | Damage taken −25% for 8s | Rings of moonlight circle Mu. It takes 25% less damage for 8 seconds. | Mu 15 |
@@ -529,7 +529,7 @@
 | Alloy Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of steel. | Gravarok 65, Pangnor 65, Sparail 65 |
 | Barbed Tail | Physical | Counter | 24 | 21 | 6s | Damage only. | Swings a tail full of steel spikes at anyone close. | InferX 7 |
 | Beak Lance | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Sparail |
-| Feather Rain | Physical | Long range | 28 | 22 | 6s | Damage only. | Throws three fans of steel feathers. | Sparail 40 |
+| Feather Rain | Special | Long range | 28 | 22 | 6s | Damage only. | Throws three fans of steel feathers. | Sparail 40 |
 | Grand Express | Physical | Run-up | 42 | 33 | 9.5s | Damage only. | Hits with its wings, tail and talons, one after another, like a train going by. | Sparail 70 |
 | Horn Hook | Physical | Run-up | 18 | 18 | 3s | Damage only. | Charges in and swings its horn upward. | Pangnor 1 |
 | Iron Claw | Physical | Run-up | 21 | 19 | 4s | Damage only. | A steel claw and a stone headbutt. | Gravarok 1 |
@@ -541,7 +541,7 @@
 | Rail Dash | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Speeds along the ground and jabs with its beak. | Sparail 1 |
 | Shrapnel Wave | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of steel that knocks the target back. | Pangnor 50 |
 | Siege Charge | Physical | Run-up | 33 | 26 | 7.5s | Damage only. | Charges horn first with all its weight. Light hits can’t stop it. | Pangnor 55 |
-| Steel Feather | Physical | Long range | 23 | 24 | 4.5s | Damage only. | Snaps its wings and throws steel feathers. | Sparail 3 |
+| Steel Feather | Special | Long range | 23 | 24 | 4.5s | Damage only. | Snaps its wings and throws steel feathers. | Sparail 3 |
 | Steel Plates | Status | Support | — | 15 | 13s | Damage taken −28% for 7s | Folds its wings shut. It takes 28% less damage for 7 seconds. | Gravarok 15 |
 | Steel Quill | Special | Long range | 24 | 23 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of steel. | Boltling 45 |
 | Thunder Slicer | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Sparail |
@@ -557,7 +557,7 @@
 | Boulder Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its body and charges, covered in stone. Light hits can’t stop it. | Chipcub 55, Gravarok 40, Lambeau 55, Luminox 30, Mosslet 999, Pangnor 35, Quartzen 55 |
 | Boulder Swing | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Mosslet |
 | Boulder Tail | Physical | Counter | 24 | 21 | 6s | Pushes back on a clean hit | Swings a tail as heavy as a truck. Pushes back anyone close. | Gravarok 7 |
-| Boulder Toss | Physical | Long range | 30 | 24 | 6.5s | Pushes back on a clean hit | Digs up a boulder bigger than its head and throws it. It’s slow, but it knocks the target back. | Chipcub 50 |
+| Boulder Toss | Special | Long range | 30 | 24 | 6.5s | Pushes back on a clean hit | Digs up a boulder bigger than its head and throws it. It’s slow, but it knocks the target back. | Chipcub 50 |
 | Burrow Break | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit | Dives underground, tunnels over, and bursts up right under the target. | Chipcub 25, Duskhare 25, Gemora 35, Glintcub 35, InferX 55, Pangnor 25, Spinlet 35, Voltiger 45, Voltkit 35 |
 | Clay Wall | Status | Support | — | 14 | 11s | Damage taken −24% for 7s | Packs itself tight. It takes 24% less damage for 7 seconds. | Mosslet 7 |
 | Cliff Dive | Physical | Run-up | 34 | 28 | 8s | Damage only. | Flies up slowly. Comes down fast. | Gravarok 60 |
@@ -599,7 +599,7 @@
 | Orb Smash | Special | Counter | 25 | 23 | 6s | Pushes back on a clean hit | All six orbs swing around it like hammers. Pushes back anyone close. | Luminox 7 |
 | Orb Volley | Special | Long range | 21 | 21 | 4s | Damage only. | Three of the six orbs fly at the target, one after another. | Luminox 1 |
 | Orbiting Stones | Special | Counter | 25 | 23 | 6s | Damage only. | Rocks float up and race around it in a ring. Anyone who comes close gets hit by all of them. | Noctyst 7 |
-| Pebble Volley | Physical | Long range | 23 | 24 | 4.5s | Damage only. | Digs up some stones and throws them. | Chipcub 3 |
+| Pebble Volley | Special | Long range | 23 | 24 | 4.5s | Damage only. | Digs up some stones and throws them. | Chipcub 3 |
 | Quarry Quake | Physical | Ground strike | 29 | 29 | 8s | Damage only. | Punches the ground so hard that it breaks under the target. | Gravarok 10 |
 | Rift Upheaval | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Chipcub |
 | Rift Upheaval | Physical | Run-up | 26 | 30 | 6s | Damage only. | Digs underground and bursts out tusks first. | Chipcub 7 |
@@ -664,7 +664,7 @@
 | Static Breath | Special | Long range | 28 | 28 | 6s | 100% chance to Stun for 0.25s | Takes a deep breath and blows out a stream of lightning. | Budzap 999, Flareodon 35, Voltkit 999, Zapolotl 60 |
 | Static Field | Special | Ground strike | 26 | 30 | 7s | 100% chance to Stun for 0.25s | A blast of lightning comes up from the ground under the target. | Budzap 999, Pangnor 999, Stellison 999, Voltkit 999, Zapolotl 65 |
 | Static Ground | Status | Support | — | 18 | 14s | Thunder attacks +25% for 15s, for everyone | Lightning crawls over the floor for 15 seconds, and Thunder attacks hit 25% harder. It stays when you switch partners. | Budzap 25, Stellison 25 |
-| Static Palm | Physical | Long range | 22 | 22 | 4.5s | Damage only. | Pushes both palms forward and fires a burst of electricity. | Voltigra 3 |
+| Static Palm | Special | Long range | 22 | 22 | 4.5s | Damage only. | Pushes both palms forward and fires a burst of electricity. | Voltigra 3 |
 | Static Petal | Special | Long range | 30 | 34 | 8s | Damage only. | Throws two spinning wheels of electric leaves. | Budzap 10 |
 | Static Pounce | Physical | Run-up | 26 | 28 | 5s | Damage only. | Jumps straight up and lands on the target claws first. | Voltkit 7 |
 | Static Sting | Special | Long range | 18 | 17 | 3.3s | Damage only. | Sends one bright spark down a tentacle and straight at the target. | Stellison 1 |
@@ -715,7 +715,7 @@
 | Echo Chorus | Special | Long range | 32 | 26 | 7s | Damage only. | Three rings of sound. The echo hits as hard as the song. | Celphin 60 |
 | Flash Current | Special | Run-up | 23 | 24 | 4.5s | Damage only. | Spins forward through a stream of electric water. | Zapolotl 3 |
 | Fluff Up | Status | Support | — | 13 | 13s | Damage taken −25% for 8s | Doubles the size of its wool. It takes 25% less damage for 8 seconds. | Lambeau 15 |
-| Foam Cannon | Physical | Long range | 28 | 22 | 6s | Pushes back on a clean hit | Holds its breath and fires a big ball of foam. Knocks the target back. | Lambeau 30 |
+| Foam Cannon | Special | Long range | 28 | 22 | 6s | Pushes back on a clean hit | Holds its breath and fires a big ball of foam. Knocks the target back. | Lambeau 30 |
 | Foam Quake | Physical | Ground strike | 30 | 34 | 8s | Damage only. | Stamps both hooves. Foam bursts out of the ground under the target. | Lambeau 10 |
 | Hammer Smash | Physical | Run-up | 22 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Droplet |
 | Leaping Headbutt | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lambeau |
@@ -793,7 +793,7 @@
 | Air Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by wind. | Droplet 35, Fernix 999, Flarepaw 45, Pyrumew 45 |
 | Ashwing Gale | Special | Long range | 33 | 25 | 5.5s | Pushes back on a clean hit | Beats both wings at once. The wind is hot, full of ash, and very hard to stand up in. | Spinlet 50 |
 | Borrowed Breath | Status | Support | — | 14 | 12s | Damage taken −20%, Speed +10% for 8s | Hides in its own tail. It takes 20% less damage and moves 10% faster for 8 seconds. | Sylphox 15 |
-| Canopy Gust | Physical | Long range | 22 | 22 | 4.5s | Pushes back on a clean hit | Swings both arms and sends a wall of wind across the arena. Knocks the target back. | Fernix 3 |
+| Canopy Gust | Special | Long range | 22 | 22 | 4.5s | Pushes back on a clean hit | Swings both arms and sends a wall of wind across the arena. Knocks the target back. | Fernix 3 |
 | Canopy Kick | Physical | Run-up | 30 | 29 | 7s | Damage only. | Rides the wind across the arena and kicks. | Fernix 10 |
 | Canyon Roar | Special | Long range | 25 | 25 | 6.5s | Damage only. | One roar that sounds like a whole canyon. | Zephyroo 7 |
 | Cinder Cyclone | Special | Ground strike | 46 | 33 | 9.5s | Damage only. | Flies in circles so fast that the air catches fire and stands up by itself. | Spinlet 70 |

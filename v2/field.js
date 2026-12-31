@@ -7,7 +7,7 @@ import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, 
 import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
-import { BATTLE_SIZE_GUIDE } from "./battle-scale.js";
+import { BATTLE_SIZE_GUIDE, fieldHeight } from "./battle-scale.js";
 import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, stroller, creature } from "./media.js";
 import { STROLLERS, WalkOns } from "./story/walk-on.js";
@@ -25,7 +25,6 @@ const oldLandmarks = {
 };
 // A partner walks in the stage it is anchored in.
 export const partnerSkin = (save, id) => stageSkin(id, anchorStage(id, save.partners?.[id]?.level || 1, save.anchors?.[id]));
-const followerScale = (skin, id) => 310 / BATTLE_SIZE_GUIDE[skin].sourceHeight * (skin === id ? 1 : Math.min(1.5, BATTLE_SIZE_GUIDE[skin].feet / BATTLE_SIZE_GUIDE[id].feet));
 export function savedPosition(save) {
   if (!Number.isFinite(save.x) || !Number.isFinite(save.y)) return LANDMARKS.spawn;
   if (save.worldRevision === 3) return canWalk(save.x, save.y) ? { x: save.x, y: save.y } : LANDMARKS.spawn;
@@ -82,12 +81,13 @@ export class Field {
     this.pos = this.walkable(save.x, save.y)
       ? { x: save.x, y: save.y }
       : { ...this.region.spawn };
-    this.buddy = { x: this.pos.x - 13, y: this.pos.y + 4 };
+    const beside = this.room() * .85, open = canWalk(this.pos.x - beside, this.pos.y + 4, this.map);
+    this.buddy = { x: this.pos.x - (open ? beside : 13), y: this.pos.y + 4 };
     this.buddyDir = "right";
     this.buddyStride = 0;
     this.walked = 0;
     this.pathBehind = [
-      { ...this.buddy, s: -22 },
+      { ...this.buddy, s: -this.room() },
       { ...this.pos, s: 0 },
     ];
     this.lastStep = -1;
@@ -106,7 +106,7 @@ export class Field {
     this.stepped = 0;
     this.exitWait = 1.2;
     this.size = { w: 390, h: 844 };
-    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), player: () => this.pos, buddy: () => save.active ? this.buddy : null, people: () => this.people() });
+    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people() });
     this.tale();
     this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
     this.runner = null;
@@ -139,6 +139,10 @@ export class Field {
     this.route = [];
     this.pending = null;
   }
+  // A big partner needs more room behind the player than a small one.
+  room() { const id = this.save.active, feet = id ? BATTLE_SIZE_GUIDE[partnerSkin(this.save, id)]?.feet || 2.8 : 2.8; return Math.max(22, 10 + feet * 5); }
+  // Only a partner that is awake walks along.
+  get walking() { const id = this.save.active; return Boolean(id) && (this.save.health?.[id] ?? 1) > 0; }
   update(dt, dx, dy, running = false) {
     // Following the trail is done at a run.
     if (!dx && !dy && this.route.length) running = true;
@@ -207,7 +211,7 @@ export class Field {
       this.stepped += traveled;
       if (this.stepped > (running ? 21 : 14)) { this.stepped = 0; footfall(mapOf(this.map), this.pos.x, this.pos.y + 1, running, this.time); }
       this.pathBehind.push({ ...this.pos, s: this.walked });
-      const follow = this.walked - 22;
+      const follow = this.walked - this.room();
       while (this.pathBehind.length > 2 && this.pathBehind[1].s <= follow)
         this.pathBehind.shift();
       const [a, b] = this.pathBehind;
@@ -376,7 +380,7 @@ export class Field {
         },
       );
     }
-    if (this.save.active)
+    if (this.walking)
       chars.push({
         id: this.save.active,
         skin: partnerSkin(this.save, this.save.active),
@@ -411,8 +415,7 @@ export class Field {
             : 0;
         const skin = c.skin || c.id;
         const img = creature(skin, clip, frame) || creature(skin);
-        // Pose-only bodies fill more of their canvas, and a grown partner stands taller.
-        const still = poseOnly(skin), height = (c.wild ? 37 : 32) * (still ? followerScale(skin, c.id) : 1);
+        const still = poseOnly(skin), height = fieldHeight(skin);
         const lift = still ? (walking ? Math.abs(Math.sin(this.buddyStride * .8)) * 2.4 : Math.sin(this.time * 2.6) * .5 + .5) : 0;
         shadow(ctx, sx, sy, height * 0.23);
         drawCel(
@@ -438,7 +441,7 @@ export class Field {
         drawCel(ctx, img, BONDER_FRAME, sx, sy, height, c.id === "amari" && dir === "left" ? -1 : 1);
       }
     };
-    drawMap(ctx, this.map, { x, y, w: vw, h: vh }, this.time, chars.map(c => ({ x: c.x, y: c.y, draw: (_, px, py) => drawOne(c, px, py) })), [{ ...this.pos, moving: this.moving }, ...(this.save.active ? [{ ...this.buddy, moving: this.moving }] : [])]);
+    drawMap(ctx, this.map, { x, y, w: vw, h: vh }, this.time, chars.map(c => ({ x: c.x, y: c.y, draw: (_, px, py) => drawOne(c, px, py) })), [{ ...this.pos, moving: this.moving }, ...(this.walking ? [{ ...this.buddy, moving: this.moving }] : [])]);
     const beat = this.save.campaignRevision && this.save.story ? beatOf(this.save) : null, here = beat?.map === this.map, story = this.save.story;
     if (beat || story) {
       ctx.save(); ctx.translate(-x, -y);

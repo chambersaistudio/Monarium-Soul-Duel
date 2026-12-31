@@ -137,3 +137,7 @@ Posted in #monarium-game right after the release.
 ## Dec 30, 2026 · Version 3.18: turn from partner to partner, two new Special attackers
 
 Posted in #monarium-game right after the release.
+
+## Dec 30, 2026 · Version 3.19: projectiles are Special, real heights, fainted partners rest
+
+Posted in #monarium-game right after the release.

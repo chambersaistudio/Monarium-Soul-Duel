@@ -215,3 +215,13 @@ Level 20 for the second stage, 40 for the third, Pillars and bosses included. `s
 ## Who fights with what (3.18)
 
 Lavyke and Flareodon are Special attackers now (the creator's call: the fire does the work, not the claws). Their totals are unchanged; Attack and Special Attack changed places, and their moves count as Special. The roster: 19 Physical, 25 Special, 17 Balanced. A partner's page says which one it is.
+
+## Projectiles are Special (3.19)
+
+The creator's rule: whatever flies at the opponent hits with Special Attack, whoever throws it. Droplet's Aqua Bullet is the one exception and stays Physical. `tools/shots-special.test.ts` checks every move.
+
+## Real heights and fainted partners in the world (3.19)
+
+`feet` in `v2/battle-scale.js` decides a Monari's height both in a duel and on the map (`fieldHeight()`), beside a player of about 5'3". Bigger partners keep more distance (`room()` in `v2/field.js`). Voltigra is 4.7 feet.
+
+A fainted partner never leads and never walks along. `restFainted()` in `v2/campaign.js` moves it to the bottom of the team, and the next one awake takes the lead. It runs after every duel, after team changes and healing items, and when a save is opened.

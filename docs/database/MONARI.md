@@ -103,7 +103,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Vine Lash ★ | Flora | Physical | Counter | 18 | 14 | 3s | Damage only. |
-| 3 | Seed Shot ★ | Flora | Physical | Long range | 22 | 22 | 4s | Damage only. |
+| 3 | Seed Shot ★ | Flora | Special | Long range | 22 | 22 | 4s | Damage only. |
 | 7 | Vine Snare ★ | Flora | Physical | Ground strike | 26 | 28 | 5s | 100% chance to Slow for 2.5s |
 | 10 | Timber Ram ★ | Flora | Physical | Run-up | 32 | 24 | 6s | Pushes back on a clean hit |
 | 15 | Photosynthesis | Flora | Status | Support | — | 20 | 14s | Restores 14% HP (24% in sunlight) |
@@ -193,7 +193,7 @@
 | 15 | Quickstep Combination | Neutral | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 20 | Light Sword | Light | Physical | Run-up | 32 | 32 | 6.5s | Damage only. |
 | 25 | Thunder Fist | Thunder | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 30 | Lumen Slash | Light | Physical | Long range | 26 | 28 | 5.5s | Damage only. |
+| 30 | Lumen Slash | Light | Special | Long range | 26 | 28 | 5.5s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 35 | Iron Fist | Steel | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 40 | Gleam Bolt | Light | Special | Long range | 18 | 16 | 3.2s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 45 | Ember Fist | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
@@ -400,7 +400,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Rail Dash ★ | Steel | Physical | Run-up | 18 | 18 | 3.5s | Damage only. |
-| 3 | Steel Feather ★ | Steel | Physical | Long range | 23 | 24 | 4.5s | Damage only. |
+| 3 | Steel Feather ★ | Steel | Special | Long range | 23 | 24 | 4.5s | Damage only. |
 | 7 | Thunder Slicer ★ | Thunder | Physical | Counter | 26 | 23 | 6s | Damage only. |
 | 10 | Talon Dive ★ | Thunder | Physical | Run-up | 30 | 34 | 8s | Damage only. |
 | 15 | Magnet Stance | Steel | Status | Support | — | 13 | 12s | Damage taken −15%, Speed +15% for 8s |
@@ -408,7 +408,7 @@
 | 25 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
 | 30 | Alloy Bolt | Steel | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 35 | Slipstream Rush | Wind | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 40 | Feather Rain | Steel | Physical | Long range | 28 | 22 | 6s | Damage only. |
+| 40 | Feather Rain | Steel | Special | Long range | 28 | 22 | 6s | Damage only. |
 | 45 | Razor Feather | Wind | Special | Long range | 24 | 24 | 4.5s | Damage only. |
 | 50 | Spark Bolt | Thunder | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 55 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
@@ -569,7 +569,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Stone Crush ★ | Stone | Physical | Counter | 18 | 14 | 3.5s | Damage only. |
-| 3 | Pebble Volley ★ | Stone | Physical | Long range | 23 | 24 | 4.5s | Damage only. |
+| 3 | Pebble Volley ★ | Stone | Special | Long range | 23 | 24 | 4.5s | Damage only. |
 | 7 | Rift Upheaval ★ | Stone | Physical | Run-up | 26 | 30 | 6s | Damage only. |
 | 10 | Crag Burst ★ | Stone | Physical | Ground strike | 30 | 34 | 8s | Damage only. |
 | 15 | Dig In | Stone | Status | Support | — | 13 | 13s | Restores 5% HP · Damage taken −22% for 8s |
@@ -579,7 +579,7 @@
 | 35 | Timber Rush | Flora | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 40 | Stone Dart | Stone | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 45 | Alloy Ram | Steel | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 50 | Boulder Toss | Stone | Physical | Long range | 30 | 24 | 6.5s | Pushes back on a clean hit |
+| 50 | Boulder Toss | Stone | Special | Long range | 30 | 24 | 6.5s | Pushes back on a clean hit |
 | 55 | Boulder Rush | Stone | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 60 | Tusk Riot | Stone | Physical | Run-up | 34 | 27 | 7s | Damage only. |
 | 65 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
@@ -787,7 +787,7 @@
 | 15 | Fluff Up | Water | Status | Support | — | 13 | 13s | Damage taken −25% for 8s |
 | 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 25 | Volt Rush | Thunder | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 30 | Foam Cannon | Water | Physical | Long range | 28 | 22 | 6s | Pushes back on a clean hit |
+| 30 | Foam Cannon | Water | Special | Long range | 28 | 22 | 6s | Pushes back on a clean hit |
 | 35 | Slipstream Rush | Wind | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 40 | Tide Bolt | Water | Special | Long range | 18 | 16 | 3.2s | Damage only. |
 | 45 | Glacier Rush | Ice | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
@@ -909,7 +909,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Vine Rush ★ | Flora | Physical | Run-up | 19 | 18 | 3.5s | Damage only. |
-| 3 | Canopy Gust ★ | Wind | Physical | Long range | 22 | 22 | 4.5s | Pushes back on a clean hit |
+| 3 | Canopy Gust ★ | Wind | Special | Long range | 22 | 22 | 4.5s | Pushes back on a clean hit |
 | 7 | Frond Sweep ★ | Flora | Physical | Counter | 25 | 24 | 6s | Damage only. |
 | 10 | Canopy Kick ★ | Wind | Physical | Run-up | 30 | 29 | 7s | Damage only. |
 | 15 | Sun Greeting | Flora | Status | Support | — | 16 | 14s | Restores 6% HP · Brings sunlight for 12s. Light attacks are 10% likelier to dazzle or blind, and it lasts 1s longer |
@@ -1083,7 +1083,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Spark Fist ★ | Thunder | Physical | Run-up | 19 | 18 | 3.4s | Damage only. |
-| 3 | Static Palm ★ | Thunder | Physical | Long range | 22 | 22 | 4.5s | Damage only. |
+| 3 | Static Palm ★ | Thunder | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 7 | Lightning Roundhouse ★ | Thunder | Physical | Counter | 25 | 24 | 5.8s | 100% chance to Stun for 0.25s |
 | 10 | Flash Kick ★ | Thunder | Physical | Run-up | 30 | 29 | 7s | Damage only. |
 | 15 | Storm Breath | Thunder | Status | Support | — | 14 | 12s | Damage +15%, Speed +15% for 7s |

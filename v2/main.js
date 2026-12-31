@@ -24,7 +24,7 @@ import {menuView,settingsView,journalView,mapView,recordsView,recordCards,person
 import {bondChip,chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
-import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
+import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,restFainted,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
 import { abilitiesOf, costOf } from "./abilities.js";
 import { equipTechnique as equip } from "./loadouts.js";
 import { DEX, dexEntry, orderedPartners } from "./rpg.js";
@@ -78,7 +78,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.18";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.19";
 const keys = new Set(),
   runPointers = new Set();
 const paths = {
@@ -529,6 +529,7 @@ function pick(kind) {
   );
 }
 function beginField() {
+  if(save?.starter)restFainted(save);
   duel = null;
   useMode("field");
   field = new Field(save, {
@@ -767,8 +768,8 @@ function team(){
     if(act==="menu"){startMenu();return;}
     if(act==="close"){closePanel();renderFieldHUD();return;}
     if(act.startsWith("inspect-")){partnerPanel(act.slice(8));return;}
-    if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){save.active=act.slice(5);warmCreature(save.active);persist();team();return;}
-    if(act.startsWith("party-")){const error=toggleParty(save,act.slice(6));if(error)hint(error);else{persist();team();}}
+    if(act.startsWith("lead-")&&save.team.includes(act.slice(5))){if(!(save.health[act.slice(5)]>0)){hint(monari[act.slice(5)].name+" has fainted. Heal it first.");return;}save.active=act.slice(5);warmCreature(save.active);persist();team();return;}
+    if(act.startsWith("party-")){const error=toggleParty(save,act.slice(6));if(error)hint(error);else{restFainted(save);persist();team();}}
   },{back:startMenu,backLabel:"Back to the menu"});
 }
 function partnerPanel(id,tab="stats"){
@@ -866,7 +867,7 @@ function bagItem(id){
     if(!act.startsWith("give-"))return;
     const mate=act.slice(5),max=maximumHP(save,mate),hp=save.health[mate];
     if(!save.collection.includes(mate)||whyNotUse(id,hp,max)||!takeItem(save,id))return;
-    save.health[mate]=healedTo(id,hp,max);persist();chime();renderFieldHUD();hint(monari[mate].name+(hp<=0?" is awake again":" feels better"));
+    save.health[mate]=healedTo(id,hp,max);restFainted(save);persist();chime();renderFieldHUD();hint(monari[mate].name+(hp<=0?" is awake again":" feels better"));
     if(held(save,id))bagItem(id);else bag();
   },{back:bag,backLabel:"Back to your bag"});
 }
@@ -1147,11 +1148,12 @@ function finishBattle(outcome){
   closeLog(outcome);
   const finished=duel,{kind,p,e}=finished,won=outcome==="win";
   if(won)chime();
-  const rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
+  const ledBefore=save?.active,rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
   const found=won&&kind!=="practice"?giveItems(save,spoils(finished.storyBeat?"story":kind,save.wins)):{};
   const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else{healTeam(save);}}persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
-  const copy=kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":"Your team is healed and ready to try again. You could change your moves first.":!won?"Your team needs a rest. Heal them at the field station, then try again.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.";
+  const resting=kind!=="practice"&&save.active!==ledBefore?" "+monari[ledBefore].name+" has fainted, so "+monari[save.active].name+" leads and walks with you now.":"";
+  const copy=(kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":"Your team is healed and ready to try again. You could change your moves first.":!won?"Your team needs a rest. Heal them at the field station, then try again.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.")+resting;
   modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p>'+rewardRows(rewards)+gotRow(found)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter?button("recover","Heal at the field station"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level,e.gender);persist();chime();}

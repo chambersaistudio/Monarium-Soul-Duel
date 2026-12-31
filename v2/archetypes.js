@@ -50,7 +50,6 @@ const KITS = {
   },
   sproutodon: {
     0: stand([.40], { name: "Vine Lash", cost: 14, profile: { range: "Mid", reach: .34 }, summary: "Whips his head and cracks a vine across the space in front of him." }),
-    1: { category: "Physical" },
     2: ground(.62, { name: "Vine Snare", clip: "cast", motion: "field", summary: "Stomps one foot. Vines burst up under the target and hold on." }),
     3: melee([.46], { name: "Timber Ram", icon: "leaf", motion: "ram", duration: 1.25, power: 32, cost: 24, push: .08, profile: { range: "Close", reach: .16, travel: .56, approachSpeed: .8, armor: 2 }, summary: "Lowers his head and walks straight through your attack. It’s slow, and it’s very hard to stop. Pushes back on a clean hit." }),
   },
@@ -72,7 +71,7 @@ const KITS = {
     3: stand([.42], { name: "Tail Hammer", element: "Thunder", icon: "swords", motion: "tail", duration: 1.15, cost: 25, profile: { reach: .34, armor: 2 }, summary: "Turns its armored back and swings the plated tail like a hammer. Thunder goes off where it lands." }),
   },
   sparail: {
-    1: { category: "Physical", summary: "Snaps both wings forward and throws hardened steel feathers." },
+    1: { category: "Special", summary: "Snaps both wings forward and throws hardened steel feathers." },
     2: stand([.36, .56], { name: "Thunder Slicer", clip: "strike", icon: "swords", motion: "wing", duration: 1.1, cost: 23, profile: { reach: .33 }, summary: "Holds its ground and cuts twice with lightning along both wings, the second out of a full spin." }),
     3: melee([.54], { name: "Talon Dive", icon: "step", motion: "dive", duration: 1.15, summary: "Climbs, folds its wings and drops onto the target in a bolt of lightning, talons first." }),
   },
@@ -98,6 +97,7 @@ const KITS = {
   budzap: { 1: { category: "Special", motion: "tail", cost: 18, summary: "Cracks its flower-bud tail like a whip and discharges on contact." } },
   chipcub: {
     0: stand([.36], { name: "Stone Crush", icon: "shield", motion: "slam", duration: 1.1, cost: 14, profile: { reach: .32, armor: 2 }, summary: "Rears up on its hind legs and falls on whoever is in front with its whole body." }),
+    1: { category: "Special" },
     3: ground(.58, { name: "Crag Burst", icon: "burst", motion: "stomp", summary: "Slams both paws down. The ground cracks open under the target." }),
   },
   zapolotl: { 1: { category: "Special", motion: "swim", summary: "Corkscrews forward through an electrified current." } },

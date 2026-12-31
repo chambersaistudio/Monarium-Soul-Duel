@@ -60,3 +60,13 @@ test('new habitat and Bonder assets have the runtime dimensions and transparent 
  for(const name of ['soulwood','prism-coast']){const m=await sharp('v2/assets/hd/world/'+name+'.webp').metadata();assert.equal(m.width,1536);assert.equal(m.height,1024);}
  for(const name of ['sera','obelisk_grunt']){const {data,info}=await sharp('v2/assets/hd/bonders/'+name+'/down/00.webp').ensureAlpha().raw().toBuffer({resolveWithObject:true});assert.equal(info.width,320);assert.equal(info.height,480);assert.equal(data[3],0);assert.ok(data.some((value:number,index:number)=>index%4===3&&value>220));const portrait=await sharp('v2/assets/hd/bonders/'+name+'/portrait.webp').metadata();assert.equal(portrait.width,512);assert.equal(portrait.height,512);}
 });
+test('a fainted lead goes to the bottom of the team, and the next one leads',async()=>{const {restFainted}=await import('../v2/campaign.js') as any;
+ const s:any=createCampaign();selectStarter(s,'droplet');for(const id of ['lunyx','sproutodon','miko'])joinPartner(s,id,10);assert.deepEqual(s.team,['droplet','lunyx','sproutodon','miko']);
+ assert.equal(restFainted(s),false);s.health.lunyx=0;assert.equal(restFainted(s),false);assert.deepEqual(s.team,['droplet','sproutodon','miko','lunyx'],'a fainted partner rests at the bottom');
+ s.health.droplet=0;assert.equal(restFainted(s),true);assert.equal(s.active,'sproutodon');assert.deepEqual(s.team,['sproutodon','miko','droplet','lunyx']);
+ s.health.sproutodon=s.health.miko=0;const team=[...s.team];assert.equal(restFainted(s),false);assert.deepEqual(s.team,team,'nobody awake: nothing moves');
+});
+test('everyone walks at the height they fight at',async()=>{const {BATTLE_SIZE_GUIDE:G,fieldHeight}=await import('../v2/battle-scale.js') as any;const seen=(id:string)=>fieldHeight(id)*G[id].sourceHeight/512;
+ for(const id of Object.keys(G))assert.ok(Math.abs(seen(id)/seen('droplet')-G[id].feet/G.droplet.feet)<1e-6,id);
+ assert.ok(seen('voltigra')>34&&seen('voltigra')<40,'nearly as tall as the player (40)');
+});

@@ -98,7 +98,7 @@ export const NEW_LINES = {
     burstSpec: { contacts: [.34, .48, .62, .78], motion: "combo", element: "Wind", duration: 2.2, profile: { range: "Mid", reach: .22, travel: .6 } },
     techniques: [
       native("Vine Rush", "Flora", 19, 18, 3.5, run([.36, .50, .68], { icon: "leaf", duration: 1.2, summary: "Punch, punch, kick, faster than it takes to say so." })),
-      native("Canopy Gust", "Wind", 22, 22, 4.5, shot([.46], { category: "Physical", icon: "step", motion: "wave", push: .07, summary: "Beats both wings at once and sends a wall of wind across the arena. Pushes back on a clean hit." })),
+      native("Canopy Gust", "Wind", 22, 22, 4.5, shot([.46], { category: "Special", icon: "step", motion: "wave", push: .07, summary: "Beats both wings at once and sends a wall of wind across the arena. Pushes back on a clean hit." })),
       native("Frond Sweep", "Flora", 25, 24, 6, hold([.40], { icon: "leaf", motion: "tail", duration: 1.05, profile: { reach: .34 }, summary: "Spins on the spot with the tail out. Anyone running in runs into it." })),
       native("Canopy Kick", "Wind", 30, 29, 7, run([.54], { clip: "heavy", icon: "step", motion: "kick", duration: 1.1, profile: { travel: .62, approachSpeed: 1.3 }, summary: "Rides its own tailwind from one end of the arena to the other, foot first." })),
     ],
@@ -242,7 +242,7 @@ export const NEW_LINES = {
     burstSpec: { contacts: [.30, .42, .54, .66, .80], motion: "combo", element: "Thunder", duration: 2.3, profile: { range: "Mid", reach: .22, travel: .6 } },
     techniques: [
       native("Spark Fist", "Thunder", 19, 18, 3.4, run([.40, .60], { duration: 1.05, summary: "One straight punch and one that was already on its way up." })),
-      native("Static Palm", "Thunder", 22, 22, 4.5, shot([.48], { icon: "bolt", motion: "bolt", category: "Physical", summary: "Both palms forward. The air between them does the rest." })),
+      native("Static Palm", "Thunder", 22, 22, 4.5, shot([.48], { icon: "bolt", motion: "bolt", category: "Special", summary: "Both palms forward. The air between them does the rest." })),
       native("Lightning Roundhouse", "Thunder", 25, 24, 5.8, hold([.40], { icon: "step", motion: "kick", duration: 1, effect: { condition: "stun", duration: .25 }, summary: "Waits for the step forward and meets it with a heel. Stuns for a moment." })),
       native("Flash Kick", "Thunder", 30, 29, 7, run([.54], { clip: "heavy", icon: "step", motion: "kick", duration: 1.1, profile: { travel: .62, approachSpeed: 1.4 }, summary: "A flying side kick. The thunder arrives a moment later, a little embarrassed." })),
     ],

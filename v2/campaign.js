@@ -48,6 +48,13 @@ const pickAbilities=(collection,partners,chosen)=>Object.fromEntries(collection.
 export function chooseAbility(save,id,key){const ability=save.collection.includes(id)&&abilitiesOf(monari,id).find(a=>a.id===key);if(!ability)return 'Unknown ability.';if(!abilityUnlocked(ability,save.partners[id]))return ability.name+': '+unlockText(ability)+'.';(save.abilities||={})[id]=key;return '';}
 export function reanchor(save,id,stage){if(!save.collection.includes(id)||anchorStage(id,save.partners[id].level,stage)!==stage)return 'This stage is not open yet.';(save.anchors||={})[id]=stage;return '';}
 export function maximumHP(save,id){return levelHealth(monari[id].stats.hp,save.partners[id].level);}
+// Whoever has fainted rests at the bottom of the team, and the next one in line leads and
+// walks along (the creator's rule, Dec 30). With nobody awake the order stays as it is.
+export function restFainted(save){
+ const awake=save.team.filter(id=>save.health[id]>0);if(!awake.length)return false;
+ const lead=awake.includes(save.active)?save.active:awake[0],changed=lead!==save.active;
+ save.team=[...awake,...save.team.filter(id=>!awake.includes(id))];save.active=lead;return changed;
+}
 export function healTeam(save){for(const id of save.collection)save.health[id]=maximumHP(save,id);}
 export function submitResearch(save){const newSpecies=save.seen.filter(id=>!save.researched.includes(id));save.researched.push(...newSpecies);return newSpecies.length;}
 const settle=(save,id)=>{(save.known||={})[id]=[];(save.abilities||={})[id]=monari[id].ability.id;(save.anchors||={})[id]=1;};
@@ -80,6 +87,7 @@ export function applyBattleResult(save,duel,outcome){
  if(!save.seen.includes(duel.e.id))save.seen.push(duel.e.id);
  writeRecord(save,duel,won);
  if(won){save.wins++;if(duel.kind==='renzo'){save.renzoDone=true;save.stage=2;healTeam(save);}if(duel.encounterRecord?.trainerId)recordBonderWin(save,duel.encounterRecord.trainerId);else if(duel.kind==='amari'||duel.kind==='erix')recordBonderWin(save,duel.kind);else if(duel.kind==='trainer')recordBonderWin(save,'sera');if(duel.kind==='grunt')save.rescued=true;if(duel.encounterRecord?.story&&!duel.encounterRecord.noRest)healTeam(save);}
+ restFainted(save);
  return rewards;
 }
 export function fieldObjective(save){

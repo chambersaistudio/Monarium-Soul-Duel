@@ -28,7 +28,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'prismaris':{feet:2.5,sourceHeight:395,basis:'Small floating crystal'},
  'wispiki':{feet:2.5,sourceHeight:420,basis:'Small ghost-fire monkey on all fours'},
  'shadynt':{feet:2.3,sourceHeight:433,basis:'Tiny floating one-eyed imp'},
- 'voltigra':{feet:3.6,sourceHeight:383,basis:'Lean upright tiger-cat martial artist'},
+ 'voltigra':{feet:4.7,sourceHeight:383,basis:'Humanoid tiger-cat martial artist, nearly as tall as the player (creator, Dec 30)'},
  'vivix-dark':{feet:2.8,sourceHeight:420,basis:'Small upright fire fox'},
  'vivix-light':{feet:2.8,sourceHeight:420,basis:'Small upright light fox'},
  'glacia':{feet:4.3,sourceHeight:423,basis:'Tall floating ice crystal queen'},
@@ -139,3 +139,7 @@ export function battleVisualScale(id){const rule=BATTLE_SIZE_GUIDE[id];return ru
 export function battleGroundY(width,height,arenaHeight=height){
  return Math.min(height*(width<height?.72:.80),Math.max(0,arenaHeight-12));
 }
+// Out in the world everybody stands at their real height beside the player, who is about
+// 5'3" and 41 map units tall. The same feet decide both the duel and the walk.
+export const FIELD_UNITS_PER_FOOT=7.8;
+export const fieldHeight=skin=>BATTLE_SIZE_GUIDE[skin].feet*FIELD_UNITS_PER_FOOT*512/BATTLE_SIZE_GUIDE[skin].sourceHeight;
