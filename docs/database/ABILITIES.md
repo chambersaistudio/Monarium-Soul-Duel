@@ -40,6 +40,7 @@ Every Monari has three and uses one at a time.
 | Cold Stare | Every attack that lands drains 2 Aura. A critical hit drains 8 more. | On landing an attack: target loses 2 Aura; On a critical hit: target loses 8 Aura | Kryss (unlocks at Lv. 12) |
 | Cold Stone | Whoever hits it up close is Slowed. | When hit (Physical close-up): attacker gets slow, at most every 5s | Quartzen (unlocks at bond level 6) |
 | Conductor | Landing a Thunder attack makes it 20% faster for 4 seconds. | On landing an attack (Thunder): speed +20% for 4s | Sparail (unlocks at bond level 6) |
+| Cooling Crust | Below 45% health the lava goes hard, and it takes 18% less damage. | While below 45% HP: damage taken −18% | Ignirith (unlocks at Lv. 12) |
 | Core Glow | Below half health its core burns brighter. Stone attacks hit 20% harder. | While below 50% HP: Stone attacks +20% | Mosslet (unlocks at bond level 6) |
 | Cornered | Below 40% health it moves 15% faster and hits 12% harder. | While below 40% HP: damage +12%, speed +15% | Voltrix (unlocks at bond level 6) |
 | Cosmic Resonance | Soul Burst turns on Astral Bloom for 8 seconds. Special attacks hit 15% harder while it lasts. | See description | Uvee (from the start) |
@@ -104,6 +105,7 @@ Every Monari has three and uses one at a time.
 | High Surf | In the rain it moves 20% faster, and Water attacks hit 10% harder. | While in the rain: speed +20%; While in the rain: Water attacks +10% | Tidelet (unlocks at bond level 6) |
 | High Tide | Above 70% health, Water attacks hit 12% harder. | While above 70% HP: Water attacks +12% | Corali (unlocks at Lv. 12) |
 | Hot Headed | Attacks hit 15% harder while the target is Burned. | While the target is Burned: damage +15% | Pyrumew (unlocks at Lv. 12) |
+| Hot to the Touch | Its skin is still lava. Whoever hits it up close gets Burned. | When hit (close-up): attacker gets burn, at most every 6s | Ignirith (from the start) |
 | Hunter’s Moon | Hits 15% harder when the target is below 40% HP. | While the target is below 40% HP: damage +15% | Duskhare (unlocks at bond level 6) |
 | Hype Train | Every critical hit makes Flareodon 25% faster for 5 seconds. | On a critical hit: speed +25% for 5s | Flareodon (unlocks at bond level 6) |
 | Inner Ignition | Below 40% HP, his Fire attacks hit 20% harder. | While below 40% HP: Fire attacks +20% | Flarepaw (unlocks at Lv. 12) |
@@ -138,7 +140,6 @@ Every Monari has three and uses one at a time.
 | Mirror Mind | A perfect guard restores 10 Aura and makes the next Special attack 20% stronger. | On a perfect guard: +10 Aura, damage +20% (next hit) for 6s | Prismaris (unlocks at Lv. 12) |
 | Molten Blood | Physical hits against it can burn the attacker. Works once every 8 seconds. | When hit (Physical close-up): attacker gets burn, at most every 8s | Lavyke (unlocks at Lv. 12) |
 | Momentum | Run-up attacks hit 12% harder. | Always: run-up attacks +12% | Sparail (unlocks at Lv. 12) |
-| Moon Hunter | It picks the moment. Attacks hit 14% harder while the target is below 40% health. | While the target is below 40% HP: damage +14% | Lunaire (from the start) |
 | Moon Mischief | Adds 2 percentage points of critical chance, within the 20% cap. | Always: critical chance +2 points | Lunepi (from the start) |
 | Moon Shell | A perfect guard closes the shell: 16 Aura back, and 15% less damage for 5 seconds. | On a perfect guard: +16 Aura, damage taken −15% for 5s | Peblune (unlocks at bond level 6) |
 | Moon’s Pull | Adds 2 percentage points of critical chance, within the 20% cap. | Always: critical chance +2 points | Mu (from the start) |
@@ -151,7 +152,6 @@ Every Monari has three and uses one at a time.
 | Night Sky | It slowly heals while it holds 70 Aura or more. | While at 70+ Aura: heals 0.7% HP a second | Cosmit (unlocks at bond level 6) |
 | Night Stalker | Every dodge makes the next hit 30% stronger. | On slipping past an attack: damage +30% (next hit) for 5s | Lunyx (unlocks at Lv. 12) |
 | Night Veil | Loses 15% less Sync when hit. | Always: Sync loss −15% | Duskhare (from the start) |
-| Night Wings | Dark attacks give back 4 Aura when they land. | On landing an attack (Dark): +4 Aura | Lunaire (unlocks at Lv. 12) |
 | Nightmare | Adds 3 percentage points of critical chance, within the 20% cap. | Always: critical chance +3 points | InferX (from the start) |
 | Nothing to Lose | Below 40% health, it hits 20% harder. | While below 40% HP: damage +20% | Gravlet (unlocks at bond level 6) |
 | Old Armor | Physical attacks hurt 7% less. | Always: Physical damage taken −7% | Gravlet (from the start) |
@@ -166,6 +166,8 @@ Every Monari has three and uses one at a time.
 | Patient Hunter | A dodge shows it the opening: its next attack hits 28% harder. | On slipping past an attack: damage +28% (next hit) for 5s | Fernling (unlocks at Lv. 12) |
 | Perfect Facet | A perfect guard makes the next hit 35% stronger. | On a perfect guard: damage +35% (next hit) for 6s | Luminox (unlocks at bond level 6) |
 | Predator | Every critical hit makes InferX 25% faster for 5 seconds. | On a critical hit: speed +25% for 5s | InferX (unlocks at bond level 6) |
+| Predator Current | It feels every move in the air. Attacks hit 14% harder while the target is below 40% health. | While the target is below 40% HP: damage +14% | Lunaire (from the start) |
+| Pressure Cooker | Every hit it takes makes its next Fire attack 15% stronger. | When hit: Fire attacks +15% (next hit) for 8s | Ignirith (unlocks at bond level 6) |
 | Prism Scales | Guarded hits hurt 14% less. | Always: guard chip damage −14% | Serpentide (from the start) |
 | Proud Mane | Passive recovery toward starting Sync is 20% faster. | Always: Sync recovery +20% | Voltiger (from the start) |
 | Quick Bloom | Starts every duel with 15 more Aura and 20 more Soul. | At the start of a duel: +15 Aura, +20 Soul | Budzap (unlocks at bond level 6) |
@@ -239,7 +241,7 @@ Every Monari has three and uses one at a time.
 | Sunny Side | Aura comes back 10% faster. | Always: Aura recovery +10% | Solynx (from the start) |
 | Swift Flight | It’s always in a hurry: 12% faster, and 22% faster below half health. | While : speed +12%; While below 50% HP: speed +9% | Boltit (unlocks at Lv. 12) |
 | Tail Breeze | Techniques cost 5% less Aura, rounded up. | Always: technique Aura cost −5% | Boltling (from the start) |
-| Tailwind | After a run-up attack lands, it moves 20% faster for 4 seconds. | On slipping past an attack: speed +25% for 5s | Fernix (unlocks at Lv. 12), Puffri (unlocks at Lv. 12) |
+| Tailwind | After a run-up attack lands, it moves 20% faster for 4 seconds. | On landing an attack (Wind): +4 Aura | Fernix (unlocks at Lv. 12), Puffri (unlocks at Lv. 12), Lunaire (unlocks at Lv. 12) |
 | Tailwind | After a run-up attack lands, it moves 20% faster for 4 seconds. | While above 70% HP: speed +15% | Breezfur (from the start) |
 | Thermal | In sunlight it moves 15% faster and hits 10% harder. | While in sunlight: damage +10%, speed +15% | Zephyroo (unlocks at Lv. 12) |
 | Thick Bristles | Ranged and ground attacks hurt 12% less. | Always: ranged and ground damage taken −12% | Coalboar (unlocks at Lv. 12) |

@@ -20105,13 +20105,13 @@
    "id": "lunaire",
    "name": "Lunaire",
    "elements": [
-    "Dark",
+    "Wind",
     "Light"
    ],
    "taxonomy": [
     "Sylph"
    ],
-   "role": "Midnight falcon",
+   "role": "Golden falcon",
    "fights": "Physical",
    "stats": {
     "hp": 88,
@@ -20125,12 +20125,12 @@
    "abilities": [
     {
      "id": "lunaire-passive",
-     "name": "Moon Hunter",
+     "name": "Predator Current",
      "unlock": "From the start"
     },
     {
-     "id": "night-wings",
-     "name": "Night Wings",
+     "id": "tailwind",
+     "name": "Tailwind",
      "unlock": "Unlocks at Lv. 12"
     },
     {
@@ -20156,7 +20156,7 @@
     {
      "kind": "Soul Burst",
      "id": "burst:lunaire",
-     "name": "Total Eclipse",
+     "name": "Crown of the Sky",
      "delivery": "Long range"
     }
    ],
@@ -20164,13 +20164,13 @@
     {
      "level": 1,
      "id": "lunaire-0",
-     "name": "Moonblade",
+     "name": "Skyblade",
      "start": true
     },
     {
      "level": 3,
      "id": "lunaire-1",
-     "name": "Gilded Feathers",
+     "name": "Razor Plume",
      "start": true
     },
     {
@@ -20182,13 +20182,13 @@
     {
      "level": 10,
      "id": "lunaire-3",
-     "name": "Night Stoop",
+     "name": "Talon Break",
      "start": true
     },
     {
      "level": 15,
-     "id": "lunaire-black-sun",
-     "name": "Black Sun",
+     "id": "lunaire-hawks-mark",
+     "name": "Hawk’s Mark",
      "start": false
     },
     {
@@ -20199,14 +20199,14 @@
     },
     {
      "level": 25,
-     "id": "evil-eye",
-     "name": "Evil Eye",
+     "id": "flash-burst",
+     "name": "Flash Burst",
      "start": false
     },
     {
      "level": 30,
-     "id": "gloom-pulse",
-     "name": "Gloom Pulse",
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
      "start": false
     },
     {
@@ -20217,8 +20217,8 @@
     },
     {
      "level": 40,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
+     "id": "gale-shear",
+     "name": "Gale Shear",
      "start": false
     },
     {
@@ -20229,8 +20229,8 @@
     },
     {
      "level": 50,
-     "id": "lunaire-twin-moons",
-     "name": "Twin Moons",
+     "id": "lunaire-twin-suns",
+     "name": "Twin Suns",
      "start": false
     },
     {
@@ -20241,8 +20241,8 @@
     },
     {
      "level": 60,
-     "id": "library-dark-9",
-     "name": "Night Ward",
+     "id": "library-light-9",
+     "name": "Radiant Ward",
      "start": false
     },
     {
@@ -20253,14 +20253,14 @@
     },
     {
      "level": 70,
-     "id": "lunaire-total-eclipse",
-     "name": "Eye of the Eclipse",
+     "id": "lunaire-king-of-the-skies",
+     "name": "King of the Skies",
      "start": false
     },
     {
      "level": 90,
-     "id": "ultimate-dark",
-     "name": "Longest Night",
+     "id": "ultimate-wind",
+     "name": "Sky Without End",
      "start": false
     },
     {
@@ -20277,14 +20277,14 @@
     },
     {
      "level": 999,
-     "id": "library-light-0",
-     "name": "Gleam Bolt",
+     "id": "library-wind-0",
+     "name": "Gust Bolt",
      "start": false
     },
     {
      "level": 999,
-     "id": "library-light-9",
-     "name": "Radiant Ward",
+     "id": "library-wind-9",
+     "name": "Wind Ward",
      "start": false
     }
    ]
@@ -20742,6 +20742,236 @@
    ]
   },
   {
+   "id": "ignirith",
+   "name": "Ignirith",
+   "elements": [
+    "Fire",
+    "Stone"
+   ],
+   "taxonomy": [
+    "Golem"
+   ],
+   "role": "Volcano warrior",
+   "fights": "Physical",
+   "stats": {
+    "hp": 112,
+    "attack": 82,
+    "defense": 85,
+    "specialAttack": 42,
+    "specialDefense": 59,
+    "speed": 35,
+    "aura": 90
+   },
+   "abilities": [
+    {
+     "id": "ignirith-passive",
+     "name": "Hot to the Touch",
+     "unlock": "From the start"
+    },
+    {
+     "id": "cooling-crust",
+     "name": "Cooling Crust",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "pressure",
+     "name": "Pressure Cooker",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ],
+   "stages": [],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:ignirith",
+     "name": "Magma Swipe",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:ignirith",
+     "name": "Crust Breaker",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:ignirith",
+     "name": "Heart of the Volcano",
+     "delivery": "Long range"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "ignirith-0",
+     "name": "Obsidian Claws",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "ignirith-1",
+     "name": "Lava Vein",
+     "start": true
+    },
+    {
+     "level": 7,
+     "id": "ignirith-2",
+     "name": "Slag Tail",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "ignirith-3",
+     "name": "Core Flare",
+     "start": true
+    },
+    {
+     "level": 15,
+     "id": "ignirith-basalt-wall",
+     "name": "Basalt Wall",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "library-fire-0",
+     "name": "Cinder Bolt",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-fire-3",
+     "name": "Scorch Claw",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-fire-5",
+     "name": "Magma Rush",
+     "start": false
+    },
+    {
+     "level": 35,
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-stone-3",
+     "name": "Crag Claw",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "ignirith-crystal-ram",
+     "name": "Crystal Ram",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "ground-stone",
+     "name": "Crystal Ground",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "library-fire-4",
+     "name": "Ember Palm",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "library-fire-9",
+     "name": "Ember Ward",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "ignirith-wake-the-mountain",
+     "name": "Wake the Mountain",
+     "start": false
+    },
+    {
+     "level": 90,
+     "id": "ultimate-fire",
+     "name": "World Furnace",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-5",
+     "name": "Body Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-stone-5",
+     "name": "Boulder Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-stone-4",
+     "name": "Granite Palm",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-4",
+     "name": "Rising Palm",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-stone-0",
+     "name": "Stone Dart",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-stone-9",
+     "name": "Stone Ward",
+     "start": false
+    }
+   ]
+  },
+  {
    "id": "voltabby",
    "name": "Voltabby",
    "elements": [
@@ -21045,6 +21275,11 @@
      "level": 1
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "inferx",
      "name": "InferX",
      "level": 999
@@ -21105,6 +21340,11 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 3
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
     },
     {
      "id": "inferx",
@@ -21226,6 +21466,11 @@
      "level": 10
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "inferx",
      "name": "InferX",
      "level": 999
@@ -21307,6 +21552,11 @@
     {
      "id": "flarepaw",
      "name": "Flarepaw",
+     "level": 20
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 20
     },
     {
@@ -21422,6 +21672,11 @@
      "level": 20
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 45
+    },
+    {
      "id": "kitserah",
      "name": "Kitserah",
      "level": 999
@@ -21439,7 +21694,7 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
-     "level": 999
+     "level": 30
     },
     {
      "id": "lunepi",
@@ -21631,6 +21886,11 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 40
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 60
     },
     {
      "id": "miko",
@@ -22002,6 +22262,11 @@
      "level": 90
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 90
+    },
+    {
      "id": "kitserah",
      "name": "Kitserah",
      "level": 90
@@ -22206,6 +22471,11 @@
     {
      "id": "halotus",
      "name": "Halotus",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -22990,6 +23260,11 @@
      "level": 999
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "inferx",
      "name": "InferX",
      "level": 999
@@ -23055,6 +23330,11 @@
      "id": "flarepaw",
      "name": "Flarepaw",
      "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 65
     },
     {
      "id": "inferx",
@@ -23206,6 +23486,11 @@
     {
      "id": "halotus",
      "name": "Halotus",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -23868,6 +24153,11 @@
      "level": 999
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "inferx",
      "name": "InferX",
      "level": 999
@@ -24280,6 +24570,11 @@
      "level": 999
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "inferx",
      "name": "InferX",
      "level": 999
@@ -24489,6 +24784,11 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -25214,6 +25514,11 @@
      "level": 65
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "mosslet",
      "name": "Mosslet",
      "level": 999
@@ -25574,6 +25879,11 @@
     {
      "id": "gravlet",
      "name": "Gravlet",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -26890,6 +27200,11 @@
      "level": 50
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 35
+    },
+    {
      "id": "noctolin",
      "name": "Noctolin",
      "level": 55
@@ -27148,11 +27463,6 @@
      "level": 35
     },
     {
-     "id": "lunaire",
-     "name": "Lunaire",
-     "level": 40
-    },
-    {
      "id": "lunepi",
      "name": "Lunepi",
      "level": 30
@@ -27328,11 +27638,6 @@
     {
      "id": "kryss",
      "name": "Kryss",
-     "level": 90
-    },
-    {
-     "id": "lunaire",
-     "name": "Lunaire",
      "level": 90
     },
     {
@@ -27589,11 +27894,6 @@
      "level": 65
     },
     {
-     "id": "lunaire",
-     "name": "Lunaire",
-     "level": 60
-    },
-    {
      "id": "lunepi",
      "name": "Lunepi",
      "level": 999
@@ -27683,6 +27983,11 @@
     {
      "id": "gravlet",
      "name": "Gravlet",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -28285,7 +28590,7 @@
     {
      "id": "lunaire",
      "name": "Lunaire",
-     "level": 999
+     "level": 60
     },
     {
      "id": "lunepi",
@@ -29796,6 +30101,11 @@
      "level": 40
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "lambeau",
      "name": "Lambeau",
      "level": 65
@@ -30278,6 +30588,11 @@
      "level": 999
     },
     {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "level": 999
+    },
+    {
      "id": "pufflet",
      "name": "Pufflet",
      "level": 20
@@ -30405,6 +30720,11 @@
      "id": "halotus",
      "name": "Halotus",
      "level": 30
+    },
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "level": 40
     },
     {
      "id": "pufflet",
@@ -30751,6 +31071,11 @@
      "level": 90
     },
     {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "level": 90
+    },
+    {
      "id": "pufflet",
      "name": "Pufflet",
      "level": 90
@@ -30832,6 +31157,11 @@
     {
      "id": "halotus",
      "name": "Halotus",
+     "level": 999
+    },
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
      "level": 999
     },
     {
@@ -33368,11 +33698,6 @@
      "level": 20
     },
     {
-     "id": "lunaire",
-     "name": "Lunaire",
-     "level": 30
-    },
-    {
      "id": "lunepi",
      "name": "Lunepi",
      "level": 20
@@ -33437,11 +33762,6 @@
     {
      "id": "duskhare",
      "name": "Duskhare",
-     "level": 25
-    },
-    {
-     "id": "lunaire",
-     "name": "Lunaire",
      "level": 25
     },
     {
@@ -33795,6 +34115,11 @@
      "level": 999
     },
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 999
+    },
+    {
      "id": "lumikid",
      "name": "Lumikid",
      "level": 999
@@ -33908,6 +34233,11 @@
     {
      "id": "gravlet",
      "name": "Gravlet",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -34049,6 +34379,11 @@
     {
      "id": "gravlet",
      "name": "Gravlet",
+     "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 999
     },
     {
@@ -34288,6 +34623,11 @@
      "id": "lumikid",
      "name": "Lumikid",
      "level": 25
+    },
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "level": 25
     }
    ]
   },
@@ -34315,6 +34655,11 @@
      "id": "glintcub",
      "name": "Glintcub",
      "level": 35
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 25
     },
     {
      "id": "inferx",
@@ -34925,6 +35270,11 @@
      "id": "coalboar",
      "name": "Coalboar",
      "level": 40
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 30
     },
     {
      "id": "inferx",
@@ -40664,6 +41014,11 @@
    "playable": true,
    "learnedBy": [
     {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 55
+    },
+    {
      "id": "pebblit",
      "name": "Pebblit",
      "level": 25
@@ -40995,6 +41350,11 @@
      "id": "gravlet",
      "name": "Gravlet",
      "level": 999
+    },
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 40
     },
     {
      "id": "pebblit",
@@ -52867,7 +53227,7 @@
   {
    "id": "charged:lunaire",
    "name": "Falcon Stoop",
-   "element": "Dark",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 19,
@@ -52888,8 +53248,8 @@
   },
   {
    "id": "burst:lunaire",
-   "name": "Total Eclipse",
-   "element": "Dark",
+   "name": "Crown of the Sky",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Long range",
    "power": 35,
@@ -52910,8 +53270,8 @@
   },
   {
    "id": "lunaire-0",
-   "name": "Moonblade",
-   "element": "Dark",
+   "name": "Skyblade",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 21,
@@ -52932,7 +53292,7 @@
   },
   {
    "id": "lunaire-1",
-   "name": "Gilded Feathers",
+   "name": "Razor Plume",
    "element": "Light",
    "category": "Special",
    "delivery": "Long range",
@@ -52941,7 +53301,7 @@
    "cooldown": 4.8,
    "hits": 3,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Three golden feathers. They were the pretty part.",
+   "description": "Three golden feathers made of light. They were the pretty part.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -52955,7 +53315,7 @@
   {
    "id": "lunaire-2",
    "name": "Crescent Turn",
-   "element": "Dark",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Counter",
    "power": 24,
@@ -52976,8 +53336,8 @@
   },
   {
    "id": "lunaire-3",
-   "name": "Night Stoop",
-   "element": "Dark",
+   "name": "Talon Break",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 28,
@@ -52997,9 +53357,9 @@
    ]
   },
   {
-   "id": "lunaire-black-sun",
-   "name": "Black Sun",
-   "element": "Dark",
+   "id": "lunaire-hawks-mark",
+   "name": "Hawk’s Mark",
+   "element": "Wind",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
@@ -53007,7 +53367,7 @@
    "cooldown": 12,
    "hits": 1,
    "effect": "Damage +20%, Speed +12% for 7s",
-   "description": "Covers the light with its wings. It hits 20% harder and moves 12% faster for 7 seconds.",
+   "description": "Its golden eyes lock on. It hits 20% harder and moves 12% faster for 7 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53019,8 +53379,8 @@
    ]
   },
   {
-   "id": "lunaire-twin-moons",
-   "name": "Twin Moons",
+   "id": "lunaire-twin-suns",
+   "name": "Twin Suns",
    "element": "Light",
    "category": "Special",
    "delivery": "Long range",
@@ -53029,7 +53389,7 @@
    "cooldown": 7,
    "hits": 2,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Two crescents, one dark and one bright, from both sides.",
+   "description": "Two sharp pieces of sunlight, one right after the other.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53041,9 +53401,9 @@
    ]
   },
   {
-   "id": "lunaire-total-eclipse",
-   "name": "Eye of the Eclipse",
-   "element": "Dark",
+   "id": "lunaire-king-of-the-skies",
+   "name": "King of the Skies",
+   "element": "Wind",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 46,
@@ -53051,7 +53411,7 @@
    "cooldown": 10,
    "hits": 3,
    "effect": "Target takes NaN% more damage for 6s",
-   "description": "Beak, feet, wings, and for a second no light at all.",
+   "description": "Beak, feet, wings. You never see it land, because it doesn’t.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53498,6 +53858,226 @@
     {
      "id": "nebul",
      "name": "Nebul",
+     "level": 70
+    }
+   ]
+  },
+  {
+   "id": "basic:ignirith",
+   "name": "Magma Swipe",
+   "element": "Neutral",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Right claw, left claw. The marks keep glowing for a while.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:ignirith",
+   "name": "Crust Breaker",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:ignirith",
+   "name": "Heart of the Volcano",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "ignirith-0",
+   "name": "Obsidian Claws",
+   "element": "Stone",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 21,
+   "aura": 19,
+   "cooldown": 3.6,
+   "hits": 2,
+   "effect": "100% chance to Cut for 4s",
+   "description": "Two quick cuts with volcano glass. Leaves a Cut.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "ignirith-1",
+   "name": "Lava Vein",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 24,
+   "aura": 23,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "100% chance to Burn for 3s",
+   "description": "Both fists hit the floor, and the crack runs to you. It’s full of lava.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "ignirith-2",
+   "name": "Slag Tail",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 23,
+   "aura": 21,
+   "cooldown": 5.8,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Turns its back on you for one second. You’ll wish it hadn’t. Pushes back.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "ignirith-3",
+   "name": "Core Flare",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 27,
+   "aura": 27,
+   "cooldown": 7,
+   "hits": 1,
+   "effect": "100% chance to Burn for 3s",
+   "description": "Opens its mouth and lets the pressure out.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "ignirith-basalt-wall",
+   "name": "Basalt Wall",
+   "element": "Stone",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 16,
+   "cooldown": 13,
+   "hits": 1,
+   "effect": "Damage taken −28% for 7s",
+   "description": "The outside cools down and turns black. It takes 28% less damage for 7 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "ignirith-crystal-ram",
+   "name": "Crystal Ram",
+   "element": "Stone",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 33,
+   "aura": 26,
+   "cooldown": 7.2,
+   "hits": 1,
+   "effect": "Target takes 18% more damage for 6s",
+   "description": "Head down, crystal first. The target takes 18% more damage for 6 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "ignirith-wake-the-mountain",
+   "name": "Wake the Mountain",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 46,
+   "aura": 36,
+   "cooldown": 10.5,
+   "hits": 1,
+   "effect": "100% chance to Burn for 4s",
+   "description": "It asks the mountain for help. The mountain comes.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "level": 70
     }
    ]
@@ -54331,6 +54911,21 @@
      "id": "sparail",
      "name": "Sparail",
      "unlock": "Unlocks at bond level 6"
+    }
+   ]
+  },
+  {
+   "id": "cooling-crust",
+   "name": "Cooling Crust",
+   "description": "Below 45% health the lava goes hard, and it takes 18% less damage.",
+   "rules": [
+    "While below 45% HP: damage taken −18%"
+   ],
+   "usedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "unlock": "Unlocks at Lv. 12"
     }
    ]
   },
@@ -55303,6 +55898,21 @@
    ]
   },
   {
+   "id": "ignirith-passive",
+   "name": "Hot to the Touch",
+   "description": "Its skin is still lava. Whoever hits it up close gets Burned.",
+   "rules": [
+    "When hit (close-up): attacker gets burn, at most every 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "hunters-moon",
    "name": "Hunter’s Moon",
    "description": "Hits 15% harder when the target is below 40% HP.",
@@ -55814,21 +56424,6 @@
    ]
   },
   {
-   "id": "lunaire-passive",
-   "name": "Moon Hunter",
-   "description": "It picks the moment. Attacks hit 14% harder while the target is below 40% health.",
-   "rules": [
-    "While the target is below 40% HP: damage +14%"
-   ],
-   "usedBy": [
-    {
-     "id": "lunaire",
-     "name": "Lunaire",
-     "unlock": "From the start"
-    }
-   ]
-  },
-  {
    "id": "lunepi-passive",
    "name": "Moon Mischief",
    "description": "Adds 2 percentage points of critical chance, within the 20% cap.",
@@ -56010,21 +56605,6 @@
      "id": "duskhare",
      "name": "Duskhare",
      "unlock": "From the start"
-    }
-   ]
-  },
-  {
-   "id": "night-wings",
-   "name": "Night Wings",
-   "description": "Dark attacks give back 4 Aura when they land.",
-   "rules": [
-    "On landing an attack (Dark): +4 Aura"
-   ],
-   "usedBy": [
-    {
-     "id": "lunaire",
-     "name": "Lunaire",
-     "unlock": "Unlocks at Lv. 12"
     }
    ]
   },
@@ -56235,6 +56815,36 @@
     {
      "id": "inferx",
      "name": "InferX",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ]
+  },
+  {
+   "id": "lunaire-passive",
+   "name": "Predator Current",
+   "description": "It feels every move in the air. Attacks hit 14% harder while the target is below 40% health.",
+   "rules": [
+    "While the target is below 40% HP: damage +14%"
+   ],
+   "usedBy": [
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "name": "Pressure Cooker",
+   "description": "Every hit it takes makes its next Fire attack 15% stronger.",
+   "rules": [
+    "When hit: Fire attacks +15% (next hit) for 8s"
+   ],
+   "usedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
      "unlock": "Unlocks at bond level 6"
     }
    ]
@@ -57390,7 +58000,7 @@
    "name": "Tailwind",
    "description": "After a run-up attack lands, it moves 20% faster for 4 seconds.",
    "rules": [
-    "On slipping past an attack: speed +25% for 5s"
+    "On landing an attack (Wind): +4 Aura"
    ],
    "usedBy": [
     {
@@ -57401,6 +58011,11 @@
     {
      "id": "puffri",
      "name": "Puffri",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
      "unlock": "Unlocks at Lv. 12"
     }
    ]

@@ -61,7 +61,7 @@ jaws: chipcub-continental-crush
 glaze: library-ice-8
 rise: aurelle-1 uvee-starlight-mend mosslet-morning-dew vivix-warm-up chipcub-dig-in library-neutral-9 shadowkit-black-cat ashkin-molt frostkit-snow-day
 rain: uvee-wishing-star nimbli-wishing-star bloomfawn-dew-blessing glacia-snow-mantle foamlet-rain-song library-ice-9
-rays: glintcub-sunbathe inferx-blood-moon voltrix-overdrive sproutodon-photosynthesis voltkit-overcharge library-light-9 reedstep-morning-choir cosmit-1
+rays: lunaire-hawks-mark glintcub-sunbathe inferx-blood-moon voltrix-overdrive sproutodon-photosynthesis voltkit-overcharge library-light-9 reedstep-morning-choir cosmit-1
 beam: second-dawn vivix-dark-feed-the-dark kitserah-cleansing-fire fernix-sun-greeting pangnor-lightning-rod boltling-updraft library-thunder-9 veltin-2 pinmant-sharpen cosmit-event-pillow
 gather: vivix-light-good-morning shadynt-pocket-dark miko-inner-stillness voltabby-storm-breath sylphox-borrowed-breath library-dark-9 mossprig-1 peblune-shut-the-hatch
 ripple: ground-light ground-cosmic ground-dark ground-flora ground-stone ground-thunder ground-water library-water-9
@@ -80,8 +80,8 @@ panes: prismaris-prism-field wispiki-playful-copies quartzen-crystal-wall gravle
 
 helix: cindralis-0 arclaw-1 lumikid-thousand-panes
 fan: cindralis-morning-star joltling-3
-gather: cindralis-hearth-song
-double: cindralis-1 rhinkit-1
+gather: cindralis-hearth-song ignirith-basalt-wall
+double: cindralis-1 rhinkit-1 ignirith-3
 close: slow-burn
 duet: cindralis-3
 march: lumikid-3
@@ -94,7 +94,7 @@ echo: nebul-burnt-offering
 lob: joltling-1
 cloud: voltabby-1
 rise: joltling-ozone
-chase: breezfur-1 fernling-1 lunaire-twin-moons lunaire-1 lumikid-1 nebul-3
+chase: breezfur-1 fernling-1 lunaire-twin-suns lunaire-1 lumikid-1 nebul-3
 needle: pyrumew-mind-crush lumikid-last-hymn
 split: soaking-mist
 `);

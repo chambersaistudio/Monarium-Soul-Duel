@@ -123,6 +123,7 @@ export const COMBOS = {
   drakolt: ["a2:claw b2:horn a5:blade", "a5:blade a2:claw b2:horn", "b2:horn b4~blade a2:claw"],
   thundrax: ["a2:claw b2:horn a2:claw a5:blade", "a5:blade a2:claw b4~blade", "b2:horn a2:claw b7_claw a5:blade"],
   lunaire: ["a2:beak b2:kick a5~wing", "a5:wing a2:beak b2:kick", "b4~wing b2:kick a2:beak"],
+  ignirith: ["a2:claw b2^claw", "a5:tail b4~kick", "b2^claw a2:claw b7>b3_fist"],
   cindralis: ["a2:beak b2:kick", "a5:wing a2:beak", "b4~wing b2:kick"],
   nebul: ["a2:punch b2^punch", "a5:tail a2:punch", "b4~punch b2^punch"],
   voltabby: ["a2:claw b2:bite", "a5:tail a2:claw", "b2:bite b7_claw"],

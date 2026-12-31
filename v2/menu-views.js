@@ -11,6 +11,7 @@ import { sealRow } from './story/seals.js';
 import { bagSize, held, itemIds, itemSVG, ITEMS, whyNotUse, healedTo } from './items.js';
 import { maximumHP } from './campaign.js';
 import { gauge } from './chips.js';
+import { playerRank, rankBadge, standingOf, standingRow } from './standing.js';
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const head = title => '<div class="sheet-head"><h2>' + escapeHTML(title) + '</h2></div>';
 const btn = (id, label, kind, sign = '') => '<button type="button" class="' + kind + '" data-do="' + id + '">' + (sign ? glyph(sign) : '') + '<span>' + label + '</span></button>';
@@ -25,7 +26,8 @@ export const setLaunchView = on => { try { localStorage.setItem(LAUNCH, on ? 'on
 const tile = (id, color, sign, label, note = '') => '<button type="button" class="tile" style="--tile:' + color + '" data-do="' + id + '"><i>' + glyph(sign) + '</i><span><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span></button>';
 export function menuView(save) {
   const met = metPeople(save).size;
-  return head('Menu') + '<div class="tiles">' +
+  const rank = playerRank(save);
+  return head('Menu') + '<div class="rank-card" style="--rank:' + rank.tone + '"><img src="' + avatar(save.avatar) + '" alt=""><div><small>Your status</small>' + rankBadge(rank) + '<p>' + (rank.next ? 'Next: <b>' + rank.next + '</b>. You need ' + rank.need + '.' : 'The only step above you is Pillar. All five seats are taken.') + '</p></div></div><div class="tiles">' +
     tile('team', '#3fb65a', 'paw', 'Monari', save.collection.length + ' partner' + (save.collection.length === 1 ? '' : 's')) +
     tile('codex', '#8b5cf6', 'book', 'Codex', save.seen.length + ' found') +
     tile('bag', '#f08a24', 'bag', 'Items', bagSize(save) + ' in your bag') +
@@ -76,10 +78,11 @@ export function mapView(save, picked = save.map) {
 // ── Battle records ──
 const tally = r => '<span class="tally">' + chip('win', r.won, r.won + ' won') + chip('loss', r.lost, r.lost + ' lost') + '</span>';
 export const recordFilters = ['All', 'Rivals', 'Pillars', 'Bonders'];
+const theirLevel = (save, key) => { const id = Object.keys(BONDERS).find(b => BONDERS[b].sprite === key); return key === 'renzo' ? 12 : id ? bonderEncounter(save, id).level : 1; };
 export function recordCards(save, state) {
   const met = metPeople(save), query = state.search.trim().toLowerCase();
   const list = PEOPLE.filter(p => state.filter === 'All' || p.group === state.filter).map(p => ({ ...p, known: met.has(p.key) || !p.secret && !launchView() })).filter(p => !query || p.known && p.name.toLowerCase().includes(query)).sort((a, b) => met.has(b.key) - met.has(a.key));
-  return list.length ? list.map(p => { const r = recordOf(save, p.key); return '<button type="button" class="person" data-do="' + (p.known ? 'person-' + p.key : 'unknown') + '"' + (p.known ? '' : ' disabled') + '><span class="person-face' + (p.known ? '' : ' is-dark') + '"><img src="' + avatar(p.key) + '" alt="" loading="lazy"></span><strong>' + (p.known ? p.name : '???') + '</strong>' + (r.won + r.lost ? tally(r) : '<small>' + (met.has(p.key) ? 'No duels yet' : 'Not met yet') + '</small>') + '</button>'; }).join('') : '<p class="hush">Nobody by that name.</p>';
+  return list.length ? list.map(p => { const r = recordOf(save, p.key); return '<button type="button" class="person" data-do="' + (p.known ? 'person-' + p.key : 'unknown') + '"' + (p.known ? '' : ' disabled') + '><span class="person-face' + (p.known ? '' : ' is-dark') + '"><img src="' + avatar(p.key) + '" alt="" loading="lazy"></span><strong>' + (p.known ? p.name : '???') + '</strong>' + (p.known ? '<em class="person-status" style="--rank:' + standingOf(p.key, theirLevel(save, p.key)).tone + '">' + (standingOf(p.key, theirLevel(save, p.key)).title || standingOf(p.key, theirLevel(save, p.key)).status) + '</em>' : '') + (r.won + r.lost ? tally(r) : '<small>' + (met.has(p.key) ? 'No duels yet' : 'Not met yet') + '</small>') + '</button>'; }).join('') : '<p class="hush">Nobody by that name.</p>';
 }
 export function recordsView(save, state) {
   const all = PEOPLE.map(p => recordOf(save, p.key)), won = all.reduce((n, r) => n + r.won, 0), lost = all.reduce((n, r) => n + r.lost, 0);
@@ -88,7 +91,7 @@ export function recordsView(save, state) {
 export function personView(save, key) {
   const p = personOf(key), r = recordOf(save, key), levels = Object.entries(r.levels).sort((a, b) => b[0] - a[0]), counted = levels.reduce((n, [, [w, l]]) => n + w + l, 0), older = r.won + r.lost - counted;
   const id = Object.keys(BONDERS).find(b => BONDERS[b].sprite === key && (!BONDERS[b].post || storyOf(save).done)), nextUp = id && metPeople(save).has(key) ? bonderEncounter(save, id) : null;
-  return head(p.name) + '<div class="person-hero"><img src="' + avatar(key) + '" alt=""><div>' + (r.won + r.lost ? tally(r) : '') + '<p class="here-note">' + glyph('pin') + escapeHTML(p.secret ? 'Part of the story' : placeOf(p)) + '</p></div></div>' +
+  return head(p.name) + '<div class="person-hero"><img src="' + avatar(key) + '" alt=""><div>' + standingRow(key, theirLevel(save, key)) + (r.won + r.lost ? tally(r) : '') + '<p class="here-note">' + glyph('pin') + escapeHTML(p.secret ? 'Part of the story' : placeOf(p)) + '</p></div></div>' +
     '<h3 class="part">Your duels</h3>' + (r.won + r.lost ? '<div class="level-log">' + levels.map(([level, [w, l]]) => '<div>' + levelChip(level) + '<span>' + (w ? '<b class="w">' + w + (w === 1 ? ' win' : ' wins') + '</b>' : '') + (l ? '<b class="l">' + l + (l === 1 ? ' loss' : ' losses') + '</b>' : '') + '</span></div>').join('') + (older > 0 ? '<div><span class="hush">Earlier duels</span><span><b class="w">' + older + (older === 1 ? ' win' : ' wins') + '</b></span></div>' : '') + '</div>' : '<p class="hush">You haven’t dueled yet.</p>') +
     (nextUp ? '<h3 class="part">Next duel</h3><div class="next-team">' + nextUp.team.map(t => '<span><img src="' + portrait(t.id) + '" alt=""><b>' + monari[t.id].name + '</b>' + levelChip(t.level) + '</span>').join('') + '</div>' : '');
 }

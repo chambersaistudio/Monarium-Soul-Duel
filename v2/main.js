@@ -67,6 +67,7 @@ import { BattleLog, keep, logsEnabled, sendLogs, setLogs } from "./battle-log.js
 import { creature, signatureSound, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
 import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { hasMovie, MOVIES } from "./cinema/bursts.js";
+import { playerRank, rankBadge, standingRow } from "./standing.js";
 
 const appearanceReady=Promise.all([loadPublishedAppearance(),loadPublishedFrames(),loadNames(),loadRarities()]);
 const stick = new Thumbstick();
@@ -79,7 +80,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.27";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.28";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -423,7 +424,7 @@ function confirmStarter(id){
   },"Become partners");
 }
 // Nothing happens afterwards when there is no `done`, so there is nothing to put off either.
-function story(id, speaker, text, done, cta = "Continue", extra = "") {
+function story(id, speaker, text, done, cta = "Continue", extra = "", level = 1) {
   if (save) meet(save, id);
   modal(
     "dialog",
@@ -431,7 +432,7 @@ function story(id, speaker, text, done, cta = "Continue", extra = "") {
       avatar(id) +
       '" alt=""></div><div class="dialog-body"><b class="speaker">' +
       speaker +
-      "</b><p>" +
+      "</b>" + standingRow(id, level) + "<p>" +
       text +
       "</p>" + extra +
       button("next", cta, "gold small", "chevron") +
@@ -574,9 +575,9 @@ async function warmField(scene) {
 function bonderCard() {
   const id = save.active, face = '<span class="hud-face"><img src="' + avatar(save.avatar) + '" alt=""></span>';
   if (!id) return '<button type="button" class="hud-card" data-do="pause" aria-label="Field Bonder. Open the menu">' + face + '<span class="hud-info"><span class="hud-name"><strong>Field Bonder</strong></span><small>No partner yet</small></span></button>';
-  const { level, xp } = save.partners[id], hp = Math.max(0, Math.round(save.health[id])), full = maximumHP(save, id), need = levelXPNeeded(level), name = monari[id].name;
+  const rank = '<span class="hud-rank">' + rankBadge(playerRank(save)) + '</span>', { level, xp } = save.partners[id], hp = Math.max(0, Math.round(save.health[id])), full = maximumHP(save, id), need = levelXPNeeded(level), name = monari[id].name;
   const bar = (key, label, now, all) => '<span class="hud-bar ' + key + (key === "life" && now < all * .3 ? " low" : "") + '"><b>' + label + '</b><i><em style="width:' + Math.min(100, now / all * 100) + '%"></em></i><small>' + now + "/" + all + "</small></span>";
-  return '<button type="button" class="hud-card" data-do="team" aria-label="' + escapeHTML(name) + ", level " + level + ", " + hp + " of " + full + ' HP. Open your team">' + face + '<span class="hud-info"><span class="hud-name"><img src="' + portrait(id) + '" alt=""><strong>' + escapeHTML(name) + "</strong><small>Lv. " + level + "</small></span>" + bar("life", "HP", hp, full) + bar("exp", "EXP", level >= MAX_LEVEL ? need : xp, need) + "</span></button>";
+  return '<button type="button" class="hud-card" data-do="team" aria-label="' + escapeHTML(name) + ", level " + level + ", " + hp + " of " + full + ' HP. Open your team">' + face + '<span class="hud-info"><span class="hud-name"><img src="' + portrait(id) + '" alt=""><strong>' + escapeHTML(name) + "</strong><small>Lv. " + level + "</small></span>" + bar("life", "HP", hp, full) + bar("exp", "EXP", level >= MAX_LEVEL ? need : xp, need) + "</span>" + rank + "</button>";
 }
 function renderFieldHUD() {
   cancelInput();
@@ -625,9 +626,17 @@ function tell(lines,done){
   cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
   talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();},mode==="field"?field?.walkOns:null);
 }
+// A new step on the ladder is a moment of its own (standing.js).
+function promoted(){
+  const rank=playerRank(save),flags=storyOf(save).flags;if(rank.tier<2||flags["rank"+rank.tier])return false;
+  for(let n=2;n<=rank.tier;n++)flags["rank"+n]=true;persist();renderFieldHUD();
+  modal("promotion",'<div class="promotion" style="--rank:'+rank.tone+'"><img src="'+avatar(save.avatar)+'" alt=""><small>Promoted</small>'+rankBadge(rank)+"<p>"+(rank.next?"Next: <b>"+rank.next+"</b>. You need "+rank.need+".":"The only step above you is Pillar. All five seats are taken.")+"</p>"+button("next","Let’s go","gold small","chevron")+"</div>",()=>{closePanel();resumeStory();});
+  [523,659,784,1047].forEach((p,i)=>setTimeout(()=>note(p,.4,.05),i*110));return true;
+}
 // Called whenever the field is ready: picks the story up exactly where it was left.
 function resumeStory(){
   if(mode!=="field"||panel||talk)return;
+  if(promoted())return;
   const beat=beatOf(save),story=storyOf(save);if(!beat)return;
   if(story.card<beat.chapter){story.card=beat.chapter;persist();panel="talk";card=chapterCard(app,chapterOf(save),()=>{card=null;if(panel==="talk")panel="";resumeStory();});return;}
   if(story.step===WON)tell(beat.won,finishBeat);
@@ -676,16 +685,16 @@ function interact(location){
   if(location==="scout"){offerWild();return;}
   if(Object.hasOwn(BONDERS,location)&&!['amari','erix'].includes(location)){
     const b=BONDERS[location],record=bonderEncounter(save,location);
-    story(b.sprite,b.name,b.after&&storyOf(save).done?b.after:b.intro,()=>startBattle(save.active,record.id,'trainer',record),'Duel',teamStrip(record.team));return;
+    story(b.sprite,b.name,b.after&&storyOf(save).done?b.after:b.intro,()=>startBattle(save.active,record.id,'trainer',record),'Duel',teamStrip(record.team),record.level);return;
   }
   if(location==="arena"){
     const record=encounterOptions(save,"renzo");
-    story("renzo","Renzo",save.renzoDone?"Back for more? Good! Let’s see what you’ve learned.":"Before you head out, I want to see how you handle a duel. Don’t worry, I’ll heal your team when we’re done.",()=>startBattle(save.active,record.id,"renzo",record),"Duel");return;
+    story("renzo","Renzo",save.renzoDone?"Back for more? Good! Let’s see what you’ve learned.":"Before you head out, I want to see how you handle a duel. Don’t worry, I’ll heal your team when we’re done.",()=>startBattle(save.active,record.id,"renzo",record),"Duel","",12);return;
   }
   if(location==="amari"){
     if(!save.renzoDone){story("amari","Amari","Hey. You should go see Renzo first. After that, come find me in Soulwood Glade.");return;}
     const record=encounterOptions(save,"amari");
-    story("amari","Amari",save.amariWins?"Umbrelet’s been asking for a rematch. You ready to go again?":"Umbrelet and I are tracking the people with the cages. Want to duel first? I’d like to see what your team can do.",()=>startBattle(save.active,"umbrelette","amari",record),"Duel",teamStrip(record.team));return;
+    story("amari","Amari",save.amariWins?"Umbrelet’s been asking for a rematch. You ready to go again?":"Umbrelet and I are tracking the people with the cages. Want to duel first? I’d like to see what your team can do.",()=>startBattle(save.active,"umbrelette","amari",record),"Duel",teamStrip(record.team),record.team[0].level);return;
   }
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
@@ -711,7 +720,7 @@ function visitTamara(){
   tell([['tamara',first?'Hey, you came! Vivix and I can show you how a duel works. It takes about a minute.':'Welcome back! Do you want to practice, or do you want a real duel?'],['ask',[[first?'Teach me':'Practice',[],'askLesson'],['Let’s duel',[],'askDuel'],['Maybe later',[['tamara','No problem. We’re always here!']]]]]],()=>{
     const lesson=flags.askLesson,real=flags.askDuel;delete flags.askLesson;delete flags.askDuel;
     if(lesson){training={config:trainingConfig(save.partners[save.active])};persist();startBattle(save.active,"vivix","practice");}
-    else if(real){if(!save.renzoDone){tell([['tamara','I like the spirit! Go and beat Renzo first. After that, I’m all yours.']]);return;}const record=bonderEncounter(save,"tamara");story("tamara","Tamara",BONDERS.tamara.intro,()=>startBattle(save.active,record.id,"trainer",record),"Duel",teamStrip(record.team));}
+    else if(real){if(!save.renzoDone){tell([['tamara','I like the spirit! Go and beat Renzo first. After that, I’m all yours.']]);return;}const record=bonderEncounter(save,"tamara");story("tamara","Tamara",BONDERS.tamara.intro,()=>startBattle(save.active,record.id,"trainer",record),"Duel",teamStrip(record.team),record.level);}
   });
 }
 function endTraining(finished){

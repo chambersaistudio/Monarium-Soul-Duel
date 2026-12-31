@@ -199,3 +199,7 @@ Posted in #monarium-game right after the release.
 ## Dec 31, 2026 · Version 3.27: teams, status moves, last lessons and awakenings
 
 Posted in #monarium-game right after the release. 202 Codex entries. New lines: Lumikid, Fernling, Breezfur, Rhinkit, Splashit, Arclaw, Joltling, Lunaire, Cindralis, Nebul; Voltabby (Voltigra is its second stage) and Gravlet (Gravarok is its third); Sparkit, Uvee and Monarum got their missing stages. Umbrevane, Umbralord, Ferrimantis and Velmere redrawn. Conditions: see CONDITIONS.md.
+
+## Dec 31, 2026 · Version 3.28: Ignirith, titles and ranks
+
+Posted in #monarium-game right after the release. Ignirith joins Cade (203 Codex entries). Lunaire is Wind and Light, and Blackhawk's whole team flies. `v2/standing.js` holds every title and the ladder: Rookie, Field Bonder, Ranger, Vanguard, Warden, Pillar. Contractors, freelancers and the unregistered stand outside it.

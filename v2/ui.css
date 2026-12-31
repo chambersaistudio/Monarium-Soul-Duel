@@ -397,3 +397,15 @@
 #overlay .dex-rarities>button b{font:400 19px/1 var(--display);color:#fff}#overlay .dex-rarities>button span{font:800 11px/1.05 var(--body);text-align:center;color:#fff}
 #overlay .dex-rarities>button[aria-pressed=true]{background:color-mix(in srgb,var(--tier) 80%,var(--plate));border-color:#fff}
 #overlay :is(.dex-rarities,.dex-elements)>.is-none{opacity:.45}
+
+/* Titles and ranks (standing.js) */
+.rank{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 7px;border-radius:999px;border:1.5px solid var(--rank);background:color-mix(in srgb,var(--rank) 22%,#120f26);color:#fff;font:800 12.5px/1 var(--body);white-space:nowrap}
+.rank i{display:inline-flex;gap:2px}.rank i u{width:4px;height:10px;border-radius:2px;background:var(--rank);transform:skewX(-14deg)}.rank i b{width:9px;height:9px;background:var(--rank);transform:rotate(45deg)}
+.rank.is-pillar{background:linear-gradient(100deg,#7a5410,#2a1f4e);color:#ffeeb8}
+.standing{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:7px 0 2px}.standing em{font:800 14px/1.2 var(--body);font-style:normal;color:#ffdf9a}.person-hero .rank{font-size:11.5px;padding:4px 8px 4px 6px}
+.hud-rank{position:absolute;left:76px;top:-14px}.hud-rank .rank{font-size:11px;padding:3px 8px 3px 6px;box-shadow:0 2px 5px #0008}
+.rank-card{--rank:#6fd28a;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;margin-bottom:12px;padding:10px 14px;border-radius:18px;border:2px solid var(--rank);background:linear-gradient(100deg,color-mix(in srgb,var(--rank) 26%,var(--plate)),var(--plate) 70%)}
+.rank-card img{width:62px;height:66px;object-fit:cover;object-position:50% 0}.rank-card small{display:block;margin-bottom:5px;font:700 12px/1 var(--body);color:var(--hush)}#overlay .rank-card p{margin:7px 0 0;font-size:13px;line-height:1.3}
+.person .person-status{font:800 12px/1.15 var(--body);font-style:normal;color:var(--rank);text-align:center}
+.promotion{display:grid;justify-items:center;gap:10px;text-align:center}.promotion img{height:150px;filter:drop-shadow(0 0 22px var(--rank))}.promotion small{font:700 14px/1 var(--body);color:var(--hush)}.promotion .rank{font:400 25px/1 var(--display);padding:9px 18px 9px 14px;gap:10px}.promotion .rank i u{width:7px;height:20px}
+@media (orientation:landscape) and (max-height:560px){#overlay.dialog .speaker{display:inline-block;margin-right:9px}#overlay.dialog .standing{display:inline-flex;margin:0;vertical-align:middle}}

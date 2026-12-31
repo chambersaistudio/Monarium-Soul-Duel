@@ -3718,39 +3718,39 @@
 
 ## Lunaire
 
-`lunaire` · Dark / Light · Midnight falcon · Physical · Sylph
+`lunaire` · Wind / Light · Golden falcon · Physical · Sylph
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
 | 88 | 62 | 38 | 47 | 42 | 64 | 105 |
 
-**Abilities:** Moon Hunter (from the start), Night Wings (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
+**Abilities:** Predator Current (from the start), Tailwind (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
-**Always has:** Basic: Talon Tap (Run-up) · Charged: Falcon Stoop (Run-up) · Soul Burst: Total Eclipse (Long range)
+**Always has:** Basic: Talon Tap (Run-up) · Charged: Falcon Stoop (Run-up) · Soul Burst: Crown of the Sky (Long range)
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Moonblade ★ | Dark | Physical | Run-up | 21 | 18 | 3.4s | Damage only. |
-| 3 | Gilded Feathers ★ | Light | Special | Long range | 21 | 20 | 4.8s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
-| 7 | Crescent Turn ★ | Dark | Physical | Counter | 24 | 21 | 5.8s | 100% chance to Cut for 5s |
-| 10 | Night Stoop ★ | Dark | Physical | Run-up | 28 | 25 | 6.6s | Damage only. |
-| 15 | Black Sun | Dark | Status | Support | — | 15 | 12s | Damage +20%, Speed +12% for 7s |
+| 1 | Skyblade ★ | Wind | Physical | Run-up | 21 | 18 | 3.4s | Damage only. |
+| 3 | Razor Plume ★ | Light | Special | Long range | 21 | 20 | 4.8s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 7 | Crescent Turn ★ | Wind | Physical | Counter | 24 | 21 | 5.8s | 100% chance to Cut for 5s |
+| 10 | Talon Break ★ | Wind | Physical | Run-up | 28 | 25 | 6.6s | Damage only. |
+| 15 | Hawk’s Mark | Wind | Status | Support | — | 15 | 12s | Damage +20%, Speed +12% for 7s |
 | 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 25 | Evil Eye | Dark | Status | Long range | — | 18 | 12s | 2 curses · A guard keeps it out |
-| 30 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 25 | Flash Burst | Light | Status | Support | — | 18 | 12s | A guard keeps it out |
+| 30 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 35 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
-| 40 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 40 | Gale Shear | Wind | Special | Long range | 24 | 24 | 4s | Damage only. |
 | 45 | Dawn Ground | Light | Status | Support | — | 18 | 14s | Light attacks +25% for 15s, for everyone |
-| 50 | Twin Moons | Light | Special | Long range | 33 | 26 | 7s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 50 | Twin Suns | Light | Special | Long range | 33 | 26 | 7s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 55 | Slipstream Rush | Wind | Physical | Run-up | 23 | 22 | 6.5s | Speed doesn’t matter: always this fast |
-| 60 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 60 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 65 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 70 | Eye of the Eclipse | Dark | Physical | Run-up | 46 | 35 | 10s | Target takes NaN% more damage for 6s |
-| 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
+| 70 | King of the Skies | Wind | Physical | Run-up | 46 | 35 | 10s | Target takes NaN% more damage for 6s |
+| 90 | Sky Without End | Wind | Special | Ground strike | 60 | 58 | 22s | Pushes back on a clean hit |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
-| 999 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
-| 999 | Radiant Ward | Light | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Gust Bolt | Wind | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Wind Ward | Wind | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 
 ## Cindralis
 
@@ -3836,6 +3836,49 @@
 | 999 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 999 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
+
+## Ignirith
+
+`ignirith` · Fire / Stone · Volcano warrior · Physical · Golem
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 112 | 82 | 85 | 42 | 59 | 35 | 90 |
+
+**Abilities:** Hot to the Touch (from the start), Cooling Crust (unlocks at Lv. 12), Pressure Cooker (unlocks at bond level 6)
+
+**Always has:** Basic: Magma Swipe (Run-up) · Charged: Crust Breaker (Run-up) · Soul Burst: Heart of the Volcano (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Obsidian Claws ★ | Stone | Physical | Run-up | 21 | 19 | 3.6s | 100% chance to Cut for 4s |
+| 3 | Lava Vein ★ | Fire | Physical | Ground strike | 24 | 23 | 6s | 100% chance to Burn for 3s |
+| 7 | Slag Tail ★ | Fire | Physical | Counter | 23 | 21 | 5.8s | Pushes back on a clean hit |
+| 10 | Core Flare ★ | Fire | Special | Long range | 27 | 27 | 7s | 100% chance to Burn for 3s |
+| 15 | Basalt Wall | Stone | Status | Support | — | 16 | 13s | Damage taken −28% for 7s |
+| 20 | Cinder Bolt | Fire | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 25 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 30 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 35 | Alloy Claw | Steel | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 40 | Crag Claw | Stone | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 45 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 50 | Crystal Ram | Stone | Physical | Run-up | 33 | 26 | 7.2s | Target takes 18% more damage for 6s |
+| 55 | Crystal Ground | Stone | Status | Support | — | 18 | 14s | Stone attacks +25% for 15s, for everyone |
+| 60 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 65 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 70 | Wake the Mountain | Fire | Special | Ground strike | 46 | 36 | 10.5s | 100% chance to Burn for 4s |
+| 90 | World Furnace | Fire | Special | Ground strike | 60 | 58 | 22s | 100% chance to Burn for 4s |
+| 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Boulder Rush | Stone | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Granite Palm | Stone | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 999 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 999 | Stone Dart | Stone | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Stone Ward | Stone | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 
 ## Voltabby
 

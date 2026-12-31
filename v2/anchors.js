@@ -74,6 +74,7 @@ export const TIPS = {
   "halotus": { a: "nSf5klsVg9kltRkDmjnZjDinvgeBrmqaiAlmqafBmntbdCis", b: "oXe9llqLk9glpUkBkjwVfBqmqVhAnksbgBsjmKg8hmwXg9ok" },
   "harlegrin": { a: "nnjJmpxPvMmsranLqdrOh9VmvNsJqsosa8otmsgBmsysrBxt", b: "lUjBisxIxGbtppjLprvHuFXtxQvLnsq9o7nsuldKsnuYmDem" },
   "hell-sovereign": { a: "ypoMzq-NyJssvaqHsdwRkBelwVfCstuXd9tsurjCuswNuKtq", b: "vbg9pssZq5ssvroLvsuXfBqtwXoCrstYs6tsvqhNustsd4ts" },
+  "ignirith": { a: "rqgOqr-bwWmpqYlJpgqVfGWq-XwSvhqsfFqssrd9ss-clPjs", b: "pahEnqtHrEknsrhLssxMvJVsqTlInrsNrDrr-liQ-msqo8sr" },
   "inferlore": { a: "pse6ptuMg9qtuWqNqgtSkBZj-YzWftssh6strsj8rt-fWBrs", b: "pse6ptwNrIrtqjkJqs-YzWftrcnFrtrYh8ntuseCttsXZ7ls", c: "uMg9qtwNrIrtrrh4qs-I-GYt-YzWftqjkJqstSkBZjpse6pt" },
   "inferx": { a: "wrpTvs-jcKzmzrqUysvelKvg-WxPpmyqtPyrxptNxszWvRvs", b: "uYpMssxStOuozqnPzrusiGutvPsJtrtpo9tqwpR9wrpajDpt" },
   "inferx-reaper": { a: "tsjLtszOxMossPpJggpOe9WntbjGntmsb5mssrb7sswhkGos", b: "pggAprrko7rssqhLsqrMdAZtxLvIprpBp7osslfOrnlsc4ls" },
@@ -352,6 +353,7 @@ export const MOUTH = {
   "gravenor": {"b5": [53.0, 24.4]},
   "astriven": {"b5": [60.0, 26.4]},
   "astriven-divine": {"b5": [55.0, 29.6]},
+  "ignirith": {"b5": [50.5, 28.5]},
 };
 export const HEAD = {
   "coralyth": {"b5": [50.5, 21.8]},

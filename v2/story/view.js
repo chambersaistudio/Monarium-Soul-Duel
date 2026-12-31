@@ -5,6 +5,7 @@ import { cleanName, earnSeal, linesOf, spoken, storyOf, takeGift } from './engin
 import { itemName, itemSVG } from '../items.js';
 import { sharedAudio, soundEnabled } from '../media.js';
 import { SEALS, sealArt } from './seals.js';
+import { plateOf } from '../standing.js';
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // A soft blip for each voice, and the notes the light sings.
 export function note(pitch, length = .07, volume = .035, shape = 'triangle') { if (!soundEnabled()) return; try { const audio = sharedAudio(); if (audio?.state !== 'running') return; const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.type = shape; o.frequency.value = pitch; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(volume, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + length); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + length + .02); } catch {} }
@@ -33,9 +34,9 @@ export class StoryTalk {
     if (comer?.sprite && this.walkOns && !this.here.has(comer.sprite)) { this.here.add(comer.sprite); const wait = this.walkOns.enter(comer.sprite); if (wait > 0) { if (who !== 'enter') this.queue.unshift(line); this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, wait * 1000); return; } }
     if (who === 'enter') return this.advance();
     if (who === 'ask') return this.ask(words); if (who === 'name') return this.name(); if (who === 'seal') return this.seal(words); if (who === 'end') return this.end(); if (who === 'gift') return this.gift(line[1], line[2]);
-    const cast = CAST[who], text = spoken(this.save, words); this.full = text; this.who = who;
+    const cast = CAST[who], plate = cast ? plateOf(cast.sprite) : '', text = spoken(this.save, words); this.full = text; this.who = who;
     const face = !cast ? '' : cast.light ? '<div class="story-face orb"><i></i></div>' : cast.shade ? '<div class="story-face shade"><i></i></div>' : `<img class="story-face${this.last === who ? '' : ' in'}" src="${avatar(cast.you ? this.save.avatar : cast.sprite)}" alt="">`;
-    this.stage.innerHTML = `${face}<div class="story-box${cast ? '' : ' told'}" style="--tone:${cast?.tone || '#cfd6f5'}">${cast ? `<b>${esc(spoken(this.save, cast.name))}${cast.title && !this.met?.has(who) ? `<small>${cast.title}</small>` : ''}</b>` : ''}<p aria-live="polite"></p><i class="story-more"></i></div>`; this.last = who; (this.met ||= new Set()).add(who); this.p = this.stage.querySelector('p');
+    this.stage.innerHTML = `${face}<div class="story-box${cast ? '' : ' told'}" style="--tone:${cast?.tone || '#cfd6f5'}">${cast ? `<b>${esc(spoken(this.save, cast.name))}${plate ? `<small>${plate}</small>` : ''}</b>` : ''}<p aria-live="polite"></p><i class="story-more"></i></div>`; this.last = who; (this.met ||= new Set()).add(who); this.p = this.stage.querySelector('p');
     let n = 0; const pitch = PITCH[who]; this.typing = setInterval(() => { n += 1; if (pitch && n % 3 === 1 && /\S/.test(text[n - 1] || '')) note(pitch * (1 + (text.charCodeAt(n - 1) % 7 - 3) * .025), .055, .022, who === 'light' ? 'sine' : 'triangle'); this.show(n); }, 21);
   }
   show(n) { this.p.innerHTML = `${esc(this.full.slice(0, n))}<span>${esc(this.full.slice(n))}</span>`; if (n >= this.full.length) { clearInterval(this.typing); this.typing = 0; this.stage.querySelector('.story-more')?.classList.add('on'); } }

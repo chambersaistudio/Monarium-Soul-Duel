@@ -21,10 +21,10 @@ export const STATUS_MOVES = Object.freeze({
 export const STATUS_FOR = Object.freeze({
   reedstep: ["lullaby"], lambeau: ["lullaby"], celphin: ["lullaby"], mistowl: ["lullaby"],
   duskle: ["shade"], shadynt: ["shade"], noctyst: ["shade"], wispiki: ["shade"], nebul: ["shade"],
-  glintcub: ["flash"], "vivix-light": ["flash"], chronibun: ["flash"], lumikid: ["flash"],
+  glintcub: ["flash"], "vivix-light": ["flash"], chronibun: ["flash"], lumikid: ["flash"], lunaire: ["flash"],
   voltkit: ["snare"], boltling: ["snare"], budzap: ["snare"], stellison: ["snare"],
   foamlet: ["mist"], tidelet: ["mist"], zapolotl: ["mist"], corali: ["mist"], splashit: ["mist"],
   kryss: ["cloud"], fernix: ["cloud"], noctolin: ["cloud"],
   ashkin: ["kindle"], flareodon: ["kindle"], coalboar: ["kindle"], cindralis: ["kindle"],
-  shadowkit: ["eye"], duskhare: ["eye"], lunaire: ["eye"],
+  shadowkit: ["eye"], duskhare: ["eye"],
 });

@@ -75,7 +75,7 @@ WILD = set("""nubin duskle ashkin boltit pebblit frostkit mossprig shadowkit cos
     aevorite""".split())
 # Version 3.27: the crews, and Umbrelet's grown forms from his new sheet.
 WILD |= set("""lumikid rubilith solenoris fernling verdrake gladiaroth lynxor voltlynx voltabby monarion monarium breezfur
-     skystrike rhinkit ferrohorn bastorhin arclaw splashit ripperun shadowfin joltling drakolt thundrax lunaire cindralis nebul astriven astriven-divine gravlet gravenor umbrevane umbralord""".split())
+     skystrike rhinkit ferrohorn bastorhin arclaw splashit ripperun shadowfin joltling drakolt thundrax lunaire cindralis nebul astriven astriven-divine gravlet gravenor umbrevane umbralord ignirith""".split())
 STAGES |= WILD
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia",

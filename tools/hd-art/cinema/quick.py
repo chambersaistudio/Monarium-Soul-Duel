@@ -36,7 +36,7 @@ LINES = {
     "pinmant": ("b6", "b7"), "coalboar": ("b6", "b2"), "veltin": ("b6", "b2"), "noctolin": ("b6", "b3"), "kryss": ("b6", "b5"), "lunaraft": ("b6", "b7"), "chronibun": ("b6", "b5"),
     # Version 3.27: the crews
     "lumikid": ("b6", "b5"), "fernling": ("b6", "a2"), "breezfur": ("b6", "b7"), "rhinkit": ("b6", "b2"), "splashit": ("b6", "a2"), "arclaw": ("b6", "a2"), "joltling": ("b6", "b5"),
-    "lunaire": ("b6", "b7"), "cindralis": ("b6", "b5"), "nebul": ("b6", "b5"), "voltabby": ("b6", "a2"),
+    "lunaire": ("b6", "b7"), "cindralis": ("b6", "b5"), "ignirith": ("b6", "b3"), "nebul": ("b6", "b5"), "voltabby": ("b6", "a2"),
     # Only for the grown starters: they share their young form's hand-made movie idea, drawn in code.
     "uvee": ("b6", "b5"), "droplet": ("b6", "b7"), "flarepaw": ("b6", "b5"), "sproutodon": ("b6", "b2"), "umbrelette": ("b1", "a2"),
 }
@@ -76,7 +76,7 @@ HEAD |= {"aevorite": (144, 11, 149), "ashkin": (184, 23, 155), "astravane": (184
          "venshad": (167, 0, 144)}
 
 # Version 3.27
-HEAD |= {"lumikid": (101, 64, 197), "rubilith": (106, 32, 154), "solenoris": (101, 74, 117), "fernling": (74, 0, 175), "verdrake": (143, 5, 138), "gladiaroth": (128, 5, 138), "lynxor": (175, 21, 170), "voltlynx": (212, 11, 133), "voltabby": (159, 0, 154), "monarion": (106, 21, 181), "monarium": (128, 5, 159), "breezfur": (181, 0, 159), "skystrike": (96, 0, 143), "rhinkit": (42, 0, 212), "ferrohorn": (96, 21, 154), "bastorhin": (138, 5, 133), "arclaw": (85, 11, 154), "splashit": (96, 80, 218), "ripperun": (186, 96, 154), "shadowfin": (212, 74, 128), "joltling": (133, 42, 197), "drakolt": (181, 32, 143), "thundrax": (170, 16, 122), "lunaire": (143, 0, 112), "cindralis": (133, 21, 154), "nebul": (32, 11, 186), "astriven": (159, 16, 133), "astriven-divine": (170, 11, 133), "gravlet": (138, 0, 202), "gravenor": (181, 0, 165), "umbrevane": (80, 16, 138), "umbralord": (96, 11, 133), "ferrimantis": (128, 32, 122), "velmere": (159, 58, 143)}
+HEAD |= {"ignirith": (142, 0, 135), "lumikid": (101, 64, 197), "rubilith": (106, 32, 154), "solenoris": (101, 74, 117), "fernling": (74, 0, 175), "verdrake": (143, 5, 138), "gladiaroth": (128, 5, 138), "lynxor": (175, 21, 170), "voltlynx": (212, 11, 133), "voltabby": (159, 0, 154), "monarion": (106, 21, 181), "monarium": (128, 5, 159), "breezfur": (181, 0, 159), "skystrike": (96, 0, 143), "rhinkit": (42, 0, 212), "ferrohorn": (96, 21, 154), "bastorhin": (138, 5, 133), "arclaw": (85, 11, 154), "splashit": (96, 80, 218), "ripperun": (186, 96, 154), "shadowfin": (212, 74, 128), "joltling": (133, 42, 197), "drakolt": (181, 32, 143), "thundrax": (170, 16, 122), "lunaire": (143, 0, 112), "cindralis": (133, 21, 154), "nebul": (32, 11, 186), "astriven": (159, 16, 133), "astriven-divine": (170, 11, 133), "gravlet": (138, 0, 202), "gravenor": (181, 0, 165), "umbrevane": (80, 16, 138), "umbralord": (96, 11, 133), "ferrimantis": (128, 32, 122), "velmere": (159, 58, 143)}
 
 # The same for grown stages, measured on a 512 px battle canvas.
 PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), 
