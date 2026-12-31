@@ -61,7 +61,7 @@ test('physical attackers fight physically and special attackers specially',()=>{
   if(type==='Balanced'){assert.ok(count('Physical')>=1&&count('Special')>=1,id+' mixes both');}
  }
  assert.equal(monari.miko.techniques.filter((t:any)=>t.category==='Special').length,0,'Miko has no natural special attack');
- assert.ok(moveLibrary('miko').filter((t:any)=>t.available&&t.category==='Special').length<=3,'and can only pick up a couple');
+ assert.ok(moveLibrary('miko').filter((t:any)=>t.available&&!t.ultimate&&t.category==='Special').length<=3,'and can only pick up a couple');
  assert.deepEqual(monari.flarepaw.techniques.map((t:any)=>t.category).sort(),['Physical','Physical','Special','Special']);
 });
 test('Miko never opens his hand: every blow is a fist, a kick or his sword',()=>{

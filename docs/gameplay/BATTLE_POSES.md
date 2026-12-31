@@ -113,3 +113,11 @@ The 49 stages of `v2/wild-lines.js` were made in one go, two pictures each (Sunb
 2. The sheet of sixteen poses from that solo. Sunburst 2.6 answers at 1024 px even when 4K is asked for, so `tools/hd-art/sharpen.py` (Real-ESRGAN's anime model, runs on this machine, costs nothing) makes it four times larger before `split.py`. Do not buy bigger pictures instead.
 3. Remove loose speed lines first: keep only the sixteen biggest shapes. A soft glow round a whole sheet is cut off by raising its alpha floor.
 4. `split.py`, `cut.py`, then `scale` from the new `pose-b/01.webp` into `v2/battle-scale.js`, `portraits/cut.py cards`, `stroke/apply.py`, `install.mjs`, `anchors/mouths.json` + `anchors/measure.py`, `cinema/quick.py` and the eyes.
+
+## Extra sheets and signature moves (3.27)
+
+Noctfel, Peblune and Ferrimantis have four more poses (`pose-c`), drawn four to a picture. `cut.py` sizes them with `SCALE` (Noctfel .52, Peblune .69), so they match the other two sheets. A move picks its poses in `CREW_STAGED` (`v2/crew-lines.js`), and `v2/fx/signature.js` draws what it holds: shadow claws, the spinning-top wind, the two stars, the blade arcs.
+
+A move with `patient: true` keeps its wind-up instead of launching on the tap. Only the last lessons and Celestial Judgment have it.
+
+An awakened skin (`AWAKE_SKINS` in `v2/stages.js`) needs everything a stage needs, including its line in `STAGES` of `cinema/quick.py`, or its Soul Burst has no close-up.

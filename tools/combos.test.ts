@@ -10,7 +10,8 @@ import {trackFor,parseTrack,validTrack,sheetsFor,bodyId} from '../v2/choreo.js';
 import {tipOf,mouthOf,muzzleAt} from '../v2/muzzle.js';
 import {Duel} from '../v2/duel.js';
 import {GRAND_LOOKS} from '../v2/fx/bursts.js';
-const EVERYONE=[...Object.keys(monari),...Object.keys(STAGE_BASE)];
+// An awakening is drawn in place of the stage it comes from, and plays that stage's moves.
+const EVERYONE=[...Object.keys(monari),...Object.keys(STAGE_BASE).filter(id=>id!=='astriven-divine')];
 const make=(id:string,foe='pangnor',stage=1)=>{const d:any=new Duel(id,foe,'practice',{hint(){},finish(){}},[],{random:()=>.5,anchors:{[id]:stage}});d.practice={...(d.practice||{}),behavior:'idle'};return d;};
 const run=(d:any,s:number)=>{for(let i=0;i<Math.round(s*120);i++)d.update(1/120);};
 test('everybody has combinations of their own, and every pose in them is drawn',()=>{
@@ -27,7 +28,7 @@ test('nobody crouches or gathers before a ground slam',()=>{
   if(/slam|plant/.test(k.hits[0].motion)&&[...k.wind,...k.pre].some((b:any)=>['hop','soar','hang','lift'].includes(b.motion)))assert.ok(['soar','lift'].includes(k.wind[0].motion),id+' '+slot+' '+text);}
 });
 test('every Soul Burst plays to its end, in poses that exist, and is worth the same whatever its shape',()=>{
- for(const id of Object.keys(BURSTS)){const p=burstFor(id);assert.ok(validTrack(id,trackFor(id,{move:'signature',kind:p.kind})),id);if(p.look)assert.ok(GRAND_LOOKS.includes(p.look));
+ for(const id of Object.keys(BURSTS).filter(id=>id!=='astriven-divine')){const p=burstFor(id);assert.ok(validTrack(id,trackFor(id,{move:'signature',kind:p.kind})),id);if(p.look)assert.ok(GRAND_LOOKS.includes(p.look));
   const first=p.kind==='melee'?p.hitWeight*p.contacts.length:p.kind==='projectile'?p.hitWeight*p.shots.length:1,total=first+p.finale.reduce((n:number,f:any)=>n+f.weight,0);assert.ok(total>.98&&total<1.13,id+' '+total);
   const base=STAGE_BASE[id]||id,stage=STAGE_BASE[id]?STAGES[base].find((s:any)=>s.id===id).stage:1,d=make(base,'pangnor',stage);assert.equal(bodyId(d.p),id);d.p.burst=100;assert.ok(d.move('signature'),id);run(d,p.duration+1.5);assert.ok(d.e.hp<d.e.max,id+' lands');assert.equal(d.p.act,null,id+' ends');}
 });

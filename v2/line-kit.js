@@ -59,9 +59,9 @@ export function line(body, e) {
   return {
     ...e, techniques: e.moves.map(m => clean(make(m))),
     basic: { contacts: [.42, .62], duration: 1, motion: "combo", category: special ? "Special" : "Physical", ...e.basic },
-    tracks: { ...bodyTracks(b, e.tempo), moves: e.moves.map(track), burst: e.burstTrack || BURST, ...(e.sheets ? { sheets: e.sheets } : {}), ...(e.basicTracks ? { basic: e.basicTracks } : {}), ...(e.chargedTrack ? { charged: e.chargedTrack } : {}), ...e.stance }, shapes: [...e.moves.map((m, i) => [i, m]), ...e.lessons.map(([id, , ...row]) => [id, row])].map(([key, row]) => [key, row[5], Boolean(row[7]?.track)]), own: e.burstTrack,
+    tracks: { ...bodyTracks(b, e.tempo), moves: e.moves.map(track), burst: e.burstTrack || BURST, ...(e.sheets ? { sheets: e.sheets } : {}), ...(e.basicTracks ? { basic: e.basicTracks } : {}), ...(e.chargedTrack ? { charged: e.chargedTrack } : {}), ...e.stance }, shapes: [...e.moves.map((m, i) => [i, m]), ...[...e.lessons, ...(e.late || [])].map(([id, , ...row]) => [id, row])].map(([key, row]) => [key, row[5], Boolean(row[7]?.track)]), own: e.burstTrack,
     burstSpec: e.burstSpec || { kind: "projectile", shots: [.32, .50, .68], motion: "breath", element: e.elements[0], duration: 2.2, profile: { range: "Long", travel: 0 } },
-    mastery: e.lessons.map(([id, level, ...row]) => { const m = clean(make(row)); return [id, m.name, m.element, track(row), { level, available: true, mastery: true, ...(({ name: _, element: __, ...m1 }) => m1)(m), accuracy: 1 }]; }),
+    mastery: [...e.lessons, ...(e.late || [])].map(([id, level, ...row]) => { const m = clean(make(row)); return [id, m.name, m.element, track(row), { level, ...((e.late || []).some(row => row[0] === id) ? { late: level } : {}), available: true, mastery: true, ...(({ name: _, element: __, ...m1 }) => m1)(m), accuracy: 1 }]; }),
   };
 }
 export const while_ = (rules, extra) => ({ while: [rules], ...extra }), on_ = (...events) => ({ on: events });

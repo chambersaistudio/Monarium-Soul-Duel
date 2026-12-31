@@ -11,8 +11,10 @@
 | Sproutodon | Thornadon · Lv. 20 | Sylvatitan · Lv. 40 |
 | Umbrelet | Umbrevane · Lv. 20 | Umbralord · Lv. 40 |
 | Miko | Mirox · Lv. 20 | — |
+| Sparkit | Lynxor · Lv. 20 | Voltlynx · Lv. 40 |
 | Pangnor | Aegarthund · Lv. 20 | — |
 | Pufflet | Galefang · Lv. 20 | Tempestik · Lv. 40 |
+| Uvee | Astriven · Lv. 20 | — |
 | Sparail | Voltrike · Lv. 20 | Railshrike · Lv. 40 |
 | Budzap | Stormpetal · Lv. 20 | — |
 | Bloomfawn | Bloomhart · Lv. 20 | — |
@@ -34,6 +36,8 @@
 | Voltiger | Thundrileon · Lv. 20 | Thundrileon · Lv. 20 |
 | Boltling | Stormtalon · Lv. 20 | — |
 | Stellison | Amplaris · Lv. 20 | — |
+| Gravlet | Gravenor · Lv. 20 | Gravarok · Lv. 40 |
+| Monarum | Monarion · Lv. 20 | Monarium · Lv. 40 |
 | Flareodon | Scorchodon · Lv. 20 | — |
 | Pyrumew | Pyranima · Lv. 20 | — |
 | Kitserah | Seraphox · Lv. 20 | — |
@@ -68,6 +72,13 @@
 | Kryss | Venshad · Lv. 20 | Noxkra · Lv. 40 |
 | Lunaraft | Astravane · Lv. 20 | — |
 | Chronibun | Temporun · Lv. 20 | Aevorite · Lv. 40 |
+| Lumikid | Rubilith · Lv. 20 | Solenoris · Lv. 40 |
+| Fernling | Verdrake · Lv. 20 | Gladiaroth · Lv. 40 |
+| Breezfur | Skystrike · Lv. 20 | — |
+| Rhinkit | Ferrohorn · Lv. 20 | Bastorhin · Lv. 40 |
+| Splashit | Ripperun · Lv. 20 | Shadowfin · Lv. 40 |
+| Joltling | Drakolt · Lv. 20 | Thundrax · Lv. 40 |
+| Voltabby | Voltigra · Lv. 20 | — |
 
 | Stage | Damage dealt | Damage taken | Aura recovery | Run-up speed | Target size |
 |---|---|---|---|---|---|
@@ -83,8 +94,11 @@ Ascending costs 12 Aura and needs 50 Sync. Each stage above the Soul Anchor adds
 |---|---|---|
 | Burn | 4s | 1% of max HP a second |
 | Poison | 5s | 1% of max HP a second |
-| Slow | 3s | Run-up speed 78% |
-| Stun | 0.25s | Cannot act |
+| Cut | 6s | Cannot act |
+| Slow | 5s | Run-up speed 78% |
+| Soaked | 5s | Run-up speed 86% |
+| Stun | 0.6s | Cannot act |
+| Sleep | 2.6s | Cannot act |
 | Blind | 4s | Cannot act |
 
 ## Weather

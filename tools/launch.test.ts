@@ -8,6 +8,8 @@ test('every move of every Monari launches right after the tap',async()=>{const {
  for(const id of ids)for(const [move,t] of [...practiceLibrary(id).map((t:any)=>[t.clip,t]),['heavy',null],['signature',null]] as any){const probe=start(Duel,id,move,t).p.act;if(probe.kind==='defense'||probe.hover)continue;
   const stand=planted(probe),d=start(Duel,id,move,t,stand),a=d.p.act;let n=0;const gone=()=>a.kind==='projectile'?a.shotIndex>0:a.kind==='melee'&&!stand?a.phase!=='startup':a.hit||a.contactIndex>0;
   while(!gone()&&n<240){d.update(1/120);d.ai=Infinity;n++;}
+  // The last lessons and Celestial Judgment are meant to be seen coming, so there is time to answer.
+  if(t?.patient){assert.ok((t.ultimate||t.spheres)&&n/120>.45&&n/120<=1.15,`${id} ${t.name} waits ${(n/120).toFixed(2)} seconds`);continue;}
   assert.ok(n/120<=limit[stand?'stand':a.kind],`${id} ${t?.name||move} (${a.kind}) waits ${(n/120).toFixed(2)} seconds`);}
 });
 test('the body is in its attack from the first moment: no pose of its own before a shot',async()=>{const {Duel,ids,practiceLibrary,actionPose}=await load();

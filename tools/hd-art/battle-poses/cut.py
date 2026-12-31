@@ -37,7 +37,9 @@ SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
 SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952,
-         ("pyrotorch", "c"): .84, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04}
+         ("pyrotorch", "c"): .84, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04,
+         # Drawn four to a picture, so twice as big as the rest.
+         ("noctfel", "c"): .52, ("peblune", "c"): .69}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
@@ -45,7 +47,7 @@ MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),
           ("shadynt", "a", 6), ("shadynt", "a", 8), ("shadynt", "b", 1), ("shadynt", "b", 8), ("shadrift", "b", 1),
           ("shadereave", "a", 8), ("shadereave", "b", 1), ("shadereave", "b", 8)}
 # Version 3.7 sheets: hits drawn falling the wrong way, and slams that face away.
-MIRROR |= {(skin, "a", 8) for skin in """mu mueclis umbrevane frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
+MIRROR |= {(skin, "a", 8) for skin in """mu mueclis frostrend glaciarion thundrileon-attack boltling stormtalon quartzen
     gravarok lunovir pyrumew pyranima seraphox aurelis vivix noxvane""".split()}
 MIRROR |= {("voltiger", "b", 3)}
 # Drawn looking away from the opponent (version 3.11).
@@ -71,10 +73,13 @@ WILD = set("""nubin duskle ashkin boltit pebblit frostkit mossprig shadowkit cos
     cindermolt rivenspar cragmole sleetrin brushare noctfel nebulisk tallcrest praisong basalisk monolisk borealune
     brambuck grovehart shearmantis ferrimantis furnatusk veltorn velmere umbraplate venshad noxkra astravane temporun
     aevorite""".split())
+# Version 3.27: the crews, and Umbrelet's grown forms from his new sheet.
+WILD |= set("""lumikid rubilith solenoris fernling verdrake gladiaroth lynxor voltlynx voltabby monarion monarium breezfur
+     skystrike rhinkit ferrohorn bastorhin arclaw splashit ripperun shadowfin joltling drakolt thundrax lunaire cindralis nebul astriven astriven-divine gravlet gravenor umbrevane umbralord""".split())
 STAGES |= WILD
 # These two trail loose ribbon wisps that belong to the drawing.
 WISPY = {"uvee", "uvee-astral", "nimbli", "veilumi", "prismaris", "prismaris-prime", "crestwave", "aqualume", "wispiki", "vexmaki", "malakuro", "shadynt", "shadrift", "shadereave", "glacia",
-         "inferx", "inferx-reaper", "hell-sovereign", "flarevoltus", "sylphox", "halotus", "noctyst"}
+         "inferx", "inferx-reaper", "hell-sovereign", "flarevoltus", "sylphox", "halotus", "noctyst", "astriven", "astriven-divine"}
 
 
 # Drawn with Sunburst straight from the approved sheets (3.8): the line is already part of the

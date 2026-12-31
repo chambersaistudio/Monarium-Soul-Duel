@@ -31,7 +31,7 @@ test('practice against somebody who stands still stays out of the balance number
 test('every screen shows the same chances the duel uses, and sunlight raises them',async()=>{
  const {givesOf,givesText,conditionGuide}=await import('../v2/gives.js'),{moveChips}=await import('../v2/chips.js');
  const field=light(26,{id:'library-light-8'});assert.match(givesText(field.technique),/30% chance to Blind for 2.5s, 45% to Dazzle for 5s. In sunlight 40% and 55%/);assert.match(moveChips(field.technique as any),/30% Blind.*45% Dazzle/);
- assert.deepEqual(givesOf({effect:{condition:'burn',duration:2.5}}).map((g:any)=>[g.id,g.chance,g.time]),[['burn',1,2.5]]);assert.deepEqual(givesOf({power:20,element:'Fire',category:'Special'}),[]);assert.equal(givesOf({burst:true,element:'Light'}).length,2);assert.equal(conditionGuide().length,8);assert.ok(conditionGuide().every((c:any)=>c.means.length>12));
+ assert.deepEqual(givesOf({effect:{condition:'burn',duration:2.5}}).map((g:any)=>[g.id,g.chance,g.time]),[['burn',1,2.5]]);assert.deepEqual(givesOf({power:20,element:'Fire',category:'Special'}),[]);assert.equal(givesOf({burst:true,element:'Light'}).length,2);assert.equal(conditionGuide().length,11);assert.ok(conditionGuide().every((c:any)=>c.means.length>12));
  const d=duel('uvee'),roll=()=>.2;assert.equal(dazzle(d.e,light(20),roll),'');assert.equal(dazzle(d.e,light(20),roll,true),'DAZZLED');assert.equal(d.e.conditions.blind.left,BLIND[1].time+1);
  const real=duel('uvee',roll);real.setSky('sun',real.p);assert.equal(real.skyType,'sun');
 });

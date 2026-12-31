@@ -103,7 +103,36 @@ export const COMBOS = {
   amplaris: ["a2:palm a5:tail b2:claw", "b5:palm b4~tail a2:palm", "b2:claw a5:tail b7!body"],
   luminox: ["a2:punch c1:punch c2~kick", "c1:punch a5:blade c3^punch", "a2:punch c4:kick c3^punch"],
   quartzen: ["a2:punch a5:blade b2^punch", "b2^punch b4~fist", "a5:blade a2:punch b7>b3_fist"],
-  gravarok: ["a2:claw b2:horn", "a5:tail a2:claw", "b2:horn a5:tail a4>b3_fist"],
+  // The crews (3.27)
+  lumikid: ["a2:body a5:whip", "b2:body a2:body", "a5:whip b4~body"],
+  rubilith: ["a2:body a5:whip b2:body", "b2:body b4~body a2:body", "a5:whip a2:body b7!body"],
+  solenoris: ["a2:body a5:whip b2^body b7_body", "b2:body b4~body a5:whip", "a5:whip a2:body b4~body b7_body"],
+  fernling: ["a2:claw a5:tail", "b2^claw a2:claw", "b4~claw a2:claw"],
+  verdrake: ["a2:claw b2^claw a5:tail", "a5:tail a2:claw b7_claw", "b4~claw b2^claw a2:claw"],
+  gladiaroth: ["a2:claw b2^claw a5:tail b7_claw", "b4~claw a2:claw a5:tail", "a5:tail b2^claw a2:claw b7_claw"],
+  breezfur: ["a2:claw b2:bite", "a5:tail a2:claw", "b4~tail b2:bite"],
+  skystrike: ["a2:claw b2:kick a5:tail", "b4~kick a2:claw b2:kick", "a5:tail a2:claw b7_kick"],
+  rhinkit: ["a2:punch b2:horn", "a5:tail a2:punch", "b2:horn b7>b3_fist"],
+  ferrohorn: ["a2:punch b2:horn a5:tail", "b4~punch a2:punch b2:horn", "a5:tail a2:punch b7>b3_fist"],
+  bastorhin: ["a2:fist b2:horn a5:tail b7>b3_fist", "b4~fist a2:fist b2:horn", "a5:tail b2:horn a2:fist b7>b3_fist"],
+  splashit: ["a2:bite b2:body", "a5:tail a2:bite", "b4~tail b2:body"],
+  ripperun: ["a2:bite a5:tail b2:body", "b2:body a2:bite b4~tail", "a5:tail a2:bite b7_bite"],
+  shadowfin: ["a2:blade b2:bite a5:tail b7_blade", "b4~blade a2:blade b2:bite", "a5:tail a2:blade b4~blade b7_blade"],
+  arclaw: ["a2:claw b2^claw a5:claw", "a5:claw b4~claw a2:claw", "b2^claw a2:claw b7_claw"],
+  joltling: ["a2:claw b2:horn", "a5:tail a2:claw", "b4~tail b2:horn"],
+  drakolt: ["a2:claw b2:horn a5:blade", "a5:blade a2:claw b2:horn", "b2:horn b4~blade a2:claw"],
+  thundrax: ["a2:claw b2:horn a2:claw a5:blade", "a5:blade a2:claw b4~blade", "b2:horn a2:claw b7_claw a5:blade"],
+  lunaire: ["a2:beak b2:kick a5~wing", "a5:wing a2:beak b2:kick", "b4~wing b2:kick a2:beak"],
+  cindralis: ["a2:beak b2:kick", "a5:wing a2:beak", "b4~wing b2:kick"],
+  nebul: ["a2:punch b2^punch", "a5:tail a2:punch", "b4~punch b2^punch"],
+  voltabby: ["a2:claw b2:bite", "a5:tail a2:claw", "b2:bite b7_claw"],
+  lynxor: ["a2:claw b2:bite a5:tail", "b2:bite a2:claw b7_claw", "a5:tail a2:claw b2:bite"],
+  voltlynx: ["a2:claw b2:bite a5:tail b7_claw", "b4~claw a2:claw b2:bite", "a5:tail b2:bite a2:claw b7_claw"],
+  monarion: ["a2:paw b2:horn a5:tail", "a5:tail a2:paw b2:horn", "b2:horn a2:paw a4>b3_stomp"],
+  monarium: ["a2:paw b2:horn a5:tail a4>b3_stomp", "a5:tail a2:paw b4~tail", "b2:horn a2:paw a5:tail a4>b3_stomp"],
+  gravlet: ["a2:claw b2:horn", "a5:tail a2:claw", "b2:horn b7>b3_claw"],
+  gravenor: ["a2:claw b2:horn a5:tail", "a5:tail a2:claw b2:horn", "b2:horn a5:tail b7_claw"],
+  gravarok: ["a2:claw b2:horn a5:tail a4>b3_fist", "a5:tail a2:claw b2:horn", "b2:horn a2:claw a5:tail a4>b3_fist"],
   solynx: ["a2:claw b2:horn", "a5:tail a2:claw", "b4~tail b2:horn"],
   monarum: ["a2:paw b2:horn", "a5:tail a2:paw", "b2:horn a4>b3_stomp"],
   flareodon: ["a2:claw b2:bite", "a5:tail b2:bite", "b4~tail a2:claw"],
@@ -210,7 +239,7 @@ const TIMING = {
 // What the last hit of a grown Monari can leave behind.
 export const GIFTS = {
   fire: { chance: .25, effect: { condition: "burn", duration: 2.5 }, words: "has a 25% chance to Burn for 2.5 seconds" },
-  water: { chance: .25, effect: { condition: "slow", duration: 2 }, words: "has a 25% chance to Slow for 2 seconds" },
+  water: { chance: .25, effect: { condition: "soaked", duration: 3 }, words: "has a 25% chance to Soak for 3 seconds" },
   ice: { chance: .25, effect: { condition: "slow", duration: 2.5 }, words: "has a 25% chance to Slow for 2.5 seconds" },
   flora: { chance: .25, effect: { condition: "poison", duration: 2.5 }, words: "has a 25% chance to Poison for 2.5 seconds" },
   thunder: { chance: .30, effect: { auraDrain: 6 }, words: "has a 30% chance to drain 6 Aura" },
@@ -219,7 +248,7 @@ export const GIFTS = {
   dark: { chance: .25, effect: { weaken: { power: .90, left: 4 } }, words: "has a 25% chance to lower the target’s power" },
   stone: { chance: .25, effect: { weaken: { guard: 1.10, left: 4 } }, words: "has a 25% chance to lower the target’s defense" },
   wind: { critical: .10, words: "is 10% likelier to be a Critical" },
-  steel: { critical: .10, words: "is 10% likelier to be a Critical" },
+  steel: { chance: .30, effect: { condition: "cut", duration: 4 }, words: "has a 30% chance to Cut for 4 seconds" },
   neutral: { critical: .10, words: "is 10% likelier to be a Critical" },
 };
 const baseOf = skin => STAGE_BASE[skin] || (monari[skin] ? skin : skin.replace("-astral", ""));
@@ -234,7 +263,7 @@ export function basicFor(skin, count = 1) {
   if (!made.has(key)) {
     const element = HOME_ELEMENT(skin), blast = own?.kind === "projectile", gift = grown > 1 ? GIFTS[element] : null;
     const time = n ? TIMING[n] : {}, was = TIMING[own?.contacts?.length] || TIMING[2], pace = n && own?.duration ? Math.max(.88, Math.min(1.08, own.duration / was.duration)) : 1;
-    made.set(key, { ...own, ...(n && !blast ? { contacts: time.contacts, duration: time.duration * pace, worth: time.worth } : {}),
+    made.set(key, { ...own, ...(n && !blast ? { contacts: time.contacts, duration: time.duration * pace, worth: time.worth * (own.strong ?? 1) } : {}),
       ...(blast && grown > 1 && own.shots?.length === 2 ? { shots: [.28, .48, .68], worth: 1.08 } : {}), gift, last: grown > 2 ? element : null });
   }
   return made.get(key);

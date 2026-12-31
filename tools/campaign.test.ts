@@ -33,7 +33,7 @@ test('field results retain HP for active and bench, fainted partners stay fainte
  const before=structuredClone(s);d.kind='practice';applyBattleResult(s,d,'win');assert.deepEqual(s,before);healTeam(s);for(const id of s.collection)assert.equal(s.health[id],maximumHP(s,id));
 });
 test('forest and coast encounter tables cover every catchable species at habitat levels',()=>{
- const all=new Set();for(const map of ['forest','coast']){const r=REGIONS[map];const seen=new Set();for(let n=0;n<200;n++){let i=0;const rolls=[n/200,n%2?0:.9999],rec=rollEncounter(map,()=>rolls[i++]);assert.ok(rec.level>=r.levels[0]&&rec.level<=r.levels[1]);assert.ok(r.encounters.some(([id])=>id===rec.id));seen.add(rec.id);all.add(rec.id);}assert.equal(seen.size,r.encounters.filter(([,,when])=>!when).length);}assert.equal(all.size,23);assert.ok(!all.has('uvee')&&!all.has('umbrelette'));assert.equal(rollEncounter('town'),null);
+ const all=new Set();for(const map of ['forest','coast']){const r=REGIONS[map];const seen=new Set();for(let n=0;n<200;n++){let i=0;const rolls=[n/200,n%2?0:.9999],rec=rollEncounter(map,()=>rolls[i++]);assert.ok(rec.level>=r.levels[0]&&rec.level<=r.levels[1]);assert.ok(r.encounters.some(([id])=>id===rec.id));seen.add(rec.id);all.add(rec.id);}assert.equal(seen.size,r.encounters.filter(([,,when])=>!when).length);}assert.equal(all.size,25);assert.ok(!all.has('uvee')&&!all.has('umbrelette'));assert.equal(rollEncounter('town'),null);
 });
 test('all region landmarks are reachable from each other at mobile simulation rates',()=>{
  for(const map of ['town','forest','coast'])for(const fps of [30,60])for(const origin of [REGIONS[map].spawn,...Object.values(REGIONS[map].landmarks)])for(const goal of Object.keys(REGIONS[map].landmarks)){

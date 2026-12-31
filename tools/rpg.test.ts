@@ -42,7 +42,7 @@ test('reordered Uvee Mirror Veil retains its defensive behavior and correct Aura
 });
 test('Codex supports species search and research/partner filters without inventing evolution lines',()=>{
  const s=fresh();s.seen.push('uvee');assert.equal(codexEntries(s).length,ids.length);assert.equal(codexEntries(s,{filter:'partners'}).length,1);assert.equal(codexEntries(s,{filter:'observed'}).length,2);assert.ok(codexEntries(s,{search:'cosmic'}).some(m=>m.id==='uvee'));assert.equal(codexEntries(s,{search:'Astral'}).some(m=>m.id==='uvee'),true);assert.equal(codexEntries(s,{search:'no such species'}).length,0);
- const html=codexEntryView(s,'uvee');assert.match(html,/Astral Bloom/);assert.doesNotMatch(html,/data-do="stage-2"/);assert.match(html,/Cosmic/);assert.match(codexView(null,{search:'"<script>',filter:'all'},false),/&quot;&lt;script&gt;/);
+ const html=codexEntryView(s,'uvee');assert.match(html,/Astral Bloom/);assert.match(html,/data-do="stage-2"/);assert.doesNotMatch(html,/data-do="stage-3"|Divine Resonance Form/);assert.match(html,/Cosmic/);assert.match(codexView(null,{search:'"<script>',filter:'all'},false),/&quot;&lt;script&gt;/);
 });
 function element(tag:string,attrs:Record<string,string>={},children:any[]=[]){return {nodeType:1,childNodes:children,matches:()=>['script','style','textarea'].includes(tag),getAttribute:(n:string)=>attrs[n]??null,setAttribute:(n:string,v:string)=>{attrs[n]=v}};}
 test('canonical vocabulary fixes authored and dynamically supplied text and labels while preserving assets and input data',()=>{

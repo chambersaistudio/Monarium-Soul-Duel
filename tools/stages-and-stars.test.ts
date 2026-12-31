@@ -20,7 +20,7 @@ test('Boundless Sky makes Uvee’s moves free in Astral Bloom, and only then',()
  const r=duel('uvee',{abilities:{uvee:'cosmic-resonance'}});r.p.formTime=8;r.p.aura=0;assert.equal(r.move('tech0'),false);r.p.aura=60;assert.ok(r.move('tech0'));assert.equal(r.p.act.astral,true);
 });
 test('Uvee learns moves of at least eight elements that nobody else has',()=>{
- const own=(moveLibrary('uvee') as any[]).filter(t=>t.mastery&&t.level<=100);assert.equal(own.length,12);assert.ok(new Set(own.map(t=>t.element)).size>=8);
+ const own=(moveLibrary('uvee') as any[]).filter(t=>t.mastery&&!t.late&&t.level<=100);assert.equal(own.length,12);assert.ok(new Set(own.map(t=>t.element)).size>=8);
  for(const id of ids)if(id!=='uvee')for(const t of moveLibrary(id) as any[])assert.ok(!own.some(o=>o.id===t.id),id+' '+t.name);
 });
 test('the stats before a practice duel are the ones the duel uses',()=>{

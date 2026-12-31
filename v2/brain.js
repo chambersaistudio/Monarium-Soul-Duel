@@ -16,6 +16,9 @@ import { isDoll } from "./curse.js";
 import { beamsLeft } from "./hover.js";
 import { flying, leapable, outOfReach } from "./support.js";
 import { canGuard, guardOf } from "./guard.js";
+import { canCatch } from "./conditions.js";
+import { conditionOf } from "./gives.js";
+import { awakeningOf, whyNotAwaken } from "./awaken.js";
 
 export const SKILL = Object.freeze({
   0: { tell: .95, pause: [.90, 1.5], notice: .06, react: .45, punish: .05, smart: .05, answer: .10 },
@@ -32,6 +35,8 @@ const gapOf = d => Math.abs(combatPose(d.p).x - combatPose(d.e).x);
 // Seconds until the thing coming at us arrives, as far as anyone watching could tell.
 export function arrival(d) {
   const foe = d.p, me = d.e, mine = combatPose(me).x;
+  const holes = (d.zones || []).filter(z => z.type === "hole" && z.owner === foe && !z.done && (mine - z.x) * z.v > 0).map(z => ({ threat: z, key: z, eta: Math.max(0, Math.abs(mine - z.x) - z.radius) / Math.abs(z.v), kind: "projectile" })).filter(z => z.eta < .5);
+  if (holes.length) return holes.sort((a, b) => a.eta - b.eta)[0];
   const shots = d.projectiles.filter(s => s.side === "player" && (mine - s.x) * s.vx > 0).map(s => ({ threat: s.action, key: s, eta: Math.max(0, Math.abs(mine - s.x) - .06) / Math.abs(s.vx || 1), kind: "projectile" }));
   if (shots.length) return shots.sort((a, b) => a.eta - b.eta)[0];
   const act = foe.act; if (!act || !["melee", "projectile", "area"].includes(act.kind)) return null;
@@ -55,7 +60,7 @@ const standing = (d, usable) => [...usable.filter(({ type }) => type === "stand"
 function defend(d, rule) {
   const seen = arrival(d), b = d.brain; if (!seen || isDoll(d.e) && ["melee", "stand"].includes(seen.kind)) { b.threat = null; return false; }
   // Every beam of a floating Luminox is a new thing to react to, not the same attack going on.
-  const key = seen.key?.action.hover ? seen.key : seen.threat;
+  const key = seen.key?.action?.hover ? seen.key : seen.threat;
   if (key !== b.threat) {
     const big = seen.threat.move === "signature" || seen.threat.technique || seen.threat.move === "heavy", chance = Math.min(.95, rule.notice * (big ? 1.2 : .8));
     Object.assign(b, { threat: key, noticed: d.random() < chance, at: d.clock + rule.react * (key === seen.threat ? 1 : .45) + d.random() * .10, plan: "" });
@@ -81,11 +86,16 @@ function worth(d, { t, type }, rule) {
   const me = d.e, foe = d.p;
   if (t.kind === "support") return t.heal >= .1 ? 34 * (1.6 - me.hp / me.max) : 24;
   if (t.kind === "defense") return 9;
+  // Leaves something behind and does no damage: only worth it on somebody who can still catch it.
+  if (t.hex) return foe.act?.move === "guard" || outOfReach(foe) && t.kind === "area" ? -20 : (t.curse ? 17 : canCatch(foe, conditionOf(t)) ? 21 : -20) + d.random() * 6 - t.cost * .1;
   const special = t.category === "Special", hits = me.stats[special ? "specialAttack" : "attack"] / Math.max(20, foe.stats[special ? "specialDefense" : "defense"]);
   // Nothing on the ground can touch somebody in the air; only a jump can.
   if (outOfReach(foe) && (t.kind === "area" || t.kind === "melee" && !flying(me) && (!leapable(foe) || !(moveProfile(me.id, t.clip, t).travel > 0)))) return -50;
   let score = t.power * (t.kind === "melee" && !flying(me) && leapable(foe) ? .75 : 1) * Math.sqrt(hits) * elementMatchup(String(t.element).toLowerCase(), asStage(monari, foe.id, foe.stage)) - t.cost * .18;
-  if (t.effect?.condition && !(foe.conditions?.[t.effect.condition]?.left > 0)) score += 4;
+  if (t.effect?.condition && canCatch(foe, conditionOf(t))) score += 4;
+  // Nobody clever runs into a field or a song. And whoever is asleep gets the biggest one.
+  if (t.kind === "melee" && d.zones?.some(z => z.owner === foe && z.type !== "hole")) score *= 1 - rule.smart * .6;
+  if (foe.conditions?.sleep?.left > .5) score += t.power * .4;
   if (foe.open > .2 && type === "ground") score -= 8;
   // Better to hurt a cursed doll from over here. And a doll likes to hand out curses.
   if (isDoll(foe) && t.kind === "melee") score *= 1 - rule.smart * .55;
@@ -159,6 +169,7 @@ export function think(d, dt) {
   d.beat++;
   // It steps up a stage when the fight turns serious, the same way a player can.
   if (!whyNotAscend(me) && d.beat > 2 && me.aura >= me.auraMax * .5 && (me.hp < me.max * .7 || foe.stage > me.stage) && d.random() < .5) { d.ascend(me); d.ai = .5; return; }
+  if (awakeningOf(me) && !whyNotAwaken(me) && d.random() < .55) { d.ascend(me); d.ai = .4; return; }
   // No point hitting a raised guard. Wait it out, then hit hard enough to crack it.
   if (foe.act?.move === "guard" && (b.waits = (b.waits || 0) + 1) <= 2 && d.random() < rule.smart) { d.ai = .22; return; }
   b.waits = 0;

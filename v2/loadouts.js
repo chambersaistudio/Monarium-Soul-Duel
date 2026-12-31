@@ -7,6 +7,7 @@ import {coverageFor} from './coverage.js';
 import {spreadLevels} from './learnsets.js';
 import {moveType} from './move-type.js';
 import {moveWords} from './words.js';
+import {ultimateFor} from './ultimates.js';
 
 // Only register moves with a supported battle presentation and contact model.
 // Unproduced energy-blade/signature choreography remains a Codex record.
@@ -40,7 +41,8 @@ function buildLibrary(id) {
   const coverage=coverageFor(id).filter(t=>!ids.has(t.id)&&!names.has(t.name)).map(t=>({...t,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));for(const t of coverage)ids.add(t.id);
   const library=compatibleLibrary(m.profile).filter(t=>!ids.has(t.id)&&!names.has(t.name)).map(t=>({...t,...(id==='miko'&&t.motion==='palm'?{name:t.name.replace('Palm','Fist'),summary:t.summary.replace('palm strike','fist')}:{}),animationClip:'move-'+t.motion,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
   const mastery=(MASTERY_MOVES[id]||[]).map(t=>({...t,cost:Math.ceil(t.cost*(m.ability.modifiers.auraCost??1))}));
-  return spreadLevels([...native, ...shared, ...library,...authored,...mastery,...coverage].map(t=>({...t,summary:moveWords(t.name,t.summary)})),m.techniques.map(t=>t.id)).sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
+  const last=ultimateFor(id,m.profile.elements),ultimate=last?[{...last,cost:Math.ceil(last.cost*(m.ability.modifiers.auraCost??1))}]:[];
+  return spreadLevels([...ultimate,...native, ...shared, ...library,...authored,...mastery,...coverage].map(t=>({...t,summary:moveWords(t.name,t.summary)})),m.techniques.map(t=>t.id)).sort((a,b) => a.level-b.level || a.name.localeCompare(b.name));
 }
 // What the lists show: moves it learns by level, and any extra one it already knows.
 export const lessonsOf=(id,known=[])=>moveLibrary(id).filter(t=>t.available&&(t.level<=100||known.includes(t.id)));

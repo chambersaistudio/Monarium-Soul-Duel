@@ -21,8 +21,9 @@ export function createCampaign(){return {version:2,campaignRevision:1,worldRevis
 // Dark Vivix shipped for a few hours as "Fire Vivix". Saves from then keep him,
 // and his old ID stays free for the real Fire Vivix.
 // Version 3: the Aether type is called Cosmic, and its shared moves with it.
-export const IDS=3;
-const RENAMED=[[2,/(^|:)vivix-fire(?=$|-)/,'$1vivix-dark'],[3,/^library-aether-/,'library-cosmic-']];
+// Version 4: two lines got their young forms. Voltigra grows out of Voltabby, Gravarok out of Gravlet.
+export const IDS=4;
+const RENAMED=[[2,/(^|:)vivix-fire(?=$|-)/,'$1vivix-dark'],[3,/^library-aether-/,'library-cosmic-'],[4,/(^|:)voltigra(?=$|-)/,'$1voltabby'],[4,/(^|:)gravarok(?=$|-)/,'$1gravlet']];
 function rename(source){
  const from=Number(source.ids)||1,steps=RENAMED.filter(([version])=>version>from),swap=text=>steps.reduce((t,[,was,now])=>t.replace(was,now),text);
  const text=JSON.stringify(source,(key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).map(([k,v])=>[swap(k),v])):typeof value==='string'?swap(value):value);

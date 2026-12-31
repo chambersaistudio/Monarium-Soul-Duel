@@ -13,6 +13,7 @@
 import { ART_API } from "./art-settings.js";
 import { monari } from "./data.js";
 import { costOf } from "./abilities.js";
+import { CONDITION_RULES, conditionOf } from "./gives.js";
 import { elementsAt, needsStage, stageOf, statsAt } from "./stages.js";
 import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts";
 
@@ -47,7 +48,8 @@ function counts(rule, me, foe, facts, sky) {
   const w = rule.when || {}, f = rule.for || rule.against || {}, hp = me.hp / me.max;
   if (f.element && f.element.toLowerCase() !== facts.element) return false; if (f.category && f.category !== facts.category) return false; if (f.delivery && f.delivery !== facts.delivery) return false; if (f.heavy && !facts.heavy) return false; if (f.contact && !facts.contact || f.far && facts.contact) return false;
   if ("hpBelow" in w && !(hp < w.hpBelow)) return false; if ("hpAbove" in w && !(hp > w.hpAbove)) return false; if ("auraAbove" in w && me.aura < w.auraAbove) return false; if ("syncAbove" in w && me.rhythm < w.syncAbove) return false;
-  if (w.weather && sky !== w.weather) return false; if (w.ascended && !(me.stage > me.anchor)) return false; if (w.doll && me.stage !== 1) return false; if ("foeHpBelow" in w && !(foe.hp / foe.max < w.foeHpBelow)) return false; if (w.foeCondition && !(foe.conditions?.[w.foeCondition]?.left > 0)) return false;
+  if (w.weather && sky !== w.weather) return false; if (w.ascended && !(me.stage > me.anchor)) return false; if (w.doll && me.stage !== 1) return false; if ("foeHpBelow" in w && !(foe.hp / foe.max < w.foeHpBelow)) return false; if ("foeSyncBelow" in w && !(foe.rhythm < w.foeSyncBelow)) return false;
+  if (w.foeCondition) { let any = false; for (const c of Array.isArray(w.foeCondition) ? w.foeCondition : [w.foeCondition]) if (foe.conditions?.[c]?.left > 0 || c === "slow" && foe.conditions?.soaked?.left > 0) any = true; if (!any) return false; }
   return true;
 }
 const product = list => list.reduce((n, x) => n * x, 1);
@@ -73,7 +75,7 @@ export class BattleLog {
     this.put("in", a, [t?.id || move, ok ? 1 : 0, ok ? "" : why]);
     if (was && ok === Boolean(why)) this.flag(ok ? "button-should-fail" : "button-ignored", { move: t?.id || move, why, was });
   }
-  remember() { const d = this.duel, a = d.p; this.before = { over: Boolean(d.over || d.loading), busy: a.lock > 0 || a.hp <= 0, act: Boolean(a.act), half: a.act?.technique ? Math.round(this.spent.get(a.act) * .5) || 0 : 0, goes: Object.fromEntries(["strike", "heavy", "guard", "step", "signature", "tech0", "tech1", "tech2", "tech3"].map(m => [m, goesOn(a.act, m)])), stun: a.conditions?.stun?.left > 0, cool: [...a.cooldowns], basic: a.basicLock, soul: a.burst, step: a.stepLock, aura: a.aura, wall: a.guard ?? 100, revive: d.canRevive(a), young: a.techniques.map(t => needsStage(a, t)), price: a.techniques.map(t => costOf(a, t)) }; }
+  remember() { const d = this.duel, a = d.p; this.before = { over: Boolean(d.over || d.loading), busy: a.lock > 0 || a.hp <= 0, act: Boolean(a.act), half: a.act?.technique ? Math.round(this.spent.get(a.act) * .5) || 0 : 0, goes: Object.fromEntries(["strike", "heavy", "guard", "step", "signature", "tech0", "tech1", "tech2", "tech3"].map(m => [m, goesOn(a.act, m)])), stun: a.conditions?.stun?.left > 0 || a.conditions?.sleep?.left > 0, cool: [...a.cooldowns], basic: a.basicLock, soul: a.burst, step: a.stepLock, aura: a.aura, wall: a.guard ?? 100, revive: d.canRevive(a), young: a.techniques.map(t => needsStage(a, t)), price: a.techniques.map(t => costOf(a, t)) }; }
   start(a, act, aura) {
     const cost = (act.technique ? costOf(a, act.technique) : undefined) ?? { cast: 28 }[act.move] ?? 0; this.spent.set(act, cost); this.row(a, moveId(act)).use++; this.put("act", a, [moveId(act), r2(aura), r2(a.aura)]);
     if (!a.practice?.infiniteAura && !near(aura - a.aura, cost, .01) && Math.abs(aura - a.aura - cost) > .02) this.flag("aura-cost", { id: a.id, move: moveId(act), paid: r2(aura - a.aura), cost });
@@ -103,11 +105,11 @@ export class BattleLog {
   effect(a, foe, act, words, firm) {
     const e = act.technique?.effect; if (!e || act.logged) return; act.logged = true; this.put("fx", a, [moveId(act), words.join(" ")]);
     const id = e.condition; if (!id || foe.hp <= 0 || firm || this.duel.practice?.noConditions) return;
-    const dot = ["burn", "poison"], reason = foe.conditions?.[id]?.left > 0 || foe.conditionImmunity?.[id] > 0 || dot.includes(id) && dot.some(k => foe.conditions?.[k]?.left > 0) || id === "stun" && foe.act?.profile?.armor;
-    if (!reason) this.flag("effect-missing", { id: a.id, move: moveId(act), effect: id, foe: foe.id });
+    const lives = conditionOf(act.technique), on = Object.keys(foe.conditions || {}).filter(k => foe.conditions[k].left > 0), same = on.some(k => CONDITION_RULES[k]?.group === CONDITION_RULES[lives]?.group), reason = words.length > 0 || same || foe.conditionImmunity?.[lives] > 0 || CONDITION_RULES[lives]?.group === "mind" && foe.act?.profile?.armor;
+    if (!reason) this.flag("effect-missing", { id: a.id, move: moveId(act), effect: lives, foe: foe.id });
   }
   support(a, act, was, sky) {
-    const t = act.technique, share = (sky === "sun" && t.sunHeal) || t.heal || 0, want = Math.min(a.max - was.hp, Math.round(a.max * share * (a.ability?.healing ?? 1))), boost = t.boost && a.boosts.find(b => b.name === (t.boost.name || t.name)); this.put("help", a, [moveId(act), a.hp - was.hp, r2(a.aura - was.aura), boost ? 1 : 0]);
+    const t = act.technique, share = (sky === "sun" && t.sunHeal) || t.heal || 0, want = Math.min(a.max - was.hp, Math.round(a.max * share * (a.ability?.healing ?? 1) * (was.share ?? 1))), boost = t.boost && a.boosts.find(b => b.name === (t.boost.name || t.name)); this.put("help", a, [moveId(act), a.hp - was.hp, r2(a.aura - was.aura), boost ? 1 : 0]);
     if (a.hp - was.hp !== want && !t.revive) this.flag("heal-off", { id: a.id, move: moveId(act), is: a.hp - was.hp, want });
     if (t.boost && !boost) this.flag("boost-missing", { id: a.id, move: moveId(act) }); if (t.aura && !a.practice?.infiniteAura && !near(a.aura, Math.min(a.auraMax, was.aura + t.aura), .01)) this.flag("aura-gain", { id: a.id, move: moveId(act), is: r2(a.aura - was.aura), want: t.aura });
     if (t.item && this.duel.itemUsed !== t.item) this.flag("item-not-used-up", { item: t.item });

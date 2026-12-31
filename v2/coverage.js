@@ -1,11 +1,12 @@
 // What a Monari can pick up outside its own element. The rule: its body must be able to
 // do it, and its nature must make sense of it. Claws can dig and rake with anything
 // hard or sharp, fists can carry a charge, wings can carry frost or light, wool holds
-// static. Nothing here goes against what a Monari is: Voltkit never breathes fire.
+// static. Nothing here goes against what a Monari is: Sparkit never breathes fire.
 // Each row is [element, shape], in the order they are learned.
 import { fromLines } from './new-lines.js';
 import { UNIVERSAL_MOVES, MOVE_ELEMENTS } from './move-library.js';
 import { TEAM_MOVES, terrainMove } from './support.js';
+import { STATUS_FOR, STATUS_MOVES } from './status-moves.js';
 const SHAPES = ['bolt', 'twins', 'wave', 'claws', 'palm', 'ram', 'feather', 'breath', 'field', 'ward'];
 // The big shows of Flora (Dec 30): vines out of the floor, and whirlwinds of blossoms and leaves.
 const SHOW = { sproutodon: [['Flora', 'vines'], ['Flora', 'leafgale']], budzap: [['Flora', 'petalgale'], ['Flora', 'blossoms']], bloomfawn: [['Flora', 'blossoms']], 'vivix-flora': [['Flora', 'blossoms'], ['Flora', 'vines']],
@@ -37,7 +38,6 @@ const MOVES = {
   prismaris: [['Light', 'wave'], ['Ice', 'twins'], ['Steel', 'twins'], ['Light', 'field']],
   wispiki: [['Fire', 'claws'], ['Cosmic', 'twins'], ['Fire', 'wave']],
   shadynt: [['Fire', 'bolt'], ['Wind', 'twins'], ['Cosmic', 'wave']],
-  voltigra: [['Light', 'palm'], ['Fire', 'palm'], ['Stone', 'palm'], ['Steel', 'palm']],
   'vivix-dark': [['Cosmic', 'ram'], ['Thunder', 'palm'], ['Cosmic', 'twins'], ['Steel', 'palm']],
   'vivix-light': [['Wind', 'ram'], ['Thunder', 'palm'], ['Cosmic', 'twins'], ['Flora', 'wave']],
   glacia: [['Water', 'wave'], ['Light', 'twins'], ['Wind', 'wave'], ['Water', 'field']],
@@ -51,12 +51,12 @@ const TEAM = {
   budzap: [['Thunder', 'terrain']], noctyst: [['Dark', 'terrain']], quartzen: [['Stone', 'terrain']], nimbli: [['Cosmic', 'terrain'], ['Light', 'gift']], lunepi: [['Cosmic', 'terrain']], corali: [['Water', 'terrain']],
 };
 // Everyone with real wings can take to the air.
-export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravarok', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'spinlet', 'duskle', 'boltit', 'mistowl', 'lunaraft'];
+export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravlet', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'cindralis', 'lunaire', 'joltling', 'spinlet', 'duskle', 'boltit', 'mistowl', 'lunaraft'];
 // Whoever only grows wings later can only fly later.
 const WINGS_AT = { spinlet: 3, mistowl: 2 };
 // The most a Monari picks up from outside: the team's moves come early, then flight, then the rest.
 const MOST = 5;
-export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, more]) => { const rows = [...(SHOW[id] || []), ...more]; const extra = [...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));
+export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, more]) => { const rows = [...(SHOW[id] || []), ...more]; const extra = [...(STATUS_FOR[id] || []).map(key => [STATUS_MOVES[key].element, key]), ...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));
 // Whoever fights with closed fists throws a fist, not an open palm.
 export const FISTS = Object.freeze(['miko', 'droplet', 'vivix-dark', 'vivix-light', 'vivix', 'quartzen']);
 // Two moves that belong to a body rather than an element.
@@ -70,7 +70,7 @@ const BODY = {
   bite: { id: 'fang-snap', name: 'Fang Snap', element: 'Dark', category: 'Physical', power: 24, cost: 22, cooldown: 4.5, clip: 'strike', kind: 'melee', icon: 'paw', motion: 'claws', contacts: [.46], duration: 1.0, profile: { range: 'Close', reach: .16, travel: .56 }, effect: { syncDrain: 8 }, summary: 'Rushes in and clamps down with its jaws.' },
 };
 export const coverageFor = id => (COVERAGE[id] || []).map(([element, shape]) => {
-  const own = shape === 'terrain' ? terrainMove(element) : TEAM_MOVES[shape] || BODY[shape]; if (own) return { level: 20, accuracy: 1, available: true, coverage: true, ...own, ...(own.flight && WINGS_AT[id] ? { needs: WINGS_AT[id] } : {}) };
+  const own = shape === 'terrain' ? terrainMove(element) : STATUS_MOVES[shape] || TEAM_MOVES[shape] || BODY[shape]; if (own) return { level: 20, accuracy: 1, available: true, coverage: true, ...own, ...(own.flight && WINGS_AT[id] ? { needs: WINGS_AT[id] } : {}) };
   const i = MOVE_ELEMENTS.indexOf(element) * SHAPES.length + SHAPES.indexOf(shape), t = UNIVERSAL_MOVES[i], fist = shape === 'palm' && FISTS.includes(id);
   return { ...t, animationClip: 'move-' + t.motion, coverage: true, ...(fist ? { name: t.name.replace('Palm', 'Fist'), summary: t.summary.replace('palm strike', 'fist') } : {}) };
 });

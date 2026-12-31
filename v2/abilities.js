@@ -129,7 +129,8 @@ export function activeAbility(monari, id, partner, chosen) {
 
 // Astral Bloom either hits harder (Cosmic Resonance) or makes every move free (Boundless Sky).
 export const blooming = actor => actor.formTime > 0 && !actor.trait?.freeBloom;
-export const costOf = (actor, technique) => actor.formTime > 0 && actor.trait?.freeBloom ? 0 : technique.cost;
+// `costShare`: so big that it takes a share of everything the Monari has.
+export const costOf = (actor, technique) => actor.formTime > 0 && actor.trait?.freeBloom ? 0 : technique.costShare ? Math.max(technique.cost, Math.round((actor.auraMax || 100) * technique.costShare)) : technique.cost;
 
 // ---- in battle ----------------------------------------------------------
 export function wakeAbility(actor, ability) { actor.trait = ability; actor.ability = ability.modifiers || {}; actor.traitUsed = {}; actor.boosts = []; }
@@ -140,7 +141,8 @@ function holds(when = {}, actor, foe, weather) {
   return (when.hpBelow === undefined || hp < when.hpBelow) && (when.hpAbove === undefined || hp > when.hpAbove) &&
     (when.auraAbove === undefined || actor.aura >= when.auraAbove) && (when.syncAbove === undefined || actor.rhythm >= when.syncAbove) &&
     (!when.weather || weather === when.weather) && (!when.ascended || actor.stage > actor.anchor) && (!when.doll || actor.stage === 1) &&
-    (when.foeHpBelow === undefined || (foe && foe.hp / foe.max < when.foeHpBelow)) && (!when.foeCondition || foe?.conditions?.[when.foeCondition]?.left > 0);
+    (when.foeHpBelow === undefined || (foe && foe.hp / foe.max < when.foeHpBelow)) && (when.foeSyncBelow === undefined || (foe && foe.rhythm < when.foeSyncBelow)) &&
+    (!when.foeCondition || [when.foeCondition].flat().some(c => foe?.conditions?.[c]?.left > 0 || c === "slow" && foe?.conditions?.soaked?.left > 0));
 }
 const boostFits = (boost, action) => !boost.element || boost.element.toLowerCase() === action?.element;
 // How much harder this attack hits. `action` is { element, category, delivery, heavy, contact }.
@@ -190,7 +192,7 @@ export function trigger(actor, event, { foe = null, action = {}, weather = "", i
     if (rule.once) actor.traitUsed[n] = Infinity; else if (rule.every) actor.traitUsed[n] = rule.every;
     const give = rule.do;
     if (give.survive) survive = true;
-    if (give.heal && actor.hp > 0) { const n = Math.min(actor.max - actor.hp, Math.round(actor.max * give.heal)); actor.hp += n; }
+    if (give.heal && actor.hp > 0) { const n = Math.min(actor.max - actor.hp, Math.round(actor.max * give.heal * (actor.conditions?.poison?.left > 0 ? .5 : 1))); actor.hp += n; }
     if (give.aura) actor.aura = Math.min(actor.auraMax ?? 100, actor.aura + give.aura);
     if (give.burst) actor.burst = Math.min(100, actor.burst + give.burst);
     if (give.sync) shiftSync(actor, give.sync);
@@ -208,7 +210,7 @@ export function trigger(actor, event, { foe = null, action = {}, weather = "", i
 // ---- in words -----------------------------------------------------------
 const percent = n => Math.round(Math.abs(n) * 100) + "%";
 const WHEN = { hpBelow: n => "below " + percent(n) + " HP", hpAbove: n => "above " + percent(n) + " HP", auraAbove: n => "at " + n + "+ Aura", syncAbove: n => "at " + n + "+ Sync",
-  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", doll: () => "it is still a doll", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeCondition: c => "the target has " + c };
+  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", doll: () => "it is still a doll", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeSyncBelow: n => "the target is below " + n + " Sync", foeCondition: list => "the target is " + [list].flat().map(c => ({ slow: "Slowed or Soaked", soaked: "Soaked", burn: "Burned", poison: "Poisoned", cut: "Cut", blind: "Dazzled or Blinded", sleep: "asleep" }[c] || c)).join(" or ") };
 const EVENT = { start: "At the start of a duel", hit: "On landing an attack", critical: "On a critical hit", hurt: "When hit", dodge: "On slipping past an attack", guard: "On guarding a hit", perfectGuard: "On a perfect guard", counter: "On a counter", ascend: "On ascending", faint: "On a knockout blow" };
 const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.contact ? "close-up" : "", f.far ? "ranged and ground" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
 const whenText = (when = {}) => Object.entries(when).map(([k, v]) => WHEN[k](v)).join(" and ");

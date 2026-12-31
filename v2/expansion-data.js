@@ -13,7 +13,7 @@ const definitions = [
     moves: ["Aura Jab", "Aura Roundhouse", "Neutral Pulse", "Neutral Rush"],
     techniques: [["Aura Combination", "strike", "paw", "Physical"], ["Neutral Pulse", "cast", "burst", "Special"], ["Aura Roundhouse", "heavy", "step", "Physical"], ["Focused Pulse", "cast", "bolt", "Special"]],
     notes: "Rapid punches and kicks carry white Neutral Aura. Later, Miko shapes Light Aura into a sword made entirely of energy, with no metal, hilt, or physical handle.", affinity: "Precise criticals" },
-  { id: "voltkit", name: "Voltkit", elements: ["Thunder"], color: "#ffe276", code: "Spark", className: "Lightning pouncer", ability: "flow-state",
+  { id: "voltkit", name: "Sparkit", elements: ["Thunder"], color: "#ffe276", code: "Spark", className: "Lightning pouncer", ability: "flow-state",
     capabilities: ["Paws", "Claws", "Mouth", "Agile", "Aura"], stats: [90, 56, 36, 53, 37, 65], recovery: .86,
     moves: ["Spark Swipe", "Static Pounce", "Thunder Pulse", "Thunder Pounce"],
     techniques: [["Spark Swipe", "strike", "paw", "Physical"], ["Thunder Pulse", "cast", "bolt", "Special"], ["Static Pounce", "heavy", "paw", "Physical"], ["Arc Discharge", "cast", "bolt", "Special"]],

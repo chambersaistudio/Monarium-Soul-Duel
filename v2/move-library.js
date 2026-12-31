@@ -34,7 +34,7 @@ const choreography=[
 const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Cosmic:'starlight',Ice:'frost',Neutral:'pure Aura'};
 // The same ten shapes, told to a player.
 const told=[
- e=>'Fires one shot of '+e+' at the target.',
+ e=>'One quick little shot of '+e+'. It costs almost nothing, so you can fire several in a row.',
  e=>'Fires two quick shots of '+e+'. Each one does half the damage.',
  e=>'Sends out a wide wave of '+e+' that knocks the target back.',
  e=>'Two claw swipes powered by '+e+'.',
@@ -48,11 +48,15 @@ const told=[
 export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((name,i)=>{
  const physical=[3,4,5].includes(i),guard=i===9,area=i===8;
  const kind=guard?'defense':area?'area':physical?'melee':'projectile',clip=guard?'guard':i===5?'heavy':physical?'strike':'cast';
- const technique={id:'library-'+element.toLowerCase()+'-'+i,name,element,category:guard?'Status':physical?'Physical':'Special',level:[6,9,11,8,10,7,12,13,16,18][i],power:[18,22,24,22,24,27,24,28,26,0][i],cost:[16,22,26,22,24,28,24,28,30,20][i],cooldown:[3.2,4.5,5,4,4.5,5.5,4.5,6,7,7][i],accuracy:1,clip,kind,icon:guard?'shield':element==='Fire'?'fire':element==='Water'?'water':element==='Flora'?'leaf':physical?'paw':'burst',motion:['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'][i],compatibility:{...(element==='Neutral'?{}:{elements:[element]}),...(rules[i].length?{requires:rules[i]}:{})},choreography:choreography[i],summary:told[i](stuff[element]),available:true,shared:true};
+ const technique={id:'library-'+element.toLowerCase()+'-'+i,name,element,category:guard?'Status':physical?'Physical':'Special',level:[6,9,11,8,10,7,12,13,16,18][i],power:[11,22,24,22,24,27,24,28,26,0][i],cost:[8,22,26,22,24,28,24,28,30,20][i],cooldown:[.55,4.5,5,4,4.5,5.5,4.5,6,7,7][i],accuracy:1,clip,kind,icon:guard?'shield':element==='Fire'?'fire':element==='Water'?'water':element==='Flora'?'leaf':physical?'paw':'burst',motion:['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'][i],compatibility:{...(element==='Neutral'?{}:{elements:[element]}),...(rules[i].length?{requires:rules[i]}:{})},choreography:choreography[i],summary:told[i](stuff[element]),available:true,shared:true};
+ // One small shot that costs next to nothing: tap it again and again to keep somebody busy.
+ if(i===0)Object.assign(technique,{quick:true,duration:.62,shots:[.22],projectileSpeed:1.05});
+ // Slipstream Rush is carried by the wind, so it doesn't matter how fast the Monari itself is.
+ if(i===5&&element==='Wind')Object.assign(technique,{power:23,cost:22,cooldown:6.5,shell:'wind',profile:{armor:1,swift:2.15},summary:'The wind does the running. It crosses the arena almost twice as fast as anyone else, no matter how slow the Monari is.'});
  if(i===1)Object.assign(technique,{shots:[.30,.54],duration:1.2});
  if(i===3)Object.assign(technique,{contacts:[.44,.62],duration:1.05});
  if(i===2)Object.assign(technique,{push:.07});
- if(i===5)Object.assign(technique,{profile:{armor:2}});
+ if(i===5&&element!=='Wind')Object.assign(technique,{profile:{armor:2}});
  if(guard)Object.assign(technique,{guardReduction:.65,duration:1.2});
  if(area||i===7)Object.assign(technique,{effect:conditions[element]});
  if(area)Object.assign(technique,{profile:{range:'Area',travel:0}});
@@ -64,7 +68,7 @@ export {CONDITION_RULES} from './gives.js';
 export function effectDescription(t){if(t.specialGuard)return 'Reduces Special damage while guarding.';const e=t.effect||{},pct=n=>Math.round(Math.abs(n)*100)+'%';const all=[
  t.heal?'Restores '+pct(t.heal)+' HP'+(t.sunHeal?' ('+pct(t.sunHeal)+' in sunlight)':''):'',t.cleanse?'Clears conditions':'',t.aura?'+'+t.aura+' Aura':'',t.sync?'+'+t.sync+' Sync':'',
  t.boost?.decoys?'Leaves '+t.boost.decoys+' illusions for '+t.boost.left+'s. Each takes one whole attack':t.boost?[t.boost.power?'Damage +'+pct(t.boost.power-1):'',t.boost.guard?'Damage taken −'+pct(1-t.boost.guard):'',t.boost.speed?'Speed +'+pct(t.boost.speed-1):'',t.boost.regen?'Aura recovery +'+pct(t.boost.regen-1):''].filter(Boolean).join(', ')+' for '+t.boost.left+'s':'',
- t.drain?'Heals for '+pct(t.drain)+' of the damage':'',e.weaken?'Target takes '+pct(e.weaken.guard-1)+' more damage for '+e.weaken.left+'s':'',t.weather?({rain:'Brings rain for 12s',sun:'Brings sunlight for 12s. Light attacks are 10% likelier to dazzle or blind, and it lasts 1s longer',snow:'Brings a snowstorm for 8s'})[t.weather]:'',t.push?'Pushes back on a clean hit':'',t.terrain?t.element+' attacks +25% for 15s, for everyone':'',t.gift?'The next partner to step in heals '+pct(t.gift):'',t.revive?'The user faints. A fainted partner returns with '+pct(t.revive)+' HP':'',t.rally?'Whole team: damage +'+pct(t.rally.power-1)+' for '+t.rally.left+'s':'',t.flight?'In the air for '+t.flight+'s':'',givesText(t),e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean);return all.length?all.join(' · '):t.kind==='defense'||t.clip==='guard'?'Blocks for as long as it holds.':'Damage only.';}
+ t.drain?'Heals for '+pct(t.drain)+' of the damage':'',e.weaken?'Target takes '+pct(e.weaken.guard-1)+' more damage for '+e.weaken.left+'s':'',t.weather?({rain:'Brings rain for 12s',sun:'Brings sunlight for 12s. Light attacks are 10% likelier to dazzle or blind, and it lasts 1s longer',snow:'Brings a snowstorm for 8s'})[t.weather]:'',t.push?(t.push<0?'Pulls closer on a clean hit':'Pushes back on a clean hit'):'',t.quick?'Quick shot: tap it again right away':'',t.profile?.swift?'Speed doesn’t matter: always this fast':'',t.costShare?'Takes '+pct(t.costShare)+' of its whole Aura':'',t.revs?'Up to '+t.revs.max+' times in a row, each one faster. Then it rests for '+t.revs.rest+'s':'',t.hex&&t.curse?t.curse+' curses':'',t.hex||t.zone&&t.zone.type!=='hole'?'A guard keeps it out':'',t.terrain?t.element+' attacks +25% for 15s, for everyone':'',t.gift?'The next partner to step in heals '+pct(t.gift):'',t.revive?'The user faints. A fainted partner returns with '+pct(t.revive)+' HP':'',t.rally?'Whole team: damage +'+pct(t.rally.power-1)+' for '+t.rally.left+'s':'',t.flight?'In the air for '+t.flight+'s':'',givesText(t),e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean);return all.length?all.join(' · '):t.kind==='defense'||t.clip==='guard'?'Blocks for as long as it holds.':'Damage only.';}
 const basicDefinitions={
  flarepaw:{name:'Flare Palm',contacts:[.42,.62],duration:1.0,motion:'palm',summary:'Two alternating open-palm strikes. One basic damage budget.'},
  miko:{name:'Aura Three-Piece',contacts:[.30,.47,.66],duration:1.05,motion:'combo',summary:'Jab, cross and roundhouse, carrying white Neutral Aura.'},

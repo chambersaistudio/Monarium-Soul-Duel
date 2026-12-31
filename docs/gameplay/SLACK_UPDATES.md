@@ -195,3 +195,7 @@ Posted in #monarium-game right after the release.
 Posted in #monarium-game right after the release.
 
 - Dec 31 version 3.26: the first batch of everyday Monari. 21 new lines, 49 stages (10 Common and 11 Rare lines on their sheets), made from the creator's 11 approved sheets and 10 picks from his Drive pictures. Each has 16 battle poses, a Codex picture, seven moves of its own, three abilities, combos, a Soul Burst and a place in the wild. 82 lines and 173 Codex entries now. 353 checks pass (4 known picture-library failures on this machine).
+
+## Dec 31, 2026 · Version 3.27: teams, status moves, last lessons and awakenings
+
+Posted in #monarium-game right after the release. 202 Codex entries. New lines: Lumikid, Fernling, Breezfur, Rhinkit, Splashit, Arclaw, Joltling, Lunaire, Cindralis, Nebul; Voltabby (Voltigra is its second stage) and Gravlet (Gravarok is its third); Sparkit, Uvee and Monarum got their missing stages. Umbrevane, Umbralord, Ferrimantis and Velmere redrawn. Conditions: see CONDITIONS.md.

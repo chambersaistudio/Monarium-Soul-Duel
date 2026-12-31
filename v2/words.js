@@ -28,7 +28,6 @@ export const MONARI_WORDS = {
   prismaris: 'A floating crystal that can bend light. It watches its opponent closely before it moves.',
   wispiki: 'A ghost-fire monkey who loves to play tricks. He makes copies of himself and laughs when you hit the wrong one. (Say it: WISS-pee-kee.)',
   shadynt: 'A mischievous little shade that loves anything shiny. It will steal your Aura if you let it get close.',
-  voltigra: 'A martial artist with lightning fists. It always bows to its opponent before a duel.',
   'vivix-dark': 'A young Vivix with the power of darkness. It has a short temper and a loyal heart.',
   'vivix-light': 'A young Vivix with the power of light. It’s very rare, and very friendly.',
   glacia: 'A quiet ice spirit who floats instead of walking. The air around her is always freezing.',
@@ -203,8 +202,8 @@ export const MOVE_WORDS = {
   'Light Sword': 'Runs in with the Light Sword. He makes one flat cut, then jumps and slashes down. The damage is split between both.',
   'Crescent Heel': 'Jumps in and drops his heel on the target. The target takes 15% more damage for 6 seconds.',
   'Brightline Slash': 'One wide slash with a sword of light.',
-  'Hundred Fists': 'Six glowing punches, so fast that you can barely see them.',
-  // Voltkit
+  'Hundred Fists': 'Eight glowing punches, so fast that you can barely see them.',
+  // Sparkit
   'Thunder Claws': 'Rears up and swipes with two electric claws.',
   'Thunder Pulse': 'Arches its back and fires lightning from its tail.',
   'Static Pounce': 'Jumps straight up and lands on the target claws first.',

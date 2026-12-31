@@ -30,5 +30,5 @@ test('the Codex filters by rarity and by element, and the counts fit what it sho
   let families = 0; for (const rarity of RARITIES) { const all = dexCount({ rarity }); families += all.lines; assert.equal(codexForms(null as any, { rarity } as any).length, all.count, rarity); assert.ok(codexForms(null as any, { rarity } as any).every((f: any) => rarityOf(f.id) === rarity));
     for (const { element } of DEX_ELEMENTS) assert.equal(codexForms(null as any, { rarity, element } as any).length, dexCount({ rarity, element }).count, rarity + ' ' + element); }
   assert.equal(families, ids.length); assert.equal(dexCount({ element: 'Water' }).count, DEX_ELEMENTS.find(e => e.element === 'Water')!.count);
-  const page = codexView(null as any, { search: '', filter: 'all', element: 'Water', rarity: 'Rare' } as any); assert.match(page, /<b>3<\/b> families of Rare Water Monari/); assert.match(page, /data-do="rarity-Rare" aria-pressed="true"/);
+  const page = codexView(null as any, { search: '', filter: 'all', element: 'Water', rarity: 'Rare' } as any); assert.match(page, /<b>4<\/b> families of Rare Water Monari/); assert.match(page, /data-do="rarity-Rare" aria-pressed="true"/);
 });

@@ -4,7 +4,7 @@ import {practiceView,readPracticeView,matchupView,levelStats,mountLevelStats} fr
 import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,practiceAbility,setPracticeAbility,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
-import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels} from './conditions.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
+import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels,helpless} from './conditions.js';import {awakeningFor,awakeningOf,whyNotAwaken} from './awaken.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
 import {account,accountsOn,sessionToken,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';import {loadRarities,rarityMark} from './rarity.js';import {NetDuel,readTeam,teamOf} from './net-duel.js';import {Online,dropInvite,dropSeat,inviteLink,keptInvite,keptSeat,readInvite} from './online.js';import {WHY,connecting,nameFirst,onlineHome,onlinePauseSheet,onlineResult,roomSheet,searchSheet,signFirst} from './online-view.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
@@ -79,7 +79,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.26";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.27";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -228,7 +228,7 @@ async function meetErix(record) {
   app.dataset.loading = "The Observation Terrace…";
   let art = null; try { art = await prepareSummit(save.avatar, partnerSkin(save, save.active)); } catch {}
   delete app.dataset.loading; if (mode !== "field" || movie) return;
-  if (!art) { story("erix", "Erix", "You climbed all this way just to stare? Uvee, take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
+  if (!art) { story("erix", "Erix", "That Monari of yours should have gone home a long time ago. Uvee. Take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
   metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
 }
 function scenes() {
@@ -690,7 +690,7 @@ function interact(location){
   if(location==="erix"){
     const record=encounterOptions(save,"erix");
     if(!save.erixWins&&!metErix&&!calm.matches){meetErix(record);return;}
-    story("erix","Erix",save.erixWins?"You’ve improved. So have we. Uvee, get ready.":"You again? Fine. Uvee, let’s make this quick.",()=>startBattle(save.active,"uvee","erix",record),"Duel",teamStrip(record.team));return;
+    story("erix","Erix",save.erixWins?"You again. Every time you win, you look so proud of yourself. Uvee, let’s get this over with.":"If you came to change my mind, don’t. If you came to duel, hurry up.",()=>startBattle(save.active,"uvee","erix",record),"Duel",teamStrip(record.team));return;
   }
   if(location==="grunt"){
     if(save.rescued){story("obelisk_grunt","The Order’s old camp","The cages are open and empty. The Soul Sprites are all back in the forest where they belong.");return;}
@@ -1141,9 +1141,9 @@ function renderBattleHUD() {
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
-    '<div class="relay-controls">' + (duel.p.topStage > 1 ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
+    '<div class="relay-controls">' + (climbs(duel.p) ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
     '<button class="orb-fire" data-attack="fire" hidden><span class="orb-row"></span><strong>Tap to fire!</strong><small></small><i><b></b></i></button>' +
-    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (duel.p.topStage > 1 ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch to ' + (duel.bench.length ? monari[duel.bench[0].id].name : 'another partner') + '" ' + (duel.bench.length ? '' : 'disabled') + '>' + (duel.bench.length ? '<img class="next-face" src="' + portrait(stageSkin(duel.bench[0].id, duel.bench[0].stage)) + '" alt="">' : icon("crest")) + '<strong>Relay</strong></button></div></div>';
+    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (climbs(duel.p) ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch to ' + (duel.bench.length ? monari[duel.bench[0].id].name : 'another partner') + '" ' + (duel.bench.length ? '' : 'disabled') + '>' + (duel.bench.length ? '<img class="next-face" src="' + portrait(stageSkin(duel.bench[0].id, duel.bench[0].stage)) + '" alt="">' : icon("crest")) + '<strong>Relay</strong></button></div></div>';
 
 }
 // The tell says what is coming and what beats it, so timing can be learned.
@@ -1157,9 +1157,10 @@ function readyMovies() {
   for (const [f, bonder] of [[duel.p, duel.bonder], [duel.e, duel.enemyBonder]]) prepareBurst(f.id, bonder, stageSkin(f.id, f.stage));
 }
 // Bonuses a move or an ability has put on a fighter, short enough for the bar.
+const wakesUp = f => f.stage >= f.topStage && (!f.awakened || f.awake) ? awakeningOf(f) : null, climbs = f => f.topStage > 1 || Boolean(awakeningOf(f));
 const boostLabels = f => (f.boosts || []).map(b => b.curse ? curseLabel(b) : b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
 // The sheets for the stages this fighter can step into, so a change never waits.
-const warmFighter = f => Promise.all([warmDuel(f.id, f.techniques), ...Array.from({ length: (f.trait?.curse ? wokenStage(f) : f.topStage) - 1 }, (_, i) => warmStage(stageSkin(f.id, i + 2), f.techniques))]);
+const warmFighter = f => Promise.all([...[...Array(f.topStage)].map((_, i) => awakeningFor(stageSkin(f.id, i + 1))?.skin).filter(Boolean).map(skin => warmStage(skin, f.techniques)), warmDuel(f.id, f.techniques), ...Array.from({ length: (f.trait?.curse ? wokenStage(f) : f.topStage) - 1 }, (_, i) => warmStage(stageSkin(f.id, i + 2), f.techniques))]);
 function updateBattleHUD() {
   if(screen.dataset.rosterRevision!==String(duel.rosterRevision||0)){cancelInput();renderBattleHUD();lastHud="";readyMovies();}
   const d = duel,
@@ -1210,10 +1211,10 @@ function updateBattleHUD() {
   screen
     .querySelector('[data-attack="signature"]')
     .classList.toggle("charged", d.sync >= 100);
-  const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0 || d.p.conditions.stun?.left>0;
+  const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0 || helpless(d.p);
   // Attacks flow into each other (flow.js), so a move under way only closes the buttons
   // when nothing can come out of it.
-  const held = d.loading || !!d.over || d.p.conditions.stun?.left > 0 || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
+  const held = d.loading || !!d.over || helpless(d.p) || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
   for (const move of ["strike", "guard", "step"]) {
     const el = screen.querySelector('[data-attack="' + move + '"]');
     const unavailable = held || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && !canGuard(d.p)) ||
@@ -1245,13 +1246,17 @@ function updateBattleHUD() {
   if (pocket) { pocket.disabled = busy || Boolean(d.itemUsed); pocket.lastChild.textContent = d.itemUsed ? "Used" : "Items"; }
   const up = screen.querySelector('[data-do="ascend"]');
   if (up) {
+    // An awakening takes the button over when there is nothing left to climb, until it has been used.
+    const wake = wakesUp(d.p), sleepy = wake && whyNotAwaken(d.p);
     const why = whyNotAscend(d.p), above = stepsAbove(d.p), next = Math.min(d.p.stage + 1, d.p.topStage), back = screen.querySelector('[data-do="revert"]');
     const top = d.p.stage >= d.p.topStage, wait = Math.ceil(Math.max(d.p.stageLock, d.p.exhausted));
     up.disabled = busy || (top ? d.p.stageLock > 0 : Boolean(why)); up.classList.toggle("ready", !top && !why && !busy); up.classList.toggle("holding", above > 0); up.classList.toggle("down", top);
     up.querySelector("strong").textContent = top ? (isForm(d.p.id, d.p.stage) ? formName(d.p.id, d.p.stage - 1) || "Shift back" : "Step back") : isForm(d.p.id, next) ? formName(d.p.id, next) : stageName(monari, d.p.id, next);
     up.querySelector("small").textContent = d.p.exhausted > 0 ? "Tired " + wait + "s" : wait > 0 && d.p.stageLock > 0 ? wait + "s" : top ? (above ? "Holding" : isForm(d.p.id, d.p.stage) ? "Form Shift" : stageLabel(d.p.id, d.p.stage)) : isForm(d.p.id, next) ? "Form Shift" : d.p.rhythm < ASCENSION.minSync ? "Low Sync" : ASCENSION.cost + " Aura";
     up.setAttribute("aria-label", top ? "Step back to a lower stage" : (isForm(d.p.id, next) ? "Shift to " + formName(d.p.id, next) : "Ascend to " + stageName(monari, d.p.id, next)));
-    back.hidden = d.p.stage <= 1 || top; back.disabled = busy || d.p.stageLock > 0;
+    back.hidden = d.p.stage <= 1 || top && !wake; back.disabled = busy || d.p.stageLock > 0;
+    up.classList.toggle("wake", Boolean(wake));
+    if (wake) { const on = d.p.awake; up.disabled = busy || Boolean(sleepy); up.classList.toggle("ready", !sleepy && !busy); up.classList.toggle("holding", Boolean(on)); up.classList.remove("down"); up.querySelector("strong").textContent = wake.name; up.querySelector("small").textContent = on ? (on.rocks ? on.rocks + " rocks" : Math.ceil(on.left) + "s") : sleepy || "Now!"; up.setAttribute("aria-label", wake.name + ". " + wake.summary); }
   }
   for (const [side, f] of [["you", d.p], ["foe", d.e]]) {
     const face = portrait(stageSkin(f.id, f.stage)), image = document.getElementById("face-" + side);
@@ -1369,6 +1374,7 @@ function doAction(act) {
     else beginAssignment();
     return;
   }
+  if (act === "ascend" && duel && wakesUp(duel.p)) { if (duel.awaken()) lastHud = ""; else hint(duel.p.act ? "Finish the current action first" : whyNotAwaken(duel.p)); return; }
   if ((act === "ascend" || act === "revert") && duel) {
     // At the top there is only one way to go, so the same button steps back.
     const down = act === "revert" || duel.p.stage >= duel.p.topStage;

@@ -8,7 +8,7 @@ const shotArt=(shots:any,id:string,act:any)=>{const m=shots.motionOf(id,act),sty
 test('no two moves share an effect: same drawing and same pattern',async()=>{const {practiceLibrary,shots,lookOf,techniqueIdentity,ids}=await load();
  const seen=new Map<string,Map<string,string>>();
  for(const id of ids)for(const t of practiceLibrary(id) as any[]){const kind=kindOf(t);if(kind==='melee')continue;const act={technique:t,element:t.element,move:'tech0',kind},gem=kind==='area'&&shots.GEM.has(id)&&['Stone','Cosmic'].includes(t.element)?'crystal':'';
-  const key=[kind,t.web?'web':t.pin?'pin':t.orbs?'orbs':t.blast?JSON.stringify(t.blast):'',t.grand||'',kind==='projectile'?(shots.styleOf(id,act)||id)+' '+shotArt(shots,id,act):t.element+' '+(t.look||gem),lookOf(t)].join(' / ');
+  const key=[kind,t.web?'web':t.shade?'shade':t.zone?'zone '+t.zone.type:t.pin?'pin':t.orbs?'orbs':t.blast?JSON.stringify(t.blast):'',t.grand||'',kind==='projectile'?(shots.styleOf(id,act)||id)+' '+shotArt(shots,id,act):t.element+' '+(t.look||gem),lookOf(t)].join(' / ');
   if(!seen.has(key))seen.set(key,new Map());seen.get(key)!.set(techniqueIdentity(t),t.name);}
  for(const [key,moves] of seen)assert.equal(moves.size,1,[...moves.values()].join(' and ')+' look the same ('+key+'). Give one its own pattern in v2/fx/looks.js.');
 });

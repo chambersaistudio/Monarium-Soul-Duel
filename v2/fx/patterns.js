@@ -128,6 +128,14 @@ const GROUND = {
     for (const [w, color] of [[.034, line], [.018, ink.light]]) { for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { const [a, b] = at(i / 6, j * .55), [d, e] = at((i + 1) / 6, j * .55); zig(c, a, b, d, e, beat + i + j * 7, w, color, .035); } for (let i = 1; i < 6; i++) { const [a, b] = at(i / 6, 0); zig(c, a, b, (i / 6 - .5) * r * .7, -.02, beat + i * 3, w * .8, color, .05); } }
     for (let i = 0; i < 6; i++) { const [a, b] = at(i / 5.0, 0); softDisc(c, a, b, .09, "#ffffff", .95); } c.restore();
   },
+  // Bad air: fat purple puffs with green edges that swell out of the floor and hang there.
+  fumes(c, { radius: r, t, hit, time }) {
+    const swell = easeOut(phase(t, hit - .16, hit + .12)), gone = 1 - phase(t, hit + .30, hit + .60); if (swell <= 0) return; c.save(); c.globalAlpha *= gone;
+    softDisc(c, 0, -.30, r * 1.9 * swell, "#a9e05a", .55);
+    for (const [q, color, a] of [[1.10, "#5d2a8c", .38], [1, "#9a5fcc", .42], [.62, "#d3a8f0", .45]]) for (let i = 0; i < 13; i++) { const u = i / 12 * 2 - 1, x = u * r * 1.45 * swell, y = -.10 - (.12 + .46 * (1 - u * u)) * (i % 2 ? 1 : .42) * swell - .03 * Math.sin(time * 3 + i * 2), d = r * (.36 + .12 * rand(i, 3)) * (1 - .30 * u * u) * swell * q; c.save(); c.globalAlpha *= a; c.beginPath(); c.arc(x - (1 - q) * .05, y - (1 - q) * .08, d, 0, TAU); c.fillStyle = color; c.fill(); c.restore(); }
+    for (let i = 0; i < 12; i++) { const u = (time * .9 + rand(i)) % 1, d = .012 + .022 * rand(i, 5); c.save(); c.globalAlpha *= Math.sin(pi * u); c.beginPath(); c.arc((rand(i, 6) - .5) * r * 2.6, -.05 - u * .95, d, 0, TAU); c.fillStyle = "#d3f58a"; c.fill(); c.restore(); }
+    c.restore();
+  },
   // Drops, waits for half a breath, and goes off in a great soft cloud.
   bomb(c, { element, radius: r, t, hit, time, ink, near, s }) {
     if (s < 0) { const y = -.22 - 1.3 * (1 - clamp01(near * 1.5)) ** 2; for (const [k, color] of [[1.15, ink.deep || ink.dark], [1, ink.mid], [.55, ink.light]]) { c.beginPath(); c.arc(-.02 * (k < 1 ? 2 : 0), y - (k < 1 ? .03 : 0), .15 * k * (1 + .12 * Math.sin(time * 40) * near), 0, TAU); c.fillStyle = color; c.fill(); } for (let i = 0; i < 7; i++) { const a = i * TAU / 7 + time * 3; diamond(c, Math.cos(a) * .19, y + Math.sin(a) * .19, a, .05, .018, ink.light); } }

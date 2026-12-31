@@ -144,7 +144,9 @@ export function softDisc(c, x, y, radius, color, alpha = 1) {
   if (radius <= 0 || alpha <= 0) return;
   const paint = c.createRadialGradient(x, y, 0, x, y, radius);
   if (!paint) return;
-  paint.addColorStop(0, color); paint.addColorStop(1, "rgba(0,0,0,0)");
+  // Fades to its own colour, not to black: a glow must never leave a grey smudge round itself.
+  const plain = /^#[0-9a-f]{6}/i.test(color) ? color.slice(0, 7) + "00" : /^#[0-9a-f]{3}$/i.test(color) ? "#" + [...color.slice(1)].map(v => v + v).join("") + "00" : "rgba(0,0,0,0)";
+  paint.addColorStop(0, color); paint.addColorStop(1, plain);
   c.save(); c.globalAlpha *= alpha; c.fillStyle = paint;
   c.beginPath(); c.arc(x, y, radius, 0, TAU); c.fill(); c.restore();
 }

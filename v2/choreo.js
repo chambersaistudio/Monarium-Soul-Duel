@@ -67,7 +67,10 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc" };
+const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc" };
+// A move that is one motion over and over: a spinning top, two blades going up and down. The
+// poses take turns for as long as it lasts, on the way in and while it waits.
+const whirlOf = (id, action) => { const w = action.technique?.whirl; return w && sheetsFor(id).includes(w.poses[0][0]) ? w : null; };
 // And where those poses go in the shared tracks.
 const RESTAGE = {
   // Real paws: the first drawings had human hands, so the new ones stand in for them.
@@ -102,7 +105,7 @@ export function parseTrack(text) {
 // Two moves of one Monari with the same staging: the second one does it another way.
 const TWIST = { "library-flora-4": 1, "library-neutral-4": 2, "library-light-5": 2, "pulse-paw": 3, "library-steel-3": 3, "flarepaw-phoenix-upper": 1, "droplet-typhoon-kicks": 2, "droplet-abyssal-hammer": 3, "sparail-railgun": 2, "duskhare-moonlit-reaper": 1, "duskhare-last-shadow": 2, "duskhare-0-variant": 4, "duskhare-3-variant": 1, "spinlet-skyfall-talon": 1, "tidelet-breaker-dive": 1, "zephyroo-thunderhead-dive": 1, "voltrix-black-comet": 1 };
 // The same for attacks on the ground: another way to gather before the floor answers.
-const GATHER = { "sproutodon-thorn-cage": 1, "uvee-solar-flare": 1, "uvee-moon-tide": 2, "chipcub-continental-crush": 5, "mu-moonfall-nova": 1, "spinlet-cinder-cyclone": 2, "gravarok-heart-of-stone": 5, "aquari-trench-pressure": 2, "serpentide-whirlpool-grave": 1, "serpentide-thunderhead": 2, "serpentide-royal-typhoon": 3, "serpentide-drowned-kingdom": 4, "mosslet-old-growth": 5, "noctyst-hanging-mountain": 1, "blossom-tornado": 3 };
+const GATHER = { "sproutodon-thorn-cage": 1, "uvee-solar-flare": 1, "uvee-moon-tide": 2, "chipcub-continental-crush": 5, "mu-moonfall-nova": 1, "spinlet-cinder-cyclone": 2, "gravlet-heart-of-stone": 5, "aquari-trench-pressure": 2, "serpentide-whirlpool-grave": 1, "serpentide-thunderhead": 2, "serpentide-royal-typhoon": 3, "serpentide-drowned-kingdom": 4, "mosslet-old-growth": 5, "noctyst-hanging-mountain": 1, "blossom-tornado": 3 };
 function twist(id, technique, text) {
   const area = text && GATHER[technique.id];
   if (area) { const [wind, run, , hits, end] = text.split("|").map(p => p.trim()), stance = words(end).at(-1).split(".")[0], coil = words(wind)[0].split(".")[0], out = [area === 5 ? wind : wind + " " + coil, run, ["", stance + ".hop", stance + ".turn", stance + ".hop " + coil + ".coil", coil + ".coil " + stance + ".turn", coil + ".flip"][area], hits, end].join(" | "); return validTrack(id, out) ? out : text; }
@@ -178,6 +181,8 @@ export function drawnTrack(id, action, count = 1) {
     if (own) return own;
     // Down into the ground, along under it, and up through it.
     if (technique.dig) { const [wind, run, , hits, end] = s.ram.split("|"), pose = words(run)[0], under = pose && pose !== "r" ? pose : words(wind)[0].split(".")[0], out = words(hits)[0].split(">").at(-1).split(".")[0]; return `${wind.trim().split(/\s+/)[0].split(".")[0]}.sink | ${under} tunnel | ${under}.sink | ${out}.rise.claw | ${end.trim()}`; }
+    // The biggest move of an element takes its time: it gathers, looks up, and brings it down.
+    if (technique.ultimate) { const [wind, , , hits, end] = s.field.split("|").map(p => p.trim()), coil = words(wind)[0].split(".")[0], stance = words(end).at(-1).split(".")[0], up = `${coil} ${coil}.coil ${stance}.lift | | ${stance}.hang | ${hits} | ${end}`, plain = `${coil} ${coil} ${coil} | | ${stance}.hop | ${hits} | ${end}`; return validTrack(id, up) ? up : plain; }
     if (action.kind === "defense") return null;
     const role = LIBRARY[technique.motion] || { strike: "strike", heavy: "ram", cast: "shoot" }[technique.clip] || "strike";
     if (action.kind === "melee" && !["strike", "ram"].includes(role)) return another(id, "ram", technique, s.ram);
@@ -279,7 +284,11 @@ export function actionPose(id, action, count = 1) {
     return compose(s.guards?.[techniqueIdentity(action.technique)] || s.guard, { sx: 1 + .10 * spring(e, 10, 24) + .008 * Math.sin(e * 8), sy: 1 - .10 * spring(e, 10, 24) - .008 * Math.sin(e * 8) });
   }
   const track = parseTrack(text), marks = marksOf(action);
-  const melee = action.kind === "melee";
+  const melee = action.kind === "melee", whirl = whirlOf(id, action);
+  if (whirl && t < Math.max(action.landed ? 0 : action.liveUntil || 0, marks.at(-1)) + .10 && (action.phase !== "startup" || !track.run && t > .04)) {
+    const s = action.phase === "approach" ? action.approachTime || 0 : .5 + action.t, fast = whirl.rate * (1 + .3 * ((action.rev || 1) - 1));
+    return compose(whirl.poses[Math.floor(s * fast) % whirl.poses.length], { dy: whirl.hover || 0, dx: .02 * Math.sin(s * 23), rot: (whirl.tilt || 0) + .03 * Math.sin(s * 31), sx: 1 + .03 * Math.sin(s * 40), sy: 1 - .03 * Math.sin(s * 40), ghosts: whirl.ghosts ?? .5 });
+  }
   if (melee && action.phase === "startup") return spread(track.wind, t, 0, STARTUP, d, "coil");
   if (melee && action.phase === "approach" && track.run) return stride(action.air && track.run.pose !== "r" && track.run.gait !== "slither" ? { pose: track.run.pose, gait: "glide" } : track.run, (action.approachTime || 0) + .02);
   const snaps = hitTimes(action);
@@ -365,6 +374,7 @@ export function sheetsUsed(id, techniques = []) {
   const s = tracksOf(id), used = new Set("ab");
   if (!s) return [];
   const add = text => { if (text) for (const code of text.match(/[a-z](?=\d)|r(?= run)/g) || []) used.add(code); };
+  for (const t of techniques) if (t?.whirl && sheetsFor(id).includes(t.whirl.poses[0][0])) used.add(t.whirl.poses[0][0]);
   [...s.basic, s.charged, s.burst, s.dodge, ...Object.values(editsFor(id)), ...techniques.flatMap(t => [trackFor(id, { technique: t, kind: t.kind || "melee", move: t.clip, animationClip: t.animationClip }), s.guards?.[techniqueIdentity(t)]])].forEach(add);
   return [...used].filter(code => sheetsFor(id).includes(code)).map(code => "pose-" + code);
 }

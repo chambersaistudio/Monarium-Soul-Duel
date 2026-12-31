@@ -12,6 +12,7 @@
 import { SKYBORNE, BODIES, BURST, SHAPES, bodyTracks, boost, line, on_, while_ } from "./line-kit.js";
 import { PILLAR_GROWN, PILLAR_LINES } from "./pillar-lines.js";
 import { WILD_GROWN, WILD_LINES } from "./wild-lines.js";
+import { CREW_GROWN, CREW_LINES, CREW_STAGED, CREW_TRACKS } from "./crew-lines.js";
 export const TEAM_LINES = {
   // ── Moon ──
   mu: line("kicks", {
@@ -29,10 +30,13 @@ export const TEAM_LINES = {
       ["Crescent Beam", "Light", 32, 33, 8, "breath", "The moon on Mu’s forehead lights up and fires one big beam."]],
     lessons: [["mirror-halo", 15, "Mirror Halo", "Light", 0, 16, 12, "ward", "Rings of moonlight circle Mu. It takes 25% less damage for 8 seconds.", { boost: { guard: .75, left: 8 } }],
       ["heavy-moon", 28, "Heavy Moon", "Cosmic", 32, 27, 7.5, "stomp", "Mu makes the ground pull ten times harder. It drags the target closer and lowers their defense.", { category: "Special", look: "hole", push: -.08, effect: { weaken: { guard: 1.15, left: 6 } } }],
+      ["gravity-pull", 38, "Come Here", "Cosmic", 26, 24, 7.5, "bolt", "Mu crooks one finger, and you fall toward it. It drags the target right up close.", { since: 327, look: "hole", push: -.30, projectileSpeed: 1.3, track: "a6 | | | a2.recoil | b1" }],
       ["moonfall-nova", 45, "Moonfall Nova", "Light", 45, 36, 11, "sky", "A whole moon’s worth of light falls on one spot. Stuns for a moment.", { duration: 1.7, effect: { condition: "stun", duration: .3 } }]],
     coverage: [["Dark", "bolt"], ["Ice", "twins"], ["Wind", "wave"], ["Dark", "field"]], finish: ["hole", "void", ["star"], ["LUNAR", "SINGULARITY"]],
     look: { style: "light", muzzle: .32, home: "light" }, feet: 2.8,
     stages: [["mueclis", "Mueclis", "Mu stopped running from close fights. It gave up some power to learn how to punch.", 4.2, { stats: { attack: 2.15, specialAttack: .86, defense: 1.35, specialDefense: 1.15, speed: .92 } }]],
+    late: [["drifting-holes", 75, "Drifting Holes", "Cosmic", 0, 42, 16, "sky", "Mu lets three small black holes go, and they drift toward you, one after another. If one reaches you, it pulls you in.", { kind: "support", category: "Special", icon: "burst", hurts: 48, contacts: [.42], duration: 1.2, zone: { type: "hole", radius: .055, time: 9, count: 3 }, profile: { range: "Long", travel: 0 } }],
+      ["zero-gravity", 85, "Weight of the Moon", "Cosmic", 0, 88, 24, "sing", "For 5 seconds, everything close to Mu weighs as much as a moon. Whoever is inside moves and attacks in slow motion, and the field goes where Mu goes.", { costShare: .75, needs: 2, icon: "burst", zone: { type: "gravity", radius: .40, time: 5 } }]],
   }),
   // ── Amari ──
   spinlet: line("beast", {
@@ -178,10 +182,10 @@ export const TEAM_LINES = {
     look: { style: "crystal", muzzle: .30, home: "stone" }, feet: 4.1, stages: [],
   }),
   // ── Someone who never had a choice ──
-  gravarok: line("winged", {
-    name: "Gravarok", elements: ["Stone", "Steel"], role: "Stone dragon", taxonomy: "Drake", color: "#b9ae97", fx: "stone", archetype: "Physical", tempo: 1.9, body: { second: "lunge.horn", gait: "dash", dive: "claw", last: "a5.sweep.tail" },
+  gravlet: line("beast", {
+    name: "Gravlet", elements: ["Stone", "Steel"], role: "Stone dragon", taxonomy: "Drake", color: "#b9ae97", fx: "stone", archetype: "Physical", tempo: 3.4, body: { second: "lunge.horn", last: "a5.sweep.tail" },
     base: [118, 66, 68, 40, 46, 26], caps: ["Claws", "Horn", "Wings", "Mouth", "Armor", "Sturdy", "Resilient"], rarity: "Ultra Rare", reserve: 90,
-    notes: "A dragon of cracked stone, held together with steel. It’s been hurt many times, and it still stands in front of its Bonder.",
+    notes: "It fell off a shelf once and put itself back together. It’s been very proud of the cracks ever since.",
     ability: ["Old Armor", {}, "Physical attacks hurt 7% less.", { while: [{ against: { category: "Physical" }, guard: .93 }] }],
     abilities: [["still-standing", "Still Standing", "Once per duel, a hit that would knock it out leaves it with 1 health.", on_({ event: "faint", once: true, do: { survive: true } })],
       ["nothing-to-lose", "Nothing to Lose", "Below 40% health, it hits 20% harder.", while_({ when: { hpBelow: .4 }, power: 1.2 })]],
@@ -195,7 +199,8 @@ export const TEAM_LINES = {
       ["cliff-dive", 28, "Cliff Dive", "Stone", 34, 28, 8, "dive", "Flies up slowly. Comes down fast."],
       ["heart-of-stone", 45, "Heart of Stone", "Stone", 46, 36, 11, "stomp", "Puts everything it has left into one hit. Lowers the target’s defense.", { duration: 1.7, effect: { weaken: { guard: 1.15, left: 6 } } }]],
     coverage: [["Fire", "breath"], ["Steel", "ram"], ["Dark", "claws"]], finish: ["rise", "stone", ["rock"], ["LAST", "STAND"]],
-    look: { style: "stone", muzzle: .34, home: "stone" }, feet: 5, stages: [],
+    look: { style: "stone", muzzle: .34, home: "stone" }, feet: 2.2,
+    stages: [["gravenor", "Gravenor", "It’s learning to fly. The ground isn’t ready.", 4], ["gravarok", "Gravarok", "A dragon of cracked stone, held together with steel. It’s been hurt many times, and it still stands in front of its Bonder.", 6]],
   }),
   // ── Liora ──
   solynx: line("baby", {
@@ -232,7 +237,8 @@ export const TEAM_LINES = {
       ["stardust-shower", 28, "Stardust Shower", "Cosmic", 31, 26, 7, "volley", "Three handfuls of stardust, straight from the trunk."],
       ["trumpet-of-dawn", 45, "Trumpet of Dawn", "Light", 43, 34, 10, "breath", "One note so bright that you can see it.", { duration: 1.65 }]],
     coverage: [["Flora", "wave"], ["Water", "twins"], ["Wind", "wave"], ["Flora", "field"]], finish: ["bloom", "light", ["star", "petal"], ["PARADE", "OF STARS"]],
-    look: { style: "light", muzzle: .28, home: "light" }, feet: 2.3, stages: [],
+    look: { style: "light", muzzle: .28, home: "light" }, feet: 2.3,
+    stages: [["monarion", "Monarion", "It walks in the dew before sunrise and leaves small stars in its footprints.", 4.4], ["monarium", "Monarium", "The old stories say the first Bonder met one just like this. The old stories don’t say what it said.", 6.4]],
   }),
   // ── Renzo ──
   flareodon: line("beast", {
@@ -397,6 +403,7 @@ export const TEAM_LINES = {
   }),
   ...PILLAR_LINES,
   ...WILD_LINES,
+  ...CREW_LINES,
 };
 
 // Grown stages whose body moves differently from their young form: a cub that learns to
@@ -405,6 +412,7 @@ export const TEAM_LINES = {
 const GROWN = {
   ...PILLAR_GROWN,
   ...WILD_GROWN,
+  ...CREW_GROWN,
   webburn: ["spinlet", "float", { hand: "tail", second: "lunge.tail", gait: "hop", ground: "stomp", last: "a5.sweep.tail" }, 2.2],
   arachnixor: ["spinlet", "claws", { hand: "claw", second: "lunge.claw", last: "a5.lunge.blade", dive: "claw", gait: "glide", floats: true }, 2.8],
   coralyth: ["corali", "winged", {}, 2.6], stormtalon: ["boltling", "winged", { gait: "glide", last: "a5.sweep.wing", dive: "kick" }, 2.8],
@@ -421,6 +429,7 @@ const GROWN = {
 // b7 on some sheets is a mouth or an overhead grip, so the dive names what lands.
 // Moves of those older lines that deserve their own staging.
 const STAGED = {
+  ...CREW_STAGED,
   golemoss: { "mosslet-landslide-fist": "a1 a1 | a3 dash | a3 | a5.lunge.fist | b1" },
   frostrend: { "frost-pounce": "a1 | a4 leap | a4.hop | b7.slam.fist | b1" }, gemorax: { "gemora-3": "a1 b4.turn | | | b6.recoil b6.recoil b6.recoil | b1", "gemora-2": "a1 | | b4.turn | a5.sweep.tail | b1" },
   sylvatitan: { "vine-snare": "a6 b6 | | | b3.plant.fist | b1" }, thornadon: { "vine-snare": "a6 b6 | | | b3.plant.fist | b1" },
@@ -432,4 +441,4 @@ export const STAGE_TRACKS = Object.fromEntries(Object.entries(GROWN).map(([skin,
   // Moves and lessons are both looked up as "tidelet-…". A move staged by hand keeps its staging: every sheet has the same sixteen poses.
   for (const [key, shape, byHand] of from?.shapes || []) moves[base + "-" + key] = STAGED[skin]?.[base + "-" + key] || (byHand ? typeof key === "number" ? from.tracks.moves[key] : from.mastery.find(row => row[0] === key)[3] : SHAPES[shape][1](b));
   return [skin, { ...bodyTracks(b, tempo), moves, burst: OWN_BURST[skin] || from?.own || BURST }];
-}));
+}).concat(Object.entries(CREW_TRACKS)));

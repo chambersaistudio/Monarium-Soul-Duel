@@ -125,6 +125,7 @@ export function projectileRadiusFor(id, technique) {
   if (techniqueIdentity(technique) === "uvee-orbital-wave") return .09;
   if (techniqueIdentity(technique) === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;
+  if (technique?.spheres) return .105;
   if (technique?.motion === "slash" || (id === "miko" && !technique)) return .075;
   return id === "droplet" || id === "flarepaw" ? .075 : .065;
 }
@@ -153,7 +154,8 @@ const RUN_FROM = .18; // the part of a run-up before the first step
 // How fast an action's own clock runs until it launches (COMBAT.launch), and how many
 // seconds are left until then.
 export function launchRate(act) {
-  if (!act || act.hover || act.kind === "defense" || !COMBAT.launch[act.kind] && act.kind !== "melee") return 1;
+  // `patient`: the few that are meant to be seen coming (last lessons, Celestial Judgment).
+  if (!act || act.hover || act.technique?.patient || act.kind === "defense" || !COMBAT.launch[act.kind] && act.kind !== "melee") return 1;
   if (act.kind === "melee" && !planted(act)) {
     if (act.phase === "startup") return Math.max(1, RUN_FROM * act.duration / COMBAT.launch.run);
     return act.t / act.duration < act.contact ? COMBAT.windup[act.move === "signature" ? "signature" : act.technique ? "technique" : act.move] ?? 1 : 1;

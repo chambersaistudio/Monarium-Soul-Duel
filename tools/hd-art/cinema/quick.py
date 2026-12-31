@@ -25,28 +25,33 @@ LINES = {
     "bloomfawn": ("a6", "b5"), "duskhare": ("b6", "a4"), "chipcub": ("a4", "b6"), "glintcub": ("b5", "b7"), "lavyke": ("b4", "a6"),
     "nimbli": ("a4", "b4"), "zapolotl": ("b4", "b5"), "lambeau": ("b2", "b5"), "foamlet": ("b8", "b6"), "gemora": ("b6", "b5"),
     "fernix": ("a4", "b7"), "prismaris": ("b4", "a6"), "miko": ("b4", "a7"), "wispiki": ("b6", "a2"),
-    "shadynt": ("b6", "a2"), "voltigra": ("a6", "b5"), "vivix-dark": ("b6", "b3"), "vivix-light": ("b6", "a4"), "glacia": ("b6", "b3"),
+    "shadynt": ("b6", "a2"),  "vivix-dark": ("b6", "b3"), "vivix-light": ("b6", "a4"), "glacia": ("b6", "b3"),
     # Version 3.7
-    "mu": ("b6", "b7"), "spinlet": ("b8", "b6"), "corali": ("b6", "b7"), "voltiger": ("b6", "a2"), "boltling": ("b6", "b7"), "stellison": ("b8", "b6"), "luminox": ("b1", "b5"), "quartzen": ("b1", "b2"), "gravarok": ("b6", "b2"), "solynx": ("b6", "b5"), "monarum": ("b8", "b6"), "flareodon": ("b6", "a2"), "pyrumew": ("b8", "b6"), "kitserah": ("b8", "b6"), "lunyx": ("b6", "a2"), "lunepi": ("b6", "b5"), "aurelle": ("b8", "b6"), "vivix": ("b8", "a2"), "inferx": ("b1", "a2"),
+    "mu": ("b6", "b7"), "spinlet": ("b8", "b6"), "corali": ("b6", "b7"), "voltiger": ("b6", "a2"), "boltling": ("b6", "b7"), "stellison": ("b8", "b6"), "luminox": ("b1", "b5"), "quartzen": ("b1", "b2"), "gravlet": ("b6", "b2"), "solynx": ("b6", "b5"), "monarum": ("b8", "b6"), "flareodon": ("b6", "a2"), "pyrumew": ("b8", "b6"), "kitserah": ("b8", "b6"), "lunyx": ("b6", "a2"), "lunepi": ("b6", "b5"), "aurelle": ("b8", "b6"), "vivix": ("b8", "a2"), "inferx": ("b1", "a2"),
     # Version 3.8: the Pillars' other partners and Damon's
     "tidelet": ("b6", "a2"), "aquari": ("b6", "b5"), "celphin": ("b6", "b5"), "serpentide": ("b6", "b5"), "mosslet": ("b6", "b2"), "noctyst": ("b6", "b5"), "vivix-flora": ("b6", "b5"), "puffri": ("b6", "b7"), "sylphox": ("b6", "a2"), "zephyroo": ("b6", "b7"), "halotus": ("b6", "b5"), "voltrix": ("b6", "b2"), "ragrin": ("b6", "b5"),
     # Version 3.26: the everyday Monari
     "nubin": ("b6", "b3"), "duskle": ("b6", "b5"), "ashkin": ("b6", "b5"), "boltit": ("b6", "b7"), "pebblit": ("b6", "b3"), "frostkit": ("b6", "b5"), "mossprig": ("b6", "b5"),
     "shadowkit": ("b6", "a2"), "cosmit": ("b6", "b5"), "peblune": ("b6", "b5"), "reedstep": ("b6", "b2"), "rubblet": ("b6", "b3"), "mistowl": ("b6", "b5"), "thornfawn": ("b6", "b2"),
     "pinmant": ("b6", "b7"), "coalboar": ("b6", "b2"), "veltin": ("b6", "b2"), "noctolin": ("b6", "b3"), "kryss": ("b6", "b5"), "lunaraft": ("b6", "b7"), "chronibun": ("b6", "b5"),
+    # Version 3.27: the crews
+    "lumikid": ("b6", "b5"), "fernling": ("b6", "a2"), "breezfur": ("b6", "b7"), "rhinkit": ("b6", "b2"), "splashit": ("b6", "a2"), "arclaw": ("b6", "a2"), "joltling": ("b6", "b5"),
+    "lunaire": ("b6", "b7"), "cindralis": ("b6", "b5"), "nebul": ("b6", "b5"), "voltabby": ("b6", "a2"),
     # Only for the grown starters: they share their young form's hand-made movie idea, drawn in code.
-    "droplet": ("b6", "b7"), "flarepaw": ("b6", "b5"), "sproutodon": ("b6", "b2"), "umbrelette": ("b1", "a2"),
+    "uvee": ("b6", "b5"), "droplet": ("b6", "b7"), "flarepaw": ("b6", "b5"), "sproutodon": ("b6", "b2"), "umbrelette": ("b1", "a2"),
 }
 STAGES = {"flareodon": ["scorchodon"], "tidelet": ["tidelash"], "aquari": ["aquarion"], "mosslet": ["golemoss", "gaialith"], "puffri": ["airi", "skyri"], "zephyroo": ["zephyrael"], "voltrix": ["voltrikane", "flarevoltus"], "ragrin": ["harlegrin", "maligrin"],
           "miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "shadynt": ["shadrift", "shadereave"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
           "chipcub": ["riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
           "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"], "gemora": ["gemorax"],
           "mu": ["mueclis"], "spinlet": ["webburn", "arachnixor"], "corali": ["coravyn", "coralyth"], "voltiger": ["thundrileon", "thundrileon-attack"], "boltling": ["stormtalon"], "stellison": ["amplaris"], "pyrumew": ["pyranima"], "kitserah": ["seraphox"], "lunyx": ["lunarok"], "lunepi": ["lunepir", "lunovir"], "aurelle": ["aurelis", "aurelion"], "inferx": ["inferx-reaper", "hell-sovereign"], "droplet": ["frostrend", "glaciarion"], "flarepaw": ["pyrotorch", "inferlore"], "sproutodon": ["thornadon", "sylvatitan"], "umbrelette": ["umbrevane", "umbralord"]}
+STAGES |= {"lumikid": ["rubilith", "solenoris"], "fernling": ["verdrake", "gladiaroth"], "breezfur": ["skystrike"], "rhinkit": ["ferrohorn", "bastorhin"], "splashit": ["ripperun", "shadowfin"],
+           "joltling": ["drakolt", "thundrax"], "voltabby": ["voltigra"], "gravlet": ["gravenor", "gravarok"], "voltkit": ["lynxor", "voltlynx"], "monarum": ["monarion", "monarium"], "uvee": ["astriven", "astriven-divine"]}
 STAGES |= {"nubin": ["nubolt", "nubrant"], "duskle": ["raveloop"], "ashkin": ["cindermolt"], "boltit": ["rivenspar"], "pebblit": ["cragmole"],
            "frostkit": ["sleetrin"], "mossprig": ["brushare"], "shadowkit": ["noctfel"], "cosmit": ["nebulisk"], "reedstep": ["tallcrest", "praisong"],
            "rubblet": ["basalisk", "monolisk"], "mistowl": ["borealune"], "thornfawn": ["brambuck", "grovehart"], "pinmant": ["shearmantis", "ferrimantis"], "coalboar": ["furnatusk"],
            "veltin": ["veltorn", "velmere"], "noctolin": ["umbraplate"], "kryss": ["venshad", "noxkra"], "lunaraft": ["astravane"], "chronibun": ["temporun", "aevorite"]}
-GROWN_ONLY = {"miko", "droplet", "flarepaw", "umbrelette"}  # the young form has its own movie
+GROWN_ONLY = {"uvee", "miko", "droplet", "flarepaw", "umbrelette"}  # the young form has its own movie
 SKINS = {skin: line for line in LINES for skin in ([] if line in GROWN_ONLY else [line]) + STAGES.get(line, [])}
 # Head box on the ready stance: left, top, side, as shares of the figure's longer edge.
 HEAD = {"voltkit": (180, 10, 160), "pangnor": (195, 30, 145), "pufflet": (135, 0, 205), "sparail": (130, 0, 210), "budzap": (95, 70, 187), "bloomfawn": (0, 10, 187),
@@ -69,6 +74,9 @@ HEAD |= {"aevorite": (144, 11, 149), "ashkin": (184, 23, 155), "astravane": (184
          "pinmant": (86, 63, 184), "praisong": (190, 0, 121), "raveloop": (184, 69, 98), "reedstep": (98, 17, 172), "rivenspar": (149, 6, 172), "rubblet": (132, 0, 207), "shadowkit": (109, 23, 207), "shearmantis": (34, 29, 132),
          "sleetrin": (190, 17, 149), "tallcrest": (138, 0, 126), "temporun": (161, 57, 126), "thornfawn": (109, 29, 155), "umbraplate": (161, 0, 144), "velmere": (190, 40, 132), "veltin": (144, 23, 149), "veltorn": (207, 23, 138),
          "venshad": (167, 0, 144)}
+
+# Version 3.27
+HEAD |= {"lumikid": (101, 64, 197), "rubilith": (106, 32, 154), "solenoris": (101, 74, 117), "fernling": (74, 0, 175), "verdrake": (143, 5, 138), "gladiaroth": (128, 5, 138), "lynxor": (175, 21, 170), "voltlynx": (212, 11, 133), "voltabby": (159, 0, 154), "monarion": (106, 21, 181), "monarium": (128, 5, 159), "breezfur": (181, 0, 159), "skystrike": (96, 0, 143), "rhinkit": (42, 0, 212), "ferrohorn": (96, 21, 154), "bastorhin": (138, 5, 133), "arclaw": (85, 11, 154), "splashit": (96, 80, 218), "ripperun": (186, 96, 154), "shadowfin": (212, 74, 128), "joltling": (133, 42, 197), "drakolt": (181, 32, 143), "thundrax": (170, 16, 122), "lunaire": (143, 0, 112), "cindralis": (133, 21, 154), "nebul": (32, 11, 186), "astriven": (159, 16, 133), "astriven-divine": (170, 11, 133), "gravlet": (138, 0, 202), "gravenor": (181, 0, 165), "umbrevane": (80, 16, 138), "umbralord": (96, 11, 133), "ferrimantis": (128, 32, 122), "velmere": (159, 58, 143)}
 
 # The same for grown stages, measured on a 512 px battle canvas.
 PORTRAIT = {"mirox": (150, 50, 210), "volkrax": (225, 110, 240), "volkarax": (170, 90, 250), "galefang": (225, 95, 220), "tempestik": (210, 95, 230), 

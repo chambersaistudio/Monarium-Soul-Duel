@@ -15,7 +15,7 @@ export const TIERS = Object.freeze([
 ]);
 export const RARITIES = Object.freeze(TIERS.map(t => t.name));
 // Ancient and Mythic on the older sheets are Ultra Rare.
-const SHEETS = Object.freeze({ flarepaw: 'Super Rare', droplet: 'Super Rare', sproutodon: 'Super Rare', umbrelette: 'Super Rare', miko: 'Super Rare', uvee: 'Ultra Rare', sparail: 'Rare', budzap: 'Rare', bloomfawn: 'Common', pangnor: 'Rare', duskhare: 'Super Rare', chipcub: 'Rare', glintcub: 'Rare', prismaris: 'Ultra Rare', lavyke: 'Super Rare', pufflet: 'Rare', nimbli: 'Ultra Rare', zapolotl: 'Rare', lambeau: 'Rare', foamlet: 'Rare', voltkit: 'Rare', gemora: 'Super Rare', fernix: 'Rare', wispiki: 'Ultra Rare', shadynt: 'Super Rare', voltigra: 'Super Rare', 'vivix-dark': 'Ultra Rare', 'vivix-light': 'Ultra Rare', glacia: 'Ultra Rare', ...Object.fromEntries(Object.entries(NEW_LINES).filter(([, line]) => line.rarity).map(([id, line]) => [id, line.rarity])), pyrumew: 'Ultra Rare' });
+const SHEETS = Object.freeze({ flarepaw: 'Super Rare', droplet: 'Super Rare', sproutodon: 'Super Rare', umbrelette: 'Super Rare', miko: 'Super Rare', uvee: 'Ultra Rare', sparail: 'Rare', budzap: 'Rare', bloomfawn: 'Common', pangnor: 'Rare', duskhare: 'Super Rare', chipcub: 'Rare', glintcub: 'Rare', prismaris: 'Ultra Rare', lavyke: 'Super Rare', pufflet: 'Rare', nimbli: 'Ultra Rare', zapolotl: 'Rare', lambeau: 'Rare', foamlet: 'Rare', voltkit: 'Rare', gemora: 'Super Rare', fernix: 'Rare', wispiki: 'Ultra Rare', shadynt: 'Super Rare', 'vivix-dark': 'Ultra Rare', 'vivix-light': 'Ultra Rare', glacia: 'Ultra Rare', ...Object.fromEntries(Object.entries(NEW_LINES).filter(([, line]) => line.rarity).map(([id, line]) => [id, line.rarity])), pyrumew: 'Ultra Rare' });
 let chosen = {}, roster = null; const nature = {};
 export const sheetRarity = id => RARITIES.includes(SHEETS[id]) ? SHEETS[id] : 'Rare';
 export const rarityOf = id => chosen[id] || sheetRarity(id);
@@ -38,7 +38,9 @@ function settle(ids = Object.keys(roster || {})) { for (const id of ids) roster[
 export function balanceRoster(monari) { roster = monari; for (const id of Object.keys(monari)) nature[id] = { ...monari[id].stats }; settle(); }
 // What the creator chose. Anything that isn't a Monari and a rarity is left out.
 export function acceptRarities(list) {
-  const next = {}; for (const row of Array.isArray(list) ? list : []) if (roster && Object.hasOwn(roster, String(row?.id)) && RARITIES.includes(row.rarity) && row.rarity !== sheetRarity(row.id)) next[row.id] = row.rarity;
+  // Two lines are filed under their young forms since 3.27; what he chose for them before still counts.
+  const now = { voltigra: 'voltabby', gravarok: 'gravlet' }, rows = (Array.isArray(list) ? list : []).map(row => row && now[row.id] ? { ...row, id: now[row.id] } : row);
+  const next = {}; for (const row of rows) if (roster && Object.hasOwn(roster, String(row?.id)) && RARITIES.includes(row.rarity) && row.rarity !== sheetRarity(row.id)) next[row.id] = row.rarity;
   const touched = Object.keys(roster || {}).filter(id => next[id] !== chosen[id]); chosen = next; settle(touched); return touched;
 }
 // Two phones only play each other with the same rarities (online.js). '' while nothing was changed.

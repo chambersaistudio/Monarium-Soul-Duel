@@ -42,11 +42,11 @@ march: spinlet-3 duskle-last-light mistowl-3
 wide: monarum-3 lavyke-caldera library-flora-8 solynx-camera-flash lunyx-eclipse-leap quartzen-3 voltiger-skyfall-roar lambeau-3 nubin-3
 swirl: uvee-event-horizon inferx-black-inferno library-water-8 vivix-dark-black-ring mossprig-ancient-meadow pebblit-3
 fall: mu-heavy-moon lunepi-night-of-misfortune kitserah-seraph-flare mu-moonfall-nova noctyst-hanging-mountain zapolotl-monsoon-voltage lunaraft-3
-echo: noctyst-1 voltigra-skyfall-point ashkin-3 veltin-great-bell
+echo: noctyst-1 voltabby-skyfall-point ashkin-3 veltin-great-bell
 crown: wispiki-creepy-chorus pyrumew-3 glacia-silent-kingdom halotus-high-noon-lotus corali-3 budzap-thunder-garden
 close: sproutodon-thorn-cage boltling-eye-of-thunder aquari-trench-pressure cosmit-3
-triple: ragrin-3 gravarok-3 luminox-3 stellison-thousand-stings coalboar-mine-collapse
-pillar: spinlet-volcano-nest aurelle-3 gravarok-heart-of-stone voltkit-skybreaker aquari-3 sylphox-roof-of-the-world
+triple: ragrin-3 gravlet-3 luminox-3 stellison-thousand-stings coalboar-mine-collapse
+pillar: spinlet-volcano-nest aurelle-3 gravlet-heart-of-stone voltkit-skybreaker aquari-3 sylphox-roof-of-the-world
 duet: vivix-champion-slam gemora-geode-slam rubblet-3
 
 magnet: library-steel-8
@@ -63,7 +63,7 @@ rise: aurelle-1 uvee-starlight-mend mosslet-morning-dew vivix-warm-up chipcub-di
 rain: uvee-wishing-star nimbli-wishing-star bloomfawn-dew-blessing glacia-snow-mantle foamlet-rain-song library-ice-9
 rays: glintcub-sunbathe inferx-blood-moon voltrix-overdrive sproutodon-photosynthesis voltkit-overcharge library-light-9 reedstep-morning-choir cosmit-1
 beam: second-dawn vivix-dark-feed-the-dark kitserah-cleansing-fire fernix-sun-greeting pangnor-lightning-rod boltling-updraft library-thunder-9 veltin-2 pinmant-sharpen cosmit-event-pillow
-gather: vivix-light-good-morning shadynt-pocket-dark miko-inner-stillness voltigra-storm-breath sylphox-borrowed-breath library-dark-9 mossprig-1 peblune-shut-the-hatch
+gather: vivix-light-good-morning shadynt-pocket-dark miko-inner-stillness voltabby-storm-breath sylphox-borrowed-breath library-dark-9 mossprig-1 peblune-shut-the-hatch
 ripple: ground-light ground-cosmic ground-dark ground-flora ground-stone ground-thunder ground-water library-water-9
 halo: mu-mirror-halo pyrumew-clear-mind lunyx-moonlit-focus voltiger-crown-of-sparks aquari-moon-tide luminox-mirror-orbs library-cosmic-9 kryss-hypnosis mistowl-moon-snow
 wings: solynx-golden-wings take-flight
@@ -76,6 +76,26 @@ dome: celphin-pearl-veil stellison-calm-tide umbrelette-eclipse-veil spinlet-sil
 bloom: halotus-1 bloomfawn-1 library-flora-9 chronibun-rewind
 fountain: halotus-clear-sky bloomfawn-eternal-spring serpentide-shed-skin boltit-oil-change lunaraft-moon-drift
 sign: parting-gift stellison-1 lunepi-cheeky-grin lambeau-fluff-up
-panes: prismaris-prism-field wispiki-playful-copies quartzen-crystal-wall gravarok-steel-plates mosslet-2 aquari-2 library-steel-9 thornfawn-thicket
+panes: prismaris-prism-field wispiki-playful-copies quartzen-crystal-wall gravlet-steel-plates mosslet-2 aquari-2 library-steel-9 thornfawn-thicket
+
+helix: cindralis-0 arclaw-1 lumikid-thousand-panes
+fan: cindralis-morning-star joltling-3
+gather: cindralis-hearth-song
+double: cindralis-1 rhinkit-1
+close: slow-burn
+duet: cindralis-3
+march: lumikid-3
+fumes: toxic-cloud
+skip: evil-eye
+scissor: splashit-1
+wings: nebul-thin-air
+wide: splashit-black-tide
+echo: nebul-burnt-offering
+lob: joltling-1
+cloud: voltabby-1
+rise: joltling-ozone
+chase: breezfur-1 fernling-1 lunaire-twin-moons lunaire-1 lumikid-1 nebul-3
+needle: pyrumew-mind-crush lumikid-last-hymn
+split: soaking-mist
 `);
 export const lookOf = technique => technique ? LOOKS[technique.variantOf ? technique.id : technique.id] || LOOKS[technique.variantOf] || "plain" : "plain";

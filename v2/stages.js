@@ -28,11 +28,15 @@ const LINES = {
   flarepaw: [["pyrotorch", "Pyrotorch", true, "His palms burn all the time now. He has stopped shaking hands."], ["inferlore", "Inferlore", true, "A grandmaster of fire. Every strike is slow to start and impossible to stop."]],
   sproutodon: [["thornadon", "Thornadon", true, "The little sprout became a whole bush. He still says sorry after every hit."], ["sylvatitan", "Sylvatitan", true, "A walking forest. Birds build nests on him, and he lets them."]],
   umbrelette: [["umbrevane", "Umbrevane", true, "The shadows used to follow Umbrelet. Now they listen."], ["umbralord", "Umbralord", true, "Strong enough to scare anyone, and still Amari’s best friend."]],
+  voltkit: [["lynxor", "Lynxor", true, "It hunts storms for fun. So far the storms are losing."], ["voltlynx", "Voltlynx", true, "The thunder isn’t behind it. The thunder is what it’s wearing."]],
+  uvee: [["astriven", "Astriven", true, "It grew up between the stars, and it still comes when Erix calls."]],
   ...fromLines(line => line.stages.map(([id, name, summary, , extra]) => [id, name, true, summary, extra])),
 };
 export const STAGES = Object.freeze(Object.fromEntries(Object.entries(LINES).map(([base, forms]) =>
   [base, forms.map(([id, name, art, summary = "", extra = {}], n) => ({ id, name, art, summary: STAGE_WORDS[id] || STAGE_WORDS[name] || summary, base, stage: n + 2, level: STAGE_LEVEL[n + 2], ...extra }))])));
-export const STAGE_BASE = Object.freeze(Object.fromEntries(Object.values(STAGES).flat().filter(s => s.art).map(s => [s.id, s.base])));
+// Bodies that only an awakening shows (awaken.js): drawings of a line, but never a stage of it.
+const AWAKE_SKINS = [["astriven-divine", "uvee"]];
+export const STAGE_BASE = Object.freeze(Object.fromEntries([...Object.values(STAGES).flat().filter(s => s.art).map(s => [s.id, s.base]), ...AWAKE_SKINS]));
 export const stagesOf = id => STAGES[id] || [];
 const playable = (id, level = Infinity) => { let n = 1; for (const s of stagesOf(id)) { if (!s.art || level < s.level) break; n = s.stage; } return n; };
 // The highest stage a partner of this level can enter.

@@ -119,13 +119,15 @@ FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (33
          # Version 3.26
          "aevorite": (290, 0, 550), "ashkin": (480, 170, 510), "astravane": (480, 80, 400), "basalisk": (470, 10, 490), "boltit": (270, 0, 690), "borealune": (290, 40, 440),
          "brambuck": (330, 0, 540), "brushare": (320, 0, 620), "chronibun": (200, 10, 680), "cindermolt": (600, 250, 420), "coalboar": (380, 50, 640), "cosmit": (180, 20, 780),
-         "cragmole": (530, 220, 460), "duskle": (300, 110, 590), "ferrimantis": (420, 0, 380), "frostkit": (405, 0, 615), "furnatusk": (440, 90, 584), "grovehart": (470, 0, 470),
+         "cragmole": (530, 220, 460), "duskle": (300, 110, 590), "ferrimantis": (380, 60, 400), "frostkit": (405, 0, 615), "furnatusk": (440, 90, 584), "grovehart": (470, 0, 470),
          "kryss": (360, 0, 540), "lunaraft": (300, 90, 420), "mistowl": (250, 0, 680), "monolisk": (520, 30, 470), "mossprig": (260, 0, 700), "nebulisk": (400, 20, 520),
          "noctfel": (460, 0, 540), "noctolin": (600, 290, 420), "noxkra": (420, 0, 500), "nubin": (290, 0, 670), "nubolt": (440, 0, 510), "nubrant": (500, 0, 480),
          "pebblit": (405, 50, 615), "peblune": (190, 170, 680), "pinmant": (330, 0, 640), "praisong": (480, 0, 430), "raveloop": (440, 310, 420), "reedstep": (400, 0, 500),
          "rivenspar": (470, 0, 510), "rubblet": (410, 60, 610), "shadowkit": (290, 0, 690), "shearmantis": (290, 10, 440), "sleetrin": (500, 0, 500), "tallcrest": (430, 0, 460),
-         "temporun": (340, 0, 520), "thornfawn": (320, 0, 570), "umbraplate": (460, 0, 430), "velmere": (440, 0, 520), "veltin": (400, 0, 530), "veltorn": (500, 30, 490),
-         "venshad": (420, 0, 470)}
+         "temporun": (340, 0, 520), "thornfawn": (320, 0, 570), "umbraplate": (460, 0, 430), "velmere": (480, 180, 460), "veltin": (400, 0, 530), "veltorn": (500, 30, 490),
+         "venshad": (420, 0, 470),
+         # Version 3.27
+         "lumikid": (250, 60, 560), "rubilith": (310, 150, 360), "solenoris": (390, 230, 310), "fernling": (350, 20, 460), "verdrake": (380, 10, 390), "gladiaroth": (420, 10, 400), "lynxor": (530, 180, 480), "voltlynx": (600, 190, 424), "voltabby": (510, 30, 430), "monarion": (420, 40, 500), "monarium": (380, 10, 470), "breezfur": (560, 150, 464), "skystrike": (370, 0, 400), "rhinkit": (300, 20, 540), "ferrohorn": (390, 10, 420), "bastorhin": (440, 0, 400), "arclaw": (330, 20, 430), "splashit": (320, 180, 640), "ripperun": (460, 250, 490), "shadowfin": (590, 250, 370), "joltling": (390, 60, 520), "drakolt": (490, 30, 420), "thundrax": (490, 10, 380), "lunaire": (460, 90, 380), "cindralis": (450, 50, 380), "nebul": (270, 10, 520), "astriven": (440, 90, 350), "gravlet": (360, 40, 600), "gravenor": (440, 20, 500), "umbrevane": (290, 0, 440), "umbralord": (350, 0, 400), "astriven-divine": (470, 60, 350)}
 
 
 def alone(face):
