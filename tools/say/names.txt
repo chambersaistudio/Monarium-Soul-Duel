@@ -62,8 +62,8 @@ shadereave|SHADE-reev|ʃˈAdɹˌiv
 vivix-dark|DARK VIV-ix|dˈɑɹk vˈɪvɪks
 vivix-light|LIGHT VIV-ix|lˈIt vˈɪvɪks
 glacia|GLAY-shuh|ɡlˈAʃə
-mu|MYOO|mjˈu
-mueclis|myoo-EK-liss|mjuˈɛklɪs
+mu|MOO|mˈuː
+mueclis|moo-EK-liss|mˌuːˈɛklɪs
 spinlet|SPIN-let|spˈɪnlət
 webburn|WEB-burn|wˈɛbˌɜɹn
 arachnixor|uh-RACK-nix-or|əɹˈæknɪksˌɔɹ
