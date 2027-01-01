@@ -30,7 +30,9 @@ import { equipTechnique as equip } from "./loadouts.js";
 import { DEX, dexEntry, orderedPartners } from "./rpg.js";
 import { ASCENSION, anchorStage, asStage, formName, isForm, needsStage, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
-import {REGIONS,region,rollEncounter,wildLevel} from "./regions.js";
+import {REGIONS,inDeep,region,rollEncounter,wildLevel} from "./regions.js";
+import {SECRETS,homeOf,isOpen} from "./secrets.js";
+import {rarityOf,tierOf} from "./rarity.js";
 import {DOING,GATES,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
 import {SONG,StoryTalk,chapterCard,note} from "./story/view.js";
 import "@fontsource/lilita-one/latin-400.css";
@@ -80,7 +82,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.30";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.31";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -545,6 +547,8 @@ function beginField() {
     wild: () => rivalPick(rivalPick(save.starter)),
     interact,
     encounter:offerWild,
+    riddle:hint,
+    opened:map=>{persist();note(1047,.8,.05,"sine");hint("Somewhere close by, the old arch wakes up. "+REGIONS[SECRETS[map].to].name+" is open!");},
     task:()=>tell(beatOf(save)?.done,finishBeat),
   });
   const scene = field;
@@ -609,11 +613,13 @@ function travel(map){
 function recover(){save.map="town";Object.assign(save,REGIONS.town.landmarks.camp);healTeam(save);persist();beginField();hint("Your whole team is healed");}
 function offerWild(){
   if(panel||!save.renzoDone||save.map==="town")return;
-  const record=rollEncounter(save.map,Math.random,!beatOf(save));if(!record)return;
+  const record=rollEncounter(save.map,Math.random,Boolean(field&&inDeep(save.map,field.pos.x,field.pos.y)));if(!record)return;
   record.level=wildLevel(save.map,record.level,save.partners[save.active].level);
   if(!save.seen.includes(record.id))save.seen.push(record.id);persist();
   const leave=()=>{if(field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}closePanel();};
-  modal("encounter",'<div class="result-art"><img src="'+portrait(record.id)+'" alt=""></div><h2>A wild '+monari[record.id].name+'!</h2><div class="chips">'+levelChip(record.level)+elementBadges(monari[record.id])+'</div><p>Win the duel, and you can ask it to join your team.</p><div class="result-actions">'+button("engage","Duel","gold","swords")+button("leave","Leave it alone")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
+  const tier=tierOf(record.id),rank=["Common","Rare","Super Rare","Ultra Rare","Legendary"].indexOf(rarityOf(record.id));
+  if(rank>=2)(rank>2?[523,659,784,1047,1319,1568]:[659,784,988]).forEach((p,i)=>setTimeout(()=>note(p,.5,.05,"sine"),i*(rank>2?120:90)));
+  modal("encounter",'<div class="result-art rare-'+rank+'" style="--tier:'+tier.color+'"><img src="'+portrait(record.id)+'" alt=""></div><h2>'+(rank>2?"Is that… "+monari[record.id].name+"?!":"A wild "+monari[record.id].name+"!")+'</h2><div class="chips"><span class="chip chip-rarity" style="--chip:'+tier.color+'"><i>'+icon("crest")+'</i><b>'+rarityOf(record.id)+'</b></span>'+levelChip(record.level)+elementBadges(monari[record.id])+'</div><p>'+(rank>2?"Hardly anybody has ever seen one. Win the duel, and you can ask it to join your team.":"Win the duel, and you can ask it to join your team.")+'</p><div class="result-actions">'+button("engage","Duel","gold","swords")+button("leave","Leave it alone")+'</div>',act=>{if(act==="engage")startBattle(save.active,record.id,"wild",record);else leave();});
 }
 function fieldStation(){
   const reported=submitResearch(save);healTeam(save);persist();renderFieldHUD();
@@ -680,6 +686,7 @@ function interact(location){
   if(!save.active){hint("Go see Dr. Ellis and choose a partner first");return;}
   if(Object.hasOwn(REGIONS,location)){travel(location);return;}
   if(location==="gate"){throughGate();return;}
+  if(location==="secret"){oldArch();return;}
   if(location==="tamara"){visitTamara();return;}
   if(location==="rest"){healTeam(save);persist();hint("Your whole team is healed");renderFieldHUD();return;}
   if(location==="scout"){offerWild();return;}
@@ -706,6 +713,13 @@ function interact(location){
     const record=encounterOptions(save,"grunt");
     story("obelisk_grunt","Obelisk Order operative","These Soul Sprites belong to the Obelisk Order now. Walk away, kid.",()=>startBattle(save.active,record.id,"grunt",record),"Free the Soul Sprites");return;
   }
+}
+// The old arch of a region: its riddle, or the way to the hidden place behind it (secrets.js).
+function oldArch(){
+  const secret=SECRETS[save.map];if(!secret)return;
+  if(!save.renzoDone){hint("It’s just an old arch. For now");return;}
+  const to=REGIONS[secret.to],open=isOpen(save,save.map),done=field?.riddle?.got.length||0,all=(secret.order||secret.spots).length;
+  modal("arch",'<div class="arch-sheet'+(open?" is-open":"")+'"><i aria-hidden="true"></i><h2>'+(open?to.name:"An old arch")+'</h2>'+(open?'<div class="chips">'+levelChip(to.levels[0]+"+")+'</div><p>Rare and strong Monari live here. The rarest ones hide in the grass that shines, far inside.</p>':'<p>Something is written on the stone.</p><blockquote>'+secret.riddle+'</blockquote>'+(done&&secret.way!=="wisp"?'<small>'+done+' of '+all+' so far</small>':''))+'</div><div class="result-actions">'+(open?button("enter","Step through","gold","wings")+button("leave","Not now"):button("leave","Let me look around","gold"))+'</div>',act=>{closePanel();if(act==="enter")travel(secret.to);});
 }
 // After the ending the gate can be walked through both ways, whenever the player likes.
 function throughGate(){
@@ -1054,7 +1068,7 @@ function startBattle(id, enemy, kind, record=null) {
   openLog(duel,record);
   duel.encounterRecord=record;
   if(training){const lesson=duel;lesson.coach=new Coach(lesson,app,()=>setTimeout(()=>{if(duel===lesson)endTraining(true);},700));}
-  if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||({ridge:"ridge",fen:"fen",verge:"verge"})[save.map]||"";}
+  if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||({ridge:"ridge",fen:"fen",verge:"verge"})[homeOf(save.map)]||"";}
   if(record?.title)duel.e.title=record.title;if(record?.story)duel.storyBeat=record.story;
   const encounter = duel;
   encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
@@ -1648,11 +1662,11 @@ function tick(t) {
         );
       const near = field.near;
       const where = screen.querySelector(".hud-place strong");
-      const area = Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
+      const area = near==="secret"?(isOpen(save,save.map)?"→ "+REGIONS[SECRETS[save.map].to].name:"An old arch"):Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)
-        btn.textContent = near==="story"?(storyOf(save).step===DOING?"Touch":"Talk"):(["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":"Interact";
+        btn.textContent = near==="story"?(storyOf(save).step===DOING?"Touch":"Talk"):(["arena","amari","erix","sera","grunt"].includes(near)||Object.hasOwn(BONDERS,near))?"Talk":Object.hasOwn(REGIONS,near)?"Travel":near==="scout"?"Scout":near==="rest"?"Rest":near==="camp"?"Talk":near==="secret"?"Look":"Interact";
     }
     else if (panel === "talk") field.linger(elapsed);
     if (field.ready) { field.draw(ctx, width, height); if (++fieldFrames % 4 === 0) field.warm(width, height); if (fieldFrames % 3 === 1) { const mini = screen.querySelector(".hud-map canvas"); if (mini) field.drawMini(mini); } keepPace(t); }

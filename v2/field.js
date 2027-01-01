@@ -13,6 +13,7 @@ import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, stroller, creature } from "./media.js";
 import { STROLLERS, WalkOns } from "./story/walk-on.js";
 import { findsOn } from "./items.js";
+import { Riddle, glimmers } from "./riddle.js";
 
 import { drawCel, MONARI_FRAME, BONDER_FRAME, STROLL_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
 
@@ -108,6 +109,7 @@ export class Field {
     this.exitWait = 1.2;
     this.size = { w: 390, h: 844 };
     this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people() });
+    this.riddle = new Riddle(this);
     this.tale();
     this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
     this.runner = null;
@@ -253,6 +255,7 @@ export class Field {
       if (past > 4 && aside < 44) { this.exitWait = 2.5; this.events.interact(name); break; }
     }
     this.live(dt, traveled);
+    if (!this.encounterPending) this.riddle.update(dt);
     // Something shining is picked up by walking over it. A full bag leaves it there.
     if (this.save.starter && traveled > 0) { const f = this.finds().find(f => distance(this.pos, f) < 15); if (!f) this.passed = ""; else if (this.passed !== f.key) { this.passed = f.key; if (this.events.find?.(f.key)) { this.found = null; note(784, .12, .05, "sine"); } } }
     const places=this.save.campaignRevision?Object.keys(this.landmarks):["camp","shrine","arena",...(this.save.stage>=3?["erix"]:[])];
@@ -364,7 +367,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g })), ...this.stagecraft(), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
+    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g })), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {
@@ -452,7 +455,7 @@ export class Field {
     const beat = this.save.campaignRevision && this.save.story ? beatOf(this.save) : null, here = beat?.map === this.map, story = this.save.story;
     if (beat || story) {
       ctx.save(); ctx.translate(-x, -y);
-      if (here || beat?.mood === "night" && ["siege"].includes(beat.id)) drawMood(ctx, { x, y, w: vw, h: vh }, this.time, { mood: here ? beat.mood : null, red: here && beat.red, shades: this.lamps ||= lampsOf(this.map) }, this.pos);
+      if (here || this.region.home || beat?.mood === "night" && ["siege"].includes(beat.id)) drawMood(ctx, { x, y, w: vw, h: vh }, this.time, { mood: here ? beat.mood : this.region.home ? { forest: "night", fen: "night", ridge: "dusk" }[this.region.home] : null, red: here && beat.red, shades: this.lamps ||= lampsOf(this.map) }, this.pos);
       if (story && hasLight(this.save)) drawLight(ctx, this.glow.x, this.glow.y, this.time, this.sing);
       ctx.restore();
     }

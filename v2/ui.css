@@ -427,3 +427,11 @@
  .battle-head .stands .live-marks{left:30px!important;top:calc(100% + 4px)}.battle-head .stands.foe .live-marks{left:auto!important;right:60px!important}
  .battle-head.online .stands.foe .owner{top:3px;right:calc(100% + 6px);max-width:150px}
 }
+
+/* How rare the one in front of you is, and the old arches (secrets.js). */
+.result-art[class*=rare-]{position:relative}.result-art:is(.rare-2,.rare-3,.rare-4)::before{content:"";position:absolute;z-index:0;inset:50% auto auto 50%;width:190px;height:190px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tier) 75%,#fff) 0,color-mix(in srgb,var(--tier) 60%,transparent) 38%,transparent 70%)}
+.result-art:is(.rare-3,.rare-4)::after{content:"";position:absolute;z-index:0;inset:50% auto auto 50%;width:250px;height:250px;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tier) 70%,#fff) 0 7deg,transparent 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:rare-turn 16s linear infinite}
+.result-art[class*=rare-] img{position:relative;z-index:1}@keyframes rare-turn{to{rotate:360deg}}
+.arch-sheet{display:grid;justify-items:center;gap:10px;text-align:center}.arch-sheet>i{width:58px;height:86px;border-radius:50%;border:3px solid #b9ccff88;background:radial-gradient(circle at 50% 55%,#5f78d833,#1a1440 72%)}.arch-sheet.is-open>i{border-color:#ffe7a0;background:radial-gradient(circle at 50% 55%,#fff,#ffe08a 18%,#7d52d6 55%,#2d1a72 82%);box-shadow:0 0 34px #ffdf8a88}
+.arch-sheet blockquote{margin:0;padding:12px 16px;border-radius:14px;background:#0c092099;box-shadow:inset 0 0 0 1px #ffffff22;font-size:16px;line-height:1.45;text-align:left;text-wrap:pretty}.arch-sheet p{margin:0;text-wrap:pretty}.arch-sheet small{color:#ffe2a4;font-weight:800}
+@media(prefers-reduced-motion:reduce){.result-art::after{animation:none!important}}

@@ -1,7 +1,8 @@
 // Team, summary, moves and Codex screens. Views only: main.js decides what a tap does.
 import {chip,bondChip,elementChips,elementColor,elementMark,gauge,glyph,levelChip,moveChips} from './chips.js';
 import {effectDescription} from './move-library.js';
-import {REGIONS} from './regions.js';
+import {REGIONS,homesOf} from './regions.js';
+import {isOpen} from './secrets.js';
 import {monari,ids,portrait} from './data.js';
 import {orderedPartners,partnerDetails,codexForms,dexCount,DEX,DEX_ELEMENTS} from './rpg.js';
 import {ARCHETYPE_LABEL} from './archetypes.js';
@@ -137,7 +138,7 @@ export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=nu
  if(tab==='moves'){
   return start+'<div class="ability-list">'+biggestMoves(id,[form.stage],glyph)+'</div>'+'<div class="mvs">'+lessonsOf(id,known).map(t=>{const ok=owned&&knows(t,partner.level,known);return moveTile(t,'move-'+t.id,{badge:t.level>100?'':'Lv. '+t.level,locked:owned&&!ok});}).join('')+'</div>'+mine;
  }
- const rule=ruleFor(id,form.stage),home=Object.values(REGIONS).filter(r=>r.encounters?.some(([species])=>species===id)).map(r=>r.name);
+ const rule=ruleFor(id,form.stage),home=homesOf(id).map(at=>REGIONS[at].home&&save&&!isOpen(save,REGIONS[at].home)?'A hidden place near '+REGIONS[REGIONS[at].home].name:REGIONS[at].name);
  return start+'<p class="dex-notes">'+escapeHTML(form.stage>1?stagesOf(id)[form.stage-2].summary:m.notes)+'</p>'+(owned?statBars(grown(stageStats(id,form.stage,partnerDetails(save,id).stats),partnerDetails(save,id).level),peak(id,form.stage)):'<div class="stat-bars">'+statRows(peak(id,form.stage))+'</div><p class="hush">This is how strong it can get, at level 100.</p>')+
   '<dl class="dex-table"><div><dt>'+glyph('pin')+'Found in</dt><dd>'+escapeHTML(home.join(', ')||'Not found in the wild')+'</dd></div><div><dt>'+glyph('paw')+'Family</dt><dd>'+escapeHTML([...(CRYSTAL_BEASTS.has(id)?['Crystal Beast']:[]),...m.profile.taxonomies].join(', '))+'</dd></div><div><dt>'+glyph('swords')+'Fighting style</dt><dd>'+escapeHTML(ARCHETYPE_LABEL[m.archetype]||m.className)+'</dd></div><div><dt>'+glyph('exp')+'Soul Burst</dt><dd>'+escapeHTML(m.moves[3])+'</dd></div>'+(form.stage>1?'<div><dt>'+glyph('level')+'In battle</dt><dd>+'+Math.round((rule.power-1)*100)+'% damage, −'+Math.round((1-rule.guard)*100)+'% damage taken, slower Aura</dd></div>':'')+(forms.length>1?'<div><dt>'+glyph('level')+'Evolves</dt><dd>'+forms.slice(1).map(f=>isForm(id,f.stage)?escapeHTML(stageLabel(id,f.stage))+(f.level>1?' at Lv. '+f.level:''):escapeHTML(f.name)+' at Lv. '+f.level).join(', ')+'</dd></div>':id==='uvee'?'<div><dt>'+glyph('level')+'Astral Bloom</dt><dd>A temporary form from its Soul Burst</dd></div>':'')+'</dl>'+mine;
 }

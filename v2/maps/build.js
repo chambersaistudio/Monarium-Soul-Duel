@@ -39,7 +39,7 @@ function build(id) {
     const stairs = t.stairs.map(s => { const foot = Math.max(low(s.x + 4), low(s.x + s.w / 2), low(s.x + s.w - 4)) + 7, head = Math.min(low(s.x + 4), low(s.x + s.w - 4)) - t.h - 7; return { x: s.x, w: s.w, y: head, h: foot - head }; });
     return { ...t, x, y, rx, ry, base, top, stairs, bounds: bounds([...base, ...top]) }; });
   const bridges = plan.bridges.map(b => ({ ...b }));
-  const grass = plan.grass.map(([x, y, rx, ry, s]) => { const shape = blob(x, y, rx, ry, s + seed, .2); return { shape, x, y, rx, ry, bounds: bounds(shape) }; });
+  const grass = plan.grass.map(([x, y, rx, ry, s, deep]) => { const shape = blob(x, y, rx, ry, s + seed, .2); return { shape, x, y, rx, ry, deep: Boolean(deep), bounds: bounds(shape) }; });
   const marks = Object.fromEntries(Object.entries(plan.marks).map(([k, [x, y]]) => [k, { x, y }]));
   const spots = [...Object.values(marks), { x: plan.spawn[0], y: plan.spawn[1] }];
   const objects = plan.props.filter(p => !p[3]?.skip).map(([type, x, y, more], n) => ({ type, x, y, s: 1, w: 90, ...more, seed: seed * 31 + n }));
@@ -82,7 +82,7 @@ function shelf(items) { const rows = new Map(); for (const o of items) { const k
 export function visibleObjects(map, view, extra = 0) { const out = []; for (let k = Math.floor((view.y - 10) / BAND); k <= Math.floor((view.y + view.h + 260 + extra) / BAND); k++) for (const o of map.rows.get(k) || []) { const r = o.reach || { w: o.type === 'rail' ? 420 : 12, h: o.type === 'rail' ? 420 : 20 }; if (o.x + r.w > view.x && o.x - r.w < view.x + view.w && o.y - r.h < view.y + view.h && o.y + 24 > view.y) out.push(o); } return out; }
 
 // Where a visitor from `from` comes in: a few steps inside the way they came through.
-export function arrival(id, from) { const { plan, spawn } = mapOf(id), at = plan.marks[from], way = plan.exits[from]; if (!at || !way) return { ...spawn }; const [dx, dy] = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0] }[way]; return nearestOpen(id, at[0] + dx * 44, at[1] + dy * 44); }
+export function arrival(id, from) { const { plan, spawn } = mapOf(id), at = plan.marks[from], way = plan.exits[from]; if (!way && plan.marks.secret && PLANS[from]?.exits[id]) return nearestOpen(id, plan.marks.secret[0], plan.marks.secret[1] + 16); if (!at || !way) return { ...spawn }; const [dx, dy] = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0] }[way]; return nearestOpen(id, at[0] + dx * 44, at[1] + dy * 44); }
 export function solidGrid(map) {
   const cols = Math.ceil(map.width / CELL), rows = Math.ceil(map.height / CELL), grid = new Uint8Array(cols * rows), { plan } = map;
   // Fill an outline row by row, then thicken it along its own edge.
@@ -105,6 +105,8 @@ export function solidGrid(map) {
 }
 const cellAt = (x, y, cols) => Math.floor(y / CELL) * cols + Math.floor(x / CELL);
 export function walkable(id, x, y) { const map = mapOf(id); return Number.isFinite(x) && Number.isFinite(y) && x >= 0 && y >= 0 && x < map.width && y < map.height && map.grid[cellAt(x, y, map.columns)] === 1; }
+// Where the rarest ones live, in the hidden places.
+export const deepGrass = (id, x, y) => mapOf(id).grass.some(g => g.deep && inside(x, y, g.shape));
 export const tallGrass = (id, x, y) => mapOf(id).grass.some(g => inside(x, y, g.shape));
 export function nearestOpen(id, x, y) { const map = mapOf(id); if (walkable(id, x, y)) return { x, y }; for (let r = CELL; r < 400; r += CELL) for (let a = 0; a < 24; a++) { const px = x + Math.cos(a / 24 * Math.PI * 2) * r, py = y + Math.sin(a / 24 * Math.PI * 2) * r; if (walkable(id, px, py)) return { x: px, y: py }; } return { ...map.spawn }; }
 // The shortest way there, then pulled straight so the walk looks like a walk.

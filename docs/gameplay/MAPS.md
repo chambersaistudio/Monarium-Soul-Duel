@@ -11,3 +11,21 @@ Every field map is drawn in code. There is no map picture and no hand-traced col
 To move or add something, edit `plans.js` and run `node --import tsx --test tools/maps.test.ts tools/story.test.ts`. The tests fail if anything drawn can be stood in, if open ground is closed with nothing on it, or if a landmark cannot be reached. Walking off the end of a path travels to the next region.
 
 The old map pictures in `v2/assets/hd/world` are kept but no longer loaded in the field.
+
+## Who lives where, and how often (3.31)
+
+`ODDS` in `v2/regions.js` says how many of 100 meetings are Common, Rare, Super Rare and Ultra Rare on each map. The numbers behind a name in `encounters` only share out its own rarity. What the creator picks in the Studio (tab Rarity) counts at once: a Monari that becomes Ultra Rare leaves the open grass by itself and moves to the hidden place of its region. Ultra Rare is never met in the open; Legendary is never simply wild.
+
+## Hidden places
+
+Every wild region has one (`v2/secrets.js`): an old arch, a riddle, and a map behind it with stronger and rarer Monari. Once open it stays open (`save.opened`).
+
+| Region | Place | Riddle |
+|---|---|---|
+| Soulwood Glade | Hollow Root | wake three sleeping lights |
+| Prism Coast | Pearl Grotto | play the arch's song on four crystals |
+| Sunpetal Meadow | Skyrise Garden | four sunstones in the order of the sun |
+| Cinder Ridge | Ember Crown | four fires within 48 seconds |
+| Aether Fen | The Moonwell | walk a lost light home |
+
+`v2/riddle.js` plays and draws them. Grass marked `'deep'` in `plans.js` shines, and has the best chance of an Ultra Rare. Their colours are relatives of a region's theme (`'fen-moon'` grows like `fen`, see `kin` in `ink.js`). `tools/secrets.test.ts` walks through every riddle.

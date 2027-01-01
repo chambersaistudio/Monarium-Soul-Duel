@@ -22,7 +22,7 @@ test('the evolution editor offers the next empty stage and a complete prompt for
  assert.equal(recipeFor(2,false,1),'grow');assert.equal(recipeFor(1,false,2),'young');assert.equal(recipeFor(2,true,2),'redraw');
  for(const recipe of Object.keys(RECIPES)){const text=promptFor(recipe,monari.glacia,2,1);assert.match(text,/outline/);assert.match(text,/Transparent background/);assert.ok(text.length<3000);}
 });
-test('the two rarest wild Monari stay out of the grass until the story is over',()=>{
- for(const map of ['meadow','fen']){const seen=(done:boolean)=>new Set(Array.from({length:400},(_,i)=>rollEncounter(map,()=>i/400,done).id));const id=map==='meadow'?'vivix-light':'glacia';assert.ok(!seen(false).has(id));assert.ok(seen(true).has(id));assert.equal(rarityOf(id),'Ultra Rare');}
+test('the rarest Monari are only met in the hidden places',()=>{
+ for(const [map,hidden,id] of [['meadow','skyrise','vivix-light'],['fen','moonwell','glacia'],['fen','moonwell','mu']]){const seen=(at:string,deep:boolean)=>new Set(Array.from({length:4000},(_,i)=>rollEncounter(at,()=>i/4000,deep).id));assert.ok(!seen(map,false).has(id));assert.ok(seen(hidden,true).has(id));assert.equal(rarityOf(id),'Ultra Rare');}
  assert.ok(REGIONS.fen.encounters.some(([id]:any)=>id==='shadynt'));
 });

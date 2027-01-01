@@ -20,7 +20,7 @@ test('ten Codex source names, first stages and elements honor draft entries and 
  assert.ok(monari.chipcub.stats.defense>monari.budzap.stats.defense);assert.ok(monari.glintcub.stats.speed>monari.lambeau.stats.speed);assert.ok(monari.nimbli.stats.specialAttack>monari.nimbli.stats.attack);
 });
 test('all ten are catchable in distinct habitats, persist growth and leave the starter choice unchanged',()=>{
- const seen=new Set();for(const map of ['meadow','ridge','fen'])for(let i=0;i<100;i++){const r=rollEncounter(map,()=>i/100);seen.add(r.id);assert.ok(r.level>=REGIONS[map].levels[0]&&r.level<=REGIONS[map].levels[1]);}
+ const seen=new Set();for(const map of ['meadow','ridge','fen','moonwell'])for(let i=0;i<3000;i++){const r=rollEncounter(map,()=>i/3000,true);seen.add(r.id);assert.ok(r.level>=REGIONS[map].levels[0]&&r.level<=REGIONS[map].levels[1]);}
  const s=fresh();for(const id of surveyIds){assert.ok(seen.has(id),id+' is missing from wild encounters');assert.ok(joinPartner(s,id,12));s.partners[id].xp=25;}
  assert.equal(s.team.length,4);const migrated=migrateCampaign(s);for(const id of surveyIds){assert.equal(migrated.partners[id].xp,25);assert.equal(migrated.partners[id].level,12);assert.equal(migrated.loadouts[id].length,4);}
  assert.equal(selectStarter(createCampaign(),'chipcub'),false);

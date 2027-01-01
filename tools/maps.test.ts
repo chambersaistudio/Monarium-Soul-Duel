@@ -26,6 +26,6 @@ test("every landmark, patch of tall grass and way out can be reached, and you ar
   for (const id of planIds) {
     const map = mapOf(id); for (const [name, at] of Object.entries(map.marks) as any) { const end = route(id, map.spawn, at).at(-1); assert.ok(Math.hypot(end.x - at.x, end.y - at.y) < 6, `${id}/${name}`); }
     for (const g of map.grass) assert.ok([...Array(40)].filter((_, i) => walkable(id, g.x + Math.cos(i) * g.rx * .5, g.y + Math.sin(i) * g.ry * .5)).length > 24, `${id} grass ${g.x}`);
-    for (const from of Object.keys(map.plan.exits)) { const p = arrival(id, from); assert.ok(walkable(id, p.x, p.y)); assert.ok(Math.hypot(p.x - map.marks[from].x, p.y - map.marks[from].y) < 60); assert.ok(Object.hasOwn((REGIONS as any)[from].exits, id), `${from} leads back to ${id}`); }
+    for (const from of Object.keys(map.plan.exits)) { const p = arrival(id, from); assert.ok(walkable(id, p.x, p.y)); assert.ok(Math.hypot(p.x - map.marks[from].x, p.y - map.marks[from].y) < 60); assert.ok((REGIONS as any)[id].home === from ? map.plan.exits[from] === 'down' : Object.hasOwn((REGIONS as any)[from].exits, id), `${from} leads back to ${id}`); }
   }
 });
