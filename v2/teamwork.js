@@ -7,8 +7,8 @@
 const BRINGS = {
   taren: { 'vivix-flora': ['vivix-flora-2', 'vivix-flora-sun-nap', 'parting-gift', 'rally-song'] },
 };
-// There and back is two. A full team does it twice, the smaller story team once.
-export const SWITCHES = 4, limitOf = d => d.enemyTeamSize > 3 ? SWITCHES : 2;
+// `teamwork` is how many rescues a duel allows: one in the story, two later. There and back is two switches.
+export const limitOf = d => d.teamwork * 2;
 export const teamsUp = who => Object.hasOwn(BRINGS, who);
 export const brings = (who, id) => { const moves = BRINGS[who]?.[id]; return moves ? { loadout: [...moves], known: [...moves] } : {}; };
 const share = a => a.hp / a.max;

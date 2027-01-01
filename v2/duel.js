@@ -111,7 +111,7 @@ export class Duel {
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id],practiceDefault),extra(id)));
     for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level,options.known?.[actor.id]);
     this.e.techniques=equippedTechniques(this.e.id,options.enemy?.loadout??options.enemyTeam?.[0]?.loadout??opponentLoadout(this.e.id,this.e.level,this.e.anchor),this.e.level,options.enemy?.known??options.enemyTeam?.[0]?.known);
-    this.teamwork=Boolean(options.teamwork);
+    this.teamwork=Number(options.teamwork)||0;
     if(this.practice){configurePractice(this.p,this.practice.player);configurePractice(this.e,this.practice.enemy);}
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
     this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r),{ability:r.ability,anchor:r.anchor});a.techniques=equippedTechniques(a.id,r.loadout??opponentLoadout(a.id,a.level,a.anchor),a.level,r.known);return a;});

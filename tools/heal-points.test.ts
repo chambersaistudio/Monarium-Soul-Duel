@@ -14,7 +14,7 @@ test('a talk or a menu stops whoever was running, and in a talk they look at the
  const f=at('forest');f.moving=true;f.gait='run';f.lastStep=f.lastBuddyStep=f.time;f.idle(.016);assert.equal(f.moving,false);assert.equal(f.gait,'walk');assert.ok(f.time-f.lastBuddyStep>=.09);
  f.moving=true;f.dir='up';const who=f.people()[0];assert.ok(who);f.pos={x:who.x+40,y:who.y};f.speaker=who.id;f.linger(.4);assert.equal(f.moving,false);assert.equal(f.dir,'left');f.pos={x:who.x-40,y:who.y};f.linger(.4);assert.equal(f.dir,'right');
 });
-test('Taren keeps Mosslet beside him, and neither Sproutodon nor the mantis is on his team',async()=>{
+test('Taren keeps Mosslet beside him, his story team is his whole team, and Sproutodon is not on it',async()=>{
  const {COMPANY}=await import('../v2/story/company.js') as any,{PILLARS}=await import('../v2/story/cast.js') as any,{BONDERS}=await import('../v2/bonders.js') as any;assert.equal(COMPANY.taren,'mosslet');
- for(const id of ['sproutodon','verdantis']){assert.ok(!PILLARS.taren.team.some(([m]:any)=>m===id));assert.ok(!BONDERS.taren.team.includes(id));}assert.equal(PILLARS.taren.team.at(-1)[0],'mosslet');
+ assert.deepEqual(PILLARS.taren.team.map(([m]:any)=>m),BONDERS.taren.team);for(const id of ['sproutodon']){assert.ok(!PILLARS.taren.team.some(([m]:any)=>m===id));assert.ok(!BONDERS.taren.team.includes(id));}assert.equal(PILLARS.taren.team.at(-1)[0],'mosslet');
 });

@@ -83,7 +83,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.39";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.40";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1084,7 +1084,7 @@ function startBattle(id, enemy, kind, record=null) {
     {partners:kind==="practice"?{}:save.partners,
       ...(kind==="practice"?{practice:setup,...(training?{loadouts:save.loadouts,known:save.known,abilities:save.abilities}:practiceChoice(id))}:{}),
       ...(kind!=="practice"?{health:save.health,loadouts:save.loadouts,known:save.known,abilities:save.abilities,anchors:save.anchors}:{}),
-      ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[],...(record.skill?{skill:record.skill}:{}),teamwork:Boolean(record.teamwork)}:{})},
+      ...(record?{enemy:partnerRecord(enemy,{},record),enemyTeam:record.team||[],...(record.skill?{skill:record.skill}:{}),teamwork:record.teamwork||0}:{})},
   );
   openLog(duel,record);
   duel.encounterRecord=record;
