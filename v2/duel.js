@@ -51,6 +51,7 @@ import { drawCage, drawCageBeam, drawHall, drawSeasonArc, drawSeasonShot } from 
 import { seasonOf } from "./seasons.js";
 import { follow, needOf, zoomFor } from "./camera.js";
 import { drawBladeGale } from "./fx/gale.js";
+import { drawTwinAura, drawRiders, drawTwinHit, drawTwinShot } from "./fx/twin.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor, whirling } from "./choreo.js";
 import { auraRegen, auraPace, startingAura } from "./aura.js";
 import { GUARD, canGuard, drawGuardBar, freshGuard, guardOf, guardWear, lowered, tickGuard } from "./guard.js";
@@ -61,7 +62,7 @@ import { SKILL, keepsGuard, skillFor, think } from "./brain.js";
 import { drawBlades, usesBlades } from "./fx/water-blades.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { MOVE_TYPES, moveType, slotType } from "./move-type.js";
-import { COMBAT, launchRate, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, poiseOf, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, shotSpeed, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
+import { COMBAT, launchRate, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, poiseOf, attackKind, attackElement, elementMatchup, landsAs, twinOf, meleeTouches, areaTouches, projectileTouches, shotSpeed, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 // Long enough to see the fall and the winner celebrate.
@@ -172,7 +173,7 @@ export class Duel {
   attackFacts(actor, action) {
     const technique = action.technique, m = monari[actor.id];
     const special = action.basic?.category === "Special" || technique?.category === "Special" || (!technique && action.move === "heavy" && m.charged?.category === "Special") || (!technique && (action.move === "cast" || (action.move === "signature" && m.burstCategory !== "Physical")));
-    return { element: action.element ?? attackElement(m, action), category: special ? "Special" : "Physical", contact: action.kind === "melee",
+    return { element: action.element ?? attackElement(m, action), category: special ? "Special" : "Physical", contact: action.kind === "melee", hybrid: Boolean(twinOf(actor.id, action)),
       heavy: !technique && ["heavy", "signature"].includes(action.move), delivery: technique ? moveType(m, technique) : slotType(m, action.move === "cast" ? "signature" : action.move) };
   }
   // New moves in the middle of a practice duel: ready at once, no restart.
@@ -567,10 +568,11 @@ export class Duel {
     if (action.basic?.worth) value *= action.basic.worth;
     // Heavy hands: his basic and charged attacks only. A move does what its card says.
     if (actor.id === "droplet" && !action.technique && ["heavy", "strike"].includes(move)) value += 3;
-    const facts = this.attackFacts(actor, action), special = facts.category === "Special";
+    const facts = this.attackFacts(actor, action), special = facts.category === "Special", foeForm = asStage(monari, target.id, target.stage);
+    if (facts.hybrid) facts.element = landsAs(facts.element, twinOf(actor.id, action), foeForm);
     const attackStat = actor.stats[special ? "specialAttack" : "attack"];
     const defenseStat = target.stats[special ? "specialDefense" : "defense"];
-    const modifier = elementMatchup(action.element ?? attackElement(monari[actor.id], action), asStage(monari, target.id, target.stage));
+    const modifier = elementMatchup(facts.element, foeForm);
     // Ability and move bonuses are read once, when the attack first connects, so
     // a combination carries one bonus through all of its hits.
     if (action.bonus === undefined) { action.bonus = attackBonus(actor, target, facts, this.skyType); this.watch("bonus", actor, target, action, facts, this.skyType, action.bonus); action.recoil = spendBoosts(actor, facts); }
@@ -658,7 +660,7 @@ export class Duel {
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
     const impactLife = rigImpactLife(actor.id, action);
     if (!action.technique?.slam || blocked) this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, element: action.element, hue: action.hue,
-      life: impactLife, duration: impactLife, kind: action.kind, n: action.contactIndex, dir: action.dir, blocked });
+      life: impactLife, duration: impactLife, kind: action.kind, n: action.contactIndex, dir: action.dir, blocked, twin: !blocked && twinOf(actor.id, action) ? [action.technique?.element || action.element, twinOf(actor.id, action)] : null });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
     // One that should be felt: the whole picture stops for a moment.
@@ -1142,6 +1144,9 @@ export class Duel {
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
       if (actor.act) { drawRigFX(ctx, fxArgs(actor, enemy), "back"); drawLiveBackFX(ctx, fxArgs(actor, enemy)); }
     }
+    // Hybrid attacks burn on one side and crackle on the other.
+    const twins = front => { for (const a of [this.p, this.e]) { const act = a.act, twin = a.hp > 0 && act && twinOf(a.id, act); if (!twin || act.kind === "projectile" && act.phase === "startup") continue; const t = act.t / act.duration, end = act.contacts?.at(-1) ?? .6, k = act.phase === "approach" ? clamp(act.approachTime * 6, 0, 1) : act.phase === "startup" ? .5 : 1 - clamp((t - end - .05) * 5, 0, 1); drawTwinAura(ctx, screenX(combatPose(a).x) + inward(a), horizon - rise(a), visualSize(a), act.dir, this.clock, k, [act.technique?.element || act.element, twin], front); } };
+    twins(false);
     for (const a of [this.p, this.e]) { const glow = a.hp > 0 && a.boosts?.find(b => b.hue && b.hue !== "violet"); if (glow) drawBlaze(ctx, glow, screenX(combatPose(a).x) + inward(a), horizon - rise(a), size * battleVisualScale(skinOf(a)), this.clock, false); }
     const cage = (actor, front) => { const held = actor.conditions.cage, s = visualSize(actor); ctx.save(); ctx.translate(screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor)); ctx.scale(s, s); drawCage(ctx, held.left, held.full, this.clock, actor.box ? (horizon - rise(actor) - actor.box.top) / s : .75, front); ctx.restore(); };
     const hall = layer => { for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) if (actor.act?.technique?.hall && actor.hp > 0) { const skin = skinOf(actor), own = visualSize(actor), tip = muzzleAt(skin, { ...actor.act, kind: "projectile", shots: actor.act.contacts }, 1, 0) || { x: .30, up: .36 };
@@ -1281,6 +1286,7 @@ export class Duel {
       if (over) drawOvercharge(ctx, over, screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor)), this.clock);
       if (lock && enemy.hp > 0) drawLock(ctx, lock, screenX(combatPose(enemy).x) + inward(enemy), enemy.box ? (enemy.box.top + horizon - rise(enemy)) / 2 : horizon - rise(enemy) - size * .4, size, this.clock); }
     drawZones(ctx, this.zones, { screenX, horizon, span, size, time: this.clock, sizeOf: visualSize, inward, rise });
+    twins(true);
     for (const actor of [this.p, this.e]) if (actor.hp > 0) { const at = [screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor))]; if (actor.awake?.rocks > 0) for (const front of [false, true]) drawBelt(ctx, actor.awake, ...at, this.clock, front); if (actor.conditions?.sleep?.left > 0) drawAsleep(ctx, ...at, this.clock, actor.box, h); }
     // The six stones of the shield stay out for as long as it protects him. While another move is using them, they do that.
     for (const actor of [this.p, this.e]) { const shield = actor.boosts?.find(b => b.stones && b.left > 0); if (shield && actor.hp > 0 && !this.orbsOf(actor, actor.act)) for (const front of [false, true]) drawOrbGuard(ctx, shield, screenX(combatPose(actor).x) + inward(actor), horizon - rise(actor), size * battleVisualScale(skinOf(actor)), actor === this.p ? 1 : -1, this.clock, front, actor.flash > 0); }
@@ -1319,6 +1325,7 @@ export class Duel {
       if (river.state.over || !river.from) { if (river.state.over || river.actor.act !== act && !mine.length) rivers.delete(act); continue; }
       const own = visualSize(river.actor);
       drawHellRiver(ctx, { ...river.from, tx: screenX(combatPose(foe).x) + inward(foe), ty: horizon - rise(foe) - visualSize(foe) * .36, ...river.state, size: Math.max(size * .62, own * .60), time: this.clock, girth: act.technique?.girth ? act.technique.girth * 1.5 : .8 });
+      if (act.technique?.rides) drawRiders(ctx, river.from, screenX(combatPose(foe).x) + inward(foe), horizon - rise(foe) - visualSize(foe) * .36, Math.max(size * .62, own * .60), this.clock, act.technique.rides, river.state);
     }
     for (const shot of this.projectiles) {
       if (black(shot.action) && !shot.reflected) continue;
@@ -1346,9 +1353,11 @@ export class Duel {
       }
       else if (shot.orb) drawOrbShot(ctx, flight.x, flight.y, r * .5, Math.sign(shot.vx), shot.n, this.clock);
       else drawLiveProjectile(ctx, shot, flight.x, flight.y, r, this.clock, flight);
+      if (shot.action?.technique?.twin) drawTwinShot(ctx, flight.x, flight.y, Math.max(r * 1.5, size * .24), this.clock, Math.sign(shot.vx) || 1, shot.action.technique.twin);
     }
     for (const hit of this.impacts) {
       drawLiveImpact(ctx, hit, screenX(hit.x), horizon-hit.y*span, span);
+      if (hit.twin) { const on = Math.abs(hit.x - combatPose(this.p).x) < Math.abs(hit.x - combatPose(this.e).x) ? this.p : this.e; drawTwinHit(ctx, screenX(hit.x), horizon - hit.y * span, visualSize(on) * .82, hit.duration - hit.life, hit.twin, hit.n || 1); }
     }
     if (mirrored) { ctx.translate(w, 0); ctx.scale(-1, 1); } // words are written the right way round
     const seenX = x => mirrored ? w - screenX(x) : screenX(x), written = [];

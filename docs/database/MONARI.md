@@ -2568,6 +2568,142 @@
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 
+## Smokub
+
+`smokub` · Dark / Fire · Ember cub · Physical · Feral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 110 | 53 | 43 | 35 | 35 | 32 | 96 |
+
+**Abilities:** Slow Burn (from the start), Smoke in the Eyes (unlocks at Lv. 12), Thick Fur (unlocks at bond level 6)
+
+**Stages:** Smokub → Smolderoar (Lv. 20) → Ursinferno (Lv. 40)
+
+**Always has:** Basic: Hot Paw (Run-up) · Charged: Cinder Pounce (Run-up) · Soul Burst: Forest Fire (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Paw Print ★ | Fire | Physical | Counter | 20 | 18 | 3.6s | 100% chance to Burn for 3s |
+| 3 | Downhill Cub ★ | Dark | Physical | Run-up | 22 | 19 | 4.6s | Damage only. |
+| 7 | Smoke Ring ★ | Dark | Special | Long range | 21 | 20 | 6s | 100% chance to Slow for 3s |
+| 10 | Campfire Stomp ★ | Fire | Physical | Ground strike | 25 | 23 | 6.5s | Damage only. |
+| 15 | Winter Coat | Dark | Status | Support | — | 16 | 12s | Damage taken −20% for 8s |
+| 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 25 | Boulder Rush | Stone | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 30 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 35 | Bramble Claw | Flora | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 40 | Night Rush | Dark | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 45 | Alloy Claw | Steel | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 50 | Claws and Embers | Fire | Physical | Run-up | 33 | 26 | 7.5s | Damage only. |
+| 55 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | 100% chance to Slow for 2.5s |
+| 60 | Crossing Talons | Dark | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 65 | Black Campfire | Fire | Special | Long range | 35 | 28 | 8.5s | Damage only. |
+| 70 | King of the Forest | Fire | Physical | Ground strike | 47 | 36 | 10.5s | 100% chance to Burn for 4s |
+| 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
+| 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Cinder Bolt | Fire | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
+| 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 999 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+
+## Ossiflare
+
+`ossiflare` · Dark / Fire · Grave fire · Special · Fiend
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 84 | 43 | 39 | 73 | 41 | 54 | 112 |
+
+**Abilities:** Grave Fire (from the start), Bone Mask (unlocks at Lv. 12), Collector (unlocks at bond level 6)
+
+**Always has:** Basic: Bony Fingers (Run-up) · Charged: Headlong Horns (Run-up) · Soul Burst: Feast of Bones (Long range)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Handful of Hell ★ | Fire | Special | Long range | 24 | 22 | 4.6s | 100% chance to Burn for 3s |
+| 3 | Old Teeth ★ | Fire | Special | Long range | 25 | 24 | 6.2s | Damage only. |
+| 7 | Grave Dive ★ | Dark | Special | Run-up | 23 | 21 | 5.5s | Damage only. |
+| 10 | Reaper’s Tail ★ | Dark | Special | Counter | 24 | 22 | 6s | Pushes back on a clean hit |
+| 15 | Borrowed Face | Dark | Status | Support | — | 15 | 12s | Damage +20% for 8s |
+| 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
+| 25 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | 100% chance to Slow for 2.5s |
+| 30 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 35 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 40 | Night Rush | Dark | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 45 | Alloy Claw | Steel | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 50 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 55 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 60 | Ash Wings | Fire | Special | Long range | 33 | 26 | 7.5s | Pushes back on a clean hit · 100% chance to Slow for 3s |
+| 65 | Grave Candles | Fire | Special | Long range | 37 | 29 | 8.5s | 100% chance to Burn for 3s |
+| 70 | Last Rites | Dark | Special | Ground strike | 47 | 36 | 10.5s | Damage only. |
+| 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
+| 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Blazing Feather | Fire | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Cinder Bolt | Fire | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
+| 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 999 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Night Feather | Dark | Special | Long range | 24 | 24 | 4.5s | Damage only. |
+| 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
+| 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
+| 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 999 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | 100% chance to Burn for 4s |
+| 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
+
+## Razlit
+
+`razlit` · Fire / Thunder · Live wire · Physical · Feral
+
+| HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
+|---|---|---|---|---|---|---|
+| 82 | 71 | 38 | 50 | 38 | 81 | 96 |
+
+**Abilities:** Live Wire (from the start), Cool Head (unlocks at Lv. 12), Second Spark (unlocks at bond level 6)
+
+**Stages:** Razlit → Voltraze (Lv. 20)
+
+**Always has:** Basic: Quick Scratch (Run-up) · Charged: Flash Heel (Run-up) · Soul Burst: Red Lightning (Run-up)
+
+| Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Hot Wire ★ | Thunder | Physical | Run-up | 21 | 18 | 3.2s | Damage only. |
+| 3 | Shortcut ★ | Thunder | Physical | Run-up | 23 | 20 | 5s | Damage only. |
+| 7 | Lit Fuse ★ | Fire | Physical | Counter | 24 | 22 | 6s | 100% chance to Burn for 3s |
+| 10 | Arcflare ★ | Fire | Special | Long range | 26 | 24 | 6.5s | Damage only. |
+| 15 | Redline | Thunder | Status | Support | — | 15 | 12s | Speed +32% for 8s |
+| 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
+| 25 | Crossing Talons | Dark | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 30 | Cinder Bolt | Fire | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 35 | Slipstream Rush | Wind | Physical | Run-up | 23 | 22 | 6.5s | Speed doesn’t matter: always this fast |
+| 40 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 45 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
+| 50 | Crossed Wires | Fire | Physical | Run-up | 34 | 26 | 7.5s | Damage only. |
+| 55 | Alloy Claw | Steel | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 60 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 65 | Fire and Thunder | Thunder | Special | Ground strike | 37 | 28 | 8.5s | Damage only. |
+| 70 | Last Flash | Thunder | Physical | Run-up | 47 | 34 | 10s | Damage only. |
+| 90 | World Furnace | Fire | Special | Ground strike | 60 | 58 | 22s | 100% chance to Burn for 4s |
+| 999 | Arc Claw | Thunder | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Grounding Ward | Thunder | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
+| 999 | Spark Bolt | Thunder | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+
 ## Ragrin
 
 `ragrin` · Dark · Cursed doll · Balanced · Phantom

@@ -23,3 +23,8 @@ test('no move text names a Monari or calls the opponent “you”',()=>{
  for(const id of Object.keys(monari))for(const t of moveLibrary(id) as any[]){const s=t.summary||'';if(/\b(you|your)\b/i.test(s.replace(/you can fire|you switch|You get 45 Aura|hits you before|you get nothing/g,'')))wrong.push(t.id+': '+s);for(const n of names)if(new RegExp('\\b'+n+'\\b').test(s))wrong.push(t.id+' names '+n);}
  assert.deepEqual(wrong,[]);
 });
+test('nobody the story meets before Cade has his dragon',async()=>{
+ const {BEATS}=await import('../v2/story/chapters.js') as any,{BONDERS}=await import('../v2/bonders.js') as any;
+ for(const b of BEATS)assert.ok(!(b.fight?.team||[]).some((t:any)=>t[0]==='lavyke'),b.id);
+ for(const [id,b] of Object.entries(BONDERS) as any)assert.equal(b.team.includes('lavyke'),id==='cade',id);
+});

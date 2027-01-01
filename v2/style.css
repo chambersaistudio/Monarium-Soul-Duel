@@ -1823,6 +1823,8 @@ button:active,
 /* ── Story ── */
 .story-talk{position:absolute;inset:0;z-index:60;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .story-talk::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,28,0) 30%,rgba(8,9,28,.82) 100%);pointer-events:none}
+/* A scene plays: two bars, and nothing in front of it. */
+.story-talk.watch::before{background:linear-gradient(180deg,#07081c 0 8%,transparent 8% 92%,#07081c 92%)}.story-talk::before{transition:background .3s}
 .story-talk.memory::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(196,214,255,.10),rgba(18,20,58,.90) 72%);pointer-events:none}
 .story-stage{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;max-width:920px;margin:0 auto}
 .story-face{width:min(64vw,310px);margin:0 0 -26px -4px;filter:drop-shadow(0 10px 18px rgba(6,6,24,.5));pointer-events:none;-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
@@ -2002,3 +2004,6 @@ button:active,
 .battle-circle.ascend.wake.ready{box-shadow:0 0 0 2px #ffe3a3,0 0 22px #c79bff}
 .battle-circle.ascend.wake:disabled{filter:saturate(.55) brightness(.8)}
 .condition-group{margin:14px 0 2px;font-size:15px}
+/* A hybrid move shows two elements; an upright phone has no room for the word as well. */
+.move-element i{font-style:normal}
+@media(orientation:portrait) and (max-width:520px){#controls .move-element i,.technique .move-element i{display:none}}

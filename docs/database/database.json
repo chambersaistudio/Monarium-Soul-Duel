@@ -13934,6 +13934,749 @@
    ]
   },
   {
+   "id": "smokub",
+   "name": "Smokub",
+   "elements": [
+    "Dark",
+    "Fire"
+   ],
+   "taxonomy": [
+    "Feral"
+   ],
+   "role": "Ember cub",
+   "fights": "Physical",
+   "stats": {
+    "hp": 110,
+    "attack": 53,
+    "defense": 43,
+    "specialAttack": 35,
+    "specialDefense": 35,
+    "speed": 32,
+    "aura": 96
+   },
+   "abilities": [
+    {
+     "id": "smokub-passive",
+     "name": "Slow Burn",
+     "unlock": "From the start"
+    },
+    {
+     "id": "smoke-in-the-eyes",
+     "name": "Smoke in the Eyes",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "thick-fur",
+     "name": "Thick Fur",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ],
+   "stages": [
+    {
+     "id": "smolderoar",
+     "name": "Smolderoar",
+     "stage": 2,
+     "level": 20,
+     "playable": true,
+     "elements": [
+      "Dark",
+      "Fire"
+     ]
+    },
+    {
+     "id": "ursinferno",
+     "name": "Ursinferno",
+     "stage": 3,
+     "level": 40,
+     "playable": true,
+     "elements": [
+      "Dark",
+      "Fire"
+     ]
+    }
+   ],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:smokub",
+     "name": "Hot Paw",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:smokub",
+     "name": "Cinder Pounce",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:smokub",
+     "name": "Forest Fire",
+     "delivery": "Long range"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "smokub-0",
+     "name": "Paw Print",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "smokub-1",
+     "name": "Downhill Cub",
+     "start": true
+    },
+    {
+     "level": 7,
+     "id": "smokub-2",
+     "name": "Smoke Ring",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "smokub-3",
+     "name": "Campfire Stomp",
+     "start": true
+    },
+    {
+     "level": 15,
+     "id": "smokub-winter-coat",
+     "name": "Winter Coat",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "gloom-pulse",
+     "name": "Gloom Pulse",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-stone-5",
+     "name": "Boulder Rush",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
+     "start": false
+    },
+    {
+     "level": 35,
+     "id": "library-flora-3",
+     "name": "Bramble Claw",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-dark-5",
+     "name": "Night Rush",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "smokub-claws-and-embers",
+     "name": "Claws and Embers",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "library-stone-8",
+     "name": "Fault Field",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "library-dark-3",
+     "name": "Crossing Talons",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "smokub-black-campfire",
+     "name": "Black Campfire",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "smokub-king-of-the-forest",
+     "name": "King of the Forest",
+     "start": false
+    },
+    {
+     "level": 90,
+     "id": "ultimate-dark",
+     "name": "Longest Night",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-5",
+     "name": "Body Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-0",
+     "name": "Cinder Bolt",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-9",
+     "name": "Ember Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-5",
+     "name": "Magma Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-9",
+     "name": "Night Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-paw",
+     "name": "Pulse Paw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-3",
+     "name": "Scorch Claw",
+     "start": false
+    }
+   ]
+  },
+  {
+   "id": "ossiflare",
+   "name": "Ossiflare",
+   "elements": [
+    "Dark",
+    "Fire"
+   ],
+   "taxonomy": [
+    "Fiend"
+   ],
+   "role": "Grave fire",
+   "fights": "Special",
+   "stats": {
+    "hp": 84,
+    "attack": 43,
+    "defense": 39,
+    "specialAttack": 73,
+    "specialDefense": 41,
+    "speed": 54,
+    "aura": 112
+   },
+   "abilities": [
+    {
+     "id": "ossiflare-passive",
+     "name": "Grave Fire",
+     "unlock": "From the start"
+    },
+    {
+     "id": "bone-mask",
+     "name": "Bone Mask",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "collector",
+     "name": "Collector",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ],
+   "stages": [],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:ossiflare",
+     "name": "Bony Fingers",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:ossiflare",
+     "name": "Headlong Horns",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:ossiflare",
+     "name": "Feast of Bones",
+     "delivery": "Long range"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "ossiflare-0",
+     "name": "Handful of Hell",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "ossiflare-1",
+     "name": "Old Teeth",
+     "start": true
+    },
+    {
+     "level": 7,
+     "id": "ossiflare-2",
+     "name": "Grave Dive",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "ossiflare-3",
+     "name": "Reaper’s Tail",
+     "start": true
+    },
+    {
+     "level": 15,
+     "id": "ossiflare-borrowed-face",
+     "name": "Borrowed Face",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "gloom-pulse",
+     "name": "Gloom Pulse",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-stone-8",
+     "name": "Fault Field",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
+     "start": false
+    },
+    {
+     "level": 35,
+     "id": "library-wind-2",
+     "name": "Crosswind",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-dark-5",
+     "name": "Night Rush",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "ossiflare-ash-wings",
+     "name": "Ash Wings",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "ossiflare-grave-candles",
+     "name": "Grave Candles",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "ossiflare-last-rites",
+     "name": "Last Rites",
+     "start": false
+    },
+    {
+     "level": 90,
+     "id": "ultimate-dark",
+     "name": "Longest Night",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-6",
+     "name": "Aura Feather",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-2",
+     "name": "Aura Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-6",
+     "name": "Blazing Feather",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-5",
+     "name": "Body Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-0",
+     "name": "Cinder Bolt",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-1",
+     "name": "Cinder Twins",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-2",
+     "name": "Dread Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-9",
+     "name": "Ember Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-2",
+     "name": "Heat Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-5",
+     "name": "Magma Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-6",
+     "name": "Night Feather",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-9",
+     "name": "Night Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-8",
+     "name": "Pressure Field",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-8",
+     "name": "Scorched Ground",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-1",
+     "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-8",
+     "name": "Veil Field",
+     "start": false
+    }
+   ]
+  },
+  {
+   "id": "razlit",
+   "name": "Razlit",
+   "elements": [
+    "Fire",
+    "Thunder"
+   ],
+   "taxonomy": [
+    "Feral"
+   ],
+   "role": "Live wire",
+   "fights": "Physical",
+   "stats": {
+    "hp": 82,
+    "attack": 71,
+    "defense": 38,
+    "specialAttack": 50,
+    "specialDefense": 38,
+    "speed": 81,
+    "aura": 96
+   },
+   "abilities": [
+    {
+     "id": "razlit-passive",
+     "name": "Live Wire",
+     "unlock": "From the start"
+    },
+    {
+     "id": "cool-head",
+     "name": "Cool Head",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "second-spark",
+     "name": "Second Spark",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ],
+   "stages": [
+    {
+     "id": "voltraze",
+     "name": "Voltraze",
+     "stage": 2,
+     "level": 20,
+     "playable": true,
+     "elements": [
+      "Fire",
+      "Thunder"
+     ]
+    }
+   ],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:razlit",
+     "name": "Quick Scratch",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:razlit",
+     "name": "Flash Heel",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:razlit",
+     "name": "Red Lightning",
+     "delivery": "Run-up"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "razlit-0",
+     "name": "Hot Wire",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "razlit-1",
+     "name": "Shortcut",
+     "start": true
+    },
+    {
+     "level": 7,
+     "id": "razlit-2",
+     "name": "Lit Fuse",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "razlit-3",
+     "name": "Arcflare",
+     "start": true
+    },
+    {
+     "level": 15,
+     "id": "razlit-redline",
+     "name": "Redline",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "library-dark-3",
+     "name": "Crossing Talons",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-fire-0",
+     "name": "Cinder Bolt",
+     "start": false
+    },
+    {
+     "level": 35,
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "library-fire-3",
+     "name": "Scorch Claw",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "library-light-0",
+     "name": "Gleam Bolt",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "razlit-crossed-wires",
+     "name": "Crossed Wires",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "library-fire-9",
+     "name": "Ember Ward",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "razlit-fire-and-thunder",
+     "name": "Fire and Thunder",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "razlit-last-flash",
+     "name": "Last Flash",
+     "start": false
+    },
+    {
+     "level": 90,
+     "id": "ultimate-fire",
+     "name": "World Furnace",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-3",
+     "name": "Arc Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-9",
+     "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-9",
+     "name": "Grounding Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-thunder-0",
+     "name": "Spark Bolt",
+     "start": false
+    }
+   ]
+  },
+  {
    "id": "ragrin",
    "name": "Ragrin",
    "elements": [
@@ -21576,6 +22319,11 @@
      "level": 999
     },
     {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 999
+    },
+    {
      "id": "wispiki",
      "name": "Wispiki",
      "level": 999
@@ -21643,8 +22391,23 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -21715,6 +22478,11 @@
      "level": 999
     },
     {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 999
+    },
+    {
      "id": "spinlet",
      "name": "Spinlet",
      "level": 999
@@ -21764,6 +22532,11 @@
     {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -21856,14 +22629,29 @@
      "level": 20
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pyrumew",
      "name": "Pyrumew",
      "level": 999
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 30
+    },
+    {
      "id": "shadynt",
      "name": "Shadynt",
      "level": 35
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 999
     },
     {
      "id": "spinlet",
@@ -22003,6 +22791,11 @@
      "level": 55
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 55
+    },
+    {
      "id": "peblune",
      "name": "Peblune",
      "level": 35
@@ -22011,6 +22804,11 @@
      "id": "pufflet",
      "name": "Pufflet",
      "level": 35
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 45
     },
     {
      "id": "serpentide",
@@ -22078,6 +22876,11 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 40
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
     },
     {
      "id": "pyrumew",
@@ -22293,6 +23096,11 @@
      "level": 65
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pyrumew",
      "name": "Pyrumew",
      "level": 999
@@ -22365,6 +23173,11 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 25
+    },
+    {
      "id": "peblune",
      "name": "Peblune",
      "level": 45
@@ -22378,6 +23191,11 @@
      "id": "rhinkit",
      "name": "Rhinkit",
      "level": 45
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 55
     },
     {
      "id": "sproutodon",
@@ -22555,6 +23373,11 @@
     {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 90
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
      "level": 90
     },
     {
@@ -22875,6 +23698,11 @@
      "level": 30
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pangnor",
      "name": "Pangnor",
      "level": 999
@@ -22925,6 +23753,11 @@
      "level": 999
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
+    },
+    {
      "id": "reedstep",
      "name": "Reedstep",
      "level": 30
@@ -22952,6 +23785,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -23399,6 +24237,11 @@
      "level": 65
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pangnor",
      "name": "Pangnor",
      "level": 999
@@ -23561,8 +24404,23 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -23633,8 +24491,23 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pyrumew",
      "name": "Pyrumew",
+     "level": 999
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 60
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -23875,6 +24748,11 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pangnor",
      "name": "Pangnor",
      "level": 999
@@ -23920,6 +24798,11 @@
      "level": 999
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
+    },
+    {
      "id": "reedstep",
      "name": "Reedstep",
      "level": 999
@@ -23942,6 +24825,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -24169,6 +25057,11 @@
     {
      "id": "noctyst",
      "name": "Noctyst",
+     "level": 999
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
      "level": 999
     },
     {
@@ -24559,6 +25452,11 @@
      "level": 20
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pangnor",
      "name": "Pangnor",
      "level": 999
@@ -24609,6 +25507,11 @@
      "level": 999
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 20
+    },
+    {
      "id": "reedstep",
      "name": "Reedstep",
      "level": 20
@@ -24636,6 +25539,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -24956,6 +25864,11 @@
      "level": 999
     },
     {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 999
+    },
+    {
      "id": "voltkit",
      "name": "Sparkit",
      "level": 999
@@ -25167,6 +26080,11 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
+     "level": 999
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
      "level": 999
     },
     {
@@ -25390,6 +26308,11 @@
      "id": "nubin",
      "name": "Nubin",
      "level": 60
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
     },
     {
      "id": "pangnor",
@@ -26218,6 +27141,11 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "pangnor",
      "name": "Pangnor",
      "level": 999
@@ -26260,6 +27188,11 @@
     {
      "id": "serpentide",
      "name": "Serpentide",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -27665,6 +28598,11 @@
      "level": 55
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 45
+    },
+    {
      "id": "pebblit",
      "name": "Pebblit",
      "level": 35
@@ -27680,6 +28618,11 @@
      "level": 55
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 55
+    },
+    {
      "id": "rubblet",
      "name": "Rubblet",
      "level": 35
@@ -27687,6 +28630,11 @@
     {
      "id": "shadowkit",
      "name": "Shadowkit",
+     "level": 45
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 45
     },
     {
@@ -27914,6 +28862,11 @@
      "level": 90
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 90
+    },
+    {
      "id": "ragrin",
      "name": "Ragrin",
      "level": 90
@@ -27926,6 +28879,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 90
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 90
     },
     {
@@ -27996,8 +28954,18 @@
      "level": 45
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 25
+    },
+    {
      "id": "shadowkit",
      "name": "Shadowkit",
+     "level": 60
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 60
     },
     {
@@ -28055,6 +29023,11 @@
     {
      "id": "nebul",
      "name": "Nebul",
+     "level": 999
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
      "level": 999
     },
     {
@@ -28207,6 +29180,11 @@
      "level": 45
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 30
+    },
+    {
      "id": "pyrumew",
      "name": "Pyrumew",
      "level": 25
@@ -28224,6 +29202,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 30
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 30
     },
     {
@@ -28289,6 +29272,11 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "ragrin",
      "name": "Ragrin",
      "level": 999
@@ -28296,6 +29284,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -28416,6 +29409,11 @@
      "level": 999
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
+    },
+    {
      "id": "rubblet",
      "name": "Rubblet",
      "level": 999
@@ -28423,6 +29421,11 @@
     {
      "id": "shadowkit",
      "name": "Shadowkit",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 999
     },
     {
@@ -28523,6 +29526,11 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 50
+    },
+    {
      "id": "ragrin",
      "name": "Ragrin",
      "level": 40
@@ -28583,6 +29591,11 @@
      "id": "noctyst",
      "name": "Noctyst",
      "level": 65
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
     },
     {
      "id": "pyrumew",
@@ -29322,6 +30335,11 @@
      "level": 999
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
+    },
+    {
      "id": "sparail",
      "name": "Sparail",
      "level": 50
@@ -29429,6 +30447,11 @@
      "id": "nubin",
      "name": "Nubin",
      "level": 45
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 999
     },
     {
      "id": "voltkit",
@@ -29721,6 +30744,11 @@
      "level": 45
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 35
+    },
+    {
      "id": "shadowkit",
      "name": "Shadowkit",
      "level": 55
@@ -29901,6 +30929,11 @@
     {
      "id": "pangnor",
      "name": "Pangnor",
+     "level": 999
+    },
+    {
+     "id": "razlit",
+     "name": "Razlit",
      "level": 999
     },
     {
@@ -30534,6 +31567,11 @@
      "id": "rubblet",
      "name": "Rubblet",
      "level": 30
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 25
     },
     {
      "id": "thornfawn",
@@ -31284,6 +32322,11 @@
      "id": "nebul",
      "name": "Nebul",
      "level": 65
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 35
     },
     {
      "id": "pufflet",
@@ -34083,6 +35126,11 @@
      "level": 20
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 20
+    },
+    {
      "id": "ragrin",
      "name": "Ragrin",
      "level": 20
@@ -34095,6 +35143,11 @@
     {
      "id": "shadynt",
      "name": "Shadynt",
+     "level": 20
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "level": 20
     },
     {
@@ -35042,9 +36095,19 @@
      "level": 25
     },
     {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 40
+    },
+    {
      "id": "rubblet",
      "name": "Rubblet",
      "level": 65
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 999
     },
     {
      "id": "spinlet",
@@ -35657,6 +36720,16 @@
      "level": 30
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 999
+    },
+    {
      "id": "spinlet",
      "name": "Spinlet",
      "level": 30
@@ -35921,6 +36994,11 @@
      "level": 999
     },
     {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 999
+    },
+    {
      "id": "puffri",
      "name": "Puffri",
      "level": 999
@@ -35965,6 +37043,11 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
+     "level": 999
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
      "level": 999
     }
    ]
@@ -43516,6 +44599,16 @@
      "id": "noctolin",
      "name": "Noctolin",
      "level": 40
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 40
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 40
     }
    ]
   },
@@ -43586,6 +44679,11 @@
     {
      "id": "lunepi",
      "name": "Lunepi",
+     "level": 999
+    },
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
      "level": 999
     }
    ]
@@ -47195,6 +48293,764 @@
     {
      "id": "voltrix",
      "name": "Voltrix",
+     "level": 70
+    }
+   ]
+  },
+  {
+   "id": "basic:smokub",
+   "name": "Hot Paw",
+   "element": "Neutral",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "A swat, then a nibble.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:smokub",
+   "name": "Cinder Pounce",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:smokub",
+   "name": "Forest Fire",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "smokub-0",
+   "name": "Paw Print",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 20,
+   "aura": 18,
+   "cooldown": 3.6,
+   "hits": 2,
+   "effect": "100% chance to Burn for 3s",
+   "description": "Waits with its paws up: a swat, then a bite. The paw print burns.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "smokub-1",
+   "name": "Downhill Cub",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 22,
+   "aura": 19,
+   "cooldown": 4.6,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Runs in on all fours. It has never learned how to brake.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "smokub-2",
+   "name": "Smoke Ring",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 21,
+   "aura": 20,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "100% chance to Slow for 3s",
+   "description": "Blows a ring of black smoke. It’s slow, it’s pretty, and it Slows the opponent.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "smokub-3",
+   "name": "Campfire Stomp",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 25,
+   "aura": 23,
+   "cooldown": 6.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Both paws on the floor, and a campfire comes up where the opponent is standing.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "smokub-winter-coat",
+   "name": "Winter Coat",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 16,
+   "cooldown": 12,
+   "hits": 1,
+   "effect": "Damage taken −20% for 8s",
+   "description": "The user pulls its own smoke around itself like a blanket. It takes 20% less damage for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "library-flora-3",
+   "name": "Bramble Claw",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two claw swipes powered by leaves.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernling",
+     "name": "Fernling",
+     "level": 50
+    },
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 35
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "smokub-claws-and-embers",
+   "name": "Claws and Embers",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 33,
+   "aura": 26,
+   "cooldown": 7.5,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Swat, bite, and a burning tail on the way out.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "smokub-black-campfire",
+   "name": "Black Campfire",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 28,
+   "cooldown": 8.5,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "The user breathes a fire that gives no light. It hits as Dark or as Fire, whichever hurts the opponent more.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "smokub-king-of-the-forest",
+   "name": "King of the Forest",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Ground strike",
+   "power": 47,
+   "aura": 36,
+   "cooldown": 10.5,
+   "hits": 1,
+   "effect": "100% chance to Burn for 4s",
+   "description": "The user brings both paws down, and the whole floor burns. Burns the opponent.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "level": 70
+    }
+   ]
+  },
+  {
+   "id": "basic:ossiflare",
+   "name": "Bony Fingers",
+   "element": "Neutral",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "A scratch, then horns first.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:ossiflare",
+   "name": "Headlong Horns",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:ossiflare",
+   "name": "Feast of Bones",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-0",
+   "name": "Handful of Hell",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 22,
+   "cooldown": 4.6,
+   "hits": 1,
+   "effect": "100% chance to Burn for 3s",
+   "description": "The user holds a fire in its palm, and then it lets the opponent have it. Burns.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-1",
+   "name": "Old Teeth",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 25,
+   "aura": 24,
+   "cooldown": 6.2,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Black fire, straight out of the skull. It hits as Fire or as Dark, whichever hurts the opponent more.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-2",
+   "name": "Grave Dive",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Run-up",
+   "power": 23,
+   "aura": 21,
+   "cooldown": 5.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Folds its wings at the top and falls on the opponent claws first.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-3",
+   "name": "Reaper’s Tail",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Counter",
+   "power": 24,
+   "aura": 22,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "One wide swing with the long end of its tail. Pushes back.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-borrowed-face",
+   "name": "Borrowed Face",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 15,
+   "cooldown": 12,
+   "hits": 1,
+   "effect": "Damage +20% for 8s",
+   "description": "The eyes of the skull light up. Its attacks hit 20% harder for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-ash-wings",
+   "name": "Ash Wings",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 33,
+   "aura": 26,
+   "cooldown": 7.5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit · 100% chance to Slow for 3s",
+   "description": "One beat of its wings, and a wall of hot ash rolls over the opponent. Slows.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-grave-candles",
+   "name": "Grave Candles",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 37,
+   "aura": 29,
+   "cooldown": 8.5,
+   "hits": 3,
+   "effect": "100% chance to Burn for 3s",
+   "description": "Three little flames, one for every wish it didn’t grant.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "ossiflare-last-rites",
+   "name": "Last Rites",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 47,
+   "aura": 36,
+   "cooldown": 10.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "The user points at the sky, and black and red fire comes down. It hits as Dark or as Fire, whichever hurts the opponent more.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "level": 70
+    }
+   ]
+  },
+  {
+   "id": "basic:razlit",
+   "name": "Quick Scratch",
+   "element": "Neutral",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "A scratch and a kick, before you’ve blinked.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:razlit",
+   "name": "Flash Heel",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:razlit",
+   "name": "Red Lightning",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "razlit-0",
+   "name": "Hot Wire",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 21,
+   "aura": 18,
+   "cooldown": 3.2,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "One claw is fire and the other one is lightning. It hits as whichever hurts the opponent more.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "razlit-1",
+   "name": "Shortcut",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 23,
+   "aura": 20,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "The user is already there. The kick is only to say hello.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "razlit-2",
+   "name": "Lit Fuse",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 24,
+   "aura": 22,
+   "cooldown": 6,
+   "hits": 1,
+   "effect": "100% chance to Burn for 3s",
+   "description": "Waits for the opponent to come close, and kicks with a burning heel. Burns.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "razlit-3",
+   "name": "Arcflare",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 26,
+   "aura": 24,
+   "cooldown": 6.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "A flame in one hand, a spark in the other, thrown together. It hits as whichever hurts the opponent more.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "razlit-redline",
+   "name": "Redline",
+   "element": "Thunder",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 15,
+   "cooldown": 12,
+   "hits": 1,
+   "effect": "Speed +32% for 8s",
+   "description": "The user’s heart speeds up and everything else slows down. It moves 32% faster, with 8 points more critical chance, for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "razlit-crossed-wires",
+   "name": "Crossed Wires",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 34,
+   "aura": 26,
+   "cooldown": 7.5,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Fire, lightning, fire, lightning. It hits as whichever hurts the opponent more.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "razlit-fire-and-thunder",
+   "name": "Fire and Thunder",
+   "element": "Thunder",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 37,
+   "aura": 28,
+   "cooldown": 8.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "One bolt of lightning, straight down through a pillar of fire. It hits as whichever hurts the opponent more.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "razlit-last-flash",
+   "name": "Last Flash",
+   "element": "Thunder",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 47,
+   "aura": 34,
+   "cooldown": 10,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Two lines in the air, a red one and a yellow one. They meet where the opponent is standing. It hits as whichever hurts more.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
      "level": 70
     }
    ]
@@ -51039,33 +52895,6 @@
      "id": "verdantis",
      "name": "Verdantis",
      "level": 40
-    }
-   ]
-  },
-  {
-   "id": "library-flora-3",
-   "name": "Bramble Claw",
-   "element": "Flora",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 22,
-   "aura": 22,
-   "cooldown": 4,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Two claw swipes powered by leaves.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "fernling",
-     "name": "Fernling",
-     "level": 50
-    },
-    {
-     "id": "verdantis",
-     "name": "Verdantis",
-     "level": 50
     }
    ]
   },
@@ -55604,6 +57433,21 @@
    ]
   },
   {
+   "id": "bone-mask",
+   "name": "Bone Mask",
+   "description": "The skull takes the worst of it: Physical attacks hurt 12% less.",
+   "rules": [
+    "Always: Physical damage taken −12%"
+   ],
+   "usedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "unlock": "Unlocks at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "boundless-sky",
    "name": "Boundless Sky",
    "description": "During Astral Bloom his moves cost no Aura at all. He gives up the 15% extra damage for it.",
@@ -55906,6 +57750,21 @@
    ]
   },
   {
+   "id": "collector",
+   "name": "Collector",
+   "description": "It keeps a little of everyone it beats. A critical hit gives back 14 Aura.",
+   "rules": [
+    "On a critical hit: +14 Aura, at most every 3s"
+   ],
+   "usedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ]
+  },
+  {
    "id": "conductor",
    "name": "Conductor",
    "description": "Landing a Thunder attack makes it 20% faster for 4 seconds.",
@@ -55917,6 +57776,21 @@
      "id": "sparail",
      "name": "Sparail",
      "unlock": "Unlocks at bond level 6"
+    }
+   ]
+  },
+  {
+   "id": "cool-head",
+   "name": "Cool Head",
+   "description": "Nothing makes it nervous. After a dodge, its next attack hits 22% harder, and it moves 18% faster for 4 seconds.",
+   "rules": [
+    "On slipping past an attack: damage +22%, speed +18% (next hit) for 4s"
+   ],
+   "usedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "unlock": "Unlocks at Lv. 12"
     }
    ]
   },
@@ -56602,6 +58476,21 @@
    ]
   },
   {
+   "id": "ossiflare-passive",
+   "name": "Grave Fire",
+   "description": "Its fire doesn’t like to go out. Attacks hit 15% harder while the opponent is Burned.",
+   "rules": [
+    "While the opponent is Burned: damage +15%"
+   ],
+   "usedBy": [
+    {
+     "id": "ossiflare",
+     "name": "Ossiflare",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "gravitic-aura",
    "name": "Gravitic Aura",
    "description": "The air near Mu is heavy. Anyone who hits it up close is Slowed.",
@@ -57170,6 +59059,21 @@
     {
      "id": "arclaw",
      "name": "Arclaw",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
+   "id": "razlit-passive",
+   "name": "Live Wire",
+   "description": "Fire feeds the lightning, and lightning feeds the fire. Hybrid attacks hit 12% harder.",
+   "rules": [
+    "Always: hybrid attacks +12%"
+   ],
+   "usedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
      "unlock": "From the start"
     }
    ]
@@ -58204,6 +60108,21 @@
    ]
   },
   {
+   "id": "second-spark",
+   "name": "Second Spark",
+   "description": "A critical hit gives back 8 Aura and Burns the opponent.",
+   "rules": [
+    "On a critical hit: +8 Aura, attacker gets burn, at most every 5s"
+   ],
+   "usedBy": [
+    {
+     "id": "razlit",
+     "name": "Razlit",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ]
+  },
+  {
    "id": "second-wind",
    "name": "Second Wind",
    "description": "Sync recovers 25% faster.",
@@ -58469,6 +60388,21 @@
    ]
   },
   {
+   "id": "smokub-passive",
+   "name": "Slow Burn",
+   "description": "The more you hurt it, the hotter its paws get. Below 50% health its attacks hit 15% harder.",
+   "rules": [
+    "While below 50% HP: damage +15%"
+   ],
+   "usedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "slow-cooker",
    "name": "Slow Cooker",
    "description": "Attacks hit 18% harder while the opponent is Burned.",
@@ -58494,6 +60428,21 @@
     {
      "id": "inferx",
      "name": "InferX",
+     "unlock": "Unlocks at Lv. 12"
+    }
+   ]
+  },
+  {
+   "id": "smoke-in-the-eyes",
+   "name": "Smoke in the Eyes",
+   "description": "Whoever touches it gets a face full of smoke and is Slowed, once every 8 seconds.",
+   "rules": [
+    "When hit (Physical close-up): attacker gets slow, at most every 8s"
+   ],
+   "usedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
      "unlock": "Unlocks at Lv. 12"
     }
    ]
@@ -59084,6 +61033,21 @@
      "id": "coalboar",
      "name": "Coalboar",
      "unlock": "Unlocks at Lv. 12"
+    }
+   ]
+  },
+  {
+   "id": "thick-fur",
+   "name": "Thick Fur",
+   "description": "Physical attacks hurt it 10% less.",
+   "rules": [
+    "Always: Physical damage taken −10%"
+   ],
+   "usedBy": [
+    {
+     "id": "smokub",
+     "name": "Smokub",
+     "unlock": "Unlocks at bond level 6"
     }
    ]
   },

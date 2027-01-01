@@ -104,6 +104,12 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'gemorax':{feet:4.3,sourceHeight:427,basis:"Lean crystal drake"},
  // Version 3.8: the Pillars' other partners, Damon's jackrabbit and grown Flareodon
  'scorchodon':{feet:4.1,sourceHeight:354,basis:"Grown wildfire hound"},
+ 'razlit':{feet:3.4,sourceHeight:375,basis:"Ears included, as tall as a tall child"},
+ 'voltraze':{feet:6.1,sourceHeight:405,basis:"Taller than Marcel, ears included"},
+ 'smokub':{feet:2.9,sourceHeight:388,basis:"A round cub, smoke included"},
+ 'smolderoar':{feet:4.5,sourceHeight:349,basis:"A young bear on four legs"},
+ 'ursinferno':{feet:7.4,sourceHeight:376,basis:"A giant on two legs: drawn smaller than its 9.2 feet, so its head stays on a phone screen"},
+ 'ossiflare':{feet:3.8,sourceHeight:377,basis:"Horns included, up to a child's shoulder"},
  'voltrix':{feet:2.7,sourceHeight:419,basis:"Flame-foot jackrabbit"},
  'voltrikane':{feet:3.9,sourceHeight:411,basis:"Fireball skater"},
  'flarevoltus':{feet:4.9,sourceHeight:423,basis:"Hovering dark-flame archer"},

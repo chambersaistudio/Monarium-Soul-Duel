@@ -82,7 +82,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.35";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.36";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -557,6 +557,7 @@ function beginField() {
   const partners = save.active ? [save.active] : ids;
   Promise.all([
     warmField(scene),
+    Promise.race([scene.warmFolk(), new Promise(done => setTimeout(done, 2500))]),
     warmWalker(save.avatar),
     appearanceReady.then(()=>Promise.all(partners.flatMap(id=>[...new Set([id,save.partners?.[id]?stageSkin(id,anchorStage(id,save.partners[id].level,save.anchors?.[id])):id])]).map(warmCreature))),
   ]).then(() => {
@@ -630,7 +631,7 @@ let talk=null,card=null;
 function tell(lines,done){
   if(!lines?.length){done?.();return;}
   cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
-  talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();},mode==="field"?field?.walkOns:null);
+  talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();},mode==="field"?field?.walkOns:null,mode==="field"?field:null);
 }
 // A new step on the ladder is a moment of its own (standing.js).
 function promoted(){
@@ -667,7 +668,7 @@ function runStory(){
 }
 function storyTask(beat,story){
   const pick=field?.spot?.pick;if(pick===undefined)return;
-  if(beat.seek){story.got.push(pick);note(660,.25,.05,"sine");note(990,.35,.03,"sine");persist();renderFieldHUD();const all=story.got.length>=beat.seek.spots.length;tell([...(beat.seek.each[Math.min(story.got.length-1,beat.seek.each.length-1)]||[]),...(all?beat.done||[]:[])],()=>{if(all)finishBeat();});return;}
+  if(beat.seek){if(field)field.touched=beat.seek.spots[pick];story.got.push(pick);note(660,.25,.05,"sine");note(990,.35,.03,"sine");persist();renderFieldHUD();const all=story.got.length>=beat.seek.spots.length;tell([...(beat.seek.each[Math.min(story.got.length-1,beat.seek.each.length-1)]||[]),...(all?beat.done||[]:[])],()=>{if(all)finishBeat();});return;}
   if(beat.echo){
     if(story.got.length>=beat.echo.order.length)return;
     const right=beat.echo.order[story.got.length]===pick;field.flash=pick;field.flashEnd=field.time+.7;

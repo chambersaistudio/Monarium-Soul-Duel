@@ -433,6 +433,7 @@ const GROWN = {
 const SWORD = { "dark-blade-barrage": "s2 | | | s4.jab.blade s8.rise.blade s6.hop>s7.slam.blade | s1 b1", "dark-blade": "s2 | s3 dash | s2 | s4.lunge.blade s6.hop>s7.slam.blade | s1 b1" };
 const STAGED = {
   umbrevane: SWORD, umbralord: SWORD,
+  voltraze: { "razlit-3": "c1 c2 | | | b5.recoil | b1", "razlit-fire-and-thunder": "c1 c1 | | | c2.rise | c1 b1", "razlit-last-flash": "a6 a1 | a3 dash | a3 | c3.lunge.claw | c4 c4 b8" },
   ...CREW_STAGED,
   golemoss: { "mosslet-landslide-fist": "a1 a1 | a3 dash | a3 | a5.lunge.fist | b1" },
   frostrend: { "frost-pounce": "a1 | a4 leap | a4.hop | b7.slam.fist | b1" }, gemorax: { "gemora-3": "a1 b4.turn | | | b6.recoil b6.recoil b6.recoil | b1", "gemora-2": "a1 | | b4.turn | a5.sweep.tail | b1" },

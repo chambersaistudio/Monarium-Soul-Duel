@@ -135,7 +135,7 @@ export const costOf = (actor, technique) => actor.formTime > 0 && actor.trait?.f
 // ---- in battle ----------------------------------------------------------
 export function wakeAbility(actor, ability) { actor.trait = ability; actor.ability = ability.modifiers || {}; actor.traitUsed = {}; actor.boosts = []; }
 const fits = (rule = {}, action) => (!rule.element || rule.element.toLowerCase() === action.element) && (!rule.category || rule.category === action.category) &&
-  (!rule.delivery || rule.delivery === action.delivery) && (!rule.heavy || action.heavy) && (!rule.contact || action.contact) && (!rule.far || !action.contact);
+  (!rule.delivery || rule.delivery === action.delivery) && (!rule.heavy || action.heavy) && (!rule.contact || action.contact) && (!rule.far || !action.contact) && (!rule.hybrid || action.hybrid);
 function holds(when = {}, actor, foe, weather) {
   const hp = actor.hp / actor.max;
   return (when.hpBelow === undefined || hp < when.hpBelow) && (when.hpAbove === undefined || hp > when.hpAbove) &&
@@ -216,7 +216,7 @@ const percent = n => Math.round(Math.abs(n) * 100) + "%";
 const WHEN = { hpBelow: n => "below " + percent(n) + " HP", hpAbove: n => "above " + percent(n) + " HP", auraAbove: n => "at " + n + "+ Aura", syncAbove: n => "at " + n + "+ Sync",
   weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", doll: () => "it is still a doll", foeHpBelow: n => "the opponent is below " + percent(n) + " HP", foeSyncBelow: n => "the opponent is below " + n + " Sync", foeCondition: list => "the opponent is " + [list].flat().map(c => ({ slow: "Slowed or Soaked", soaked: "Soaked", burn: "Burned", poison: "Poisoned", cut: "Cut", blind: "Dazzled or Blinded", sleep: "asleep" }[c] || c)).join(" or ") };
 const EVENT = { start: "At the start of a duel", hit: "On landing an attack", critical: "On a critical hit", hurt: "When hit", dodge: "On slipping past an attack", guard: "On guarding a hit", perfectGuard: "On a perfect guard", counter: "On a counter", ascend: "On ascending", faint: "On a knockout blow" };
-const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.contact ? "close-up" : "", f.far ? "ranged and ground" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
+const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.hybrid ? "hybrid" : "", f.contact ? "close-up" : "", f.far ? "ranged and ground" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
 const whenText = (when = {}) => Object.entries(when).map(([k, v]) => WHEN[k](v)).join(" and ");
 function bonusText(b, scope) {
   const out = [];

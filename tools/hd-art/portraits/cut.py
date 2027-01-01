@@ -111,7 +111,7 @@ def monari(folder, names):
 
 
 # Where the face is on each 1024 px solo card: left, top, side.
-VIVID = set("frostrend glaciarion lavyke volkrax volkarax mosslet golemoss gaialith vivix-flora zephyrael halotus aquarion tidelash".split())
+VIVID = set("razlit frostrend glaciarion lavyke volkrax volkarax mosslet golemoss gaialith vivix-flora zephyrael halotus aquarion tidelash".split())
 FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (330, 10, 400), "flareodon": (305, 0, 560), "scorchodon": (30, 10, 420),
          "sproutodon": (245, 10, 590), "thornadon": (200, 40, 450), "sylvatitan": (250, 20, 430), "inferx": (85, 215, 500), "inferx-reaper": (250, 0, 410),
          "hell-sovereign": (465, 0, 350), "voltrix": (205, 0, 570), "voltrikane": (205, 0, 570), "flarevoltus": (325, 0, 370),
@@ -130,7 +130,7 @@ FACES = {"flarepaw": (270, 0, 510), "pyrotorch": (205, 0, 460), "inferlore": (33
          "temporun": (340, 0, 520), "thornfawn": (320, 0, 570), "umbraplate": (460, 0, 430), "velmere": (480, 180, 460), "veltin": (400, 0, 530), "veltorn": (500, 30, 490),
          "venshad": (420, 0, 470),
          # Version 3.27
-         "verdantis": (596, 235, 275), "ignirith": (485, 5, 430), "lumikid": (250, 60, 560), "rubilith": (310, 150, 360), "solenoris": (390, 230, 310), "fernling": (350, 20, 460), "verdrake": (380, 10, 390), "gladiaroth": (420, 10, 400), "lynxor": (530, 180, 480), "voltlynx": (600, 190, 424), "voltabby": (510, 30, 430), "monarion": (420, 40, 500), "monarium": (380, 10, 470), "breezfur": (560, 150, 464), "skystrike": (370, 0, 400), "rhinkit": (300, 20, 540), "ferrohorn": (390, 10, 420), "bastorhin": (440, 0, 400), "arclaw": (330, 20, 430), "splashit": (320, 180, 640), "ripperun": (460, 250, 490), "shadowfin": (590, 250, 370), "joltling": (390, 60, 520), "drakolt": (490, 30, 420), "thundrax": (490, 10, 380), "lunaire": (460, 90, 380), "cindralis": (450, 50, 380), "nebul": (270, 10, 520), "astriven": (440, 90, 350), "gravlet": (360, 40, 600), "gravenor": (440, 20, 500), "umbrevane": (290, 0, 440), "umbralord": (350, 0, 400), "astriven-divine": (470, 60, 350)}
+         "verdantis": (596, 235, 275), "razlit": (300, 0, 480), "voltraze": (370, 0, 350), "smokub": (205, 10, 690), "smolderoar": (490, 20, 460), "ursinferno": (420, 10, 340), "ossiflare": (415, 20, 400), "ignirith": (485, 5, 430), "lumikid": (250, 60, 560), "rubilith": (310, 150, 360), "solenoris": (390, 230, 310), "fernling": (350, 20, 460), "verdrake": (380, 10, 390), "gladiaroth": (420, 10, 400), "lynxor": (530, 180, 480), "voltlynx": (600, 190, 424), "voltabby": (510, 30, 430), "monarion": (420, 40, 500), "monarium": (380, 10, 470), "breezfur": (560, 150, 464), "skystrike": (370, 0, 400), "rhinkit": (300, 20, 540), "ferrohorn": (390, 10, 420), "bastorhin": (440, 0, 400), "arclaw": (330, 20, 430), "splashit": (320, 180, 640), "ripperun": (460, 250, 490), "shadowfin": (590, 250, 370), "joltling": (390, 60, 520), "drakolt": (490, 30, 420), "thundrax": (490, 10, 380), "lunaire": (460, 90, 380), "cindralis": (450, 50, 380), "nebul": (270, 10, 520), "astriven": (440, 90, 350), "gravlet": (360, 40, 600), "gravenor": (440, 20, 500), "umbrevane": (290, 0, 440), "umbralord": (350, 0, 400), "astriven-divine": (470, 60, 350)}
 
 
 def alone(face):

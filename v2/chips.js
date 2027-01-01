@@ -9,6 +9,7 @@ export const GLYPHS = {
   aura: '<path d="M12.500 1.500c.8 4-2 5.600-3.900 8.200C6.900 12 6 13.700 6 15.600 6 19.300 8.700 22 12 22s6-2.700 6-6.300c0-2.700-1.400-4.600-2.700-6.200-.1 1.800-.8 2.900-2 3.500.7-3.900 1-8-.8-11.500zM12 20c-1.700 0-2.900-1.200-2.900-2.900 0-1.500 1-2.500 2.200-3.700.2 1.500 1 2 1.900 2.700.9.700 1.500 1.100 1.500 2.100 0 1.100-1.200 1.800-2.700 1.800z"/>',
   time: '<path d="M6 2h12v3.500c0 2.700-2 4.700-4 6.500 2 1.800 4 3.800 4 6.500V22H6v-3.500c0-2.700 2-4.700 4-6.500-2-1.800-4-3.800-4-6.500zm3 15.800V19h6v-1.200c0-1.300-1.500-2.700-3-4-1.500 1.300-3 2.700-3 4z"/>',
   level: '<path d="m12 2 9 8.500-2.200 2.300L12 6.500l-6.800 6.300L3 10.500zm0 8.500 9 8.500-2.200 2.300L12 15l-6.800 6.300L3 19z"/>',
+  twin: '<path d="M11 2C5 5 3 9 3 14a8 8 0 0 0 8 8zM13 2l8 9h-5l3 11-6-4z"/>',
   stage: '<path d="M12 2l7 7h-4v5H9V9H5zM5 16.500h14V19H5zM5 20.500h14V23H5z"/>',
   bond: '<path d="M12 21.500C5.500 16.600 2 13 2 8.700 2 5.600 4.400 3.300 7.300 3.300c1.900 0 3.600 1 4.700 2.600 1.100-1.600 2.800-2.600 4.700-2.600C19.600 3.300 22 5.600 22 8.700c0 4.300-3.500 7.900-10 12.800z"/>',
   hp: '<path d="M9 2.500h6V9h6.500v6H15v6.500H9V15H2.500V9H9z"/>',
@@ -57,7 +58,7 @@ export const gives = t => givesOf(t).map(giveChip).map(g => '<span class="chip c
 // Everything a move costs and does, as symbols. `words` spells them out for the detail screens.
 export function moveChips(t, { words = false, all = true } = {}) {
   const kind = String(t.category || 'Status').toLowerCase(), k = ['physical', 'special'].includes(kind) ? kind : 'status';
-  return (words ? elementChip(t.element) : '') + (all ? chip(k, words ? t.category : '', words ? '' : t.category) : '') + (t.power ? chip('power', (words ? 'Power ' : '') + t.power, 'Power ' + t.power) : '') +
+  return (words ? elementChip(t.element) + (t.twin ? elementChip(t.twin) : '') : '') + (t.twin ? chip('twin', 'Hybrid', 'Counts as ' + t.element + ' and ' + t.twin + ', whichever hurts more') : '') + (all ? chip(k, words ? t.category : '', words ? '' : t.category) : '') + (t.power ? chip('power', (words ? 'Power ' : '') + t.power, 'Power ' + t.power) : '') +
     (t.needs > 1 ? chip('stage', 'Stage ' + t.needs, 'Only in stage ' + t.needs) : '') + (t.cost >= 0 ? chip('aura', (words ? 'Aura ' : '') + t.cost, 'Costs ' + t.cost + ' Aura') : '') + (all && t.cooldown ? chip('time', t.cooldown + 's' + (words ? ' recharge' : ''), 'Recharges in ' + t.cooldown + ' seconds') : '') + gives(t);
 }
 // A slim bar with its symbol in front: health, Aura, experience, bond.

@@ -51,6 +51,8 @@
 | Puffri | Airi · Lv. 20 | Skyri · Lv. 40 |
 | Zephyroo | Zephyrael · Lv. 20 | — |
 | Voltrix | Voltrikane · Lv. 20 | Flarevoltus · Lv. 40 |
+| Smokub | Smolderoar · Lv. 20 | Ursinferno · Lv. 40 |
+| Razlit | Voltraze · Lv. 20 | — |
 | Ragrin | Harlegrin · Lv. 20 | Maligrin · Lv. 40 |
 | Nubin | Nubolt · Lv. 20 | Nubrant · Lv. 40 |
 | Duskle | Raveloop · Lv. 20 | — |

@@ -10,8 +10,11 @@ import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
 import { BATTLE_SIZE_GUIDE, fieldHeight } from "./battle-scale.js";
 import { anchorStage, stageSkin } from "./stages.js";
-import { person, personStill, stroller, creature } from "./media.js";
+import { person, personStill, stroller, creature, warmCreature } from "./media.js";
 import { STROLLERS, WalkOns } from "./story/walk-on.js";
+import { COMPANY, Company } from "./story/company.js";
+import { SHOWS, needsOf, showsIn } from "./story/shows.js";
+import { drawWalker, hasWalk, strideOf, walkHeight, warmWalk } from "./walkers.js";
 import { findsOn } from "./items.js";
 import { Riddle, glimmers } from "./riddle.js";
 
@@ -72,6 +75,7 @@ function shine(ctx, x, y, t) {
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 15); g.addColorStop(0, "rgba(255,238,160,.75)"); g.addColorStop(1, "rgba(255,214,90,0)"); ctx.fillStyle = g; ctx.fillRect(-15, -15, 30, 30);
   ctx.rotate(Math.sin(t * .9) * .25); ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? r * .34 : r; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); } ctx.closePath(); ctx.fillStyle = "#fff3b0"; ctx.strokeStyle = "#8a5a12"; ctx.lineWidth = .9; ctx.stroke(); ctx.fill(); ctx.restore();
 }
+const warmNeeds = list => Promise.all([...new Set(list)].map(id => id.startsWith("who:") ? (personStill(id.slice(4)), null) : hasWalk(id) ? warmWalk(id) : Promise.resolve(warmCreature(id)).catch(() => null)));
 export class Field {
   constructor(save, events) {
     this.save = save;
@@ -109,6 +113,7 @@ export class Field {
     this.exitWait = 1.2;
     this.size = { w: 390, h: 844 };
     this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people() });
+    this.company = new Company(this.map); this.kept = []; this.lens = { x: 0, y: 0, z: 1, k: 0 }; this.jolt = [0, 0];
     this.riddle = new Riddle(this);
     this.tale();
     this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
@@ -153,7 +158,7 @@ export class Field {
     this.gait = running ? "run" : "walk";
     const speed = running ? 116 : 68;
     this.time += dt;
-    this.walkOns.update(dt);
+    this.walkOns.update(dt); this.together(dt); this.watch(dt);
     if (dx || dy) {
       this.cancelRoute();
     } else if (this.route.length) {
@@ -267,7 +272,39 @@ export class Field {
 
   }
   // While people talk the world goes on: water runs, and whoever is on their way walks.
-  linger(dt) { this.time += dt; this.walkOns.update(dt); }
+  linger(dt) { this.time += dt; this.walkOns.update(dt); this.together(dt); this.watch(dt); }
+  // Everyone on the map as they are at this moment: standing, arriving or leaving.
+  folkNow() { return [...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g }))]; }
+  together(dt) { if (!this.save.campaignRevision) return; this.company.update(dt, this.folkNow(), this.pos, this.walking ? this.buddy : null, this.alone); }
+  // The scenes of the story (shows.js) are played here, between the trees and the people.
+  play(id, done) {
+    const def = SHOWS[id]; if (!def) { done?.(); return; } const show = { id, def, t: -1, done }; if (!def.atop) this.kept = this.kept.filter(s => s.def.keep === "beat"); this.show = show; if (!this.lens.k) Object.assign(this.lens, { x: this.pos.x, y: this.pos.y - 16, z: 1 });
+    const begin = () => { if (this.show !== show || show.t >= 0) return; if (this.makeRoom()) { show.wait = begin; return; } show.wait = null; show.S = this.sceneOf(def); show.t = 0; }; Promise.race([warmNeeds(needsOf(id)), new Promise(r => setTimeout(r, 1800))]).then(begin);
+  }
+  // Standing on top of what we are about to look at: one step aside first.
+  makeRoom() {
+    const s = this.touched; if (!s || this.stepped2 === s || Math.abs(this.pos.x - s[0]) > 20 || Math.abs(this.pos.y - s[1]) > 24) return false;
+    for (const side of this.pos.x < s[0] ? [-1, 1] : [1, -1]) if (this.walkable(s[0] + side * 27, s[1] + 3)) { this.aside = { x: s[0] + side * 27, y: s[1] + 3 }; this.stepped2 = s; return true; } return false;
+  }
+  sceneOf() {
+    const field = this, folk = new Map(this.folkNow().map(p => [p.id, [p.x, p.y]])), me = [this.pos.x, this.pos.y], spot = this.touched || (this.spot ? [this.spot.x, this.spot.y] : me);
+    return { me, avatar: this.avatar, spot, light: [this.glow.x, this.glow.y], partner: this.save.active && hasWalk(partnerSkin(this.save, this.save.active)) ? partnerSkin(this.save, this.save.active) : null, map: this.map, v: { x: 0, y: 0, w: 1, h: 1 }, at: id => { const p = field.folkNow().find(o => o.id === id); return p ? [p.x, p.y] : folk.get(id) || me; }, prop: (c, type, x, y, more) => drawProp(c, type, x, y, field.time, field.map, more), get time() { return field.time; } };
+  }
+  endShow(quiet = false) { const s = this.show; if (!s) return; this.show = null; if (s.def.keep && s.S) { s.t = Math.max(s.t, s.def.for); this.kept.push(s); } if (s.def.off) for (const id of s.def.hide || []) this.walkOns.hidden.add(id); if (!quiet) s.done?.(); }
+  // The talk is over: what it left standing goes, and so does the camera.
+  strike() { this.show = null; this.talking = false; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
+  watch(dt) {
+    for (const s of this.kept) s.t += dt; const key = this.save.story?.at; if (this.keptAt !== key) { this.keptAt = key; this.kept = this.kept.filter(s => s.def.keep !== "beat"); }
+    const s = this.show; this.jolt = [0, 0];
+    if (this.aside) { const to = this.aside, gap = distance(this.pos, to), step = Math.min(gap, dt * 74); if (gap > .3) { this.dir = to.x < this.pos.x ? "left" : "right"; this.stride += step / bonderWalkDistance(this.avatar, this.dir, "walk"); this.pos = { x: this.pos.x + (to.x - this.pos.x) / gap * step, y: this.pos.y + (to.y - this.pos.y) / gap * step }; this.gait = "walk"; this.moving = true; } else { this.aside = null; this.moving = false; this.dir = this.touched && this.touched[0] < this.pos.x ? "left" : "right"; s?.wait?.(); } }
+    if (s && s.t >= 0) { const before = s.t; s.t += dt; for (const [at, ring] of s.def.cue || []) if (at >= before && at < s.t) ring(); const shake = s.def.shake?.(s.t) || 0; if (shake) this.jolt = [(Math.random() - .5) * shake, (Math.random() - .5) * shake]; const look = s.def.look?.(s.t, s.S); if (look) { const pull = 1 - Math.exp(-dt * 5.5); this.lens.x += (look[0] - this.lens.x) * pull; this.lens.y += (look[1] - this.lens.y) * pull; this.lens.z += (look[2] - this.lens.z) * pull; this.lens.k = Math.min(1, this.lens.k + dt * 2.4); } if (s.t >= s.def.for) this.endShow(); }
+    else if (!s && this.lens.k) this.lens.k = Math.max(0, this.lens.k - dt * 1.9);
+  }
+  get scenes() { return [...this.kept, ...(this.show?.t >= 0 ? [this.show] : [])]; }
+  // Who the scenes are drawing themselves right now.
+  veiled() { const out = new Set(); for (const s of this.scenes) for (const id of s.def.hide || []) out.add(id); return out; }
+  glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
+  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
   finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
   // Everyone standing in this region right now.
@@ -331,8 +368,9 @@ export class Field {
     // Close enough to see faces: a person stands about a quarter of the screen tall on a
     // phone held sideways. Large screens see a little further.
     const map = mapOf(this.map), wide = clamp((Math.min(w, h) - 480) / 500, 0, 1), scale = clamp(w < h ? Math.max(w / (146 + wide * 80), h / map.height) : h / (154 + wide * 46), 1.2, 5.6);
-    const vw = w / scale, vh = h / scale, along = (at, size, all) => size >= all ? (all - size) / 2 : clamp(at - size * .5, 0, all - size);
-    return { x: along(this.pos.x + this.ahead.x, vw, map.width), y: along(this.pos.y - 16 + this.ahead.y, vh, map.height), w: vw, h: vh, scale };
+    const L = this.lens, q = L ? L.k * L.k * (3 - 2 * L.k) : 0, near = scale * (1 + (L ? L.z - 1 : 0) * q), vw = w / near, vh = h / near, along = (at, size, all) => size >= all ? (all - size) / 2 : clamp(at - size * .5, 0, all - size);
+    const fx = this.pos.x + this.ahead.x, fy = this.pos.y - 16 + this.ahead.y, [jx, jy] = this.jolt || [0, 0];
+    return { x: along(q ? fx + (L.x - fx) * q : fx, vw, map.width) + jx, y: along(q ? fy + (L.y - fy) * q : fy, vh, map.height) + jy, w: vw, h: vh, scale: near };
   }
   // Painting the small map takes a moment, so it happens while the region loads.
   readMap() { miniMap(this.map); }
@@ -369,7 +407,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const chars = [{ id: this.avatar, ...this.pos, player: true }, ...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g })), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
+    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {
@@ -410,6 +448,7 @@ export class Field {
     // The map calls back for each of them in its turn, so a tree can stand in front.
     const drawOne = (c, sx, sy) => {
       if (c.paint) { c.paint(ctx, sx, sy); return; }
+      if (c.pal) { const pal = c.pal; ctx.save(); if (pal.fade !== undefined) ctx.globalAlpha *= clamp(pal.fade / .6, 0, 1); shadow(ctx, sx, sy, walkHeight(pal.skin) * .30); drawWalker(ctx, pal.skin, sx, sy, { pose: this.company.pose(pal), dir: pal.dir, stride: pal.stride, time: this.time }); ctx.restore(); return; }
       if (c.mon) {
         const direction = c.follower ? this.buddyDir : "right";
         const walking = c.follower && this.time - this.lastBuddyStep < 0.09;
@@ -426,6 +465,7 @@ export class Field {
             ? Math.floor(this.time * 6) % 8
             : 0;
         const skin = c.skin || c.id;
+        if (hasWalk(skin)) { const high = walkHeight(skin); shadow(ctx, sx, sy, high * .30); const still = this.time - this.lastBuddyStep; if (drawWalker(ctx, skin, sx, sy, { dir: c.follower ? still > 1.2 ? "down" : this.buddyDir : "down", pose: walking ? "walk" : c.follower && still > 9 ? "sit" : Math.floor(this.time / .2) % 19 === 7 ? "blink" : "stand", stride: this.buddyStride * 3.8 / strideOf(skin), time: this.time })) return; }
         const img = creature(skin, clip, frame) || creature(skin);
         const still = poseOnly(skin), height = fieldHeight(skin);
         const lift = still ? (walking ? Math.abs(Math.sin(this.buddyStride * .8)) * 2.4 : Math.sin(this.time * 2.6) * .5 + .5) : 0;
@@ -457,10 +497,13 @@ export class Field {
     const beat = this.save.campaignRevision && this.save.story ? beatOf(this.save) : null, here = beat?.map === this.map, story = this.save.story;
     if (beat || story) {
       ctx.save(); ctx.translate(-x, -y);
-      if (here || this.region.home || beat?.mood === "night" && ["siege"].includes(beat.id)) drawMood(ctx, { x, y, w: vw, h: vh }, this.time, { mood: here ? beat.mood : this.region.home ? { forest: "night", fen: "night", ridge: "dusk" }[this.region.home] : null, red: here && beat.red, shades: this.lamps ||= lampsOf(this.map) }, this.pos);
-      if (story && hasLight(this.save)) drawLight(ctx, this.glow.x, this.glow.y, this.time, this.sing);
+      if (here || this.region.home || beat?.mood === "night" && ["siege"].includes(beat.id)) drawMood(ctx, { x, y, w: vw, h: vh }, this.time, { mood: here ? beat.mood : this.region.home ? { forest: "night", fen: "night", ridge: "dusk" }[this.region.home] : null, red: here && beat.red, shades: this.lamps ||= lampsOf(this.map) }, this.lens.k > .5 ? { x: x + vw / 2, y: y + vh / 2 + 20 } : this.pos);
+      for (const s of scenes) s.def.front?.(ctx, s.t, s.S);
+      const at = this.glowNow(); if (at && story && hasLight(this.save) && !veiled.has("light")) drawLight(ctx, at.x, at.y, this.time, this.sing);
+      for (const s of scenes) s.def.over?.(ctx, s.t, s.S);
       ctx.restore();
     }
+    if (this.show || this.talking) { ctx.restore(); return; }
     if (this.save.campaignRevision && this.landmarks.scout) { const s = this.landmarks.scout; diamond(ctx, s.x - x, s.y - y - 15 + Math.sin(this.time * 2.4), 1, "#bdde7c"); }
     const dest = this.landmarks[this.target()]||this.region.spawn;
     diamond(

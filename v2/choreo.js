@@ -69,7 +69,7 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { umbrevane: "abcs", umbralord: "abcst", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abct", malakuro: "abc", mu: "abc", mueclis: "abc" };
+const EXTRA = { umbrevane: "abcs", umbralord: "abcst", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", voltraze: "abc", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abct", malakuro: "abc", mu: "abc", mueclis: "abc" };
 // Staged by hand for one body, over everything its tracks would say (sheet c, 3.32).
 const POINTING = { moves: { "mu-0": "a6 | | | c1.recoil | b1", "mu-3": "c1 | | | c1.point c2.point c1.point | c1 b1", "mu-gravity-pull": "c3 | | | c3.point | c4 c4 b1" } };
 // The shared moves too: nothing leaps, and no claw comes down out of the charging pose.

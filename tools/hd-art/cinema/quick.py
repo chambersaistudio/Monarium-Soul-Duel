@@ -29,7 +29,7 @@ LINES = {
     # Version 3.7
     "mu": ("b6", "b7"), "spinlet": ("b8", "b6"), "corali": ("b6", "b7"), "voltiger": ("b6", "a2"), "boltling": ("b6", "b7"), "stellison": ("b8", "b6"), "luminox": ("b1", "b5"), "quartzen": ("b1", "b2"), "gravlet": ("b6", "b2"), "solynx": ("b6", "b5"), "monarum": ("b8", "b6"), "flareodon": ("b6", "a2"), "pyrumew": ("b8", "b6"), "kitserah": ("b8", "b6"), "lunyx": ("b6", "a2"), "lunepi": ("b6", "b5"), "aurelle": ("b8", "b6"), "vivix": ("b8", "a2"), "inferx": ("b1", "a2"),
     # Version 3.8: the Pillars' other partners and Damon's
-    "tidelet": ("b6", "a2"), "aquari": ("b6", "b5"), "celphin": ("b6", "b5"), "serpentide": ("b6", "b5"), "mosslet": ("b6", "b2"), "noctyst": ("b6", "b5"), "vivix-flora": ("b6", "b5"), "puffri": ("b6", "b7"), "sylphox": ("b6", "a2"), "zephyroo": ("b6", "b7"), "halotus": ("b6", "b5"), "voltrix": ("b6", "b2"), "ragrin": ("b6", "b5"),
+    "tidelet": ("b6", "a2"), "aquari": ("b6", "b5"), "celphin": ("b6", "b5"), "serpentide": ("b6", "b5"), "mosslet": ("b6", "b2"), "noctyst": ("b6", "b5"), "vivix-flora": ("b6", "b5"), "puffri": ("b6", "b7"), "sylphox": ("b6", "a2"), "zephyroo": ("b6", "b7"), "halotus": ("b6", "b5"), "voltrix": ("b6", "b2"), "razlit": ("b6", "b2"), "smokub": ("b6", "b7"), "ossiflare": ("b6", "b5"), "ragrin": ("b6", "b5"),
     # Version 3.26: the everyday Monari
     "nubin": ("b6", "b3"), "duskle": ("b6", "b5"), "ashkin": ("b6", "b5"), "boltit": ("b6", "b7"), "pebblit": ("b6", "b3"), "frostkit": ("b6", "b5"), "mossprig": ("b6", "b5"),
     "shadowkit": ("b6", "a2"), "cosmit": ("b6", "b5"), "peblune": ("b6", "b5"), "reedstep": ("b6", "b2"), "rubblet": ("b6", "b3"), "mistowl": ("b6", "b5"), "thornfawn": ("b6", "b2"),
@@ -40,7 +40,7 @@ LINES = {
     # Only for the grown starters: they share their young form's hand-made movie idea, drawn in code.
     "uvee": ("b6", "b5"), "droplet": ("b6", "b7"), "flarepaw": ("b6", "b5"), "sproutodon": ("b6", "b2"), "umbrelette": ("b1", "a2"),
 }
-STAGES = {"flareodon": ["scorchodon"], "tidelet": ["tidelash"], "aquari": ["aquarion"], "mosslet": ["golemoss", "gaialith"], "puffri": ["airi", "skyri"], "zephyroo": ["zephyrael"], "voltrix": ["voltrikane", "flarevoltus"], "ragrin": ["harlegrin", "maligrin"],
+STAGES = {"flareodon": ["scorchodon"], "tidelet": ["tidelash"], "aquari": ["aquarion"], "mosslet": ["golemoss", "gaialith"], "puffri": ["airi", "skyri"], "zephyroo": ["zephyrael"], "voltrix": ["voltrikane", "flarevoltus"], "razlit": ["voltraze"], "smokub": ["smolderoar", "ursinferno"], "ragrin": ["harlegrin", "maligrin"],
           "miko": ["mirox"], "wispiki": ["vexmaki", "malakuro"], "shadynt": ["shadrift", "shadereave"], "sparail": ["voltrike", "railshrike"], "budzap": ["stormpetal"], "bloomfawn": ["bloomhart"], "pangnor": ["aegarthund"],
           "chipcub": ["riftusk"], "glintcub": ["gleamfang"], "nimbli": ["veilumi"], "zapolotl": ["reefflash"], "lambeau": ["rambuoy", "tidaltor"],
           "lavyke": ["volkrax", "volkarax"], "pufflet": ["galefang", "tempestik"], "duskhare": ["noxvane"], "foamlet": ["crestwave", "aqualume"], "prismaris": ["prismaris-prime"], "gemora": ["gemorax"],
@@ -76,6 +76,7 @@ HEAD |= {"aevorite": (144, 11, 149), "ashkin": (184, 23, 155), "astravane": (184
          "venshad": (167, 0, 144)}
 
 # Version 3.27
+HEAD |= {"razlit": (80, 0, 150), "voltraze": (95, 0, 120), "smokub": (62, 18, 175), "smolderoar": (150, 0, 170), "ursinferno": (125, 0, 110), "ossiflare": (130, 15, 125)}
 HEAD |= {"ignirith": (142, 0, 135), "lumikid": (101, 64, 197), "rubilith": (106, 32, 154), "solenoris": (101, 74, 117), "fernling": (74, 0, 175), "verdrake": (143, 5, 138), "gladiaroth": (128, 5, 138), "lynxor": (175, 21, 170), "voltlynx": (212, 11, 133), "voltabby": (159, 0, 154), "monarion": (106, 21, 181), "monarium": (128, 5, 159), "breezfur": (181, 0, 159), "skystrike": (96, 0, 143), "rhinkit": (42, 0, 212), "ferrohorn": (96, 21, 154), "bastorhin": (138, 5, 133), "arclaw": (85, 11, 154), "splashit": (96, 80, 218), "ripperun": (186, 96, 154), "shadowfin": (212, 74, 128), "joltling": (133, 42, 197), "drakolt": (181, 32, 143), "thundrax": (170, 16, 122), "lunaire": (143, 0, 112), "cindralis": (133, 21, 154), "nebul": (32, 11, 186), "astriven": (159, 16, 133), "astriven-divine": (170, 11, 133), "gravlet": (138, 0, 202), "gravenor": (181, 0, 165), "umbrevane": (80, 16, 138), "umbralord": (96, 11, 133), "ferrimantis": (128, 32, 122), "velmere": (159, 58, 143)}
 
 # Version 3.29: the redrawn ones.

@@ -3,19 +3,18 @@ import { CAST } from './cast.js';
 import { avatar } from '../data.js';
 import { cleanName, earnSeal, linesOf, spoken, storyOf, takeGift } from './engine.js';
 import { itemName, itemSVG } from '../items.js';
-import { sharedAudio, soundEnabled } from '../media.js';
 import { SEALS, sealArt } from './seals.js';
 import { plateOf } from '../standing.js';
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // A soft blip for each voice, and the notes the light sings.
-export function note(pitch, length = .07, volume = .035, shape = 'triangle') { if (!soundEnabled()) return; try { const audio = sharedAudio(); if (audio?.state !== 'running') return; const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.type = shape; o.frequency.value = pitch; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(volume, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + length); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + length + .02); } catch {} }
-export const SONG = [392, 523.25, 659.25, 783.99];
+export { note, SONG } from './sounds.js'; import { note, SONG } from './sounds.js';
 const PITCH = { ellis: 190, renzo: 230, amari: 210, erix: 250, sera: 330, iris: 350, niko: 220, lea: 320, order: 150, marina: 390, cade: 170, zyren: 215, taren: 120, vaela: 300, marcel: 185, dwayne: 105, moon: 420, lucian: 200, light: 880, voice: 140, you: 260 };
 
 export class StoryTalk {
   // lines: from chapters.js. done runs when the last one has been read.
   // walkOns: who is on the map, so nobody speaks before they are in the picture.
-  constructor(root, save, lines, done, walkOns = null) {
+  constructor(root, save, lines, done, walkOns = null, field = null) {
+    this.field = field; if (field) field.talking = true;
     this.walkOns = walkOns; this.here = new Set(); walkOns?.hold(lines.filter(l => l[0] === 'enter').map(l => CAST[l[1]].sprite));
     this.save = save; this.queue = linesOf(save, lines); this.done = done; this.kind = 'talk';
     this.el = document.createElement('div'); this.el.className = 'story-talk'; this.el.innerHTML = '<div class="story-fx"></div><button class="story-skip" type="button">Skip ››</button><div class="story-stage"></div>'; root.append(this.el); this.root = root; root.dataset.talk = 'on'; this.stage = this.el.querySelector('.story-stage'); this.fx = this.el.querySelector('.story-fx');
@@ -24,11 +23,12 @@ export class StoryTalk {
     this.advance();
   }
   key(k) { if (k === 'Escape') this.skip(); else if (this.answers && /^[1-9]$/.test(k)) this.pick(Number(k) - 1); else if (['Enter', ' ', 'e', 'a', 'j'].includes(k) && !this.answers && !this.naming) this.tap(); }
-  tap() { if (this.answers || this.naming) return; if (this.typing) { this.show(this.full.length); return; } if (this.waiting) return; this.advance(); }
+  tap() { if (this.answers || this.naming) return; if (this.showing) { if (performance.now() - this.showing > 700) this.field.endShow(); return; } if (this.typing) { this.show(this.full.length); return; } if (this.waiting) return; this.advance(); }
   // Skipping still stops for a choice, a name or a seal: those change the game.
-  skip() { if (this.answers || this.naming) return; clearTimeout(this.waiting); this.waiting = 0; this.walkOns?.settle(); while (this.queue.length && !['ask', 'name', 'seal', 'end'].includes(this.queue[0][0])) { const line = this.queue.shift(); if (line[0] === 'fx') this.effect(line[1], true); if (line[0] === 'gift') takeGift(this.save, line[1], line[2]); } this.advance(); }
+  skip() { if (this.answers || this.naming) return; if (this.showing) { this.showing = 0; this.el.classList.remove('watch'); this.field.strike(); this.field.talking = true; } clearTimeout(this.waiting); this.waiting = 0; this.walkOns?.settle(); while (this.queue.length && !['ask', 'name', 'seal', 'end'].includes(this.queue[0][0])) { const line = this.queue.shift(); if (line[0] === 'fx') this.effect(line[1], true); if (line[0] === 'gift') takeGift(this.save, line[1], line[2]); } this.advance(); }
   advance() {
     clearInterval(this.typing); this.typing = 0; const line = this.queue.shift(); if (!line) return this.close(); const [who, words] = line;
+    if (who === 'show') { if (!this.field) return this.advance(); this.stage.replaceChildren(); this.el.classList.add('watch'); this.showing = performance.now(); this.field.play(words, () => { this.showing = 0; this.el.classList.remove('watch'); this.advance(); }); return; }
     if (who === 'fx') { this.effect(words); const hold = { rift: 1500, memory: 900, back: 700, join: 2600 }[words] || 600; this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, hold); return; }
     const comer = CAST[who === 'enter' ? words : who];
     if (comer?.sprite && this.walkOns && !this.here.has(comer.sprite)) { this.here.add(comer.sprite); const wait = this.walkOns.enter(comer.sprite); if (wait > 0) { if (who !== 'enter') this.queue.unshift(line); this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, wait * 1000); return; } }
@@ -48,7 +48,7 @@ export class StoryTalk {
   gift(key, items) { const got = takeGift(this.save, key, items); if (!got || !Object.keys(got).length) { this.advance(); return; } this.waiting = setTimeout(() => { this.waiting = 0; }, 500); this.full = ''; this.stage.innerHTML = `<div class="story-gift"><h3>You got</h3><div>${Object.entries(got).map(([id, n]) => `<span><i>${itemSVG(id)}</i><b>${itemName(id, n)}</b></span>`).join('')}</div><p>They’re in your bag. Open it from the menu.</p></div>`; [523, 784].forEach((p, i) => setTimeout(() => note(p, .35, .05), i * 120)); }
   end() { this.waiting = setTimeout(() => { this.waiting = 0; }, 1600); this.stage.innerHTML = '<div class="story-end"><small>MONARIUM</small><h2>The First Rift</h2><p>Thank you for playing.</p><p>The Pillars are out in the world again, and they would each like a rematch.</p></div>'; }
   effect(name, quiet = false) { this.fx.className = 'story-fx'; void this.fx.offsetWidth; if (name === 'memory') this.el.classList.add('memory'); else if (name === 'back') this.el.classList.remove('memory'); if (!quiet) { this.fx.classList.add(name); if (name === 'rift') [110, 165, 220, 330].forEach((p, i) => setTimeout(() => note(p, 1.1, .06, 'sine'), i * 140)); if (name === 'join') SONG.forEach((p, i) => setTimeout(() => note(p, 1.4, .05, 'sine'), i * 420)); } }
-  close() { this.walkOns?.settle(); clearInterval(this.typing); clearTimeout(this.waiting); this.el.remove(); delete this.root.dataset.talk; const done = this.done; this.done = null; done?.(); }
+  close() { this.walkOns?.settle(); this.field?.strike(); clearInterval(this.typing); clearTimeout(this.waiting); this.el.remove(); delete this.root.dataset.talk; const done = this.done; this.done = null; done?.(); }
 }
 const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 export function chapterCard(root, chapter, done) { const el = document.createElement('div'); el.className = 'chapter-card'; el.innerHTML = `<i></i><small>Chapter ${WORDS[chapter.n]}</small><h2>${esc(chapter.title)}</h2><i></i>`; root.append(el); let over = false; const end = () => { if (over) return; over = true; el.classList.add('out'); setTimeout(() => el.remove(), 500); done?.(); }; el.addEventListener('click', end); setTimeout(end, 2900); return end; }

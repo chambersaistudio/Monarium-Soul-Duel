@@ -50,6 +50,9 @@ export function elementMatchup(element, defender) {
   // Average dual types: weakness + resistance = 1.25; no multiplicative 3× spikes.
   return types.reduce((sum, t) => sum + getElementModifier(element, t), 0) / types.length;
 }
+// A hybrid attack (twin) is two elements at once. It lands as the one that hurts this opponent more.
+export function landsAs(element, twin, defender) { const other = twin && String(twin).toLowerCase(); return other && elementMatchup(other, defender) > elementMatchup(element, defender) ? other : element; }
+export const twinOf = (id, action) => action?.technique ? action.technique.twin : action?.move === "signature" ? BURST_SPEC[id]?.twin : undefined;
 export function attackKind(actor, action) {
   if(action.technique?.kind)return action.technique.kind;
   const id = techniqueIdentity(action.technique);

@@ -11,5 +11,5 @@ export function moveClassification(move){
 }
 export function moveBadge(move){
  const {element,category}=moveClassification(move);
- return '<span class="move-badge" style="--move-color:'+colors[element]+'"><span class="move-element">'+elementIcon(element)+element+'</span><svg role="img" aria-label="'+category+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>'+category+'</title>'+categories[category]+'</svg></span>';
+ return '<span class="move-badge" style="--move-color:'+colors[element]+'"><span class="move-element">'+elementIcon(element)+(move.twin?elementIcon(move.twin)+'<i>Hybrid</i>':element)+'</span><svg role="img" aria-label="'+category+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>'+category+'</title>'+categories[category]+'</svg></span>';
 }

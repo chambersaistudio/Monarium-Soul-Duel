@@ -6,7 +6,7 @@
 // It only ever reacts to things on screen (a run-up, a shot in the air, a mark on the
 // ground), after a human delay. It never reads a button.
 import { opening } from "./flow.js";
-import { COMBAT, shotSpeed, combatPose, elementMatchup, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
+import { COMBAT, shotSpeed, combatPose, elementMatchup, landsAs, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
@@ -27,6 +27,7 @@ export const SKILL = Object.freeze({
   2: { tell: .55, pause: [.35, .60], notice: .42, react: .28, punish: .45, smart: .55, answer: .55 },
   3: { tell: .42, pause: [.24, .44], notice: .66, react: .22, punish: .85, smart: .90, answer: .72 },
 });
+const hurts = (t, form) => { const element = String(t.element).toLowerCase(); return elementMatchup(landsAs(element, t.twin, form), form); };
 // Whoever is blinded sees less coming, and later.
 const squint = (rule, level) => level ? { ...rule, notice: rule.notice * BLIND[level].notice, react: rule.react + BLIND[level].late, answer: rule.answer * BLIND[level].notice } : rule;
 export const skillFor = (kind, record, level = 99) => record?.skill ?? (kind === "wild" || kind === "renzo" ? level < 8 ? 0 : 1 : level < 8 ? 1 : 2);
@@ -94,7 +95,7 @@ function worth(d, { t, type }, rule) {
   const special = t.category === "Special", hits = me.stats[special ? "specialAttack" : "attack"] / Math.max(20, foe.stats[special ? "specialDefense" : "defense"]);
   // Nothing on the ground can touch somebody in the air; only a jump can.
   if (outOfReach(foe) && (t.kind === "area" || t.kind === "melee" && !flying(me) && (!leapable(foe) || !(moveProfile(me.id, t.clip, t).travel > 0)))) return -50;
-  let score = t.power * (t.kind === "melee" && !flying(me) && leapable(foe) ? .75 : 1) * Math.sqrt(hits) * elementMatchup(String(t.element).toLowerCase(), asStage(monari, foe.id, foe.stage)) - t.cost * .18;
+  let score = t.power * (t.kind === "melee" && !flying(me) && leapable(foe) ? .75 : 1) * Math.sqrt(hits) * hurts(t, asStage(monari, foe.id, foe.stage)) - t.cost * .18;
   if (t.effect?.condition && canCatch(foe, conditionOf(t))) score += 4;
   // Nobody clever runs into a field or a song. And whoever is asleep gets the biggest one.
   if (t.kind === "melee" && d.zones?.some(z => z.owner === foe && z.type !== "hole")) score *= 1 - rule.smart * .6;

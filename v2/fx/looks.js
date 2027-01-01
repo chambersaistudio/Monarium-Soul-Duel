@@ -17,13 +17,13 @@ string: solynx-0 voltrix-3 stellison-0 wispiki-3 aquari-pearl-volley pyrumew-bur
 cloud: monarum-0 chipcub-1 foamlet-1 monarum-stardust-shower puffri-feather-storm noctyst-3 duskle-colony-cloud
 scissor: prismaris-spectrum-collapse gale-shear prismaris-mirror-storm mistowl-crescent-gale
 grow: uvee-star-pulse gemora-starcore-cannon pangnor-1 flarepaw-solar-furnace uvee-supernova shadowkit-1 frostkit-1 chronibun-end-of-days
-wheel: kitserah-0 glintcub-high-noon halotus-halo-round mossprig-0 noctolin-2
-comet: vivix-flora-2 uvee-comet-tail mu-0 celphin-echo-chorus peblune-0
-vee: vivix-light-dawn-chorus noctyst-shard-choir boltling-thunder-feathers solynx-sunrise-encore sparail-1 tidelet-1 duskhare-1 thornfawn-1 mistowl-0 boltit-1
+wheel: smokub-2 kitserah-0 glintcub-high-noon halotus-halo-round mossprig-0 noctolin-2
+comet: ossiflare-0 vivix-flora-2 uvee-comet-tail mu-0 celphin-echo-chorus peblune-0
+vee: ossiflare-grave-candles vivix-light-dawn-chorus noctyst-shard-choir boltling-thunder-feathers solynx-sunrise-encore sparail-1 tidelet-1 duskhare-1 thornfawn-1 mistowl-0 boltit-1
 rain: nimbli-falling-constellation sparail-feather-rain stellison-3 mossprig-seed-shower nubin-play-fair noctolin-iron-curl coalboar-stoke prism-bolt
 
 double: aurelle-forgiveness uvee-orbital-wave foamlet-tidal-aria halotus-3
-low: vivix-3 corali-undertow foamlet-2 cosmit-milky-way
+low: ossiflare-ash-wings vivix-3 corali-undertow foamlet-2 cosmit-milky-way
 riders: nimbli-2 fernix-1
 split: glacia-0 pufflet-0 library-stone-8 lunaraft-1 duskle-1
 tower: spinlet-ashwing-gale
@@ -40,14 +40,14 @@ sparks: celphin-dawn-breach glacia-1 luminox-judgment-ray coalboar-3 rubblet-gra
 
 march: spinlet-3 duskle-last-light mistowl-3
 wide: monarum-3 lavyke-caldera library-flora-8 solynx-camera-flash lunyx-eclipse-leap quartzen-3 voltiger-skyfall-roar lambeau-3 nubin-3
-swirl: uvee-event-horizon inferx-black-inferno library-water-8 vivix-dark-black-ring mossprig-ancient-meadow pebblit-3
+swirl: smokub-3 uvee-event-horizon inferx-black-inferno library-water-8 vivix-dark-black-ring mossprig-ancient-meadow pebblit-3
 press: mu-heavy-moon
 fall: lunepi-night-of-misfortune kitserah-seraph-flare mu-moonfall-nova noctyst-hanging-mountain zapolotl-monsoon-voltage lunaraft-3
 echo: noctyst-1 voltabby-skyfall-point ashkin-3 veltin-great-bell
 crown: wispiki-creepy-chorus pyrumew-3 glacia-silent-kingdom halotus-high-noon-lotus corali-3 budzap-thunder-garden
 close: sproutodon-thorn-cage boltling-eye-of-thunder aquari-trench-pressure cosmit-3
 triple: ragrin-3 gravlet-3 luminox-3 stellison-thousand-stings coalboar-mine-collapse
-pillar: spinlet-volcano-nest aurelle-3 gravlet-heart-of-stone voltkit-skybreaker aquari-3 sylphox-roof-of-the-world
+pillar: ossiflare-last-rites spinlet-volcano-nest aurelle-3 gravlet-heart-of-stone voltkit-skybreaker aquari-3 sylphox-roof-of-the-world
 duet: vivix-champion-slam gemora-geode-slam rubblet-3
 
 magnet: library-steel-8
@@ -86,7 +86,7 @@ double: cindralis-1 rhinkit-1 ignirith-3
 close: slow-burn
 duet: cindralis-3
 march: lumikid-3
-fumes: toxic-cloud
+fumes: smokub-winter-coat toxic-cloud
 skip: evil-eye
 scissor: splashit-1
 wings: nebul-thin-air
@@ -95,15 +95,20 @@ lightsout: nebul-burnt-offering
 lob: joltling-1
 cloud: voltabby-1
 rise: joltling-ozone
-chase: breezfur-1 fernling-1 lunaire-twin-suns lunaire-1 lumikid-1 nebul-3
+chase: ossiflare-borrowed-face breezfur-1 fernling-1 lunaire-twin-suns lunaire-1 lumikid-1 nebul-3
 needle: pyrumew-mind-crush lumikid-last-hymn
 river: inferx-hells-mouth
+bones: ossiflare-1
+embers: smokub-black-campfire
 sea: ultimate-sea-of-lava
 wings: inferx-blood-moon
 fountain: ignirith-meltdown
 mist: soaking-mist
 zaps: mu-3
 tether: mu-gravity-pull
+rings: razlit-3
+spiral: razlit-redline
+swirl: razlit-fire-and-thunder
 edges: dark-blade-barrage
 clones: nebul-four-of-me
 seasons: wispiki-five-seasons

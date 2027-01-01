@@ -29,3 +29,10 @@ Teams (Dec 30): the Pillars and main characters fight with their own Monari from
 Tamara and Vivix (`v2/training.js`) teach at the field next to Dr. Ellis: five short steps, a gift the first time, a normal duel after that. After the last beat the gate opens both ways (`GATES` in `engine.js`), and everyone in `PILLAR_POSTS` can be fought again.
 
 Still to write: the stone-armoured boy and Gravarok. It has to be playable on a finished save, so it needs its own small story line beside the main one, not a beat in the middle.
+
+## Animated scenes instead of narration (3.36)
+
+- A beat never describes in text what the map can show. A line with `show: "<id>"` plays a scene from `v2/story/shows.js` on the map itself; a tap ends it early.
+- `v2/story/stagehand.js` has the drawing blocks the scenes are made of. `NEED` in `shows.js` lists the walk sheets a scene loads first.
+- `v2/story/company.js` says whose partner walks with whom. A new person with a partner gets a line there and a sheet in `v2/assets/hd/walks`.
+- `tools/story.test.ts` fails when a scene is missing or never played.
