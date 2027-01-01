@@ -244,3 +244,4 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
 - Jan 1 version 3.40 (creator's message of 14:54): Taren's whole team is Verdantis, Noctyst, Flora Vivix and Mosslet, in the story and later. Gravlet is off it.
 
 - Jan 1 version 3.41 (creator's messages of 14:56, 14:58, 15:00 and 15:08): Every name in the Codex shows how it is said and has a speaker that says it (`v2/say.js`, `tools/say`). The status card in the menu opens the whole ladder from Rookie to Pillar. Verdantis sharpens its blades against each other after a win (`WINS` in `v2/choreo.js`, `v2/fx/scrape.js`). Pinch, double tap zoom and text selection are off (`v2/hands-off.js`), and the battle controls sit higher above the home bar.
+  Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798840419608769
