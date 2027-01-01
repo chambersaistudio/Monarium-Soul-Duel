@@ -23,3 +23,12 @@ test('everyone who walks with a Monari has its drawings, and Amari is never with
   for (const skin of Object.values(COMPANY) as string[]) { assert.ok(monari[skin], skin + ' is a first stage'); assert.ok(WALK_SHEETS[skin] && existsSync(`v2/assets/hd/walks/${skin}.webp`), skin); }
   for (const id of Object.keys(SHOWS)) { assert.ok(SHOWS[id].for > 0 && SHOWS[id].look, id); for (const n of needsOf(id)) assert.ok(n.startsWith('who:') || monari[n], id + ' needs ' + n); }
 });
+// The creator, Jan 1: "Amari and Umbrelet is being covered by the light pole, so you can't see them."
+test('nobody on a map stands behind a lamp, a tree or a stall, and neither does their partner',async()=>{
+ const {hiddenAt,mapOf,planIds}=await import('../v2/maps/build.js') as any,{CHAPTERS}=await import('../v2/story/chapters.js') as any,{Company}=await import('../v2/story/company.js') as any,{walkHeight}=await import('../v2/walkers.js') as any;
+ const check=(where:string,id:string,folk:any[])=>{const map=mapOf(id),co=new Company(id);co.update(.1,folk,{x:-999,y:-999},null);
+  for(const p of folk)assert.ok(hiddenAt(map,p.x,p.y,9,50)<.15,where+' '+p.id);for(const [who,o] of co.pals){const tall=walkHeight(o.skin);assert.ok(hiddenAt(map,o.x,o.y,tall*.36,tall)<.15,where+' partner of '+who);}};
+ for(const id of planIds){const map=mapOf(id);check('town life',id,(map.plan.npcs||[]).map(([who,mark]:any)=>({id:who,x:map.marks[mark].x,y:map.marks[mark].y})));}
+ for(const c of CHAPTERS)for(const b of c.beats)if(b.cast)check(b.id,b.map,b.cast.map(([who,x,y]:any)=>({id:who,x,y})));
+});
+test('Renzo duels with Flareodon, whoever you started with',async()=>{const {createCampaign,selectStarter,encounterOptions}=await import('../v2/campaign.js') as any;for(const id of ['flarepaw','droplet','sproutodon']){const s=createCampaign();selectStarter(s,id);assert.equal(encounterOptions(s,'renzo').id,'flareodon');}});

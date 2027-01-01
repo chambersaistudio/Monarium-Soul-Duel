@@ -45,7 +45,7 @@ Bag is an explicit empty inventory in this checkpoint. It does not grant potions
 ## What a player sees, and what an admin sees (3.37)
 
 - `launchView()` in `v2/viewer.js` is true for everybody without an admin account, guests included. Any new screen that lists Monari asks `isHidden(save, id, stage, open)` first.
-- Unmet Monari are left out, never shown as a shape. `save.seen` has the lines that were met, `save.seenStages` the highest stage that was fought.
+- In the Codex, unmet Monari and later stages are black shapes without a name, with a count of how many are left (3.38). The shapes are pictures of their own (`v2/assets/hd/shapes`, made by `tools/hd-art/portraits/shapes.py`; run it after adding or redrawing a Monari), so the real drawing is never loaded before it was met. The map only says how many are left in a place. `save.seen` has the lines that were met, `save.seenStages` the highest stage that was fought.
 - Practice uses `practicePool()`: six from the start, then everybody met in any save slot on the device. Moves and levels have no limit.
 - An admin is an account with `{ "role": "admin" }` in its public metadata in Clerk (Dashboard → Users). It only changes what is shown. Settings then has "See it like a player".
 - `tools/player-view.test.ts` checks all of this.

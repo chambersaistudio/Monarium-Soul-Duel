@@ -480,8 +480,12 @@
 .mv-band .el-pair .el-mark{width:16px;height:16px;box-shadow:0 0 0 1px var(--el)}.mv-band .el-pair .el-mark img{width:11px!important;height:11px!important}
 /* What a player hasn't met yet: a question mark, never a shape. */
 .face.is-more{font:400 19px/1 var(--display);font-style:normal;color:#c9b6ff;border:2px dashed #ffffff33}.more-note{align-self:center;color:#c9c1ee;font-weight:700}
-#overlay .dex-stage.is-unknown{display:grid;justify-items:center;align-content:center;gap:4px;padding:6px 12px;border-style:dashed;color:#c9b6ff}.dex-stage.is-unknown i{font:400 30px/1 var(--display)}
-.dex-more{grid-column:1/-1;text-align:center}
+/* The black shape of a Monari nobody has met yet, with light behind it so it stands out. */
+.dex-card.is-shape{cursor:default;background:radial-gradient(circle at 50% 45%,#7a63d8 0,#43348f 48%,#241b58 100%);border-color:#8f7df055}.dex-card.is-shape>img{width:86px;height:86px}.dex-card.is-shape strong{color:#cfc4ff;letter-spacing:.06em}
+:is(.dex-card.is-shape,.dex-stage.is-unknown)>img,img.shape{pointer-events:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#overlay .dex-stage.is-unknown{background:radial-gradient(circle at 50% 42%,#7a63d8 0,#43348f 55%,#241b58 100%);border-color:#8f7df055;color:#cfc4ff}
+#overlay .stage-card.is-locked>img.shape{filter:none!important;background:radial-gradient(circle,#7a63d8,#43348f 75%);border-radius:14px;opacity:1}
+.score-left{--c:#8b5cf6}.dex-bar{position:relative;height:22px;margin:0 0 12px;border-radius:11px;overflow:hidden;background:#1a1440;border:2px solid #ffffff1f}.dex-bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#1fa7d8,#5fd0f5)}.dex-bar b{position:relative;display:block;text-align:center;font:800 12.5px/18px var(--body);color:#fff;text-shadow:0 1px 2px #000a}
 .pick-more{margin:12px 0 0;text-align:center;color:#c9c1ee;font-weight:700}
 /* A new player's title screen has two buttons here: each name on one line. */
 .sub-actions .ghost span{white-space:nowrap}

@@ -12,7 +12,7 @@ import { sealRow } from './story/seals.js';
 import { bagSize, held, itemIds, itemSVG, ITEMS, whyNotUse, healedTo } from './items.js';
 import { maximumHP } from './campaign.js';
 import { gauge } from './chips.js';
-import { isAdmin, isHidden, launchView } from './viewer.js';
+import { isAdmin, isHidden, launchView, shape } from './viewer.js';
 import { playerRank, rankBadge, standingOf, standingRow } from './standing.js';
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const head = title => '<div class="sheet-head"><h2>' + escapeHTML(title) + '</h2></div>';
@@ -95,5 +95,5 @@ export function personView(save, key) {
   const id = Object.keys(BONDERS).find(b => BONDERS[b].sprite === key && (!BONDERS[b].post || storyOf(save).done)), nextUp = id && metPeople(save).has(key) ? bonderEncounter(save, id) : null;
   return head(p.name) + '<div class="person-hero"><img src="' + avatar(key) + '" alt=""><div>' + standingRow(key, theirLevel(save, key)) + (r.won + r.lost ? tally(r) : '') + '<p class="here-note">' + glyph('pin') + escapeHTML(p.secret ? 'Part of the story' : placeOf(p)) + '</p></div></div>' +
     '<h3 class="part">Your duels</h3>' + (r.won + r.lost ? '<div class="level-log">' + levels.map(([level, [w, l]]) => '<div>' + levelChip(level) + '<span>' + (w ? '<b class="w">' + w + (w === 1 ? ' win' : ' wins') + '</b>' : '') + (l ? '<b class="l">' + l + (l === 1 ? ' loss' : ' losses') + '</b>' : '') + '</span></div>').join('') + (older > 0 ? '<div><span class="hush">Earlier duels</span><span><b class="w">' + older + (older === 1 ? ' win' : ' wins') + '</b></span></div>' : '') + '</div>' : '<p class="hush">You haven’t dueled yet.</p>') +
-    (nextUp ? '<h3 class="part">Next duel</h3><div class="next-team">' + nextUp.team.map(t => '<span>' + (isHidden(save, t.id) ? '<i class="face is-more">?</i><b>???</b>' : '<img src="' + portrait(t.id) + '" alt=""><b>' + monari[t.id].name + '</b>') + levelChip(t.level) + '</span>').join('') + '</div>' : '');
+    (nextUp ? '<h3 class="part">Next duel</h3><div class="next-team">' + nextUp.team.map(t => '<span>' + (isHidden(save, t.id) ? '<img class="shape" src="' + shape(t.id) + '" alt="" draggable="false"><b>???</b>' : '<img src="' + portrait(t.id) + '" alt=""><b>' + monari[t.id].name + '</b>') + levelChip(t.level) + '</span>').join('') + '</div>' : '');
 }

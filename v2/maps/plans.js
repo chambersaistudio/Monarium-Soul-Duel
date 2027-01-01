@@ -23,7 +23,7 @@ export const PLANS = Object.freeze({
       ['fence', 40, 800, { w: 60 }], ['garden', 204, 812, { w: 54, h: 26 }], ['garden', 690, 818, { w: 44, h: 22 }], ['garden', 40, 450, { w: 44, h: 22 }],
       ['chicken', 0, 0, { skip: true }],
     ],
-    marks: { camp: [300, 420], tamara: [168, 536], crossing: [590, 512], amari: [476, 548], erix: [690, 540], shrine: [900, 282], arena: [900, 704], forest: [772, 40], coast: [1146, 500] },
+    marks: { camp: [300, 420], tamara: [168, 536], crossing: [590, 512], amari: [450, 546], erix: [690, 540], shrine: [900, 282], arena: [900, 704], forest: [772, 40], coast: [1146, 500] },
     exits: { forest: 'up', coast: 'right' },
     npcs: [['warren_ellis', 'camp'], ['tamara', 'tamara'], ['renzo', 'arena'], ['amari', 'amari']],
     fill: { bush: 34, rock: 12, flower: 260 },

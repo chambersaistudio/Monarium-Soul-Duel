@@ -118,3 +118,14 @@ export function route(id, from, to, avoid = []) {
   const clear = (p, q) => { const n = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 1.5); for (let s = 0; s <= n; s++) { const x = mix(p.x, q.x, s / n), y = mix(p.y, q.y, s / n); if (!walkable(id, x, y) || shut(x, y)) return false; } return true; };
   const out = [cells[0]]; for (let i = 0; i < cells.length - 1;) { let j = Math.min(cells.length - 1, i + 60); while (j > i + 1 && !clear(cells[i], cells[j])) j--; out.push(cells[j]); i = j; } return out;
 }
+
+// ── Who stands behind something ──
+// The part of each tall object that covers people: [left, top, right] from its foot, in world units.
+const COVER = { lamp: [[-5, -62, 5]], banner: [[-9, -74, 9]], signpost: [[-9, -34, 9]], pillar: [[-8, -58, 8]], pylon: [[-9, -70, 9]], stump: [[-10, -14, 10]], barrel: [[-8, -20, 8]], crate: [[-10, -22, 10]], cage: [[-15, -38, 15]], target: [[-9, -32, 9]], hay: [[-17, -24, 17]], stall: [[-36, -74, 36]], tent: [[-38, -62, 38]], station: [[-88, -150, 88]], windmill: [[-34, -150, 34]], lighthouse: [[-26, -190, 26]], fountain: [[-22, -80, 22]], bench: [[-19, -18, 19]], log: [[-22, -14, 22]], gate: [[-52, -110, -30], [30, -110, 52]], arch: [[-34, -84, -18], [18, -84, 34]], palm: [[-5, -80, 5], [-34, -112, 34, -70]], tree: [[-7, -46, 7], [-40, -118, 40, -40]], soultree: [[-34, -120, 34], [-120, -250, 120, -110]] };
+const coverOf = o => o.type === 'house' ? [[-o.w / 2, -110, o.w / 2]] : o.type === 'bush' || o.type === 'rock' || o.type === 'crystal' || o.type === 'mushroom' ? [[-12 * o.s, -(o.type === 'mushroom' ? 40 : 18) * o.s, 12 * o.s]] : COVER[o.type];
+// How much of somebody standing at x, y is hidden, from 0 to 1: `half` is half as wide as they are, `tall` their height.
+export function hiddenAt(map, x, y, half, tall) {
+  let worst = 0; for (const o of map.objects) { if (o.y <= y || o.y > y + 260 || Math.abs(o.x - x) > 260) continue;
+    for (const [l, t, r, b = 0] of coverOf(o) || []) { const w = Math.min(x + half, o.x + r) - Math.max(x - half, o.x + l), h = Math.min(y, o.y + b) - Math.max(y - tall, o.y + t); if (w > 0 && h > 0) worst = Math.max(worst, w * h / (2 * half * tall)); } }
+  return worst;
+}

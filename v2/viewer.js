@@ -24,7 +24,11 @@ export function meetMonari(save, id, stage = 1) {
   if (!save.seen.includes(id)) save.seen.push(id);
   if (stage > (save.seenStages?.[id] || 1)) (save.seenStages ||= {})[id] = stage;
 }
-export const isHidden = (save, id, stage = 1, open = 0) => launchView() && (!save?.seen.includes(id) || stage > Math.max(1, open, save.seenStages?.[id] || 1));
+export const hasMet = (save, id, stage = 1, open = 0) => Boolean(save?.seen.includes(id)) && stage <= Math.max(1, open, save.seenStages?.[id] || 1);
+export const isHidden = (save, id, stage = 1, open = 0) => launchView() && !hasMet(save, id, stage, open);
+// The whole body in black (tools/hd-art/portraits/shapes.py). Its own picture, so the real
+// drawing never reaches somebody who hasn't met that Monari.
+export const shape = key => '/v2/assets/hd/shapes/' + key + '.webp';
 export const cleanStages = (source, seen) => Object.fromEntries(seen.map(id => [id, Math.floor(Number(source?.[id]))]).filter(([, n]) => n === 2 || n === 3));
 // Practice: these six are there from the start, and everybody met in any of your games joins them.
 export const PRACTICE_FIRST = [...starterIds, 'miko', 'umbrelette', 'uvee'];

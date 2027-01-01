@@ -70,7 +70,7 @@ export function encounterOptions(save,kind,record){
  if(record?.story)return record;
  if(kind==='amari'||kind==='erix')return bonderEncounter(save,kind);
  if(record?.trainerId&&Object.hasOwn(BONDERS,record.trainerId))return bonderEncounter(save,record.trainerId);
- if(kind==='renzo')return {id:save.starter==='flarepaw'?'droplet':save.starter==='droplet'?'sproutodon':'flarepaw',level:Math.max(5,Math.min(12,save.partners[save.active].level)),bondLevel:2};
+ if(kind==='renzo')return {id:'flareodon',level:Math.max(5,Math.min(12,save.partners[save.active].level)),bondLevel:2};
  if(kind==='grunt')return {id:'voltkit',level:8,bondLevel:2};
  if(kind==='trainer')return bonderEncounter(save,'sera');
  return record;

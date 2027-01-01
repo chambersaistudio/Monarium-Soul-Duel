@@ -332,7 +332,7 @@ export const CHAPTERS = Object.freeze([
         ['zyren', 'That’s an emergency signal. The Order is attacking Starter Town!'] ] },
   ] },
   { n: 7, title: 'The Longest Night', beats: [
-    { id: 'siege', map: 'town', at: [560, 520], goal: 'Get back to Starter Town', mood: 'night', red: true, auto: 90, props: [['pylon', 230, 500], ['pylon', 372, 500], ['pylon', 300, 700], ['pylon', 760, 480]], cast: [['renzo', 508, 552], ['amari', 700, 536], ['erix', 742, 556], ['order', 420, 540], ['order', 396, 590]], say: [
+    { id: 'siege', map: 'town', at: [560, 520], goal: 'Get back to Starter Town', mood: 'night', red: true, auto: 90, props: [['pylon', 230, 500], ['pylon', 372, 500], ['pylon', 300, 700], ['pylon', 760, 480]], cast: [['renzo', 474, 546], ['amari', 700, 536], ['erix', 742, 556], ['order', 420, 540], ['order', 396, 590]], say: [
       ['renzo', 'You’re back! The Order came in from the river. Everybody’s hiding inside, and their Monari are too weak to stand.'],
       ['amari', 'Umbrelet’s still on his feet, but he’s getting tired. Those towers are draining everybody.'],
       ['erix', 'All of that energy is going to the gate. There are eleven guards. Uvee and I can take nine.'],
@@ -368,7 +368,7 @@ export const CHAPTERS = Object.freeze([
       ['show', 'lightChooses'],
       ['you', '{light}, wait!'],
       ['show', 'gateShuts'] ] },
-    { id: 'five', map: 'town', at: [900, 312], goal: 'Talk to the Pillars', mood: 'night', auto: 400, cast: [['marina', 850, 306], ['cade', 826, 284], ['taren', 962, 306], ['vaela', 988, 284], ['zyren', 940, 270], ['amari', 878, 330], ['erix', 924, 332]], say: [
+    { id: 'five', map: 'town', at: [900, 312], goal: 'Talk to the Pillars', mood: 'night', auto: 400, cast: [['marina', 850, 306], ['cade', 826, 284], ['taren', 948, 300], ['vaela', 988, 284], ['zyren', 940, 270], ['amari', 878, 330], ['erix', 924, 332]], say: [
       ['enter', 'cade'],
       ['cade', 'WHERE IS HE?! I ran all the way here from Cinder Ridge!'],
       ['vaela', 'He went through the gate, and he took {light} with him.'],
@@ -438,7 +438,7 @@ export const CHAPTERS = Object.freeze([
         ['if', 'withErix', [['erix', 'You broke it, so you fix it. That’s fair.'], ['lucian', 'It is.'], ['erix', '…I’ll come and check that you’re doing it right.']]],
         ['lucian', 'Thank you for giving it a name, and for taking care of it when I couldn’t.'],
         ['fx', 'rift'] ], travel: 'town' },
-    { id: 'home', map: 'town', at: [300, 440], goal: 'Talk to everyone at the field station', auto: 60, cast: [['ellis', 300, 420], ['renzo', 236, 452], ['amari', 372, 452], ['erix', 398, 470], ['amir', 452, 440], ['marina', 210, 476], ['cade', 184, 460]], say: [
+    { id: 'home', map: 'town', at: [300, 440], goal: 'Talk to everyone at the field station', auto: 60, cast: [['ellis', 300, 420], ['renzo', 236, 452], ['amari', 372, 452], ['erix', 398, 470], ['amir', 434, 490], ['marina', 210, 476], ['cade', 184, 460]], say: [
       ['ellis', 'You’re back! You’re really back! Come here and give me a hug!'],
       ['cade', 'I’m not crying. It’s the smoke.'],
       ['marina', 'There isn’t any smoke, Cade.'],

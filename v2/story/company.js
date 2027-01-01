@@ -1,6 +1,6 @@
 // Nobody in this world walks alone. Who walks beside whom on the map, always in its first stage,
 // and how it behaves: it keeps up, it stops when they stop, and then it does what it likes.
-import { walkable } from '../maps/build.js';
+import { hiddenAt, mapOf, walkable } from '../maps/build.js';
 import { hasWalk, strideOf, walkHeight } from '../walkers.js';
 // Lucian is the one person nobody walks with.
 export const COMPANY = Object.freeze({
@@ -13,10 +13,10 @@ const HABITS = [['stand', 3.2], ['blink', .22], ['stand', 2.4], ['sit', 6], ['bl
 const CALM = { verdantis: ['stand', 'blink'], uvee: ['stand', 'blink', 'fourth'], mu: ['stand', 'sit'], aquari: ['stand', 'blink'], sylphox: ['stand', 'blink', 'sit'], lavyke: ['stand', 'blink', 'sit'] };
 export class Company {
   constructor(map) { this.map = map; this.pals = new Map(); }
-  // Where it stands next to its person: on the side away from everyone else, a little behind.
+  // Where it stands next to its person: on the side away from everyone else, and never behind a lamp or a tree.
   spot(skin, person, others, prefer) {
-    const gap = 13 + walkHeight(skin) * .36; let best = null, score = -1e9;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [1, .45], [-1, .45], [.9, -.4], [-.9, -.4], [1.35, 0], [-1.35, 0]]) { const q = { x: person.x + dx * gap, y: person.y + dy * gap + 1 }; if (!walkable(this.map, q.x, q.y)) continue; const near = Math.min(60, ...others.map(o => far(o, q))), s = Math.min(near, 30) * 3 - Math.abs(dy) * 4 - Math.abs(dx) * 2 + (Math.sign(dx) === prefer ? 9 : 0); if (s > score) { score = s; best = q; } }
+    const tall = walkHeight(skin), gap = 13 + tall * .36; let best = null, score = -1e9;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [1, .45], [-1, .45], [.9, -.4], [-.9, -.4], [1.35, 0], [-1.35, 0]]) { const q = { x: person.x + dx * gap, y: person.y + dy * gap + 1 }; if (!walkable(this.map, q.x, q.y)) continue; const near = Math.min(60, ...others.map(o => far(o, q))), s = Math.min(near, 30) * 3 - Math.abs(dy) * 4 - Math.abs(dx) * 2 + (Math.sign(dx) === prefer ? 9 : 0) - 140 * hiddenAt(mapOf(this.map), q.x, q.y, tall * .36, tall); if (s > score) { score = s; best = q; } }
     return best || { x: person.x + gap * (prefer || 1), y: person.y };
   }
   // folk: [{ id, key, x, y, going, fade }] everyone in the picture now.
