@@ -90,7 +90,7 @@ export const CHAPTERS = Object.freeze([
         ['you', 'They dropped a badge. It says… “Obelisk Order.”'] ] },
     { id: 'taren', map: 'forest', at: [330, 268], goal: 'See who’s asleep under the great tree', cast: [['taren', 330, 256]], say: [
       ['show', 'tarenSleeps'],
-      ['you', 'Is he… asleep? With a Sproutodon on top of him?'],
+      ['you', 'Is he… asleep? And his Mosslet is, too?'],
       ['ask', [['Wake him up', [['show', 'tarenWakes'], ['taren', 'Huh? I’m awake. I was just resting my eyes.']], 'wokeTaren'], ['Let him sleep', [['show', 'tarenRests'], ['show', 'tarenWakes'], ['taren', 'Most people just shake me awake. Thanks for letting me rest.']], 'letSleep']]],
       ['taren', 'I’m Taren, the Pillar of Terrain. There are five of us Pillars. We each look after one part of the world.'],
       ['taren', 'I felt it when those cages opened. That was you, right? Good work.'],

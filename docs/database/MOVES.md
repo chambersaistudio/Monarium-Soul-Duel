@@ -415,11 +415,11 @@
 | Blooming Sanctuary | Special | Long range | 26 | 30 | 6s | Damage only. | Sends a wave of blossoms across the arena. | Bloomfawn 7 |
 | Blooming Sanctuary | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Bloomfawn |
 | Blossom Kick | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Bloomfawn |
-| Blossom Tornado | Special | Ground strike | 34 | 29 | 8.5s | Damage only. | A tornado of petals comes up under the opponent. It’s beautiful, and every petal is sharp. | Bloomfawn 65, Budzap 55, Flora Vivix 45 |
+| Blossom Tornado | Special | Ground strike | 34 | 29 | 8.5s | Damage only. | A tornado of petals comes up under the opponent. It’s beautiful, and every petal is sharp. | Bloomfawn 65, Budzap 55, Flora Vivix 55 |
 | Bramble Charge | Physical | Run-up | 21 | 19 | 3.8s | 100% chance to Poison for 2s | Lowers its head and runs. There are thorns up there. | Thornfawn 1 |
 | Bramble Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by leaves. | Fernling 50, Smokub 35, Verdantis 50 |
 | Bramble Kick | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Flora Vivix |
-| Bramble Riot | Special | Ground strike | 31 | 27 | 7.5s | 100% chance to Slow for 3s | Thorny vines as thick as a leg burst out of the floor and whip in every direction. Slows. | Fernix 55, Flora Vivix 55, Mosslet 25, Sproutodon 25 |
+| Bramble Riot | Special | Ground strike | 31 | 27 | 7.5s | 100% chance to Slow for 3s | Thorny vines as thick as a leg burst out of the floor and whip in every direction. Slows. | Fernix 55, Flora Vivix 65, Mosslet 25, Sproutodon 25 |
 | Bud Lash | Special | Counter | 23 | 18 | 4.5s | Damage only. | Whips its flower-bud tail and shocks whatever it touches. | Budzap 3 |
 | Canopy Burst (not playable yet) | Special | Run-up | 34 | 36 | — | Damage only. | Leaves and seeds spin together and burst. | Bloomfawn 999, Budzap 999, Fernix 999, Fernling 999, Flora Vivix 999, Mosslet 999, Mossprig 999, Sproutodon 999, Thornfawn 999 |
 | Canopy Drop | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Fernling |
@@ -601,7 +601,7 @@
 | Light Sword | Physical | Run-up | 32 | 32 | 6.5s | Damage only. | Runs in with the Light Sword. He makes one flat cut, then jumps and slashes down. The damage is split between both. | Miko 20, Mu 999 |
 | Light Sword Barrage | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Miko |
 | Lotus Rest | Status | Support | — | 22 | 13s | Restores 17% HP | Opens its petals. Heals 17% HP. | Halotus 3 |
-| Lumen Fist | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising fist powered by light. | Flora Vivix 65, Light Vivix 40, Miko 55, Quartzen 45, Vivix 55 |
+| Lumen Fist | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising fist powered by light. | Light Vivix 40, Miko 55, Quartzen 45, Vivix 55 |
 | Lumen Slash | Special | Long range | 26 | 28 | 5.5s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | Swings a sword of light and sends a glowing crescent flying at the opponent. | Miko 30 |
 | Lunar Needle | Special | Long range | 17 | 16 | 3s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | A thin beam of moonlight from one fingertip. It’s very hard to dodge. | Mu 1 |
 | Mending Flame | Status | Support | — | 25 | 11s | Restores 17% HP | Warm light closes her wounds. Heals 17% of her health. | Kitserah 3 |
@@ -616,7 +616,7 @@
 | Obsidian Strike | Special | Ground strike | 52 | 40 | 14s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | Both wings forward, once, and a black sun opens over the opponent’s head. Then its light comes down. It comes from the sky, so it also finds whoever is in the air. | Lunaire 70 |
 | Orbit Kick | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | The user spins on the spot and kicks away anyone who gets close. | Mu 7 |
 | Parade of Stars | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Monarum |
-| Parting Gift | Status | Support | — | 22 | 16s | The next partner to step in heals 35% | Leaves a warm light behind. The next partner you switch to heals 35% HP. | Aquari 35, Bloomfawn 35, Celphin 45, Cindralis 55, Cosmit 25, Halotus 25, Lumikid 45, Mistowl 45, Mossprig 35, Nimbli 35, Reedstep 45, Stellison 45, Veltin 25 |
+| Parting Gift | Status | Support | — | 22 | 16s | The next partner to step in heals 35% | Leaves a warm light behind. The next partner you switch to heals 35% HP. | Aquari 35, Bloomfawn 35, Celphin 45, Cindralis 55, Cosmit 25, Flora Vivix 35, Halotus 25, Lumikid 45, Mistowl 45, Mossprig 35, Nimbli 35, Reedstep 45, Stellison 45, Veltin 25 |
 | Pearl Veil | Status | Support | — | 15 | 12s | Damage taken −24% for 8s | Folds its wings around itself. It takes 24% less damage for 8 seconds. | Celphin 15 |
 | Pillar of Light | Special | Ground strike | 28 | 29 | 7.5s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer | A tall column of light rises under the opponent. | Aurelle 10 |
 | Prism Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by light. | Arclaw 35, Breezfur 35, Glintcub 30, Kitserah 35, Lunepi 999, Lunyx 35, Pinmant 55, Sparkit 35, Sylphox 25, Voltabby 25, Voltiger 25 |
@@ -769,7 +769,7 @@
 | Rake | Physical | Run-up | 11 | — | — | Damage only. | Two very large hands, one after the other. | Arclaw |
 | Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by pure Aura. | Arclaw 999, Ashkin 999, Breezfur 999, Duskhare 999, Fernling 999, Frostkit 999, Glintcub 999, Gravlet 999, Ignirith 999, InferX 999, Joltling 999, Lunepi 999, Lunyx 60, Noctolin 999, Nubin 40, Pebblit 999, Pinmant 999, Puffri 999, Razlit 999, Rubblet 999, Shadowkit 999, Smokub 999, Sparkit 999, Spinlet 999, Sylphox 999, Tidelet 999, Umbrelet 999, Verdantis 999, Voltabby 999, Voltiger 999, Voltrix 999, Wispiki 999, Zephyroo 999 |
 | Raking Pair | Physical | Run-up | 11 | — | — | Damage only. | Two fast claw swipes. | Duskhare |
-| Rally Song | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s | Sings for the whole team. Everyone hits 12% harder for 14 seconds, even the ones waiting to come in. | Bloomfawn 55, Boltit 35, Breezfur 25, Celphin 35, Chronibun 35, Flora Vivix 35, Light Vivix 45, Mossprig 45, Reedstep 35, Stellison 55, Veltin 45 |
+| Rally Song | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s | Sings for the whole team. Everyone hits 12% harder for 14 seconds, even the ones waiting to come in. | Bloomfawn 55, Boltit 35, Breezfur 25, Celphin 35, Chronibun 35, Flora Vivix 45, Light Vivix 45, Mossprig 45, Reedstep 35, Stellison 55, Veltin 45 |
 | Reed Peck | Physical | Run-up | 11 | — | — | Damage only. | One peck, one kick, perfect rhythm. | Reedstep |
 | Rising Palm | Physical | Run-up | 24 | 24 | 4.5s | Damage only. | A rising palm strike powered by pure Aura. | Arclaw 999, Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Fernling 999, Flarepaw 999, Flora Vivix 999, Ignirith 999, Light Vivix 999, Miko 999, Mosslet 999, Nebul 999, Quartzen 999, Ragrin 999, Rhinkit 999, Umbrelet 999, Vivix 60, Voltabby 999, Wispiki 999 |
 | Rising Uppercut | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Miko |

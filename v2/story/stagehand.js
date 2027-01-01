@@ -17,6 +17,14 @@ export function mon(c, skin, x, y, { pose = 'stand', dir = 'right', t = 0, strid
   if (!hasWalk(skin) || !drawWalker(c, skin, 0, 0, { pose, dir, stride, time: t, scale })) { const [sheet, n] = { walk: ['pose-a', Math.floor(stride * 4) % 2 ? 6 : 5], sit: ['pose-b', 0], third: ['pose-a', 7], fourth: ['pose-b', 7] }[pose] || ['pose-b', 0]; drawCel(c, creature(skin, sheet, n) || creature(skin), MONARI_FRAME, 0, 0, fieldHeight(skin) * scale, dir === 'left' ? -1 : 1); }
   c.restore(); return high;
 }
+// Somebody sitting on the ground: four drawings side by side in hd/rests/<id>.webp, 360 px each, the
+// ground at 352. `REST_HIGH` is how tall they are like that on the map; a standing person is 50.
+const REST_HIGH = { taren: 33 }, rests = new Map();
+export function warmRest(id) { let r = rests.get(id); if (!r) { r = { img: null }; rests.set(id, r); r.ready = new Promise(done => { const img = new Image(); img.onload = () => { r.img = img; done(true); }; img.onerror = () => done(false); img.src = '/v2/assets/hd/rests/' + id + '.webp'; }); } return r.ready; }
+export function resting(c, id, n, x, y, { t = 0, squash = 1 } = {}) {
+  warmRest(id); const img = rests.get(id).img; shade(c, x, y, 16); if (!img) return man(c, id, x, y, { dark: false });
+  const k = REST_HIGH[id] / 330, breath = 1 + Math.sin(t * 1.5) * .014; c.save(); c.translate(x, y); c.scale(k, k * breath * squash); c.imageSmoothingQuality = 'high'; c.drawImage(img, n * 360, 0, 360, 360, -180, -352, 360, 360); c.restore();
+}
 // Someone on foot. `walk` in map units walked, 0 to stand.
 export function man(c, id, x, y, { dir = 'down', walk = 0, run = false, scale = 1, alpha = 1, rot = 0, lift = 0, dark = true } = {}) {
   if (alpha <= 0) return; const high = (id === 'warren_ellis' ? 52 : 50) * scale; c.save(); c.globalAlpha *= alpha; if (dark) shade(c, x, y, 8 * scale); c.translate(x, y - lift); if (rot) c.rotate(rot);

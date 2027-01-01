@@ -47,7 +47,7 @@ const TEAM = {
   stellison: [['Thunder', 'terrain'], ['Light', 'gift'], ['Neutral', 'rally']],
   bloomfawn: [['Flora', 'terrain'], ['Light', 'gift'], ['Light', 'dawn'], ['Neutral', 'rally']],
   halotus: [['Light', 'gift'], ['Light', 'dawn']], aquari: [['Water', 'terrain'], ['Light', 'gift']], celphin: [['Neutral', 'rally'], ['Light', 'gift']],
-  'vivix-light': [['Light', 'terrain'], ['Neutral', 'rally']], 'vivix-flora': [['Flora', 'terrain'], ['Neutral', 'rally']],
+  'vivix-light': [['Light', 'terrain'], ['Neutral', 'rally']], 'vivix-flora': [['Flora', 'terrain'], ['Light', 'gift'], ['Neutral', 'rally']],
   budzap: [['Thunder', 'terrain']], noctyst: [['Dark', 'terrain']], quartzen: [['Stone', 'terrain']], nimbli: [['Cosmic', 'terrain'], ['Light', 'gift']], lunepi: [['Cosmic', 'terrain']], corali: [['Water', 'terrain']],
 };
 // Everyone with real wings can take to the air.

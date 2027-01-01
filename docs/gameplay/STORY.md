@@ -35,4 +35,16 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 - A beat never describes in text what the map can show. A line with `show: "<id>"` plays a scene from `v2/story/shows.js` on the map itself; a tap ends it early.
 - `v2/story/stagehand.js` has the drawing blocks the scenes are made of. `NEED` in `shows.js` lists the walk sheets a scene loads first.
 - `v2/story/company.js` says whose partner walks with whom. A new person with a partner gets a line there and a sheet in `v2/assets/hd/walks`.
+- Somebody who sits or sleeps has drawings in `v2/assets/hd/rests/<id>.webp`: four cells of 360 px side by side, feet on y 352 (asleep, asleep with the mouth open, waking, awake). `resting()` in `stagehand.js` draws them and `NEED` lists them as `rest:<id>`. Never squash a walking drawing to make somebody sit.
+- While any scene, talk or menu is open the player settles into a standing pose and turns to whoever speaks (`settle`, `idle` and `face` in `v2/field.js`).
+
+## Losing and healing (3.39)
+
+- When the whole team has fainted, `recover()` in `v2/main.js` heals everyone and the player wakes beside Dr. Ellis in Starter Town (before the town is open: at the last camp). Nobody has to walk there.
+- Every camp is a free heal point with a green ring and sign on the map and a green cross on the mini map (`drawHealRing`, `drawHealSign` in `v2/maps/scene.js`). `tools/heal-points.test.ts` checks it.
+
 - `tools/story.test.ts` fails when a scene is missing or never played.
+
+## Opponents who play as a team (3.39)
+
+- `v2/teamwork.js` lists who brings chosen moves and switches partners in a duel. Only Taren so far: Flora Vivix is his healer. Everybody else still sends the next Monari when one faints.

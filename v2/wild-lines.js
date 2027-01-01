@@ -303,7 +303,7 @@ export const WILD_LINES = {
     look: { style: "steel", muzzle: .27, home: "steel" }, feet: 1.9,
     stages: [["shearmantis", "Shearmantis", "It’s meditating in there. Knock, and a blade will answer.", 3, { stats: { defense: 1.45, specialDefense: 1.35, speed: .72 } }], ["ferrimantis", "Ferrimantis", "A knight with no king. It duels at dawn, and it’s always early.", 4.8, { stats: { attack: 1.08, speed: 1.12 } }]],
   }),
-  // Taren's own (the creator's mantis, Dec 31). Pure Flora, one stage, and the fastest blades in the wild.
+  // The creator's mantis (Dec 31). Nobody's partner yet: it lives wild in the forest. Pure Flora, one stage, and the fastest blades in the wild.
   // Sheet c is one full turn on its toes, blades out: front, right, back, left.
   verdantis: line("claws", {
     name: "Verdantis", elements: ["Flora"], role: "Blade dancer", taxonomy: "Chitin", color: "#63d13a", fx: "flora", archetype: "Physical", tempo: 5, sheets: "abc", body: MANTIS,

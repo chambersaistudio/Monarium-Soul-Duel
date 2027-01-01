@@ -12773,8 +12773,8 @@
     },
     {
      "level": 35,
-     "id": "rally-song",
-     "name": "Rally Song",
+     "id": "parting-gift",
+     "name": "Parting Gift",
      "start": false
     },
     {
@@ -12785,8 +12785,8 @@
     },
     {
      "level": 45,
-     "id": "blossom-tornado",
-     "name": "Blossom Tornado",
+     "id": "rally-song",
+     "name": "Rally Song",
      "start": false
     },
     {
@@ -12797,8 +12797,8 @@
     },
     {
      "level": 55,
-     "id": "bramble-riot",
-     "name": "Bramble Riot",
+     "id": "blossom-tornado",
+     "name": "Blossom Tornado",
      "start": false
     },
     {
@@ -12809,8 +12809,8 @@
     },
     {
      "level": 65,
-     "id": "library-light-4",
-     "name": "Lumen Palm",
+     "id": "bramble-riot",
+     "name": "Bramble Riot",
      "start": false
     },
     {
@@ -27639,7 +27639,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 55
+     "level": 65
     },
     {
      "id": "mosslet",
@@ -29886,11 +29886,6 @@
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
-    {
-     "id": "vivix-flora",
-     "name": "Flora Vivix",
-     "level": 65
-    },
     {
      "id": "vivix-light",
      "name": "Light Vivix",
@@ -34329,7 +34324,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 45
+     "level": 55
     }
    ]
   },
@@ -34705,6 +34700,11 @@
      "level": 25
     },
     {
+     "id": "vivix-flora",
+     "name": "Flora Vivix",
+     "level": 35
+    },
+    {
      "id": "halotus",
      "name": "Halotus",
      "level": 25
@@ -34843,7 +34843,7 @@
     {
      "id": "vivix-flora",
      "name": "Flora Vivix",
-     "level": 35
+     "level": 45
     },
     {
      "id": "vivix-light",

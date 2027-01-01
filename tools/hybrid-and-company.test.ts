@@ -21,7 +21,7 @@ test('Damon has his own team, and Marcel brings his own partner', async () => {
 test('everyone who walks with a Monari has its drawings, and Amari is never without Umbrelet', async () => {
   const { COMPANY, WALK_SHEETS, needsOf, SHOWS, monari } = await load(); assert.equal(COMPANY.amari, 'umbrelette'); assert.equal(COMPANY.marina, 'aquari'); assert.equal(COMPANY.lucian, undefined);
   for (const skin of Object.values(COMPANY) as string[]) { assert.ok(monari[skin], skin + ' is a first stage'); assert.ok(WALK_SHEETS[skin] && existsSync(`v2/assets/hd/walks/${skin}.webp`), skin); }
-  for (const id of Object.keys(SHOWS)) { assert.ok(SHOWS[id].for > 0 && SHOWS[id].look, id); for (const n of needsOf(id)) assert.ok(n.startsWith('who:') || monari[n], id + ' needs ' + n); }
+  for (const id of Object.keys(SHOWS)) { assert.ok(SHOWS[id].for > 0 && SHOWS[id].look, id); for (const n of needsOf(id)) assert.ok(n.startsWith('who:') || n.startsWith('rest:') || monari[n], id + ' needs ' + n); }
 });
 // The creator, Jan 1: "Amari and Umbrelet is being covered by the light pole, so you can't see them."
 test('nobody on a map stands behind a lamp, a tree or a stall, and neither does their partner',async()=>{

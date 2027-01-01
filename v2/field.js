@@ -1,8 +1,8 @@
 import {region,regionId,inHabitat} from "./regions.js";
-import {fieldObjective} from "./campaign.js";
+import {fieldObjective,maximumHP} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
-import { TONES, drawFind, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
+import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
 import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { SONG, note } from "./story/view.js";
@@ -15,6 +15,7 @@ import { STROLLERS, WalkOns } from "./story/walk-on.js";
 import { COMPANY, Company } from "./story/company.js";
 import { SHOWS, needsOf, showsIn } from "./story/shows.js";
 import { drawWalker, hasWalk, strideOf, walkHeight, warmWalk } from "./walkers.js";
+import { warmRest } from "./story/stagehand.js";
 import { findsOn } from "./items.js";
 import { Riddle, glimmers } from "./riddle.js";
 
@@ -75,7 +76,7 @@ function shine(ctx, x, y, t) {
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 15); g.addColorStop(0, "rgba(255,238,160,.75)"); g.addColorStop(1, "rgba(255,214,90,0)"); ctx.fillStyle = g; ctx.fillRect(-15, -15, 30, 30);
   ctx.rotate(Math.sin(t * .9) * .25); ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? r * .34 : r; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); } ctx.closePath(); ctx.fillStyle = "#fff3b0"; ctx.strokeStyle = "#8a5a12"; ctx.lineWidth = .9; ctx.stroke(); ctx.fill(); ctx.restore();
 }
-const warmNeeds = list => Promise.all([...new Set(list)].map(id => id.startsWith("who:") ? (personStill(id.slice(4)), null) : hasWalk(id) ? warmWalk(id) : Promise.resolve(warmCreature(id)).catch(() => null)));
+const warmNeeds = list => Promise.all([...new Set(list)].map(id => id.startsWith("rest:") ? warmRest(id.slice(5)) : id.startsWith("who:") ? (personStill(id.slice(4)), null) : hasWalk(id) ? warmWalk(id) : Promise.resolve(warmCreature(id)).catch(() => null)));
 export class Field {
   constructor(save, events) {
     this.save = save;
@@ -272,7 +273,20 @@ export class Field {
 
   }
   // While people talk the world goes on: water runs, and whoever is on their way walks.
-  linger(dt) { this.time += dt; this.walkOns.update(dt); this.together(dt); this.watch(dt); }
+  linger(dt) { this.time += dt; this.settle(); this.face(dt); this.walkOns.update(dt); this.together(dt); this.watch(dt); }
+  // Whoever was running stands still as soon as a talk, a scene or a menu opens.
+  settle() { if (this.aside) return; this.moving = false; this.gait = "walk"; this.lastStep = -1; this.lastBuddyStep = Math.min(this.lastBuddyStep, this.time - .1); }
+  // Behind a menu: the wind and the people go on, the player waits.
+  idle(dt) { this.time += dt; this.settle(); this.walkOns.update(dt); this.together(dt); }
+  // In a talk you look at whoever speaks, and in a scene at what is happening: the light, or where the picture looks.
+  face(dt) {
+    if (this.aside) return; this.turned = (this.turned || 0) + dt; if (this.turned < .3) return; const s = this.show; let at = null;
+    if (s && s.t >= 0) { const p = (s.def.light || s.def.orbAt)?.(s.t, s.S); at = p ? { x: p[0], y: p[1] + 20 } : s.def.look ? { x: this.lens.x, y: this.lens.y } : null; }
+    else if (this.speaker === "light") { const p = this.lightNow(); at = p && { x: p.x, y: p.y + 20 }; }
+    else if (this.speaker) at = this.folkNow().find(p => p.id === this.speaker);
+    if (!at) return; const dx = at.x - this.pos.x, dy = at.y - this.pos.y; if (Math.hypot(dx, dy) < 7) return;
+    const dir = Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * .55 ? dx < 0 ? "left" : "right" : dy < 0 ? "up" : "down"; if (dir !== this.dir) { this.dir = dir; this.turned = 0; }
+  }
   // Everyone on the map as they are at this moment: standing, arriving or leaving.
   folkNow() { return [...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g }))]; }
   together(dt) { if (!this.save.campaignRevision) return; this.company.update(dt, this.folkNow(), this.pos, this.walking ? this.buddy : null, this.alone); }
@@ -302,11 +316,21 @@ export class Field {
   }
   get scenes() { return [...this.kept, ...(this.show?.t >= 0 ? [this.show] : [])]; }
   // Who the scenes are drawing themselves right now.
-  veiled() { const out = new Set(); for (const s of this.scenes) for (const id of s.def.hide || []) out.add(id); return out; }
+  veiled() { const out = new Set(); for (const s of this.scenes) { for (const id of s.def.hide || []) out.add(id); if (s.def.orbAt) out.add("light"); } return out; }
+  // Where the light is to the eye, whoever draws it.
+  lightNow() { const s = [...this.scenes].reverse().find(s => s.def.orbAt); if (!s) return this.glowNow(); const [x, y] = s.def.orbAt(s.t, s.S); return { x, y }; }
   glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
   warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
   finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
+  glowHealed() { this.healed = this.time; [523, 659, 784, 1047].forEach((p, i) => setTimeout(() => note(p, .4, .035, "sine"), i * 90)); }
+  // Where this region heals a team: a camp with its tent, or Dr. Ellis at home.
+  healAt() {
+    if (!this.save.campaignRevision || !this.save.starter) return null; const at = this.landmarks.rest || (this.map === "town" ? this.landmarks.camp : null); if (!at) return null;
+    return this.healSpot ||= this.landmarks.rest ? { x: at.x, y: at.y, sign: { x: at.x, y: at.y - 36 } } : { x: at.x, y: at.y + 14, sign: { x: at.x + 25, y: at.y - 46 } };
+  }
+  // 1 as soon as somebody on the team has lost a fifth of their health.
+  get hurt() { return this.save.team.some(id => this.save.health[id] < maximumHP(this.save, id) * .8) ? 1 : 0; }
   // Everyone standing in this region right now.
   people() {
     const key = [this.save.rescued, this.save.story?.at, this.save.story?.step].join();
@@ -382,6 +406,7 @@ export class Field {
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(img, -x * z, -y * z, img.width / k * z, img.height / k * z);
     const dot = (px, py, r, fill) => { c.beginPath(); c.arc((px - x) * z, (py - y) * z, r * size / 100, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); c.lineWidth = size / 60; c.strokeStyle = "#17102e"; c.stroke(); };
     for (const p of this.people()) dot(p.x, p.y, 3, "#8fd8ff");
+    const heal = this.healAt(); if (heal) { const r = 5.4 * size / 100, hx = (heal.x - x) * z, hy = (heal.y - y) * z; dot(heal.x, heal.y, 5.4, "#1fae62"); c.fillStyle = "#fff"; c.fillRect(hx - r * .22, hy - r * .62, r * .44, r * 1.24); c.fillRect(hx - r * .62, hy - r * .22, r * 1.24, r * .44); }
     // Further away than the map shows, the goal waits at the rim.
     const goal = this.landmarks[this.target()];
     if (goal) { const cx = x + span / 2, cy = y + span / 2, gx = goal.x - cx, gy = goal.y - cy, far = Math.hypot(gx, gy), pull = Math.min(1, span * .4 / (far || 1)); dot(cx + gx * pull, cy + gy * pull, 4.6 + Math.sin(this.time * 4) * .7, "#ffd76a"); }
@@ -493,6 +518,8 @@ export class Field {
         drawCel(ctx, img, BONDER_FRAME, sx, sy, height, c.id === "amari" && dir === "left" ? -1 : 1);
       }
     };
+    const heal = this.healAt(), need = heal ? this.hurt : 0;
+    if (heal) chars.push({ x: heal.x, y: heal.y - 9, paint: (c, sx, sy) => drawHealRing(c, sx, sy + 9, this.time, need) });
     drawMap(ctx, this.map, { x, y, w: vw, h: vh }, this.time, chars.map(c => ({ x: c.x, y: c.y, draw: (_, px, py) => drawOne(c, px, py) })), [{ ...this.pos, moving: this.moving }, ...(this.walking ? [{ ...this.buddy, moving: this.moving }] : [])]);
     const beat = this.save.campaignRevision && this.save.story ? beatOf(this.save) : null, here = beat?.map === this.map, story = this.save.story;
     if (beat || story) {
@@ -503,7 +530,10 @@ export class Field {
       for (const s of scenes) s.def.over?.(ctx, s.t, s.S);
       ctx.restore();
     }
+    if (this.healed !== undefined) { const k = (this.time - this.healed) / 1.6; if (k >= 1) this.healed = undefined; else for (const who of [this.pos, ...(this.walking ? [this.buddy] : [])]) drawHealed(ctx, who.x - x, who.y - y, k); }
     if (this.show || this.talking) { ctx.restore(); return; }
+    // Standing right in it, the sign steps up out of your face.
+    if (heal) { const near = heal.sign.x === heal.x ? clamp(1 - distance(this.pos, heal) / 46, 0, 1) : 0; drawHealSign(ctx, heal.sign.x - x, heal.sign.y - y - near * 26, this.time, need); }
     if (this.save.campaignRevision && this.landmarks.scout) { const s = this.landmarks.scout; diamond(ctx, s.x - x, s.y - y - 15 + Math.sin(this.time * 2.4), 1, "#bdde7c"); }
     const dest = this.landmarks[this.target()]||this.region.spawn;
     diamond(

@@ -1,3 +1,4 @@
+import { brings, teamsUp } from './teamwork.js';
 // Original First Rift field-bonder encounters. Rival teams only use partners
 // established by the creator (no invented evolution or unknown team members).
 export const BONDERS=Object.freeze({
@@ -8,7 +9,7 @@ export const BONDERS=Object.freeze({
  niko:{name:'Niko',sprite:'niko',level:13,team:['chipcub','ashkin','pangnor','sparail'],intro:'I train up here because the heat makes my team tougher. Think you can handle us?'},
  lea:{name:'Lea',sprite:'lea',level:15,team:['nimbli','zapolotl','duskhare','lambeau'],intro:'I study the Monari that live in the fen. A duel would really help my research. What do you say?'},
  'ridge-renzo':{name:'Renzo',sprite:'renzo',level:12,team:['flareodon','sparail','glintcub','chipcub'],intro:'Hey, champ! Remember when I went easy on you in our first duel? I’m not doing that again.'},
- taren:{name:'Taren',sprite:'taren',level:40,team:['mosslet','verdantis','sproutodon','vivix-flora'],post:true,intro:'Good to see you again. My team’s been resting all week, so we’re ready. Are you?'},
+ taren:{name:'Taren',sprite:'taren',level:40,team:['noctyst','vivix-flora','gravlet','mosslet'],post:true,intro:'Good to see you again. My team’s been resting all week, so we’re ready. Are you?'},
  marina:{name:'Marina Vale',sprite:'marina',level:44,team:['aquari','tidelet','serpentide','celphin'],post:true,intro:'It’s the lighthouse hero! I’ve been so bored. Please tell me you came here to duel!'},
  vaela:{name:'Vaela Soren',sprite:'vaela',level:42,team:['puffri','zephyroo','sylphox','halotus'],post:true,intro:'I’ve been studying our last duel. I made two mistakes. I won’t make them again.'},
  cade:{name:'Cade',sprite:'cade',level:43,team:['pyrumew','kitserah','lavyke','ignirith'],post:true,intro:'My arm’s all better, so I’m using BOTH of them this time. You’re going DOWN!'},
@@ -31,9 +32,9 @@ export const BONDERS=Object.freeze({
 });
 export function bonderWins(save,id){return Math.max(0,Math.floor(id==='amari'?save.amariWins||0:id==='erix'?save.erixWins||0:save.bonderWins?.[id]??(id==='sera'?save.trainerWins||0:0)));}
 export function bonderEncounter(save,id){
- const b=BONDERS[id];if(!b)return null;const wins=bonderWins(save,id),size=Math.min(b.team.length,1+Math.floor(wins/2));
+ const b=BONDERS[id],who=id;if(!b)return null;const wins=bonderWins(save,id),size=Math.min(b.team.length,1+Math.floor(wins/2));
  const cap=60,level=Math.min(cap,b.level+wins*3),bondLevel=Math.min(9,4+Math.floor(wins/2));
- const team=b.team.slice(0,b.post?b.team.length:size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel,...(b.post?{anchor:3}:{})}));
- return {...team[0],trainerId:id,trainerName:b.name,sprite:b.sprite,team,wins,...(b.post||wins>=4?{skill:3}:{})};
+ const team=b.team.slice(0,b.post?b.team.length:size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel,...(b.post?{anchor:3}:{}),...brings(who,id)}));
+ return {...team[0],trainerId:id,trainerName:b.name,sprite:b.sprite,team,wins,...(b.post||wins>=4?{skill:3}:{}),...(teamsUp(who)?{teamwork:true}:{})};
 }
 export function recordBonderWin(save,id){if(!Object.hasOwn(BONDERS,id))return;if(id==='amari'||id==='erix')save[id+'Wins']=(save[id+'Wins']||0)+1;else{save.bonderWins||={};save.bonderWins[id]=bonderWins(save,id)+1;if(id==='sera')save.trainerWins=save.bonderWins[id];}}

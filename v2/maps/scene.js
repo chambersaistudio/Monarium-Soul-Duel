@@ -144,3 +144,25 @@ export function drawMood(ctx, view, t, { mood, red, shades = [] }, focus) {
   if (red) { const a = .16 + .09 * Math.sin(t * 2.4), g = ctx.createRadialGradient(view.x + view.w / 2, view.y + view.h / 2, view.w * .3, view.x + view.w / 2, view.y + view.h / 2, view.h * .62); g.addColorStop(0, 'rgba(170,110,255,0)'); g.addColorStop(1, `rgba(170,90,255,${a * 1.6})`); ctx.fillStyle = g; ctx.fillRect(view.x, view.y, view.w, view.h); }
 }
 export const lampsOf = id => mapOf(id).objects.flatMap(o => o.type === 'lamp' ? [[o.x + (o.wood ? 7 : 0), o.y - (o.wood ? 36 : 54), 70]] : o.type === 'house' ? [[o.x, o.y - 26, 60]] : o.type === 'station' ? [[o.x - 70, o.y - 28, 50], [o.x + 70, o.y - 28, 50], [o.x, o.y - 40, 60]] : o.type === 'campfire' ? [[o.x, o.y - 10, 90]] : o.type === 'crystal' || o.type === 'mushroom' ? [[o.x, o.y - 24 * o.s, 50 * o.s]] : []);
+
+/* ── Where a team can be healed ── */
+// Green light on the ground in front of a camp. `need` is 0 while everyone is fine and 1 when somebody is hurt.
+const plus = (ctx, x, y, r, fill) => { const w = r * .38; ctx.fillStyle = fill; ctx.beginPath(); ctx.rect(x - w, y - r, w * 2, r * 2); ctx.rect(x - r, y - w, r * 2, w * 2); ctx.fill(); };
+export function drawHealRing(ctx, x, y, t, need = 0) {
+  const on = .4 + need * .6, beat = .5 + .5 * Math.sin(t * 2.6); ctx.save(); glow(ctx, x, y, 40 + need * 8 * beat, '92,240,150', (.28 + .3 * need) * (.75 + .25 * beat));
+  ctx.globalAlpha = .55 + .3 * need; oval(ctx, x, y, 19, 9, '#1fae6266'); ctx.strokeStyle = '#1fae62'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.ellipse(x, y, 19, 9, 0, 0, TAU); ctx.stroke(); ctx.strokeStyle = '#d6ffe7'; ctx.lineWidth = 1; ctx.stroke();
+  for (let i = 0; i < 2; i++) { const k = wrap(t * .42 + i / 2); ctx.globalAlpha = (1 - k) * .9 * on; ctx.strokeStyle = '#8dffc0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(x, y, 9 + k * 17, 4.4 + k * 8, 0, 0, TAU); ctx.stroke(); }
+  for (let i = 0; i < 4 + need * 3; i++) { const k = wrap(t * .36 + hash(i, 3)), dx = (hash(i, 7) - .5) * 40; ctx.globalAlpha = Math.sin(k * Math.PI) * on; plus(ctx, x + dx + Math.sin(t * 2 + i) * 1.5, y + 3 - k * 30, 1.7 + hash(i, 5) * 1.2, '#c9ffe0'); }
+  ctx.restore();
+}
+// The sign above it, seen from far away.
+export function drawHealSign(ctx, x, y, t, need = 0) {
+  const r = 7.2 + need * 1.6 + Math.sin(t * 2.6) * .35 * (1 + need), cy = y + Math.sin(t * 2) * 1.4; ctx.save(); glow(ctx, x, cy, r * 2.9, '92,240,150', .32 + .33 * need); ctx.globalAlpha = .82 + .18 * need;
+  ctx.beginPath(); ctx.arc(x, cy, r, 0, TAU); ctx.fillStyle = '#1fae62'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#eafff2'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - 2.6, cy + r + .4); ctx.lineTo(x, cy + r + 4); ctx.lineTo(x + 2.6, cy + r + .4); ctx.fillStyle = '#eafff2'; ctx.fill(); plus(ctx, x, cy, r * .58, '#ffffff'); ctx.restore();
+}
+// Green sparks around everybody who was just healed. `k` runs from 0 to 1.
+export function drawHealed(ctx, x, y, k) {
+  ctx.save(); glow(ctx, x, y - 20, 44, '110,255,170', .55 * Math.sin(Math.min(1, k) * Math.PI));
+  for (let i = 0; i < 12; i++) { const at = k * 1.5 - i / 24; if (at <= 0 || at >= 1) continue; ctx.globalAlpha = Math.sin(at * Math.PI); plus(ctx, x + Math.sin(i * 2.4 + at * 3) * (8 + hash(i, 2) * 12), y + 2 - at * 52, 2 + hash(i, 4) * 1.8, i % 3 ? '#a9ffd0' : '#ffffff'); }
+  ctx.restore();
+}

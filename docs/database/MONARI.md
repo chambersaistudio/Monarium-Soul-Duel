@@ -2353,13 +2353,13 @@
 | 20 | Seed Dart | Flora | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 25 | Garden Ground | Flora | Status | Support | — | 18 | 14s | Flora attacks +25% for 15s, for everyone |
 | 30 | Twin Seeds | Flora | Special | Long range | 22 | 22 | 4.5s | Damage only. |
-| 35 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
+| 35 | Parting Gift | Light | Status | Support | — | 22 | 16s | The next partner to step in heals 35% |
 | 40 | Bloom Palm | Flora | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 45 | Blossom Tornado | Flora | Special | Ground strike | 34 | 29 | 8.5s | Damage only. |
+| 45 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
 | 50 | Pollen Bomb | Flora | Special | Ground strike | 32 | 26 | 7s | 100% chance to Slow for 3s |
-| 55 | Bramble Riot | Flora | Special | Ground strike | 31 | 27 | 7.5s | 100% chance to Slow for 3s |
+| 55 | Blossom Tornado | Flora | Special | Ground strike | 34 | 29 | 8.5s | Damage only. |
 | 60 | Petal Gust | Flora | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 65 | Lumen Palm | Light | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
+| 65 | Bramble Riot | Flora | Special | Ground strike | 31 | 27 | 7.5s | 100% chance to Slow for 3s |
 | 70 | Wild Garden | Flora | Physical | Run-up | 43 | 34 | 10s | Damage only. |
 | 90 | World Tree | Flora | Special | Ground strike | 60 | 58 | 22s | Damage only. |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |

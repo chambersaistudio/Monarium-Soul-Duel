@@ -5,6 +5,7 @@
 //   3  rivals, bosses and Pillars    reads habits, punishes openings, saves Aura
 // It only ever reacts to things on screen (a run-up, a shot in the air, a mark on the
 // ground), after a human delay. It never reads a button.
+import { hurtMate, switchIn } from './teamwork.js';
 import { opening } from "./flow.js";
 import { COMBAT, shotSpeed, combatPose, elementMatchup, landsAs, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
 import { asStage, whyNotAscend } from "./stages.js";
@@ -86,6 +87,7 @@ function defend(d, rule) {
 // How good a move looks right now. Matchup and strength, for what it costs.
 function worth(d, { t, type }, rule) {
   const me = d.e, foe = d.p;
+  if (t.gift && d.teamwork && hurtMate(d.enemyBench)) return 70;
   if (t.kind === "support") return t.heal >= .1 ? 34 * (1.6 - me.hp / me.max) : 24;
   if (t.kind === "defense") return 9;
   // Leaves something behind and does no damage: only worth it on somebody who can still catch it.
@@ -179,6 +181,7 @@ export function think(d, dt) {
   if (foe.open > .15) { if (b.open === undefined) b.open = d.random() < rule.punish; } else b.open = undefined;
   if (b.open) { b.open = false; d.beat += d.beat % 3 === 1 ? 1 : 0; d.tell = choose(d, rule); d.tellLeft = .14; return; }
   d.ai -= dt; if (d.ai > 0) return;
+  if (switchIn(d)) return;
   if (foe.act?.hover && beamsLeft(foe.act) || outOfReach(foe) && !flying(me) && d.random() < .6) { answerFlier(d, rule); return; }
   d.beat++;
   // It steps up a stage when the fight turns serious, the same way a player can.

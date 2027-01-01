@@ -1,3 +1,4 @@
+import { hurtMate, lineUp } from './teamwork.js';
 import {techniqueIdentity} from './technique-identity.js';
 import {battleVisualScale,battleGroundY} from './battle-scale.js';
 import {practiceSettings,configurePractice,maintainPractice} from './practice.js';
@@ -109,7 +110,8 @@ export class Duel {
       (this.practice?partnerRecord(enemy,this.practice.enemy):options.enemy) ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)),{ability:options.enemy?.ability,anchor:this.practice?.enemy.stage??options.enemy?.anchor??options.enemyTeam?.[0]?.anchor,allStages:kind==="practice"});
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id],practiceDefault),extra(id)));
     for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level,options.known?.[actor.id]);
-    this.e.techniques=equippedTechniques(this.e.id,options.enemy?.loadout??opponentLoadout(this.e.id,this.e.level,this.e.anchor),this.e.level,options.enemy?.known);
+    this.e.techniques=equippedTechniques(this.e.id,options.enemy?.loadout??options.enemyTeam?.[0]?.loadout??opponentLoadout(this.e.id,this.e.level,this.e.anchor),this.e.level,options.enemy?.known??options.enemyTeam?.[0]?.known);
+    this.teamwork=Boolean(options.teamwork);
     if(this.practice){configurePractice(this.p,this.practice.player);configurePractice(this.e,this.practice.enemy);}
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
     this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r),{ability:r.ability,anchor:r.anchor});a.techniques=equippedTechniques(a.id,r.loadout??opponentLoadout(a.id,a.level,a.anchor),a.level,r.known);return a;});
@@ -915,7 +917,7 @@ export class Duel {
       }
       const names=[],fresh=[];
       if(this.p.hp<=0){const incoming=this.bench.splice(this.bench.findIndex(a=>a.hp>0),1)[0];this.bench.push(this.p);this.p=incoming;names.push((this.view==='p'?'Your ':'')+monari[incoming.id].name);fresh.push(this.p);}
-      if(this.e.hp<=0){this.defeatedEnemies.push(this.e);this.e=this.enemyBench.shift();names.push((this.view==='e'?'Your ':'')+monari[this.e.id].name);fresh.push(this.e);}
+      if(this.e.hp<=0){this.defeatedEnemies.push(this.e);lineUp(this);this.e=this.enemyBench.shift();names.push((this.view==='e'?'Your ':'')+monari[this.e.id].name);fresh.push(this.e);}
       for(const a of [this.p,this.e]){a.act=null;a.returning=null;a.drag=null;a.x=a.homeX;a.lock=.65;}for(const f of fresh)this.openGift(f);
       for(const side of this.versus?["p","e"]:["p"]){this.cancelCharge(side);this.hands[side].guardHeld=false;}this.projectiles=[];this.tell='';this.tellLeft=0;this.ai=.85;this.brain={};this.stop=.35;this.rosterRevision++;
       this.watch("word","next",null,this.p.id,this.e.id);
@@ -953,7 +955,7 @@ export class Duel {
     if (t.kind !== "support") return true;
     const team = actor === this.p ? this.bench : this.enemyBench;
     if (t.revive) return this.canRevive(actor) && actor.hp < actor.max * .3;
-    if (t.gift) return !this.gifts?.[actor === this.p ? "p" : "e"] && team.some(a => a.hp > 0) && actor.hp < actor.max * .6;
+    if (t.gift) return !this.gifts?.[actor === this.p ? "p" : "e"] && team.some(a => a.hp > 0) && (actor.hp < actor.max * .6 || Boolean(this.teamwork && actor === this.e && hurtMate(team)));
     if (t.terrain) return this.ground?.type !== t.terrain && [actor, ...team].some(a => a.hp > 0 && a.techniques.some(m => m.power && m.element.toLowerCase() === t.terrain));
     if (t.zone) return !this.zones?.some(z => z.owner === actor && z.type === t.zone.type) && actor.hp > actor.max * .15 && (t.zone.type !== "flash" || Math.abs(combatPose(this.p).x - combatPose(this.e).x) < t.zone.radius);
     if (t.flight) return !flying(actor) && this.beat % 2 === 0;
