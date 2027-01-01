@@ -13,7 +13,7 @@ import { bagSize, held, itemIds, itemSVG, ITEMS, whyNotUse, healedTo } from './i
 import { maximumHP } from './campaign.js';
 import { gauge } from './chips.js';
 import { isAdmin, isHidden, launchView, shape } from './viewer.js';
-import { playerRank, rankBadge, standingOf, standingRow } from './standing.js';
+import { climbed, LADDER, playerRank, rankBadge, standingOf, standingRow, STEPS } from './standing.js';
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const head = title => '<div class="sheet-head"><h2>' + escapeHTML(title) + '</h2></div>';
 const btn = (id, label, kind, sign = '') => '<button type="button" class="' + kind + '" data-do="' + id + '">' + (sign ? glyph(sign) : '') + '<span>' + label + '</span></button>';
@@ -22,7 +22,7 @@ const tile = (id, color, sign, label, note = '') => '<button type="button" class
 export function menuView(save) {
   const met = metPeople(save).size;
   const rank = playerRank(save);
-  return head('Menu') + '<div class="rank-card" style="--rank:' + rank.tone + '"><img src="' + avatar(save.avatar) + '" alt=""><div><small>Your status</small>' + rankBadge(rank) + '<p>' + (rank.next ? 'Next: <b>' + rank.next + '</b>. You need ' + rank.need + '.' : 'The only step above you is Pillar. All five seats are taken.') + '</p></div></div><div class="tiles">' +
+  return head('Menu') + '<button type="button" class="rank-card" data-do="ranks" aria-label="Your status: ' + rank.name + '. See every status" style="--rank:' + rank.tone + '"><img src="' + avatar(save.avatar) + '" alt=""><span><small>Your status</small>' + rankBadge(rank) + '<span class="rank-next">' + (rank.next ? 'Next: <b>' + rank.next + '</b>. You need ' + rank.need + '.' : 'The only step above you is Pillar. All five seats are taken.') + '</span></span><svg class="rank-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="tiles">' +
     tile('team', '#3fb65a', 'paw', 'Monari', save.collection.length + ' partner' + (save.collection.length === 1 ? '' : 's')) +
     tile('codex', '#8b5cf6', 'book', 'Codex', save.seen.length + ' found') +
     tile('bag', '#f08a24', 'bag', 'Items', bagSize(save) + ' in your bag') +
@@ -32,6 +32,20 @@ export function menuView(save) {
     tile('save', '#16a08c', 'save', 'Save game') +
     tile('settings', '#64748b', 'gear', 'Settings') +
     '</div><div class="menu-foot">' + btn('title', 'Title screen', 'secondary', 'exit') + btn('resume', 'Back to the game', 'gold', 'play') + '</div>';
+}
+// ── The ladder: every status from the top down, with the player's own step lit up ──
+const SEATS = ['marina', 'cade', 'zyren', 'taren', 'vaela'];
+const meter = (label, have, want) => '<span class="rung-need' + (have >= want ? ' is-met' : '') + '"><b>' + label + '</b><em>' + Math.min(have, want) + ' / ' + want + '</em><i><u style="width:' + Math.min(100, Math.round(have / want * 100)) + '%"></u></i></span>';
+export function ranksView(save) {
+  const rank = playerRank(save), { seals, level } = climbed(save), met = metPeople(save), top = LADDER.length - 1, left = top - rank.tier;
+  const rung = (step, tier) => {
+    const here = tier === rank.tier, done = tier < rank.tier, need = STEPS[tier];
+    const note = tier === top ? '<small>The five strongest Bonders there are. Every seat is taken.</small><span class="seats">' + SEATS.map(key => '<img src="' + avatar(key) + '" alt="' + (met.has(key) ? escapeHTML(personOf(key)?.name || '') : 'Somebody you haven’t met yet') + '"' + (met.has(key) ? '' : ' class="is-dark"') + '>').join('') + '</span>'
+      : here ? '<small>You are here</small>' : done ? '<small>' + (tier === 0 ? 'Where everybody starts' : 'You made it past this one') + '</small>'
+      : '<span class="rung-needs">' + (need.seals ? meter('Seals', seals, need.seals) : '') + meter('Level', level, need.level) + '</span>';
+    return '<li class="rung' + (here ? ' is-here' : done ? ' is-done' : '') + (tier === top ? ' is-top' : '') + '" style="--rank:' + step.tone + '"' + (here ? ' aria-current="step"' : '') + '><i>' + (here ? '<img src="' + avatar(save.avatar) + '" alt="">' : done ? glyph('check') : tier === top ? glyph('crown') : glyph('lock')) + '</i><div>' + rankBadge({ ...step, tier }) + note + '</div></li>';
+  };
+  return head('Your status') + '<p class="ladder-sum">' + (left === 1 ? 'You’re one step below Pillar.' : '<b>' + left + ' steps</b> to go until Pillar.') + '</p><ol class="ladder">' + LADDER.map(rung).reverse().join('') + '</ol><p class="hush ladder-note">Seals come from beating the Pillars. Level is your strongest partner’s level.</p>';
 }
 const use = item => [item.field ? '<em class="use-road">On the road</em>' : '', item.duel ? '<em class="use-duel">In a duel</em>' : ''].join('');
 export function bagView(save) {

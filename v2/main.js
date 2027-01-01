@@ -1,3 +1,5 @@
+import { keepStill } from "./hands-off.js";
+import { sayName } from "./say-aloud.js";
 import {elementBadges} from './element-assets.js';
 import {practiceSettings} from './practice.js';
 import {practiceView,readPracticeView,matchupView,levelStats,mountLevelStats} from './practice-view.js';
@@ -20,7 +22,7 @@ import {equipTechnique,knows,moveLibrary} from "./loadouts.js";
 import {ITEMS,duelItems,giveItems,healedTo,held,itemName,itemSVG,pickUp,spoils,takeItem,whyNotUse} from "./items.js";
 import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
-import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
+import {menuView,ranksView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
 import {launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
@@ -83,7 +85,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.40";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.41";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -298,6 +300,7 @@ function modal(name, html, callback, nav = null) {
       keep: "Choose a game",
       erase: "Are you sure?",
       menu: "Menu",
+      ranks: "Your status",
       avatar: "Choose your Bonder",
       pause: "Pause menu",
       result: "Duel result",
@@ -914,12 +917,19 @@ function codex(){
     overlay.querySelector("#codex-results").innerHTML=codexCards(save,codexState);
   });
 }
+// The speaker next to a name. It lights up for as long as the name is being said.
+async function hearName(key){
+  const button=overlay.querySelector('[data-do="say-'+key+'"]'),took=await sayName(key);
+  if(took==="muted"){hint("Sound is off. Turn it on in Settings to hear the name.");return;}
+  if(took&&button){button.classList.add("is-on");setTimeout(()=>button.classList.remove("is-on"),took*1000);}
+}
 function codexEntry(key,tab="stats",back=null){
   const entry=dexEntry(key);if(!entry)return;
   const {id,stage}=entry,order=codexOrder(save,codexState,id),at=order.indexOf(id),go=(next,view=tab)=>{codexEntry(next,view,back);};
   const keep=view=>{const sheet=overlay.querySelector(".sheet"),top=sheet.scrollTop;go(key,view);overlay.querySelector(".sheet").scrollTop=Math.min(top,overlay.querySelector(".tabs").offsetTop-70);};
   modal("codex",codexEntryView(save,id,{tab,stage,manage:mode==="field",place:order.length>1}),act=>{
     if(act.startsWith("tab-"))keep(act.slice(4));
+    else if(act.startsWith("say-"))hearName(act.slice(4));
     else if(act.startsWith("stage-"))go(DEX.find(e=>e.id===id&&e.stage===Number(act.slice(6))).key);
     else if(act==="entry-prev")go(order[(at+order.length-1)%order.length]);
     else if(act==="entry-next")go(order[(at+1)%order.length]);
@@ -948,8 +958,10 @@ function duelBag(){
 function startMenu(){
   if(mode!=="field")return;
   const go={team,codex,bag,map:()=>worldMap(),records,journal:fieldJournal,settings,save:saveScreen,title:()=>{persist();title();}};
-  modal("menu",menuView(save),act=>{if(go[act])go[act]();else{closePanel();renderFieldHUD();}},{closeLabel:"Back to the game"});
+  modal("menu",menuView(save),act=>{if(go[act])go[act]();else if(act==="ranks")ranks();else{closePanel();renderFieldHUD();}},{closeLabel:"Back to the game"});
 }
+// Every step from Rookie to Pillar, and how far up the player is.
+function ranks(){modal("ranks",ranksView(save),()=>{},{back:startMenu,backLabel:"Back to the menu"});}
 /* ── Playing online: online.js is the way to the other player, net-duel.js the duel itself ── */
 let online = null, wantOnline = false, onlineEven = true, onlineState = "", onlineScore = { key: "", mine: 0, theirs: 0 };
 const LOAN = ["droplet", "flarepaw", "sproutodon"].map(id => ({ id, level: 12, bond: 3, loadout: null, known: [], ability: "", anchor: 0 }));
@@ -1612,6 +1624,7 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 window.addEventListener("pagehide", persist);
+keepStill();
 window.addEventListener("contextmenu", (e) => {
   if (e.target.closest("#app")) e.preventDefault();
 });

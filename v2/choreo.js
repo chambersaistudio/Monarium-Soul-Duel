@@ -406,6 +406,15 @@ export function hitCues(id, action, count = 1) {
   return { track, hits: marks.map((at, i) => ({ at, ...track.hits[i % track.hits.length] })) };
 }
 
+// Who does something of its own after a win. Each row is a pose and when it starts; "cross" is
+// two blades grinding along each other, and they let go with sparks at every time in `scrapes`.
+const WINS = { verdantis: { poses: [[0, "b6"], [.16, "a7"], [.44, "b6"], [.66, "a7"], [.90, "b6"]], cross: "a7", scrapes: [.44, .90] } };
+export const scrapesOf = id => WINS[id]?.scrapes || [];
+function winPose(show, won) {
+  const i = Math.max(0, show.poses.reduce((k, [at], j) => won >= at ? j : k, 0)), [at, pose] = show.poses[i], age = won - at;
+  if (pose === show.cross) return compose(pose, { dx: .012 * Math.sin(won * 95), sx: 1 - .05 * clamp(age / .12), sy: 1 + .02 * clamp(age / .12) });
+  return compose(pose, { sx: 1 + (i ? .11 : .02) * Math.exp(-age * 9), sy: 1 - (i ? .04 : 0) * Math.exp(-age * 9) + .010 * Math.sin(won * 4) });
+}
 // Every state outside an action: ready, charging, hurt, knocked out, cheering.
 export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, hopping = -1, down = -1, won = -1, side = 0, air = false } = {}) {
   const s = tracksOf(id);
@@ -415,6 +424,7 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
     const fall = easeOut(clamp(down / .42)), bounce = Math.abs(Math.sin(clamp((down - .30) / .30) * Math.PI)) * .05;
     return compose(s.hurt, { rot: -.80 * fall, dx: -.16 * fall, dy: .16 * Math.sin(Math.PI * clamp(down / .36)) + bounce - .07 * fall });
   }
+  if (won >= 0 && WINS[id]) return winPose(WINS[id], won);
   if (won >= 0) return compose(s.win, { dy: lift + .11 * Math.abs(Math.sin(won * 6.2)) * Math.exp(-won * .8), sy: 1 + .05 * spring(won, 6, 20), sx: 1 - .05 * spring(won, 6, 20) });
   if (hurt > 0 || reeling >= 0) {
     const e = reeling >= 0 ? reeling : .25 - hurt;
@@ -438,7 +448,7 @@ export function posesUsed(id) {
   const s = tracksOf(id);
   if (!s) return [];
   const texts = [...s.basic, s.charged, s.burst, ...Object.values(s.moves), ...["shoot", "wave", "breath", "field", "strike", "ram"].map(k => s[k]).filter(Boolean)];
-  const used = new Set([...(s.air ? [s.air, "t1", "t2", "t3", "t4"] : []), ...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
+  const used = new Set([...(s.air ? [s.air, "t1", "t2", "t3", "t4"] : []), ...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, ...(WINS[id]?.poses.map(([, pose]) => pose) || []), s.dodge, s.charge]);
   for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) { used.add(item.pose); if (item.lead) used.add(item.lead.pose); } if (t.run?.pose === "r") for (let n = 1; n < 9; n++) used.add("r" + n); else if (t.run) { used.add(t.run.pose); if (t.run.gait === "slither") used.add(t.run.pose[0] + (Number(t.run.pose[1]) + 1)); } }
   return [...used];
 }

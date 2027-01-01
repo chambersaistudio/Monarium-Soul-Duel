@@ -31,8 +31,9 @@ export function standingOf(key, level = 1) {
 }
 // The player climbs with the seals. A Pillar's seat isn't free, and won't be in this game.
 export const STEPS = Object.freeze([null, { seals: 0, level: 1 }, { seals: 1, level: 10 }, { seals: 3, level: 25 }, { seals: 5, level: 40 }]);
+export const climbed = save => ({ seals: storyOf(save).seals.length, level: Math.max(1, ...Object.values(save.partners || {}).map(p => p?.level || 1)) });
 export function playerRank(save) {
-  const seals = storyOf(save).seals.length, level = Math.max(1, ...Object.values(save.partners || {}).map(p => p?.level || 1));
+  const { seals, level } = climbed(save);
   let tier = 1; while (STEPS[tier + 1] && seals >= STEPS[tier + 1].seals && level >= STEPS[tier + 1].level) tier++;
   const next = STEPS[tier + 1], need = next ? [seals < next.seals ? next.seals + (next.seals === 1 ? " Pillar seal" : " Pillar seals") : "", level < next.level ? "a partner at Lv. " + next.level : ""].filter(Boolean).join(" and ") : "";
   return { tier, ...LADDER[tier], next: next ? LADDER[tier + 1].name : "", need };

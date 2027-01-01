@@ -53,7 +53,8 @@ import { seasonOf } from "./seasons.js";
 import { follow, needOf, zoomFor } from "./camera.js";
 import { drawBladeGale } from "./fx/gale.js";
 import { drawTwinAura, drawRiders, drawTwinHit, drawTwinShot } from "./fx/twin.js";
-import { actionPose, bodyId, restPose, choreographed, trackFor, whirling } from "./choreo.js";
+import { actionPose, bodyId, restPose, choreographed, scrapesOf, trackFor, whirling } from "./choreo.js";
+import { drawScrape } from "./fx/scrape.js";
 import { auraRegen, auraPace, startingAura } from "./aura.js";
 import { GUARD, canGuard, drawGuardBar, freshGuard, guardOf, guardWear, lowered, tickGuard } from "./guard.js";
 import { length, roll } from "./exact.js";
@@ -711,6 +712,9 @@ export class Duel {
     this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
       this.endDelay -= dt;
+      // Two blades drawn along each other ring out.
+      const won = KNOCKOUT_HOLD - this.endDelay - .3, victor = this.p.hp > 0 ? this.p : this.e;
+      if (victor.hp > 0) for (const at of scrapesOf(bodyId(victor))) if (won >= at && won - dt < at) { this.tone(2100, 4600, .20, "sawtooth", .035); this.tone(3300, 6900, .34, "triangle", .06); this.tone(5200, 5000, .40, "sine", .03, .05); }
       for (const a of [this.p, this.e]) { tickFlight(a, dt); a.vanish = Math.max(0, (a.vanish || 0) - dt); a.flash = Math.max(0, a.flash - dt); a.hurt = Math.max(0, a.hurt - dt); }
       if (this.endDelay <= 0 && !this.reported) { this.reported = true; this.events.finish(this.over); }
       return;
@@ -1251,6 +1255,7 @@ export class Duel {
     for (const actor of [this.p, this.e]) if (actor.box) drawGuardBar(ctx, actor, screenX(combatPose(actor).x) + inward(actor), Math.max(h * .17, actor.box.top - size * .035), size, this.clock);
     // Detailed motifs decorate actual reach, aimed regions and live projectiles.
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
+      if (this.over && actor.hp > 0 && enemy.hp <= 0) for (const at of scrapesOf(bodyId(actor))) { const own = visualSize(actor); drawScrape(ctx, screenX(combatPose(actor).x) + inward(actor) + (actor === this.p ? 1 : -1) * own * .05, horizon - own * .56, own, KNOCKOUT_HOLD - this.endDelay - .3 - at); }
       if (actor.act && !actor.act.technique?.sea && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
       if (actor.act?.technique?.clones && actor.hp > 0) {
         const own = visualSize(actor), skin = skinOf(actor);

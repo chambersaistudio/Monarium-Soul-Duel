@@ -14,6 +14,25 @@
 }
 * {
   box-sizing: border-box;
+  touch-action: pan-x pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Only what is typed can be selected. A phone zooms in on any field with smaller letters than 16 px. */
+input,
+textarea,
+select,
+.can-copy {
+  -webkit-user-select: text;
+  user-select: text;
+}
+@media (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
 }
 html,
 body,
@@ -50,7 +69,7 @@ a {
 button {
   color: inherit;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
   border: 0;
 }
 button:focus-visible {
@@ -1485,7 +1504,7 @@ button:active,
   justify-content: space-between;
   align-items: end;
   gap: clamp(10px, 2vw, 30px);
-  padding: 8px max(16px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: 8px max(16px, env(safe-area-inset-right)) max(6px, calc(env(safe-area-inset-bottom) + 7px)) max(16px, env(safe-area-inset-left));
   border: 0;
   background: linear-gradient(0deg, #101726b8, #17233735 80%, transparent);
   box-shadow: none;
@@ -1550,7 +1569,7 @@ button:active,
   .battle-head .hp {height: 4px;}
   .element-mark svg {height: 17px;width: 17px;}
   #callout {top: 56px;font-size: 15px;padding: 3px 12px;}
-  .battle-deck {grid-template-columns: 112px minmax(0, 480px) 60px;gap: 12px;padding-top: 4px;padding-bottom: max(6px, env(safe-area-inset-bottom));}
+  .battle-deck {grid-template-columns: 112px minmax(0, 480px) 60px;gap: 12px;padding-top: 4px;padding-bottom: max(6px, calc(env(safe-area-inset-bottom) + 7px));}
   .utility-controls {gap: 4px;}
   .battle-circle {max-width: 44px;padding: 3px;}
   .battle-circle strong {font-size: 10px;}
@@ -1753,7 +1772,7 @@ button:active,
 
 /* Movies play on the scene canvas. Clear buttons lie over the painted ones. */
 #app[data-movie] #screen,#app[data-movie] #notice{visibility:hidden}
-.movie-controls{position:absolute;inset:0;z-index:60;cursor:pointer;touch-action:manipulation}
+.movie-controls{position:absolute;inset:0;z-index:60;cursor:pointer;touch-action:none}
 .movie-controls button{position:absolute;padding:0;border:0;background:transparent;border-radius:14px;cursor:pointer}
 .movie-controls button[hidden]{display:none}
 .movie-controls button:focus-visible{outline:3px solid #ffe7a8;outline-offset:2px}

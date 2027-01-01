@@ -49,3 +49,15 @@ Bag is an explicit empty inventory in this checkpoint. It does not grant potions
 - Practice uses `practicePool()`: six from the start, then everybody met in any save slot on the device. Moves and levels have no limit.
 - An admin is an account with `{ "role": "admin" }` in its public metadata in Clerk (Dashboard → Users). It only changes what is shown. Settings then has "See it like a player".
 - `tools/player-view.test.ts` checks all of this.
+
+## How a name is said (3.41)
+
+Under its name, every Codex entry shows the re-spelling with the loud syllable in capitals and a speaker that says it: `sayRow` in `v2/say.js`, `sayName` in `v2/say-aloud.js`, recordings in `v2/assets/say`. How they are made, and what a new Monari needs, is in `tools/say/README.md`. An unmet Monari has no page, so its name and sound stay a secret.
+
+## The status ladder (3.41)
+
+The status card in the menu is a button. `ranksView` in `v2/menu-views.js` draws every step of `LADDER` from Pillar down to Rookie, with what is still missing for each (`STEPS` in `v2/standing.js`). Pillars the player hasn't met are silhouettes without a name.
+
+## The phone's own gestures (3.41)
+
+`v2/hands-off.js` stops pinching, double tap zoom, text selection and dragging, and brings a zoomed page back. Fields are at least 16 px on a phone, because an iPhone zooms in on anything smaller. Use `touch-action: pan-x pan-y` or `none`, never `manipulation` (it allows pinching). Give something the class `can-copy` if its text should be selectable. The home bar and Siri belong to the system and can't be turned off by a web page; the battle controls stay 7 px clear of it.

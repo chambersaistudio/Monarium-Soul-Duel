@@ -490,3 +490,23 @@
 /* A new player's title screen has two buttons here: each name on one line. */
 .sub-actions .ghost span{white-space:nowrap}
 .heal-note{color:#8dffc0!important}.heal-note i{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#1fae62;color:#fff;font:800 11px/1 var(--body);font-style:normal}
+/* ── How a name is said, under the name in the Codex ── */
+#overlay .dex-say{margin:-4px 0 10px;text-align:center}
+.dex-say button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 16px 4px 5px;border-radius:999px;background:#ffffff14;color:#fff;font:800 16px/1.1 var(--body);letter-spacing:.01em}
+.dex-say i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffe08a;color:#2a1c5a}.dex-say i svg{width:20px;height:20px}
+.dex-say button.is-on{background:#ffe08a33}.dex-say button.is-on i{animation:say-on .5s ease-in-out infinite alternate}
+@keyframes say-on{to{transform:scale(1.14);background:#fff}}
+/* ── The status card opens the whole ladder ── */
+button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-align:left;color:#fff}
+.rank-card .rank-next{display:block;margin-top:7px;font:600 13px/1.3 var(--body);color:#e6e0fa}.rank-go{width:22px;height:22px;color:var(--rank)}
+#overlay .ladder-sum{text-align:center;margin:0 0 12px;font-size:17px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rung{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;padding:9px 14px 9px 10px;border-radius:17px;background:#1b1447;border:2px solid color-mix(in srgb,var(--rank) 34%,#1b1447)}
+.rung:not(:last-child)::after{content:"";position:absolute;left:34px;bottom:-11px;width:4px;height:11px;background:color-mix(in srgb,var(--rank) 45%,#1b1447)}
+.rung>i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:color-mix(in srgb,var(--rank) 20%,#120c33);color:var(--rank);overflow:hidden}.rung>i svg{width:22px;height:22px}.rung>i img{width:50px;height:56px;object-fit:cover;object-position:50% 0}
+.rung small{display:block;margin-top:6px;font:700 13.5px/1.3 var(--body);color:#d9d2f5}
+.rung.is-here{border-color:var(--rank);background:linear-gradient(100deg,color-mix(in srgb,var(--rank) 34%,#1b1447),#1b1447 78%);box-shadow:0 0 0 3px color-mix(in srgb,var(--rank) 30%,transparent)}.rung.is-here small{color:#fff;font-size:15px}
+.rung.is-top{background:linear-gradient(110deg,#5d430f,#1b1447 72%)}
+.rung-needs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.rung-need{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font:700 13px/1.2 var(--body);color:#d9d2f5}.rung-need b{font-weight:700}.rung-need em{font-style:normal;color:#fff}.rung-need i{grid-column:1/-1;height:7px;border-radius:9px;background:#0d0829;overflow:hidden}.rung-need u{display:block;height:100%;border-radius:9px;background:var(--rank)}.rung-need.is-met em{color:#8ff0a8}
+.seats{display:flex;gap:6px;margin-top:8px}.seats img{width:38px;height:42px;object-fit:cover;object-position:50% 0;border-radius:10px;background:#120c33}.seats img.is-dark{background:none;filter:brightness(0) drop-shadow(0 0 1px #ffd45e) drop-shadow(0 0 2px #ffd45e99)}#overlay .ladder-note{text-align:center;margin:12px 0 2px}
+@media(orientation:landscape) and (max-height:560px){.rung{padding-block:7px}.rung>div{display:flex;align-items:center;gap:14px}.rung small{margin:0;flex:1}.rung-needs{flex:1;margin:0}.rung>i{width:40px;height:40px}.rung>i img{width:40px;height:45px}.rung:not(:last-child)::after{left:28px}.seats{margin:0}.seats img{width:32px;height:36px}}

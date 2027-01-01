@@ -1,4 +1,5 @@
 // Team, summary, moves and Codex screens. Views only: main.js decides what a tap does.
+import {sayRow} from './say.js';
 import {chip,bondChip,elementChips,elementColor,elementMark,gauge,glyph,levelChip,moveChips} from './chips.js';
 import {effectDescription} from './move-library.js';
 import {REGIONS,homesOf} from './regions.js';
@@ -144,7 +145,7 @@ export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=nu
  const line=forms.length>1?'<div class="dex-line">'+forms.map((f,n)=>(n?'<span aria-hidden="true">›</span>':'')+(f!==form&&!inBook(save,f)?'<span class="dex-stage is-unknown"><img src="'+shape(f.key)+'" alt="" draggable="false"><strong>???</strong>'+levelChip(f.level)+'</span>':'<button type="button" class="dex-stage'+(f===form?' is-on':'')+(owned&&f.stage>top?' is-locked':'')+'" data-do="stage-'+f.stage+'" aria-pressed="'+(f===form)+'"><img src="'+portrait(f.key)+'" alt=""><strong>'+escapeHTML(formName(id,f.stage)||f.name)+'</strong>'+(f.stage>1&&!(owned&&f.stage<=top)?levelChip(f.level):'')+'</button>')).join('')+'</div>':'';
  const hero='<div class="dex-hero" style="--el:'+elementColor(form.elements[0])+'"><small>'+number(form.number)+'</small>'+(place?step('entry-prev','Previous Monari','m15 5-7 7 7 7'):'')+'<img src="'+body(form.key)+'" alt="'+escapeHTML(form.name)+'">'+(place?step('entry-next','Next Monari','m9 5 7 7-7 7'):'')+'</div>';
  const facts='<div class="chips dex-facts">'+elementChips(asStage(monari,id,form.stage))+genderFacts(id)+'<span class="chip chip-rarity" style="--chip:'+tierOf(id).color+'"><i>'+glyph('crown')+'</i><b>'+rarityOf(id)+'</b></span>'+(owned?chip('paw','Partner'):seen?chip('hidden','Seen'):chip('lock','Not found yet'))+'</div>';
- const start=head(form.name)+hero+line+facts+tabs([['tab-stats','Stats','special'],['tab-abilities','Abilities','status'],['tab-moves','Moves','swords']],'tab-'+tab);
+ const start=head(form.name)+sayRow(form.key,form.name)+hero+line+facts+tabs([['tab-stats','Stats','special'],['tab-abilities','Abilities','status'],['tab-moves','Moves','swords']],'tab-'+tab);
  const mine=owned&&manage?'<div class="actions">'+btn('partner-'+id,'Open your '+m.name,'secondary',{sign:'paw'})+'</div>':'';
  if(tab==='abilities'){
   const active=owned?activeAbility(monari,id,partner,save.abilities?.[id]).id:'';

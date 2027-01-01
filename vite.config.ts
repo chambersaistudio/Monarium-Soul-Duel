@@ -50,7 +50,7 @@ export default defineConfig({
       name: "monarium-field-assets",
       async buildStart(){await produceSurveyArt();await produceTechniqueArt();await applyMagiArt();await installBattlePoses();},
       async closeBundle() {
-        for (const directory of ["title", "audio", "hd", "elements", "cinema", "fonts"]) {
+        for (const directory of ["title", "audio", "hd", "elements", "cinema", "fonts", "say"]) {
           cpSync("v2/assets/" + directory, "dist/v2/assets/" + directory, {
             recursive: true,
           });
