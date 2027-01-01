@@ -236,3 +236,4 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
   Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798831710634589
 
 - Jan 1 version 3.38 (creator's messages of 13:44, 13:46 and 13:47): A player's Codex lists all 210 entries, and everyone not met yet, later stages too, is a black full-body silhouette (`v2/assets/hd/shapes`, made by `tools/hd-art/portraits/shapes.py`), with seen, left to find and a progress bar. Amari and Umbrelet moved out from behind the lamp, and partners never stop behind a lamp, a tree or a stall (`hiddenAt` in `v2/maps/build.js`). Renzo's first duel is with Flareodon.
+  Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798833639987339
