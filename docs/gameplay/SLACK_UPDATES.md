@@ -233,3 +233,4 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
   Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798806485234859
 
 - Jan 1 version 3.37 (creator's messages of 12:56 and 13:02): A player who isn't an admin meets Monari by playing (`v2/viewer.js`): nobody unmet is in the Codex, on the map or in practice, later stages stay a secret until they were fought or reached, and practice opens with the three starters, Miko, Umbrelet and Uvee. Being an admin is the `role: "admin"` in the account's public metadata in Clerk. Smolderoar and Ursinferno redrawn from the creator's own sheet (16 poses each). Voltraze is 5 feet tall.
+  Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798831710634589
