@@ -91,8 +91,6 @@ function worth(d, { t, type }, rule) {
   if (t.hex) return foe.act?.move === "guard" || outOfReach(foe) && t.kind === "area" ? -20 : (t.curse ? 17 : canCatch(foe, conditionOf(t)) ? 21 : -20) + d.random() * 6 - t.cost * .1;
   // Its fists would go right through.
   if (ghostly(foe) && t.category === "Physical") return -40;
-  // And somebody transparent doesn't throw that away for one punch.
-  if (ghostly(me) && t.category === "Physical") return -15;
   const special = t.category === "Special", hits = me.stats[special ? "specialAttack" : "attack"] / Math.max(20, foe.stats[special ? "specialDefense" : "defense"]);
   // Nothing on the ground can touch somebody in the air; only a jump can.
   if (outOfReach(foe) && (t.kind === "area" || t.kind === "melee" && !flying(me) && (!leapable(foe) || !(moveProfile(me.id, t.clip, t).travel > 0)))) return -50;

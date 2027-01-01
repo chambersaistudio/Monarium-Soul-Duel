@@ -22,7 +22,7 @@ import { statAt, partnerRecord, encounterRecord, levelHealth, startingSync, comb
 import { solid } from "./cinema/shots.js";
 import { drawClones } from "./fx/clones.js";
 import { drawHellRiver, hellFlow } from "./fx/hellfire.js";
-import { ambushView } from "./fx/ambush.js";
+import { ambushView, drawGate, drawSlam, gatesOf } from "./fx/ambush.js";
 import { stalk } from "./ambush.js";
 import { SWAT, nextShadow, swatNow } from "./swat.js";
 import { drawTether, drawZap } from "./fx/lunar.js";
@@ -49,6 +49,7 @@ import { FLIGHT, SKY, TERRAIN, beatDown, comeDown, drawFlight, drawTerrain, fall
 import { duelItem } from "./items.js";
 import { drawCage, drawCageBeam, drawHall, drawSeasonArc, drawSeasonShot } from "./fx/staff.js";
 import { seasonOf } from "./seasons.js";
+import { follow, needOf, zoomFor } from "./camera.js";
 import { drawBladeGale } from "./fx/gale.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor, whirling } from "./choreo.js";
 import { auraRegen, auraPace, startingAura } from "./aura.js";
@@ -234,7 +235,7 @@ export class Duel {
   curse(by, target, count) {
     if (this.practice?.noConditions || target.hp <= 0 || by.hp <= 0) return 0;
     const n = addCurse(target, count); this.watch("word", "curse", target, n);
-    if (!TOLD.has("curse")) { TOLD.add("curse"); this.events.hint?.(this.mine(target) ? "You’re cursed, so your attacks are weaker! Don’t touch the doll. Attack it from far away, or switch partners." : "That’s a curse! It makes the target’s attacks weaker. Five curses wake your doll up."); }
+    if (!TOLD.has("curse")) { TOLD.add("curse"); this.events.hint?.(this.mine(target) ? "You’re cursed, so your attacks are weaker! Don’t touch the doll. Attack it from far away, or switch partners." : "That’s a curse! It makes the opponent’s attacks weaker. Five curses wake your doll up."); }
     if (n >= CURSE.max && isDoll(by)) by.waking = true;
     return n;
   }
@@ -463,8 +464,7 @@ export class Duel {
     // the opponent runs into it.
     if (planted(actor.act)) { actor.act.contacts = [...contacts]; actor.act.liveUntil = Math.min(.9, contacts[0] + (technique?.window ?? COMBAT.counterWindow) / duration); actor.act.throwAt = technique?.throwAt; }
     else if (technique?.throwAt) actor.act.throwAt = technique.throwAt;
-    // To hit somebody with its own hands it has to be solid again.
-    if (ghostly(actor) && ["melee", "projectile", "area"].includes(actor.act.kind) && (move === "signature" || this.attackFacts(actor, actor.act).category === "Physical")) { actor.boosts = actor.boosts.filter(b => !b.ghost); this.pop.push({ x: origin.x, text: "SOLID AGAIN", life: .7, color: "#d9c4ff", low: true }); }
+
     actor.drag = null;
     // Out in front of the opponent and not running: it does this from there and drops back.
     actor.returning = actor.act.kind !== "melee" && Math.abs(origin.x - actor.homeX) > .01 ? { from: origin.x, t: -.12 } : null;
@@ -657,10 +657,12 @@ export class Duel {
     this.pop.push({ x: pos.x, text: (text ? text + " " : "") + "−" + shown, detail: modifier > 1 ? "Super effective!" : modifier < 1 ? "Resisted" : "", life: .85,
       color: blocked ? "#bff3cd" : mine ? "#ffe6a5" : "#ffa29d" });
     const impactLife = rigImpactLife(actor.id, action);
-    this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, element: action.element, hue: action.hue,
+    if (!action.technique?.slam || blocked) this.impacts.push({ id:actor.id, move, technique:techniqueIdentity(action.technique), x: pos.x, y: pos.y + COMBAT.bodyCenter, color: monari[actor.id].color, element: action.element, hue: action.hue,
       life: impactLife, duration: impactLife, kind: action.kind, n: action.contactIndex, dir: action.dir, blocked });
     this.shake = move === "signature" ? 6 : move === "strike" ? 2 : 4;
     this.stop = Math.max(this.stop, weight < 1 ? .018 : .035);
+    // One that should be felt: the whole picture stops for a moment.
+    if (action.technique?.slam && !blocked) { this.stop = Math.max(this.stop, .11); this.shake = 9; action.slammed = action.t; }
     // First clean contact interrupts startup. Armor protects only its declared
     // window; earned contacts this tick still resolve as trades.
     if (!blocked && !guardBreak && interruptible) {
@@ -1072,15 +1074,20 @@ export class Duel {
     ctx.stroke();
   }
   draw(ctx, w, h, arenaHeight = h, groundHeight = arenaHeight) {
-    drawBackdrop(ctx, w, h, this.clock, "battle", this.scenery);
+    // Everything is measured on the real screen first. Then the camera moves back as far as it has to,
+    // and the picture is laid out on a screen that is that much bigger.
+    const glass = { w, h, ground: battleGroundY(w, h, groundHeight), span: Math.min(w, arenaHeight * 1.65, 580 / .44) };
+    const zoom = follow(ctx.canvas || ctx, w > h ? zoomFor([this.p, this.e].map(a => needOf(a, skinOf(a), glass.span * .44)), glass.ground, h) : 1, this.clock);
+    drawBackdrop(ctx, w, h, this.clock, "battle", this.scenery, { z: zoom, y: glass.ground });
+    ctx.save(); ctx.scale(zoom, zoom); w /= zoom; h /= zoom;
     // The one who plays the right-hand side sees the same duel mirrored: you are always on the left.
     const mirrored = this.view === "e"; ctx.save(); if (mirrored) { ctx.translate(w, 0); ctx.scale(-1, 1); }
-    const horizon = battleGroundY(w,h,groundHeight);
-    const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
+    const horizon = glass.ground / zoom;
+    const span = glass.span;
     const left = (w - span) / 2, size = span * .44;
     drawTerrain(ctx, w, h, this.ground, this.clock, horizon);
     { const dark = Math.max(...[this.p, this.e].map(a => a.conditions?.blind?.dark ? glare(a).k : 0)); if (dark > 0) { ctx.fillStyle = `rgba(8,3,20,${.66 * dark})`; ctx.fillRect(0, 0, w, h); } }
-    this.room = sideRoom(w, h, span); this.screen = { horizon, size, span, h };
+    this.room = sideRoom(glass.w, glass.h, span); this.screen = { horizon: glass.ground, size: size * zoom, span: span * zoom, h: glass.h, zoom };
     const place = placeOnScreen(this.p, this.e, this.room), screenX = x => left + place(x) * span;
     // A grown body stands a little further in, so its wings and tail stay on a phone screen.
     const inward = actor => (actor.stage || 1) > 1 && !this.room ? (actor === this.p ? 1 : -1) * size * .075 * (actor.stage - 1) : 0;
@@ -1093,7 +1100,7 @@ export class Duel {
       );
     // Bonders stand behind the battle line. The combatants always share one scale.
     if (w / h > 1.13 && this.bonder) {
-      const coachH = Math.min(size * 0.82, h * 0.54);
+      const coachH = Math.min(size * 0.82, glass.h * 0.54);
       const behind = horizon - coachH * 0.23;
       for (const [id, px] of [
         [this.bonder, 0.088],
@@ -1103,7 +1110,7 @@ export class Duel {
         const img = personStill(id);
         if (!img) continue;
         // A health card that stands at the edge (main.js, clearCards) gets its place beside them.
-        const seat = px < .5 ? this.p : this.e, cx = w * px + (seat.cardUp ? (px < .5 ? 1 : -1) * Math.min(34, w * .042) : 0);
+        const seat = px < .5 ? this.p : this.e, cx = w * px + (seat.cardUp ? (px < .5 ? 1 : -1) * (Math.min(34, glass.w * .042) + (1 - zoom) * 130) / zoom : 0);
         ctx.fillStyle = "rgba(38,32,61,.22)";
         ctx.beginPath();
         ctx.ellipse(
@@ -1120,14 +1127,14 @@ export class Duel {
       }
     }
     // How far up somebody is drawn. A small screen has less sky, so the climb is shorter there.
-    const rise = actor => { if (actor.act?.technique?.soar) return Math.max(size * .10, Math.min(actor.act.technique.soar * span, horizon - h * .05 - size * battleVisualScale(skinOf(actor)) * .74)) * soarOf(actor.act); const y = combatPose(actor).y, air = actor.act?.hover ? actor.act.hover.height : actor.aloft ? actor.aloft.height ?? FLIGHT.height : actor.act?.leap ? FLIGHT.height : 0; if (!air || y <= .06) return y * span; const room = (horizon - h * .16 - size * battleVisualScale(skinOf(actor)) * .98) / air; /* Umbralord hovers upright: in landscape his horns have to stay on the screen. */ return y * Math.min(span, Math.max(AURA_WINGS[skinOf(actor)] ? span * .02 : span * .3, room)); };
+    const rise = actor => { if (actor.act?.technique?.soar) return Math.max(size * .10, Math.min(actor.act.technique.soar * span, horizon - h * .05 - size * battleVisualScale(skinOf(actor)) * .74)) * soarOf(actor.act); const y = combatPose(actor).y, air = actor.act?.hover ? actor.act.hover.height : actor.aloft ? actor.aloft.height ?? FLIGHT.height : actor.act?.leap ? FLIGHT.height : 0; if (!air || y <= .06) return y * span; const tall = size * battleVisualScale(skinOf(actor)), room = (w > h ? horizon - h * .03 - tall * .86 : horizon - h * .16 - tall * .98) / air; return y * Math.min(span, Math.max(span * (w > h ? .05 : .3), room)); };
     const visualSize = actor => size * battleVisualScale(skinOf(actor));
     // Choreographed contact moves bring their own leaps, so the simulation's
     // generic arc is not added on top of a roll, a stomp or a sweep.
     const grounded = actor => actor.act?.kind === "melee" && !actor.aloft && !actor.act.leap && Boolean(trackFor(bodyId(actor), actor.act, actor.basicCount));
     const fxArgs = (actor, enemy) => {
       const pos = combatPose(actor), aim = combatPose(enemy);
-      return { actor, action: actor.act, x: screenX(pos.x) + inward(actor), y: horizon - (actor.aloft || actor.act?.hover || actor.act?.leap ? rise(actor) : grounded(actor) ? 0 : pos.y * span), aimX: screenX(actor.act.aimX),
+      return { actor, action: actor.act, x: screenX(pos.x) + inward(actor), y: horizon - (actor.aloft || actor.act?.hover || actor.act?.leap ? rise(actor) : grounded(actor) ? 0 : pos.y * span) - (ambushView(actor.act)?.lift || 0) * visualSize(actor), aimX: screenX(actor.act.aimX),
         targetX: screenX(aim.x) + inward(enemy), targetY: horizon - rise(enemy), targetSize: visualSize(enemy),
         groundY: horizon, size: visualSize(actor), span, across: 2 * (this.room || 0), time: this.clock };
     };
@@ -1143,11 +1150,18 @@ export class Duel {
     // Whoever is striking stands in front, so a fist or a blade is never hidden
     // behind the body it lands on.
     const striking = a => Boolean(a.act && a.act.kind !== "defense" && a.act.move !== "step");
-    const sides = [[this.p, this.e, 1], [this.e, this.p, -1]];
+    const sides = [[this.p, this.e, 1], [this.e, this.p, -1]], gates = new Map();
+    for (const [actor, enemy] of sides) {
+      const shape = actor.hp > 0 ? gatesOf(actor.act) : null; if (!shape) continue; const own = actor.act.from ?? actor.act.dir, tall = visualSize(actor), stay = at => clamp(at, w * .055, w * .945);
+      const at = { home: stay(screenX(actor.homeX) + inward(actor) - own * tall * .82), back: stay(screenX(combatPose(enemy).x) + inward(enemy) + own * (visualSize(enemy) * .20 + tall * .74)), high: Math.max(0, visualSize(enemy) * .56 - tall * .60) }; gates.set(actor, at);
+      drawGate(ctx, at.home, horizon, tall, shape.home, this.clock, 1); drawGate(ctx, at.back, horizon - at.high, tall, shape.back, this.clock, 4);
+    }
     if (striking(this.p) && !striking(this.e)) sides.reverse();
     for (const [actor, enemy, ahead] of sides) {
       const pos = combatPose(actor), away = ambushView(actor.act), dir = away?.side ?? ahead; if (away && away.alpha <= .01) { actor.box = null; continue; }
       let x = screenX(pos.x) + inward(actor), y = horizon - rise(actor), tilt = 0;
+      // On its way through a gate: what is past the middle of it is not in this world anymore.
+      const gateX = away ? gates.get(actor)?.[away.at] : undefined; if (gateX !== undefined) { const out = Math.sign(gateX - x) || 1; x += (gateX - x) * away.k; if (away.at === "back") y -= gates.get(actor).high; ctx.save(); ctx.beginPath(); ctx.rect(out > 0 ? -w : gateX, -h, out > 0 ? gateX + w : w * 2, h * 3); ctx.clip(); }
       if (actor.aloft) drawFlight(ctx, x, horizon, visualSize(actor), rise(actor), this.clock);
       // Presentation-only: a held target is lifted by the opponent's grab.
       const grip = enemy.act ? rigHeld(enemy) : null;
@@ -1172,16 +1186,17 @@ export class Duel {
       const actorSize=size*battleVisualScale(skin);
       actor.gap = Math.abs(screenX(combatPose(enemy).x) + inward(enemy) - x) / actorSize;
       const act = this.bodyPose(actor, enemy, skin);
-      if (act && away) { if (away.pose) { act.clip = "pose-" + away.pose[0]; act.frame = Number(away.pose[1]) - 1; act.rot = away.pose === "t3" ? -.10 : 0; } act.dx = away.slide * ahead * dir; act.ghosts = away.ghosts || 0; act.fade = away.alpha; }
+      if (act && away) { if (away.pose) { act.clip = "pose-" + away.pose[0]; act.frame = Number(away.pose[1]) - 1; act.rot = 0; } act.dx = 0; act.dy = away.lift; act.ghosts = away.ghosts || 0; act.fade = away.alpha; }
       if (act && ghostly(actor)) act.fade = (act.fade ?? 1) * (.40 + .08 * Math.sin(this.clock * 5));
       if (act && grip?.squeeze) { act.sx *= grip.squeeze; act.sy *= 2 - grip.squeeze; }
       const posed = act && !this.artFrames?.[clip] ? creature(skin, act.clip, act.frame) : null;
       if (posed) {
-        const at = { actor, x, y: grounded(actor) && !grip ? horizon : y, dir, tilt, size: actorSize, ground: horizon };
+        const at = { actor, x, y: grounded(actor) && !grip && !away ? horizon : y, dir, tilt, size: actorSize, ground: horizon };
         if (actor.morph) {
           const old = actor.morph.t < MORPH_SWAP && creature(actor.morph.from, act.clip, act.frame), shown = old ? size * battleVisualScale(actor.morph.from) : actorSize;
           drawMorph(ctx, { morph: actor.morph, color: monari[actor.id].color, x, ground: horizon, size: shown, height: h, paint: (c, grow) => this.drawPose(c, old || posed, act, { ...at, size: shown * grow }) });
         } else this.drawPose(ctx, posed, act, at);
+        if (gateX !== undefined) ctx.restore();
         if (this.chargeOf(actor) >= 0) this.drawCharge(ctx, x, y, size, this.chargeOf(actor));
         continue;
       }
@@ -1220,6 +1235,7 @@ export class Duel {
         drawCel(ctx, img, MONARI_FRAME, x, y, celHeight, dir);
         ctx.restore();
       }
+      if (gateX !== undefined) ctx.restore();
       if (this.chargeOf(actor) >= 0) this.drawCharge(ctx, x, y, size, this.chargeOf(actor));
     }
     for (const actor of [this.p, this.e]) if (caged(actor) && actor.hp > 0) cage(actor, true);
@@ -1234,6 +1250,7 @@ export class Duel {
         drawClones(ctx, { act: actor.act, home: screenX(combatPose(actor).x) + inward(actor), x: screenX(actor.act.aimX) + inward(enemy), ground: horizon, size: own, foe: visualSize(enemy), dir: actor.act.dir, time: this.clock, cue: this.mine(enemy) && this.free(enemy, "strike") ? (next => next && next.wait <= SWAT.see && !actor.act.tried?.[next.n] ? { ...SWAT, wait: next.wait } : null)(nextShadow(actor.act)) : null, cel: n => creature(skin, "pose-c", n - 1),
           stamp: (image, x, y, tall, side, rot) => { ctx.save(); ctx.translate(x, y - tall * .3); ctx.rotate(rot * side); ctx.translate(0, tall * .3); drawCel(ctx, image, MONARI_FRAME, 0, 0, tall, side); ctx.restore(); } });
       }
+      if (actor.act?.slammed !== undefined) { const own = actor.act.from ?? actor.act.dir; drawSlam(ctx, screenX(combatPose(enemy).x) + inward(enemy) + own * visualSize(enemy) * .10, horizon - (gates.get(actor)?.high || 0) - visualSize(actor) * .52, visualSize(actor) * .55 + visualSize(enemy) * .20, -own, actor.act.t - actor.act.slammed); }
       if (actor.act?.technique?.seasons && actor.hp > 0) drawSeasonArc(ctx, actor.act, screenX(combatPose(actor).x) + inward(actor), (actor.box?.top ?? horizon - size) , visualSize(actor), actor.act.dir, this.clock);
       for (const e of actor.echoes || []) drawLiveActionFX(ctx, fxArgs({ ...actor, act: e.act }, enemy));
     }
@@ -1364,9 +1381,10 @@ export class Duel {
     // From here on `box` is where somebody is on the glass.
     if (mirrored) for (const a of [this.p, this.e]) if (a.box) a.box = { ...a.box, left: w - a.box.right, right: w - a.box.left, ...(a.box.x === undefined ? {} : { x: w - a.box.x }) };
     drawDazed(ctx, this.p, this.clock, size); drawDazed(ctx, this.e, this.clock, size);
-    ctx.restore(); ctx.restore();
+    for (const a of [this.p, this.e]) if (a.box) a.box = Object.fromEntries(Object.entries(a.box).map(([k, v]) => [k, typeof v === "number" ? v * zoom : v]));
+    ctx.restore(); ctx.restore(); ctx.restore();
     // What a blinded player sees. The cards and buttons are not part of this picture.
-    drawGlare(ctx, w, h, this[this.view], seenX(combatPose(this[mirrored ? "p" : "e"]).x), horizon - size * .4);
+    drawGlare(ctx, glass.w, glass.h, this[this.view], seenX(combatPose(this[mirrored ? "p" : "e"]).x) * zoom, (horizon - size * .4) * zoom);
   }
 }
 // The left player's hands under their short names, as everything that is not online knows them.

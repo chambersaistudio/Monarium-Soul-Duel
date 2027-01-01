@@ -56,7 +56,7 @@ export const NEW_ABILITIES = [
     { on: [{ event: "dodge", do: { aura: 12 } }] }),
   A("updraft", "Updraft", "Above 70% HP it floats a little higher and moves 12% faster, and Wind attacks hit 8% harder.",
     { while: [{ when: { hpAbove: .7 }, speed: 1.12 }, { when: { hpAbove: .7 }, for: { element: "Wind" }, power: 1.08 }] }),
-  A("gravity-well", "Gravity Well", "Everything leans toward it. Each attack that lands pulls 3 Aura out of the target.",
+  A("gravity-well", "Gravity Well", "Everything leans toward it. Each attack that lands pulls 3 Aura out of the opponent.",
     { on: [{ event: "hit", do: { foe: { aura: 3 } } }] }),
   A("boundless-sky", "Boundless Sky", "During Astral Bloom his moves cost no Aura at all. He gives up the 15% extra damage for it.", { freeBloom: true }),
   A("momentum", "Momentum", "What starts moving keeps moving. Run-up attacks hit 12% harder.",
@@ -214,7 +214,7 @@ export function trigger(actor, event, { foe = null, action = {}, weather = "", i
 // ---- in words -----------------------------------------------------------
 const percent = n => Math.round(Math.abs(n) * 100) + "%";
 const WHEN = { hpBelow: n => "below " + percent(n) + " HP", hpAbove: n => "above " + percent(n) + " HP", auraAbove: n => "at " + n + "+ Aura", syncAbove: n => "at " + n + "+ Sync",
-  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", doll: () => "it is still a doll", foeHpBelow: n => "the target is below " + percent(n) + " HP", foeSyncBelow: n => "the target is below " + n + " Sync", foeCondition: list => "the target is " + [list].flat().map(c => ({ slow: "Slowed or Soaked", soaked: "Soaked", burn: "Burned", poison: "Poisoned", cut: "Cut", blind: "Dazzled or Blinded", sleep: "asleep" }[c] || c)).join(" or ") };
+  weather: w => ({ sun: "in sunlight", rain: "in the rain", snow: "in the snow" })[w], ascended: () => "ascended", doll: () => "it is still a doll", foeHpBelow: n => "the opponent is below " + percent(n) + " HP", foeSyncBelow: n => "the opponent is below " + n + " Sync", foeCondition: list => "the opponent is " + [list].flat().map(c => ({ slow: "Slowed or Soaked", soaked: "Soaked", burn: "Burned", poison: "Poisoned", cut: "Cut", blind: "Dazzled or Blinded", sleep: "asleep" }[c] || c)).join(" or ") };
 const EVENT = { start: "At the start of a duel", hit: "On landing an attack", critical: "On a critical hit", hurt: "When hit", dodge: "On slipping past an attack", guard: "On guarding a hit", perfectGuard: "On a perfect guard", counter: "On a counter", ascend: "On ascending", faint: "On a knockout blow" };
 const which = f => !f ? "" : [f.element, f.category, f.delivery === "rush" ? "run-up" : "", f.contact ? "close-up" : "", f.far ? "ranged and ground" : "", f.heavy ? "charged and Soul Burst" : ""].filter(Boolean).join(" ");
 const whenText = (when = {}) => Object.entries(when).map(([k, v]) => WHEN[k](v)).join(" and ");

@@ -224,6 +224,8 @@
 #overlay .practice-options>summary{font:400 17px/1.2 var(--display);color:#fff}.practice-options{border-color:#ffffff24!important}
 #overlay .element-filter button{border:2px solid #6a58c0;background:#1a1440;color:#e4dcff;font:400 15px var(--display)}#overlay .element-filter button[aria-pressed=true]{background:linear-gradient(#ffe39a,#f2b63c);border-color:#fff1c4;color:#2b1a05}
 #overlay .slots-side{background:#1d1548;border-radius:0 0 14px 14px;margin:0 -8px 4px;padding:8px}.four{grid-template-columns:1fr 1fr;gap:7px}.four .mv{grid-template-columns:36px minmax(0,1fr);min-height:56px;padding-right:6px}.four .mv-more{display:none}.four .mv .chip-time,.four .mv .chip:first-child{display:none}.four .chips{gap:3px}.four .chip{height:21px;padding-right:6px;font-size:12px}.four .chip i{width:16px;height:16px}.four .el-mark{width:22px;height:22px}.four .mv-body strong{font-size:15px}
+.four .mv .chip-gives{display:none}.four .mv strong{overflow:visible;white-space:normal}
+@media (orientation:landscape) and (max-height:520px){.slots-side .four{grid-template-columns:1fr;gap:6px}.slots-side .four .mv{min-height:58px}}
 .swap-list{gap:11px}.swap-one .mv{width:100%}#overlay .matchup-opponent{margin:12px 0}.swap-one>small{display:block;margin:5px 4px 0;font:600 13.5px/1.35 var(--body);color:var(--hush)}
 #overlay .codex-card{background:linear-gradient(var(--plate-hi),var(--plate));border:2px solid #6a58c0;border-radius:16px}#overlay .codex-card strong{font:400 16px/1.1 var(--display)}#overlay .codex-card small{color:var(--hush);font:700 12.5px/1.2 var(--body)}#overlay .menu-stack+h3{margin:18px 0 10px}
 /* story talk */

@@ -28,7 +28,7 @@ const choreography=[
  'Crouch, plant and drive the whole body forward; declared armor protects only the middle of the charge.',
  'Flare a real wing and shed a feather-shaped projectile. Requires wings.',
  'Rear the head, inhale and exhale from the mouth. Requires a mouth.',
- 'Aim at the target’s ground position during startup; a visible field resolves only in that region.',
+ 'Aim at the opponent’s ground position during startup; a visible field resolves only in that region.',
  'Brace within an elemental ward. Self guard, with ordinary Aura drain and no invulnerability.',
 ];
 const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Cosmic:'starlight',Ice:'frost',Neutral:'pure Aura'};
@@ -36,13 +36,13 @@ const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'light
 const told=[
  e=>'One quick little shot of '+e+'. It costs almost nothing, so you can fire several in a row.',
  e=>'Fires two quick shots of '+e+'. Each one does half the damage.',
- e=>'Sends out a wide wave of '+e+' that knocks the target back.',
+ e=>'Sends out a wide wave of '+e+' that knocks the opponent back.',
  e=>'Two claw swipes powered by '+e+'.',
  e=>'A rising palm strike powered by '+e+'.',
  e=>'Lowers its body and charges, covered in '+e+'. Light hits can’t stop it.',
  e=>'Flicks a wing and throws one sharp feather of '+e+'.',
  e=>'Takes a deep breath and blows out a stream of '+e+'.',
- e=>'A blast of '+e+' comes up from the ground under the target.',
+ e=>'A blast of '+e+' comes up from the ground under the opponent.',
  e=>'Blocks with a shell of '+e+'.',
 ];
 export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((name,i)=>{
@@ -68,7 +68,7 @@ export {CONDITION_RULES} from './gives.js';
 export function effectDescription(t){if(t.specialGuard)return 'Reduces Special damage while guarding.';const e=t.effect||{},pct=n=>Math.round(Math.abs(n)*100)+'%';const all=[
  t.heal?'Restores '+pct(t.heal)+' HP'+(t.sunHeal?' ('+pct(t.sunHeal)+' in sunlight)':''):'',t.cleanse?'Clears conditions':'',t.aura?'+'+t.aura+' Aura':'',t.sync?'+'+t.sync+' Sync':'',
  t.boost?.decoys?'Leaves '+t.boost.decoys+' illusions for '+t.boost.left+'s. Each takes one whole attack':t.boost?[t.boost.power?'Damage +'+pct(t.boost.power-1):'',t.boost.guard?'Damage taken −'+pct(1-t.boost.guard):'',t.boost.speed?'Speed +'+pct(t.boost.speed-1):'',t.boost.regen?'Aura recovery +'+pct(t.boost.regen-1):''].filter(Boolean).join(', ')+' for '+t.boost.left+'s':'',
- t.drain?'Heals for '+pct(t.drain)+' of the damage':'',e.weaken?'Target takes '+pct(e.weaken.guard-1)+' more damage for '+e.weaken.left+'s':'',t.weather?({rain:'Brings rain for 12s',sun:'Brings sunlight for 12s. Light attacks are 10% likelier to dazzle or blind, and it lasts 1s longer',snow:'Brings a snowstorm for 8s'})[t.weather]:'',t.push?(t.push<0?'Pulls closer on a clean hit':'Pushes back on a clean hit'):'',t.quick?'Quick shot: tap it again right away':'',t.profile?.swift?'Speed doesn’t matter: always this fast':'',t.costShare?'Takes '+pct(t.costShare)+' of its whole Aura':'',t.revs?'Up to '+t.revs.max+' times in a row, each one faster. Then it rests for '+t.revs.rest+'s':'',t.hex&&t.curse?t.curse+' curses':'',t.hex||t.zone&&t.zone.type!=='hole'?'A guard keeps it out':'',t.terrain?t.element+' attacks +25% for 15s, for everyone':'',t.gift?'The next partner to step in heals '+pct(t.gift):'',t.revive?'The user faints. A fainted partner returns with '+pct(t.revive)+' HP':'',t.rally?'Whole team: damage +'+pct(t.rally.power-1)+' for '+t.rally.left+'s':'',t.flight?'In the air for '+t.flight+'s':'',givesText(t),e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean);return all.length?all.join(' · '):t.kind==='defense'||t.clip==='guard'?'Blocks for as long as it holds.':'Damage only.';}
+ t.drain?'Heals for '+pct(t.drain)+' of the damage':'',e.weaken?'The opponent takes '+pct(e.weaken.guard-1)+' more damage for '+e.weaken.left+'s':'',t.weather?({rain:'Brings rain for 12s',sun:'Brings sunlight for 12s. Light attacks are 10% likelier to dazzle or blind, and it lasts 1s longer',snow:'Brings a snowstorm for 8s'})[t.weather]:'',t.push?(t.push<0?'Pulls closer on a clean hit':'Pushes back on a clean hit'):'',t.quick?'Quick shot: tap it again right away':'',t.profile?.swift?'Speed doesn’t matter: always this fast':'',t.costShare?'Takes '+pct(t.costShare)+' of its whole Aura':'',t.revs?'Up to '+t.revs.max+' times in a row, each one faster. Then it rests for '+t.revs.rest+'s':'',t.hex&&t.curse?t.curse+' curses':'',t.hex||t.zone&&t.zone.type!=='hole'?'A guard keeps it out':'',t.terrain?t.element+' attacks +25% for 15s, for everyone':'',t.gift?'The next partner to step in heals '+pct(t.gift):'',t.revive?'The user faints. A fainted partner returns with '+pct(t.revive)+' HP':'',t.rally?'Whole team: damage +'+pct(t.rally.power-1)+' for '+t.rally.left+'s':'',t.flight?'In the air for '+t.flight+'s':'',givesText(t),e.auraDrain?'Drains '+e.auraDrain+' Aura':'',e.syncDrain?'Disrupts '+e.syncDrain+' Sync':''].filter(Boolean);return all.length?all.join(' · '):t.kind==='defense'||t.clip==='guard'?'Blocks for as long as it holds.':'Damage only.';}
 const basicDefinitions={
  flarepaw:{name:'Flare Palm',contacts:[.42,.62],duration:1.0,motion:'palm',summary:'Two alternating open-palm strikes. One basic damage budget.'},
  miko:{name:'Aura Three-Piece',contacts:[.30,.47,.66],duration:1.05,motion:'combo',summary:'Jab, cross and roundhouse, carrying white Neutral Aura.'},

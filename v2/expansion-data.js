@@ -17,7 +17,7 @@ const definitions = [
     capabilities: ["Paws", "Claws", "Mouth", "Agile", "Aura"], stats: [90, 56, 36, 53, 37, 65], recovery: .86,
     moves: ["Spark Swipe", "Static Pounce", "Thunder Pulse", "Thunder Pounce"],
     techniques: [["Spark Swipe", "strike", "paw", "Physical"], ["Thunder Pulse", "cast", "bolt", "Special"], ["Static Pounce", "heavy", "paw", "Physical"], ["Arc Discharge", "cast", "bolt", "Special"]],
-    notes: "A nimble lightning lynx. Forepaw strikes and compact pounces keep pressure on the target while its thunder pulse reaches across the field.", affinity: "Fast recovery" },
+    notes: "A nimble lightning lynx. Forepaw strikes and compact pounces keep pressure on the opponent while its thunder pulse reaches across the field.", affinity: "Fast recovery" },
   { id: "pangnor", name: "Pangnor", elements: ["Steel", "Thunder"], color: "#f6cf70", code: "Alloy", className: "Armored defender", ability: "shell-stance",
     capabilities: ["Armor", "Shell", "Horn", "Sturdy", "Aura"], stats: [112, 48, 64, 41, 49, 28], recovery: 1.07,
     moves: ["Horn Jab", "Alloy Bash", "Shock Stomp", "Iron Thunder"],

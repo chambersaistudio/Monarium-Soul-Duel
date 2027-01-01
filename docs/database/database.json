@@ -22253,7 +22253,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of fire that knocks the target back.",
+   "description": "Sends out a wide wave of fire that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -22320,7 +22320,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Slow for 2.5s",
-   "description": "A blast of stone comes up from the ground under the target.",
+   "description": "A blast of stone comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -22469,7 +22469,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "Waits for the target to come close, then strikes upward with a burning palm. Burns.",
+   "description": "Waits for the opponent to come close, then strikes upward with a burning palm. Burns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -23199,7 +23199,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of pure Aura that knocks the target back.",
+   "description": "Sends out a wide wave of pure Aura that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -24017,7 +24017,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Disrupts 5 Sync",
-   "description": "A blast of pure Aura comes up from the ground under the target.",
+   "description": "A blast of pure Aura comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -25145,7 +25145,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "A blast of fire comes up from the ground under the target.",
+   "description": "A blast of fire comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -25669,7 +25669,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Spins on one foot and kicks a bunch of bubbles at the target.",
+   "description": "Spins on one foot and kicks a bunch of bubbles at the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -25736,7 +25736,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "Freezes his fist and throws one hard punch. Slows the target.",
+   "description": "Freezes his fist and throws one hard punch. Slows the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -26039,7 +26039,7 @@
    "cooldown": 9.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Cartwheels across the arena and smashes down with both fists. Knocks the target back.",
+   "description": "Cartwheels across the arena and smashes down with both fists. Knocks the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -26061,7 +26061,7 @@
    "cooldown": 22,
    "hits": 1,
    "effect": "100% chance to Soaked for 5s",
-   "description": "The sea stands up, and then it lies down again on the target. Soaks.",
+   "description": "The sea stands up, and then it lies down again on the opponent. Soaks.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -26628,7 +26628,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "100% chance to Slow for 2.5s",
-   "description": "Stomps one foot. Vines grab the target from below.",
+   "description": "Stomps one foot. Vines grab the opponent from below.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -26650,7 +26650,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Lowers his head and walks straight through your attack. It’s slow, and it’s very hard to stop. Knocks the target back.",
+   "description": "Lowers his head and walks straight through the opponent’s attack. It’s slow, and it’s very hard to stop. Knocks the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -26968,8 +26968,8 @@
    "aura": 26,
    "cooldown": 7,
    "hits": 1,
-   "effect": "Target takes 18% more damage for 6s",
-   "description": "Traps the target in roots. The target takes 18% more damage for 6 seconds.",
+   "effect": "The opponent takes 18% more damage for 6s",
+   "description": "Traps the opponent in roots. The opponent takes 18% more damage for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -27338,7 +27338,7 @@
    "cooldown": 3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Runs in and rakes the target twice with his claws.",
+   "description": "Runs in and rakes the opponent twice with his claws.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -27847,7 +27847,7 @@
    "cooldown": 10,
    "hits": 3,
    "effect": "Pushes back on a clean hit · Drains 5 Aura",
-   "description": "Wings of dark Aura open on his back. Three beats, three black tornadoes, and the last one is the size of a house. Only Umbralord can do it.",
+   "description": "Wings of dark Aura open on the user’s back. Three wing beats send three black tornadoes at the opponent, and the last one is the biggest. Needs the third stage.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -28028,7 +28028,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of shadow that knocks the target back.",
+   "description": "Sends out a wide wave of shadow that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -28555,7 +28555,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "A blast of shadow comes up from the ground under the target.",
+   "description": "A blast of shadow comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -28825,7 +28825,7 @@
    "cooldown": 5.5,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Swings a sword of light and sends a glowing crescent flying at the target.",
+   "description": "Swings a sword of light and sends a glowing crescent flying at the opponent.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -28910,8 +28910,8 @@
    "aura": 26,
    "cooldown": 7,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
-   "description": "Jumps in and drops his heel on the target. The target takes 15% more damage for 6 seconds.",
+   "effect": "The opponent takes 15% more damage for 6s",
+   "description": "Jumps in and drops his heel on the opponent. The opponent takes 15% more damage for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -29015,7 +29015,7 @@
    "cooldown": 10,
    "hits": 8,
    "effect": "Damage only.",
-   "description": "Eight glowing punches, so fast that you can barely see them.",
+   "description": "Eight glowing punches, almost too fast to see.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -29226,7 +29226,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps straight up and lands on the target claws first.",
+   "description": "Jumps straight up and lands on the opponent claws first.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -29369,7 +29369,7 @@
    "cooldown": 11,
    "hits": 1,
    "effect": "A guard keeps it out · 100% chance to Stun for 0.6s, 100% to Slow for 5s",
-   "description": "A crackling loop of static. It Stuns for a moment, and the tingling Slows the target afterwards.",
+   "description": "A crackling loop of static. It Stuns for a moment, and the tingling Slows the opponent afterwards.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -29530,7 +29530,7 @@
    "cooldown": 5.8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Runs so fast that the thunder has to catch up. It hits you first, and then you hear it.",
+   "description": "Runs so fast that the thunder has to catch up. The hit lands first, and the sound comes after.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -29552,7 +29552,7 @@
    "cooldown": 5.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Dives underground, tunnels over, and bursts up right under the target.",
+   "description": "Dives underground, tunnels over, and bursts up right under the opponent.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -29778,7 +29778,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Stun for 0.25s",
-   "description": "Calls down one huge bolt of lightning on the target. Stuns.",
+   "description": "Calls down one huge bolt of lightning on the opponent. Stuns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -30030,7 +30030,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Stun for 0.25s",
-   "description": "A blast of lightning comes up from the ground under the target.",
+   "description": "A blast of lightning comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -30129,7 +30129,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of lightning that knocks the target back.",
+   "description": "Sends out a wide wave of lightning that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -30269,7 +30269,7 @@
    "cooldown": 4,
    "hits": 2,
    "effect": "Pushes back on a clean hit",
-   "description": "Digs in, charges up and fires two blasts of thunder. Light hits can’t stop it, and it pushes the target back.",
+   "description": "Digs in, charges up and fires two blasts of thunder. Light hits can’t stop it, and it pushes the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -30291,7 +30291,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Curls into a steel ball and rolls into the target.",
+   "description": "Curls into a steel ball and rolls into the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -30590,7 +30590,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of steel that knocks the target back.",
+   "description": "Sends out a wide wave of steel that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -30634,7 +30634,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Drains 8 Aura",
-   "description": "A blast of steel comes up from the ground under the target.",
+   "description": "A blast of steel comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -30708,7 +30708,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "One giant stomp that breaks the ground under the target. Slows.",
+   "description": "One giant stomp that breaks the ground under the opponent. Slows.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -30838,7 +30838,7 @@
    "cooldown": 3,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Spins around and fans a wall of wind with its tail. Knocks the target back.",
+   "description": "Spins around and fans a wall of wind with its tail. Knocks the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -30882,7 +30882,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Spins into a ball of wind and tumbles into the target.",
+   "description": "Spins into a ball of wind and tumbles into the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -31015,7 +31015,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of leaves that knocks the target back.",
+   "description": "Sends out a wide wave of leaves that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -31201,7 +31201,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of wind that knocks the target back.",
+   "description": "Sends out a wide wave of wind that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -31380,7 +31380,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "Sucks the air out of the arena. The target loses 10 Sync.",
+   "description": "Sucks the air out of the arena. The opponent loses 10 Sync.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -31503,7 +31503,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Disrupts 6 Sync",
-   "description": "A blast of wind comes up from the ground under the target.",
+   "description": "A blast of wind comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -31643,7 +31643,7 @@
    "cooldown": 3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Gathers starlight and pushes it at the target.",
+   "description": "Gathers starlight and pushes it at the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -31665,7 +31665,7 @@
    "cooldown": 4.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sweeps an arm and sends out a tall wave of starlight. Knocks the target back.",
+   "description": "Sweeps an arm and sends out a tall wave of starlight. Knocks the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -31709,7 +31709,7 @@
    "cooldown": 5.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Spins inside a ring of ribbons and glides through the target.",
+   "description": "Spins inside a ring of ribbons and glides through the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -31753,7 +31753,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Disrupts 7 Sync",
-   "description": "Asks a storm somewhere far away for one bolt, and points. Shakes the target’s Sync by 7.",
+   "description": "Asks a storm somewhere far away for one bolt, and points. Shakes the opponent’s Sync by 7.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -31819,7 +31819,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Drains 8 Aura",
-   "description": "A beam from the side of the moon nobody sees. Pulls 8 Aura out of the target.",
+   "description": "A beam from the side of the moon nobody sees. Pulls 8 Aura out of the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -31841,7 +31841,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Drains 12 Aura",
-   "description": "Opens a tiny black hole under the target. The target loses 12 Aura.",
+   "description": "Opens a tiny black hole under the opponent. The opponent loses 12 Aura.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -31885,7 +31885,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "Opens a window to the sun, right under the target. Burns.",
+   "description": "Opens a window to the sun, right under the opponent. Burns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -31929,7 +31929,7 @@
    "cooldown": 9,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "The moon pulls the sea. Uvee pulls the moon. Pushes back.",
+   "description": "The moon pulls the sea, and the user pulls the moon. Pushes back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -32017,7 +32017,7 @@
    "cooldown": 22,
    "hits": 4,
    "effect": "Damage only.",
-   "description": "Look up. Nine meteors, straight from space, and every one of them knows where you are.",
+   "description": "Nine meteors, straight from space, and every one of them finds the opponent.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -32298,7 +32298,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Drains 10 Aura",
-   "description": "A blast of starlight comes up from the ground under the target.",
+   "description": "A blast of starlight comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -32472,7 +32472,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of starlight that knocks the target back.",
+   "description": "Sends out a wide wave of starlight that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -32788,7 +32788,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Flies up and dives down on the target in a flash of lightning.",
+   "description": "Flies up and dives down on the opponent in a flash of lightning.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -33151,7 +33151,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "100% chance to Poison for 5s",
-   "description": "Shakes a cloud of pollen over the target. Poisons.",
+   "description": "Shakes a cloud of pollen over the opponent. Poisons.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -33269,7 +33269,7 @@
    "cooldown": 8.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "A tornado of petals comes up under the target. It’s beautiful, and every petal is sharp.",
+   "description": "A tornado of petals comes up under the opponent. It’s beautiful, and every petal is sharp.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -33301,7 +33301,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Heals for 35% of the damage",
-   "description": "Plugs a root into the target and drains its energy. Heals for 35% of the damage.",
+   "description": "Plugs a root into the opponent and drains its energy. Heals for 35% of the damage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -33323,7 +33323,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Stun for 0.25s",
-   "description": "Flowers made of lightning grow under the target. Stuns.",
+   "description": "Flowers made of lightning grow under the opponent. Stuns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -33367,7 +33367,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Poison for 5s",
-   "description": "A blast of leaves comes up from the ground under the target.",
+   "description": "A blast of leaves comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -34125,7 +34125,7 @@
    "cooldown": 12,
    "hits": 1,
    "effect": "2 curses · A guard keeps it out",
-   "description": "Stares at the target and fires a dark beam. The target loses Sync.",
+   "description": "Stares at the opponent and fires a dark beam. The opponent loses Sync.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -34201,7 +34201,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "Appears out of nowhere for one cut. The target loses 10 Sync.",
+   "description": "Appears out of nowhere for one cut. The opponent loses 10 Sync.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -34355,7 +34355,7 @@
    "cooldown": 3.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Stands up tall and falls on the target with its whole body.",
+   "description": "Stands up tall and falls on the opponent with its whole body.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -34421,7 +34421,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Slams both paws down. The ground cracks open under the target.",
+   "description": "Slams both paws down. The ground cracks open under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -34542,7 +34542,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Digs up a boulder bigger than its head and throws it. It’s slow, but it knocks the target back.",
+   "description": "Digs up a boulder bigger than its head and throws it. It’s slow, but it knocks the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -34662,8 +34662,8 @@
    "aura": 33,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Target takes 18% more damage for 6s",
-   "description": "Pushes the ground itself into the target. The target takes 18% more damage for 6 seconds.",
+   "effect": "The opponent takes 18% more damage for 6s",
+   "description": "Pushes the ground itself into the opponent. The opponent takes 18% more damage for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -35176,7 +35176,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Sends out a wide wave of light that knocks the target back.",
+   "description": "Sends out a wide wave of light that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -35273,7 +35273,7 @@
    "cooldown": 6.5,
    "hits": 2,
    "effect": "10% chance to Blind for 2.5s, 25% to Dazzle for 5s. In sunlight 20% and 35%, 1s longer · Disrupts 8 Sync",
-   "description": "Two bites as bright as the sun. The target loses 8 Sync.",
+   "description": "Two bites as bright as the sun. The opponent loses 8 Sync.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -35369,7 +35369,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "30% chance to Blind for 2.5s, 45% to Dazzle for 5s. In sunlight 40% and 55%, 1s longer · Disrupts 7 Sync",
-   "description": "A blast of light comes up from the ground under the target.",
+   "description": "A blast of light comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -35517,7 +35517,7 @@
    "cooldown": 4.2,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Drops to all fours and tackles the target in a rush of flame.",
+   "description": "Drops to all fours and tackles the opponent in a rush of flame.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -35561,7 +35561,7 @@
    "cooldown": 6,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Hits the target with both burning wings. The damage is split between them.",
+   "description": "Hits the opponent with both burning wings. The damage is split between them.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -35790,7 +35790,7 @@
    "cooldown": 9,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "The fire round it grows a beak, and then two wings. For one second Lavyke is a phoenix, and it’s flying right at you. Burns.",
+   "description": "The fire round it grows a beak, and then two wings. For one second the user is a phoenix, flying right at the opponent. Burns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -35812,7 +35812,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "Breathes fire into the ground until a volcano opens under the target. Burns.",
+   "description": "Breathes fire into the ground until a volcano opens under the opponent. Burns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -35980,7 +35980,7 @@
    "cooldown": 0,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Two small sparks of starlight that float toward the target.",
+   "description": "Two small sparks of starlight that float toward the opponent.",
    "source": "Basic",
    "playable": true,
    "learnedBy": [
@@ -36134,7 +36134,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "Sprinkles sleepy dust under the target. Slows.",
+   "description": "Sprinkles sleepy dust under the opponent. Slows.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -36220,7 +36220,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of frost that knocks the target back.",
+   "description": "Sends out a wide wave of frost that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -36475,7 +36475,7 @@
    "cooldown": 9,
    "hits": 1,
    "effect": "A guard keeps it out · 100% chance to Soaked for 5s",
-   "description": "Breathes out a bank of cold fog. It rolls over the target and leaves it Soaked: slower, and a lot more afraid of Thunder.",
+   "description": "Breathes out a bank of cold fog. It rolls over the opponent and leaves it Soaked: slower, and a lot more afraid of Thunder.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -36517,7 +36517,7 @@
    "cooldown": 7,
    "hits": 2,
    "effect": "100% chance to Stun for 0.25s",
-   "description": "Drills through the air wrapped in lightning and flops down on the target. Stuns.",
+   "description": "Drills through the air wrapped in lightning and flops down on the opponent. Stuns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -36539,7 +36539,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "Brings rain for 12s",
-   "description": "Lightning strikes under the target, then it rains for 12 seconds.",
+   "description": "Lightning strikes under the opponent, then it rains for 12 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -36593,7 +36593,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of water that knocks the target back.",
+   "description": "Sends out a wide wave of water that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -36702,7 +36702,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Soaked for 2.5s",
-   "description": "A blast of water comes up from the ground under the target.",
+   "description": "A blast of water comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -36820,7 +36820,7 @@
    "cooldown": 3.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Gallops in and headbutts the target.",
+   "description": "Gallops in and headbutts the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -36842,7 +36842,7 @@
    "cooldown": 4.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Rolls into the target as one big ball of wool.",
+   "description": "Rolls into the opponent as one big ball of wool.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -36886,7 +36886,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Stamps both hooves. Foam bursts out of the ground under the target.",
+   "description": "Stamps both hooves. Foam bursts out of the ground under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -36930,7 +36930,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Holds its breath and fires a big ball of foam. Knocks the target back.",
+   "description": "Holds its breath and fires a big ball of foam. Knocks the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -36989,7 +36989,7 @@
    "cooldown": 7,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Bounces on the target, bounces on it again, then bounces off.",
+   "description": "Bounces on the opponent, bounces on it again, then bounces off.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -37011,7 +37011,7 @@
    "cooldown": 10,
    "hits": 2,
    "effect": "Pushes back on a clean hit",
-   "description": "Charges in with a giant wave behind it. Light hits can’t stop it, and it knocks the target back.",
+   "description": "Charges in with a giant wave behind it. Light hits can’t stop it, and it knocks the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -37099,7 +37099,7 @@
    "cooldown": 3.5,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Darts in and slaps the target twice with wet wings.",
+   "description": "Darts in and slaps the opponent twice with wet wings.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -37143,7 +37143,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Flaps both wings and sends out a wall of wind and water. Knocks the target back.",
+   "description": "Flaps both wings and sends out a wall of wind and water. Knocks the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -37288,7 +37288,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Soaked for 3s",
-   "description": "Opens a whirlpool under the target. Slows.",
+   "description": "Opens a whirlpool under the opponent. Slows.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -37310,7 +37310,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sings one long note and sends out one enormous wave. It’s slow, but it knocks the target back.",
+   "description": "Sings one long note and sends out one enormous wave. It’s slow, but it knocks the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -37545,7 +37545,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps and punches the floor. Crystals burst out under the target.",
+   "description": "Jumps and punches the floor. Crystals burst out under the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -37646,7 +37646,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of stone that knocks the target back.",
+   "description": "Sends out a wide wave of stone that knocks the opponent back.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -37776,7 +37776,7 @@
    "cooldown": 4.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Swings both arms and sends a wall of wind across the arena. Knocks the target back.",
+   "description": "Swings both arms and sends a wall of wind across the arena. Knocks the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -37864,7 +37864,7 @@
    "cooldown": 11,
    "hits": 1,
    "effect": "A guard keeps it out · 100% chance to Poison for 5s",
-   "description": "A puff of bad air comes up under the target. It Poisons, and healing only does half.",
+   "description": "A puff of bad air comes up under the opponent. It Poisons, and healing only does half.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -37933,7 +37933,7 @@
    "cooldown": 6.5,
    "hits": 2,
    "effect": "Pushes back on a clean hit",
-   "description": "Spins twice with its tail out. The second spin knocks the target back.",
+   "description": "Spins twice with its tail out. The second spin knocks the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38043,7 +38043,7 @@
    "cooldown": 3.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Flies in behind its crystals and cuts through the target.",
+   "description": "Flies in behind its crystals and cuts through the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -38109,7 +38109,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Disrupts 8 Sync",
-   "description": "Plays one clear note. Crystals burst out under the target, and it loses Sync.",
+   "description": "Plays one clear note. Crystals burst out under the opponent, and it loses Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -38373,7 +38373,7 @@
    "cooldown": 15,
    "hits": 1,
    "effect": "A guard keeps it out · 100% chance to Sleep for 2.2s",
-   "description": "Its shadow runs ahead without it. If the shadow gets a clean hit, the target falls asleep.",
+   "description": "Its shadow runs ahead without it. If the shadow gets a clean hit, the opponent falls asleep.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -38415,7 +38415,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "Laughter comes from everywhere at once. The target loses a lot of Sync.",
+   "description": "Laughter comes from everywhere at once. The opponent loses a lot of Sync.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38437,7 +38437,7 @@
    "cooldown": 14,
    "hits": 1,
    "effect": "100% chance to Cage for 2.4s",
-   "description": "Points the staff and fires a thin beam. Whoever it hits is locked in a cage of ghost fire for 2.4 seconds, and can only guard. Guard or step, and there is no cage.",
+   "description": "The user fires a thin beam from the staff. If it hits, the opponent is locked in a cage for 2.4 seconds and can only guard. The opponent can guard or step to avoid it.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38481,7 +38481,7 @@
    "cooldown": 18,
    "hits": 1,
    "effect": "+45 Aura · Leaves 2 illusions for 10s. Each takes one whole attack",
-   "description": "Sits down on nothing at all and closes his eyes. Gives back 45 Aura, puts two illusions beside him and makes his attacks hit 15% harder for 10 seconds. Hit him first, and he gets none of it.",
+   "description": "The user floats and meditates. You get 45 Aura back, two illusions, and 15% stronger attacks for 10 seconds. If the opponent hits you before it’s finished, you get nothing.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38503,7 +38503,7 @@
    "cooldown": 12,
    "hits": 3,
    "effect": "Disrupts 8 Sync",
-   "description": "Five masks come out of the dark, all around you, and every one of them has his staff. Two fire, then two more, then the last one. Which one is real? None of them.",
+   "description": "Five illusions of the user surround the opponent, each with a staff. Two fire, then two more, then the last one.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38525,7 +38525,7 @@
    "cooldown": 18,
    "hits": 5,
    "effect": "Damage only.",
-   "description": "Five swings of the staff, one after another: a whirlwind, a tidal wave, a wall of thorns, a boulder and a bolt of lightning. Each is an attack of its own, with its own element and its own effect. There’s time between them to guard, step or hit back.",
+   "description": "Five attacks, one after another: wind, water, thorns, rock and lightning. Each has its own element and effect. The opponent has time to guard, step or hit back in between.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38635,7 +38635,7 @@
    "cooldown": 4.5,
    "hits": 1,
    "effect": "Disrupts 6 Sync",
-   "description": "Stares at the target and fires a dark beam. The target loses Sync.",
+   "description": "Stares at the opponent and fires a dark beam. The opponent loses Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -38679,7 +38679,7 @@
    "cooldown": 7.5,
    "hits": 3,
    "effect": "Drains 10 Aura",
-   "description": "Runs past three times and steals something each time. The target loses 10 Aura.",
+   "description": "Runs past three times and steals something each time. The opponent loses 10 Aura.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -38745,7 +38745,7 @@
    "cooldown": 10,
    "hits": 4,
    "effect": "Drains 14 Aura",
-   "description": "Attacks from four places at once and steals every time. The target loses 14 Aura.",
+   "description": "Attacks from four places at once and steals every time. The opponent loses 14 Aura.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -38877,7 +38877,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "Turns around and hits with its tail. The target loses Sync.",
+   "description": "Turns around and hits with its tail. The opponent loses Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -38899,7 +38899,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Disrupts 12 Sync",
-   "description": "Lets out one long, angry howl. The target loses Sync.",
+   "description": "Lets out one long, angry howl. The opponent loses Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -38970,7 +38970,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "A ring of shadow closes around the target’s feet. Slows.",
+   "description": "A ring of shadow closes around the opponent’s feet. Slows.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39146,7 +39146,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Heals for 40% of the damage · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Light bursts up under the target. Heals for 40% of the damage.",
+   "description": "Light bursts up under the opponent. Heals for 40% of the damage.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39222,7 +39222,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Runs, jumps and hugs the target a little too hard.",
+   "description": "Runs, jumps and hugs the opponent a little too hard.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39398,7 +39398,7 @@
    "cooldown": 9,
    "hits": 1,
    "effect": "100% chance to Freeze for 0.9s",
-   "description": "Ice grows out of the ground and freezes the target in place until it breaks.",
+   "description": "Ice grows out of the ground and freezes the opponent in place until it breaks.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39518,7 +39518,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "A blast of frost comes up from the ground under the target.",
+   "description": "A blast of frost comes up from the ground under the opponent.",
    "source": "Shared library",
    "playable": true,
    "learnedBy": [
@@ -39670,7 +39670,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "Opens a small black hole under the target. Everything it does gets heavier, and Slower.",
+   "description": "Opens a small black hole under the opponent. Everything it does gets heavier, and Slower.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39692,7 +39692,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Mu spins on the spot and kicks away anyone who gets close.",
+   "description": "The user spins on the spot and kicks away anyone who gets close.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39714,7 +39714,7 @@
    "cooldown": 8,
    "hits": 3,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Mu points one finger at you. Three thin beams of moonlight, one right after another. Zap, zap, zap.",
+   "description": "The user points one finger at the opponent. Three thin beams of moonlight, one right after another.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39736,7 +39736,7 @@
    "cooldown": 12,
    "hits": 1,
    "effect": "Damage taken −25% for 8s",
-   "description": "Rings of moonlight circle Mu. It takes 25% less damage for 8 seconds.",
+   "description": "Rings of moonlight circle the user. It takes 25% less damage for 8 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39757,8 +39757,8 @@
    "aura": 27,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
-   "description": "Mu makes the ground under the target pull ten times harder. It gets crushed where it stands, and its defense drops.",
+   "effect": "The opponent takes 15% more damage for 6s",
+   "description": "The ground under the opponent pulls ten times harder. The opponent gets crushed where it stands, and its defense drops.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39780,7 +39780,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "A little star flies off Mu’s finger. If it gets a clean hit, it drags the target all the way to Mu and holds it there for a moment.",
+   "description": "A little star flies off the user’s finger. A clean hit drags the opponent all the way to the user and holds it there for a moment.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39824,7 +39824,7 @@
    "cooldown": 16,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Mu lets three small black holes go, and they drift toward you, one after another. If one reaches you, it pulls you in.",
+   "description": "The user lets three small black holes go, and they drift toward the opponent, one after another. Each one that gets there pulls the opponent in.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39846,7 +39846,7 @@
    "cooldown": 24,
    "hits": 1,
    "effect": "Takes 75% of its whole Aura · A guard keeps it out",
-   "description": "For 5 seconds, everything close to Mu weighs as much as a moon. Whoever is inside moves and attacks in slow motion, and any hit stops them.",
+   "description": "For 5 seconds, everything close to the user weighs as much as a moon. An opponent inside moves and attacks in slow motion, and any hit stops it.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39956,7 +39956,7 @@
    "cooldown": 5,
    "hits": 3,
    "effect": "100% chance to Slow for 3s",
-   "description": "Spits three little webs of hot lava, one after another. They stick, and slow the target.",
+   "description": "Spits three little webs of hot lava, one after another. They stick, and slow the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -40000,7 +40000,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "Slams all eight legs down. Lava cracks open under the target and burns them.",
+   "description": "Slams all eight legs down. Lava cracks open under the opponent and burns them.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -40044,7 +40044,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps over the target on a thread and lands on them.",
+   "description": "Jumps over the opponent on a thread and lands on them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -40088,7 +40088,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Climbs until it’s a spark in the sky, then falls on the target claws first.",
+   "description": "Climbs until it’s a spark in the sky, then falls on the opponent claws first.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -40110,7 +40110,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "Turns the ground into a burning web. Burns the target.",
+   "description": "Turns the ground into a burning web. Burns the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -40220,7 +40220,7 @@
    "cooldown": 3.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Flies up and splashes down right on the target.",
+   "description": "Flies up and splashes down right on the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -40286,7 +40286,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Sharp pink coral grows up under the target.",
+   "description": "Sharp pink coral grows up under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -40362,7 +40362,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Pulls closer on a clean hit · 100% chance to Soaked for 3s",
-   "description": "A low wave that pulls the target closer and Slows them.",
+   "description": "A low wave that pulls the opponent closer and Slows them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -40472,7 +40472,7 @@
    "cooldown": 3.2,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps high and lands on the target with both paws.",
+   "description": "Jumps high and lands on the opponent with both paws.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -40846,7 +40846,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Stun for 0.3s",
-   "description": "Calls a storm cloud right over the target. Stuns for a moment.",
+   "description": "Calls a storm cloud right over the opponent. Stuns for a moment.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -40961,7 +40961,7 @@
    "cooldown": 3.3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Sends one bright spark down a tentacle and straight at the target.",
+   "description": "Sends one bright spark down a tentacle and straight at the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -41071,7 +41071,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Drains 12 Aura",
-   "description": "Steals the target’s energy. Takes away 12 Aura.",
+   "description": "Steals the opponent’s energy. Takes away 12 Aura.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -41181,7 +41181,7 @@
    "cooldown": 4,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Three of the six orbs fly at the target, one after another.",
+   "description": "Three of the six orbs fly at the opponent, one after another.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -41247,7 +41247,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Touches the ground, and giant crystals burst up under the target.",
+   "description": "Touches the ground, and giant crystals burst up under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -41467,7 +41467,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Smashes both fists down. Sharp crystals shoot up under the target.",
+   "description": "Smashes both fists down. Sharp crystals shoot up under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -41553,7 +41553,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "Jumps up, locks both fists together and brings them down. Slows the target.",
+   "description": "Jumps up, locks both fists together and brings them down. Slows the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -41729,7 +41729,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Punches the ground so hard that it breaks under the target.",
+   "description": "Punches the ground so hard that it breaks under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -41794,8 +41794,8 @@
    "aura": 36,
    "cooldown": 11,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
-   "description": "Puts everything it has left into one hit. Lowers the target’s defense.",
+   "effect": "The opponent takes 15% more damage for 6s",
+   "description": "Puts everything it has left into one hit. Lowers the opponent’s defense.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -41974,7 +41974,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Flies up, waves, and dives right onto the target.",
+   "description": "Flies up, waves, and dives right onto the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -42018,7 +42018,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "100% chance to Burn for 3s, 15% to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Takes a deep breath and lets all the sunshine out. Burns the target.",
+   "description": "Takes a deep breath and lets all the sunshine out. Burns the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -42226,7 +42226,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Runs at the target with its ears flapping.",
+   "description": "Runs at the opponent with its ears flapping.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -42336,7 +42336,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "One note so bright that you can see it.",
+   "description": "One note so bright that it turns into light.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -42681,7 +42681,7 @@
    "cooldown": 3.6,
    "hits": 1,
    "effect": "100% chance to Burn for 3s",
-   "description": "Thinks about fire, and there it is. Burns the target.",
+   "description": "Thinks about fire, and there it is. Burns the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -42747,7 +42747,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Points, and the ground under the target explodes.",
+   "description": "Points, and the ground under the opponent explodes.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -42791,7 +42791,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "Squeezes the air around the target. Shakes their Sync by 10.",
+   "description": "Squeezes the air around the opponent. Shakes their Sync by 10.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -43033,7 +43033,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "A pillar of golden fire rises under the target.",
+   "description": "A pillar of golden fire rises under the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -43143,7 +43143,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps without a sound and lands on the target.",
+   "description": "Jumps without a sound and lands on the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -43187,7 +43187,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Disrupts 8 Sync",
-   "description": "One long roar that shakes the target’s Sync by 8.",
+   "description": "One long roar that shakes the opponent’s Sync by 8.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -43383,7 +43383,7 @@
    "cooldown": 3.5,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Pokes you, giggles and bonks you.",
+   "description": "Pokes the opponent, giggles and bonks it.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -43471,7 +43471,7 @@
    "cooldown": 12,
    "hits": 1,
    "effect": "Damage +15%, Speed +15% for 8s",
-   "description": "Laughs at you. It is 15% faster and hits 15% harder for 8 seconds.",
+   "description": "Laughs at the opponent. The user is 15% faster and hits 15% harder for 8 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -43530,7 +43530,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Drops on the target like a very small moon.",
+   "description": "Drops on the opponent like a very small moon.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -43551,8 +43551,8 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
-   "description": "The ground turns black. Lowers the target’s defense.",
+   "effect": "The opponent takes 15% more damage for 6s",
+   "description": "The ground turns black. Lowers the opponent’s defense.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -43667,7 +43667,7 @@
    "cooldown": 3.3,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "One glowing petal flies at the target.",
+   "description": "One glowing petal flies at the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -43733,7 +43733,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "A tall column of light rises under the target.",
+   "description": "A tall column of light rises under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -43953,7 +43953,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Punches so fast that the air hits you instead.",
+   "description": "Punches so fast that the air does the hitting.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -44107,7 +44107,7 @@
    "cooldown": 3.4,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Two dark cuts before you can blink.",
+   "description": "Two dark cuts in the blink of an eye.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -44173,7 +44173,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "Breathes out black fire. Burns the target.",
+   "description": "Breathes out black fire. Burns the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -44239,7 +44239,7 @@
    "cooldown": 8.5,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "The light goes out. InferX isn’t there anymore. Then it’s everywhere: three cuts before you find it. Nothing can touch it on the way.",
+   "description": "The light goes out and the user is gone. Then it cuts the opponent three times. Nothing can hit the user on the way in.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -44261,7 +44261,7 @@
    "cooldown": 10.5,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "The ground opens, and the fire that comes out is black. Water doesn’t help. Burns the target.",
+   "description": "The ground opens, and the fire that comes out is black. Water doesn’t help. Burns the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -44371,7 +44371,7 @@
    "cooldown": 3.8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Wraps its whole body in water and throws itself at the target.",
+   "description": "Wraps its whole body in water and throws itself at the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -44437,7 +44437,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps as high as it can and lands on the target with a very big splash.",
+   "description": "Jumps as high as it can and lands on the opponent with a very big splash.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -44481,7 +44481,7 @@
    "cooldown": 4.8,
    "hits": 4,
    "effect": "Damage only.",
-   "description": "Two water blades grow out of its paws. Cut down, cut up, spin, and then both at once. It has to stand on two feet, so only Tidelash can do it.",
+   "description": "Two water blades grow out of its paws. Cut down, cut up, spin, and then both at once. It takes two free hands, so it needs the second stage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -44525,7 +44525,7 @@
    "cooldown": 7,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Stands still and cracks both blades like whips. They stretch, so they reach a lot further than they look. Only Tidelash can do it.",
+   "description": "Stands still and cracks both blades like whips. They stretch, so they reach a lot further than they look. Needs the second stage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -44569,7 +44569,7 @@
    "cooldown": 10,
    "hits": 5,
    "effect": "Damage only.",
-   "description": "Up, down, across, around. Then both blades come down with the whole sea behind them. Only Tidelash can do it.",
+   "description": "Up, down, across, around. Then both blades come down with the whole sea behind them. Needs the second stage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -44723,7 +44723,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Warm water bursts out of the ground under the target.",
+   "description": "Warm water bursts out of the ground under the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -44789,7 +44789,7 @@
    "cooldown": 10.5,
    "hits": 1,
    "effect": "100% chance to Soaked for 4s",
-   "description": "The weight of the deep sea falls on one spot. Slows the target.",
+   "description": "The weight of the deep sea falls on one spot. Slows the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -45119,7 +45119,7 @@
    "cooldown": 7.5,
    "hits": 4,
    "effect": "100% chance to Soaked for 4s",
-   "description": "Catches the target with its tail, squeezes it twice and throws it back across the arena. Slows.",
+   "description": "Catches the opponent with its tail, squeezes it twice and throws it back across the arena. Slows.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -45163,7 +45163,7 @@
    "cooldown": 8.5,
    "hits": 1,
    "effect": "Brings rain for 12s",
-   "description": "Roars at the sky, and the sky empties itself on the target. Then it rains for 12 seconds.",
+   "description": "Roars at the sky, and the sky empties itself on the opponent. Then it rains for 12 seconds.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -45207,7 +45207,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Beats its two neck wings once. The wind that comes off them pushes the target back.",
+   "description": "Beats its two neck wings once. The wind that comes off them pushes the opponent back.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -45276,7 +45276,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Pulls closer on a clean hit",
-   "description": "A whirlpool opens under the target and pulls them closer.",
+   "description": "A whirlpool opens under the opponent and pulls them closer.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -45298,7 +45298,7 @@
    "cooldown": 8.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Pulls a black cloud down over the target and lets the lightning out. 15% stronger in the rain.",
+   "description": "Pulls a black cloud down over the opponent and lets the lightning out. 15% stronger in the rain.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -45452,7 +45452,7 @@
    "cooldown": 4.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Punches the ground. A row of rock spikes breaks out and runs all the way to the target.",
+   "description": "Punches the ground. A row of rock spikes breaks out and runs all the way to the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -45583,8 +45583,8 @@
    "aura": 35,
    "cooldown": 10.5,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
-   "description": "A hundred years of roots come up at once. The target takes 15% more damage for 6 seconds.",
+   "effect": "The opponent takes 15% more damage for 6s",
+   "description": "A hundred years of roots come up at once. The opponent takes 15% more damage for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -45672,7 +45672,7 @@
    "cooldown": 3.3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Lifts a rock without touching it and throws it at the target.",
+   "description": "Lifts a rock without touching it and throws it at the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -45694,7 +45694,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "The ground under the target stops pulling, and then it pulls twice as hard. Slows them.",
+   "description": "The ground under the opponent stops pulling, and then it pulls twice as hard. Slows them.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -45738,7 +45738,7 @@
    "cooldown": 7.5,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Three boulders leave the ground, one after another, and all of them come for you.",
+   "description": "Three boulders leave the ground and fly at the opponent, one after another.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -45845,8 +45845,8 @@
    "aura": 36,
    "cooldown": 10.5,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
-   "description": "Holds a small mountain over the target. Then it stops holding it. The target takes 15% more damage for 6 seconds.",
+   "effect": "The opponent takes 15% more damage for 6s",
+   "description": "Holds a small mountain over the opponent. Then it stops holding it. The opponent takes 15% more damage for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -46044,7 +46044,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "A flower pops open under the target. Slows them.",
+   "description": "A flower pops open under the opponent. Slows them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -46286,7 +46286,7 @@
    "cooldown": 10,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Wing, talon, wing. You never see it land.",
+   "description": "Wing, talon, wing, without ever landing.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -46880,7 +46880,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "A warm wind that pushes the target back.",
+   "description": "A warm wind that pushes the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47056,7 +47056,7 @@
    "cooldown": 3.4,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Its feet light up. By the time you see the trail, it has already kicked you.",
+   "description": "Its feet light up, and the kick lands before the trail fades.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47122,7 +47122,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "100% chance to Burn for 3s",
-   "description": "Kicks a dark flame across the arena like an arrow. Burns the target.",
+   "description": "Kicks a dark flame across the arena like an arrow. Burns the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47276,7 +47276,7 @@
    "cooldown": 3.4,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Runs at you with its arms flapping, and bumps you with its whole head.",
+   "description": "Runs in with its arms flapping and bumps the opponent with its whole head.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47320,7 +47320,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Stands still until you come close. Then it spins with its arms out and pushes you away.",
+   "description": "Stands still until the opponent comes close. Then it spins with its arms out and pushes the opponent away.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47342,7 +47342,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "Black strings come up from the ground and grab the target. Slows, and adds a curse.",
+   "description": "Black strings come up from the ground and grab the opponent. Slows, and adds a curse.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47386,7 +47386,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Sinks down, waits a moment, and jumps out right on top of you.",
+   "description": "Sinks down, waits a moment, and jumps out right on top of the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -47518,7 +47518,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Disrupts 7 Sync",
-   "description": "One bark, much louder than you’d expect. It Shakes the target’s Sync.",
+   "description": "One bark, much louder than it looks. It Shakes the opponent’s Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47562,7 +47562,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "Kicks up the ground under the target. The dust Slows them.",
+   "description": "Kicks up the ground under the opponent. The dust Slows them.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47606,7 +47606,7 @@
    "cooldown": 7,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Paw, bite, tail. You’d swear there were three of them.",
+   "description": "Paw, bite, tail, so fast that it looks like three of them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -47628,7 +47628,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "It howls, and every Nubrant for miles howls with it.",
+   "description": "It howls, and its whole family howls along from miles away.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -47716,7 +47716,7 @@
    "cooldown": 3.2,
    "hits": 1,
    "effect": "Drains 6 Aura",
-   "description": "Swoops in, takes a bite of your Aura and leaves.",
+   "description": "Swoops in, drains 6 of the opponent’s Aura and leaves.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47738,7 +47738,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit · Disrupts 8 Sync",
-   "description": "A scream so high that you feel it in your teeth. Shakes the target’s Sync.",
+   "description": "A scream so high that it hurts. Shakes the opponent’s Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47782,7 +47782,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Folds its wings and falls on you, giggling.",
+   "description": "Folds its wings and falls on the opponent, giggling.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -47979,8 +47979,8 @@
    "aura": 20,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Target takes NaN% more damage for 5s",
-   "description": "Sweeps its tail through hot ash. The next few seconds are hard to breathe in: the target hits 10% softer.",
+   "effect": "The opponent takes NaN% more damage for 5s",
+   "description": "Sweeps its tail through hot ash. The next few seconds are hard to breathe in: the opponent hits 10% softer.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -48073,7 +48073,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Rolls up and comes at you like a burning tire.",
+   "description": "Rolls up and comes at the opponent like a burning tire.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -48293,7 +48293,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Cut for 5s",
-   "description": "Opens its wings and spins. You can hear why it’s called that. Leaves a Cut.",
+   "description": "Opens its wings and spins with the sound of a saw. Leaves a Cut.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -48315,7 +48315,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "It has one package left, and it’s for you.",
+   "description": "It has one package left, and it’s for the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -48457,7 +48457,7 @@
    "cooldown": 5.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Tucks in its nose and rolls over you.",
+   "description": "Tucks in its nose and rolls over the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -48479,7 +48479,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Turns around and lets you run into its rocks. Pushes back.",
+   "description": "Turns around and lets the opponent run into its rocks. Pushes back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -48500,8 +48500,8 @@
    "aura": 25,
    "cooldown": 7,
    "hits": 1,
-   "effect": "Target takes 10% more damage for 5s · 100% chance to Slow for 3s",
-   "description": "Hits the ground until it gives up. The target sinks in: Slowed, and 10% easier to hurt.",
+   "effect": "The opponent takes 10% more damage for 5s · 100% chance to Slow for 3s",
+   "description": "Hits the ground until it gives up. The opponent sinks in: Slowed, and 10% easier to hurt.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -48566,7 +48566,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
+   "effect": "The opponent takes 15% more damage for 6s",
    "description": "Jumps higher than anything that heavy should.",
    "source": "Mastery",
    "playable": true,
@@ -48919,7 +48919,7 @@
    "cooldown": 5.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Hops once to say hello, and once on your head.",
+   "description": "Hops once to say hello, and once on the opponent’s head.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -48941,7 +48941,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit · 100% chance to Slow for 3s",
-   "description": "Kicks with both back feet and ties a knot of grass around the target’s legs. Slows.",
+   "description": "Kicks with both back feet and ties a knot of grass around the opponent’s legs. Slows.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49006,7 +49006,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Target takes NaN% more damage for 6s",
+   "effect": "The opponent takes NaN% more damage for 6s",
    "description": "The whole field remembers it used to be a forest.",
    "source": "Mastery",
    "playable": true,
@@ -49095,7 +49095,7 @@
    "cooldown": 3.3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "It was on the wall. Now it’s on you.",
+   "description": "It was on the wall. Now it’s on the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49116,8 +49116,8 @@
    "aura": 18,
    "cooldown": 5,
    "hits": 1,
-   "effect": "Target takes NaN% more damage for 6s",
-   "description": "Every hair stands up. The target hits 12% softer for 6 seconds.",
+   "effect": "The opponent takes NaN% more damage for 6s",
+   "description": "Every hair stands up. The opponent hits 12% softer for 6 seconds.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49139,7 +49139,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Its tail does something interesting. Then it hits you.",
+   "description": "Its tail does something interesting. Then it hits the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49183,7 +49183,7 @@
    "cooldown": 12,
    "hits": 1,
    "effect": "Damage +20% for 8s",
-   "description": "Crosses your path on purpose. It hits 20% harder for 8 seconds.",
+   "description": "Crosses the opponent’s path on purpose. The user hits 20% harder for 8 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -49227,7 +49227,7 @@
    "cooldown": 8,
    "hits": 6,
    "effect": "100% chance to Cut for 6s",
-   "description": "Gets up on its hind legs with shadow burning on every claw, and doesn’t stop until you do. Leaves a Cut.",
+   "description": "Gets up on its hind legs with shadow burning on every claw, and doesn’t stop until the opponent does. Leaves a Cut.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -49381,7 +49381,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Spins like a top and bounces you off. Pushes back.",
+   "description": "Spins like a top and bounces the opponent off. Pushes back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49403,7 +49403,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "100% chance to Slow for 4s",
-   "description": "The space around the target gets thick and sleepy. Slows.",
+   "description": "The space around the opponent gets thick and sleepy. Slows.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49557,7 +49557,7 @@
    "cooldown": 3.2,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Throws a pebble from very far away. All pebbles are, if you go back enough.",
+   "description": "Throws a pebble from very, very far away.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49579,7 +49579,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pulls closer on a clean hit",
-   "description": "Sends its ring out and gets it back. It pulls the target closer.",
+   "description": "Sends its ring out and gets it back. It pulls the opponent closer.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49623,7 +49623,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Pulls closer on a clean hit · 100% chance to Slow for 3s",
-   "description": "Moons pull on things. This one pulls on you. Slows, and drags the target closer.",
+   "description": "Moons pull on things. This one pulls on the opponent. Slows, and drags it closer.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49667,7 +49667,7 @@
    "cooldown": 0.8,
    "hits": 1,
    "effect": "Pushes back on a clean hit · Up to 3 times in a row, each one faster. Then it rests for 14s",
-   "description": "Its ring grows wide and sharp, and it spins at you like a top. Use it again right away and it comes back faster and harder, three times in all. Then it’s dizzy for a while.",
+   "description": "Its ring grows wide and sharp, and it spins at the opponent like a top. Use it again right away and it comes back faster and harder, three times in all. Then it’s dizzy for a while.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -49710,7 +49710,7 @@
    "aura": 34,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s",
+   "effect": "The opponent takes 15% more damage for 6s",
    "description": "Goes up, takes aim, and comes down as a moon.",
    "source": "Mastery",
    "playable": true,
@@ -49799,7 +49799,7 @@
    "cooldown": 3.4,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Three steps and a kick. You had time to count the steps.",
+   "description": "Three long steps and a kick.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -49821,7 +49821,7 @@
    "cooldown": 4.8,
    "hits": 1,
    "effect": "Disrupts 7 Sync",
-   "description": "One note, held just long enough to hurt. Shakes the target’s Sync.",
+   "description": "One note, held just long enough to hurt. Shakes the opponent’s Sync.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -50084,8 +50084,8 @@
    "aura": 27,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Target takes 12% more damage for 6s",
-   "description": "Both claws down. The floor stands up. The target takes 12% more damage for 6 seconds.",
+   "effect": "The opponent takes 12% more damage for 6s",
+   "description": "Both claws down. The floor stands up. The opponent takes 12% more damage for 6 seconds.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -50239,7 +50239,7 @@
    "cooldown": 3.3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "One feather, cold enough to stick to you.",
+   "description": "One feather, cold enough to stick.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -50283,7 +50283,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Sweeps one wing round and buries you in powder. Pushes back.",
+   "description": "Sweeps one wing round and buries the opponent in powder. Pushes back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -50305,7 +50305,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "A ring of hail opens over the target and closes on them.",
+   "description": "A ring of hail opens over the opponent and closes on them.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -50525,7 +50525,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "100% chance to Slow for 3s",
-   "description": "One stomp, and roots grab the target’s legs. Slows.",
+   "description": "One stomp, and roots grab the opponent’s legs. Slows.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -50569,7 +50569,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps over the trees and lands on you with all four hooves.",
+   "description": "Jumps over the trees and lands on the opponent with all four hooves.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -50833,7 +50833,7 @@
    "cooldown": 10,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "One step, one cut. It’s behind you before you hear it.",
+   "description": "One step, one cut. The user is past the opponent before it makes a sound.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -51102,7 +51102,7 @@
    "cooldown": 10,
    "hits": 5,
    "effect": "Pushes back on a clean hit",
-   "description": "The tornado, but now it’s coming to you. It cuts its way in and its way out again.",
+   "description": "The same blade tornado, but this one goes to the opponent. It cuts its way in and its way out again.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -51190,7 +51190,7 @@
    "cooldown": 3.8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Runs at you, on fire, on purpose.",
+   "description": "Runs at the opponent, on fire, on purpose.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -51212,7 +51212,7 @@
    "cooldown": 5.5,
    "hits": 2,
    "effect": "Pushes back on a clean hit",
-   "description": "Hooks you with a tusk and throws you. Pushes back.",
+   "description": "Hooks the opponent with a tusk and throws it. Pushes back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -51300,7 +51300,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Rolls up, catches fire and runs you over.",
+   "description": "Rolls up, catches fire and runs the opponent over.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -51410,7 +51410,7 @@
    "cooldown": 3.6,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Gets between you and whatever you were going to do.",
+   "description": "Runs in and gets in the opponent’s way, horns first.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -51432,7 +51432,7 @@
    "cooldown": 5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Its antlers ring once. The sound pushes you back.",
+   "description": "Its antlers ring once. The sound pushes the opponent back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -51520,7 +51520,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Its antlers catch the light, and then they catch you.",
+   "description": "Its antlers catch the light, and then they catch the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -51542,7 +51542,7 @@
    "cooldown": 10.5,
    "hits": 1,
    "effect": "Disrupts 10 Sync",
-   "description": "One note from the bottom of the world. Shakes the target’s Sync by 10.",
+   "description": "One note from the bottom of the world. Shakes the opponent’s Sync by 10.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -51739,8 +51739,8 @@
    "aura": 27,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Target takes NaN% more damage for 6s",
-   "description": "Hits the floor so hard that the lights go out. The target hits 12% softer for 6 seconds.",
+   "effect": "The opponent takes NaN% more damage for 6s",
+   "description": "Hits the floor so hard that the lights go out. The opponent hits 12% softer for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -51871,8 +51871,8 @@
    "aura": 21,
    "cooldown": 5,
    "hits": 1,
-   "effect": "Target takes 12% more damage for 6s",
-   "description": "It spits, and it never misses twice. The target takes 12% more damage for 6 seconds.",
+   "effect": "The opponent takes 12% more damage for 6s",
+   "description": "It spits, and it never misses twice. The opponent takes 12% more damage for 6 seconds.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -51981,8 +51981,8 @@
    "aura": 35,
    "cooldown": 10,
    "hits": 1,
-   "effect": "Target takes NaN% more damage for 6s · 100% chance to Poison for 5s",
-   "description": "The hood opens. That’s the last warning you get.",
+   "effect": "The opponent takes NaN% more damage for 6s · 100% chance to Poison for 5s",
+   "description": "The hood opens. That’s the last warning the opponent gets.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -52136,7 +52136,7 @@
    "cooldown": 7.5,
    "hits": 1,
    "effect": "Drains 8 Aura",
-   "description": "Stars rain down where you’re standing. Then they roll back out and take 8 Aura along.",
+   "description": "Stars rain down where the opponent is standing. Then they roll back out and take 8 of its Aura along.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -52334,7 +52334,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "100% chance to Slow for 5s",
-   "description": "The seconds around the target get very long. Slows for 5 seconds.",
+   "description": "The seconds around the opponent get very long. Slows for 5 seconds.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -52972,7 +52972,7 @@
    "cooldown": 3.2,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps off something high, opens its cape and lands on you.",
+   "description": "Jumps off something high, opens its cape and lands on the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53016,7 +53016,7 @@
    "cooldown": 5.8,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Do a barrel roll. It did, and it hit you.",
+   "description": "One barrel roll, straight into the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53235,8 +53235,8 @@
    "aura": 22,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Target takes 12% more damage for 6s",
-   "description": "Waits for you with both fists out, and then turns. The target takes 12% more damage for 6 seconds.",
+   "effect": "The opponent takes 12% more damage for 6s",
+   "description": "Waits for the opponent with both fists out, and then turns. The opponent takes 12% more damage for 6 seconds.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53324,7 +53324,7 @@
    "cooldown": 10.5,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "By the time you hear “three”, it’s over.",
+   "description": "It’s usually over by “three”.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53412,7 +53412,7 @@
    "cooldown": 3.3,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "You see the fin first. That’s the good part.",
+   "description": "The fin comes first, and then the rest of it.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53456,7 +53456,7 @@
    "cooldown": 5.8,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Smacks the water into you. Pushes back.",
+   "description": "Smacks a wall of water into the opponent. Pushes back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53632,7 +53632,7 @@
    "cooldown": 3.4,
    "hits": 2,
    "effect": "Damage only.",
-   "description": "Drags sparks through the air, and then through you.",
+   "description": "Drags sparks through the air, and then through the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53698,7 +53698,7 @@
    "cooldown": 6.4,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Jumps, and the thunder is what you hear when it lands.",
+   "description": "Jumps, and lands with a clap of thunder.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -53984,7 +53984,7 @@
    "cooldown": 7.5,
    "hits": 3,
    "effect": "Damage only.",
-   "description": "Takes its own tail in both hands, like an axe. One cut across, one cut up, and then the big one comes down. Only Thundrax can do it.",
+   "description": "Takes its own tail in both hands, like an axe. One cut across, one cut up, and then the big one comes down. Needs the third stage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54028,7 +54028,7 @@
    "cooldown": 9,
    "hits": 4,
    "effect": "Damage only.",
-   "description": "Holds on to its tail and turns, and turns, and turns. Everybody at the table learns to duck. Only Thundrax can do it.",
+   "description": "Holds on to its tail and turns, and turns, and turns. Anyone who comes close gets hit. Needs the third stage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54050,7 +54050,7 @@
    "cooldown": 15,
    "hits": 1,
    "effect": "100% chance to Stun for 0.6s",
-   "description": "Holds the axe up until the storm sees it. Then he jumps, and the sky swings it with him. Stuns. Only Thundrax can do it.",
+   "description": "Holds the axe up until the storm sees it. Then it jumps, and the sky swings with it. Stuns. Needs the third stage.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54138,7 +54138,7 @@
    "cooldown": 3.4,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "One wing, held like a blade, straight past you.",
+   "description": "One wing, held like a blade, straight past the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -54204,7 +54204,7 @@
    "cooldown": 6.6,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "It folds its wings. If you’re reading this, it’s too late.",
+   "description": "Folds its wings and drops on the opponent, talons first.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -54270,7 +54270,7 @@
    "cooldown": 9,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "It beats both wings. Once. Trees lean, roofs leave, and you go with them.",
+   "description": "Beats both wings, once. Trees lean, roofs leave, and the opponent goes with them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54291,8 +54291,8 @@
    "aura": 35,
    "cooldown": 10,
    "hits": 3,
-   "effect": "Target takes NaN% more damage for 6s",
-   "description": "Beak, feet, wings. You never see it land, because it doesn’t.",
+   "effect": "The opponent takes NaN% more damage for 6s",
+   "description": "Beak, feet, wings, and it never touches the ground.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54314,7 +54314,7 @@
    "cooldown": 14,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Both wings forward, once, and a black sun opens over your head. Then its light comes down. It comes from the sky, so it also finds whoever is in the air.",
+   "description": "Both wings forward, once, and a black sun opens over the opponent’s head. Then its light comes down. It comes from the sky, so it also finds whoever is in the air.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54468,7 +54468,7 @@
    "cooldown": 7.2,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Shakes its tail over you. Every spark finds something dry.",
+   "description": "Shakes its tail over the opponent. Every spark finds something dry.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -54644,7 +54644,7 @@
    "cooldown": 5.4,
    "hits": 1,
    "effect": "100% chance to Poison for 4s",
-   "description": "Breathes out, and you’d better not breathe in. Poisons.",
+   "description": "Breathes out a cloud that nobody should breathe in. Poisons.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -54666,7 +54666,7 @@
    "cooldown": 5.8,
    "hits": 1,
    "effect": "Drains 6 Aura",
-   "description": "The tail goes through you. It still hurts. Drains 6 Aura.",
+   "description": "The tail goes right through the opponent. It still hurts. Drains 6 Aura.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -54727,12 +54727,12 @@
    "element": "Dark",
    "category": "Physical",
    "delivery": "Run-up",
-   "power": 30,
-   "aura": 25,
+   "power": 34,
+   "aura": 27,
    "cooldown": 6.5,
    "hits": 1,
-   "effect": "Damage only.",
-   "description": "Nebul falls backwards off the screen. The next thing you feel is a fist, and it comes from the other side. Nothing can touch it while it’s gone.",
+   "effect": "Pushes back on a clean hit",
+   "description": "The user jumps into a shadow portal, comes out of another one behind the opponent, and hits it hard from the back. Nothing can hit the user while it’s gone.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54754,7 +54754,7 @@
    "cooldown": 24,
    "hits": 1,
    "effect": "Damage taken −20% for 8s",
-   "description": "Smoke has no body. For 8 seconds Physical attacks go right through Nebul, but everything else hurts 20% more. It ends when Nebul throws a Physical attack.",
+   "description": "The user turns into smoke. For 8 seconds the opponent’s Physical attacks go right through it, and the user can still move and attack. Special attacks and Soul Bursts hurt it 20% more.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54798,7 +54798,7 @@
    "cooldown": 8.5,
    "hits": 4,
    "effect": "Damage only.",
-   "description": "Nebul points, and four shadows go. One for the gut, one on your head, one out of the floor, one from behind. Tap Basic right before one hits, and it’s gone.",
+   "description": "The user points, and four shadows attack the opponent: the gut, the head, out of the floor, and from behind. The opponent can swat each one away with a well-timed Basic, and that hurts the user a little.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54820,7 +54820,7 @@
    "cooldown": 16,
    "hits": 1,
    "effect": "A guard keeps it out",
-   "description": "The lights go out, but only for you. For almost 3 seconds all you can see is two red eyes. A guard keeps it out.",
+   "description": "The lights go out, but only for the opponent. For almost 3 seconds all it can see is two red eyes. A guard stops it.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54930,7 +54930,7 @@
    "cooldown": 6,
    "hits": 1,
    "effect": "100% chance to Burn for 3s",
-   "description": "Both fists hit the floor, and the crack runs to you. It’s full of lava.",
+   "description": "Both fists hit the floor, and a crack full of lava runs to the opponent.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -54952,7 +54952,7 @@
    "cooldown": 5.8,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "Turns its back on you for one second. You’ll wish it hadn’t. Pushes back.",
+   "description": "Turns its back for one second and swings a tail of molten rock. Pushes back.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -55039,8 +55039,8 @@
    "aura": 26,
    "cooldown": 7.2,
    "hits": 1,
-   "effect": "Target takes 18% more damage for 6s",
-   "description": "Head down, crystal first. The target takes 18% more damage for 6 seconds.",
+   "effect": "The opponent takes 18% more damage for 6s",
+   "description": "Head down, crystal first. The opponent takes 18% more damage for 6 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -55194,7 +55194,7 @@
    "cooldown": 5.8,
    "hits": 1,
    "effect": "100% chance to Stun for 0.25s",
-   "description": "Waits for the target to step in, then spins and kicks. Stuns for a moment.",
+   "description": "Waits for the opponent to step in, then spins and kicks. Stuns for a moment.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -55260,7 +55260,7 @@
    "cooldown": 7,
    "hits": 1,
    "effect": "Damage only.",
-   "description": "Points at the sky, and lightning strikes the target.",
+   "description": "Points at the sky, and lightning strikes the opponent.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -55516,9 +55516,9 @@
   {
    "id": "bad-luck",
    "name": "Bad Luck",
-   "description": "Attacks hit 15% harder while the target is Slowed.",
+   "description": "Attacks hit 15% harder while the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +15%"
+    "While the opponent is Slowed or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -55576,9 +55576,9 @@
   {
    "id": "splashit-passive",
    "name": "Blood in the Water",
-   "description": "Attacks hit 15% harder while the target is Cut or Soaked.",
+   "description": "Attacks hit 15% harder while the opponent is Cut or Soaked.",
    "rules": [
-    "While the target is Cut or Soaked: damage +15%"
+    "While the opponent is Cut or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -55772,9 +55772,9 @@
   {
    "id": "chilled-sense",
    "name": "Chilled Sense",
-   "description": "It feels every shiver. Attacks hit 18% harder while the target is Slowed.",
+   "description": "It feels every shiver. Attacks hit 18% harder while the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +18%"
+    "While the opponent is Slowed or Soaked: damage +18%"
    ],
    "usedBy": [
     {
@@ -55847,9 +55847,9 @@
   {
    "id": "cold-blooded",
    "name": "Cold Blooded",
-   "description": "Attacks hit 15% harder while the target is Slowed.",
+   "description": "Attacks hit 15% harder while the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +15%"
+    "While the opponent is Slowed or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -56118,9 +56118,9 @@
   {
    "id": "deep-forest",
    "name": "Deep Forest",
-   "description": "Attacks hit 18% harder while the target is Poisoned.",
+   "description": "Attacks hit 18% harder while the opponent is Poisoned.",
    "rules": [
-    "While the target is Poisoned: damage +18%"
+    "While the opponent is Poisoned: damage +18%"
    ],
    "usedBy": [
     {
@@ -56148,9 +56148,9 @@
   {
    "id": "deep-winter",
    "name": "Deep Winter",
-   "description": "Attacks hit 15% harder when the target is Slowed.",
+   "description": "Attacks hit 15% harder when the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +15%"
+    "While the opponent is Slowed or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -56239,9 +56239,9 @@
   {
    "id": "ember-trail",
    "name": "Ember Trail",
-   "description": "Attacks hit 15% harder while the target is Burned.",
+   "description": "Attacks hit 15% harder while the opponent is Burned.",
    "rules": [
-    "While the target is Burned: damage +15%"
+    "While the opponent is Burned: damage +15%"
    ],
    "usedBy": [
     {
@@ -56284,9 +56284,9 @@
   {
    "id": "fear-eater",
    "name": "Fear Eater",
-   "description": "Attacks hit 15% harder while the target is Slowed.",
+   "description": "Attacks hit 15% harder while the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +15%"
+    "While the opponent is Slowed or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -56634,7 +56634,7 @@
   {
    "id": "gravity-well",
    "name": "Gravity Well",
-   "description": "Every attack that lands takes 3 Aura from the target.",
+   "description": "Every attack that lands takes 3 Aura from the opponent.",
    "rules": [
     "On landing an attack: target loses 3 Aura"
    ],
@@ -56830,9 +56830,9 @@
   {
    "id": "heavy-hearted",
    "name": "Heavy Hearted",
-   "description": "Attacks hit 15% harder while the target is Slowed.",
+   "description": "Attacks hit 15% harder while the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +15%"
+    "While the opponent is Slowed or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -56891,9 +56891,9 @@
   {
    "id": "hot-headed",
    "name": "Hot Headed",
-   "description": "Attacks hit 15% harder while the target is Burned.",
+   "description": "Attacks hit 15% harder while the opponent is Burned.",
    "rules": [
-    "While the target is Burned: damage +15%"
+    "While the opponent is Burned: damage +15%"
    ],
    "usedBy": [
     {
@@ -56921,9 +56921,9 @@
   {
    "id": "hunters-moon",
    "name": "Hunter’s Moon",
-   "description": "Hits 15% harder when the target is below 40% HP.",
+   "description": "Hits 15% harder when the opponent is below 40% HP.",
    "rules": [
-    "While the target is below 40% HP: damage +15%"
+    "While the opponent is below 40% HP: damage +15%"
    ],
    "usedBy": [
     {
@@ -57102,9 +57102,9 @@
   {
    "id": "last-laugh",
    "name": "Last Laugh",
-   "description": "Hits 20% harder when the target is below a third of its HP.",
+   "description": "Hits 20% harder when the opponent is below a third of its HP.",
    "rules": [
-    "While the target is below 34% HP: damage +20%"
+    "While the opponent is below 34% HP: damage +20%"
    ],
    "usedBy": [
     {
@@ -57207,9 +57207,9 @@
   {
    "id": "long-stare",
    "name": "Long Stare",
-   "description": "Attacks hit 12% harder while the target’s Sync is under 50.",
+   "description": "Attacks hit 12% harder while the opponent’s Sync is under 50.",
    "rules": [
-    "While the target is below 50 Sync: damage +12%"
+    "While the opponent is below 50 Sync: damage +12%"
    ],
    "usedBy": [
     {
@@ -57357,7 +57357,7 @@
   {
    "id": "duskle-passive",
    "name": "Midnight Snack",
-   "description": "Every attack that lands steals 3 Aura from the target.",
+   "description": "Every attack that lands steals 3 Aura from the opponent.",
    "rules": [
     "On landing an attack: +3 Aura, target loses 3 Aura"
    ],
@@ -58471,9 +58471,9 @@
   {
    "id": "slow-cooker",
    "name": "Slow Cooker",
-   "description": "Attacks hit 18% harder while the target is Burned.",
+   "description": "Attacks hit 18% harder while the opponent is Burned.",
    "rules": [
-    "While the target is Burned: damage +18%"
+    "While the opponent is Burned: damage +18%"
    ],
    "usedBy": [
     {
@@ -58486,9 +58486,9 @@
   {
    "id": "smell-of-fear",
    "name": "Smell of Fear",
-   "description": "Attacks hit 20% harder when the target is below 40% health.",
+   "description": "Attacks hit 20% harder when the opponent is below 40% health.",
    "rules": [
-    "While the target is below 40% HP: damage +20%"
+    "While the opponent is below 40% HP: damage +20%"
    ],
    "usedBy": [
     {
@@ -58839,9 +58839,9 @@
   {
    "id": "sticky-heat",
    "name": "Sticky Heat",
-   "description": "Attacks hit 15% harder while the target is Slowed.",
+   "description": "Attacks hit 15% harder while the opponent is Slowed.",
    "rules": [
-    "While the target is Slowed or Soaked: damage +15%"
+    "While the opponent is Slowed or Soaked: damage +15%"
    ],
    "usedBy": [
     {
@@ -59347,9 +59347,9 @@
   {
    "id": "kryss-passive",
    "name": "Void Venom",
-   "description": "Attacks hit 16% harder while the target is Poisoned.",
+   "description": "Attacks hit 16% harder while the opponent is Poisoned.",
    "rules": [
-    "While the target is Poisoned: damage +16%"
+    "While the opponent is Poisoned: damage +16%"
    ],
    "usedBy": [
     {
@@ -59452,10 +59452,10 @@
   {
    "id": "wet-wire",
    "name": "Wet Wire",
-   "description": "Thunder attacks hit 12% harder in the rain, and 20% harder if the target is Slowed.",
+   "description": "Thunder attacks hit 12% harder in the rain, and 20% harder if the opponent is Slowed.",
    "rules": [
     "While in the rain: Thunder attacks +12%",
-    "While the target is Slowed or Soaked: Thunder attacks +20%"
+    "While the opponent is Slowed or Soaked: Thunder attacks +20%"
    ],
    "usedBy": [
     {

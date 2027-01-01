@@ -27,7 +27,7 @@ export const NEW_LINES = {
     charged: "Wing Slap", burst: "Song of the Sea",
     burstSpec: { kind: "projectile", shots: [.30, .48, .68], motion: "wave", element: "Water", duration: 2.2, profile: { range: "Long", travel: 0 } },
     techniques: [
-      native("Aqua Wing", "Water", 18, 18, 3.5, run([.44, .62], { category: "Special", icon: "water", motion: "wing", duration: 1.1, summary: "Darts in and slaps the target twice with dripping wings." })),
+      native("Aqua Wing", "Water", 18, 18, 3.5, run([.44, .62], { category: "Special", icon: "water", motion: "wing", duration: 1.1, summary: "Darts in and slaps the opponent twice with dripping wings." })),
       native("Bubble Volley", "Water", 22, 22, 4.5, shot([.30, .54], { icon: "water", summary: "Two fat bubbles that burst much harder than they look." })),
       native("Torrent Glide", "Wind", 26, 28, 6, shot([.42], { icon: "step", motion: "wave", push: .07, summary: "Beats both wings forward and sends a wall of wet wind. Pushes back on a clean hit." })),
       native("Sea Squall", "Wind", 25, 25, 7, hold([.42], { category: "Special", icon: "step", motion: "nova", duration: 1.05, effect: { condition: "slow", duration: 3 }, summary: "Spins on the spot until the wind picks up. Anyone running in is hit and Slowed." })),
@@ -43,7 +43,7 @@ export const NEW_LINES = {
     },
     mastery: [
       ["rain-song", "Rain Song", "Water", "a1 a4 | | | b6.brace | b8 b1", tune(15, 0, 17, 14, focus({ icon: "water", weather: "rain", summary: "Sings until the sky answers. Rain for 12 seconds: Water moves hit 25% harder, Fire moves 30% softer." }))],
-      ["whirlpool", "Whirlpool", "Water", "b5.twirl a4 | | | b4.recoil | b1", tune(28, 31, 25, 7, quake(.56, { icon: "water", effect: { condition: "slow", duration: 3 }, summary: "Stirs the air into water. A whirlpool opens where the target stands. Slows." }))],
+      ["whirlpool", "Whirlpool", "Water", "b5.twirl a4 | | | b4.recoil | b1", tune(28, 31, 25, 7, quake(.56, { icon: "water", effect: { condition: "slow", duration: 3 }, summary: "Stirs the air into water. A whirlpool opens where the opponent stands. Slows." }))],
       ["tidal-aria", "Tidal Aria", "Water", "a1 a4 a4 | | | b6.recoil | b8 b1", tune(45, 42, 33, 10, shot([.56], { icon: "water", motion: "wave", duration: 1.6, projectileSpeed: .8, push: .09, summary: "One long note, one enormous wave. Slow, and pushes back everything it touches." }))],
     ],
     look: { style: "water", muzzle: .27, home: "water" }, feet: 2,
@@ -78,7 +78,7 @@ export const NEW_LINES = {
     },
     mastery: [
       ["prism-skin", "Prism Skin", "Cosmic", "a6 | | | b6.rise | b1", tune(15, 0, 15, 12, focus({ icon: "shield", boost: { guard: .8, left: 8 }, summary: "Crystal closes over its scales. Takes 20% less damage for 8 seconds." }))],
-      ["geode-slam", "Geode Slam", "Stone", "a1 a4.hop | | | b7.slam.claw | b1", tune(28, 32, 26, 7, quake(.58, { icon: "shield", summary: "Jumps and drives a claw into the floor. A geode splits open under the target." }))],
+      ["geode-slam", "Geode Slam", "Stone", "a1 a4.hop | | | b7.slam.claw | b1", tune(28, 32, 26, 7, quake(.58, { icon: "shield", summary: "Jumps and drives a claw into the floor. A geode splits open under the opponent." }))],
       ["starcore-cannon", "Starcore Cannon", "Cosmic", "a6 b4.turn a1 | | | b5.recoil | b1", tune(45, 43, 34, 10, shot([.58], { duration: 1.6, projectileSpeed: .9, summary: "Everything the tail has stored, out of one shard, all at once." }))],
     ],
     look: { style: "crystal", muzzle: .30, home: "cosmic" }, feet: 2.9,
@@ -113,7 +113,7 @@ export const NEW_LINES = {
     },
     mastery: [
       ["sun-greeting", "Sun Greeting", "Flora", "a6 | | | b6.rise | b8 b1", tune(15, 0, 16, 14, focus({ icon: "leaf", weather: "sun", heal: .06, summary: "Arms up, face to the sky. Restores 6% HP and brings sunlight for 12 seconds." }))],
-      ["cyclone-frond", "Cyclone Frond", "Wind", "a1 | | b4.twirl | b5.twirl.tail b4.twirl.tail | b1", tune(28, 31, 25, 6.5, hold([.36, .56], { icon: "step", motion: "tail", push: .08, duration: 1.25, profile: { reach: .35 }, summary: "Two full turns with the tail out. The second one throws the target back." }))],
+      ["cyclone-frond", "Cyclone Frond", "Wind", "a1 | | b4.twirl | b5.twirl.tail b4.twirl.tail | b1", tune(28, 31, 25, 6.5, hold([.36, .56], { icon: "step", motion: "tail", push: .08, duration: 1.25, profile: { reach: .35 }, summary: "Two full turns with the tail out. The second one throws the opponent back." }))],
       ["forest-fury", "Forest Fury", "Flora", "a1 | a3 dash | b1 | a2.jab.punch b2.jab.punch b5.sweep.tail b7.fly.kick | b1", tune(45, 42, 33, 9.5, run([.28, .42, .58, .78], { icon: "leaf", duration: 1.6, summary: "Fist, fist, tail, kick. The whole forest, one after another." }))],
     ],
     look: { style: "leaf", muzzle: .30, home: "flora" }, feet: 3, stages: [],
@@ -134,7 +134,7 @@ export const NEW_LINES = {
       native("Crystal Rush", "Cosmic", 18, 18, 3.5, run([.54], { category: "Special", clip: "heavy", icon: "swords", motion: "rush", duration: 1.05, profile: { reach: .20 }, summary: "Glides in behind its own crystals and cuts straight through." })),
       native("Refraction Ray", "Cosmic", 23, 24, 4.5, shot([.50], { motion: "breath", duration: 1.35, summary: "Focuses light through the forehead gem into one long beam." })),
       native("Shard Orbit", "Stone", 25, 25, 6, hold([.36, .56], { category: "Special", icon: "burst", motion: "nova", duration: 1.15, profile: { reach: .34 }, summary: "Sets its crystals spinning. Anyone inside the ring is cut twice." })),
-      native("Crystal Resonance", "Stone", 30, 32, 7.5, quake(.60, { icon: "burst", duration: 1.35, effect: { syncDrain: 8 }, summary: "One clear note. Crystals ring out of the ground under the target and shake its Sync." })),
+      native("Crystal Resonance", "Stone", 30, 32, 7.5, quake(.60, { icon: "burst", duration: 1.35, effect: { syncDrain: 8 }, summary: "One clear note. Crystals ring out of the ground under the opponent and shake its Sync." })),
     ],
     tracks: {
       ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "b1", charge: "a1", tempo: 1.8, floats: true,
@@ -162,7 +162,7 @@ export const NEW_LINES = {
     ability: ["Ghost Fire", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
     abilities: [
       ["left-behind", "Left Behind", "Slipping past an attack leaves an illusion standing there. The next attack hits it instead.", { on: [{ event: "dodge", every: 10, do: { boost: { decoys: 1, left: 6 } } }] }],
-      ["last-laugh", "Last Laugh", "Attacks hit 20% harder while the target is below a third of its HP.", { while: [{ when: { foeHpBelow: .34 }, power: 1.2 }] }],
+      ["last-laugh", "Last Laugh", "Attacks hit 20% harder while the opponent is below a third of its HP.", { while: [{ when: { foeHpBelow: .34 }, power: 1.2 }] }],
     ],
     basic: { name: "Pickpocket Claws", contacts: [.42, .62], duration: 1, motion: "claws", category: "Physical", summary: "Two quick swipes, a tail or a kick. Whatever is funniest." },
     charged: "Ambush Drop", burst: "Playful Illusion",
@@ -185,11 +185,11 @@ export const NEW_LINES = {
     mastery: [
       ["playful-copies", "Playful Copies", "Dark", "b4.twirl | | | b6.rise | b6 b1", tune(15, 0, 20, 14, focus({ icon: "step", boost: { decoys: 2, left: 9 }, summary: "Now there are three of him. The next two attacks hit an illusion and do nothing. Soul Bursts and attacks through the ground still find the real one." }))],
       // What the staff can do (the creator, Jan 1). Only Malakuro has one, so these wait for it (fx/staff.js).
-      ["phantom-cage", "Phantom Cage", "Dark", "a6 | | | b3.brace | b1", tune(45, 14, 32, 14, shot([.34], { needs: 3, since: 334, icon: "shield", motion: "cage", duration: 1.15, projectileSpeed: 2.2, effect: { condition: "cage", duration: 2.4 }, summary: "Points the staff and fires a thin beam. Whoever it hits is locked in a cage of ghost fire for 2.4 seconds, and can only guard. Guard or step, and there is no cage." }))],
-      ["keepers-trance", "Keeper’s Trance", "Dark", "a6 | | | b6.brace | b1", tune(55, 0, 12, 18, focus({ needs: 3, since: 334, icon: "burst", lift: .15, contacts: [.62], duration: 1.9, aura: 45, boost: { decoys: 2, power: 1.15, left: 10 }, summary: "Sits down on nothing at all and closes his eyes. Gives back 45 Aura, puts two illusions beside him and makes his attacks hit 15% harder for 10 seconds. Hit him first, and he gets none of it." }))],
-      ["hall-of-masks", "Hall of Masks", "Dark", "a6 | | | b6.rise | b1", { ...tune(72, 48, 40, 12, quake(.44, { needs: 3, since: 334, icon: "burst", hall: true, contacts: [.44, .58, .72], duration: 2.1, effect: { syncDrain: 8 }, summary: "Five masks come out of the dark, all around you, and every one of them has his staff. Two fire, then two more, then the last one. Which one is real? None of them." })), late: 72 }],
-      ["five-seasons", "Five Seasons", "Neutral", "a6 | | | b3.recoil b2.recoil a5.recoil b3.recoil a2.recoil | b1", { ...tune(74, 84, 62, 18, shot([.10, .28, .46, .64, .82], { needs: 3, since: 334, icon: "burst", motion: "seasons", seasons: true, duration: 4.4, projectileSpeed: .95, profile: { armor: 1 }, summary: "Five swings of the staff, one after another: a whirlwind, a tidal wave, a wall of thorns, a boulder and a bolt of lightning. Each is an attack of its own, with its own element and its own effect. There’s time between them to guard, step or hit back." })), late: 74 }],
-      ["creepy-chorus", "Creepy Chorus", "Dark", "b6 | | | b6.rise | b1", tune(28, 30, 26, 7, quake(.56, { icon: "burst", effect: { syncDrain: 10 }, summary: "One laugh, out of the floor, the walls and right behind the target. Shakes its Sync badly." }))],
+      ["phantom-cage", "Phantom Cage", "Dark", "a6 | | | b3.brace | b1", tune(45, 14, 32, 14, shot([.34], { needs: 3, since: 334, icon: "shield", motion: "cage", duration: 1.15, projectileSpeed: 2.2, effect: { condition: "cage", duration: 2.4 }, summary: "The user fires a thin beam from the staff. If it hits, the opponent is locked in a cage for 2.4 seconds and can only guard. The opponent can guard or step to avoid it." }))],
+      ["keepers-trance", "Keeper’s Trance", "Dark", "a6 | | | b6.brace | b1", tune(55, 0, 12, 18, focus({ needs: 3, since: 334, icon: "burst", lift: .15, contacts: [.62], duration: 1.9, aura: 45, boost: { decoys: 2, power: 1.15, left: 10 }, summary: "The user floats and meditates. You get 45 Aura back, two illusions, and 15% stronger attacks for 10 seconds. If the opponent hits you before it’s finished, you get nothing." }))],
+      ["hall-of-masks", "Hall of Masks", "Dark", "a6 | | | b6.rise | b1", { ...tune(72, 48, 40, 12, quake(.44, { needs: 3, since: 334, icon: "burst", hall: true, contacts: [.44, .58, .72], duration: 2.1, effect: { syncDrain: 8 }, summary: "Five illusions of the user surround the opponent, each with a staff. Two fire, then two more, then the last one." })), late: 72 }],
+      ["five-seasons", "Five Seasons", "Neutral", "a6 | | | b3.recoil b2.recoil a5.recoil b3.recoil a2.recoil | b1", { ...tune(74, 84, 62, 18, shot([.10, .28, .46, .64, .82], { needs: 3, since: 334, icon: "burst", motion: "seasons", seasons: true, duration: 4.4, projectileSpeed: .95, profile: { armor: 1 }, summary: "Five attacks, one after another: wind, water, thorns, rock and lightning. Each has its own element and effect. The opponent has time to guard, step or hit back in between." })), late: 74 }],
+      ["creepy-chorus", "Creepy Chorus", "Dark", "b6 | | | b6.rise | b1", tune(28, 30, 26, 7, quake(.56, { icon: "burst", effect: { syncDrain: 10 }, summary: "One laugh, out of the floor, the walls and right behind the opponent. Shakes its Sync badly." }))],
       ["silent-inferno", "Silent Inferno", "Fire", "a1 a1 | a3 dash | b4.twirl | a2.jab.claw b2.hop>b7.slam.claw a5.sweep.tail b7.fly.claw | b1", tune(45, 42, 34, 10, run([.30, .44, .58, .76], { icon: "fire", category: "Special", motion: "claws", duration: 1.6, copies: 2, summary: "No laugh this time. Four hits from three shadows, and the fire arrives after." }))],
     ],
     look: { style: "wisp", muzzle: .28, home: "dark" }, feet: 2.5,
@@ -203,7 +203,7 @@ export const NEW_LINES = {
     notes: "Impish and curious. It loves to snatch shiny things and vanish. If your Aura feels light, check its tail.",
     ability: ["Sticky Fingers", { cooldown: .94 }, "Techniques recover 6% faster."],
     abilities: [
-      ["shiny-things", "Shiny Things", "It collects. Each attack that lands steals 3 Aura from the target and keeps it.", { on: [{ event: "hit", do: { aura: 3, foe: { aura: 3 } } }] }],
+      ["shiny-things", "Shiny Things", "It collects. Each attack that lands steals 3 Aura from the opponent and keeps it.", { on: [{ event: "hit", do: { aura: 3, foe: { aura: 3 } } }] }],
       ["gone-already", "Gone Already", "Slipping past an attack makes it 25% faster and its next hit 25% stronger for 4 seconds.", { on: [{ event: "dodge", do: { boost: { power: 1.25, speed: 1.25, left: 4, hits: 1 } } }] }],
     ],
     basic: { name: "Snatch", contacts: [.44, .64], duration: 1, motion: "ram", category: "Physical", summary: "A headbutt, a nip or a flick of the tail, and something of yours is missing." },
@@ -211,7 +211,7 @@ export const NEW_LINES = {
     burstSpec: { contacts: [.34, .50, .70], motion: "claws", element: "Dark", duration: 2.1, profile: { range: "Mid", reach: .22, travel: .6 } },
     techniques: [
       native("Shade Bite", "Dark", 19, 18, 3.5, run([.42, .62], { icon: "paw", motion: "claws", duration: 1.1, summary: "Darts in, bites, and bites again to check whether that was real gold." })),
-      native("Evil Eye", "Dark", 22, 23, 4.5, shot([.50], { motion: "breath", duration: 1.3, effect: { syncDrain: 6 }, summary: "Stares. The stare arrives as a beam and shakes the target’s Sync." })),
+      native("Evil Eye", "Dark", 22, 23, 4.5, shot([.50], { motion: "breath", duration: 1.3, effect: { syncDrain: 6 }, summary: "Stares. The stare arrives as a beam and shakes the opponent’s Sync." })),
       native("Tail Flicker", "Fire", 23, 23, 5.5, hold([.42], { icon: "fire", motion: "tail", duration: 1.05, summary: "Swings the burning end of its tail at whoever came to take their things back." })),
       native("Light Fingers", "Dark", 27, 29, 7.5, run([.36, .52, .70], { icon: "step", category: "Special", motion: "rush", duration: 1.25, effect: { auraDrain: 10 }, summary: "Three passes, three pockets. Drains 10 Aura." })),
     ],
@@ -262,7 +262,7 @@ export const NEW_LINES = {
     },
     mastery: [
       ["feed-the-dark", "Feed the Dark", "Dark", "b6 | | | b6.rise | b1", tune(15, 0, 15, 13, focus({ icon: "burst", boost: { power: 1.2, left: 7 }, summary: "Roars until every shadow in the arena leans its way. Hits 20% harder for 7 seconds." }))],
-      ["black-ring", "Black Ring", "Dark", "a6 b6 | | | a4.hop b6.rise | b1", tune(28, 32, 26, 7, quake(.58, { icon: "burst", effect: { condition: "slow", duration: 3 }, summary: "A ring of shadow closes round the target’s feet and holds on. Slows." }))],
+      ["black-ring", "Black Ring", "Dark", "a6 b6 | | | a4.hop b6.rise | b1", tune(28, 32, 26, 7, quake(.58, { icon: "burst", effect: { condition: "slow", duration: 3 }, summary: "A ring of shadow closes round the opponent’s feet and holds on. Slows." }))],
       ["lights-out", "Lights Out", "Dark", "a1 a6 | a3 dash | b4.twirl | a2.jab.punch a5.sweep.tail b2.hop>a2.slam.punch b7.fly.kick | b1", tune(45, 43, 34, 10, run([.30, .44, .60, .78], { icon: "swords", duration: 1.6, summary: "Fist, tail, fist, heel. By the last one nobody can see what is hitting them." }))],
     ],
     look: { style: "shadow", muzzle: .30, home: "dark" }, feet: 2.8, stages: [],
@@ -283,7 +283,7 @@ export const NEW_LINES = {
       native("Glow Punch", "Light", 19, 18, 3.5, run([.40, .60], { icon: "paw", duration: 1.05, summary: "A bright straight and a brighter uppercut." })),
       native("Daybeam", "Light", 23, 23, 4.5, shot([.50], { motion: "breath", duration: 1.3, summary: "Holds up both paws and lets the morning through." })),
       native("Halo Tail", "Light", 24, 24, 6, hold([.42], { motion: "tail", duration: 1.05, category: "Special", push: .08, summary: "One full turn, one ring of light. Pushes back whoever was inside it." })),
-      native("Kindle", "Light", 26, 30, 8, quake(.58, { drain: .4, duration: 1.35, summary: "Morning breaks through the floor under the target, then comes home warm. Heals for 40% of the damage." })),
+      native("Kindle", "Light", 26, 30, 8, quake(.58, { drain: .4, duration: 1.35, summary: "Morning breaks through the floor under the opponent, then comes home warm. Heals for 40% of the damage." })),
     ],
     tracks: {
       ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "b4", charge: "a6", tempo: 3.4,
@@ -309,7 +309,7 @@ export const NEW_LINES = {
     ability: ["Cryo Divinity", { auraCost: .94 }, "Techniques consume 6% less Aura, rounded up."],
     abilities: [
       ["absolute-zero-aura", "Absolute Zero Aura", "The air around her freezes. Physical hits hurt 12% less, and whoever lands one up close is Slowed.", { while: [{ against: { category: "Physical" }, guard: .88 }], on: [{ event: "hurt", against: { category: "Physical", contact: true }, every: 4, do: { foe: { condition: "slow", duration: 3 } } }] }],
-      ["deep-winter", "Deep Winter", "Attacks hit 15% harder while the target is Slowed.", { while: [{ when: { foeCondition: "slow" }, power: 1.15 }] }],
+      ["deep-winter", "Deep Winter", "Attacks hit 15% harder while the opponent is Slowed.", { while: [{ when: { foeCondition: "slow" }, power: 1.15 }] }],
     ],
     basic: { name: "Crown Dive", contacts: [.36, .62], duration: 1.1, motion: "combo", category: "Special", summary: "Glides in and drives the crystals of her crown straight through, then the tail comes round." },
     charged: "Glacier Step", burst: "Absolute Zero",
@@ -318,7 +318,7 @@ export const NEW_LINES = {
       native("Frost Ribbon", "Ice", 19, 18, 3.5, shot([.46], { motion: "wave", effect: { condition: "slow", duration: 2 }, summary: "A ribbon of cold air crosses the arena at walking pace. Slows." })),
       native("Winter’s Kiss", "Ice", 23, 24, 4.8, shot([.52], { motion: "breath", duration: 1.35, summary: "Blows it off her palm. It is not meant kindly." })),
       native("Astral Waltz", "Cosmic", 24, 24, 6, hold([.38, .58], { category: "Special", motion: "nova", duration: 1.2, effect: { condition: "slow", duration: 3 }, summary: "One turn, and small stars turn with her. Slows whoever came close." })),
-      native("Cryo Prison", "Ice", 26, 32, 9, quake(.60, { duration: 1.4, effect: { condition: "stun", duration: .9, prison: "ice" }, summary: "Spears of ice drive up out of the ground and freeze shut around the target. It can’t move until they break." })),
+      native("Cryo Prison", "Ice", 26, 32, 9, quake(.60, { duration: 1.4, effect: { condition: "stun", duration: .9, prison: "ice" }, summary: "Spears of ice drive up out of the ground and freeze shut around the opponent. It can’t move until they break." })),
     ],
     tracks: {
       ready: "b1", guard: "a7", hurt: "a8", win: "b8", dodge: "b4", charge: "a6", tempo: 1.7, floats: true,

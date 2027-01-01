@@ -6,7 +6,7 @@ import {stageRule} from './stages.js';
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export const PRISON=Object.freeze({longest:1,immunity:8,word:{ice:'FROZEN',crystal:'SEALED'}});
 export function initializeConditions(actor){actor.conditions={};actor.conditionImmunity={};actor.dotRemainder=0;}
-export function conditionLabels(actor){return [...(actor.aloft?.left>.3?['In the air']:actor.landed>0?['Landed '+Math.ceil(actor.landed)+'s']:[]),...Object.entries(actor.conditions||{}).filter(([,s])=>s.left>0).map(([id,s])=>(s.prison==='ice'?'Frozen':s.prison?'Sealed':id==='blind'?BLIND[s.level].name:CONDITION_RULES[id].name)+' '+Math.ceil(s.left)+'s')];}
+export function conditionLabels(actor){return [...(actor.aloft?.left>.3?[actor.aloft.left===Infinity?'Flying':'Flying '+Math.ceil(actor.aloft.left)+'s']:actor.landed>0?['Landed '+Math.ceil(actor.landed)+'s']:[]),...Object.entries(actor.conditions||{}).filter(([,s])=>s.left>0).map(([id,s])=>(s.prison==='ice'?'Frozen':s.prison?'Sealed':id==='blind'?BLIND[s.level].name:CONDITION_RULES[id].name)+' '+Math.ceil(s.left)+'s')];}
 const on=(actor,id)=>actor.conditions?.[id]?.left>0;
 // Nothing it presses does anything: stunned, stuck in ice or crystal, or fast asleep.
 export const helpless=actor=>on(actor,'stun')||on(actor,'sleep');

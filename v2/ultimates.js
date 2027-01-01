@@ -5,7 +5,7 @@ export const ULTIMATE_LEVEL = 90;
 const big = (id, name, element, grand, summary, rest = {}) => ({ id: "ultimate-" + id, name, element, category: "Special", power: 60, cost: 58, cooldown: 22, level: ULTIMATE_LEVEL, late: ULTIMATE_LEVEL, accuracy: 1, available: true, ultimate: true, patient: true, clip: "cast", kind: "area", icon: "burst", motion: "field", grand, grandScale: .95, contacts: [.40], duration: 1.9, profile: { range: "Area", travel: 0 }, summary, ...rest });
 export const ULTIMATES = Object.freeze(Object.fromEntries([
   big("fire", "World Furnace", "Fire", "furnace", "Three pillars of fire, one after another, all the way up to the clouds. Burns.", { icon: "fire", effect: { condition: "burn", duration: 4 } }),
-  big("water", "The Whole Ocean", "Water", "deluge", "The sea stands up, and then it lies down again on the target. Soaks.", { icon: "water", effect: { condition: "slow", duration: 5 } }),
+  big("water", "The Whole Ocean", "Water", "deluge", "The sea stands up, and then it lies down again on the opponent. Soaks.", { icon: "water", effect: { condition: "slow", duration: 5 } }),
   big("flora", "World Tree", "Flora", "worldtree", "A tree as old as the world, and it only needs a second to grow.", { icon: "leaf" }),
   big("wind", "Sky Without End", "Wind", "skybreak", "Three tornadoes become one, and nothing stays on the ground.", { icon: "step", push: .08 }),
   big("thunder", "Thunder Court", "Thunder", "court", "Clouds first. Then every bolt in them, in the same place. Stuns.", { icon: "bolt", effect: { condition: "stun", duration: .6 } }),
@@ -13,7 +13,7 @@ export const ULTIMATES = Object.freeze(Object.fromEntries([
   big("steel", "Ten Thousand Swords", "Steel", "armory", "Every sword that was ever lost comes back at once. Leaves a Cut.", { category: "Physical", icon: "swords", effect: { condition: "cut", duration: 6 } }),
   big("light", "First Morning", "Light", "firstlight", "The very first sunrise, one more time, on one spot.", { effect: { syncDrain: 10 } }),
   big("dark", "Longest Night", "Dark", "longnight", "The lights go out. Two eyes open, very high up, and then the hands come down.", { effect: { auraDrain: 12 } }),
-  big("cosmic", "Cosmic Meteor Shower", "Cosmic", "meteors", "Look up. Nine meteors, straight from space, and every one of them knows where you are.", { contacts: [.34, .44, .54, .60], duration: 2.3 }),
+  big("cosmic", "Cosmic Meteor Shower", "Cosmic", "meteors", "Nine meteors, straight from space, and every one of them finds the opponent.", { contacts: [.34, .44, .54, .60], duration: 2.3 }),
   big("ice", "Age of Ice", "Ice", "iceage", "A whole winter, in one second. Slows.", { icon: "water", effect: { condition: "slow", duration: 5 } }),
   big("neutral", "Soul of the World", "Neutral", "soulquake", "No element at all. Only Aura, and all of it."),
 ].map(t => [t.element, t])));

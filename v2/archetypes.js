@@ -46,12 +46,12 @@ const KITS = {
     3: melee([.5], { name: "Comet Kick", element: "Light", icon: "step", motion: "kick", duration: 1.1, profile: { range: "Close", reach: .16, travel: .62, approachSpeed: 1.35 }, summary: "A long flying kick that crosses the arena feet first, with light streaming off the heel." }),
   },
   droplet: {
-    3: stand([.42], { name: "Frost Punch", element: "Ice", icon: "paw", motion: "punch", duration: 1.1, cost: 27, profile: { reach: .32 }, effect: { condition: "slow", duration: 3 }, summary: "Freezes his fist solid, plants his feet and throws one straight punch. A clean hit leaves the target Slowed." }),
+    3: stand([.42], { name: "Frost Punch", element: "Ice", icon: "paw", motion: "punch", duration: 1.1, cost: 27, profile: { reach: .32 }, effect: { condition: "slow", duration: 3 }, summary: "Freezes his fist solid, plants his feet and throws one straight punch. A clean hit leaves the opponent Slowed." }),
   },
   sproutodon: {
     0: stand([.40], { name: "Vine Lash", cost: 14, profile: { range: "Mid", reach: .34 }, summary: "Whips his head and cracks a vine across the space in front of him." }),
-    2: ground(.62, { name: "Vine Snare", clip: "cast", motion: "field", summary: "Stomps one foot. Vines burst up under the target and hold on." }),
-    3: melee([.46], { name: "Timber Ram", icon: "leaf", motion: "ram", duration: 1.25, power: 32, cost: 24, push: .08, profile: { range: "Close", reach: .16, travel: .56, approachSpeed: .8, armor: 2 }, summary: "Lowers his head and walks straight through your attack. It’s slow, and it’s very hard to stop. Pushes back on a clean hit." }),
+    2: ground(.62, { name: "Vine Snare", clip: "cast", motion: "field", summary: "Stomps one foot. Vines burst up under the opponent and hold on." }),
+    3: melee([.46], { name: "Timber Ram", icon: "leaf", motion: "ram", duration: 1.25, power: 32, cost: 24, push: .08, profile: { range: "Close", reach: .16, travel: .56, approachSpeed: .8, armor: 2 }, summary: "Lowers his head and walks straight through the opponent’s attack. It’s slow, and it’s very hard to stop. Pushes back on a clean hit." }),
   },
   umbrelette: {
     moves: { 1: "Rising Crescent" },
@@ -60,7 +60,7 @@ const KITS = {
   },
   flarepaw: { moves: { 1: "Furnace Breath" } },
   voltkit: {
-    0: { name: "Thunder Claws", summary: "Rears up and drags two charged claws across the target." },
+    0: { name: "Thunder Claws", summary: "Rears up and drags two charged claws across the opponent." },
     3: stand([.40, .58], { name: "Arc Discharge", category: "Special", icon: "bolt", motion: "nova", duration: 1.15, cost: 25, profile: { reach: .33 }, summary: "Arches his back and lets everything go at once. Lightning fills the space around him, twice." }),
   },
   pangnor: {
@@ -73,13 +73,13 @@ const KITS = {
   sparail: {
     1: { category: "Special", summary: "Snaps both wings forward and throws hardened steel feathers." },
     2: stand([.36, .56], { name: "Thunder Slicer", clip: "strike", icon: "swords", motion: "wing", duration: 1.1, cost: 23, profile: { reach: .33 }, summary: "Holds its ground and cuts twice with lightning along both wings, the second out of a full spin." }),
-    3: melee([.54], { name: "Talon Dive", icon: "step", motion: "dive", duration: 1.15, summary: "Climbs, folds its wings and drops onto the target in a bolt of lightning, talons first." }),
+    3: melee([.54], { name: "Talon Dive", icon: "step", motion: "dive", duration: 1.15, summary: "Climbs, folds its wings and drops onto the opponent in a bolt of lightning, talons first." }),
   },
   lambeau: {
     moves: { 2: "Wool Roller" },
     1: melee([.54], { name: "Wool Roller", icon: "paw", motion: "roll", duration: 1.1, profile: { armor: 1, reach: .15, travel: .6 }, summary: "Tucks in its legs and bowls forward as one big ball of wool." }),
     2: stand([.37], { name: "Tidal Crash", icon: "paw", motion: "slam", duration: 1.2, cost: 23, push: .07, profile: { reach: .32, armor: 2 }, summary: "Puffs up huge, bounces on the spot and belly-flops on anyone who came too close." }),
-    3: ground(.58, { name: "Foam Quake", icon: "burst", motion: "stomp", summary: "Rears up and stamps both hooves. Foam erupts from the ground where the target stood." }),
+    3: ground(.58, { name: "Foam Quake", icon: "burst", motion: "stomp", summary: "Rears up and stamps both hooves. Foam erupts from the ground where the opponent stood." }),
   },
   glintcub: {
     2: melee([.54], { icon: "paw", motion: "bite", duration: 1.05, summary: "A pounce that ends in a sun-bright bite." }),
@@ -87,24 +87,24 @@ const KITS = {
   },
   lavyke: {
     0: { category: "Special", summary: "Drops to all fours, sets itself on fire and bursts forward. It’s the flames that hurt." },
-    2: melee([.44, .64], { clip: "strike", category: "Special", icon: "fire", motion: "wing", duration: 1.2, profile: { range: "Mid", reach: .22, travel: .55 }, summary: "Beats the target with both molten wings. Power is shared across the two hits." }),
+    2: melee([.44, .64], { clip: "strike", category: "Special", icon: "fire", motion: "wing", duration: 1.2, profile: { range: "Mid", reach: .22, travel: .55 }, summary: "Beats the opponent with both molten wings. Power is shared across the two hits." }),
   },
   pufflet: {
     0: { name: "Tail Fan", clip: "cast", kind: "projectile", category: "Special", icon: "step", motion: "wave", push: .07, summary: "Whirls around and fans a wall of wind off its tail. Pushes back on a clean hit." },
-    2: { name: "Cyclone Tumble", category: "Special", motion: "roll", summary: "Somersaults inside its own spinning gale and tumbles into the target." },
+    2: { name: "Cyclone Tumble", category: "Special", motion: "roll", summary: "Somersaults inside its own spinning gale and tumbles into the opponent." },
     3: stand([.36, .56], { name: "Whirlwind", category: "Special", icon: "step", motion: "nova", duration: 1.1, cost: 25, push: .08, profile: { reach: .32 }, summary: "Spins on the spot until the air around it becomes a whirlwind. Throws back anyone who ran in." }),
   },
   budzap: { 1: { category: "Special", motion: "tail", cost: 18, summary: "Cracks its flower-bud tail like a whip and discharges on contact." } },
   chipcub: {
     0: stand([.36], { name: "Stone Crush", icon: "shield", motion: "slam", duration: 1.1, cost: 14, profile: { reach: .32, armor: 2 }, summary: "Rears up on its hind legs and falls on whoever is in front with its whole body." }),
     1: { category: "Special" },
-    3: ground(.58, { name: "Crag Burst", icon: "burst", motion: "stomp", summary: "Slams both paws down. The ground cracks open under the target." }),
+    3: ground(.58, { name: "Crag Burst", icon: "burst", motion: "stomp", summary: "Slams both paws down. The ground cracks open under the opponent." }),
   },
   zapolotl: { 1: { category: "Special", motion: "swim", summary: "Corkscrews forward through an electrified current." } },
   nimbli: {
     3: stand([.36, .56], { name: "Moon Orbit", category: "Special", icon: "burst", motion: "nova", duration: 1.1, cost: 24, profile: { reach: .34 }, summary: "Twirls while two little moons circle it. Anyone inside the orbit is hit twice." }),
   },
-  uvee: { 3: { category: "Special", summary: "Spins inside a ring of its own ribbons and glides through the target as pure Aether." } },
+  uvee: { 3: { category: "Special", summary: "Spins inside a ring of its own ribbons and glides through the opponent as pure Aether." } },
 };
 // The held attack and the Soul Burst, where they are not a plain run-in.
 export const CHARGED_SPEC = {
@@ -141,11 +141,11 @@ const BASIC = {
 };
 // What each remaining move actually looks like, for the move list.
 const SUMMARY = {
-  miko: { 0: "Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits.", 2: "Turns its back, then whips a high roundhouse kick through the target." },
+  miko: { 0: "Jab, cross, double punch, then a spinning roundhouse. Power is shared across four hits.", 2: "Turns its back, then whips a high roundhouse kick through the opponent." },
   flarepaw: { 0: "Four burning paw strikes, one after another: high, left, right, low.", 1: "Cups fire at the hip and pushes it out with one paw.", 2: "Takes a deep breath and roars out a spiral of flame.", 3: "Spins in and lands three heavy flaming paw strikes, one after another." },
   droplet: { 1: "Lowers a shoulder and charges behind a spinning water wheel.", 2: "Twirls on one foot and flicks a cluster of bubbles." },
   sproutodon: { 1: "Fills his cheeks and spits one heavy seed. It hits like a rock." },
-  voltkit: { 1: "Arches its back, then fires a bolt off its tail.", 2: "Leaps straight up and drops on the target claws first." },
+  voltkit: { 1: "Arches its back, then fires a bolt off its tail.", 2: "Leaps straight up and drops on the opponent claws first." },
   pufflet: { 1: "One huge breath in, one hard gust out." },
   uvee: { 0: "Gathers starlight at the chest and pushes it out.", 1: "Sweeps an arm and sends a tall crescent. Pushes back on a clean hit.", 2: "Raises both hands behind a ribbon mirror. Well-timed, it sends a blast back." },
   sparail: { 0: "Drops flat and streaks along the ground into a beak jab." },

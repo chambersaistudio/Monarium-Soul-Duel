@@ -9,7 +9,7 @@ export const MOVE_TYPES = Object.freeze({
   stand: { label: "Counter", hint: "Stays put and hits anyone close. Use it as they run in for extra damage." },
   mid: { label: "Mid-range", hint: "Stays put and reaches halfway across the arena." },
   long: { label: "Long range", hint: "Stays put and attacks from across the arena." },
-  ground: { label: "Ground strike", hint: "Stays put and hits the ground under the target." },
+  ground: { label: "Ground strike", hint: "Stays put and hits the ground under the opponent." },
   guard: { label: "Guard", hint: "Blocks to take less damage." },
   heal: { label: "Support", hint: "Heals, powers up or changes the weather." },
 });

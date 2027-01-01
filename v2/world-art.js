@@ -78,7 +78,7 @@ function weather(ctx, w, h, t, sky) {
   ctx.restore();
   if (sky === "storm") { ctx.save(); ctx.strokeStyle = "rgba(220,236,255,.4)"; ctx.lineWidth = 1.2; ctx.beginPath(); for (let i = 0; i < 90; i++) { const x = wrap(i * .6180339 - t * .2) * w * 1.1, y = wrap(i * .377 + t * 1.5) * h; ctx.moveTo(x, y); ctx.lineTo(x - h * .008, y + h * .032); } ctx.stroke(); ctx.restore(); }
 }
-export function drawBackdrop(ctx, width, height, time = 0, mode = "battle", sky = "") {
+export function drawBackdrop(ctx, width, height, time = 0, mode = "battle", sky = "", view = null) {
   const title = mode === "title",
     tall = width < height;
   let image;
@@ -105,7 +105,12 @@ export function drawBackdrop(ctx, width, height, time = 0, mode = "battle", sky 
       y = (height - dh) * (title ? 0.5 : tall ? 0.55 : 0.68);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
+    // The camera moved back: what is far away shrinks less than what is near, never so far that
+    // there is nothing above or below, and past its edges the court simply goes on.
+    const back = view?.z < 1 ? Math.max(1 - (1 - view.z) * .7, view.y / Math.max(1, view.y - y), (height - view.y) / Math.max(1, y + dh - view.y)) : 1;
+    if (back < 1) { ctx.translate(width / 2, view.y); ctx.scale(back, back); ctx.translate(-width / 2, -view.y); }
     ctx.translate(x, y);
+    if (back < 1) for (const at of [0, 2 * dw]) { ctx.save(); ctx.translate(at, 0); ctx.scale(-1, 1); ctx.drawImage(image, 0, 0, dw, dh); ctx.restore(); }
     ctx.drawImage(image, 0, 0, dw, dh);
     if (!title) arenaFalls(ctx, dw, dh, tall, time);
     for (let i = 0; i < 20; i++) {

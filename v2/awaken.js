@@ -7,7 +7,7 @@
 //   drain  Aura per second · after: what it costs when it is over · skin: another body
 export const AWAKENINGS = Object.freeze({
   peblune: { id: "asteroid-belt", name: "Asteroid Belt", icon: "shield", time: 16, when: { hpBelow: .5 }, rocks: 6, boost: { speed: 1.12 }, hint: "At half HP",
-    summary: "Below half health, a small belt of rocks starts to turn around it for 16 seconds. Every rock takes 5% off the damage, and every attack throws one at the target." },
+    summary: "Below half health, a small belt of rocks starts to turn around it for 16 seconds. Every rock takes 5% off the damage, and every attack throws one at the opponent." },
   astriven: { id: "divine-resonance", name: "Divine Resonance", icon: "burst", time: 12, when: { syncAbove: 85, auraAbove: 70 }, skin: "astriven-divine", drain: 7.5, special: 1.22, boost: { speed: 1.1, guard: .92 }, hint: "85 Sync and 70 Aura",
     after: { rest: 4, weak: .85, left: 8 }, summary: "With 85 Sync and 70 Aura, the third eye opens for 12 seconds: Special attacks hit 22% harder. It drains Aura the whole time, and leaves Astriven tired: no Aura for 4 seconds, and softer Special attacks for 8." },
 });

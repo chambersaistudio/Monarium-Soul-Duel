@@ -1,6 +1,6 @@
 // The rules of an attack from behind: when it is away, when it comes back in, and when it is
 // home again. Both players of an online duel count the same seconds.
-export const AMBUSH = Object.freeze({ leave: .20, enter: .34, time: .52, gap: .19 });
+export const AMBUSH = Object.freeze({ leave: .22, enter: .36, time: .47, gap: .17 });
 // The moment it changes sides again, as a share of the move.
 export const backAt = act => { const end = act.contacts.at(-1); return end + (1 - end) * .42; };
 // One tick of being away. It is nowhere until it comes in, and then it is at the back of its

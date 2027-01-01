@@ -82,7 +82,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.34";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.35";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1189,7 +1189,8 @@ function readyMovies() {
 }
 // Bonuses a move or an ability has put on a fighter, short enough for the bar.
 const wakesUp = f => f.stage >= f.topStage && (!f.awakened || f.awake) ? awakeningOf(f) : null, climbs = f => f.topStage > 1 || Boolean(awakeningOf(f));
-const boostLabels = f => (f.boosts || []).map(b => b.curse ? curseLabel(b) : b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
+// The seconds in the air are already said by conditionLabels.
+const boostLabels = f => (f.boosts || []).filter(b => b.name !== "Flying").map(b => b.curse ? curseLabel(b) : b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
 // The sheets for the stages this fighter can step into, so a change never waits.
 const warmFighter = f => Promise.all([...[...Array(f.topStage)].map((_, i) => awakeningFor(stageSkin(f.id, i + 1))?.skin).filter(Boolean).map(skin => warmStage(skin, f.techniques)), warmDuel(f.id, f.techniques), ...Array.from({ length: (f.trait?.curse ? wokenStage(f) : f.topStage) - 1 }, (_, i) => warmStage(stageSkin(f.id, i + 2), f.techniques))]);
 function updateBattleHUD() {

@@ -29,11 +29,11 @@ test('Behind You leaves, can’t be touched, and hits from the other side',()=>{
  const s=make('nebul','droplet','nebul-behind-you');s.move('tech0');ticks(s,.25);s.startAction(s.e,'heavy');ticks(s,.25);assert.equal(s.p.hp,1e4);
  const g=make('nebul','droplet','nebul-behind-you');g.startAction(g.e,'guard');g.move('tech0');ticks(g,.5);assert.ok(1e4-g.e.hp<300);
 });
-test('Transparent: Physical goes through, Special hurts more, and a punch of his own ends it',()=>{
+test('Transparent: Physical goes through, Special hurts more, and it stays while he fights',()=>{
  const t=moveLibrary('nebul').find((t:any)=>t.id==='nebul-transparent') as any;assert.equal(t.boost.left,8);
  const run=(ghost:boolean,foe:string,category:string)=>{const d=make('nebul',foe,'nebul-transparent');const own=moveLibrary(foe).find((m:any)=>m.category===category&&m.power>0&&m.kind==='projectile'&&!m.needs&&m.level<=60) as any;assert.ok(own,category);d.e.techniques=[own,...d.e.techniques.slice(1)];d.e.aura=200;if(ghost){assert.ok(d.move('tech0'));ticks(d,1.6);assert.ok(d.p.boosts.some((b:any)=>b.ghost));}d.startAction(d.e,'tech0');ticks(d,1.8);return 1e4-d.p.hp;};
  assert.ok(run(false,'droplet','Physical')>0);assert.equal(run(true,'droplet','Physical'),0);const plain=run(false,'prismaris','Special'),open=run(true,'prismaris','Special');assert.ok(open>plain*1.1,`${plain} then ${open}`);
- const d=make('nebul','droplet','nebul-transparent');d.move('tech0');ticks(d,1.6);d.startAction(d.p,'strike');assert.ok(!d.p.boosts.some((b:any)=>b.ghost),'solid again');
+ const d=make('nebul','droplet','nebul-transparent');d.move('tech0');ticks(d,1.6);d.startAction(d.p,'strike');ticks(d,.9);assert.ok(d.p.boosts.some((b:any)=>b.ghost),'still smoke after a punch');assert.ok(d.e.hp<1e4,'and the punch landed');
  const e=make('nebul','droplet','nebul-transparent');e.move('tech0');ticks(e,9.5);assert.ok(!e.p.boosts.some((b:any)=>b.ghost),'and it runs out');
 });
 test('a black breath is one river: it only ever grows, holds, and then lets go of the mouth',()=>{
