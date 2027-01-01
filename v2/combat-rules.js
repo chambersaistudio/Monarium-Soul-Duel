@@ -61,7 +61,8 @@ export function attackKind(actor, action) {
   return action.move === "cast" ? "projectile" : "melee";
 }
 export function evading(actor) {
-  return actor.act?.move === "step" && actor.act.t >= COMBAT.stepStart && actor.act.t <= COMBAT.stepEnd;
+  // A Monari that runs as a shadow (`blink`) isn't there until it comes back up.
+  return actor.act?.move === "step" && actor.act.t >= COMBAT.stepStart && actor.act.t <= COMBAT.stepEnd || Boolean(actor.act?.technique?.blink && actor.act.phase === "approach");
 }
 export function combatPose(actor) {
   const a = actor.act;
@@ -97,6 +98,9 @@ export function meleeTouches(actor, target, action) {
 }
 export function areaTouches(target, action) {
   const p = combatPose(target);
+  // `sea`: the whole floor at once. `above`: it comes from the sky, so somebody in the air is in the way.
+  if (action.technique?.sea) return true;
+  if (action.technique?.above) return Math.abs(p.x - action.aimX) <= .115 + bodyOf(target);
   return Math.abs(p.x - action.aimX) <= .115 + bodyOf(target) && p.y < .035;
 }
 // Swept relative segment avoids tunnelling when either projectile OR target moves.
@@ -125,6 +129,7 @@ export function projectileRadiusFor(id, technique) {
   if (techniqueIdentity(technique) === "uvee-orbital-wave") return .09;
   if (techniqueIdentity(technique) === "seed-shot") return .045;
   if (technique?.name === "Ember Shot") return .06;
+  if (technique?.girth) return .095;
   if (technique?.spheres) return .105;
   if (technique?.motion === "slash" || (id === "miko" && !technique)) return .075;
   return id === "droplet" || id === "flarepaw" ? .075 : .065;
@@ -146,8 +151,13 @@ export function moveProfile(id, move, technique) {
       (id === "droplet" && move === "signature")) profile.armor = 2;
   if (!technique && move === "heavy") Object.assign(profile, CHARGED_SPEC[id]?.profile);
   if (!technique && move === "signature") Object.assign(profile, BURST_SPEC[id]?.profile);
-  return Object.assign(profile, technique?.profile);
+  Object.assign(profile, technique?.profile);
+  // Wind and Thunder moves are fast on everybody, however slow the Monari itself is.
+  const quick = QUICK[technique?.element]; if (quick) profile.pace = Math.max(quick.run * (["rush", "dive", "ram"].includes(technique.motion) ? 1.2 : 1), 0);
+  return profile;
 }
+const QUICK = { Wind: { run: 1.5, shot: 1.25 }, Thunder: { run: 1.65, shot: 1.4 } };
+export const shotSpeed = technique => Math.max(technique?.projectileSpeed ?? COMBAT.projectileSpeed, technique?.patient || technique?.motion === "breath" && !QUICK[technique.element] ? 0 : QUICK[technique?.element]?.shot ?? 0);
 // A melee move with no travel is planted: it waits for the opponent to come.
 export const planted = action => action?.kind === "melee" && action.profile?.travel === 0;
 const RUN_FROM = .18; // the part of a run-up before the first step

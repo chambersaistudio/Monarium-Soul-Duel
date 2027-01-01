@@ -27,7 +27,7 @@ export const TEAM_LINES = {
     moves: [["Lunar Needle", "Light", 17, 16, 3, "bolt", "A thin beam of moonlight from one fingertip. It’s very hard to dodge.", { shots: [.30], duration: .8, projectileSpeed: 1.9, motion: "beam", track: "a6 | | | a2.recoil | b1" }],
       ["Gravity Well", "Cosmic", 24, 25, 6, "sky", "Opens a small black hole under the target. It pulls them closer and Slows them.", { look: "hole", push: -.08, effect: { condition: "slow", duration: 3 } }],
       ["Orbit Kick", "Light", 24, 23, 6, "spin", "Mu spins on the spot and kicks away anyone who gets close.", { push: .08 }],
-      ["Crescent Beam", "Light", 32, 33, 8, "breath", "The moon on Mu’s forehead lights up and fires one big beam."]],
+      ["Crescent Beam", "Light", 32, 33, 8, "breath", "Mu holds the moonlight between both hands until it’s too bright to look at, and then lets go."]],
     lessons: [["mirror-halo", 15, "Mirror Halo", "Light", 0, 16, 12, "ward", "Rings of moonlight circle Mu. It takes 25% less damage for 8 seconds.", { boost: { guard: .75, left: 8 } }],
       ["heavy-moon", 28, "Heavy Moon", "Cosmic", 32, 27, 7.5, "stomp", "Mu makes the ground pull ten times harder. It drags the target closer and lowers their defense.", { category: "Special", look: "hole", push: -.08, effect: { weaken: { guard: 1.15, left: 6 } } }],
       ["gravity-pull", 38, "Come Here", "Cosmic", 26, 24, 7.5, "bolt", "Mu crooks one finger, and you fall toward it. It drags the target right up close.", { since: 327, look: "hole", push: -.30, projectileSpeed: 1.3, track: "a6 | | | a2.recoil | b1" }],
@@ -388,14 +388,16 @@ export const TEAM_LINES = {
     ability: ["Nightmare", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
     abilities: [["smell-of-fear", "Smell of Fear", "Attacks hit 20% harder when the target is below 40% health.", while_({ when: { foeHpBelow: .4 }, power: 1.2 })],
       ["form-shift", "Predator", "Every critical hit makes InferX 25% faster for 5 seconds.", on_(boost("critical", { speed: 1.25, left: 5 }))]],
-    basic: { name: "Hell Claw", element: "Dark", summary: "A claw and a bite, and neither one is a warning." }, charged: "Throat of Night", burst: "Hell Sovereign’s Verdict",
+    basic: { name: "Hell Claw", element: "Dark", summary: "A claw and a bite, and neither one is a warning." }, charged: "Throat of Night", burst: "Hell Sovereign’s Verdict", burstSpec: { kind: "projectile", shots: [.32, .44, .56, .68], motion: "breath", element: "Fire", duration: 2.2, profile: { range: "Long", travel: 0 } },
     moves: [["Shadow Slash", "Dark", 21, 18, 3.4, "combo", "Two dark cuts before you can blink."],
       ["Dark Dash", "Dark", 25, 23, 5, "rush", "It’s over there. Now it’s here.", { profile: { approachSpeed: 1.6 } }],
       ["Barbed Tail", "Steel", 24, 21, 6, "tail", "Swings a tail full of steel spikes at anyone close."],
       ["Infernal Breath", "Fire", 29, 29, 7.5, "breath", "Breathes out black fire. Burns the target.", { category: "Special", effect: { condition: "burn", duration: 4 } }]],
-    lessons: [["blood-moon", 15, "Red Glare", "Dark", 0, 15, 12, "sing", "Its eyes light up. It hits 22% harder for 8 seconds.", { boost: { power: 1.22, left: 8 } }],
+    lessons: [["blood-moon", 15, "Black Flame Vow", "Fire", 0, 24, 20, "sing", "Black fire climbs up its body and stays. For 10 seconds its Fire burns inside a black flame and hits 45% harder, and its Basic and Charged attacks are Fire too.", { icon: "fire", boost: { power: 1.45, element: "Fire", left: 10, hue: "ember" } }],
       ["infernal-reap", 28, "Infernal Reap", "Fire", 34, 27, 7, "flurry", "Three swings, each one hotter than the last."],
-      ["black-inferno", 45, "Black Inferno", "Fire", 46, 36, 10.5, "stomp", "The ground opens, and black fire comes out. Burns the target.", { category: "Special", duration: 1.7, effect: { condition: "burn", duration: 5 } }]],
+      ["black-inferno", 45, "Black Inferno", "Fire", 48, 37, 10.5, "stomp", "The ground opens, and the fire that comes out is black. Water doesn’t help. Burns the target.", { category: "Special", hue: "black", grand: "hellfire", grandScale: .86, duration: 1.8, effect: { condition: "burn", duration: 5 } }],
+      ["hells-mouth", 50, "Hell’s Mouth", "Fire", 54, 42, 13, "breath", "It opens its mouth, and hell comes out: a whole river of black fire, until everything in front of it is ash. Burns.", { category: "Special", since: 330, hue: "black", girth: 2.1, shots: [.24, .33, .42, .51, .60, .69], duration: 2.3, projectileSpeed: 1.15, effect: { condition: "burn", duration: 5 }, track: "a1 a6 | | | b5.brace | b1" }],
+      ["last-light", 38, "Last Light", "Dark", 42, 31, 8.5, "flurry", "The light goes out. InferX isn’t there anymore. Then it’s everywhere: three cuts before you find it. Nothing can touch it on the way.", { since: 330, blink: true, bold: 1.5, contacts: [.30, .44, .62], duration: 1.5, profile: { approachSpeed: 1.9 }, track: "a1 | a3 dash | a1 | a2.lunge.claw b4.twirl.claw b7.slam.claw | b1" }]],
     coverage: [["Wind", "claws"], ["Dark", "bolt"], ["Fire", "claws"], ["Stone", "dig"]], finish: ["slash", "crimson", ["shade"], ["HELL SOVEREIGN’S", "VERDICT"]],
     look: { style: "shadow", muzzle: .32, home: "dark" }, feet: 3.1, short: "Ravager Form",
     stages: [["inferx-reaper", "InferX", "It stands up, and the fight gets personal. This is the Reaper Form.", 4, { short: "Reaper Form", form: true, level: 1, rule: { power: 1.10, guard: .97, regen: .90, speed: .90, body: 1.06 } }],
@@ -421,14 +423,16 @@ const GROWN = {
   "inferx-reaper": ["inferx", "claws", {}, 2.8], "hell-sovereign": ["inferx", "claws", { ground: "fist" }, 1.9],
   // The creator's own starters and Gemora: their young forms have older sheets in another order.
   frostrend: ["droplet", "fists", { second: "lunge.kick", dive: "fist" }, 4], glaciarion: ["droplet", "fists", { second: "lunge.body", dive: "fist", ground: "fist" }, 2],
-  pyrotorch: ["flarepaw", "fists", { hand: "palm", second: "rise.palm", dive: "palm" }, 3.6], inferlore: ["flarepaw", "fists", { hand: "fist", second: "rise.fist", dive: "fist", last: "c4.lunge.kick" }, 2.6],
+  pyrotorch: ["flarepaw", "fists", { hand: "palm", second: "hop>a2.slam.palm", dive: "palm" }, 3.6], inferlore: ["flarepaw", "fists", { hand: "fist", second: "hop>a2.slam.fist", dive: "fist", last: "c4.lunge.kick" }, 2.6],
   thornadon: ["sproutodon", "claws", { second: "lunge.horn", dive: "bite" }, 2.8], sylvatitan: ["sproutodon", "claws", { second: "lunge.body", dive: "bite", ground: "fist" }, 1.8],
   umbrevane: ["umbrelette", "claws", {}, 3], umbralord: ["umbrelette", "claws", {}, 2.2], gemorax: ["gemora", "claws", {}, 2.8],
   noxvane: ["duskhare", "claws", { last: "a5.sweep.blade" }, 2.6],
 };
 // b7 on some sheets is a mouth or an overhead grip, so the dive names what lands.
 // Moves of those older lines that deserve their own staging.
+const SWORD = { "dark-blade": "s2 | s3 dash | s2 | s4.lunge.blade s6.hop>s7.slam.blade | s1 b1" };
 const STAGED = {
+  umbrevane: SWORD, umbralord: SWORD,
   ...CREW_STAGED,
   golemoss: { "mosslet-landslide-fist": "a1 a1 | a3 dash | a3 | a5.lunge.fist | b1" },
   frostrend: { "frost-pounce": "a1 | a4 leap | a4.hop | b7.slam.fist | b1" }, gemorax: { "gemora-3": "a1 b4.turn | | | b6.recoil b6.recoil b6.recoil | b1", "gemora-2": "a1 | | b4.turn | a5.sweep.tail | b1" },

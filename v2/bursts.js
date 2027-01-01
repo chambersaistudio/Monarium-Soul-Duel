@@ -17,6 +17,7 @@ export const BURSTS = {
   pyrotorch: "a2:palm c3:palm c2:kick c1:kick / breath:b5 / -",
   inferlore: "c1:punch c2:punch c4:kick c3^fist / bolt:b5,a2 / pillar>b3_fist",
   frostrend: "a2:punch b2:kick a5:tail b6^punch / - / geyser>b7>b3_fist",
+  lavyke: "a3:horn b6:tail / breath:a6,a6,a6 / -",
   glaciarion: "a2:punch b4~punch b2:fist / wave:b5 / ice>b7>b3_fist",
   thornadon: "b2:horn a2:claw a5:tail / - / bloom>b6.rise",
   sylvatitan: "a2:punch b4~fist b2:horn / breath:b5 / vines>b7>b3_fist",
@@ -89,9 +90,9 @@ export const BURSTS = {
   joltling: "a2:claw b2:horn a5:tail / - / bolt>b6.rise",
   drakolt: "a2:claw b2:horn a5:blade / breath:b5 / bolt>b6.rise",
   thundrax: "c4:axe c5^axe c7:axe c2>c3_axe / breath:b5 / thunderaxe>c8>c3_axe",
-  lunaire: "a2:beak b2:kick a5~wing / wave:c4 / eclipse>c2>c1_beak",
+  lunaire: "a2:kick b2:beak a5~wing / wave:c3 / eclipse>c1>c3_wing",
   cindralis: "- / feather:b5,a2 / pillar>b6.rise",
-  ignirith: "a2:claw b2^claw a5:tail b4~kick / breath:b5 / pillar>b7>b3_fist",
+  ignirith: "a2:claw b2:claw a5:tail b4~kick c2:horn / breath:b5 / furnace>b6.rise",
   nebul: "a2:punch b2^punch a5:tail / breath:b5 / hole>b6.rise",
   voltabby: "a2:claw b2:bite a2:claw a5:tail / - / bolt>b7_claw",
   lynxor: "a2:claw b2:bite a5:tail / breath:b5 / bolt>b6.rise",
@@ -119,9 +120,9 @@ export const BURSTS = {
   aurelle: "- / bolt:a2,b5 / beam>b6.rise",
   aurelis: "a2:wing b2:body / bolt:b5 / beam>b6.rise",
   aurelion: "a2:wing b2:body b4~wing / bolt:b5,a2 / beam>b6.rise",
-  inferx: "a2:claw b2:bite a5:tail / breath:b5 / -",
-  "inferx-reaper": "a2:claw a5:tail b2^claw b4~kick / wave:b5 / claws>b7_claw",
-  "hell-sovereign": "a2:claw b4~claw a5:tail b2^claw / breath:b5 / claws>b7_claw",
+  inferx: "a2:claw b2:bite a5:tail / breath:b5,b5 / hellfire>b6.rise",
+  "inferx-reaper": "a2:claw a5:tail b4~kick b7_claw / breath:b5,b5 / hellfire>b6.rise",
+  "hell-sovereign": "a2:claw b4~claw a5:tail b7_claw / breath:b5,b5,b5 / hellfire>b7>b3_fist",
   // The everyday Monari (3.26). Pinmant’s line keeps the sword dance it was made with.
   nubin: "a2:claw b2:bite a5:tail / breath:b5 / -",
   nubolt: "a2:claw b2:bite a5:tail b4~tail / breath:b5 / -",
@@ -194,7 +195,7 @@ export const BURSTS = {
 // Seconds: the first hit, between hits, before the shots, between shots, before the end, after it.
 const T = { hit: .17, turn: .44, shot: .30, brew: .60, rest: .60 };
 const SHARE = { open: .45, shots: .28, end: .34 };
-const LOOKS = "peak pillar geyser bolt tornado ice crystal beam claws hole bloom blades shock slash petals leafstorm vines crater tsunami typhoon storm thunderaxe eclipse".split(" ");
+const LOOKS = "peak pillar geyser bolt tornado ice crystal beam claws hole bloom blades shock slash petals leafstorm vines crater tsunami typhoon storm thunderaxe eclipse furnace hellfire".split(" ");
 const made = new Map();
 // Everything duel.js and choreo.js need to play it, or null for one without a row.
 export function burstFor(skin) {

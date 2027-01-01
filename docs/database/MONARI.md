@@ -670,7 +670,7 @@
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Flame Rush ★ | Fire | Special | Run-up | 23 | 18 | 5s | Damage only. |
+| 1 | Flame Rush ★ | Fire | Special | Run-up | 20 | 16 | 4.2s | Damage only. |
 | 3 | Lava Breath ★ | Fire | Special | Long range | 23 | 24 | 4.5s | Damage only. |
 | 7 | Lava Wing ★ | Fire | Special | Run-up | 26 | 30 | 6s | Damage only. |
 | 10 | Molten Shard ★ | Fire | Special | Long range | 30 | 34 | 8s | Damage only. |
@@ -681,12 +681,12 @@
 | 35 | Twin Pebbles | Stone | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 40 | Cinder Twins | Fire | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 45 | Dread Breath | Dark | Special | Long range | 28 | 28 | 6s | Disrupts 10 Sync |
-| 50 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
+| 50 | Cinder Dive | Fire | Special | Run-up | 33 | 26 | 7s | 100% chance to Burn for 4s |
 | 55 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 60 | Cinder Dive | Fire | Special | Run-up | 33 | 26 | 7s | 100% chance to Burn for 4s |
+| 60 | Phoenix Rush | Fire | Physical | Run-up | 41 | 31 | 9s | 100% chance to Burn for 4s |
 | 65 | Fault Field | Stone | Special | Ground strike | 26 | 30 | 7s | 100% chance to Slow for 2.5s |
 | 70 | Caldera | Fire | Special | Ground strike | 42 | 33 | 10s | 100% chance to Burn for 4s |
-| 90 | World Furnace | Fire | Special | Ground strike | 60 | 58 | 22s | 100% chance to Burn for 4s |
+| 90 | Sea of Lava | Fire | Special | Ground strike | 104 | 60 | 30s | 100% chance to Burn for 4s |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Aura Breath | Neutral | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync |
 | 999 | Aura Feather | Neutral | Special | Long range | 24 | 24 | 4.5s | Damage only. |
@@ -696,6 +696,7 @@
 | 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Heat Wave | Fire | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Scorched Ground | Fire | Special | Ground strike | 26 | 30 | 7s | 100% chance to Burn for 4s |
@@ -815,7 +816,7 @@
 | 10 | Foam Quake ★ | Water | Physical | Ground strike | 30 | 34 | 8s | Damage only. |
 | 15 | Fluff Up | Water | Status | Support | — | 13 | 13s | Damage taken −25% for 8s |
 | 20 | Foam Cannon | Water | Special | Long range | 28 | 22 | 6s | Pushes back on a clean hit |
-| 25 | Lullaby | Neutral | Status | Support | — | 22 | 16s | A guard keeps it out · 100% chance to Sleep for 2.6s |
+| 25 | Lullaby | Neutral | Status | Support | — | 20 | 11s | A guard keeps it out · 100% chance to Sleep for 2.6s |
 | 30 | Tide Bolt | Water | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 35 | Volt Rush | Thunder | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 40 | Tidal Ram | Water | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
@@ -2037,7 +2038,7 @@
 | 3 | Dark Dash ★ | Dark | Physical | Run-up | 25 | 23 | 5s | Damage only. |
 | 7 | Barbed Tail ★ | Steel | Physical | Counter | 24 | 21 | 6s | Damage only. |
 | 10 | Infernal Breath ★ | Fire | Special | Long range | 29 | 29 | 7.5s | 100% chance to Burn for 4s |
-| 15 | Red Glare | Dark | Status | Support | — | 15 | 12s | Damage +22% for 8s |
+| 15 | Black Flame Vow | Fire | Status | Support | — | 24 | 20s | Damage +45% for 10s |
 | 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
 | 25 | Gale Claw | Wind | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 | 30 | Cinder Bolt | Fire | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
@@ -2046,15 +2047,17 @@
 | 45 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 50 | Infernal Reap | Fire | Physical | Run-up | 34 | 27 | 7s | Damage only. |
 | 55 | Burrow Break | Stone | Physical | Run-up | 27 | 25 | 5.5s | Pushes back on a clean hit |
-| 60 | Crossing Talons | Dark | Physical | Run-up | 22 | 21 | 4s | Damage only. |
-| 65 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
-| 70 | Black Inferno | Fire | Special | Ground strike | 46 | 36 | 10.5s | 100% chance to Burn for 4s |
+| 60 | Last Light | Dark | Physical | Run-up | 42 | 31 | 8.5s | Damage only. |
+| 65 | Black Inferno | Fire | Special | Ground strike | 48 | 37 | 10.5s | 100% chance to Burn for 4s |
+| 70 | Hell’s Mouth | Fire | Special | Long range | 54 | 42 | 13s | 100% chance to Burn for 4s |
 | 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Crossing Talons | Dark | Physical | Run-up | 22 | 21 | 4s | Damage only. |
 | 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Raking Claw | Neutral | Physical | Run-up | 22 | 21 | 4s | Damage only. |
@@ -2158,7 +2161,7 @@
 | 10 | Silver Tail ★ | Water | Special | Counter | 25 | 23 | 6.5s | Pushes back on a clean hit |
 | 15 | Pearl Veil | Light | Status | Support | — | 15 | 12s | Damage taken −24% for 8s |
 | 20 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
-| 25 | Lullaby | Neutral | Status | Support | — | 22 | 16s | A guard keeps it out · 100% chance to Sleep for 2.6s |
+| 25 | Lullaby | Neutral | Status | Support | — | 20 | 11s | A guard keeps it out · 100% chance to Sleep for 2.6s |
 | 30 | Twin Gleams | Light | Special | Long range | 22 | 22 | 4.5s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 35 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
 | 40 | Radiant Wave | Light | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
@@ -3026,7 +3029,7 @@
 | 10 | Puddle Stomp ★ | Water | Physical | Ground strike | 26 | 24 | 7s | 100% chance to Soaked for 3s |
 | 15 | Morning Choir | Neutral | Status | Support | — | 17 | 13s | Restores 8% HP · Damage +15% for 8s |
 | 20 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
-| 25 | Lullaby | Neutral | Status | Support | — | 22 | 16s | A guard keeps it out · 100% chance to Sleep for 2.6s |
+| 25 | Lullaby | Neutral | Status | Support | — | 20 | 11s | A guard keeps it out · 100% chance to Sleep for 2.6s |
 | 30 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 35 | Rally Song | Neutral | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s |
 | 40 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
@@ -3102,7 +3105,7 @@
 | 10 | Hail Halo ★ | Ice | Special | Ground strike | 27 | 25 | 7.5s | Damage only. |
 | 15 | Moon Snow | Ice | Status | Support | — | 17 | 14s | Restores 6% HP · Brings a snowstorm for 8s |
 | 20 | Frost Dart | Ice | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
-| 25 | Lullaby | Neutral | Status | Support | — | 22 | 16s | A guard keeps it out · 100% chance to Sleep for 2.6s |
+| 25 | Lullaby | Neutral | Status | Support | — | 20 | 11s | A guard keeps it out · 100% chance to Sleep for 2.6s |
 | 30 | Twin Icicles | Ice | Special | Long range | 22 | 22 | 4.5s | Damage only. |
 | 35 | Take Flight | Wind | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s |
 | 40 | Sleet Wave | Ice | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
@@ -3681,7 +3684,7 @@
 
 **Abilities:** Static Scales (from the start), Storm Rider (unlocks at Lv. 12), Dragon’s Pride (unlocks at bond level 6)
 
-**Stages:** Joltling → Drakolt (Lv. 20, Thunder / Dark) → Thundrax (Lv. 40, Thunder / Dark)
+**Stages:** Joltling → Drakolt (Lv. 20, Thunder / Dark) → Thundrax (Lv. 40)
 
 **Always has:** Basic: Spark Scratch (Run-up) · Charged: Bolt Horn (Run-up) · Soul Burst: Black Storm Verdict (Long range)
 
@@ -3748,7 +3751,7 @@
 | 55 | Slipstream Rush | Wind | Physical | Run-up | 23 | 22 | 6.5s | Speed doesn’t matter: always this fast |
 | 60 | King of the Skies | Wind | Physical | Run-up | 46 | 35 | 10s | Target takes NaN% more damage for 6s |
 | 65 | Halo Rush | Light | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
-| 70 | Obsidian Dive | Wind | Physical | Ground strike | 52 | 40 | 14s | Damage only. |
+| 70 | Obsidian Strike | Light | Special | Ground strike | 52 | 40 | 14s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 90 | Sky Without End | Wind | Special | Ground strike | 60 | 58 | 22s | Pushes back on a clean hit |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
@@ -3815,16 +3818,16 @@
 | 3 | Choking Smoke ★ | Dark | Special | Long range | 21 | 21 | 5.4s | 100% chance to Poison for 4s |
 | 7 | Smoke Tail ★ | Dark | Physical | Counter | 23 | 20 | 5.8s | Drains 6 Aura |
 | 10 | Soot Bomb ★ | Dark | Special | Long range | 26 | 24 | 6.6s | Damage only. |
-| 15 | Thin Air | Dark | Status | Support | — | 15 | 13s | Leaves 1 illusions for 6s. Each takes one whole attack |
+| 15 | Smoke Clones | Dark | Status | Support | — | 20 | 15s | Leaves 2 illusions for 8s. Each takes one whole attack |
 | 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
 | 25 | Dream Shade | Dark | Status | Long range | — | 24 | 15s | A guard keeps it out · 100% chance to Sleep for 2.2s |
 | 30 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 35 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 40 | Night Rush | Dark | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 40 | Behind You | Dark | Physical | Run-up | 30 | 25 | 6.5s | Damage only. |
 | 45 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
-| 50 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
+| 50 | Chimney Sweep | Dark | Physical | Run-up | 33 | 26 | 7s | Damage only. |
 | 55 | Shadow Ground | Dark | Status | Support | — | 18 | 14s | Dark attacks +25% for 15s, for everyone |
-| 60 | Chimney Sweep | Dark | Physical | Run-up | 33 | 26 | 7s | Damage only. |
+| 60 | Four of Me | Dark | Physical | Run-up | 40 | 31 | 8.5s | Damage only. |
 | 65 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 70 | Blackout | Dark | Special | Ground strike | 45 | 35 | 10s | Target takes NaN% more damage for 6s |
 | 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
@@ -3834,12 +3837,14 @@
 | 999 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 999 | Dusk Palm | Dark | Physical | Run-up | 24 | 23 | 4.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Night Rush | Dark | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
 | 999 | Pulse Paw | Neutral | Physical | Run-up | 18 | 18 | 3.2s | Damage only. |
 | 999 | Rising Palm | Neutral | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 999 | Twin Pulses | Neutral | Special | Long range | 22 | 22 | 4.5s | Damage only. |
+| 999 | Twin Shadows | Dark | Special | Long range | 22 | 21 | 4.5s | Damage only. |
 | 999 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
 
 ## Ignirith
@@ -3865,17 +3870,18 @@
 | 25 | Scorch Claw | Fire | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 30 | Magma Rush | Fire | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 35 | Alloy Claw | Steel | Physical | Run-up | 22 | 21 | 4s | Damage only. |
-| 40 | Crag Claw | Stone | Physical | Run-up | 22 | 22 | 4s | Damage only. |
+| 40 | Meltdown | Fire | Status | Support | — | 24 | 20s | Damage +45% for 10s |
 | 45 | Gleam Bolt | Light | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
-| 50 | Crystal Ram | Stone | Physical | Run-up | 33 | 26 | 7.2s | Target takes 18% more damage for 6s |
+| 50 | Crag Claw | Stone | Physical | Run-up | 22 | 22 | 4s | Damage only. |
 | 55 | Crystal Ground | Stone | Status | Support | — | 18 | 14s | Stone attacks +25% for 15s, for everyone |
-| 60 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 65 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 60 | Crystal Ram | Stone | Physical | Run-up | 33 | 26 | 7.2s | Target takes 18% more damage for 6s |
+| 65 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 70 | Wake the Mountain | Fire | Special | Ground strike | 46 | 36 | 10.5s | 100% chance to Burn for 4s |
 | 90 | World Furnace | Fire | Special | Ground strike | 60 | 58 | 22s | 100% chance to Burn for 4s |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Body Rush | Neutral | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Boulder Rush | Stone | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
+| 999 | Ember Ward | Fire | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
 | 999 | Granite Palm | Stone | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |

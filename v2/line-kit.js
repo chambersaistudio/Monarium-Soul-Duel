@@ -32,8 +32,8 @@ export const SHAPES = {
   sing: [x => self(x), () => "a6 | | | b6.rise | b1"],
 };
 export const BODIES = {
-  claws: { hand: "claw", second: "rise.claw", gait: "dash" },
-  fists: { hand: "punch", second: "rise.punch", gait: "dash" },
+  claws: { hand: "claw", second: "hop>b7.slam.claw", gait: "dash" },
+  fists: { hand: "punch", second: "hop>a2.slam.punch", gait: "dash" },
   kicks: { hand: "palm", second: "lunge.kick", gait: "dash" },
   beast: { hand: "claw", second: "lunge.bite", gait: "gallop", dive: "claw" },
   winged: { hand: "claw", second: "lunge.kick", gait: "glide", dive: "body" },

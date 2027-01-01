@@ -1,12 +1,26 @@
 // What a few signature moves put around the body that does them: two small stars over two open
 // hands, fire on ten claws, the wind of a spinning top, the arcs of two blades. Drawn over the
 // fighter in duel.js; `size` is how tall it is drawn, `dir` the way it faces. Presentation only.
-import { TAU, clamp01, diamond, easeOut, phase, rand, ringStroke, smooth, softDisc } from "./kit.js";
+import { TAU, clamp01, diamond, easeOut, phase, rand, ringStroke, smooth, softDisc, lick } from "./kit.js";
 const fade = (c, k, draw) => { if (k <= 0) return; c.save(); c.globalAlpha *= Math.min(1, k); draw(); c.restore(); };
 const star = (c, x, y, r, time, n) => { softDisc(c, x, y, r * 3, "#c79bff", .7); for (const [q, color] of [[1.2, "#3a1f78"], [1, "#a66bff"], [.74, "#e9d4ff"], [.46, "#ffffff"]]) { c.fillStyle = color; c.beginPath(); c.arc(x, y, r * q, 0, TAU); c.fill(); } c.lineCap = "round"; for (let i = 0; i < 2; i++) ringStroke(c, x, y, r * 1.7, r * .5, i ? "#ffffff" : "#ffd98a", r * .14, time * 6 + n + i * 3, time * 6 + n + i * 3 + 2.3); };
 const tongue = (c, x, y, w, h, bend, color) => { c.beginPath(); c.moveTo(x - w, y); c.quadraticCurveTo(x - w * .9, y - h * .5, x + bend, y - h); c.quadraticCurveTo(x + w * 1.1, y - h * .45, x + w, y); c.closePath(); c.fillStyle = color; c.fill(); };
+// Flames that stand on the body itself, as long as the move behind them lasts.
+// `rim`: the body’s own shape in two colours, burning at the edge (drawRim in duel.js).
+export const RIM = { ember: [["#0a0306", .060, .085], ["#ff3510", .030, .040]], magma: [["#ff5a0c", .056, .085], ["#ffe98a", .026, .036]] };
+const BLAZE = { ember: { glow: "#ff2a10", far: ["#050204", "#14060a", "#7c0d12"], near: ["#050204", "#120509", "#ff4a1e"], spark: ["#ff5a2a", "#0a0406"] }, magma: { glow: "#ff8a1a", far: ["#a52304", "#ff7a14", "#ffe27a"], near: ["#c8360a", "#ffa62e", "#fffbe0"], spark: ["#ffe27a", "#ffffff"] } };
+export function drawBlaze(c, boost, x, y, size, time, front) {
+  const b = BLAZE[boost.hue]; if (!b) return; const k = Math.min(1, boost.left / .8), hot = boost.hue === "magma"; fade(c, k, () => {
+    if (!front) { softDisc(c, x, y - size * .40, size * (.66 + .04 * Math.sin(time * 5)), b.glow, hot ? .42 : .30);
+      if (hot) for (let i = 0; i < 3; i++) { const u = (time * .8 + i / 3) % 1; fade(c, .7 * (1 - u), () => ringStroke(c, x, y - size * .40, size * (.28 + .45 * u), size * (.34 + .45 * u), i % 2 ? "#fff3b8" : "#ffb04a", size * .012)); }
+      return; }
+    for (let i = 0; i < 4; i++) { const q = [-1, 1, -.36, .42][i], h = size * (.15 + .05 * Math.sin(time * 12 + i * 2.1)), px = x + q * size * .25; b.near.forEach((color, n) => lick(c, px, y + size * .012, size * (.040 - n * .011), h * (1 - n * .26), size * .025 * Math.sin(time * 9 + i), color, i % 2 ? 1 : -1)); }
+    for (let i = 0; i < 14; i++) { const q = (time * (.8 + .5 * rand(i)) + rand(i, 3)) % 1; fade(c, 1 - q, () => diamond(c, x + (rand(i, 2) - .5) * size * .8 + Math.sin(time * 4 + i) * size * .02, y - size * (.05 + .95 * q), Math.PI / 2, size * .035, size * .010, b.spark[i % 2])); }
+  });
+}
 // Destroyer Thunder: purple lightning runs over the whole body until it has burnt out.
 export function drawOvercharge(c, boost, x, y, size, time) {
+  if (boost.hue !== "violet") { drawBlaze(c, boost, x, y, size, time, true); return; }
   const k = Math.min(1, boost.left / .8), beat = Math.floor(time * 20); fade(c, k, () => {
     softDisc(c, x, y - size * .42, size * .62, "#8a2bff", .20); c.lineCap = "round"; c.lineJoin = "round";
     for (let i = 0; i < 2; i++) { const u = (time * 1.1 + i / 2) % 1; fade(c, 1 - u, () => ringStroke(c, x, y, size * (.18 + .42 * u), size * (.035 + .07 * u), i ? "#e6c4ff" : "#a044ff", size * .018)); }

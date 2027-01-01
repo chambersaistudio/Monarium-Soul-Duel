@@ -418,7 +418,7 @@ export const WILD_LINES = {
 export const WILD_GROWN = {
   raveloop: ["duskle", "winged", { second: "lunge.kick", last: "a5.sweep.wing", dive: "body", floats: true }, 4.2],
   borealune: ["mistowl", "winged", { second: "lunge.kick", last: "a5.sweep.wing", dive: "claw", ground: "stomp" }, 2.4],
-  umbraplate: ["noctolin", "claws", { second: "rise.claw", ground: "fist", dive: "claw" }, 2],
+  umbraplate: ["noctolin", "claws", { second: "hop>b7.slam.claw", ground: "fist", dive: "claw" }, 2],
   shearmantis: ["pinmant", "claws", { ...MANTIS, gait: "hop", last: "a5.sweep.blade", dive: "body" }, 2.2],
   ferrimantis: ["pinmant", "claws", { ...MANTIS, last: "a5.sweep.blade" }, 3],
   noctfel: ["shadowkit", "beast", { last: "a5.sweep.tail" }, 4],

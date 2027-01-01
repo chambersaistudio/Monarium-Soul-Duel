@@ -213,7 +213,7 @@ export function drawStrikes(c, { actor, action, reach, time, p, tools }) {
       const tip = blowAt(skin, hit), ground = ["slam", "plant"].includes(hit.motion);
       const x = tip ? Math.min(.56, Math.max(.24, tip.x * .72 + far * .28)) : far, y = tip ? -Math.max(ground ? .10 : .06, tip.up) : hit.motion === "rise" ? -.42 : hit.motion === "low" ? -.10 : ground ? -.24 : -.31;
       // Small and quick, so the drawing of the attack stays the thing you see.
-      const size = hit.effect === "tide" ? grand ? 1.06 : .88 : grand ? .92 : hit.effect === "nova" ? 1 : .74;
+      const size = hit.effect === "tide" ? grand ? 1.06 : .88 : grand ? .92 : hit.effect === "nova" ? 1 : .74 * (action.technique?.bold || 1);
       c.save(); c.translate(x, y); c.scale(size, size); c.translate(-x, -y); draw(c, q, ink, { x, y, n, tools, p, element, time, gem: GEM.has(actor.id), motion: hit.motion, low: hit.motion === "low" }); c.restore();
       if (thunder && hit.effect !== "nova") arcs(c, x, y, grand ? .28 : .20, time, q, ink, grand ? 6 : 5);
       const accent = ACCENT[GEM.has(actor.id) && element === "stone" ? "ice" : element];

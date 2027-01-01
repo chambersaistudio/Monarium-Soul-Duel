@@ -131,7 +131,7 @@ export const PILLAR_LINES = {
     look: { style: "stone", muzzle: .32, home: "stone" }, feet: 3.6, stages: [],
   }),
   "vivix-flora": line("fists", {
-    name: "Flora Vivix", elements: ["Flora"], role: "Garden fighter", taxonomy: "Feral", color: "#8fd43a", fx: "flora", archetype: "Balanced", tempo: 4, body: { second: "rise.punch", dive: "kick" },
+    name: "Flora Vivix", elements: ["Flora"], role: "Garden fighter", taxonomy: "Feral", color: "#8fd43a", fx: "flora", archetype: "Balanced", tempo: 4, body: { second: "hop>a2.slam.punch", dive: "kick" },
     base: [94, 58, 48, 54, 46, 46], caps: ["Hands", "Feet", "Agile", "Tails", "Leaves", "Seeds"], rarity: "Super Rare", reserve: 100,
     notes: "A Vivix raised in a flower garden. Its tail blooms when it’s happy, and it’s happy most of the time.",
     ability: ["Green Thumb", { healing: 1.15 }, "Its own healing restores 15% more."],
@@ -150,7 +150,7 @@ export const PILLAR_LINES = {
   }),
   // ── Vaela, Wind
   puffri: line("winged", {
-    name: "Puffri", elements: ["Wind"], role: "Gale owlet", taxonomy: "Tempest", color: "#4fd6c8", fx: "wind", archetype: "Balanced", tempo: 3.6, body: { hand: "wing", second: "rise.claw", dive: "beak" },
+    name: "Puffri", elements: ["Wind"], role: "Gale owlet", taxonomy: "Tempest", color: "#4fd6c8", fx: "wind", archetype: "Balanced", tempo: 3.6, body: { hand: "wing", second: "hop>b7.slam.claw", dive: "beak" },
     base: [90, 56, 42, 58, 48, 58], caps: ["Wings", "Feet", "Claws", "Beak", "Agile"], rarity: "Super Rare", reserve: 105,
     notes: "An owlet with the wind’s own mark on its head. Vaela raised it from an egg, and it still sleeps in her hood.",
     ability: ["Silent Feathers", { critical: .03 }, "Adds 3 percentage points of critical chance, within the 20% cap."],
@@ -271,15 +271,15 @@ export const PILLAR_LINES = {
 };
 // Grown stages with a different body: see GROWN in team-lines.js.
 export const PILLAR_GROWN = {
-  tidelash: ["tidelet", "claws", { second: "rise.claw", last: "a5.sweep.claw", dive: "claw" }, 3],
+  tidelash: ["tidelet", "claws", { second: "hop>b7.slam.claw", last: "a5.sweep.claw", dive: "claw" }, 3],
   aquarion: ["aquari", "kicks", { gait: "glide", second: "rise.kick", dive: "body", last: "a5.sweep.palm", ground: "nova", floats: true }, 2],
   golemoss: ["mosslet", "fists", { second: "rise.kick", dive: "fist", ground: "fist", last: "a5.lunge.punch" }, 3],
-  gaialith: ["mosslet", "fists", { second: "rise.punch", dive: "fist", ground: "fist", last: "a5.lunge.punch" }, 1.7],
+  gaialith: ["mosslet", "fists", { second: "hop>a2.slam.punch", dive: "fist", ground: "fist", last: "a5.lunge.punch" }, 1.7],
   airi: ["puffri", "winged", { second: "lunge.kick", dive: "claw", last: "a5.sweep.wing" }, 3.2],
   skyri: ["puffri", "winged", { second: "lunge.kick", dive: "claw", last: "a5.sweep.wing" }, 2.4],
   zephyrael: ["zephyroo", "winged", { hand: "wing", second: "lunge.bite", dive: "claw", last: "a5.sweep.tail" }, 2.2],
   harlegrin: ["ragrin", "claws", { second: "sweep.kick", dive: "claw", last: "a5.sweep.claw" }, 3.2],
-  maligrin: ["ragrin", "claws", { second: "rise.claw", gait: "glide", dive: "claw", last: "a5.sweep.claw" }, 2],
+  maligrin: ["ragrin", "claws", { second: "hop>b7.slam.claw", gait: "glide", dive: "claw", last: "a5.sweep.claw" }, 2],
   voltrikane: ["voltrix", "claws", { second: "lunge.kick", gait: "glide", dive: "kick", last: "b2.sweep.kick" }, 3.2],
   flarevoltus: ["voltrix", "claws", { second: "lunge.kick", gait: "glide", dive: "claw", last: "b2.sweep.kick", floats: true }, 2.4],
 };

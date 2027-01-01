@@ -131,7 +131,7 @@ export const BURST_SPEC = {
 export const NATURAL_BASIC = ["droplet", "sproutodon", "voltkit", "pangnor", "sparail", "duskhare", "chipcub", "glintcub", "lavyke", "lambeau"];
 const BASIC = {
   sparail: { name: "Beak Jab", summary: "A quick beak-first dash, then talons, wing or tail. Pure bird, no Aura." },
-  lavyke: { name: "Drake Claws", summary: "Claw, claw, bite, tail. What any young dragon does." },
+  lavyke: { name: "Drake Claws", summary: "A headbutt at full speed, and the tail right behind it. Claws and teeth when you least like it." },
   sproutodon: { name: "Snap and Swipe", summary: "A bite, a tail swipe or a headbutt." },
   droplet: { name: "Monkey Fists", summary: "Swipe, straight punch, dropkick." },
   voltkit: { name: "Lynx Claws", summary: "Quick claws and a pounce." },

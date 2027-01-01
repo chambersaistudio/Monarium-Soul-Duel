@@ -200,7 +200,7 @@ test('pausing basic pressure resets its chain without needing to reach exhaustio
 
 test('restored projectile cores are larger and use the same radius for rendering and contact', () => {
   for (const id of ['flarepaw', 'umbrelette', 'duskhare', 'voltkit', 'pufflet']) {
-    const d = duel(id, 'pangnor'); d.move('tech1'); advance(d, .46);
+    const d = duel(id, 'pangnor'); d.move('tech1'); for (let i = 0; i < 60 && !d.projectiles.length; i++) advance(d, .01);
     assert.equal(d.projectiles.length, 1, id);
     assert.ok(d.projectiles[0].radius >= .06, id);
     assert.ok(d.projectiles[0].radius <= .075, id);

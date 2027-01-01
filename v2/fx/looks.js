@@ -61,7 +61,7 @@ jaws: chipcub-continental-crush
 glaze: library-ice-8
 rise: aurelle-1 uvee-starlight-mend mosslet-morning-dew vivix-warm-up chipcub-dig-in library-neutral-9 shadowkit-black-cat ashkin-molt frostkit-snow-day
 rain: uvee-wishing-star nimbli-wishing-star bloomfawn-dew-blessing glacia-snow-mantle foamlet-rain-song library-ice-9
-rays: lunaire-hawks-mark glintcub-sunbathe inferx-blood-moon voltrix-overdrive sproutodon-photosynthesis voltkit-overcharge library-light-9 reedstep-morning-choir cosmit-1
+rays: lunaire-hawks-mark glintcub-sunbathe voltrix-overdrive sproutodon-photosynthesis voltkit-overcharge library-light-9 reedstep-morning-choir cosmit-1
 beam: second-dawn vivix-dark-feed-the-dark kitserah-cleansing-fire fernix-sun-greeting pangnor-lightning-rod boltling-updraft library-thunder-9 veltin-2 pinmant-sharpen cosmit-event-pillow
 gather: vivix-light-good-morning shadynt-pocket-dark miko-inner-stillness voltabby-storm-breath sylphox-borrowed-breath library-dark-9 mossprig-1 peblune-shut-the-hatch
 ripple: ground-light ground-cosmic ground-dark ground-flora ground-stone ground-thunder ground-water library-water-9
@@ -96,6 +96,10 @@ cloud: voltabby-1
 rise: joltling-ozone
 chase: breezfur-1 fernling-1 lunaire-twin-suns lunaire-1 lumikid-1 nebul-3
 needle: pyrumew-mind-crush lumikid-last-hymn
+river: inferx-hells-mouth
+sea: ultimate-sea-of-lava
+wings: inferx-blood-moon
+fountain: ignirith-meltdown
 split: soaking-mist
 `);
 export const lookOf = technique => technique ? LOOKS[technique.variantOf ? technique.id : technique.id] || LOOKS[technique.variantOf] || "plain" : "plain";

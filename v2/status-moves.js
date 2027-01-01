@@ -8,7 +8,7 @@ const around = rest => ({ ...cast, kind: "support", motion: "field", contacts: [
 const sent = rest => ({ ...cast, kind: "projectile", motion: "bolt", shots: [.42], duration: 1.05, hex: true, profile: { range: "Long", travel: 0 }, ...rest });
 const under = rest => ({ ...cast, kind: "area", motion: "field", contacts: [.52], duration: 1.2, hex: true, profile: { range: "Area", travel: 0 }, ...rest });
 export const STATUS_MOVES = Object.freeze({
-  lullaby: around({ id: "lullaby", name: "Lullaby", element: "Neutral", cost: 22, cooldown: 16, icon: "burst", zone: { type: "song", radius: .34, time: 4.5 }, effect: { condition: "sleep", duration: 2.6 }, summary: "Sings, and a ring of music stays around it for 4 seconds. Whoever steps inside falls asleep. Shots from far away don’t." }),
+  lullaby: around({ id: "lullaby", name: "Lullaby", element: "Neutral", cost: 20, cooldown: 11, icon: "burst", zone: { type: "song", radius: .36, time: 1.15 }, effect: { condition: "sleep", duration: 2.8 }, summary: "Sings one note, and for one second a ring of music lies on the ground around it. Whoever runs into it falls asleep, even behind a guard. An Aura Step gets out of it." }),
   shade: sent({ id: "dream-shade", name: "Dream Shade", element: "Dark", cost: 24, cooldown: 15, icon: "burst", shade: true, projectileSpeed: 1.25, effect: { condition: "sleep", duration: 2.2 }, summary: "Its shadow runs ahead without it. If the shadow gets a clean hit, the target falls asleep." }),
   flash: around({ id: "flash-burst", name: "Flash Burst", element: "Light", cost: 18, cooldown: 12, icon: "burst", contacts: [.30], duration: .8, zone: { type: "flash", radius: .33, time: .5 }, summary: "Everything around it turns white. Whoever stands close is Blinded. From far away it’s only pretty." }),
   snare: sent({ id: "thunder-snare", name: "Thunder Snare", element: "Thunder", cost: 18, cooldown: 11, icon: "bolt", projectileSpeed: 1.1, effect: { condition: "stun", duration: .6, then: { condition: "slow", duration: 5 } }, summary: "A crackling loop of static. It Stuns for a moment, and the tingling Slows the target afterwards." }),
@@ -28,5 +28,7 @@ export const STATUS_FOR = Object.freeze({
   ashkin: ["kindle"], flareodon: ["kindle"], coalboar: ["kindle"], cindralis: ["kindle"],
   shadowkit: ["eye"], duskhare: ["eye"],
 });
-// Whose Soul Burst is always purple lightning (Destroyer Thunder does the same for its moves).
-export const VIOLET = new Set(["arclaw"]);
+// Another colour for an element (battle-art.js, HUE_INK), and whose Soul Burst always wears it.
+// A status move with `boost.hue` puts it on every attack of that element while it lasts.
+export const HUES = Object.freeze({ violet: "thunder", black: "fire", ember: "fire", magma: "fire" });
+export const BURST_HUE = Object.freeze({ arclaw: "violet", inferx: "black" });

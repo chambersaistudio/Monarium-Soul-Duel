@@ -6,6 +6,7 @@ import {monari,ids,portrait} from './data.js';
 import {orderedPartners,partnerDetails,codexForms,dexCount,DEX,DEX_ELEMENTS} from './rpg.js';
 import {ARCHETYPE_LABEL} from './archetypes.js';
 import {moveLibrary,lessonsOf,equippedTechniques,knows} from './loadouts.js';
+import {biggestMoves} from './biggest.js';
 import {abilitiesOf,abilityUnlocked,activeAbility,unlockText} from './abilities.js';
 import {genderChip,genderFacts,genderMark,genderOf} from './genders.js';
 import {STATS,STAT_MAX,TOTAL_MAX,grown,rated,sheetAt,sheetAtLevel,totalOf} from './stat-sheet.js';
@@ -81,7 +82,7 @@ export function partnerView(save,id,tab='stats'){
  const top=head(m.name)+'<div class="hero" style="--el:'+colorOf(id)+'"><img src="'+body(id)+'" alt=""><div>'+(p.lead?'<span class="lead-tag">'+glyph('crown')+'Lead</span>':'')+'<div class="chips">'+elementChips(asStage(monari,id,anchorStage(id,p.level,save.anchors?.[id])))+'</div><div class="chips">'+genderChip(genderOf(id,save.partners[id]))+levelChip(p.level)+chip('bond','Bond level '+p.bond)+'</div><div class="chips">'+fightsAs(m)+'</div>'+gauge('hp',p.health,p.max,{label:'Health'})+gauge('aura',p.stats.aura,160,{text:String(p.stats.aura),label:'Aura reserve'})+gauge('exp',p.level===100?1:p.xp,p.level===100?1:p.xpNeeded,{text:p.level===100?'Max':p.xp+'/'+p.xpNeeded,label:'Experience'})+gauge('bond',p.bond===10?1:p.bondXP,p.bond===10?1:Math.max(1,p.bondNeeded),{text:p.bond===10?'Max':p.bondXP+'/'+p.bondNeeded,label:'Bond'})+'</div></div>'+tabs([['stats','Stats','special'],['moves','Moves','swords'],['ability','Ability','shield'],...(forms.length||id==='uvee'?[['stages','Stages','level']]:[])],tab);
  if(tab==='moves'){
   const library=lessonsOf(id,known),next=library.find(t=>!knows(t,p.level,known));
-  return top+part('In battle')+slots(save,id,'move-')+part('All moves')+(next?'<p class="next-move">'+glyph('level')+'<span>Next: <b>'+escapeHTML(next.name)+'</b> at level '+next.level+'</span></p>':'')+'<div class="mvs">'+library.filter(t=>!loadout.includes(t.id)).map(t=>{const ok=knows(t,p.level,known);return moveTile(t,'move-'+t.id,{badge:ok?'':'Lv. '+t.level,locked:!ok});}).join('')+'</div>';
+  return top+part('In battle')+slots(save,id,'move-')+part('Biggest moves')+'<div class="ability-list">'+biggestMoves(id,Array.from({length:Math.max(1,openStage(id,p.level))},(_,i)=>i+1),glyph)+'</div>'+part('All moves')+(next?'<p class="next-move">'+glyph('level')+'<span>Next: <b>'+escapeHTML(next.name)+'</b> at level '+next.level+'</span></p>':'')+'<div class="mvs">'+library.filter(t=>!loadout.includes(t.id)).map(t=>{const ok=knows(t,p.level,known);return moveTile(t,'move-'+t.id,{badge:ok?'':'Lv. '+t.level,locked:!ok});}).join('')+'</div>';
  }
  if(tab==='stages'){
   if(id==='uvee')return top+'<section class="ability-card"><h3>Astral Bloom</h3><p>Uvee’s Soul Burst turns it into its cosmic form for 8 seconds. It isn’t an evolution, so it always changes back.</p></section>';
@@ -134,7 +135,7 @@ export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=nu
   return start+'<div class="ability-list">'+abilitiesOf(monari,id).map(a=>{const ok=owned&&abilityUnlocked(a,partner);return abilityCard(a,{ok,on:a.id===active,note:ok?'':a.unlock.bond?'Bond level '+a.unlock.bond:'Level '+a.unlock.level});}).join('')+'</div>'+mine;
  }
  if(tab==='moves'){
-  return start+'<div class="mvs">'+lessonsOf(id,known).map(t=>{const ok=owned&&knows(t,partner.level,known);return moveTile(t,'move-'+t.id,{badge:t.level>100?'':'Lv. '+t.level,locked:owned&&!ok});}).join('')+'</div>'+mine;
+  return start+'<div class="ability-list">'+biggestMoves(id,[form.stage],glyph)+'</div>'+'<div class="mvs">'+lessonsOf(id,known).map(t=>{const ok=owned&&knows(t,partner.level,known);return moveTile(t,'move-'+t.id,{badge:t.level>100?'':'Lv. '+t.level,locked:owned&&!ok});}).join('')+'</div>'+mine;
  }
  const rule=ruleFor(id,form.stage),home=Object.values(REGIONS).filter(r=>r.encounters?.some(([species])=>species===id)).map(r=>r.name);
  return start+'<p class="dex-notes">'+escapeHTML(form.stage>1?stagesOf(id)[form.stage-2].summary:m.notes)+'</p>'+(owned?statBars(grown(stageStats(id,form.stage,partnerDetails(save,id).stats),partnerDetails(save,id).level),peak(id,form.stage)):'<div class="stat-bars">'+statRows(peak(id,form.stage))+'</div><p class="hush">This is how strong it can get, at level 100.</p>')+

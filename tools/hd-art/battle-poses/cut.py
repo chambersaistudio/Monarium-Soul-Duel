@@ -36,10 +36,10 @@ INK = (12, 13, 18)
 SIZES = {m[1]: float(m[2]) / 3 * 350 / float(m[3]) for m in
          re.finditer(r"'?([\w-]+)'?:\{feet:([\d.]+),sourceHeight:([\d.]+)", (ROOT / "v2/battle-scale.js").read_text())}
 # Hand corrections after comparing heads side by side with the idle cel.
-SCALE = {("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952,
+SCALE = {("umbralord", "s"): 1.52, ("umbrevane", "s"): 1.50, ("mirox", "s"): 1.17, ("luminox", "c"): 1.066, ("vivix", "c"): .952,
          ("pyrotorch", "c"): .84, ("voltrikane", "r"): .70, ("serpentide", "c"): 1.04,
          # Drawn four to a picture, so twice as big as the rest.
-         ("noctfel", "c"): .52, ("peblune", "c"): .69, ("thundrax", "c"): .71, ("lunaire", "c"): .60}
+         ("noctfel", "c"): .52, ("peblune", "c"): .69, ("thundrax", "c"): .71}
 SHEETS = "abcrst"
 # Drawn stumbling toward the opponent; mirrored so a hit knocks them back.
 MIRROR = {("miko", "a", 8), ("bloomfawn", "a", 8), ("glintcub", "b", 6),

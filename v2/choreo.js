@@ -67,7 +67,7 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc" };
+const EXTRA = { umbrevane: "abs", umbralord: "abs", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc" };
 // A move that is one motion over and over: a spinning top, two blades going up and down. The
 // poses take turns for as long as it lasts, on the way in and while it waits.
 const whirlOf = (id, action) => { const w = action.technique?.whirl; return w && sheetsFor(id).includes(w.poses[0][0]) ? w : null; };
@@ -111,7 +111,7 @@ function twist(id, technique, text) {
   const [wind, run, pre, hits, end] = text.split("|").map(p => p.trim()), stance = words(end).at(-1).split(".")[0];
   let out;
   if (/\.hang\b/.test(pre)) out = [wind, run, pre.replace(/\.hang\b/, ".flip"), hits, end]; // over once in the air, then down
-  else { const list = words(hits), last = list.at(-1).split("."); if (n > 1 && list.length > 1) list.reverse(); else if (!list.at(-1).includes(">")) list[list.length - 1] = [last[0], last[1] === "rise" ? "twirl" : "rise", last[2]].filter(Boolean).join("."); out = [wind, run, stance + ["", ".turn", ".hop", ".flip", ".coil"][n], list.join(" "), end]; }
+  else { const list = words(hits), last = list.at(-1).split("."); if (n > 1 && list.length > 1) list.reverse(); else if (!list.at(-1).includes(">")) list[list.length - 1] = [last[0], last[1] === "rise" ? "twirl" : /^(claw|punch|paw|palm|fist)$/.test(last[2]) ? "slam" : "rise", last[2]].filter(Boolean).join("."); out = [wind, run, stance + ["", ".turn", ".hop", ".flip", ".coil"][n], list.join(" "), end]; }
   out = out.join(" | "); return validTrack(id, out) ? out : text;
 }
 // A track is playable when all five parts are there, the parts that must show
@@ -134,6 +134,8 @@ export function trackSlot(id, action, count = 1) {
 // another way: another of the body's own combinations, another way in, another last hit. The
 // drawings and the order of the arms stay the body's own.
 const TWELVE = ["Fire", "Water", "Flora", "Wind", "Thunder", "Stone", "Steel", "Light", "Dark", "Cosmic", "Ice", "Neutral"];
+// Hands go forward or come down, never up past the face: no open-palm uppercuts on anybody.
+const HAND = /^(claw|punch|paw|palm|fist)$/;
 const varied = new Map();
 function another(id, role, technique, text) {
   if (!text || !["strike", "ram", "shoot", "wave", "field"].includes(role)) return text;
@@ -145,15 +147,15 @@ function another(id, role, technique, text) {
   if (role === "strike") {
     const rows = (COMBOS[id] ? COMBOS[id].map(hits_) : tracksOf(id).basic.map(b => words(b.split("|")[3]))).filter(row => row.length);
     const n = el + form * 5 + (native ? 7 : 0), row = [...rows[n % rows.length]]; if ((form + (el > 5 ? 1 : 0)) % 2) row.reverse();
-    const last = row.at(-1).split("."), finish = [null, "rise", "lunge", null][(Math.floor(el / 3) + form) % 4]; if (finish && !row.at(-1).includes(">") && ["jab", "lunge", "low", "reach", "dip"].includes(last[1])) row[row.length - 1] = [last[0], finish, last[2]].filter(Boolean).join(".");
+    const last = row.at(-1).split("."), finish = [null, HAND.test(last[2]) ? "slam" : "rise", "lunge", null][(Math.floor(el / 3) + form) % 4]; if (finish && !row.at(-1).includes(">") && ["jab", "lunge", "low", "reach", "dip"].includes(last[1])) row[row.length - 1] = [last[0], finish, last[2]].filter(Boolean).join(".");
     out = [wind, run, way[(Math.floor(el / 3) + form) % 4] || stance, row.join(" "), end].join(" | ");
   } else if (role === "ram") {
-    const [first, ...more] = words(hits), [pose, motion, effect] = first.split(">").at(-1).split("."), ways = [motion, "lunge", "rise", "low"], plain = !["slam", "plant", "flip"].includes(motion) && !first.includes(">");
+    const [first, ...more] = words(hits), [pose, motion, effect] = first.split(">").at(-1).split("."), ways = [motion, "lunge", HAND.test(effect) ? "slam" : "rise", "low"], dropped = first.includes(">") && HAND.test(effect), plain = dropped && Math.floor(el / 4) + (native ? 1 : 0) !== 0 || !["slam", "plant", "flip"].includes(motion) && !first.includes(">");
     const hit = plain ? [[pose, ways[(Math.floor(el / 4) + (native ? 1 : 0)) % 4], effect].filter(Boolean).join("."), ...more].join(" ") : hits;
     const [body, gait] = words(run), run2 = body && body !== "r" && el % 3 === 2 && ["dash", "gallop", "glide"].includes(gait) ? body + " leap" : run;
     out = [wind, run2, way[(el + (native ? 2 : 0)) % 4] || stance, hit, end].join(" | ");
   } else if (role === "field") {
-    const list = words(hits), [pose, motion, effect] = list.at(-1).split(">").at(-1).split("."), other = { plant: "slam", rise: "brace", brace: "rise" }[motion];
+    const list = words(hits), [pose, motion, effect] = list.at(-1).split(">").at(-1).split("."), other = { plant: "slam", rise: "brace", brace: HAND.test(effect) ? "plant" : "rise" }[motion];
     if (el % 2 && other && !list.at(-1).includes(">")) list[list.length - 1] = [pose, other, effect].filter(Boolean).join(".");
     const [hop, turn, down] = [stance + ".hop", stance + ".turn", coil + ".coil"], lead = native ? "" : [[hop, hop], [hop], [down], [turn], [hop, down], [down, turn], [turn, hop], [down, hop], [turn, down], [hop, turn], [down, down], [hop, down, hop]][el].join(" ");
     out = [wind, run, lead, list.join(" "), end].join(" | ");
@@ -200,6 +202,8 @@ const spring = (s, rate = 15, wave = 34) => Math.exp(-s * rate) * Math.cos(s * w
 const MOTIONS = {
   "": (p, s) => ({ sx: 1 + .05 * spring(s), sy: 1 - .05 * spring(s) }),
   coil: (p, s) => { const k = smooth(clamp(s / .16)); return { dx: -.05 * k, sx: 1 + .05 * k, sy: 1 - .07 * k + .012 * Math.sin(s * 40) * k, rot: -.03 * k }; },
+  // Head down, pouring something very hot on whoever is below.
+  pour: (p, s) => ({ rot: .46, dx: .02 * Math.sin(s * 37), dy: .012 * Math.sin(s * 9), sx: 1 + .02 * Math.sin(s * 29), sy: 1 - .02 * Math.sin(s * 29) }),
   jab: (p, s, hit) => ({ dx: .07 * Math.exp(-Math.max(0, hit) * 7), sx: 1 + .10 * spring(s, 20), sy: 1 - .07 * spring(s, 20), ghosts: hit < .05 ? .6 : 0 }),
   lunge: (p, s, hit) => ({ dx: .13 * Math.exp(-Math.max(0, hit) * 5), sx: 1 + .13 * spring(s), sy: 1 - .10 * spring(s), rot: .05 * Math.exp(-s * 6), ghosts: hit < .06 ? .8 : 0 }),
   low: (p, s, hit) => ({ dx: .12 * easeOut(clamp(s / .12)) * Math.exp(-Math.max(0, hit) * 3), sy: 1 - .06 * spring(s), sx: 1 + .08 * spring(s), ghosts: .5 * (1 - p) }),

@@ -3,7 +3,7 @@
 // Units: the arena's body size, ground at 0, up is negative. `s` is seconds since it hit
 // (negative while the ground is still warning). Presentation only.
 import { petalTornado } from "./petals.js";
-import { TAU, clamp01, mix, phase, smooth, easeOut as ease, rand, diamond, ringStroke, softDisc } from "./kit.js";
+import { TAU, clamp01, mix, phase, smooth, easeOut as ease, rand, diamond, ringStroke, softDisc, lick } from "./kit.js";
 
 const easeOut = u => ease(clamp01(u));
 const poly = (c, points, color) => { c.beginPath(); for (const [x, y] of points) c.lineTo(x, y); c.closePath(); c.fillStyle = color; c.fill(); };
@@ -26,7 +26,17 @@ function spike(c, x, h, w, lean, ink, gem = false) {
 }
 const flameTongue = (c, x, y, w, h, bend, color) => { c.beginPath(); c.moveTo(x - w, y); c.bezierCurveTo(x - w * 1.1, y - h * .4, x + bend * .4 - w * .4, y - h * .7, x + bend, y - h); c.bezierCurveTo(x + bend * .5 + w * .7, y - h * .62, x + w * 1.1, y - h * .35, x + w, y); c.closePath(); c.fillStyle = color; c.fill(); };
 
+// Flames that are black inside and red at the edge.
+const blackTongue = (c, x, w, h, bend) => { for (const [k, color] of [[1.18, "#ff3a1c"], [1, "#0b0308"], [.52, "#3c0612"]]) lick(c, x, .02, w * k, h * (k > 1 ? 1.05 : k), bend, color, Math.sin(x * 40)); };
 const GRAND = {
+  // Hell opens: a wall of black fire from one side to the other, and a face in it.
+  hellfire(c, s, ink, time) {
+    const g = pop(s / .18), low = 1 - smooth(phase(s, .60, .95)); softDisc(c, 0, -.8, 2.0, "#a30d10", .55 * low); softDisc(c, 0, -.7, 1.2, "#050105", .8 * low); fade(c, low * 1.4, () => {
+      for (let i = 0; i < 9; i++) { const n = [0, 8, 1, 7, 2, 6, 3, 5, 4][i], q = n / 4 - 1; blackTongue(c, q * 1.15, .30, (2.0 - 1.05 * Math.abs(q) - .5 * (n % 2)) * g * low * (1 + .12 * Math.sin(time * 15 + n * 2.2)), .05 + .12 * Math.sin(time * 9 + n)); }
+      const face = 1.35 * pop(phase(s, .10, .28)) * low; if (face > 0) at(c, 0, -.80, 0, () => { c.scale(face, face); for (const side of [-1, 1]) { poly(c, [[side * .08, -.02], [side * .36, -.22], [side * .30, .03]], "#ff3a1c"); poly(c, [[side * .15, -.03], [side * .30, -.14], [side * .26, .0]], "#fff0a8"); poly(c, [[side * .22, -.36], [side * .52, -.86], [side * .40, -.28]], "#ff3a1c"); poly(c, [[side * .26, -.38], [side * .48, -.74], [side * .37, -.32]], "#0b0308"); } });
+      for (let i = 0; i < 7; i++) { const q = i / 3 - 1; blackTongue(c, q * 1.35 + .1, .17, (.60 - .16 * Math.abs(q) - .16 * (i % 2)) * g * low * (1 + .2 * Math.sin(time * 19 + i * 3)), .08 * Math.sin(time * 11 + i)); }
+      for (let i = 0; i < 24; i++) { const u = (time * (.8 + rand(i)) + rand(i, 2)) % 1; fade(c, 1 - u, () => diamond(c, (rand(i, 4) - .5) * 2.8, -u * 2.3, Math.PI / 2, .07, .022, i % 3 ? "#ff4a22" : "#0b0308")); } });
+  },
   // A mountain comes up where the floor was, and what it broke rains back down.
   peak(c, s, ink, time, gem = false) {
     const g = pop(s / .17), gone = phase(s, .66, .92), drop = gone * .5;
@@ -304,6 +314,7 @@ const LASTS = 1;
 const GOLDEN = Object.freeze({ deep: "#07060c", dark: "#0c0a12", mid: "#ffc93a", light: "#ffe69a", white: "#ffffff" });
 // Looks that are already on their way before they hit.
 const COMING = {
+  hellfire(c, s, ink, time) { const k = phase(s, -.5, 0); disc(c, 0, .01, 1.2 * k, .20 * k, "#0b0308"); ringStroke(c, 0, .01, 1.2 * k, .20 * k, "#ff3a1c", .035); for (let i = 0; i < 9; i++) blackTongue(c, (i - 4) * .28 * k, .09, (.10 + .24 * k) * (1 + .4 * Math.sin(time * 20 + i)), .04); },
   moon(c, s, ink, time) { const k = clamp01(1 + s / .42); if (k <= 0) return; c.save(); c.translate(-.9 * (1 - k), -3.6 * (1 - k * k) - .45); softDisc(c, 0, 0, 1.15, "#dfe6ff", .7); for (const [r, color] of [[.56, "#2a2d4e"], [.50, "#e9ecf8"]]) disc(c, 0, 0, r, r, color); c.rotate(time * 2); for (const [x, y, r] of [[-.18, -.12, .13], [.20, .06, .10], [-.04, .24, .08]]) disc(c, x, y, r, r * .9, "#b9bfdc"); c.restore(); },
   tsunami: (c, s, ink, time) => GRAND.tsunami(c, s, ink, time),
   thunderaxe: (c, s, ink, time) => { COMING.storm(c, s, ink, time); const up = pop(phase(s, -.50, -.26)), fall = phase(s, -.12, 0) ** 2; if (up > 0) thunderAxe(c, mix(.5, .06, fall), mix(-1.55, .06, fall), 1.12 * up, ink, Math.floor(time * 24)); },

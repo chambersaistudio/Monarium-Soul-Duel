@@ -80,7 +80,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.29";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.30";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1086,6 +1086,12 @@ function startBattle(id, enemy, kind, record=null) {
 function clearCards() {
   const cards = screen.querySelectorAll(".battle-head .fighter-status"); if (!cards.length) return;
   const at = canvas.getBoundingClientRect(), k = at.width / width || 1;
+  // On a phone held sideways a giant's head is where its card is. Then the card stands up at
+  // the edge: face and level on top, the health bar straight down beside the Bonder.
+  for (const [card, a] of [[cards[0], duel.p], [cards[1], duel.e]]) if (card) {
+    const key = [stageSkin(a.id, a.stage), width, height].join(); if (a.cardFor !== key && a.box && !a.act && !a.morph && !a.aloft && !(a.y > 0) && a.hurt <= 0) { a.cardFor = key; a.cardUp = width > height * 1.13 && height < 560 && a.box.top * k < 62; }
+    if (card.classList.contains("stands") !== Boolean(a.cardUp)) card.classList.toggle("stands", Boolean(a.cardUp));
+  }
   for (const card of cards) {
     const r = card.getBoundingClientRect(), under = [duel.p, duel.e].filter(a => a.box && a.hp > 0 && at.top + a.box.top * k < r.bottom - 3 && at.left + a.box.right * k > r.left + 6 && at.left + a.box.left * k < r.right - 6);
     const state = !under.length ? "" : under.some(a => a.act && a.act.kind !== "defense") ? "act" : "rest";

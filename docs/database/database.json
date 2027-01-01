@@ -3694,8 +3694,8 @@
     },
     {
      "level": 50,
-     "id": "library-fire-2",
-     "name": "Heat Wave",
+     "id": "lavyke-cinder-dive",
+     "name": "Cinder Dive",
      "start": false
     },
     {
@@ -3706,8 +3706,8 @@
     },
     {
      "level": 60,
-     "id": "lavyke-cinder-dive",
-     "name": "Cinder Dive",
+     "id": "lavyke-phoenix-rush",
+     "name": "Phoenix Rush",
      "start": false
     },
     {
@@ -3724,8 +3724,8 @@
     },
     {
      "level": 90,
-     "id": "ultimate-fire",
-     "name": "World Furnace",
+     "id": "ultimate-sea-of-lava",
+     "name": "Sea of Lava",
      "start": false
     },
     {
@@ -3780,6 +3780,12 @@
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-2",
+     "name": "Heat Wave",
      "start": false
     },
     {
@@ -11069,7 +11075,7 @@
     {
      "level": 15,
      "id": "inferx-blood-moon",
-     "name": "Red Glare",
+     "name": "Black Flame Vow",
      "start": false
     },
     {
@@ -11122,20 +11128,20 @@
     },
     {
      "level": 60,
-     "id": "library-dark-3",
-     "name": "Crossing Talons",
+     "id": "inferx-last-light",
+     "name": "Last Light",
      "start": false
     },
     {
      "level": 65,
-     "id": "library-dark-9",
-     "name": "Night Ward",
+     "id": "inferx-black-inferno",
+     "name": "Black Inferno",
      "start": false
     },
     {
      "level": 70,
-     "id": "inferx-black-inferno",
-     "name": "Black Inferno",
+     "id": "inferx-hells-mouth",
+     "name": "Hell’s Mouth",
      "start": false
     },
     {
@@ -11158,6 +11164,12 @@
     },
     {
      "level": 999,
+     "id": "library-dark-3",
+     "name": "Crossing Talons",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "library-fire-9",
      "name": "Ember Ward",
      "start": false
@@ -11172,6 +11184,12 @@
      "level": 999,
      "id": "library-fire-5",
      "name": "Magma Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-9",
+     "name": "Night Ward",
      "start": false
     },
     {
@@ -19905,8 +19923,7 @@
      "level": 40,
      "playable": true,
      "elements": [
-      "Thunder",
-      "Dark"
+      "Thunder"
      ]
     }
    ],
@@ -20272,7 +20289,7 @@
     {
      "level": 70,
      "id": "lunaire-obsidian-dive",
-     "name": "Obsidian Dive",
+     "name": "Obsidian Strike",
      "start": false
     },
     {
@@ -20616,7 +20633,7 @@
     {
      "level": 15,
      "id": "nebul-thin-air",
-     "name": "Thin Air",
+     "name": "Smoke Clones",
      "start": false
     },
     {
@@ -20645,8 +20662,8 @@
     },
     {
      "level": 40,
-     "id": "library-dark-5",
-     "name": "Night Rush",
+     "id": "nebul-behind-you",
+     "name": "Behind You",
      "start": false
     },
     {
@@ -20657,8 +20674,8 @@
     },
     {
      "level": 50,
-     "id": "library-dark-1",
-     "name": "Twin Shadows",
+     "id": "nebul-chimney-sweep",
+     "name": "Chimney Sweep",
      "start": false
     },
     {
@@ -20669,8 +20686,8 @@
     },
     {
      "level": 60,
-     "id": "nebul-chimney-sweep",
-     "name": "Chimney Sweep",
+     "id": "nebul-four-of-me",
+     "name": "Four of Me",
      "start": false
     },
     {
@@ -20729,6 +20746,12 @@
     },
     {
      "level": 999,
+     "id": "library-dark-5",
+     "name": "Night Rush",
+     "start": false
+    },
+    {
+     "level": 999,
      "id": "library-dark-9",
      "name": "Night Ward",
      "start": false
@@ -20761,6 +20784,12 @@
      "level": 999,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
      "start": false
     },
     {
@@ -20887,8 +20916,8 @@
     },
     {
      "level": 40,
-     "id": "library-stone-3",
-     "name": "Crag Claw",
+     "id": "ignirith-meltdown",
+     "name": "Meltdown",
      "start": false
     },
     {
@@ -20899,8 +20928,8 @@
     },
     {
      "level": 50,
-     "id": "ignirith-crystal-ram",
-     "name": "Crystal Ram",
+     "id": "library-stone-3",
+     "name": "Crag Claw",
      "start": false
     },
     {
@@ -20911,14 +20940,14 @@
     },
     {
      "level": 60,
-     "id": "library-fire-4",
-     "name": "Ember Palm",
+     "id": "ignirith-crystal-ram",
+     "name": "Crystal Ram",
      "start": false
     },
     {
      "level": 65,
-     "id": "library-fire-9",
-     "name": "Ember Ward",
+     "id": "library-fire-4",
+     "name": "Ember Palm",
      "start": false
     },
     {
@@ -20949,6 +20978,12 @@
      "level": 999,
      "id": "library-stone-5",
      "name": "Boulder Rush",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-fire-9",
+     "name": "Ember Ward",
      "start": false
     },
     {
@@ -21920,7 +21955,7 @@
     {
      "id": "ignirith",
      "name": "Ignirith",
-     "level": 60
+     "level": 65
     },
     {
      "id": "miko",
@@ -22034,7 +22069,7 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
-     "level": 50
+     "level": 999
     },
     {
      "id": "lumikid",
@@ -22299,11 +22334,6 @@
     {
      "id": "kitserah",
      "name": "Kitserah",
-     "level": 90
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
      "level": 90
     },
     {
@@ -23364,7 +23394,7 @@
     {
      "id": "ignirith",
      "name": "Ignirith",
-     "level": 65
+     "level": 999
     },
     {
      "id": "inferx",
@@ -27745,7 +27775,7 @@
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 60
+     "level": 999
     },
     {
      "id": "lunepi",
@@ -27921,7 +27951,7 @@
     {
      "id": "inferx",
      "name": "InferX",
-     "level": 65
+     "level": 999
     },
     {
      "id": "lunepi",
@@ -28165,7 +28195,7 @@
     {
      "id": "nebul",
      "name": "Nebul",
-     "level": 50
+     "level": 999
     },
     {
      "id": "ragrin",
@@ -35172,9 +35202,9 @@
    "element": "Fire",
    "category": "Special",
    "delivery": "Run-up",
-   "power": 23,
-   "aura": 18,
-   "cooldown": 5,
+   "power": 20,
+   "aura": 16,
+   "cooldown": 4.2,
    "hits": 1,
    "effect": "Damage only.",
    "description": "Drops to all fours and tackles the target in a rush of flame.",
@@ -35435,6 +35465,28 @@
     {
      "id": "lavyke",
      "name": "Lavyke",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "lavyke-phoenix-rush",
+   "name": "Phoenix Rush",
+   "element": "Fire",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 41,
+   "aura": 31,
+   "cooldown": 9,
+   "hits": 1,
+   "effect": "100% chance to Burn for 4s",
+   "description": "The fire round it grows a beak, and then two wings. For one second Lavyke is a phoenix, and it’s flying right at you. Burns.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
      "level": 60
     }
    ]
@@ -35458,6 +35510,28 @@
      "id": "lavyke",
      "name": "Lavyke",
      "level": 70
+    }
+   ]
+  },
+  {
+   "id": "ultimate-sea-of-lava",
+   "name": "Sea of Lava",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 104,
+   "aura": 60,
+   "cooldown": 30,
+   "hits": 11,
+   "effect": "100% chance to Burn for 4s",
+   "description": "It flies up and breathes out, and it doesn’t stop until there’s no floor anymore, only lava. Takes all of its Aura. Burns.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 90
     }
    ]
   },
@@ -36564,11 +36638,11 @@
    "category": "Status",
    "delivery": "Support",
    "power": 0,
-   "aura": 22,
-   "cooldown": 16,
+   "aura": 20,
+   "cooldown": 11,
    "hits": 1,
    "effect": "A guard keeps it out · 100% chance to Sleep for 2.6s",
-   "description": "Sings, and a ring of music stays around it for 4 seconds. Whoever steps inside falls asleep. Shots from far away don’t.",
+   "description": "Sings one note, and for one second a ring of music lies on the ground around it. Whoever runs into it falls asleep, even behind a guard. An Aura Step gets out of it.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -39242,7 +39316,7 @@
    "cooldown": 8,
    "hits": 1,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "The moon on Mu’s forehead lights up and fires one big beam.",
+   "description": "Mu holds the moonlight between both hands until it’s too bright to look at, and then lets go.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -41384,7 +41458,7 @@
     {
      "id": "ignirith",
      "name": "Ignirith",
-     "level": 40
+     "level": 50
     },
     {
      "id": "pebblit",
@@ -43038,7 +43112,7 @@
     {
      "id": "nebul",
      "name": "Nebul",
-     "level": 40
+     "level": 999
     },
     {
      "id": "noctolin",
@@ -43605,13 +43679,13 @@
   {
    "id": "burst:inferx",
    "name": "Hell Sovereign’s Verdict",
-   "element": "Dark",
+   "element": "Fire",
    "category": "Physical",
    "delivery": "Long range",
    "power": 35,
    "aura": 0,
    "cooldown": 0,
-   "hits": 3,
+   "hits": 4,
    "effect": "Damage only.",
    "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
    "source": "Soul Burst",
@@ -43714,16 +43788,16 @@
   },
   {
    "id": "inferx-blood-moon",
-   "name": "Red Glare",
-   "element": "Dark",
+   "name": "Black Flame Vow",
+   "element": "Fire",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
-   "aura": 15,
-   "cooldown": 12,
+   "aura": 24,
+   "cooldown": 20,
    "hits": 1,
-   "effect": "Damage +22% for 8s",
-   "description": "Its eyes light up. It hits 22% harder for 8 seconds.",
+   "effect": "Damage +45% for 10s",
+   "description": "Black fire climbs up its body and stays. For 10 seconds its Fire burns inside a black flame and hits 45% harder, and its Basic and Charged attacks are Fire too.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -43757,17 +43831,61 @@
    ]
   },
   {
+   "id": "inferx-last-light",
+   "name": "Last Light",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 42,
+   "aura": 31,
+   "cooldown": 8.5,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "The light goes out. InferX isn’t there anymore. Then it’s everywhere: three cuts before you find it. Nothing can touch it on the way.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "inferx",
+     "name": "InferX",
+     "level": 60
+    }
+   ]
+  },
+  {
    "id": "inferx-black-inferno",
    "name": "Black Inferno",
    "element": "Fire",
    "category": "Special",
    "delivery": "Ground strike",
-   "power": 46,
-   "aura": 36,
+   "power": 48,
+   "aura": 37,
    "cooldown": 10.5,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "The ground opens, and black fire comes out. Burns the target.",
+   "description": "The ground opens, and the fire that comes out is black. Water doesn’t help. Burns the target.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "inferx",
+     "name": "InferX",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "inferx-hells-mouth",
+   "name": "Hell’s Mouth",
+   "element": "Fire",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 54,
+   "aura": 42,
+   "cooldown": 13,
+   "hits": 6,
+   "effect": "100% chance to Burn for 4s",
+   "description": "It opens its mouth, and hell comes out: a whole river of black fire, until everything in front of it is ash. Burns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53542,16 +53660,16 @@
   },
   {
    "id": "lunaire-obsidian-dive",
-   "name": "Obsidian Dive",
-   "element": "Wind",
-   "category": "Physical",
+   "name": "Obsidian Strike",
+   "element": "Light",
+   "category": "Special",
    "delivery": "Ground strike",
    "power": 52,
    "aura": 40,
    "cooldown": 14,
    "hits": 1,
-   "effect": "Damage only.",
-   "description": "The sky goes dark. That isn’t a cloud. That’s Lunaire, and it’s coming straight down.",
+   "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
+   "description": "Both wings forward, once, and a black sun opens over your head. Then its light comes down. It comes from the sky, so it also finds whoever is in the air.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53938,16 +54056,16 @@
   },
   {
    "id": "nebul-thin-air",
-   "name": "Thin Air",
+   "name": "Smoke Clones",
    "element": "Dark",
    "category": "Status",
    "delivery": "Support",
    "power": 0,
-   "aura": 15,
-   "cooldown": 13,
+   "aura": 20,
+   "cooldown": 15,
    "hits": 1,
-   "effect": "Leaves 1 illusions for 6s. Each takes one whole attack",
-   "description": "Now you see it. The next attack hits nothing, and it moves 18% faster for 6 seconds.",
+   "effect": "Leaves 2 illusions for 8s. Each takes one whole attack",
+   "description": "Two more Nebuls step out of the smoke. The next two attacks hit one of them instead. They stay for 8 seconds.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53955,6 +54073,28 @@
      "id": "nebul",
      "name": "Nebul",
      "level": 15
+    }
+   ]
+  },
+  {
+   "id": "nebul-behind-you",
+   "name": "Behind You",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 30,
+   "aura": 25,
+   "cooldown": 6.5,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Sinks into its own shadow. The shadow runs, and Nebul comes up out of it with both fists. Nothing can touch it on the way.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "nebul",
+     "name": "Nebul",
+     "level": 40
     }
    ]
   },
@@ -53970,6 +54110,28 @@
    "hits": 3,
    "effect": "Damage only.",
    "description": "Up one side, down the other, tail last.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "nebul",
+     "name": "Nebul",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "nebul-four-of-me",
+   "name": "Four of Me",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 40,
+   "aura": 31,
+   "cooldown": 8.5,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Four Nebuls come at you from everywhere. Only one of them is real. All of them hurt.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54179,6 +54341,28 @@
    ]
   },
   {
+   "id": "ignirith-meltdown",
+   "name": "Meltdown",
+   "element": "Fire",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 24,
+   "cooldown": 20,
+   "hits": 1,
+   "effect": "Damage +45% for 10s",
+   "description": "It turns up its own heat until it glows white. For 10 seconds its Fire is magma and hits 45% harder, and its Basic and Charged attacks are Fire too.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "ignirith",
+     "name": "Ignirith",
+     "level": 40
+    }
+   ]
+  },
+  {
    "id": "ignirith-crystal-ram",
    "name": "Crystal Ram",
    "element": "Stone",
@@ -54196,7 +54380,7 @@
     {
      "id": "ignirith",
      "name": "Ignirith",
-     "level": 50
+     "level": 60
     }
    ]
   },
@@ -54211,7 +54395,7 @@
    "cooldown": 10.5,
    "hits": 1,
    "effect": "100% chance to Burn for 4s",
-   "description": "It asks the mountain for help. The mountain comes.",
+   "description": "Down on one knee, one fist through the floor. The mountain wakes up, and it’s angry. Burns.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [

@@ -19,6 +19,14 @@ export const ULTIMATES = Object.freeze(Object.fromEntries([
 ].map(t => [t.element, t])));
 // Luminox's stones are its biggest move, so it doesn't get another one.
 const WITHOUT = new Set(["luminox"]);
+// Lavyke’s line has its own, at any size: it flies up and breathes until the whole floor is lava.
+// It takes every bit of Aura there is (`allIn`), and it goes on for almost three seconds: one Aura
+// Step gets out of one moment of it, and a guard has to hold for all the rest.
+const SEA = Array.from({ length: 11 }, (_, n) => +(.228 + n * .0545).toFixed(3));
+const OWN = Object.freeze({
+  lavyke: big("sea-of-lava", "Sea of Lava", "Fire", "", "It flies up and breathes out, and it doesn’t stop until there’s no floor anymore, only lava. Takes all of its Aura. Burns.", { icon: "fire", grand: undefined, sea: true, allIn: true, power: 104, cost: 60, cooldown: 30, contacts: SEA, duration: 4.6, soar: .60, profile: { range: "Area", travel: 0, armor: 3, armorStart: 0, armorEnd: .9 }, effect: { condition: "burn", duration: 5 } }),
+});
+export const OWN_ULTIMATES = OWN;
 // A few are known for their second element more than for their first.
 const KNOWN_FOR = { glacia: "Ice", noctyst: "Dark", pangnor: "Thunder", sparail: "Thunder" };
-export const ultimateFor = (id, elements) => WITHOUT.has(id) ? null : ULTIMATES[KNOWN_FOR[id] || elements[0]] || ULTIMATES.Neutral;
+export const ultimateFor = (id, elements) => WITHOUT.has(id) ? null : OWN[id] || ULTIMATES[KNOWN_FOR[id] || elements[0]] || ULTIMATES.Neutral;

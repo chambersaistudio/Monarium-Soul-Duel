@@ -24,7 +24,7 @@ One of each group. While one is on, another of the same group can't start.
 
 ## Moves without damage
 
-`v2/status-moves.js`: Lullaby, Dream Shade, Flash Burst, Thunder Snare, Soaking Mist, Toxic Cloud, Slow Burn, Evil Eye. They belong to small Monari (`STATUS_FOR`); nobody gets more than two and Luminox none. A `zone` stays round its owner (`v2/zones.js`), a `hex` is a shot or a spot that only leaves a condition.
+`v2/status-moves.js`: Lullaby, Dream Shade, Flash Burst, Thunder Snare, Soaking Mist, Toxic Cloud, Slow Burn, Evil Eye. They belong to small Monari (`STATUS_FOR`); nobody gets more than two and Luminox none. A `zone` stays round its owner (`v2/zones.js`), except a song: it stays where it was sung, lasts about a second, a guard doesn't keep it out, and it ends when the singer does anything else, a `hex` is a shot or a spot that only leaves a condition.
 
 ## Your own element
 
@@ -37,3 +37,19 @@ At level 90 every Monari learns the biggest move of its element (`v2/ultimates.j
 ## Awakenings
 
 `v2/awaken.js`. For whoever has nothing left to grow into; the button sits where Ascend is, and lights up when its moment has come. Once a duel, never a permanent stat.
+
+## Burning in another colour (3.30)
+
+`HUES` in `v2/status-moves.js`: violet (Destroyer Thunder), ember (Black Flame Vow: red fire inside a black one), magma (Meltdown, white-hot). A `boost` with a `hue` also gives Basic and Charged attacks that element while it lasts, and stands on the body (`drawBlaze`, `v2/fx/signature.js`). `hue: "black"` on a move, or an entry in `BURST_HUE`, makes that one black fire.
+
+## Words that change how a move works
+
+| Word | What it does |
+|---|---|
+| `blink` | runs as a shadow: nothing can touch it on the way |
+| `sea`, `soar`, `allIn` | Sea of Lava: reaches everywhere, flies up first, and takes all the Aura there is |
+| `above` | comes from the sky: also finds somebody in the air |
+| `girth` | how wide a wave or breath is, drawn and for real |
+| `copies`, boost `decoys` | shadow copies that run along, or that take a hit |
+
+Wind and Thunder moves have a lowest speed of their own (`QUICK`, `v2/combat-rules.js`), whoever uses them. Nobody has an open-handed uppercut: `^` on a hand in `v2/combos.js` comes down instead.

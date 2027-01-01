@@ -25,7 +25,7 @@
  },
  "aquarion": {
   "duel": 1.01,
-  "card": 0.45
+  "card": 1.01
  },
  "arachnixor": {
   "duel": 2.1,
@@ -284,7 +284,7 @@
   "card": 0.9
  },
  "ignirith": {
-  "duel": 1.01,
+  "duel": 1.92,
   "card": 1.01
  },
  "inferlore": {
@@ -317,7 +317,7 @@
  },
  "lavyke": {
   "duel": 1.01,
-  "card": 1.46
+  "card": 1.01
  },
  "lumikid": {
   "duel": 1.06,
@@ -328,7 +328,7 @@
   "card": 1.01
  },
  "lunaire": {
-  "duel": 0.42,
+  "duel": 3.05,
   "card": 1.01
  },
  "lunaraft": {
@@ -412,7 +412,7 @@
   "card": 1.01
  },
  "nebul": {
-  "duel": 0.96,
+  "duel": 1.25,
   "card": 1.01
  },
  "nebulisk": {
@@ -472,7 +472,7 @@
   "card": 1.01
  },
  "praisong": {
-  "duel": 1.04,
+  "duel": 1.86,
   "card": 0.9
  },
  "prismaris": {
@@ -572,7 +572,7 @@
   "card": null
  },
  "shadowfin": {
-  "duel": 1.1,
+  "duel": 2.61,
   "card": 1.01
  },
  "shadowkit": {
@@ -685,7 +685,7 @@
  },
  "tidelash": {
   "duel": 1.28,
-  "card": 0.45
+  "card": 1.01
  },
  "tidelet": {
   "duel": 1.05,
@@ -761,7 +761,7 @@
  },
  "volkarax": {
   "duel": 1.16,
-  "card": 0.79
+  "card": 1.01
  },
  "volkrax": {
   "duel": 1.18,

@@ -130,7 +130,7 @@ export function activeAbility(monari, id, partner, chosen) {
 // Astral Bloom either hits harder (Cosmic Resonance) or makes every move free (Boundless Sky).
 export const blooming = actor => actor.formTime > 0 && !actor.trait?.freeBloom;
 // `costShare`: so big that it takes a share of everything the Monari has.
-export const costOf = (actor, technique) => actor.formTime > 0 && actor.trait?.freeBloom ? 0 : technique.costShare ? Math.max(technique.cost, Math.round((actor.auraMax || 100) * technique.costShare)) : technique.cost;
+export const costOf = (actor, technique) => actor.formTime > 0 && actor.trait?.freeBloom ? 0 : technique.allIn ? Math.max(technique.cost, Math.floor(actor.aura)) : technique.costShare ? Math.max(technique.cost, Math.round((actor.auraMax || 100) * technique.costShare)) : technique.cost;
 
 // ---- in battle ----------------------------------------------------------
 export function wakeAbility(actor, ability) { actor.trait = ability; actor.ability = ability.modifiers || {}; actor.traitUsed = {}; actor.boosts = []; }

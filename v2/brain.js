@@ -6,7 +6,7 @@
 // It only ever reacts to things on screen (a run-up, a shot in the air, a mark on the
 // ground), after a human delay. It never reads a button.
 import { opening } from "./flow.js";
-import { COMBAT, combatPose, elementMatchup, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
+import { COMBAT, shotSpeed, combatPose, elementMatchup, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
@@ -42,7 +42,7 @@ export function arrival(d) {
   const act = foe.act; if (!act || !["melee", "projectile", "area"].includes(act.kind)) return null;
   const t = act.t / act.duration;
   if (act.hover) return null; // nothing to see until a beam is on its way
-  if (act.kind === "projectile") { if (act.shotIndex >= act.shots.length) return null; return { threat: act, kind: "projectile", eta: untilMark(act, act.shots[act.shotIndex]) + Math.max(0, gapOf(d) - .16) / (act.technique?.projectileSpeed ?? COMBAT.projectileSpeed) }; }
+  if (act.kind === "projectile") { if (act.shotIndex >= act.shots.length) return null; return { threat: act, kind: "projectile", eta: untilMark(act, act.shots[act.shotIndex]) + Math.max(0, gapOf(d) - .16) / shotSpeed(act.technique) }; }
   if (act.contactIndex >= act.contacts.length) return null;
   const contact = untilMark(act, act.contacts[act.contactIndex]);
   if (act.kind === "area") return { threat: act, kind: "area", eta: contact };

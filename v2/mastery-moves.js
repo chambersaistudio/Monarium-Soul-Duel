@@ -170,6 +170,8 @@ const ROWS = {
       tune(15, 0, 14, 13, focus({ icon: "fire", boost: { guard: .82, power: 1.08, left: 8 }, summary: "Lets the lava rise to the surface. Takes 18% less damage and hits 8% harder for 8 seconds." }))],
     ["cinder-dive", "Cinder Dive", "Fire", "b4 | a4 glide | b4.hop | b7.fly.body | b1",
       tune(28, 33, 26, 7, run([.55], { clip: "heavy", category: "Special", motion: "dive", icon: "fire", duration: 1.3, effect: { condition: "burn", duration: 4 }, summary: "Takes off, folds both wings and comes down like a meteor. Burns." }))],
+    ["phoenix-rush", "Phoenix Rush", "Fire", "b4 | b7 glide | b4 | b7.fly.body | b4 b1",
+      tune(36, 41, 31, 9, run([.52], { clip: "heavy", since: 330, motion: "rush", icon: "fire", shell: "phoenix", duration: 1.3, effect: { condition: "burn", duration: 4 }, profile: { armor: 2, travel: .62, approachSpeed: 1.75 }, summary: "The fire round it grows a beak, and then two wings. For one second Lavyke is a phoenix, and it’s flying right at you. Burns." }))],
     ["caldera", "Caldera", "Fire", "a5 a5 | | | a6.brace | b1",
       tune(45, 42, 33, 10, quake(.58, { icon: "fire", duration: 1.6, effect: { condition: "burn", duration: 4 }, summary: "Breathes into the ground until it gives. A volcano opens under the target. Burns." }))],
   ],

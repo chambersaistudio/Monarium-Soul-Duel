@@ -409,3 +409,21 @@
 .person .person-status{font:800 12px/1.15 var(--body);font-style:normal;color:var(--rank);text-align:center}
 .promotion{display:grid;justify-items:center;gap:10px;text-align:center}.promotion img{height:150px;filter:drop-shadow(0 0 22px var(--rank))}.promotion small{font:700 14px/1 var(--body);color:var(--hush)}.promotion .rank{font:400 25px/1 var(--display);padding:9px 18px 9px 14px;gap:10px}.promotion .rank i u{width:7px;height:20px}
 @media (orientation:landscape) and (max-height:560px){#overlay.dialog .speaker{display:inline-block;margin-right:9px}#overlay.dialog .standing{display:inline-flex;margin:0;vertical-align:middle}}
+
+/* A giant in landscape: its card is an L at the edge of the screen, out of the way of its head (main.js, clearCards). */
+@media(orientation:landscape) and (max-height:560px){
+ .battle-head .fighter-status.stands{isolation:isolate;align-self:start;margin-left:calc(-1*min(12px,env(safe-area-inset-left)));--long:min(132px,34vh);position:relative;justify-self:start;width:max-content;min-width:0;max-width:none;overflow:visible;padding:2px 8px 2px 3px!important;gap:5px}
+ .battle-head .fighter-status.stands.foe{justify-self:end;margin-left:0;margin-right:calc(-1*min(12px,env(safe-area-inset-right)));padding:2px 3px 2px 8px!important}
+ .battle-head .stands .fighter-readout{display:flex;align-items:center;flex:none;width:auto}
+ .battle-head .stands .fighter-readout>strong{display:none}
+ .battle-head .stands .partner-levels{margin:0}
+ .battle-head .stands::after{content:"";position:absolute;z-index:-1;left:-2px;top:calc(100% - 9px);width:24px;height:calc(var(--long) + 19px);border:2px solid var(--rim);border-top:0;border-radius:0 0 13px 13px;background:#130f2bd9}
+ .battle-head .stands.foe::after{left:auto;right:-2px;width:54px}
+ .battle-head .stands .fighter-readout :is(.hp,small,.live-sync){position:absolute;left:3px;top:calc(100% + var(--long) + 2px);width:var(--long);height:14px;max-width:none;margin:0!important;box-sizing:border-box;transform-origin:0 0;transform:rotate(-90deg);line-height:14px!important}
+ .battle-head .stands.foe .fighter-readout :is(.hp,small,.live-sync){left:calc(100% - 17px)}
+ .battle-head .stands .fighter-readout small:not(.x){text-align:right;padding-right:6px;font-size:10px}
+ .battle-head .stands .fighter-readout .live-sync:not(.x){text-align:left;padding-left:6px;font-size:10px}
+ .battle-head .stands .foe-meters{position:absolute;left:calc(100% - 47px);top:calc(100% + var(--long) + 2px);width:var(--long);height:27px;display:grid;grid-template-columns:1fr!important;gap:3px!important;transform-origin:0 0;transform:rotate(-90deg)}
+ .battle-head .stands .live-marks{left:30px!important;top:calc(100% + 4px)}.battle-head .stands.foe .live-marks{left:auto!important;right:60px!important}
+ .battle-head.online .stands.foe .owner{top:3px;right:calc(100% + 6px);max-width:150px}
+}

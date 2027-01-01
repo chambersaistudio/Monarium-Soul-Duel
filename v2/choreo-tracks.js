@@ -44,8 +44,8 @@ export const TRACKS = {
   // Balanced. Neji-style flaming palms up close, breath and blasts from afar.
   flarepaw: {
     ready: "c1", guard: "a7", hurt: "a8", win: "b8", dodge: "a4", charge: "a6", tempo: 3.8,
-    basic: ["a1 | a3 dash | b1 | a2.jab.palm b5.jab.palm | b1", "a1 | a3 dash | a1 | b5.jab.palm b2.rise.palm | b1",
-      "a1 | a3 dash | b4.turn | a2.jab.palm a5.sweep.tail | b1", "a6 | a4 leap | a4.hop | b2.rise.palm b7.slam.palm | b3 b1"],
+    basic: ["a1 | a3 dash | b1 | a2.jab.palm b5.jab.palm | b1", "a1 | a3 dash | a1 | b5.jab.palm b2.hop>a2.slam.palm | b1",
+      "a1 | a3 dash | b4.turn | a2.jab.palm a5.sweep.tail | b1", "a6 | a4 leap | a4.hop | b2.hop>a2.slam.palm b7.slam.palm | b3 b1"],
     charged: "a6 c1 | | c7.turn | c3.lunge.palm | c1",
     moves: {
       "flaming-paw-combo": "c1 | a3 dash | c1 | c5.jab.palm c3.jab.palm c2.jab.palm c3.dip.palm | c1",
@@ -243,6 +243,7 @@ export const TRACKS = {
     basic: ["a1 | a4 glide | b1 | a2.lunge.claw | b1", "a1 | a4 glide | b1 | b2.lunge.claw | b1", "a1 | a4 glide | a1 | b3.lunge.bite | b1"],
     charged: "a1 a1 | | b2 | b6.sweep.tail | b1",
     moves: {
+      "ultimate-sea-of-lava": "a1 b4 | | | b5.pour | b4 b1",
       "lavyke-0": "a1 a1 | a3 gallop | a3 | a3.fly.body | b1",
       "lavyke-1": "a5 a5 | | | a6.brace | b4 b1",
       "lavyke-2": "b4 | a4 glide | b4 | b5.lunge.wing a4.rise.wing | b1",

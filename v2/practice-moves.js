@@ -5,6 +5,8 @@ import { monari } from './data.js';
 import { moveLibrary, defaultLoadout, normalizeLoadout, equippedTechniques } from './loadouts.js';
 import { moveTile } from './rpg-views.js';
 import { abilitiesOf } from './abilities.js';
+import { biggestMoves } from './biggest.js';
+import { stagesOf } from './stages.js';
 import { glyph } from './chips.js';
 import { givesText } from './gives.js';
 
@@ -47,6 +49,6 @@ export function practiceMovesView(id, slot, filter, storage) {
   const elements = [...new Set([...m.profile.elements, ...library.map(t => t.element)])].filter(e => library.some(t => t.element === e)), shown = elements.includes(filter) ? filter : 'All';
   const rows = library.filter(t => shown === 'All' || t.element === shown).sort((a, b) => own.has(b.id) - own.has(a.id) || a.level - b.level || a.name.localeCompare(b.name));
   return '<div class="moves-swap"><div class="slots-side"><div class="mvs four">' + chosen.map((t, i) => tile(t, i, i === slot)).join('') + '</div></div>' +
-    '<div class="library-side">' + practiceAbilities(id, storage) + '<h3 class="part">Pick a move for slot ' + (slot + 1) + '</h3><div class="element-filter" role="group" aria-label="Show">' + ['All', ...elements].map(e => '<button type="button" data-do="show-' + e + '" aria-pressed="' + (e === shown) + '">' + e + '</button>').join('') + '</div><div class="swap-list">' +
+    '<div class="library-side">' + practiceAbilities(id, storage) + '<h3 class="part">Biggest moves</h3><div class="ability-list">' + biggestMoves(id, [1, ...stagesOf(id).filter(s => s.art).map(s => s.stage)], glyph) + '</div>' + '<h3 class="part">Pick a move for slot ' + (slot + 1) + '</h3><div class="element-filter" role="group" aria-label="Show">' + ['All', ...elements].map(e => '<button type="button" data-do="show-' + e + '" aria-pressed="' + (e === shown) + '">' + e + '</button>').join('') + '</div><div class="swap-list">' +
     rows.map(t => { const at = chosen.findIndex(c => c.id === t.id); return '<div class="swap-one">' + moveTile(t, 'use-' + t.id, { badge: at >= 0 ? at + 1 : '', on: at === slot, set: at >= 0, sign: 'swap', say: at >= 0 ? 'Already in slot ' + (at + 1) : 'Put it in slot ' + (slot + 1) }) + '<small>' + (at >= 0 ? '<b class="in-slot">In slot ' + (at + 1) + '.</b> ' : '') + (t.summary || '') + (givesText(t) ? ' <b class="gives">' + givesText(t) + '.</b>' : '') + '</small></div>'; }).join('') + '</div></div></div>';
 }

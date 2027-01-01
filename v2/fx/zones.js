@@ -32,7 +32,7 @@ const DRAW = {
 };
 export function drawZones(c, zones, { screenX, horizon, span, sizeOf, inward, rise, time }) {
   for (const z of zones || []) {
-    const size = sizeOf(z.owner), at = zoneAt(z), x = screenX(at) + (z.type === "hole" ? 0 : inward(z.owner)), r = Math.max(size * .1, Math.abs(screenX(at + z.radius) - screenX(at))), k = smooth(clamp01(Math.min(z.age / .22, z.left / .3)));
+    const size = sizeOf(z.owner), at = zoneAt(z), x = screenX(at) + (z.x !== undefined ? 0 : inward(z.owner)), r = Math.max(size * .1, Math.abs(screenX(at + z.radius) - screenX(at))), k = smooth(clamp01(Math.min(z.age / .22, z.left / .3)));
     c.save(); c.globalAlpha *= z.type === "flash" ? 1 : k; DRAW[z.type]?.(c, x, horizon, r, z, time, k, z.type === "hole" ? span * .44 : size); c.restore();
   }
 }

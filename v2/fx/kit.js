@@ -140,6 +140,15 @@ export function ringStroke(c, x, y, rx, ry, color, width, start = 0, end = TAU) 
   c.beginPath(); c.ellipse(x, y, Math.max(.0001, rx), Math.max(.0001, ry), 0, start, end);
   c.strokeStyle = color; c.lineWidth = width; c.stroke();
 }
+// One flame that looks like a flame: a fat belly, a tip that curls over, and a smaller lick at its side.
+export function lick(c, x, y, w, h, bend, color, side = 1) {
+  c.beginPath(); c.moveTo(x - w, y);
+  c.bezierCurveTo(x - w * 1.55, y - h * .30, x - w * .55 + bend * .2, y - h * .46, x - w * .50 + bend * .5, y - h * .66);
+  c.quadraticCurveTo(x - w * .40 + bend * .8, y - h * .86, x + bend * 1.5, y - h);
+  c.quadraticCurveTo(x + w * .10 + bend * 1.1, y - h * .80, x + w * .52 + bend * .6, y - h * .62);
+  c.quadraticCurveTo(x + w * .70 + bend * .4, y - h * .50, x + w * (.72 + .25 * side), y - h * .58);
+  c.bezierCurveTo(x + w * 1.05, y - h * .36, x + w * 1.45, y - h * .26, x + w, y); c.closePath(); c.fillStyle = color; c.fill();
+}
 export function softDisc(c, x, y, radius, color, alpha = 1) {
   if (radius <= 0 || alpha <= 0) return;
   const paint = c.createRadialGradient(x, y, 0, x, y, radius);

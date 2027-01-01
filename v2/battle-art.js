@@ -1,5 +1,6 @@
 import { petalBlast } from "./fx/petals.js";
 import { lookOf } from "./fx/looks.js";
+import { drawBlackBreath } from "./fx/lava.js";
 import { drawBlessing, drawGround, drawPattern } from "./fx/patterns.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
@@ -810,8 +811,10 @@ export function drawMoveFX(
 // `path`: how far it has visibly come from the mouth or hand, in radii, and which way it points.
 // One move, one look: the pattern of its technique (fx/looks.js) decides how many fly and how.
 export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
-  violet = Boolean(shot.action.violet);
+  radius *= shot.action.technique?.girth || 1;
+  hue = shot.action.hue || "";
   const technique = shot.action.technique, look = lookOf(technique), motion = technique?.motion || shot.action.motion;
+  if (hue === "black" && motion === "breath") return drawBlackBreath(ctx, x, y, radius, Math.sign(shot.vx) || 1, path?.flown, time, shot.n || 0);
   if (look === "plain" || !path || technique.web || technique.blast) return drawOneShot(ctx, shot, x, y, radius, time, path);
   const ink = (technique.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element)) || elementInk(shot.action.element), little = { ...shot, distance: 9, action: { ...shot.action, technique: { ...technique, id: "part", variantOf: null, motion: "twins" } } };
   drawPattern(ctx, look, { x, y, radius, path, side: Math.sign(shot.vx) || 1, time, ink, size: path.size || radius * 9, breath: motion === "breath", big: bigShot(shot.actor.id, shot.action), small: (px, py, r) => drawOneShot(ctx, little, px, py, r, time, { flown: 9 }) },
@@ -907,7 +910,7 @@ function drawOneShot(ctx, shot, x, y, radius, time, path = null) {
 // Presentation samples the live action, never a timer-created target position.
 // No opponent coordinate is accepted by this API: misses must look like misses.
 export function drawLiveActionFX(ctx, args) {
-  const {actor, action:a, x, y, aimX, groundY, size, span, across = 0, time} = args; violet = Boolean(a?.violet);
+  const {actor, action:a, x, y, aimX, groundY, size, span, across = 0, time} = args; hue = a?.hue || "";
   const p = a && ink[actor.id] ? inkFor(actor.id, a.element) : null;
   if (!p || !a || !(size > 0) || !(span > 0)) return;
   // Species with an authored rig draw their own choreography for the move.
@@ -924,7 +927,7 @@ export function drawLiveActionFX(ctx, args) {
     ring(ctx, 0, -.015, radius, radius * .18, p.dark, .025);
     ring(ctx, 0, -.02, radius * .90, radius * .14, p.light, .009, time * 2, time * 2 + 4.8);
     // The attack leaves its owner at once and races along the floor to the target.
-    if (t < hit && !a.plan && !opensMoving(bodyId(actor), a)) {
+    if (t < hit && !a.plan && a.technique?.look !== 'hole' && !opensMoving(bodyId(actor), a)) {
       const s = a.t / launchRate(a), u = phase(s, .07, COMBAT.launch.area - .04), q = HOME[actor.id] === a.element ? p : elementInk(a.element) || p;
       if (u > 0) {
         const from = Math.min(-radius, (x - aimX) * a.dir / size + .16), head = from * (1 - u), tail = from * (1 - Math.max(0, u - .5));
@@ -1009,7 +1012,7 @@ export function drawLiveActionFX(ctx, args) {
     // effects that still suit the move are kept underneath.
     if(choreographed(actor.id)&&!/^move-reviewed/.test(a.animationClip||'')) {
       const reach=((a.profile?.reach??.145)+(a.profile?.reach>.46?across:0))*span/size,active=a.phase==='attack';
-      if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
+      if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&!a.technique.shell&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
       if(key==='vine-lash'&&active)leafJab(ctx,p,t,reach,hit);
       if(actor.id==='flarepaw'&&active&&!a.basic&&!a.plan)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique,(actor.stage||1)>2);
       ctx.save();const drawn=drawStrikes(ctx,{actor,action:a,reach,time,p,tools:{flame,leaf,bubble,shard}});ctx.restore();
@@ -1082,7 +1085,7 @@ export function drawLiveBackFX(ctx, args) {
 const time0=hit=>hit.x*7+1-hit.life;
 // Only collision-earned impacts get a flash; no effect can invent a hit.
 export function drawLiveImpact(ctx, hit, x, y, span) {
-  violet=Boolean(hit.violet);const p=ink[hit.id]&&inkFor(hit.id,hit.element);if(!p)return;
+  hue=hit.hue||"";const p=ink[hit.id]&&inkFor(hit.id,hit.element);if(!p)return;
   if(drawRigImpact(ctx,hit,x,y,span))return;
   const u=clamp(1-hit.life/(hit.duration||.2)),r=span*(hit.move==='signature'?.02+.06*burst(u):.012+.040*burst(u));
   ctx.save();ctx.translate(x,y);ctx.globalAlpha=1-u;
@@ -1132,8 +1135,15 @@ const elementColors={fire:['#7c1e19','#ff602d','#ffd96a'],water:['#153c80','#39b
 // Neutral body blow, wears that element's colours, so a Thunder move from a
 // steel bird is yellow and a plain bite never looks like fire.
 const elementInks=new Map();
-// Destroyer Thunder: the same lightning, in purple. Set by each drawing from its own attack.
-let violet=false;
-const VIOLET_INK=Object.freeze({deep:'#1b0540',dark:'#4c12b8',mid:'#a044ff',light:'#dcb0ff',white:'#ffffff'});
-export function inkFor(id,element,purple=violet){const key=String(element||HOME[id]||'neutral').toLowerCase();if(purple&&key==='thunder')return VIOLET_INK;if(!HOME[id]||key===HOME[id]||(key==='stone'&&GEM.has(id)))return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
-function elementInk(element){if(violet&&element==='thunder')return VIOLET_INK;const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}
+// The same element in another colour (status-moves.js, HUES). Set by each drawing from its own attack.
+//   violet  Destroyer Thunder · black  black flames with a red edge · ember  red fire inside a black one · magma  white-hot
+let hue='';
+const HUE_INK=Object.freeze({
+  violet:{element:'thunder',deep:'#1b0540',dark:'#4c12b8',mid:'#a044ff',light:'#dcb0ff',white:'#ffffff'},
+  black:{element:'fire',deep:'#ff2a1a',dark:'#14060a',mid:'#0c0408',light:'#4a0712',white:'#ff6a3a',core:'#ff3a20'},
+  ember:{element:'fire',deep:'#060206',dark:'#14040a',mid:'#ff3a14',light:'#ffa62e',white:'#fff0b0'},
+  magma:{element:'fire',deep:'#8a1200',dark:'#d8300a',mid:'#ff8a14',light:'#ffe36a',white:'#ffffff'},
+});
+const hued=(key,name)=>HUE_INK[name]?.element===key?HUE_INK[name]:null;
+export function inkFor(id,element,name=hue){const key=String(element||HOME[id]||'neutral').toLowerCase();if(hued(key,name))return HUE_INK[name];if(!HOME[id]||key===HOME[id]||(key==='stone'&&GEM.has(id)))return ink[id];if(!elementInks.has(key))elementInks.set(key,elementInk(key));return elementInks.get(key);}
+function elementInk(element){if(hued(element,hue))return HUE_INK[hue];const a=elementColors[element]||elementColors.neutral;return {deep:a[0],dark:a[0],mid:a[1],light:a[2],white:'#ffffff'};}

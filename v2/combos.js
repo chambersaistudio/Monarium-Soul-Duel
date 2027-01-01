@@ -19,7 +19,12 @@ export function hit(word) {
   const [, lead, pose, sign, effect] = m, motion = SIGN[sign] || PLAIN[effect] || "jab";
   return `${lead ? lead + ".hop>" : ""}${pose}.${motion}.${effect}`;
 }
-export const hits = text => text.trim().split(/\s+/).map(hit);
+// The creator's rule (Dec 31): a raised arm on its own looks like a high five. So b2 with a claw
+// or a fist goes up first and comes down as the blow, in a pose its neighbours don't use. Real
+// uppercuts have a drawing of their own (a4, c3, c6) and stay.
+const UP = /^(b2|b6)\^(claw|punch|paw|palm|fist)$/;
+export const comesDown = words => words.map((w, i) => { const m = UP.exec(w); if (!m) return w; const near = [words[i - 1], words[i + 1]].join(" "), into = /claw|paw/.test(m[2]) ? ["b7", "a2", "b4"] : ["a2", "b7", "b4"]; return `${i && i === words.length - 1 ? m[1] + ">" : ""}${into.find(p => !near.includes(p)) || "a5"}_${m[2]}`; });
+export const hits = text => comesDown(text.trim().split(/\s+/)).map(hit);
 
 export const COMBOS = {
   // The creator's first ones
@@ -57,7 +62,7 @@ export const COMBOS = {
   riftusk: ["a2^horn b3:claw b4:horn", "b3:claw a2^horn a5:body", "b4:horn b3:claw b6^horn"],
   glintcub: ["a2:claw a5:bite", "b2:claw b3:tail", "a5:bite a2:claw"],
   gleamfang: ["a2:claw b3:tail a5:bite", "b2:claw a5:bite b3:tail", "b3:tail a2:claw b4:bite"],
-  lavyke: ["a2:claw b2:claw", "b3:bite b6:tail", "b2:claw b3:bite"],
+  lavyke: ["a3:horn b6:tail", "a2:claw b2:claw", "b3:bite b6:tail"],
   volkrax: ["a2:claw b3:bite b6:tail", "b2:claw b6:tail b3:bite", "b3:bite a2:claw b6:tail"],
   volkarax: ["a2:claw b3:bite b2:claw b6:tail", "b6:tail b3:bite a2:claw", "b2:claw b6:tail a2:claw b3:bite"],
   zapolotl: ["b2:paw a4:tail", "a2:horn b5_body", "a4:tail a2:horn"],
@@ -122,8 +127,8 @@ export const COMBOS = {
   joltling: ["a2:claw b2:horn", "a5:tail a2:claw", "b4~tail b2:horn"],
   drakolt: ["a2:claw b2:horn a5:blade", "a5:blade a2:claw b2:horn", "b2:horn b4~blade a2:claw"],
   thundrax: ["a2:claw b2:horn a2:claw a5:blade", "c4:axe c5^axe c2>c3_axe", "b2:horn a2:claw b7_claw c4:axe"],
-  lunaire: ["a2:beak b2:kick a5~wing", "a5:wing a2:beak b2:kick", "b4~wing b2:kick a2:beak"],
-  ignirith: ["a2:claw b2^claw", "a5:tail b4~kick", "b2^claw a2:claw b7>b3_fist"],
+  lunaire: ["b2:beak a2:kick a5~wing", "a5:wing b2:beak a2:kick", "b4~wing a2:kick b2:beak"],
+  ignirith: ["a2:claw b2:claw b4:kick", "b2:claw a2:claw a5:tail", "c2:horn a2:claw b7_claw"],
   cindralis: ["a2:beak b2:kick", "a5:wing a2:beak", "b4~wing b2:kick"],
   nebul: ["a2:punch b2^punch", "a5:tail a2:punch", "b4~punch b2^punch"],
   voltabby: ["a2:claw b2:bite", "a5:tail a2:claw", "b2:bite b7_claw"],
