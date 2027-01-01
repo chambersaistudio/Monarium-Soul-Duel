@@ -69,27 +69,48 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { umbrevane: "abs", umbralord: "abs", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abct", mu: "abc", mueclis: "abc" };
+const EXTRA = { umbrevane: "abcs", umbralord: "abcst", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abct", malakuro: "abc", mu: "abc", mueclis: "abc" };
 // Staged by hand for one body, over everything its tracks would say (sheet c, 3.32).
 const POINTING = { moves: { "mu-0": "a6 | | | c1.recoil | b1", "mu-3": "c1 | | | c1.point c2.point c1.point | c1 b1", "mu-gravity-pull": "c3 | | | c3.point | c4 c4 b1" } };
-const TALONS = { moves: {
-  "umbrelette-thousand-talons": "a1 | a3 dash | a1 | a2.lunge.claw b5.sweep.claw a2.jab.claw b5.lunge.claw a2.sweep.claw | b1",
-  "umbrelet-claw-combo": "b1 | a3 dash | b1 | b5.jab.claw a2.lunge.claw a5.sweep.tail b2.rise.claw | b1",
-} };
+// The shared moves too: nothing leaps, and no claw comes down out of the charging pose.
+const SLASH = { umbrevane: "c1", umbralord: "c7" };
+const standing = (text, slash) => text.replace(/\ba3 leap\b/g, "a3 dash").replace(/\bb7\.(\w+)\.(\w+)/g, slash + ".$1.$2");
+// Umbrelet's line stands on its feet, always. The old pouncing drawing (b7) is gone: b7 is now
+// the claw held low while it charges, and the slash that lets go of it is on sheet c.
+const TALONS = slash => ({ charge: "b7", charged: `b7 b7 | | | ${slash}.sweep | b1`, moves: {
+  "umbrelette-thousand-talons": `a1 | a3 dash | a1 | a2.lunge.claw b5.sweep.claw a2.jab.claw b5.lunge.claw ${slash}.sweep.claw | b1`,
+  "umbrelet-claw-combo": `b1 | a3 dash | b1 | b5.jab.claw a2.lunge.claw a5.sweep.tail ${slash}.rise.claw | b1`,
+  "umbrelette-2": `b6 | a3 dash | b6 | b6>${slash}.slam.claw | b1`,
+  // The tails do the work. He conducts them with his arms out, the way Umbrelet does.
+  "umbrelet-six-tentacles": `b6 | | b6 | b5.sweep.tails a2.sweep.tails b6>${slash}.lunge.tails | b6 b1`,
+  "umbrelet-umbral-grasp": `b5 | | b5 | b5.lunge.tails b6.brace.tails b6>${slash}.slam.tails | b1`,
+} });
 const BY_HAND = {
   // Fire out of the mouth, with the arms thrown back: how the whole line uses its held attack.
   flarepaw: { charged: "a6 | | | b5.brace | c1" },
   pyrotorch: { charged: "a6 | | | c5.brace | b1", breath: "a6 | | | c5.brace | b1", moves: { "flame-vortex": "a6 | | | c5.brace | b1" } },
   inferlore: { charged: "c6 | | | c7.brace | b1", breath: "c6 | | | c7.brace | b1", moves: { "flame-vortex": "c6 | | | c7.brace | b1" } },
   // Thousand Talons is claws and nothing else: no jump, no fist on the floor, no pounce at the end.
-  umbrevane: TALONS, umbralord: TALONS,
+  umbrevane: TALONS("c1"), umbralord: { ...TALONS("c7"), air: "c1", moves: { ...TALONS("c7").moves, "demon-king-storm": "c3 | | | c3>c4.brace c3>c4.brace c3>c4.brace | c6 b1" } },
+  // The staff moves of the third form, in the drawings of sheet c: point, lift, plant, sweep, twirl, chop, grip, sit.
+  malakuro: { moves: { "wispiki-phantom-cage": "c5 | | | c1.brace | c7 b1", "wispiki-keepers-trance": "c8 | | | c8.brace | b1", "wispiki-hall-of-masks": "c2 | | | c7.brace | b1", "wispiki-five-seasons": "c5 | | | c4.recoil c5>c4.recoil c2.brace c2>c3.slam c2>c1.recoil | b1" } },
   mu: POINTING, mueclis: POINTING,
 };
 // A move that is one motion over and over: a spinning top, two blades going up and down. The
 // poses take turns for as long as it lasts, on the way in and while it waits.
 const whirlOf = (id, action) => { const w = action.technique?.whirl; return w && sheetsFor(id).includes(w.poses[0][0]) ? w : null; };
+const spinning = (action, whirl, t, track, marks) => t < Math.max(action.landed ? 0 : action.liveUntil || 0, marks.at(-1)) + .10 && (action.phase !== "startup" || !track.run && t > .04);
+// How long a body has been turning and has left to turn, for what it throws up around it (fx/gale.js).
+export function whirling(id, action) {
+  const w = action?.technique ? whirlOf(id, action) : null, text = w && trackFor(id, action); if (!text) return null;
+  const marks = marksOf(action), t = action.t / action.duration, met = w.when !== "met" || action.landed;
+  return met && spinning(action, w, t, parseTrack(text), marks) ? { age: action.phase === "approach" ? action.approachTime || 0 : w.when === "met" ? Math.max(0, t - (action.contacts?.[0] ?? 0)) * action.duration : action.t + (track_(text) ? .3 : 0), left: (Math.max(action.landed ? 0 : action.liveUntil || 0, marks.at(-1)) + .10 - t) * action.duration } : null;
+}
+const track_ = text => Boolean(parseTrack(text).run);
 // And where those poses go in the shared tracks.
+const STANDS = slash => [[/\bb2\.hop>b7\.slam\.claw/g, slash + ".sweep.claw"], [/\ba4 leap \| a4\.hop\b/g, "a3 dash | b1"], [/\bb7\.slam\.(claw|punch)/g, "b6>" + slash + ".slam.claw"], [/\ba3 leap\b/g, "a3 dash"]];
 const RESTAGE = {
+  umbrevane: STANDS("c1"), umbralord: STANDS("c7"),
   // Real paws: the first drawings had human hands, so the new ones stand in for them.
   // c2 and c3 are his two paws, c4 is low and c5 high. b5 is his open mouth: only breath uses it.
   flarepaw: [[/\bb5\.recoil a2\.recoil/g, "c3.recoil c2.recoil"], [/\bb5\b(?!\.brace)/g, "c2"], [/\bb2\b/g, "c3"]],
@@ -190,7 +211,7 @@ export function trackFor(id, action, count = 1) {
   const drawn = drawnTrack(id, action, count), text = action?.technique ? twist(id, action.technique, drawn) : drawn;
   if (!text) return null;
   const mine = editsFor(id)[trackSlot(id, action, count)];
-  return mine && validTrack(id, mine) ? mine : id === "inferlore" ? unfolded(text) : text;
+  return mine && validTrack(id, mine) ? mine : id === "inferlore" ? unfolded(text) : SLASH[id] ? standing(text, SLASH[id]) : text;
 }
 export function drawnTrack(id, action, count = 1) {
   const s = tracksOf(id);
@@ -307,7 +328,13 @@ function skyPose(action) {
   if (t < .955) return compose(land < .28 ? "c4" : "c7", { rot: .03 * Math.sin(s * 5) });
   const d = phase(t, .955, 1); return compose(d < .7 ? "c8" : "b1", { sx: 1 + .10 * Math.max(0, 1 - d * 2), sy: 1 - .12 * Math.max(0, 1 - d * 2) });
 }
+// Held up by wings for as long as the move lasts (`lift`, in body sizes).
 export function actionPose(id, action, count = 1) {
+  const pose = poseOf(id, action, count), up = action?.technique?.lift;
+  if (pose && up) { const t = action.t, k = smooth(clamp(Math.min(t / .20, (action.duration - t) / .24))); pose.dy += up * k + .02 * k * Math.sin(t * 9); }
+  return pose;
+}
+function poseOf(id, action, count) {
   const s = tracksOf(id);
   if (!s || !action) return null;
   const t = clamp(action.t / action.duration), d = action.duration;
@@ -322,11 +349,13 @@ export function actionPose(id, action, count = 1) {
     return compose(s.guards?.[techniqueIdentity(action.technique)] || s.guard, { sx: 1 + .10 * spring(e, 10, 24) + .008 * Math.sin(e * 8), sy: 1 - .10 * spring(e, 10, 24) - .008 * Math.sin(e * 8) });
   }
   if (action.technique?.sea && sheetsFor(id).includes("c")) return skyPose(action);
-  const track = parseTrack(text), marks = marksOf(action);
+  const track = parseTrack(action.air && s.air ? text.replace(/^s2\b/, "c2").replace(/s1 b1$/, "c2 c1").replace(/\bb1$/, "c1") : text), marks = marksOf(action);
   // The star has caught somebody: one hard yank, and it holds on until the move is over.
   if (action.pulledAt >= 0 && t < .93) { const s = action.t - action.pulledAt; return compose(track.end[0].pose, { dx: -.05 * Math.exp(-s * 6), rot: -.05 * Math.exp(-s * 5), sx: 1 + .05 * spring(s, 12), sy: 1 - .05 * spring(s, 12) }); }
   const melee = action.kind === "melee", whirl = whirlOf(id, action);
-  if (whirl && t < Math.max(action.landed ? 0 : action.liveUntil || 0, marks.at(-1)) + .10 && (action.phase !== "startup" || !track.run && t > .04)) {
+  // A counter keeps still, blades crossed, until somebody is in it.
+  if (whirl?.when === "met" && !action.landed && t < (action.liveUntil || 0) && t > .04) return compose(s.guard, { sx: 1 + .012 * Math.sin(action.t * 31), sy: 1 - .012 * Math.sin(action.t * 31) });
+  if (whirl && spinning(action, whirl, t, track, marks)) {
     const s = action.phase === "approach" ? action.approachTime || 0 : .5 + action.t, fast = whirl.rate * (1 + .3 * ((action.rev || 1) - 1));
     return compose(whirl.poses[Math.floor(s * fast) % whirl.poses.length], { dy: whirl.hover || 0, dx: .02 * Math.sin(s * 23), rot: (whirl.tilt || 0) + .03 * Math.sin(s * 31), sx: 1 + .03 * Math.sin(s * 40), sy: 1 - .03 * Math.sin(s * 40), ghosts: whirl.ghosts ?? .5 });
   }
@@ -398,7 +427,7 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
     return compose(s.charge, { dx: -.04 * k + (k === 1 ? .006 * Math.sin(clock * 90) : 0), sx: 1 + .05 * k, sy: 1 - .07 * k, dy: lift });
   }
   // Up in the air it beats its wings on the spot.
-  if (air) { const beat = Math.sin(clock * 7 + side); return compose(s.dodge, { dy: .025 * beat, sy: 1 + .035 * beat, sx: 1 - .025 * beat, rot: .03 * Math.sin(clock * 2.3 + side) }); }
+  if (air) { const beat = Math.sin(clock * 7 + side); return compose(s.air || s.dodge, { dy: .025 * beat, sy: 1 + .035 * beat, sx: 1 - .025 * beat, rot: .03 * Math.sin(clock * 2.3 + side) }); }
   // A boxer never stands still: light on the toes, up and down.
   if (s.bounce) { const step = Math.abs(Math.sin(clock * 5.2 + side)); return compose(s.ready, { dy: .034 * step, dx: .014 * Math.sin(clock * 2.6 + side), sy: .975 + .035 * step, sx: 1.02 - .025 * step }); }
   const breath = Math.sin(clock * s.tempo + side * 1.7);
@@ -409,7 +438,7 @@ export function posesUsed(id) {
   const s = tracksOf(id);
   if (!s) return [];
   const texts = [...s.basic, s.charged, s.burst, ...Object.values(s.moves), ...["shoot", "wave", "breath", "field", "strike", "ram"].map(k => s[k]).filter(Boolean)];
-  const used = new Set([...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
+  const used = new Set([...(s.air ? [s.air, "t1", "t2", "t3", "t4"] : []), ...Object.values(s.guards || {}), s.ready, s.guard, s.hurt, s.win, s.dodge, s.charge]);
   for (const text of texts) { const t = parseTrack(text); for (const item of [...t.wind, ...t.pre, ...t.hits, ...t.end]) { used.add(item.pose); if (item.lead) used.add(item.lead.pose); } if (t.run?.pose === "r") for (let n = 1; n < 9; n++) used.add("r" + n); else if (t.run) { used.add(t.run.pose); if (t.run.gait === "slither") used.add(t.run.pose[0] + (Number(t.run.pose[1]) + 1)); } }
   return [...used];
 }

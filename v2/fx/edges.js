@@ -14,3 +14,17 @@ export function drawDarkEdge(c, x, y, r, dir, n, time, flown = 6) {
   for (let k = 0; k < 9; k++) { const u = (time * 2.2 + rand(k)) % 1; c.globalAlpha = 1 - u; diamond(c, -.3 - 2.8 * u, (rand(k, 3) - .5) * 3.8, 0, .26 * (1 - u) + .05, .07, k % 2 ? "#c184ff" : "#1b0a30"); }
   c.restore();
 }
+// The held attack of Umbrelet's line: three claw marks side by side, flying at whoever is in front.
+// Black inside, violet fire at the edge, thin at both ends. `stage` makes them bigger.
+export function drawTalonWave(c, x, y, r, dir, stage, time, flown = 6) {
+  const open = Math.min(1, .40 + flown * .16), big = [1.25, 1.75, 2.15][stage - 1] || 1.25;
+  c.save(); c.translate(x, y); c.scale(dir * r * big, r * big); softDisc(c, -.2, 0, 2.1, "#7a2bff", .45); c.rotate(-.30);
+  const mark = (px, py, h, w, color) => { c.beginPath(); c.moveTo(px - h * .34, py - h); c.quadraticCurveTo(px + h * .46 + w, py - h * .05, px - h * .34, py + h); c.quadraticCurveTo(px + h * .46 - w, py + h * .02, px - h * .34, py - h); c.closePath(); c.fillStyle = color; c.fill(); };
+  for (const [i, h] of [[0, 1.30], [1, 1.62], [2, 1.30]]) {
+    const px = (i - 1) * .86 * open + .05 * Math.sin(time * 23 + i * 2), py = (i - 1) * .14, tall = h * open;
+    for (let k = 3; k >= 1; k--) { c.save(); c.globalAlpha *= .26 / k * Math.min(1, flown / 3); mark(px - .46 * k, py, tall * (1 - .07 * k), .20, k % 2 ? "#8b3dff" : "#2a0d52"); c.restore(); }
+    mark(px, py, tall * 1.10, .46, "#a855f7"); mark(px, py, tall, .32, "#12061f"); mark(px + .15, py, tall * .80, .07, "#f1ddff");
+  }
+  for (let k = 0; k < 10; k++) { const u = (time * 2.4 + rand(k)) % 1; c.globalAlpha = 1 - u; diamond(c, .4 - 2.6 * u, (rand(k, 3) - .5) * 2.8, 0, .22 * (1 - u) + .04, .06, k % 2 ? "#c184ff" : "#1b0a30"); }
+  c.restore();
+}

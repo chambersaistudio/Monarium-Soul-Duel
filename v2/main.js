@@ -4,7 +4,7 @@ import {practiceView,readPracticeView,matchupView,levelStats,mountLevelStats} fr
 import {practiceSlots,practiceMovesView,practiceLoadout,practiceKnown,practiceTechniques,practiceAbility,setPracticeAbility,setPracticeMove,resetPracticeMoves,isDefault} from './practice-moves.js';
 import {mountMonariPicker} from './monari-picker.js';
 import './monari-picker.css';
-import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels,helpless} from './conditions.js';import {awakeningFor,awakeningOf,whyNotAwaken} from './awaken.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
+import {glare} from './blind.js';import {whatShows} from './what-shows.js';import {conditionLabels,helpless,caged} from './conditions.js';import {awakeningFor,awakeningOf,whyNotAwaken} from './awaken.js';import {curseLabel,wokenStage} from './curse.js';import {beamsLeft} from './hover.js';import {terrainName} from './support.js';
 import {account,accountsOn,sessionToken,startAccount,signIn,signOut,manageAccount,rename,refresh as refreshAccount,savedHere,erasedHere} from './account.js';import {accountChip,accountSheet,chooseSheet} from './account-view.js';import {loadRarities,rarityMark} from './rarity.js';import {NetDuel,readTeam,teamOf} from './net-duel.js';import {Online,dropInvite,dropSeat,inviteLink,keptInvite,keptSeat,readInvite} from './online.js';import {WHY,connecting,nameFirst,onlineHome,onlinePauseSheet,onlineResult,roomSheet,searchSheet,signFirst} from './online-view.js';
 import {SLOTS,slotStorage,readSlot,listSlots,lastSlot,rememberSlot,touchSlot,eraseSlot,copySlot,anySave} from './saves.js';
 import {slotList,chapterOf as chapterLine} from './saves-view.js';
@@ -82,7 +82,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.33";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.34";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1244,12 +1244,12 @@ function updateBattleHUD() {
   const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0 || helpless(d.p);
   // Attacks flow into each other (flow.js), so a move under way only closes the buttons
   // when nothing can come out of it.
-  const held = d.loading || !!d.over || helpless(d.p) || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
+  const locked = caged(d.p), held = d.loading || !!d.over || helpless(d.p) || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
   for (const move of ["strike", "guard", "step"]) {
     const el = screen.querySelector('[data-attack="' + move + '"]');
     const near = move === "strike" && d.shadowNear?.();
     if (move === "strike" && el.classList.contains("swat") !== Boolean(near)) { el.classList.toggle("swat", near); el.querySelector("strong").textContent = near ? "Swat!" : "Basic"; }
-    const unavailable = held || (move === "strike" && d.p.basicLock > 0 && !near) || (move === "guard" && !canGuard(d.p)) ||
+    const unavailable = held || (locked && move !== "guard") || (move === "strike" && d.p.basicLock > 0 && !near) || (move === "guard" && !canGuard(d.p)) ||
       (move === "step" && (d.stepLock > 0 || d.aura < COMBAT.stepCost));
     // aria-disabled retains pointer capture when a held guard starts.
     el.setAttribute("aria-disabled", String(unavailable));
@@ -1259,7 +1259,7 @@ function updateBattleHUD() {
   }
   const wall = screen.querySelector('[data-attack="guard"]'), strength = Math.round(guardOf(d.p)); wall.style.setProperty("--left", strength + "%"); wall.dataset.low = String(strength < GUARD.hint);
   const burst = screen.querySelector('[data-attack="signature"]');
-  burst.setAttribute("aria-disabled", String(held || d.sync < 100));
+  burst.setAttribute("aria-disabled", String(held || locked || d.sync < 100));
   document.getElementById("soul-label").textContent = d.sync >= 100 ? "SOUL BURST" : "SOUL";
   const air = d.p.act?.hover, orbs = screen.querySelector(".orb-fire"); orbs.hidden = !air || Boolean(d.over) || !beamsLeft(d.p.act); screen.classList.toggle("is-firing", !orbs.hidden);
   if (air) {

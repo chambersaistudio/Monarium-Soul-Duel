@@ -56,7 +56,7 @@ const KITS = {
   umbrelette: {
     moves: { 1: "Rising Crescent" },
     0: { summary: "Two savage claw rakes on the run." },
-    2: melee([.52], { name: "Midnight Pounce", icon: "paw", motion: "claws", duration: 1.1, summary: "Leaps the gap and drops on the target with both sets of talons." }),
+    2: melee([.52], { name: "Midnight Rend", icon: "paw", motion: "claws", duration: 1.1, summary: "Crosses the gap in one stride and tears down with a full set of talons." }),
   },
   flarepaw: { moves: { 1: "Furnace Breath" } },
   voltkit: {
@@ -109,7 +109,8 @@ const KITS = {
 // The held attack and the Soul Burst, where they are not a plain run-in.
 export const CHARGED_SPEC = {
   miko: { contacts: [.40], duration: .95, profile: { ...STAND, reach: .31 } },
-  umbrelette: { contacts: [.40], duration: .95, profile: { ...STAND, reach: .32 } },
+  // Claw held low while it charges. Let go, and three slashes of shadow fly off the talons (fx/edges.js).
+  umbrelette: { kind: "projectile", shots: [.40], motion: "talons", element: "Dark", duration: .95, category: "Special", profile: { range: "Long", travel: 0 } },
   // Hold it, and the fire comes out of his mouth: bigger with every stage (battle-art.js, blaze).
   flarepaw: { kind: "projectile", shots: [.40], motion: "breath", duration: 1.15, category: "Special", profile: { range: "Long", travel: 0 } },
   uvee: { contacts: [.40, .56], duration: 1.1, profile: { ...STAND, reach: .33, armor: 0 } },

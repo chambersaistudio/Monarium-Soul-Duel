@@ -18,6 +18,7 @@ const HOOVES = { hand: "kick", second: "lunge.horn", last: "a5.sweep.kick", dive
 const BIRD = { hand: "beak", second: "lunge.kick", last: "a5.sweep.wing", dive: "kick" };
 const SNAKE = { hand: "bite", second: "lunge.body", last: "a5.sweep.tail", gait: "glide", dive: "bite", ground: "body" };
 const SLUG = { hand: "body", second: "lunge.whip", last: "a5.sweep.tail", gait: "glide", dive: "body", ground: "nova" };
+const BLADES = { poses: ["c1", "c2", "c3", "c4"], rate: 26, ghosts: .35 };
 const MANTIS = { hand: "blade", second: "rise.blade", last: "a5.sweep.tail", dive: "blade", ground: "nova" };
 
 export const WILD_LINES = {
@@ -301,6 +302,28 @@ export const WILD_LINES = {
     coverage: [["Flora", "wave"], ["Wind", "claws"], ["Dark", "claws"], ["Light", "claws"]], finish: ["slash", "leaf", ["leaf"], ["THOUSAND", "FOLDED LEAVES"]],
     look: { style: "steel", muzzle: .27, home: "steel" }, feet: 1.9,
     stages: [["shearmantis", "Shearmantis", "It’s meditating in there. Knock, and a blade will answer.", 3, { stats: { defense: 1.45, specialDefense: 1.35, speed: .72 } }], ["ferrimantis", "Ferrimantis", "A knight with no king. It duels at dawn, and it’s always early.", 4.8, { stats: { attack: 1.08, speed: 1.12 } }]],
+  }),
+  // Taren's own (the creator's mantis, Dec 31). Pure Flora, one stage, and the fastest blades in the wild.
+  // Sheet c is one full turn on its toes, blades out: front, right, back, left.
+  verdantis: line("claws", {
+    name: "Verdantis", elements: ["Flora"], role: "Blade dancer", taxonomy: "Chitin", color: "#63d13a", fx: "flora", archetype: "Physical", tempo: 5, sheets: "abc", body: MANTIS,
+    base: [82, 84, 44, 46, 44, 88], caps: ["Wings", "Claws", "Feet", "Agile", "Precision"], rarity: "Rare", reserve: 108,
+    notes: "You never see Verdantis move. You see the grass fall, and then you see that it was standing behind you the whole time.",
+    ability: ["Reaper’s Eye", { critical: .06 }, "It only swings at what is open. Adds 6 percentage points of critical chance, within the 20% cap."],
+    abilities: [["clean-cut", "Clean Cut", "Its blades are so thin that you feel them late. A critical hit leaves a Cut.", on_({ event: "critical", every: 6, do: { foe: { condition: "cut", duration: 5 } } })],
+      ["tailwind-reaper", "Wind in the Grass", "Every dodge makes it faster: its next two attacks get 8 points of critical chance and hit 12% harder.", on_({ event: "dodge", do: { boost: { critical: .08, power: 1.12, left: 6, hits: 2 } } })]],
+    basic: { name: "Sickle Flash", contacts: [.34, .50, .66], duration: .92, summary: "Three cuts before you can count to two." }, charged: "Falling Sickle", burst: "Emerald Hurricane",
+    burstSpec: { kind: "melee", clip: "heavy", contacts: [.34, .48, .60, .76], motion: "sword", element: "Flora", duration: 2.2, profile: { range: "Mid", reach: .28, travel: .58 } }, burstTrack: "a1 a6 | a3 dash | a1 | a2.lunge.blade b2.rise.blade b4.twirl.blade b3.slam.blade | b1",
+    moves: [["Twin Sickles", "Flora", 20, 17, 3, "combo", "Left blade, right blade, and it’s already gone again.", { icon: "swords", motion: "slash", contacts: [.34, .50], duration: .95, profile: { approachSpeed: 1.5 }, track: "a1 | a3 dash | b1 | a2.lunge.blade a5.sweep.blade | b1" }],
+      ["Tornado of Blades", "Flora", 26, 22, 6, "spin", "Stands on its toes, opens both blades and turns so fast that it becomes a green tornado. Five cuts for whoever is close.", { icon: "swords", motion: "slash", contacts: [.14, .25, .36, .47, .58], duration: 1.6, whirl: BLADES, gale: "blades", profile: { reach: .35 }, track: "a6 | | b1.coil | b4.twirl.blade a5.sweep.blade | b1" }],
+      ["Falling Leaf", "Flora", 24, 21, 5.5, "dive", "Up without a sound, and down with both blades crossed.", { icon: "swords", motion: "slash", track: "a1 | a4 leap | a4.hop | b7.slam.blade | b1" }],
+      ["Grass Cutter", "Flora", 27, 23, 5.5, "wave", "Cuts the air, and the cut keeps going. So does everything green in front of it.", { motion: "slash", duration: .95, track: "b2 | | | b3.sweep | b1" }]],
+    lessons: [["second-skin", 15, "Silent Meadow", "Flora", 0, 15, 12, "sing", "Holds still until it’s one more blade of grass. Then it moves 20% faster, with 10 points more critical chance, for 8 seconds.", { icon: "leaf", boost: { speed: 1.2, critical: .10, left: 8 } }],
+      ["eye-of-the-reaper", 28, "Eye of the Storm", "Flora", 36, 24, 8.5, "spin", "A counter. It waits with its blades crossed, and the moment somebody runs in, it’s a tornado. Leaves a Cut.", { icon: "swords", motion: "slash", contacts: [.14, .24, .34, .44, .54], duration: 2.1, window: 1.15, effect: { condition: "cut", duration: 6 }, whirl: { ...BLADES, rate: 30, when: "met" }, gale: "blades", profile: { reach: .36, armor: 1, armorStart: .05, armorEnd: .62 }, track: "a7 | | a7.coil | b4.twirl.blade a5.sweep.blade | b1" }],
+      ["hundred-cuts", 38, "Hundred Cuts", "Flora", 36, 27, 7.5, "flurry", "Nobody has ever counted them. The first one is already a hundred ago. Leaves a Cut.", { icon: "swords", motion: "slash", contacts: [.24, .34, .44, .54, .68], duration: 1.45, profile: { approachSpeed: 1.6 }, effect: { condition: "cut", duration: 5 }, track: "a1 | a3 dash | b1 | a2.lunge.blade a5.sweep.blade b3.jab.blade b5.low.blade b2>b7.slam.blade | b1" }],
+      ["green-hurricane", 48, "Green Hurricane", "Flora", 44, 32, 10, "rush", "The tornado, but now it’s coming to you. It cuts its way in and its way out again.", { icon: "swords", motion: "slash", contacts: [.32, .42, .52, .62, .72], duration: 1.7, push: .05, whirl: { ...BLADES, rate: 28 }, gale: "blades", profile: { approachSpeed: 1.35, armor: 1, armorStart: .1, armorEnd: .7 }, track: "a6 | c1 glide | b4.twirl | b4.twirl.blade a5.sweep.blade | b1" }]],
+    coverage: [["Wind", "claws"], ["Wind", "wave"], ["Wind", "ram"], ["Steel", "claws"]], finish: ["slash", "leaf", ["leaf"], ["EMERALD", "HURRICANE"]],
+    look: { style: "flora", muzzle: .27, home: "flora" }, feet: 5.2, stages: [],
   }),
   coalboar: line("beast", {
     name: "Coalboar", elements: ["Fire"], role: "Furnace charger", taxonomy: "Brute", color: "#e0572a", fx: "lava", archetype: "Physical", tempo: 3.4, body: { ...HOOVES, hand: "horn", second: "lunge.body" },

@@ -10,6 +10,8 @@ export function conditionLabels(actor){return [...(actor.aloft?.left>.3?['In the
 const on=(actor,id)=>actor.conditions?.[id]?.left>0;
 // Nothing it presses does anything: stunned, stuck in ice or crystal, or fast asleep.
 export const helpless=actor=>on(actor,'stun')||on(actor,'sleep');
+// Locked in (Malakuro's Phantom Cage): no attack, no step, no switch. Only the guard is left.
+export const caged=actor=>on(actor,'cage');
 export const helplessFor=actor=>Math.max(actor.conditions?.stun?.left||0,actor.conditions?.sleep?.left||0);
 // What its conditions do to it.
 export const wadingScale=actor=>on(actor,'slow')?CONDITION_RULES.slow.speed:on(actor,'soaked')?CONDITION_RULES.soaked.speed:1;
@@ -19,7 +21,7 @@ export const easyToCrit=actor=>on(actor,'cut')?CONDITION_RULES.cut.critical:0;
 export const soreness=(actor,element)=>Object.keys(actor.conditions||{}).reduce((n,id)=>on(actor,id)?n*(CONDITION_RULES[id]?.taken??1)*(CONDITION_RULES[id]?.weak?.[element]??1):n,1);
 export const wakeUp=actor=>{if(!on(actor,'sleep'))return false;delete actor.conditions.sleep;return true;};
 export const cleanse=actor=>{const had=Object.keys(actor.conditions).length>0||actor.boosts?.some(b=>b.name==='Weakened');actor.conditions={};actor.boosts=(actor.boosts||[]).filter(b=>b.name!=='Weakened');return had;};
-const WORDS={burn:'BURNED',poison:'POISONED',cut:'CUT!',slow:'SLOWED',soaked:'SOAKED',stun:'STUNNED',sleep:'ASLEEP'};
+const WORDS={burn:'BURNED',poison:'POISONED',cut:'CUT!',slow:'SLOWED',soaked:'SOAKED',stun:'STUNNED',sleep:'ASLEEP',cage:'CAGED!'};
 // Could this condition start on somebody right now? One of each group (gives.js).
 export const canCatch=(target,id)=>{const rule=CONDITION_RULES[id];return Boolean(rule)&&target.hp>0&&!(target.conditionImmunity?.[id]>0)&&!Object.keys(target.conditions||{}).some(k=>on(target,k)&&CONDITION_RULES[k]?.group===rule.group);};
 function catchIt(target,id,effect,firm){

@@ -16,7 +16,7 @@ const MOVES = {
   flarepaw: [['Light', 'bolt'], ['Thunder', 'palm'], ['Wind', 'palm'], ['Stone', 'field']],
   droplet: [['Stone', 'palm'], ['Wind', 'palm'], ['Steel', 'palm'], ['Light', 'bolt']],
   sproutodon: [['Water', 'twins'], ['Stone', 'field'], ['Light', 'bolt'], ['Stone', 'ram']],
-  umbrelette: [['Wind', 'claws'], ['Steel', 'claws'], ['Cosmic', 'wave']],
+  umbrelette: [['Wind', 'claws'], ['Steel', 'claws']],
   miko: [['Thunder', 'palm'], ['Steel', 'palm'], ['Fire', 'palm']],
   voltkit: [['Light', 'claws'], ['Stone', 'dig'], ['Wind', 'ram'], ['Steel', 'claws']],
   pangnor: [['Stone', 'dig'], ['Stone', 'ram'], ['Wind', 'ram']],
@@ -51,9 +51,9 @@ const TEAM = {
   budzap: [['Thunder', 'terrain']], noctyst: [['Dark', 'terrain']], quartzen: [['Stone', 'terrain']], nimbli: [['Cosmic', 'terrain'], ['Light', 'gift']], lunepi: [['Cosmic', 'terrain']], corali: [['Water', 'terrain']],
 };
 // Everyone with real wings can take to the air.
-export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravlet', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'cindralis', 'lunaire', 'joltling', 'spinlet', 'duskle', 'boltit', 'mistowl', 'lunaraft'];
+export const FLIERS = ['sparail', 'lavyke', 'foamlet', 'fernix', 'corali', 'boltling', 'gravlet', 'solynx', 'lunepi', 'aurelle', 'celphin', 'puffri', 'zephyroo', 'cindralis', 'lunaire', 'joltling', 'spinlet', 'duskle', 'boltit', 'mistowl', 'lunaraft', 'umbrelette', 'verdantis'];
 // Whoever only grows wings later can only fly later.
-const WINGS_AT = { spinlet: 3, mistowl: 2 };
+const WINGS_AT = { spinlet: 3, mistowl: 2, umbrelette: 3 };
 // The most a Monari picks up from outside: the team's moves come early, then flight, then the rest.
 const MOST = 5;
 export const COVERAGE = Object.freeze(Object.fromEntries(Object.entries(MOVES).map(([id, more]) => { const rows = [...(SHOW[id] || []), ...more]; const extra = [...(STATUS_FOR[id] || []).map(key => [STATUS_MOVES[key].element, key]), ...(TEAM[id] || []), ...(FLIERS.includes(id) ? [['Wind', 'fly']] : [])]; return [id, [...extra, ...rows.slice(0, Math.max(0, MOST - extra.length))]]; })));

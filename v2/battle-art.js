@@ -2,7 +2,7 @@ import { petalBlast } from "./fx/petals.js";
 import { lookOf } from "./fx/looks.js";
 import { drawBlackBreath } from "./fx/lava.js";
 import { drawMist } from "./fx/mist.js";
-import { drawDarkEdge } from "./fx/edges.js";
+import { drawDarkEdge, drawTalonWave } from "./fx/edges.js";
 import { drawPullStar } from "./fx/lunar.js";
 import { drawBlessing, drawGround, drawPattern } from "./fx/patterns.js";
 import {techniqueIdentity} from './technique-identity.js';
@@ -819,6 +819,7 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
   const technique = shot.action.technique, look = lookOf(technique), motion = technique?.motion || shot.action.motion;
   if (hue === "black" && motion === "breath") return drawBlackBreath(ctx, x, y, radius, Math.sign(shot.vx) || 1, path?.flown, time, shot.n || 0);
   if (!technique && shot.action.move === "heavy" && shot.actor.id === "flarepaw") return blaze(ctx, shot, x, y, radius * [1, 1.35, 1.8][(shot.actor.stage || 1) - 1], time, path);
+  if (motion === "talons") return drawTalonWave(ctx, x, y, radius, Math.sign(shot.vx) || 1, shot.actor.stage || 1, time, path?.flown);
   if (look === "edges") return drawDarkEdge(ctx, x, y, radius, Math.sign(shot.vx) || 1, shot.n || 0, time, path?.flown);
   if (look === "tether") return drawPullStar(ctx, x, y, (path?.size || radius * 9), time);
   if (technique?.id === "soaking-mist") return drawMist(ctx, x, y, radius, Math.sign(shot.vx) || 1, path?.flown, time);
@@ -934,7 +935,7 @@ export function drawLiveActionFX(ctx, args) {
   const key = techniqueIdentity(a.technique);
   ctx.save();
   // The grand ending of a Soul Burst is drawn by fx/bursts.js.
-  if (a.kind === 'area' && (a.plan || a.technique?.grand || a.technique?.clones)) { ctx.restore(); return; }
+  if (a.kind === 'area' && (a.plan || a.technique?.grand || a.technique?.clones || a.technique?.hall)) { ctx.restore(); return; }
   if (a.kind === 'area') {
     // Keep the warning and growth inside the actual aimed ground region.
     ctx.translate(aimX, groundY); ctx.scale(size * a.dir, size);

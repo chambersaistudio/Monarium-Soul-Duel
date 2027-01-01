@@ -285,13 +285,13 @@ export const TRACKS = {
   // Shadow imp: claws up close, a slim dark blade, and six Umbra Tails that he
   // conducts with his hands (sheet t). The tails themselves are fx/umbrelet.js.
   umbrelette: {
-    sheets: "abst", ready: "b1", guard: "b7", guards: { "umbrelet-coil-guard": "t8" }, hurt: "a8", win: "b8", dodge: "a7", charge: "b2", tempo: 3.6,
+    sheets: "abcst", ready: "b1", guard: "b7", guards: { "umbrelet-coil-guard": "t8" }, hurt: "a8", win: "b8", dodge: "a7", charge: "b2", tempo: 3.6,
     basic: ["a1 | b3 dash | a1 | a2.lunge.claw | b1", "a1 | b3 dash | a1 | a3.sweep.claw | b1", "b2 | b3 dash | b2 | a6.sweep.tail | b1"],
-    charged: "b2 b2 | | b2 | a4.rise.claw | b1",
+    charged: "b2 b2 | | | c1.sweep | b1",
     moves: {
       "umbrelette-0": "a1 | b3 dash | a1 | a2.lunge.claw a3.sweep.claw | b1",
       "umbrelette-1": "b5 b5 | | | b4.recoil | b1",
-      "umbrelette-2": "a1 | a5 leap | a5.hop | a5.slam.claw | a1 b1",
+      "umbrelette-2": "a3 | b3 dash | a3 | a3>c1.slam.claw | b1",
       "umbrelette-3": "b5 | | | b4.recoil a2.recoil | b1",
       "umbrelet-claw-combo": "a1 | b3 dash | a1 | a2.lunge.claw a3.sweep.claw a4.rise.claw | b1",
       "dark-blade-barrage": "s2 | | | s4.jab.blade s5.rise.blade s6.hop>s7.slam.blade | s1 b1",

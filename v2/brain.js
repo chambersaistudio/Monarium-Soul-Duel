@@ -17,7 +17,7 @@ import { isDoll } from "./curse.js";
 import { beamsLeft } from "./hover.js";
 import { flying, leapable, outOfReach } from "./support.js";
 import { canGuard, guardOf } from "./guard.js";
-import { canCatch } from "./conditions.js";
+import { canCatch, caged } from "./conditions.js";
 import { conditionOf } from "./gives.js";
 import { awakeningOf, whyNotAwaken } from "./awaken.js";
 
@@ -70,7 +70,7 @@ function defend(d, rule) {
   const me = d.e, usable = usableMoves(d);
   if (!b.plan) {
     const counters = seen.kind === "melee" && seen.threat.phase !== "attack" ? standing(d, usable) : [], roll = d.random();
-    b.plan = counters.length && roll < rule.smart * .45 ? counters[Math.floor(d.random() * counters.length)]
+    b.plan = caged(me) ? canGuard(me) ? "guard" : "done" : counters.length && roll < rule.smart * .45 ? counters[Math.floor(d.random() * counters.length)]
       : me.stepLock <= 0 && (seen.kind !== "melee" || roll < .45 || guardOf(me) < 35) ? "step" : canGuard(me) ? "guard" : me.stepLock <= 0 ? "step" : "done";
     if (b.plan === "done") return false;
     d.tell = ""; d.tellLeft = 0;
@@ -172,6 +172,8 @@ export function think(d, dt) {
     if (d.tellLeft === 0) { d.startAction(me, d.tell); d.tell = ""; d.ai = between(d, rule.pause) * (isDoll(me) ? 3.6 : 1); }
     return;
   }
+  // In a cage there is nothing to decide: it can only guard what comes.
+  if (caged(me)) return;
   if (me.act && d.ai < 10) flow(d, rule);
   if (!d.ready(me)) return;
   // Someone who just swung at nothing is open for a moment.

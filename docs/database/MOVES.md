@@ -2,7 +2,7 @@
 
 > Written by `npm run codex:database` from the live game data. Do not edit by hand.
 
-1157 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
+1173 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
 
 ## Cosmic
 
@@ -73,7 +73,7 @@
 | Nebula Wake | Special | Long range | 23 | 22 | 5.5s | Pushes back on a clean hit | Turns hard, and the wave it leaves behind keeps going. Pushes back. | Lunaraft 3 |
 | Orbit Spin | Special | Counter | 22 | 20 | 6s | Pushes back on a clean hit | Turns so fast that everything nearby starts to orbit it. Pushes back. | Peblune 7 |
 | Orbit Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of starlight. | Chronibun 999, Cosmit 999, Gemora 999, Glacia 999, Lunaraft 999, Monarum 999, Mu 999, Nimbli 999, Noctyst 999, Peblune 999, Prismaris 999, Pyrumew 999, Stellison 999, Uvee 999 |
-| Orbital Push | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit | Sends out a wide wave of starlight that knocks the target back. | Chronibun 40, Cosmit 40, Gemora 40, Glacia 40, Kryss 65, Lunaraft 40, Monarum 40, Mu 40, Nimbli 40, Noctyst 40, Peblune 60, Prismaris 40, Pyrumew 40, Shadynt 55, Stellison 40, Umbrelet 45, Uvee 999 |
+| Orbital Push | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of starlight that knocks the target back. | Chronibun 40, Cosmit 40, Gemora 40, Glacia 40, Kryss 65, Lunaraft 40, Monarum 40, Mu 40, Nimbli 40, Noctyst 40, Peblune 60, Prismaris 40, Pyrumew 40, Shadynt 55, Stellison 40, Uvee 999 |
 | Orbital Wave | Special | Long range | 26 | 26 | 4.5s | Pushes back on a clean hit | Sweeps an arm and sends out a tall wave of starlight. Knocks the target back. | Uvee 3 |
 | Overtime | Status | Support | — | 16 | 13s | Speed +32%, Aura recovery +20% for 8s | Borrows a few seconds from tomorrow. It moves 32% faster for 8 seconds, and its Aura returns 20% faster. | Chronibun 15 |
 | Phantom Kick | Special | Run-up | 22 | 20 | 5s | Damage only. | Disappears for a moment and comes back foot first. | Pyrumew 3 |
@@ -135,7 +135,7 @@
 | Choking Smoke | Special | Long range | 21 | 21 | 5.4s | 100% chance to Poison for 4s | Breathes out, and you’d better not breathe in. Poisons. | Nebul 3 |
 | Coiled Strike | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Kryss |
 | Colony Cloud | Special | Long range | 31 | 26 | 7s | Damage only. | Calls the cousins. Three swarms of shadow, one after another. | Duskle 60 |
-| Creepy Chorus | Special | Ground strike | 30 | 26 | 7s | Disrupts 10 Sync | Laughter comes from everywhere at once. The target loses a lot of Sync. | Wispiki 65 |
+| Creepy Chorus | Special | Ground strike | 30 | 26 | 7s | Disrupts 10 Sync | Laughter comes from everywhere at once. The target loses a lot of Sync. | Wispiki 50 |
 | Crescent Cross | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Two claw cuts that make an X. The damage is split between them. | Duskhare 1 |
 | Crescent Cross · Variant | Physical | Run-up | 18 | 18 | 3.5s | Damage only. | Two claw cuts that make an X. The damage is split between them. | Duskhare 999 |
 | Crossing Talons | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by shadow. | Arclaw 25, Duskhare 40, Fernling 35, Gravlet 55, InferX 999, Lunepi 50, Lunyx 25, Noctolin 60, Pinmant 45, Shadowkit 60, Umbrelet 999, Voltrix 60, Wispiki 40 |
@@ -143,11 +143,12 @@
 | Dark Blade | Physical | Run-up | 32 | 30 | 6.5s | Damage only. | Runs in with the Dark Blade. He makes one flat cut, then jumps and slashes down. The damage is split between both. | Umbrelet 20 |
 | Dark Blade Barrage | Special | Long range | 38 | 32 | 8s | Damage only. | Swings the dark blade three times without moving a step. Every swing throws a black slash: one flat, one rising, and a big one to finish. | Umbrelet 70 |
 | Dark Dash | Physical | Run-up | 25 | 23 | 5s | Damage only. | It’s over there. Now it’s here. | InferX 3 |
+| Demon King’s Storm | Special | Long range | 46 | 35 | 10s | Pushes back on a clean hit · Drains 5 Aura | Wings of dark Aura open on his back. Three beats, three black tornadoes, and the last one is the size of a house. Only Umbralord can do it. | Umbrelet 72 |
 | Destiny Heist | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Shadynt |
 | Dread Breath | Special | Long range | 28 | 28 | 6s | Disrupts 10 Sync | Takes a deep breath and blows out a stream of shadow. | Duskle 999, Kryss 999, Lavyke 45, Lunepi 999, Shadynt 60 |
 | Dread Wave | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit | Sends out a wide wave of shadow that knocks the target back. | Dark Vivix 65, Duskle 50, Kryss 60, Lunepi 999, Nebul 999, Ragrin 60, Shadynt 50, Umbrelet 999, Wispiki 999 |
 | Dream Shade | Status | Long range | — | 24 | 15s | A guard keeps it out · 100% chance to Sleep for 2.2s | Its shadow runs ahead without it. If the shadow gets a clean hit, the target falls asleep. | Duskle 25, Nebul 25, Noctyst 25, Shadynt 25, Wispiki 25 |
-| Dusk Palm | Physical | Run-up | 24 | 23 | 4.5s | Damage only. | A rising palm strike powered by shadow. | Dark Vivix 50, Duskhare 60, Nebul 999, Ragrin 50, Umbrelet 999, Wispiki 60 |
+| Dusk Palm | Physical | Run-up | 24 | 23 | 4.5s | Damage only. | A rising palm strike powered by shadow. | Dark Vivix 50, Duskhare 60, Nebul 999, Ragrin 50, Umbrelet 999, Wispiki 999 |
 | Dusk Quake | Physical | Ground strike | 33 | 27 | 7.5s | Target takes NaN% more damage for 6s | Hits the floor so hard that the lights go out. The target hits 12% softer for 6 seconds. | Noctolin 50 |
 | Dusk Reversal | Physical | Counter | 30 | 34 | 8s | Pushes back on a clean hit | Waits, then strikes upward at anyone who comes close. | Duskhare 10 |
 | Dusk Reversal · Variant | Physical | Counter | 30 | 34 | 8s | Pushes back on a clean hit | Waits, then strikes upward at anyone who comes close. | Duskhare 999 |
@@ -168,11 +169,13 @@
 | Gloom Dart | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of shadow. It costs almost nothing, so you can fire several in a row. | Cosmit 55, Dark Vivix 30, Duskhare 30, Duskle 30, InferX 35, Kryss 30, Luminox 35, Lunepi 30, Mu 25, Nebul 999, Nimbli 55, Noctolin 30, Noctyst 45, Pyrumew 25, Ragrin 30, Shadowkit 30, Shadynt 30, Splashit 40, Umbrelet 999, Voltrix 40, Wispiki 30 |
 | Gloom Pulse | Special | Long range | 22 | 22 | 4s | Damage only. | Pushes a ball of shadow out from his chest. | Dark Vivix 20, Duskhare 20, Duskle 20, InferX 20, Kryss 20, Lunepi 20, Nebul 20, Noctolin 20, Ragrin 20, Shadowkit 20, Shadynt 20, Splashit 30, Voltrix 30, Wispiki 20 |
 | Gloom Pulse | Special | Long range | 22 | 21 | 4s | Damage only. | Pushes a ball of shadow out from his chest. | Umbrelet 3 |
+| Hall of Masks | Special | Ground strike | 48 | 40 | 12s | Disrupts 8 Sync | Five masks come out of the dark, all around you, and every one of them has his staff. Two fire, then two more, then the last one. Which one is real? None of them. | Wispiki 72 |
 | Heavy Haze | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Nebul |
 | Hiss | Special | Long range | 18 | 18 | 5s | Target takes NaN% more damage for 6s | Every hair stands up. The target hits 12% softer for 6 seconds. | Shadowkit 3 |
 | Hollow Howl | Special | Long range | 28 | 30 | 7.5s | Disrupts 12 Sync | Lets out one long, angry howl. The target loses Sync. | Dark Vivix 10 |
 | Ink Spit | Special | Long range | 20 | 20 | 5s | 100% chance to Slow for 3s | A mouthful of black water, right in the eyes. Soaks. | Splashit 3 |
 | Jack in the Box | Physical | Run-up | 33 | 26 | 7s | Damage only. | Sinks down, waits a moment, and jumps out right on top of you. | Ragrin 55 |
+| Keeper’s Trance | Status | Support | — | 12 | 18s | +45 Aura · Leaves 2 illusions for 10s. Each takes one whole attack | Sits down on nothing at all and closes his eyes. Gives back 45 Aura, puts two illusions beside him and makes his attacks hit 15% harder for 10 seconds. Hit him first, and he gets none of it. | Wispiki 70 |
 | Kiss of the Void | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Kryss |
 | Last Dusk | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Dark Vivix |
 | Last Laugh | Physical | Run-up | 44 | 34 | 10s | Damage only. | Three hits, and it laughs the whole time. Adds a curse. | Ragrin 70 |
@@ -185,8 +188,8 @@
 | Longest Night | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura | The lights go out. Two eyes open, very high up, and then the hands come down. | Dark Vivix 90, Duskhare 90, Duskle 90, InferX 90, Kryss 90, Nebul 90, Noctolin 90, Noctyst 90, Ragrin 90, Shadowkit 90, Shadynt 90, Umbrelet 90 |
 | Midnight Bash | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Noctolin |
 | Midnight Heel | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Dark Vivix |
-| Midnight Pounce | Physical | Run-up | 26 | 26 | 5s | Damage only. | Leaps through the air and lands on the target with both claws. | Umbrelet 40 |
 | Midnight Pulse | Special | Long range | 30 | 30 | 6s | Damage only. | Charges up a ball of darkness and fires it. | Umbrelet 50 |
+| Midnight Rend | Physical | Run-up | 26 | 26 | 5s | Damage only. | Rushes in and tears down with both claws. | Umbrelet 25 |
 | Moonlit Reaper | Physical | Run-up | 29 | 23 | 7s | Heals for 35% of the damage | Two wide cuts. Heals for 35% of the damage. | Duskhare 50 |
 | New Moon | Special | Long range | 31 | 25 | 6.5s | Drains 8 Aura | A beam from the side of the moon nobody sees. Pulls 8 Aura out of the target. | Uvee 35 |
 | Night Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of shadow. | Duskle 999, Lunepi 999 |
@@ -201,6 +204,7 @@
 | Nine Shadows | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Shadowkit |
 | Ninth Night | Physical | Counter | 43 | 33 | 10s | Damage only. | Turns into a wheel of claws. For a second there really are nine of them. | Shadowkit 70 |
 | Nothing but Smoke | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Nebul |
+| Phantom Cage | Special | Long range | 14 | 32 | 14s | 100% chance to Cage for 2.4s | Points the staff and fires a thin beam. Whoever it hits is locked in a cage of ghost fire for 2.4 seconds, and can only guard. Guard or step, and there is no cage. | Wispiki 60 |
 | Pin Prick | Special | Long range | 18 | 18 | 4s | Damage only. | Throws a red sewing pin. It’s a small hit, but it adds a curse. | Ragrin 3 |
 | Playful Copies | Status | Support | — | 20 | 14s | Leaves 2 illusions for 9s. Each takes one whole attack | Makes two copies of himself. The next two attacks hit a copy and do nothing. Soul Bursts and ground attacks still hit the real one. | Wispiki 15 |
 | Playful Illusion | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Wispiki |
@@ -212,9 +216,9 @@
 | Puppet Strings | Special | Ground strike | 23 | 25 | 7s | 100% chance to Slow for 3s | Black strings come up from the ground and grab the target. Slows, and adds a curse. | Ragrin 10 |
 | Rag Rush | Physical | Run-up | 20 | 17 | 3.4s | Damage only. | Runs at you with its arms flapping, and bumps you with its whole head. | Ragrin 1 |
 | Ragdoll Dive | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Ragrin |
-| Rising Crescent | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Umbrelet |
+| Rising Crescent | Special | Long range | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Umbrelet |
 | Rooftop Pounce | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Shadowkit |
-| Savage Claw Combination | Physical | Run-up | 22 | 21 | 4s | Damage only. | Three fast claw strikes up close. The damage is split between them. | Umbrelet 30 |
+| Savage Claws | Physical | Run-up | 22 | 21 | 4s | Damage only. | Three fast claw strikes up close. The damage is split between them. | Umbrelet 30 |
 | Scale Storm | Special | Long range | 24 | 23 | 6s | Damage only. | Shakes three old scales loose. They were sharp when they were new, too. | Noctolin 7 |
 | Screech | Special | Long range | 20 | 20 | 5s | Pushes back on a clean hit · Disrupts 8 Sync | A scream so high that you feel it in your teeth. Shakes the target’s Sync. | Duskle 3 |
 | Shade Bite | Physical | Run-up | 19 | 18 | 3.5s | Damage only. | Darts in and bites twice. | Shadynt 1 |
@@ -241,7 +245,7 @@
 | Thousand Talons | Physical | Run-up | 42 | 31 | 9.5s | Damage only. | Five wild claw strikes, left and right, each one faster than the last. | Umbrelet 65 |
 | Throat of Night | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | InferX |
 | Transparent | Status | Support | — | 28 | 24s | Damage taken −20% for 8s | Smoke has no body. For 8 seconds Physical attacks go right through Nebul, but everything else hurts 20% more. It ends when Nebul throws a Physical attack. | Nebul 40 |
-| Twin Shadows | Special | Long range | 22 | 21 | 4.5s | Damage only. | Fires two quick shots of shadow. Each one does half the damage. | Dark Vivix 40, Duskle 40, Kryss 40, Lunepi 999, Nebul 999, Ragrin 40, Shadynt 40, Umbrelet 999, Wispiki 50 |
+| Twin Shadows | Special | Long range | 22 | 21 | 4.5s | Damage only. | Fires two quick shots of shadow. Each one does half the damage. | Dark Vivix 40, Duskle 40, Kryss 40, Lunepi 999, Nebul 999, Ragrin 40, Shadynt 40, Umbrelet 999, Wispiki 999 |
 | Umbra Barrage | Physical | Mid-range | 26 | 24 | 5.5s | Damage only. | Sends all six Umbra Tails across the arena: left, right, then all at once. The damage is split between the three strikes. | Umbrelet 1 |
 | Umbra Cocoon | Status | Guard | — | 23 | 8s | Reduces Special damage while guarding. | Wraps himself in all six Umbra Tails and blocks for 1.2 seconds. Works best against Special attacks. | Umbrelet 10 |
 | Umbra Throw | Physical | Counter | 34 | 26 | 7s | 100% chance to Slow for 2.5s | Grabs anyone who comes close with his Umbra Tails, lifts them up and throws them. | Umbrelet 7 |
@@ -352,7 +356,7 @@
 | Sea of Lava | Special | Ground strike | 104 | 60 | 30s | 100% chance to Burn for 4s | It flies up and breathes out, and it doesn’t stop until there’s no floor anymore, only lava. Takes all of its Aura. Burns. | Lavyke 90 |
 | Seraph Flare | Special | Ground strike | 43 | 34 | 10s | 100% chance to Burn for 4s | A pillar of golden fire rises under the target. | Kitserah 70 |
 | Shell Spin | Physical | Counter | 23 | 22 | 6s | Damage only. | Tucks in and spins. Anyone who runs in bumps into its burning shell. | Spinlet 7 |
-| Silent Inferno | Special | Run-up | 42 | 34 | 10s | Damage only. | Four hits from three shadows, followed by a burst of fire. For once, he isn’t laughing. | Wispiki 70 |
+| Silent Inferno | Special | Run-up | 42 | 34 | 10s | Damage only. | Four hits from three shadows, followed by a burst of fire. For once, he isn’t laughing. | Wispiki 65 |
 | Silk Armor | Status | Support | — | 15 | 12s | Damage taken −22% for 8s | Wraps itself in warm silk. It takes 22% less damage for 8 seconds. | Spinlet 15 |
 | Slag Tail | Physical | Counter | 23 | 21 | 5.8s | Pushes back on a clean hit | Turns its back on you for one second. You’ll wish it hadn’t. Pushes back. | Ignirith 7 |
 | Slow Burn | Status | Ground strike | — | 14 | 10s | A guard keeps it out · 100% chance to Burn for 4s | Warms up the floor until somebody notices. It Burns, and a burning target takes more damage from everyone. | Ashkin 25, Cindralis 25, Coalboar 25, Flareodon 25 |
@@ -389,7 +393,7 @@
 | Blossom Kick | Physical | Counter | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Bloomfawn |
 | Blossom Tornado | Special | Ground strike | 34 | 29 | 8.5s | Damage only. | A tornado of petals comes up under the target. It’s beautiful, and every petal is sharp. | Bloomfawn 65, Budzap 55, Flora Vivix 45 |
 | Bramble Charge | Physical | Run-up | 21 | 19 | 3.8s | 100% chance to Poison for 2s | Lowers its head and runs. There are thorns up there. | Thornfawn 1 |
-| Bramble Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by leaves. | Fernling 50 |
+| Bramble Claw | Physical | Run-up | 22 | 22 | 4s | Damage only. | Two claw swipes powered by leaves. | Fernling 50, Verdantis 50 |
 | Bramble Kick | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Flora Vivix |
 | Bramble Riot | Special | Ground strike | 31 | 27 | 7.5s | 100% chance to Slow for 3s | Thorny vines as thick as a leg burst out of the floor and whip in every direction. Slows. | Fernix 55, Flora Vivix 55, Mosslet 25, Sproutodon 25 |
 | Bud Lash | Special | Counter | 23 | 18 | 4.5s | Damage only. | Whips its flower-bud tail and shocks whatever it touches. | Budzap 3 |
@@ -399,9 +403,13 @@
 | Clover Kick | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Mossprig |
 | Clover Shot | Special | Long range | 18 | 17 | 3.2s | Damage only. | One spinning clover. Make a wish and duck. | Mossprig 1 |
 | Dew Blessing | Status | Support | — | 14 | 12s | Clears conditions · Damage taken −18% for 8s | Washes away bad conditions. It takes 18% less damage for 8 seconds. | Bloomfawn 15 |
+| Emerald Hurricane | Physical | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Verdantis |
 | Emerald Law | Physical | Run-up | 46 | 35 | 10s | Damage only. | Comes down out of the treetops with everything it knows. | Fernling 70 |
 | Emerald Requiem | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Fernling |
 | Eternal Spring | Status | Support | — | 33 | 18s | Restores 28% HP · +10 Sync | Flowers bloom everywhere. Heals 28% HP and restores 10 Sync. | Bloomfawn 70 |
+| Eye of the Storm | Physical | Counter | 36 | 24 | 8.5s | 100% chance to Cut for 6s | Stands in the middle of its own hurricane. Anyone close is hit three times and thrown back. | Verdantis 40 |
+| Falling Leaf | Physical | Run-up | 24 | 21 | 5.5s | Damage only. | Up without a sound, and down with both blades crossed. | Verdantis 7 |
+| Falling Sickle | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Verdantis |
 | Flower Tail | Physical | Counter | 23 | 21 | 6s | Damage only. | Turns and sweeps with a tail full of flowers. | Flora Vivix 3 |
 | Forest Blessing | Special | Support | — | 32 | 10s | Restores 20% HP | Kneels down and heals itself. | Bloomfawn 3 |
 | Forest Fury | Physical | Run-up | 42 | 33 | 9.5s | Damage only. | Two punches, a tail swing and a kick. | Fernix 70 |
@@ -410,7 +418,10 @@
 | Garden Ground | Status | Support | — | 18 | 14s | Flora attacks +25% for 15s, for everyone | Flowers cover the whole floor for 15 seconds, and Flora attacks hit 25% harder. It stays when you switch partners. | Bloomfawn 25, Fernling 25, Flora Vivix 25, Mossprig 25, Thornfawn 25 |
 | Garden of Luck | Special | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Mossprig |
 | Garden Party | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Flora Vivix |
+| Grass Cutter | Special | Long range | 27 | 23 | 5.5s | Pushes back on a clean hit | Cuts the air, and the cut keeps going. So does everything green in front of it. | Verdantis 10 |
+| Green Hurricane | Physical | Run-up | 44 | 32 | 10s | Pushes back on a clean hit | The tornado, but now it’s coming to you. It cuts its way in and its way out again. | Verdantis 70 |
 | Hedge Kick | Physical | Counter | 24 | 21 | 6s | Pushes back on a clean hit | Turns around and kicks with both back hooves. Pushes back. | Thornfawn 7 |
+| Hundred Cuts | Physical | Run-up | 36 | 27 | 7.5s | 100% chance to Cut for 5s | Nobody has ever counted them. The first one is already a hundred ago. Leaves a Cut. | Verdantis 60 |
 | Leaf Cyclone | Special | Long range | 28 | 25 | 5.8s | Pushes back on a clean hit | Lets go of a spinning storm of leaves with razor edges. Pushes back. | Fernix 45, Mosslet 35, Sproutodon 35 |
 | Leaf Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of leaves. | — |
 | Leaf Guard | Special | Guard | 18 | 18 | 3.5s | Blocks for as long as it holds. | Folds its ears into a shield of leaves. | Bloomfawn 1 |
@@ -432,10 +443,11 @@
 | Root Stomp | Physical | Ground strike | 27 | 26 | 7.5s | 100% chance to Slow for 3s | One stomp, and roots grab the target’s legs. Slows. | Thornfawn 10 |
 | Rootbreaker Stomp | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Sproutodon |
 | Second Spring | Status | Support | — | 15 | 13s | Restores 7% HP · Speed +22% for 7s | Stands still for one breath. It heals 7% HP and moves 22% faster for 7 seconds. | Fernling 15 |
-| Seed Dart | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of leaves. It costs almost nothing, so you can fire several in a row. | Bloomfawn 20, Budzap 20, Fernix 20, Fernling 40, Flora Vivix 20, Mosslet 20, Mossprig 20, Sproutodon 30, Thornfawn 30 |
+| Seed Dart | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of leaves. It costs almost nothing, so you can fire several in a row. | Bloomfawn 20, Budzap 20, Fernix 20, Fernling 40, Flora Vivix 20, Mosslet 20, Mossprig 20, Sproutodon 30, Thornfawn 30, Verdantis 30 |
 | Seed Fastball | Special | Long range | 24 | 23 | 5s | Damage only. | Winds up and throws a hard seed. | Flora Vivix 7 |
 | Seed Shot | Special | Long range | 22 | 22 | 4s | Damage only. | Fills his cheeks and spits out one heavy seed. | Flora Vivix 999, Mossprig 999, Sproutodon 3, Thornfawn 999 |
 | Seed Shower | Special | Long range | 30 | 25 | 7s | Damage only. | Three handfuls of seeds. Next spring this will be a lovely arena. | Mossprig 50 |
+| Silent Meadow | Status | Support | — | 15 | 12s | Speed +20% for 8s | Holds still until it’s one more blade of grass. Then it moves 20% faster, with 10 points more critical chance, for 8 seconds. | Verdantis 15 |
 | Spore Breath | Special | Long range | 28 | 28 | 6s | 100% chance to Poison for 5s | Takes a deep breath and blows out a stream of leaves. | Budzap 999 |
 | Spore Garden | Special | Ground strike | 26 | 30 | 7s | 100% chance to Poison for 5s | A blast of leaves comes up from the ground under the target. | Aurelle 55, Bloomfawn 60, Budzap 999, Monarum 55, Mossprig 60, Pebblit 55 |
 | Stag Leap | Physical | Run-up | 33 | 26 | 7s | Damage only. | Jumps over the trees and lands on you with all four hooves. | Thornfawn 50 |
@@ -455,8 +467,10 @@
 | Thorn Waltz | Special | Counter | 32 | 26 | 7s | Damage only. | Dances in a circle of thorns. Anyone close is hit three times. | Bloomfawn 50 |
 | Timber Ram | Physical | Run-up | 32 | 24 | 6s | Pushes back on a clean hit | Lowers his head and walks straight through your attack. It’s slow, and it’s very hard to stop. Knocks the target back. | Sproutodon 10 |
 | Timber Rush | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its body and charges, covered in leaves. Light hits can’t stop it. | Chipcub 35, Mosslet 30, Sproutodon 40, Thornfawn 60 |
+| Tornado of Blades | Physical | Counter | 26 | 22 | 6s | Damage only. | Stands on its toes, opens both blades and turns so fast that it becomes a green tornado. Five cuts for whoever is close. | Verdantis 3 |
 | Toxic Cloud | Status | Ground strike | — | 16 | 11s | A guard keeps it out · 100% chance to Poison for 5s | A puff of bad air comes up under the target. It Poisons, and healing only does half. | Fernix 25, Kryss 25, Noctolin 25 |
 | Twin Seeds | Special | Long range | 22 | 22 | 4.5s | Damage only. | Fires two quick shots of leaves. Each one does half the damage. | Bloomfawn 30, Budzap 40, Flora Vivix 30, Mossprig 30 |
+| Twin Sickles | Physical | Run-up | 20 | 17 | 3s | Damage only. | Left blade, right blade, and it’s already gone again. | Verdantis 1 |
 | Undergrowth | Physical | Run-up | 26 | 23 | 6s | Damage only. | It was in the ferns. It was always in the ferns. | Fernling 10 |
 | Vine Lash | Physical | Counter | 18 | 14 | 3s | Damage only. | Whips his head and cracks a vine right in front of him. | Sproutodon 1 |
 | Vine Rush | Physical | Run-up | 19 | 18 | 3.5s | Damage only. | Two punches and a kick, all in one quick rush. | Fernix 1 |
@@ -465,7 +479,7 @@
 | Wild Garden | Physical | Run-up | 43 | 34 | 10s | Damage only. | Punch, tail, uppercut, and the whole garden comes with it. | Flora Vivix 70 |
 | Wildwood Crown | Physical | Run-up | 44 | 35 | 10s | 100% chance to Poison for 4s | Hoof, antlers, hooves. Flowers fall for a long time afterwards. | Thornfawn 70 |
 | Wildwood Eruption | Physical | Ground strike | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Sproutodon |
-| World Tree | Special | Ground strike | 60 | 58 | 22s | Damage only. | A tree as old as the world, and it only needs a second to grow. | Bloomfawn 90, Budzap 90, Fernix 90, Fernling 90, Flora Vivix 90, Mossprig 90, Sproutodon 90, Thornfawn 90 |
+| World Tree | Special | Ground strike | 60 | 58 | 22s | Damage only. | A tree as old as the world, and it only needs a second to grow. | Bloomfawn 90, Budzap 90, Fernix 90, Fernling 90, Flora Vivix 90, Mossprig 90, Sproutodon 90, Thornfawn 90, Verdantis 90 |
 
 ## Ice
 
@@ -617,7 +631,7 @@
 | Move | Kind | Delivery | Power | Aura | Cooldown | Effect | What happens | Learned by |
 |---|---|---|---|---|---|---|---|---|
 | Antler Nudge | Physical | Run-up | 11 | — | — | Damage only. | A paw, then a push with the antlers. | Veltin |
-| Aura Blast | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of pure Aura. It costs almost nothing, so you can fire several in a row. | Aquari 999, Arclaw 999, Ashkin 999, Aurelle 999, Bloomfawn 999, Boltit 999, Boltling 999, Breezfur 999, Budzap 999, Celphin 999, Chipcub 30, Chronibun 999, Cindralis 999, Coalboar 999, Corali 999, Cosmit 999, Dark Vivix 999, Droplet 999, Duskhare 999, Duskle 999, Fernix 999, Fernling 999, Flareodon 999, Flarepaw 999, Flora Vivix 999, Foamlet 999, Frostkit 999, Gemora 999, Glacia 999, Glintcub 999, Gravlet 999, Halotus 999, Ignirith 999, InferX 999, Joltling 999, Kitserah 999, Kryss 999, Lambeau 999, Lavyke 999, Light Vivix 999, Lumikid 999, Luminox 999, Lunaire 999, Lunaraft 999, Lunepi 999, Lunyx 40, Miko 999, Mistowl 999, Monarum 999, Mosslet 999, Mossprig 999, Mu 999, Nebul 999, Nimbli 999, Noctolin 999, Noctyst 999, Nubin 30, Pangnor 999, Pebblit 999, Peblune 999, Pinmant 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Reedstep 30, Rhinkit 999, Rubblet 999, Serpentide 999, Shadowkit 999, Shadynt 999, Solynx 999, Sparail 999, Sparkit 999, Spinlet 999, Splashit 999, Sproutodon 999, Stellison 999, Sylphox 999, Thornfawn 40, Tidelet 999, Umbrelet 999, Uvee 999, Veltin 30, Vivix 40, Voltabby 999, Voltiger 999, Voltrix 999, Wispiki 999, Zapolotl 999, Zephyroo 999 |
+| Aura Blast | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of pure Aura. It costs almost nothing, so you can fire several in a row. | Aquari 999, Arclaw 999, Ashkin 999, Aurelle 999, Bloomfawn 999, Boltit 999, Boltling 999, Breezfur 999, Budzap 999, Celphin 999, Chipcub 30, Chronibun 999, Cindralis 999, Coalboar 999, Corali 999, Cosmit 999, Dark Vivix 999, Droplet 999, Duskhare 999, Duskle 999, Fernix 999, Fernling 999, Flareodon 999, Flarepaw 999, Flora Vivix 999, Foamlet 999, Frostkit 999, Gemora 999, Glacia 999, Glintcub 999, Gravlet 999, Halotus 999, Ignirith 999, InferX 999, Joltling 999, Kitserah 999, Kryss 999, Lambeau 999, Lavyke 999, Light Vivix 999, Lumikid 999, Luminox 999, Lunaire 999, Lunaraft 999, Lunepi 999, Lunyx 40, Miko 999, Mistowl 999, Monarum 999, Mosslet 999, Mossprig 999, Mu 999, Nebul 999, Nimbli 999, Noctolin 999, Noctyst 999, Nubin 30, Pangnor 999, Pebblit 999, Peblune 999, Pinmant 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Reedstep 30, Rhinkit 999, Rubblet 999, Serpentide 999, Shadowkit 999, Shadynt 999, Solynx 999, Sparail 999, Sparkit 999, Spinlet 999, Splashit 999, Sproutodon 999, Stellison 999, Sylphox 999, Thornfawn 40, Tidelet 999, Umbrelet 999, Uvee 999, Veltin 30, Verdantis 999, Vivix 40, Voltabby 999, Voltiger 999, Voltrix 999, Wispiki 999, Zapolotl 999, Zephyroo 999 |
 | Aura Breath | Special | Long range | 28 | 28 | 6s | Disrupts 5 Sync | Takes a deep breath and blows out a stream of pure Aura. | Ashkin 999, Budzap 999, Corali 999, Duskle 999, Flareodon 999, Flarepaw 999, Frostkit 999, Joltling 999, Kitserah 999, Kryss 999, Lavyke 999, Lunepi 999, Nubin 999, Pufflet 999, Serpentide 999, Shadynt 999, Solynx 999, Sparkit 999, Spinlet 999, Sylphox 999, Veltin 999, Zapolotl 999 |
 | Aura Combination | Physical | Run-up | 18 | 18 | 3s | Damage only. | A jab, a cross, a double punch and a spinning kick. The damage is split between the four hits. | Miko 1 |
 | Aura Feather | Special | Long range | 24 | 24 | 4.5s | Damage only. | Flicks a wing and throws one sharp feather of pure Aura. | Aurelle 999, Boltling 999, Celphin 999, Cindralis 999, Corali 999, Duskle 999, Foamlet 999, Joltling 999, Lavyke 999, Lunaraft 999, Lunepi 999, Mistowl 999, Puffri 999, Reedstep 999, Serpentide 999, Solynx 999 |
@@ -657,6 +671,7 @@
 | Feather Touch | Special | Run-up | 11 | — | — | Damage only. | A soft slap with a petal wing, then a bump. | Aurelle |
 | Fin Flick | Special | Run-up | 11 | — | — | Damage only. | A flick of a fin and a bump on the way past. | Lunaraft |
 | Fin Slap | Special | Run-up | 11 | — | — | Damage only. | A flick of the wing and a bump with the nose. | Celphin |
+| Five Seasons | Special | Long range | 84 | 62 | 18s | Damage only. | Five swings of the staff, one after another: a whirlwind, a tidal wave, a wall of thorns, a boulder and a bolt of lightning. Each is an attack of its own, with its own element and its own effect. There’s time between them to guard, step or hit back. | Wispiki 74 |
 | Flare Palm | Physical | Run-up | 11 | — | — | Damage only. | Quick, precise strikes: palms first, then kicks, then fists as it grows. | Flarepaw |
 | Floppy Slap | Physical | Run-up | 11 | — | — | Damage only. | Swings one soft arm, then falls on you. | Ragrin |
 | Flying Kick | Physical | Run-up | 24 | 22 | 5s | Damage only. | Jumps right across the arena, foot first. | Vivix 3 |
@@ -713,7 +728,7 @@
 | Pickpocket Claws | Physical | Run-up | 11 | — | — | Damage only. | Two quick swipes, a tail swing or a kick. | Wispiki |
 | Pressure Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync | A blast of pure Aura comes up from the ground under the target. | Aquari 999, Aurelle 999, Bloomfawn 999, Budzap 999, Celphin 999, Chronibun 999, Cindralis 999, Corali 999, Cosmit 999, Dark Vivix 999, Flarepaw 999, Foamlet 999, Gemora 999, Glacia 999, Glintcub 999, Halotus 999, Kitserah 999, Lavyke 999, Light Vivix 999, Lumikid 999, Luminox 999, Lunaraft 999, Lunepi 999, Mistowl 999, Monarum 999, Mossprig 999, Mu 999, Nebul 999, Nimbli 999, Noctyst 999, Pangnor 999, Peblune 999, Prismaris 999, Pufflet 999, Pyrumew 999, Ragrin 999, Reedstep 999, Serpentide 999, Shadynt 999, Solynx 999, Sparkit 999, Stellison 999, Umbrelet 999, Uvee 999, Veltin 999, Wispiki 999, Zapolotl 999 |
 | Prism Fist | Special | Run-up | 11 | — | — | Damage only. | Left fist, right fist, then a kick. Every hit is as hard as stone. | Luminox |
-| Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A heavy shove with his whole body. | Aquari 999, Arclaw 999, Ashkin 999, Aurelle 999, Bloomfawn 999, Boltit 20, Boltling 999, Breezfur 20, Budzap 999, Celphin 999, Chipcub 20, Chronibun 999, Cindralis 999, Coalboar 20, Corali 999, Cosmit 999, Dark Vivix 999, Droplet 20, Duskhare 999, Duskle 999, Fernix 999, Fernling 20, Flareodon 999, Flarepaw 999, Flora Vivix 999, Foamlet 999, Frostkit 999, Gemora 999, Glacia 999, Glintcub 999, Gravlet 20, Halotus 999, Ignirith 999, InferX 999, Joltling 999, Kitserah 999, Kryss 999, Lambeau 999, Lavyke 999, Light Vivix 999, Lumikid 999, Luminox 999, Lunaire 999, Lunaraft 999, Lunepi 999, Lunyx 20, Miko 999, Mistowl 999, Monarum 999, Mosslet 999, Mossprig 999, Mu 999, Nebul 999, Nimbli 999, Noctolin 999, Noctyst 999, Nubin 20, Pangnor 999, Pebblit 20, Peblune 999, Pinmant 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Reedstep 20, Rhinkit 20, Rubblet 999, Serpentide 999, Shadowkit 999, Shadynt 999, Solynx 999, Sparail 20, Sparkit 999, Spinlet 999, Splashit 20, Sproutodon 20, Stellison 999, Sylphox 999, Thornfawn 20, Tidelet 20, Umbrelet 999, Uvee 999, Veltin 20, Vivix 20, Voltabby 999, Voltiger 20, Voltrix 20, Wispiki 999, Zapolotl 999, Zephyroo 20 |
+| Pulse Drive | Physical | Run-up | 16 | 16 | 3.5s | Damage only. | A heavy shove with his whole body. | Aquari 999, Arclaw 999, Ashkin 999, Aurelle 999, Bloomfawn 999, Boltit 20, Boltling 999, Breezfur 20, Budzap 999, Celphin 999, Chipcub 20, Chronibun 999, Cindralis 999, Coalboar 20, Corali 999, Cosmit 999, Dark Vivix 999, Droplet 20, Duskhare 999, Duskle 999, Fernix 999, Fernling 20, Flareodon 999, Flarepaw 999, Flora Vivix 999, Foamlet 999, Frostkit 999, Gemora 999, Glacia 999, Glintcub 999, Gravlet 20, Halotus 999, Ignirith 999, InferX 999, Joltling 999, Kitserah 999, Kryss 999, Lambeau 999, Lavyke 999, Light Vivix 999, Lumikid 999, Luminox 999, Lunaire 999, Lunaraft 999, Lunepi 999, Lunyx 20, Miko 999, Mistowl 999, Monarum 999, Mosslet 999, Mossprig 999, Mu 999, Nebul 999, Nimbli 999, Noctolin 999, Noctyst 999, Nubin 20, Pangnor 999, Pebblit 20, Peblune 999, Pinmant 999, Prismaris 999, Pufflet 999, Puffri 999, Pyrumew 999, Quartzen 999, Ragrin 999, Reedstep 20, Rhinkit 20, Rubblet 999, Serpentide 999, Shadowkit 999, Shadynt 999, Solynx 999, Sparail 20, Sparkit 999, Spinlet 999, Splashit 20, Sproutodon 20, Stellison 999, Sylphox 999, Thornfawn 20, Tidelet 20, Umbrelet 999, Uvee 999, Veltin 20, Verdantis 20, Vivix 20, Voltabby 999, Voltiger 20, Voltrix 20, Wispiki 999, Zapolotl 999, Zephyroo 20 |
 | Pulse Paw | Physical | Run-up | 18 | 18 | 3.2s | Damage only. | Three quick paw strikes. The damage is split between them. | Aquari 999, Arclaw 999, Bloomfawn 999, Breezfur 30, Budzap 999, Chronibun 999, Dark Vivix 999, Droplet 999, Duskhare 999, Fernix 999, Fernling 30, Flareodon 999, Flarepaw 999, Flora Vivix 999, Frostkit 999, Gemora 999, Glacia 999, Glintcub 999, Halotus 999, Ignirith 999, InferX 999, Kitserah 999, Light Vivix 999, Luminox 999, Lunyx 30, Miko 999, Mosslet 999, Mossprig 999, Mu 999, Nebul 999, Noctyst 999, Nubin 999, Pebblit 999, Pufflet 999, Pyrumew 999, Quartzen 999, Ragrin 999, Rhinkit 999, Shadowkit 999, Sparkit 999, Splashit 999, Sylphox 999, Tidelet 999, Umbrelet 999, Uvee 999, Veltin 999, Vivix 30, Voltabby 999, Voltiger 30, Wispiki 999, Zapolotl 999 |
 | Pup Claw | Special | Run-up | 11 | — | — | Damage only. | A quick swipe and a jumping bite. | Flareodon |
 | Puppy Paw | Physical | Run-up | 11 | — | — | Damage only. | A paw, then a nip. It thinks this is a game. | Nubin |
@@ -725,7 +740,7 @@
 | Rainbow Knockout | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Vivix |
 | Rainbow Tail | Physical | Counter | 22 | 20 | 6s | Damage only. | Spins around and smacks anyone close with a big fluffy tail. | Vivix 7 |
 | Rake | Physical | Run-up | 11 | — | — | Damage only. | Two very large hands, one after the other. | Arclaw |
-| Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by pure Aura. | Arclaw 999, Ashkin 999, Breezfur 999, Duskhare 999, Fernling 999, Frostkit 999, Glintcub 999, Gravlet 999, Ignirith 999, InferX 999, Joltling 999, Lunepi 999, Lunyx 60, Noctolin 999, Nubin 40, Pebblit 999, Pinmant 999, Puffri 999, Rubblet 999, Shadowkit 999, Sparkit 999, Spinlet 999, Sylphox 999, Tidelet 999, Umbrelet 999, Voltabby 999, Voltiger 999, Voltrix 999, Wispiki 999, Zephyroo 999 |
+| Raking Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by pure Aura. | Arclaw 999, Ashkin 999, Breezfur 999, Duskhare 999, Fernling 999, Frostkit 999, Glintcub 999, Gravlet 999, Ignirith 999, InferX 999, Joltling 999, Lunepi 999, Lunyx 60, Noctolin 999, Nubin 40, Pebblit 999, Pinmant 999, Puffri 999, Rubblet 999, Shadowkit 999, Sparkit 999, Spinlet 999, Sylphox 999, Tidelet 999, Umbrelet 999, Verdantis 999, Voltabby 999, Voltiger 999, Voltrix 999, Wispiki 999, Zephyroo 999 |
 | Raking Pair | Physical | Run-up | 11 | — | — | Damage only. | Two fast claw swipes. | Duskhare |
 | Rally Song | Status | Support | — | 20 | 16s | Whole team: damage +12% for 14s | Sings for the whole team. Everyone hits 12% harder for 14 seconds, even the ones waiting to come in. | Bloomfawn 55, Boltit 35, Breezfur 25, Celphin 35, Chronibun 35, Flora Vivix 35, Light Vivix 45, Mossprig 45, Reedstep 35, Stellison 55, Veltin 45 |
 | Reed Peck | Physical | Run-up | 11 | — | — | Damage only. | One peck, one kick, perfect rhythm. | Reedstep |
@@ -738,6 +753,7 @@
 | Shadow Leap | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Lunyx |
 | Shard Claws | Special | Run-up | 11 | — | — | Damage only. | Two quick swipes with crystal claws. | Gemora |
 | Shockwave Punch | Special | Long range | 26 | 26 | 7s | Pushes back on a clean hit | Punches so fast that the air hits you instead. | Vivix 10 |
+| Sickle Flash | Physical | Run-up | 11 | — | — | Damage only. | Three cuts before you can count to two. | Verdantis |
 | Silent Pounce | Physical | Run-up | 24 | 22 | 5s | Damage only. | Jumps without a sound and lands on the target. | Lunyx 3 |
 | Smoke Jab | Physical | Run-up | 11 | — | — | Damage only. | Two fists. One of them is smoke, but you never know which. | Nebul |
 | Snake Snap | Physical | Run-up | 11 | — | — | Damage only. | A quick bite with a long reach, then the coils. | Kryss |
@@ -780,7 +796,7 @@
 | Air Slice | Special | Long range | 27 | 23 | 5.5s | Pushes back on a clean hit | Cuts the air so fast that the cut keeps going. | Pinmant 10 |
 | Alloy Bash | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Pangnor |
 | Alloy Bolt | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of steel. It costs almost nothing, so you can fire several in a row. | Boltit 30, Gravlet 30, Pangnor 20, Pinmant 20, Rhinkit 30, Sparail 30 |
-| Alloy Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by steel. | Arclaw 45, Breezfur 45, Duskhare 65, Duskle 55, Fernling 45, Frostkit 55, Gravlet 50, Ignirith 35, Noctolin 55, Pebblit 35, Pinmant 50, Puffri 55, Rubblet 35, Shadowkit 45, Sparkit 65, Tidelet 55, Umbrelet 35, Voltabby 55, Voltiger 35, Zephyroo 55 |
+| Alloy Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by steel. | Arclaw 45, Breezfur 45, Duskhare 65, Duskle 55, Fernling 45, Frostkit 55, Gravlet 50, Ignirith 35, Noctolin 55, Pebblit 35, Pinmant 50, Puffri 55, Rubblet 35, Shadowkit 45, Sparkit 65, Tidelet 55, Umbrelet 45, Verdantis 65, Voltabby 55, Voltiger 35, Zephyroo 55 |
 | Alloy Cleave (not playable yet) | Physical | Run-up | 28 | 28 | — | Damage only. | A metal edge makes one controlled cutting swing. | Gravlet 999, Pinmant 999 |
 | Alloy Ram | Physical | Run-up | 27 | 28 | 5.5s | Damage only. | Lowers its body and charges, covered in steel. Light hits can’t stop it. | Boltit 50, Chipcub 45, Coalboar 55, Gravlet 45, Mosslet 65, Noctolin 65, Pangnor 30, Pinmant 30, Rhinkit 40, Splashit 65 |
 | Alloy Ward | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. | Blocks with a shell of steel. | Boltit 60, Gravlet 65, Pangnor 65, Pinmant 60, Rhinkit 65, Sparail 65 |
@@ -1150,7 +1166,7 @@
 | Cliff Dive | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Zephyroo |
 | Cloud Bump | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Halotus |
 | Crescent Turn | Physical | Counter | 24 | 21 | 5.8s | 100% chance to Cut for 5s | Turns in the air with both wings out. Leaves a Cut. | Lunaire 7 |
-| Crosswind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of wind that knocks the target back. | Aurelle 45, Boltling 999, Celphin 65, Cindralis 65, Duskle 45, Foamlet 999, Glacia 45, Halotus 999, Joltling 65, Kitserah 25, Lavyke 55, Lunepi 65, Mistowl 55, Monarum 45, Mu 45, Nebul 65, Pufflet 50, Puffri 65, Ragrin 45, Reedstep 55, Solynx 55, Sylphox 60 |
+| Crosswind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit | Sends out a wide wave of wind that knocks the target back. | Aurelle 45, Boltling 999, Celphin 65, Cindralis 65, Duskle 45, Foamlet 999, Glacia 45, Halotus 999, Joltling 65, Kitserah 25, Lavyke 55, Lunepi 65, Mistowl 55, Monarum 45, Mu 45, Nebul 65, Pufflet 50, Puffri 65, Ragrin 45, Reedstep 55, Solynx 55, Sylphox 60, Verdantis 45 |
 | Crown of the Sky | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Lunaire |
 | Cyclone Field | Special | Ground strike | 26 | 30 | 7s | Disrupts 6 Sync | A blast of wind comes up from the ground under the target. | Foamlet 999, Halotus 999, Pufflet 999 |
 | Cyclone Frond | Physical | Counter | 31 | 25 | 6.5s | Pushes back on a clean hit | Spins twice with its tail out. The second spin knocks the target back. | Fernix 50 |
@@ -1163,7 +1179,7 @@
 | Falling Drake | Physical | Run-up | 28 | 27 | 7.5s | Damage only. | Jumps as high as it can and trusts gravity. | Zephyroo 10 |
 | Feather Cuffs | Physical | Run-up | 19 | 17 | 3.2s | Damage only. | A wing and a talon, too fast to count. | Puffri 1 |
 | Gale Breath | Special | Long range | 28 | 28 | 6s | Disrupts 6 Sync | Takes a deep breath and blows out a stream of wind. | Pufflet 65, Sylphox 65 |
-| Gale Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by wind. | Breezfur 60, InferX 25, Pinmant 35, Puffri 30, Sylphox 30, Umbrelet 25, Zephyroo 60 |
+| Gale Claw | Physical | Run-up | 22 | 21 | 4s | Damage only. | Two claw swipes powered by wind. | Breezfur 60, InferX 25, Pinmant 35, Puffri 30, Sylphox 30, Umbrelet 35, Verdantis 35, Zephyroo 60 |
 | Gale Feathers | Special | Long range | 22 | 21 | 4.5s | Damage only. | Snaps its wings and throws two sharp gusts. | Boltling 3 |
 | Gale Pounce | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Sylphox |
 | Gale Shear | Special | Long range | 24 | 24 | 4s | Damage only. | Throws a thin, fast blade of wind. | Boltling 30, Breezfur 65, Fernix 30, Foamlet 30, Halotus 30, Lunaire 30, Pufflet 30, Puffri 40, Sylphox 40, Zephyroo 65 |
@@ -1191,7 +1207,7 @@
 | Skyfall Talon | Physical | Run-up | 41 | 29 | 7.5s | Damage only. | Climbs until it’s a spark in the sky, then falls on the target claws first. | Spinlet 60 |
 | Skyline Finale | Physical | Long range | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Breezfur |
 | Slicing Gust | Special | Long range | 22 | 21 | 4.5s | Damage only. | Flaps once and sends a sharp crescent of air. | Puffri 3 |
-| Slipstream Rush | Physical | Run-up | 23 | 22 | 6.5s | Speed doesn’t matter: always this fast | The wind does the running. It crosses the arena almost twice as fast as anyone else, no matter how slow the Monari is. | Boltit 65, Chronibun 65, Duskhare 45, Fernling 55, Flareodon 65, Frostkit 35, Glintcub 65, Lambeau 45, Light Vivix 55, Lunaire 55, Lunyx 55, Pangnor 45, Shadowkit 55, Sparail 35, Sparkit 55, Tidelet 45, Voltabby 45, Voltiger 55, Voltrix 25, Zephyroo 40 |
+| Slipstream Rush | Physical | Run-up | 23 | 22 | 6.5s | Speed doesn’t matter: always this fast | The wind does the running. It crosses the arena almost twice as fast as anyone else, no matter how slow the Monari is. | Boltit 65, Chronibun 65, Duskhare 45, Fernling 55, Flareodon 65, Frostkit 35, Glintcub 65, Lambeau 45, Light Vivix 55, Lunaire 55, Lunyx 55, Pangnor 45, Shadowkit 55, Sparail 35, Sparkit 55, Tidelet 45, Verdantis 55, Voltabby 45, Voltiger 55, Voltrix 25, Zephyroo 40 |
 | Slipwind | Special | Long range | 20 | 19 | 4.6s | Pushes back on a clean hit | Flaps its cape twice. The wind does as it’s told, both times. Pushes back. | Breezfur 3 |
 | Spiral Gale | Special | Run-up | 35 | — | — | Damage only. | Soul Burst. Available when the Sync meter reaches 100, then the meter resets. | Pufflet |
 | Still Air | Status | Support | — | 15 | 12s | Damage +14%, Speed +20% for 8s | Everything goes quiet. It moves 20% faster and hits 14% harder for 8 seconds. | Puffri 15 |
@@ -1199,7 +1215,7 @@
 | Tail Cyclone | Physical | Counter | 23 | 20 | 5.5s | Pushes back on a clean hit | Sweeps its long tail and starts a small cyclone. Pushes back anyone close. | Sylphox 3 |
 | Tail Fan | Special | Long range | 18 | 18 | 3s | Pushes back on a clean hit | Spins around and fans a wall of wind with its tail. Knocks the target back. | Pufflet 1 |
 | Tailwind | Status | Support | — | 13 | 12s | Speed +35%, Aura recovery +30% for 8s | Moves 35% faster and refills Aura 30% faster for 8 seconds. | Pufflet 15 |
-| Take Flight | Status | Support | — | 20 | 15s | Damage +15% for 5s · In the air for 5s | Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down. | Aurelle 25, Boltit 25, Boltling 35, Celphin 55, Cindralis 35, Corali 45, Duskle 35, Fernix 35, Foamlet 35, Gravlet 25, Joltling 25, Lavyke 25, Lunaire 35, Lunaraft 25, Lunepi 35, Mistowl 35, Puffri 25, Solynx 25, Sparail 25, Spinlet 40, Zephyroo 25 |
+| Take Flight | Status | Support | — | 19 | 15s | Damage +15% for 5s · In the air for 5s | Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down. | Aurelle 25, Boltit 25, Boltling 35, Celphin 55, Cindralis 35, Corali 45, Duskle 35, Fernix 35, Foamlet 35, Gravlet 25, Joltling 25, Lavyke 25, Lunaire 35, Lunaraft 25, Lunepi 35, Mistowl 35, Puffri 25, Solynx 25, Sparail 25, Spinlet 40, Umbrelet 40, Verdantis 25, Zephyroo 25 |
 | Talon Break | Physical | Run-up | 28 | 25 | 6.6s | Damage only. | It folds its wings. If you’re reading this, it’s too late. | Lunaire 10 |
 | Talon Drop | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Puffri |
 | The High Hunt | Physical | Run-up | 44 | 34 | 10s | Damage only. | Wing, talon, wing. You never see it land. | Puffri 70 |

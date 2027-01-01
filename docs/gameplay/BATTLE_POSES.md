@@ -138,3 +138,10 @@ Drawn with GPT Image 2.6 Sunburst in the official style ([ART_STYLE.md](ART_STYL
 - Anything breathed out comes from a drawing with the mouth open and the arms out of the way: `b5`, or `c5` (Pyrotorch) and `c7` (Inferlore). Its mouth goes under `MOUTH` in `anchors/mouths.json`.
 - Sea of Lava has its own eight drawings (`c1` crouch, `c2` push-off, `c3` wings down, `c4` breath in, `c5`/`c6` wing beats, `c7` glide, `c8` landing), staged by `skyPose` in `v2/choreo.js`.
 - Staging for one body only goes in `BY_HAND` in `v2/choreo.js`. Inferlore folds his arms only between attacks (`unfolded`).
+
+## 3.34
+
+- Umbralord: b7 claw held low (the pouncing drawing is deleted), c1 hovering, c2 hovering with the sword, c3 arms crossed in the air, c4 arms thrown open, c5 lunge in the air, c6 landing, c7 (and c8) the slash that lets go. Sheet t is his wings of dark Aura, not poses: t1 raised, t2 spread, t3 beaten down, t4 folded; their root is at (384, 440) of 768. Where his back is in each pose: `BACK` in `v2/fx/wings.js`.
+- Umbrevane: b7 claw held low, c1 to c8 the slash. Umbrelet: b2 claw held low, c1 to c8 the slash.
+- Verdantis: the usual sixteen, and sheet c is one full turn on its toes (front, right, back, left, twice).
+- Malakuro: c1 points the staff, c2 lifts it, c3 plants it, c4 sweeps it up, c5 twirls it, c6 chops, c7 closes his fist, c8 sits in the air.

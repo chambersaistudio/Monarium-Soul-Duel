@@ -750,7 +750,7 @@
      "kind": "Charged",
      "id": "charged:umbrelette",
      "name": "Rising Crescent",
-     "delivery": "Counter"
+     "delivery": "Long range"
     },
     {
      "kind": "Soul Burst",
@@ -798,32 +798,32 @@
     },
     {
      "level": 25,
-     "id": "library-wind-3",
-     "name": "Gale Claw",
+     "id": "umbrelette-2",
+     "name": "Midnight Rend",
      "start": false
     },
     {
      "level": 30,
      "id": "umbrelet-claw-combo",
-     "name": "Savage Claw Combination",
+     "name": "Savage Claws",
      "start": false
     },
     {
      "level": 35,
-     "id": "library-steel-3",
-     "name": "Alloy Claw",
+     "id": "library-wind-3",
+     "name": "Gale Claw",
      "start": false
     },
     {
      "level": 40,
-     "id": "umbrelette-2",
-     "name": "Midnight Pounce",
+     "id": "take-flight",
+     "name": "Take Flight",
      "start": false
     },
     {
      "level": 45,
-     "id": "library-cosmic-2",
-     "name": "Orbital Push",
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
      "start": false
     },
     {
@@ -854,6 +854,12 @@
      "level": 70,
      "id": "dark-blade-barrage",
      "name": "Dark Blade Barrage",
+     "start": false
+    },
+    {
+     "level": 72,
+     "id": "demon-king-storm",
+     "name": "Demon King’s Storm",
      "start": false
     },
     {
@@ -5670,8 +5676,8 @@
     },
     {
      "level": 50,
-     "id": "library-dark-1",
-     "name": "Twin Shadows",
+     "id": "wispiki-creepy-chorus",
+     "name": "Creepy Chorus",
      "start": false
     },
     {
@@ -5682,20 +5688,32 @@
     },
     {
      "level": 60,
-     "id": "library-dark-4",
-     "name": "Dusk Palm",
+     "id": "wispiki-phantom-cage",
+     "name": "Phantom Cage",
      "start": false
     },
     {
      "level": 65,
-     "id": "wispiki-creepy-chorus",
-     "name": "Creepy Chorus",
+     "id": "wispiki-silent-inferno",
+     "name": "Silent Inferno",
      "start": false
     },
     {
      "level": 70,
-     "id": "wispiki-silent-inferno",
-     "name": "Silent Inferno",
+     "id": "wispiki-keepers-trance",
+     "name": "Keeper’s Trance",
+     "start": false
+    },
+    {
+     "level": 72,
+     "id": "wispiki-hall-of-masks",
+     "name": "Hall of Masks",
+     "start": false
+    },
+    {
+     "level": 74,
+     "id": "wispiki-five-seasons",
+     "name": "Five Seasons",
      "start": false
     },
     {
@@ -5732,6 +5750,12 @@
      "level": 999,
      "id": "library-dark-2",
      "name": "Dread Wave",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-4",
+     "name": "Dusk Palm",
      "start": false
     },
     {
@@ -5798,6 +5822,12 @@
      "level": 999,
      "id": "library-neutral-1",
      "name": "Twin Pulses",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-1",
+     "name": "Twin Shadows",
      "start": false
     },
     {
@@ -17307,6 +17337,181 @@
    ]
   },
   {
+   "id": "verdantis",
+   "name": "Verdantis",
+   "elements": [
+    "Flora"
+   ],
+   "taxonomy": [
+    "Chitin"
+   ],
+   "role": "Blade dancer",
+   "fights": "Physical",
+   "stats": {
+    "hp": 82,
+    "attack": 67,
+    "defense": 33,
+    "specialAttack": 33,
+    "specialDefense": 33,
+    "speed": 67,
+    "aura": 108
+   },
+   "abilities": [
+    {
+     "id": "verdantis-passive",
+     "name": "Reaper’s Eye",
+     "unlock": "From the start"
+    },
+    {
+     "id": "clean-cut",
+     "name": "Clean Cut",
+     "unlock": "Unlocks at Lv. 12"
+    },
+    {
+     "id": "tailwind-reaper",
+     "name": "Wind in the Grass",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ],
+   "stages": [],
+   "always": [
+    {
+     "kind": "Basic",
+     "id": "basic:verdantis",
+     "name": "Sickle Flash",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Charged",
+     "id": "charged:verdantis",
+     "name": "Falling Sickle",
+     "delivery": "Run-up"
+    },
+    {
+     "kind": "Soul Burst",
+     "id": "burst:verdantis",
+     "name": "Emerald Hurricane",
+     "delivery": "Run-up"
+    }
+   ],
+   "learnset": [
+    {
+     "level": 1,
+     "id": "verdantis-0",
+     "name": "Twin Sickles",
+     "start": true
+    },
+    {
+     "level": 3,
+     "id": "verdantis-1",
+     "name": "Tornado of Blades",
+     "start": true
+    },
+    {
+     "level": 7,
+     "id": "verdantis-2",
+     "name": "Falling Leaf",
+     "start": true
+    },
+    {
+     "level": 10,
+     "id": "verdantis-3",
+     "name": "Grass Cutter",
+     "start": true
+    },
+    {
+     "level": 15,
+     "id": "verdantis-second-skin",
+     "name": "Silent Meadow",
+     "start": false
+    },
+    {
+     "level": 20,
+     "id": "pulse-drive",
+     "name": "Pulse Drive",
+     "start": false
+    },
+    {
+     "level": 25,
+     "id": "take-flight",
+     "name": "Take Flight",
+     "start": false
+    },
+    {
+     "level": 30,
+     "id": "library-flora-0",
+     "name": "Seed Dart",
+     "start": false
+    },
+    {
+     "level": 35,
+     "id": "library-wind-3",
+     "name": "Gale Claw",
+     "start": false
+    },
+    {
+     "level": 40,
+     "id": "verdantis-eye-of-the-reaper",
+     "name": "Eye of the Storm",
+     "start": false
+    },
+    {
+     "level": 45,
+     "id": "library-wind-2",
+     "name": "Crosswind",
+     "start": false
+    },
+    {
+     "level": 50,
+     "id": "library-flora-3",
+     "name": "Bramble Claw",
+     "start": false
+    },
+    {
+     "level": 55,
+     "id": "library-wind-5",
+     "name": "Slipstream Rush",
+     "start": false
+    },
+    {
+     "level": 60,
+     "id": "verdantis-hundred-cuts",
+     "name": "Hundred Cuts",
+     "start": false
+    },
+    {
+     "level": 65,
+     "id": "library-steel-3",
+     "name": "Alloy Claw",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "verdantis-green-hurricane",
+     "name": "Green Hurricane",
+     "start": false
+    },
+    {
+     "level": 90,
+     "id": "ultimate-flora",
+     "name": "World Tree",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-0",
+     "name": "Aura Blast",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-neutral-3",
+     "name": "Raking Claw",
+     "start": false
+    }
+   ]
+  },
+  {
    "id": "coalboar",
    "name": "Coalboar",
    "elements": [
@@ -22815,6 +23020,11 @@
      "level": 30
     },
     {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 999
+    },
+    {
      "id": "vivix",
      "name": "Vivix",
      "level": 40
@@ -24491,6 +24701,11 @@
     {
      "id": "veltin",
      "name": "Veltin",
+     "level": 20
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
      "level": 20
     },
     {
@@ -26564,6 +26779,11 @@
      "id": "thornfawn",
      "name": "Thornfawn",
      "level": 30
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 30
     }
    ]
   },
@@ -26883,6 +27103,11 @@
      "id": "thornfawn",
      "name": "Thornfawn",
      "level": 90
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 90
     }
    ]
   },
@@ -26974,8 +27199,8 @@
    "id": "charged:umbrelette",
    "name": "Rising Crescent",
    "element": "Dark",
-   "category": "Physical",
-   "delivery": "Counter",
+   "category": "Special",
+   "delivery": "Long range",
    "power": 19,
    "aura": 0,
    "cooldown": 0,
@@ -27147,6 +27372,50 @@
    ]
   },
   {
+   "id": "umbrelette-2",
+   "name": "Midnight Rend",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 26,
+   "aura": 26,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Rushes in and tears down with both claws.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "umbrelette",
+     "name": "Umbrelet",
+     "level": 25
+    }
+   ]
+  },
+  {
+   "id": "umbrelet-claw-combo",
+   "name": "Savage Claws",
+   "element": "Dark",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 22,
+   "aura": 21,
+   "cooldown": 4,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Three fast claw strikes up close. The damage is split between them.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "umbrelette",
+     "name": "Umbrelet",
+     "level": 30
+    }
+   ]
+  },
+  {
    "id": "library-wind-3",
    "name": "Gale Claw",
    "element": "Wind",
@@ -27189,7 +27458,12 @@
     {
      "id": "umbrelette",
      "name": "Umbrelet",
-     "level": 25
+     "level": 35
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 35
     },
     {
      "id": "zephyroo",
@@ -27199,24 +27473,134 @@
    ]
   },
   {
-   "id": "umbrelet-claw-combo",
-   "name": "Savage Claw Combination",
-   "element": "Dark",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 22,
-   "aura": 21,
-   "cooldown": 4,
-   "hits": 3,
-   "effect": "Damage only.",
-   "description": "Three fast claw strikes up close. The damage is split between them.",
+   "id": "take-flight",
+   "name": "Take Flight",
+   "element": "Wind",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 19,
+   "cooldown": 15,
+   "hits": 1,
+   "effect": "Damage +15% for 5s · In the air for 5s",
+   "description": "Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
     {
+     "id": "aurelle",
+     "name": "Aurelle",
+     "level": 25
+    },
+    {
+     "id": "boltit",
+     "name": "Boltit",
+     "level": 25
+    },
+    {
+     "id": "boltling",
+     "name": "Boltling",
+     "level": 35
+    },
+    {
+     "id": "celphin",
+     "name": "Celphin",
+     "level": 55
+    },
+    {
+     "id": "cindralis",
+     "name": "Cindralis",
+     "level": 35
+    },
+    {
+     "id": "corali",
+     "name": "Corali",
+     "level": 45
+    },
+    {
+     "id": "duskle",
+     "name": "Duskle",
+     "level": 35
+    },
+    {
+     "id": "fernix",
+     "name": "Fernix",
+     "level": 35
+    },
+    {
+     "id": "foamlet",
+     "name": "Foamlet",
+     "level": 35
+    },
+    {
+     "id": "gravlet",
+     "name": "Gravlet",
+     "level": 25
+    },
+    {
+     "id": "joltling",
+     "name": "Joltling",
+     "level": 25
+    },
+    {
+     "id": "lavyke",
+     "name": "Lavyke",
+     "level": 25
+    },
+    {
+     "id": "lunaire",
+     "name": "Lunaire",
+     "level": 35
+    },
+    {
+     "id": "lunaraft",
+     "name": "Lunaraft",
+     "level": 25
+    },
+    {
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 35
+    },
+    {
+     "id": "mistowl",
+     "name": "Mistowl",
+     "level": 35
+    },
+    {
+     "id": "puffri",
+     "name": "Puffri",
+     "level": 25
+    },
+    {
+     "id": "solynx",
+     "name": "Solynx",
+     "level": 25
+    },
+    {
+     "id": "sparail",
+     "name": "Sparail",
+     "level": 25
+    },
+    {
+     "id": "spinlet",
+     "name": "Spinlet",
+     "level": 40
+    },
+    {
      "id": "umbrelette",
      "name": "Umbrelet",
-     "level": 30
+     "level": 40
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 25
+    },
+    {
+     "id": "zephyroo",
+     "name": "Zephyroo",
+     "level": 25
     }
    ]
   },
@@ -27318,7 +27702,12 @@
     {
      "id": "umbrelette",
      "name": "Umbrelet",
-     "level": 35
+     "level": 45
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 65
     },
     {
      "id": "voltabby",
@@ -27334,130 +27723,6 @@
      "id": "zephyroo",
      "name": "Zephyroo",
      "level": 55
-    }
-   ]
-  },
-  {
-   "id": "umbrelette-2",
-   "name": "Midnight Pounce",
-   "element": "Dark",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 26,
-   "aura": 26,
-   "cooldown": 5,
-   "hits": 1,
-   "effect": "Damage only.",
-   "description": "Leaps through the air and lands on the target with both claws.",
-   "source": "Signature",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "umbrelette",
-     "name": "Umbrelet",
-     "level": 40
-    }
-   ]
-  },
-  {
-   "id": "library-cosmic-2",
-   "name": "Orbital Push",
-   "element": "Cosmic",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 24,
-   "aura": 24,
-   "cooldown": 5,
-   "hits": 1,
-   "effect": "Pushes back on a clean hit",
-   "description": "Sends out a wide wave of starlight that knocks the target back.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "chronibun",
-     "name": "Chronibun",
-     "level": 40
-    },
-    {
-     "id": "cosmit",
-     "name": "Cosmit",
-     "level": 40
-    },
-    {
-     "id": "gemora",
-     "name": "Gemora",
-     "level": 40
-    },
-    {
-     "id": "glacia",
-     "name": "Glacia",
-     "level": 40
-    },
-    {
-     "id": "kryss",
-     "name": "Kryss",
-     "level": 65
-    },
-    {
-     "id": "lunaraft",
-     "name": "Lunaraft",
-     "level": 40
-    },
-    {
-     "id": "monarum",
-     "name": "Monarum",
-     "level": 40
-    },
-    {
-     "id": "mu",
-     "name": "Mu",
-     "level": 40
-    },
-    {
-     "id": "nimbli",
-     "name": "Nimbli",
-     "level": 40
-    },
-    {
-     "id": "noctyst",
-     "name": "Noctyst",
-     "level": 40
-    },
-    {
-     "id": "peblune",
-     "name": "Peblune",
-     "level": 60
-    },
-    {
-     "id": "prismaris",
-     "name": "Prismaris",
-     "level": 40
-    },
-    {
-     "id": "pyrumew",
-     "name": "Pyrumew",
-     "level": 40
-    },
-    {
-     "id": "shadynt",
-     "name": "Shadynt",
-     "level": 55
-    },
-    {
-     "id": "stellison",
-     "name": "Stellison",
-     "level": 40
-    },
-    {
-     "id": "umbrelette",
-     "name": "Umbrelet",
-     "level": 45
-    },
-    {
-     "id": "uvee",
-     "name": "Uvee",
-     "level": 999
     }
    ]
   },
@@ -27568,6 +27833,28 @@
      "id": "umbrelette",
      "name": "Umbrelet",
      "level": 70
+    }
+   ]
+  },
+  {
+   "id": "demon-king-storm",
+   "name": "Demon King’s Storm",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 46,
+   "aura": 35,
+   "cooldown": 10,
+   "hits": 3,
+   "effect": "Pushes back on a clean hit · Drains 5 Aura",
+   "description": "Wings of dark Aura open on his back. Three beats, three black tornadoes, and the last one is the size of a house. Only Umbralord can do it.",
+   "source": "Signature",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "umbrelette",
+     "name": "Umbrelet",
+     "level": 72
     }
    ]
   },
@@ -27835,7 +28122,7 @@
     {
      "id": "wispiki",
      "name": "Wispiki",
-     "level": 60
+     "level": 999
     }
    ]
   },
@@ -28164,6 +28451,11 @@
      "level": 999
     },
     {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 999
+    },
+    {
      "id": "voltabby",
      "name": "Voltabby",
      "level": 999
@@ -28248,7 +28540,7 @@
     {
      "id": "wispiki",
      "name": "Wispiki",
-     "level": 50
+     "level": 999
     }
    ]
   },
@@ -29447,6 +29739,11 @@
      "id": "tidelet",
      "name": "Tidelet",
      "level": 45
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 55
     },
     {
      "id": "voltabby",
@@ -31017,6 +31314,11 @@
      "id": "sylphox",
      "name": "Sylphox",
      "level": 60
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 45
     }
    ]
   },
@@ -32160,6 +32462,103 @@
    ]
   },
   {
+   "id": "library-cosmic-2",
+   "name": "Orbital Push",
+   "element": "Cosmic",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 24,
+   "aura": 26,
+   "cooldown": 5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Sends out a wide wave of starlight that knocks the target back.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "chronibun",
+     "name": "Chronibun",
+     "level": 40
+    },
+    {
+     "id": "cosmit",
+     "name": "Cosmit",
+     "level": 40
+    },
+    {
+     "id": "gemora",
+     "name": "Gemora",
+     "level": 40
+    },
+    {
+     "id": "glacia",
+     "name": "Glacia",
+     "level": 40
+    },
+    {
+     "id": "kryss",
+     "name": "Kryss",
+     "level": 65
+    },
+    {
+     "id": "lunaraft",
+     "name": "Lunaraft",
+     "level": 40
+    },
+    {
+     "id": "monarum",
+     "name": "Monarum",
+     "level": 40
+    },
+    {
+     "id": "mu",
+     "name": "Mu",
+     "level": 40
+    },
+    {
+     "id": "nimbli",
+     "name": "Nimbli",
+     "level": 40
+    },
+    {
+     "id": "noctyst",
+     "name": "Noctyst",
+     "level": 40
+    },
+    {
+     "id": "peblune",
+     "name": "Peblune",
+     "level": 60
+    },
+    {
+     "id": "prismaris",
+     "name": "Prismaris",
+     "level": 40
+    },
+    {
+     "id": "pyrumew",
+     "name": "Pyrumew",
+     "level": 40
+    },
+    {
+     "id": "shadynt",
+     "name": "Shadynt",
+     "level": 55
+    },
+    {
+     "id": "stellison",
+     "name": "Stellison",
+     "level": 40
+    },
+    {
+     "id": "uvee",
+     "name": "Uvee",
+     "level": 999
+    }
+   ]
+  },
+  {
    "id": "prism-bolt",
    "name": "Prism Bolt",
    "element": "Cosmic",
@@ -32419,128 +32818,6 @@
      "id": "sparail",
      "name": "Sparail",
      "level": 15
-    }
-   ]
-  },
-  {
-   "id": "take-flight",
-   "name": "Take Flight",
-   "element": "Wind",
-   "category": "Status",
-   "delivery": "Support",
-   "power": 0,
-   "aura": 20,
-   "cooldown": 15,
-   "hits": 1,
-   "effect": "Damage +15% for 5s · In the air for 5s",
-   "description": "Flies up for 5 seconds. Close-up and ground attacks can’t reach it, and its own attacks from the air hit 15% harder. Shots still can, and a strong one knocks it down.",
-   "source": "Signature",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "aurelle",
-     "name": "Aurelle",
-     "level": 25
-    },
-    {
-     "id": "boltit",
-     "name": "Boltit",
-     "level": 25
-    },
-    {
-     "id": "boltling",
-     "name": "Boltling",
-     "level": 35
-    },
-    {
-     "id": "celphin",
-     "name": "Celphin",
-     "level": 55
-    },
-    {
-     "id": "cindralis",
-     "name": "Cindralis",
-     "level": 35
-    },
-    {
-     "id": "corali",
-     "name": "Corali",
-     "level": 45
-    },
-    {
-     "id": "duskle",
-     "name": "Duskle",
-     "level": 35
-    },
-    {
-     "id": "fernix",
-     "name": "Fernix",
-     "level": 35
-    },
-    {
-     "id": "foamlet",
-     "name": "Foamlet",
-     "level": 35
-    },
-    {
-     "id": "gravlet",
-     "name": "Gravlet",
-     "level": 25
-    },
-    {
-     "id": "joltling",
-     "name": "Joltling",
-     "level": 25
-    },
-    {
-     "id": "lavyke",
-     "name": "Lavyke",
-     "level": 25
-    },
-    {
-     "id": "lunaire",
-     "name": "Lunaire",
-     "level": 35
-    },
-    {
-     "id": "lunaraft",
-     "name": "Lunaraft",
-     "level": 25
-    },
-    {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 35
-    },
-    {
-     "id": "mistowl",
-     "name": "Mistowl",
-     "level": 35
-    },
-    {
-     "id": "puffri",
-     "name": "Puffri",
-     "level": 25
-    },
-    {
-     "id": "solynx",
-     "name": "Solynx",
-     "level": 25
-    },
-    {
-     "id": "sparail",
-     "name": "Sparail",
-     "level": 25
-    },
-    {
-     "id": "spinlet",
-     "name": "Spinlet",
-     "level": 40
-    },
-    {
-     "id": "zephyroo",
-     "name": "Zephyroo",
-     "level": 25
     }
    ]
   },
@@ -38145,7 +38422,29 @@
     {
      "id": "wispiki",
      "name": "Wispiki",
-     "level": 65
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "wispiki-phantom-cage",
+   "name": "Phantom Cage",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 14,
+   "aura": 32,
+   "cooldown": 14,
+   "hits": 1,
+   "effect": "100% chance to Cage for 2.4s",
+   "description": "Points the staff and fires a thin beam. Whoever it hits is locked in a cage of ghost fire for 2.4 seconds, and can only guard. Guard or step, and there is no cage.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 60
     }
    ]
   },
@@ -38167,7 +38466,73 @@
     {
      "id": "wispiki",
      "name": "Wispiki",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "wispiki-keepers-trance",
+   "name": "Keeper’s Trance",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 12,
+   "cooldown": 18,
+   "hits": 1,
+   "effect": "+45 Aura · Leaves 2 illusions for 10s. Each takes one whole attack",
+   "description": "Sits down on nothing at all and closes his eyes. Gives back 45 Aura, puts two illusions beside him and makes his attacks hit 15% harder for 10 seconds. Hit him first, and he gets none of it.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
      "level": 70
+    }
+   ]
+  },
+  {
+   "id": "wispiki-hall-of-masks",
+   "name": "Hall of Masks",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Ground strike",
+   "power": 48,
+   "aura": 40,
+   "cooldown": 12,
+   "hits": 3,
+   "effect": "Disrupts 8 Sync",
+   "description": "Five masks come out of the dark, all around you, and every one of them has his staff. Two fire, then two more, then the last one. Which one is real? None of them.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 72
+    }
+   ]
+  },
+  {
+   "id": "wispiki-five-seasons",
+   "name": "Five Seasons",
+   "element": "Neutral",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 84,
+   "aura": 62,
+   "cooldown": 18,
+   "hits": 5,
+   "effect": "Damage only.",
+   "description": "Five swings of the staff, one after another: a whirlwind, a tidal wave, a wall of thorns, a boulder and a bolt of lightning. Each is an attack of its own, with its own element and its own effect. There’s time between them to guard, step or hit back.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 74
     }
    ]
   },
@@ -50480,6 +50845,275 @@
    ]
   },
   {
+   "id": "basic:verdantis",
+   "name": "Sickle Flash",
+   "element": "Neutral",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 11,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Three cuts before you can count to two.",
+   "source": "Basic",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "charged:verdantis",
+   "name": "Falling Sickle",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 19,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Hold and release the basic button. A slower, heavier version of the basic attack.",
+   "source": "Charged",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "burst:verdantis",
+   "name": "Emerald Hurricane",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 35,
+   "aura": 0,
+   "cooldown": 0,
+   "hits": 4,
+   "effect": "Damage only.",
+   "description": "Soul Burst. Available when the Sync meter reaches 100, then the meter resets.",
+   "source": "Soul Burst",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "verdantis-0",
+   "name": "Twin Sickles",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 20,
+   "aura": 17,
+   "cooldown": 3,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Left blade, right blade, and it’s already gone again.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 1
+    }
+   ]
+  },
+  {
+   "id": "verdantis-1",
+   "name": "Tornado of Blades",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 26,
+   "aura": 22,
+   "cooldown": 6,
+   "hits": 5,
+   "effect": "Damage only.",
+   "description": "Stands on its toes, opens both blades and turns so fast that it becomes a green tornado. Five cuts for whoever is close.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "id": "verdantis-2",
+   "name": "Falling Leaf",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 24,
+   "aura": 21,
+   "cooldown": 5.5,
+   "hits": 1,
+   "effect": "Damage only.",
+   "description": "Up without a sound, and down with both blades crossed.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 7
+    }
+   ]
+  },
+  {
+   "id": "verdantis-3",
+   "name": "Grass Cutter",
+   "element": "Flora",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 27,
+   "aura": 23,
+   "cooldown": 5.5,
+   "hits": 1,
+   "effect": "Pushes back on a clean hit",
+   "description": "Cuts the air, and the cut keeps going. So does everything green in front of it.",
+   "source": "Native",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 10
+    }
+   ]
+  },
+  {
+   "id": "verdantis-second-skin",
+   "name": "Silent Meadow",
+   "element": "Flora",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 15,
+   "cooldown": 12,
+   "hits": 1,
+   "effect": "Speed +20% for 8s",
+   "description": "Holds still until it’s one more blade of grass. Then it moves 20% faster, with 10 points more critical chance, for 8 seconds.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 15
+    }
+   ]
+  },
+  {
+   "id": "verdantis-eye-of-the-reaper",
+   "name": "Eye of the Storm",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Counter",
+   "power": 36,
+   "aura": 24,
+   "cooldown": 8.5,
+   "hits": 5,
+   "effect": "100% chance to Cut for 6s",
+   "description": "Stands in the middle of its own hurricane. Anyone close is hit three times and thrown back.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 40
+    }
+   ]
+  },
+  {
+   "id": "library-flora-3",
+   "name": "Bramble Claw",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 22,
+   "aura": 22,
+   "cooldown": 4,
+   "hits": 2,
+   "effect": "Damage only.",
+   "description": "Two claw swipes powered by leaves.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "fernling",
+     "name": "Fernling",
+     "level": 50
+    },
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 50
+    }
+   ]
+  },
+  {
+   "id": "verdantis-hundred-cuts",
+   "name": "Hundred Cuts",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 36,
+   "aura": 27,
+   "cooldown": 7.5,
+   "hits": 5,
+   "effect": "100% chance to Cut for 5s",
+   "description": "Nobody has ever counted them. The first one is already a hundred ago. Leaves a Cut.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 60
+    }
+   ]
+  },
+  {
+   "id": "verdantis-green-hurricane",
+   "name": "Green Hurricane",
+   "element": "Flora",
+   "category": "Physical",
+   "delivery": "Run-up",
+   "power": 44,
+   "aura": 32,
+   "cooldown": 10,
+   "hits": 5,
+   "effect": "Pushes back on a clean hit",
+   "description": "The tornado, but now it’s coming to you. It cuts its way in and its way out again.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "level": 70
+    }
+   ]
+  },
+  {
    "id": "basic:coalboar",
    "name": "Tusk Bump",
    "element": "Neutral",
@@ -52214,28 +52848,6 @@
      "id": "fernling",
      "name": "Fernling",
      "level": 15
-    }
-   ]
-  },
-  {
-   "id": "library-flora-3",
-   "name": "Bramble Claw",
-   "element": "Flora",
-   "category": "Physical",
-   "delivery": "Run-up",
-   "power": 22,
-   "aura": 22,
-   "cooldown": 4,
-   "hits": 2,
-   "effect": "Damage only.",
-   "description": "Two claw swipes powered by leaves.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "fernling",
-     "name": "Fernling",
-     "level": 50
     }
    ]
   },
@@ -55173,6 +55785,21 @@
    ]
   },
   {
+   "id": "clean-cut",
+   "name": "Clean Cut",
+   "description": "Its blades are so thin that you feel them late. A critical hit leaves a Cut.",
+   "rules": [
+    "On a critical hit: attacker gets cut, at most every 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "unlock": "Unlocks at Lv. 12"
+    }
+   ]
+  },
+  {
    "id": "reedstep-passive",
    "name": "Clear Voice",
    "description": "Passive recovery toward starting Sync is 30% faster.",
@@ -57351,6 +57978,21 @@
    ]
   },
   {
+   "id": "verdantis-passive",
+   "name": "Reaper’s Eye",
+   "description": "It only swings at what is open. Adds 6 percentage points of critical chance, within the 20% cap.",
+   "rules": [
+    "Always: critical chance +6 points"
+   ],
+   "usedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "unlock": "From the start"
+    }
+   ]
+  },
+  {
    "id": "rebound",
    "name": "Rebound",
    "description": "After it guards a hit, its next hit is 18% stronger.",
@@ -58852,6 +59494,21 @@
      "unlock": "Unlocks at Lv. 12"
     }
    ]
+  },
+  {
+   "id": "tailwind-reaper",
+   "name": "Wind in the Grass",
+   "description": "Every dodge makes it faster: its next two attacks get 8 points of critical chance and hit 12% harder.",
+   "rules": [
+    "On slipping past an attack: damage +12%, critical chance +8 points (next hit) for 6s"
+   ],
+   "usedBy": [
+    {
+     "id": "verdantis",
+     "name": "Verdantis",
+     "unlock": "Unlocks at bond level 6"
+    }
+   ]
   }
  ],
  "rules": {
@@ -58943,6 +59600,12 @@
     "duration": 2.6,
     "immunity": 11,
     "taken": 1.3
+   },
+   "cage": {
+    "name": "Cage",
+    "group": "mind",
+    "duration": 2.4,
+    "immunity": 11
    },
    "blind": {
     "name": "Blind",

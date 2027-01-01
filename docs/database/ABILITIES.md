@@ -32,6 +32,7 @@ Every Monari has three and uses one at a time.
 | Cat Nap | Always rested. Aura returns 22% faster above 60% health. | While above 60% HP: Aura recovery +22% | Shadowkit (unlocks at Lv. 12) |
 | Chasing Breeze | Every critical hit makes it 25% faster for 5 seconds. | On a critical hit: speed +25% for 5s | Sylphox (unlocks at bond level 6) |
 | Chilled Sense | It feels every shiver. Attacks hit 18% harder while the target is Slowed. | While the target is Slowed or Soaked: damage +18% | Frostkit (unlocks at Lv. 12) |
+| Clean Cut | Its blades are so thin that you feel them late. A critical hit leaves a Cut. | On a critical hit: attacker gets cut, at most every 6s | Verdantis (unlocks at Lv. 12) |
 | Clear Voice | Passive recovery toward starting Sync is 30% faster. | Always: Sync recovery +30% | Reedstep (from the start) |
 | Cliff Born | Guarded hits hurt 10% less. | Always: guard chip damage −10% | Zephyroo (from the start) |
 | Coil Tension | A guard makes its next attack 25% stronger. | On guarding a hit: damage +25% (next hit) for 5s, at most every 3s | Serpentide (unlocks at Lv. 12) |
@@ -176,6 +177,7 @@ Every Monari has three and uses one at a time.
 | Rail Charge | Moves recharge 8% faster. | Always: technique cooldowns −8% | Sparail (from the start) |
 | Rain Dancer | In the rain, it moves 25% faster and slowly heals. | While in the rain: speed +25%, heals 0.6% HP a second | Zapolotl (unlocks at Lv. 12) |
 | Read Your Mind | A counter makes the next attack 30% stronger. | On a counter: damage +30% (next hit) for 6s | Pyrumew (unlocks at bond level 6) |
+| Reaper’s Eye | It only swings at what is open. Adds 6 percentage points of critical chance, within the 20% cap. | Always: critical chance +6 points | Verdantis (from the start) |
 | Rebound | After it guards a hit, its next hit is 18% stronger. | On guarding a hit: damage +18% (next hit) for 5s | Lambeau (unlocks at bond level 6) |
 | Reef Skin | Guarded hits hurt 12% less. | Always: guard chip damage −12% | Corali (from the start) |
 | Refraction | Moves cost 7% less Aura. | Always: technique Aura cost −7% | Prismaris (from the start) |
@@ -272,3 +274,4 @@ Every Monari has three and uses one at a time.
 | Wet Wire | Thunder attacks hit 12% harder in the rain, and 20% harder if the target is Slowed. | While in the rain: Thunder attacks +12%; While the target is Slowed or Soaked: Thunder attacks +20% | Zapolotl (unlocks at bond level 6) |
 | White Heat | While Aura is 60 or higher, Physical attacks hit 12% harder. | While at 60+ Aura: Physical attacks +12% | Arclaw (unlocks at Lv. 12) |
 | Wildfire Heart | Below half health, Fire attacks hit 18% harder. | While below 50% HP: Fire attacks +18% | Flareodon (unlocks at Lv. 12) |
+| Wind in the Grass | Every dodge makes it faster: its next two attacks get 8 points of critical chance and hit 12% harder. | On slipping past an attack: damage +12%, critical chance +8 points (next hit) for 6s | Verdantis (unlocks at bond level 6) |

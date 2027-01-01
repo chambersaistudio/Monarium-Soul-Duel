@@ -5,7 +5,7 @@ import { BLIND, SUNLIT, flashOf } from "./blind.js";
 // a second one of the same group has to wait until the first is over:
 //   wound  Burned, Poisoned, Cut          (what it is losing)
 //   legs   Slowed, Soaked                 (how it moves)
-//   mind   Stunned, Asleep, Frozen, Sealed (whether it can act at all)
+//   mind   Stunned, Asleep, Frozen, Sealed, Caged (whether it can act at all)
 //   eyes   Dazzled, Blinded               (what it sees, blind.js)
 // Curses (curse.js) go on top of anything. Water puts out a fire and fire dries water, so
 // Burned and Soaked never meet.
@@ -20,6 +20,7 @@ export const CONDITION_RULES = Object.freeze({
   soaked: { name: "Soaked", group: "legs", duration: 5, speed: .86, weak: { thunder: 1.25 }, rest: 2 },
   stun: { name: "Stun", group: "mind", duration: .6, immunity: 4 },
   sleep: { name: "Sleep", group: "mind", duration: 2.6, immunity: 11, taken: 1.3 },
+  cage: { name: "Cage", group: "mind", duration: 2.4, immunity: 11 },
   blind: { name: "Blind", group: "eyes", duration: 4 },
 });
 // Water that slows somebody leaves them Soaked.
@@ -38,6 +39,7 @@ export const EFFECTS = {
   soaked: ["Soaked", "Moves " + pct(1 - CONDITION_RULES.soaked.speed) + " slower, and Thunder attacks hurt it " + pct(CONDITION_RULES.soaked.weak.thunder - 1) + " more. Fire dries it.", "water"],
   stun: ["Stun", "Stops whatever it was doing for a moment.", "speed"],
   sleep: ["Sleep", "Can’t do anything. The next hit wakes it up and does " + pct(CONDITION_RULES.sleep.taken - 1) + " more damage.", "hidden"],
+  cage: ["Cage", "Locked in a cage of ghost fire. It can’t attack, step or switch. All it can do is guard.", "lock"],
   freeze: ["Freeze", "Stuck in ice. It can’t do anything until it breaks out.", "lock"],
   seal: ["Seal", "Stuck inside a crystal. It can’t do anything until it breaks out.", "lock"],
 };

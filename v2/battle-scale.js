@@ -141,6 +141,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'rubblet':{feet:2.2,sourceHeight:347,basis:"Living fortress"},
  'mistowl':{feet:2.2,sourceHeight:427,basis:"Moon watcher"},
  'thornfawn':{feet:2.5,sourceHeight:393,basis:"Grove guardian"},
+ 'verdantis':{feet:5.2,sourceHeight:387,basis:"As tall as the grass it hides in"},
  'pinmant':{feet:1.9,sourceHeight:389,basis:"Blade student"},
  'coalboar':{feet:2.5,sourceHeight:386,basis:"Furnace charger"},
  'veltin':{feet:2.5,sourceHeight:387,basis:"Golden protector"},

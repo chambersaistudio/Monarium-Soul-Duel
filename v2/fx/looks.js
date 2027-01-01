@@ -106,5 +106,11 @@ zaps: mu-3
 tether: mu-gravity-pull
 edges: dark-blade-barrage
 clones: nebul-four-of-me
+seasons: wispiki-five-seasons
+cage: wispiki-phantom-cage
+hall: wispiki-hall-of-masks
+twister: demon-king-storm
+masks: wispiki-keepers-trance
+cocoon: verdantis-second-skin
 `);
 export const lookOf = technique => technique ? LOOKS[technique.variantOf ? technique.id : technique.id] || LOOKS[technique.variantOf] || "plain" : "plain";

@@ -8,7 +8,7 @@ export const BONDERS=Object.freeze({
  niko:{name:'Niko',sprite:'niko',level:13,team:['chipcub','lavyke','pangnor','sparail'],intro:'I train up here because the heat makes my team tougher. Think you can handle us?'},
  lea:{name:'Lea',sprite:'lea',level:15,team:['nimbli','zapolotl','duskhare','lambeau'],intro:'I study the Monari that live in the fen. A duel would really help my research. What do you say?'},
  'ridge-renzo':{name:'Renzo',sprite:'renzo',level:12,team:['flareodon','sparail','glintcub','chipcub'],intro:'Hey, champ! Remember when I went easy on you in our first duel? I’m not doing that again.'},
- taren:{name:'Taren',sprite:'taren',level:40,team:['mosslet','sproutodon','noctyst','vivix-flora'],post:true,intro:'Good to see you again. My team’s been resting all week, so we’re ready. Are you?'},
+ taren:{name:'Taren',sprite:'taren',level:40,team:['mosslet','verdantis','sproutodon','vivix-flora'],post:true,intro:'Good to see you again. My team’s been resting all week, so we’re ready. Are you?'},
  marina:{name:'Marina Vale',sprite:'marina',level:44,team:['aquari','tidelet','serpentide','celphin'],post:true,intro:'It’s the lighthouse hero! I’ve been so bored. Please tell me you came here to duel!'},
  vaela:{name:'Vaela Soren',sprite:'vaela',level:42,team:['puffri','zephyroo','sylphox','halotus'],post:true,intro:'I’ve been studying our last duel. I made two mistakes. I won’t make them again.'},
  cade:{name:'Cade',sprite:'cade',level:43,team:['pyrumew','kitserah','lavyke','ignirith'],post:true,intro:'My arm’s all better, so I’m using BOTH of them this time. You’re going DOWN!'},

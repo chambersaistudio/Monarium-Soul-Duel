@@ -47,7 +47,7 @@ test('every Monari has a gender or none, it stays the same, and it changes no nu
  assert.equal(genderOf('mu',{gender:'male'}),'none');assert.equal(genderOf('pufflet',{gender:'female'}),'female');
 });
 test('the Pillars bring their own Monari, and every one of them is in the Codex',()=>{
- const own:any={taren:['mosslet','sproutodon','noctyst','vivix-flora'],marina:['aquari','tidelet','serpentide','celphin'],vaela:['puffri','zephyroo','sylphox','halotus']};
+ const own:any={taren:['mosslet','verdantis','sproutodon','vivix-flora'],marina:['aquari','tidelet','serpentide','celphin'],vaela:['puffri','zephyroo','sylphox','halotus']};
  for(const [who,team] of Object.entries(own) as any){assert.deepEqual((BONDERS as any)[who].team,team);for(const id of team)assert.ok(DEX.some((f:any)=>f.id===id),id);assert.ok((PILLARS as any)[who].team.every(([id]:any)=>team.includes(id)),who);}
 });
 test('Tidelet’s line draws its water blades for blade moves only, and only a standing body can swing them',()=>{

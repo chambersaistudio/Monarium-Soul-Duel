@@ -42,7 +42,7 @@ test('each blow is showing its hit pose on its own contact, and each blast on it
   const d=duel(id);d.move(input);const a=d.p.act,text=trackFor(id,a,d.p.basicCount);if(!text||a.throwAt)continue;
   const hits=parseTrack(text).hits,marks=[...(a.kind==='projectile'?a.shots:a.contacts),...(a.finale||[]).map((f:any)=>f.at)];a.phase='attack';
   assert.deepEqual(hitTimes(a).map((t:number,i:number)=>t<marks[i]&&marks[i]-t<=.046),marks.map(()=>true));
-  marks.forEach((at:number,i:number)=>{a.t=(at+.001)*a.duration;const p:any=actionPose(id,a,d.p.basicCount),want=hits[i%hits.length].pose;assert.equal(p.clip.slice(-1)+(p.frame+1),want,id+' '+input+' hit '+i);});
+  marks.forEach((at:number,i:number)=>{a.t=(at+.001)*a.duration;const p:any=actionPose(id,a,d.p.basicCount),want=hits[i%hits.length].pose;const shown=p.clip.slice(-1)+(p.frame+1),whirl=a.technique?.whirl?.poses;assert.ok(whirl?whirl.includes(shown):shown===want,id+' '+input+' hit '+i+': '+shown+' instead of '+want);});
  }
 });
 test('choreography never touches the simulation',()=>{

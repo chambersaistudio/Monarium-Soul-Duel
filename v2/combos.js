@@ -41,7 +41,7 @@ export const COMBOS = {
   sylvatitan: ["a2:punch b4~fist b2:horn b7>b3_fist", "a5:tail a2:punch b4~fist", "b2:horn a2:punch a5:tail b7>b3_fist"],
   umbrelette: ["a2:claw a3:claw", "a3:claw a6:tail", "a3:claw a4^claw"],
   umbrevane: ["a2:claw a5:tail b2^punch", "b2^claw b4~kick a5:tail", "a5:tail a2:claw b4~kick"],
-  umbralord: ["a2:claw b4~claw a5:tail b7>b3_fist", "b5:claw a5:tail b2^punch", "b4~claw a2:claw a5:tail b7>b3_fist"],
+  umbralord: ["a2:claw b4~claw a5:tail c7:claw", "b5:claw a5:tail b2^punch", "b4~claw a2:claw a5:tail c7:claw"],
   // The survey
   voltkit: ["a2:claw a3:claw", "a3:claw a7:tail", "a2:claw a5!claw"],
   pangnor: ["a2:horn", "a6:tail b5:body", "b5:body a5_stomp"],
@@ -190,6 +190,7 @@ export const COMBOS = {
   thornfawn: ["a2:kick b2:horn", "a5:kick b2:horn", "b2:horn a2:kick"],
   brambuck: ["a2:kick b2:horn a5:kick", "b4~leaf b2:horn a2:kick", "a5:kick b2^horn b7_kick"],
   grovehart: ["a2:kick b2:horn a5:kick b7_kick", "b4~leaf a2:kick b2^horn", "a5:kick b2^horn a2:kick b7_kick"],
+  verdantis: ["a2:blade a5~blade b3:blade", "b2^blade b5.blade a2:blade", "b3:blade a2:blade a5~blade"],
   pinmant: ["a2:blade b2^blade", "b4~blade a2:blade", "b2^blade b7_blade"],
   shearmantis: ["a2:blade a5:blade b2^blade", "b4~blade a2:blade b2^blade", "a5:blade b2^blade b7!body"],
   ferrimantis: ["a2:blade b2^blade a5:blade b7_blade", "b4~blade b2^blade a2:blade", "a5:blade a2:blade b2^blade b4~blade"],
