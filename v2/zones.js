@@ -9,7 +9,7 @@
 // Step slips through all of them. Positions and
 // radii are arena units (combat-rules.js), so both players of an online duel see the same.
 import { combatPose, evading } from "./combat-rules.js";
-export const GRAVITY = Object.freeze({ speed: .42, pace: .58 });
+export const GRAVITY = Object.freeze({ speed: .20, pace: .30 });
 // One after another: the second and third wait a moment before they set off.
 const DRIFT = [.17, .14, .115], WAIT = [0, .9, 1.9];
 export function makeZones(owner, technique, dir) {

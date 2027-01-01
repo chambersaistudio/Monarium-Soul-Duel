@@ -69,8 +69,8 @@
     {
      "kind": "Charged",
      "id": "charged:flarepaw",
-     "name": "Furnace Palm",
-     "delivery": "Counter"
+     "name": "Furnace Breath",
+     "delivery": "Long range"
     },
     {
      "kind": "Soul Burst",
@@ -834,26 +834,26 @@
     },
     {
      "level": 55,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
-     "start": false
-    },
-    {
-     "level": 60,
      "id": "umbrelette-soul-siphon",
      "name": "Soul Siphon",
      "start": false
     },
     {
-     "level": 65,
+     "level": 60,
      "id": "umbrelette-eclipse-veil",
      "name": "Eclipse Veil",
      "start": false
     },
     {
-     "level": 70,
+     "level": 65,
      "id": "umbrelette-thousand-talons",
      "name": "Thousand Talons",
+     "start": false
+    },
+    {
+     "level": 70,
+     "id": "dark-blade-barrage",
+     "name": "Dark Blade Barrage",
      "start": false
     },
     {
@@ -896,6 +896,12 @@
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
      "start": false
     },
     {
@@ -19880,11 +19886,11 @@
    "fights": "Balanced",
    "stats": {
     "hp": 92,
-    "attack": 49,
-    "defense": 40,
-    "specialAttack": 47,
-    "specialDefense": 36,
-    "speed": 51,
+    "attack": 58,
+    "defense": 47,
+    "specialAttack": 55,
+    "specialDefense": 43,
+    "speed": 62,
     "aura": 105
    },
    "abilities": [
@@ -19912,8 +19918,7 @@
      "level": 20,
      "playable": true,
      "elements": [
-      "Thunder",
-      "Dark"
+      "Thunder"
      ]
     },
     {
@@ -20150,11 +20155,11 @@
    "fights": "Physical",
    "stats": {
     "hp": 88,
-    "attack": 62,
-    "defense": 38,
-    "specialAttack": 47,
-    "specialDefense": 42,
-    "speed": 64,
+    "attack": 73,
+    "defense": 46,
+    "specialAttack": 55,
+    "specialDefense": 50,
+    "speed": 76,
     "aura": 105
    },
    "abilities": [
@@ -21272,10 +21277,10 @@
   },
   {
    "id": "charged:flarepaw",
-   "name": "Furnace Palm",
+   "name": "Furnace Breath",
    "element": "Fire",
-   "category": "Physical",
-   "delivery": "Counter",
+   "category": "Special",
+   "delivery": "Long range",
    "power": 19,
    "aura": 0,
    "cooldown": 0,
@@ -27473,128 +27478,6 @@
    ]
   },
   {
-   "id": "library-dark-0",
-   "name": "Gloom Dart",
-   "element": "Dark",
-   "category": "Special",
-   "delivery": "Long range",
-   "power": 11,
-   "aura": 8,
-   "cooldown": 0.55,
-   "hits": 1,
-   "effect": "Quick shot: tap it again right away",
-   "description": "One quick little shot of shadow. It costs almost nothing, so you can fire several in a row.",
-   "source": "Shared library",
-   "playable": true,
-   "learnedBy": [
-    {
-     "id": "cosmit",
-     "name": "Cosmit",
-     "level": 55
-    },
-    {
-     "id": "vivix-dark",
-     "name": "Dark Vivix",
-     "level": 30
-    },
-    {
-     "id": "duskhare",
-     "name": "Duskhare",
-     "level": 30
-    },
-    {
-     "id": "duskle",
-     "name": "Duskle",
-     "level": 30
-    },
-    {
-     "id": "inferx",
-     "name": "InferX",
-     "level": 35
-    },
-    {
-     "id": "kryss",
-     "name": "Kryss",
-     "level": 30
-    },
-    {
-     "id": "luminox",
-     "name": "Luminox",
-     "level": 35
-    },
-    {
-     "id": "lunepi",
-     "name": "Lunepi",
-     "level": 30
-    },
-    {
-     "id": "mu",
-     "name": "Mu",
-     "level": 25
-    },
-    {
-     "id": "nebul",
-     "name": "Nebul",
-     "level": 30
-    },
-    {
-     "id": "nimbli",
-     "name": "Nimbli",
-     "level": 55
-    },
-    {
-     "id": "noctolin",
-     "name": "Noctolin",
-     "level": 30
-    },
-    {
-     "id": "noctyst",
-     "name": "Noctyst",
-     "level": 45
-    },
-    {
-     "id": "pyrumew",
-     "name": "Pyrumew",
-     "level": 25
-    },
-    {
-     "id": "ragrin",
-     "name": "Ragrin",
-     "level": 30
-    },
-    {
-     "id": "shadowkit",
-     "name": "Shadowkit",
-     "level": 30
-    },
-    {
-     "id": "shadynt",
-     "name": "Shadynt",
-     "level": 30
-    },
-    {
-     "id": "splashit",
-     "name": "Splashit",
-     "level": 40
-    },
-    {
-     "id": "umbrelette",
-     "name": "Umbrelet",
-     "level": 55
-    },
-    {
-     "id": "voltrix",
-     "name": "Voltrix",
-     "level": 40
-    },
-    {
-     "id": "wispiki",
-     "name": "Wispiki",
-     "level": 30
-    }
-   ]
-  },
-  {
    "id": "umbrelette-soul-siphon",
    "name": "Soul Siphon",
    "element": "Dark",
@@ -27612,7 +27495,7 @@
     {
      "id": "umbrelette",
      "name": "Umbrelet",
-     "level": 60
+     "level": 55
     }
    ]
   },
@@ -27634,7 +27517,7 @@
     {
      "id": "umbrelette",
      "name": "Umbrelet",
-     "level": 65
+     "level": 60
     }
    ]
   },
@@ -27649,8 +27532,30 @@
    "cooldown": 9.5,
    "hits": 5,
    "effect": "Damage only.",
-   "description": "Five wild claw strikes. The last one comes from the air.",
+   "description": "Five wild claw strikes, left and right, each one faster than the last.",
    "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "umbrelette",
+     "name": "Umbrelet",
+     "level": 65
+    }
+   ]
+  },
+  {
+   "id": "dark-blade-barrage",
+   "name": "Dark Blade Barrage",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 38,
+   "aura": 32,
+   "cooldown": 8,
+   "hits": 3,
+   "effect": "Damage only.",
+   "description": "Swings the dark blade three times without moving a step. Every swing throws a black slash: one flat, one rising, and a big one to finish.",
+   "source": "Signature",
    "playable": true,
    "learnedBy": [
     {
@@ -27925,6 +27830,128 @@
      "id": "wispiki",
      "name": "Wispiki",
      "level": 60
+    }
+   ]
+  },
+  {
+   "id": "library-dark-0",
+   "name": "Gloom Dart",
+   "element": "Dark",
+   "category": "Special",
+   "delivery": "Long range",
+   "power": 11,
+   "aura": 8,
+   "cooldown": 0.55,
+   "hits": 1,
+   "effect": "Quick shot: tap it again right away",
+   "description": "One quick little shot of shadow. It costs almost nothing, so you can fire several in a row.",
+   "source": "Shared library",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "cosmit",
+     "name": "Cosmit",
+     "level": 55
+    },
+    {
+     "id": "vivix-dark",
+     "name": "Dark Vivix",
+     "level": 30
+    },
+    {
+     "id": "duskhare",
+     "name": "Duskhare",
+     "level": 30
+    },
+    {
+     "id": "duskle",
+     "name": "Duskle",
+     "level": 30
+    },
+    {
+     "id": "inferx",
+     "name": "InferX",
+     "level": 35
+    },
+    {
+     "id": "kryss",
+     "name": "Kryss",
+     "level": 30
+    },
+    {
+     "id": "luminox",
+     "name": "Luminox",
+     "level": 35
+    },
+    {
+     "id": "lunepi",
+     "name": "Lunepi",
+     "level": 30
+    },
+    {
+     "id": "mu",
+     "name": "Mu",
+     "level": 25
+    },
+    {
+     "id": "nebul",
+     "name": "Nebul",
+     "level": 30
+    },
+    {
+     "id": "nimbli",
+     "name": "Nimbli",
+     "level": 55
+    },
+    {
+     "id": "noctolin",
+     "name": "Noctolin",
+     "level": 30
+    },
+    {
+     "id": "noctyst",
+     "name": "Noctyst",
+     "level": 45
+    },
+    {
+     "id": "pyrumew",
+     "name": "Pyrumew",
+     "level": 25
+    },
+    {
+     "id": "ragrin",
+     "name": "Ragrin",
+     "level": 30
+    },
+    {
+     "id": "shadowkit",
+     "name": "Shadowkit",
+     "level": 30
+    },
+    {
+     "id": "shadynt",
+     "name": "Shadynt",
+     "level": 30
+    },
+    {
+     "id": "splashit",
+     "name": "Splashit",
+     "level": 40
+    },
+    {
+     "id": "umbrelette",
+     "name": "Umbrelet",
+     "level": 999
+    },
+    {
+     "id": "voltrix",
+     "name": "Voltrix",
+     "level": 40
+    },
+    {
+     "id": "wispiki",
+     "name": "Wispiki",
+     "level": 30
     }
    ]
   },
@@ -36165,7 +36192,7 @@
    "cooldown": 9,
    "hits": 1,
    "effect": "A guard keeps it out · 100% chance to Soaked for 5s",
-   "description": "Cold spray rolls over the target and leaves it Soaked: slower, and a lot more afraid of Thunder.",
+   "description": "Breathes out a bank of cold fog. It rolls over the target and leaves it Soaked: slower, and a lot more afraid of Thunder.",
    "source": "Signature",
    "playable": true,
    "learnedBy": [
@@ -39271,8 +39298,8 @@
    "aura": 25,
    "cooldown": 6,
    "hits": 1,
-   "effect": "Pulls closer on a clean hit · 100% chance to Slow for 3s",
-   "description": "Opens a small black hole under the target. It pulls them closer and Slows them.",
+   "effect": "100% chance to Slow for 3s",
+   "description": "Opens a small black hole under the target. Everything it does gets heavier, and Slower.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39314,9 +39341,9 @@
    "power": 32,
    "aura": 33,
    "cooldown": 8,
-   "hits": 1,
+   "hits": 3,
    "effect": "15% chance to Dazzle for 5s. In sunlight 25%, 1s longer",
-   "description": "Mu holds the moonlight between both hands until it’s too bright to look at, and then lets go.",
+   "description": "Mu points one finger at you. Three thin beams of moonlight, one right after another. Zap, zap, zap.",
    "source": "Native",
    "playable": true,
    "learnedBy": [
@@ -39359,8 +39386,8 @@
    "aura": 27,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Target takes 15% more damage for 6s · Pulls closer on a clean hit",
-   "description": "Mu makes the ground pull ten times harder. It drags the target closer and lowers their defense.",
+   "effect": "Target takes 15% more damage for 6s",
+   "description": "Mu makes the ground under the target pull ten times harder. It gets crushed where it stands, and its defense drops.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39381,8 +39408,8 @@
    "aura": 24,
    "cooldown": 7.5,
    "hits": 1,
-   "effect": "Pulls closer on a clean hit",
-   "description": "Mu crooks one finger, and you fall toward it. It drags the target right up close.",
+   "effect": "Damage only.",
+   "description": "A little star flies off Mu’s finger. If it gets a clean hit, it drags the target all the way to Mu and holds it there for a moment.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -39448,7 +39475,7 @@
    "cooldown": 24,
    "hits": 1,
    "effect": "Takes 75% of its whole Aura · A guard keeps it out",
-   "description": "For 5 seconds, everything close to Mu weighs as much as a moon. Whoever is inside moves and attacks in slow motion, and the field goes where Mu goes.",
+   "description": "For 5 seconds, everything close to Mu weighs as much as a moon. Whoever is inside moves and attacks in slow motion, and any hit stops them.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -53353,7 +53380,7 @@
   {
    "id": "joltling-dragons-verdict",
    "name": "Dragon’s Verdict",
-   "element": "Dark",
+   "element": "Thunder",
    "category": "Physical",
    "delivery": "Run-up",
    "power": 46,
@@ -54125,13 +54152,13 @@
    "name": "Four of Me",
    "element": "Dark",
    "category": "Physical",
-   "delivery": "Run-up",
+   "delivery": "Ground strike",
    "power": 40,
    "aura": 31,
    "cooldown": 8.5,
-   "hits": 3,
+   "hits": 4,
    "effect": "Damage only.",
-   "description": "Four Nebuls come at you from everywhere. Only one of them is real. All of them hurt.",
+   "description": "Four shadows do the work. One goes for the gut, one drops on your head, one comes up out of the floor, and the last one is behind you.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54146,14 +54173,14 @@
    "id": "nebul-burnt-offering",
    "name": "Blackout",
    "element": "Dark",
-   "category": "Special",
+   "category": "Status",
    "delivery": "Ground strike",
-   "power": 45,
-   "aura": 35,
-   "cooldown": 10,
+   "power": 0,
+   "aura": 32,
+   "cooldown": 16,
    "hits": 1,
-   "effect": "Target takes NaN% more damage for 6s",
-   "description": "The smoke fills the whole arena, and it’s in there somewhere.",
+   "effect": "A guard keeps it out",
+   "description": "The lights go out, but only for you. For almost 3 seconds all you can see is two red eyes. A guard keeps it out.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [

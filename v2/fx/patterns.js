@@ -81,6 +81,20 @@ const zig = (c, x0, y0, x1, y1, seed, width, color, sway = .06) => { c.beginPath
 // Ground attacks with a drawing of their own, for moves whose name promises something else than
 // "it comes up out of the floor". `s` = clock after the hit, `up` 0→1 at the hit, `gone` 1→0 at the end.
 const GROUND = {
+  // Heavy Moon: a dark moon hangs over somebody's head, and everything under it is pushed flat.
+  press(c, { radius: r, time, near, up, gone, s, one }) {
+    c.save(); c.globalAlpha *= gone; const big = r * .74 * easeOut(near), cy = -1.16 + .16 * up - .05 * Math.sin(time * 5) * (1 - up);
+    for (let i = 0; i < 9; i++) { const u = (time * 1.9 + i / 9) % 1, x = (i / 8 - .5) * r * 1.7, y = mix(cy + big, -.02, u); c.globalAlpha = gone * near * Math.sin(pi * u) * .85; diamond(c, x, y, pi / 2, .17, .014, i % 2 ? "#ffffff" : "#b79bff"); }
+    c.globalAlpha = gone; softDisc(c, 0, cy, big * 2, "#7a55e6", .55); for (const [k, color] of [[1.14, "#2a1460"], [1.06, "#e8ddff"], [.97, "#170a35"]]) { c.fillStyle = color; c.beginPath(); c.arc(0, cy, big * k, 0, TAU); c.fill(); }
+    for (const [x, y, k] of [[-.35, -.25, .24], [.30, .20, .30], [.10, -.48, .15], [-.25, .42, .14]]) { c.fillStyle = "#35206e"; c.beginPath(); c.arc(x * big, cy + y * big, k * big, 0, TAU); c.fill(); }
+    for (let i = 0; i < 3; i++) { const u = clamp01(s * 2.6 - i * .22); if (s > 0 && u < 1) { c.globalAlpha = gone * (1 - u); ringStroke(c, 0, -.02, r * (.5 + 1.3 * u), r * (.5 + 1.3 * u) * .20, i % 2 ? "#ffffff" : "#a884ff", .035 * (1 - u) + .006); } }
+    c.globalAlpha = gone * up; for (let i = 0; i < 7; i++) { const a = -pi + pi * (i + .5) / 7; c.strokeStyle = "#2a1f3f"; c.lineWidth = .016; c.beginPath(); c.moveTo(Math.cos(a) * r * .25, -.01); c.lineTo(Math.cos(a) * r * (.7 + .4 * rand(i)), -.01 + .035 * Math.sin(i * 3)); c.stroke(); } c.restore();
+  },
+  // Blackout: smoke off the floor that closes over somebody's head.
+  lightsout(c, { radius: r, time, near, up, gone }) {
+    c.save(); c.globalAlpha *= gone; const puffs = Array.from({ length: 26 }, (_, i) => { const k = clamp01(near * 1.4 - rand(i, 2) * .4), a = i * 2.4 + time * 2.4, d = r * mix(1.9, .55 + .3 * rand(i, 4), easeOut(k)); return [Math.cos(a) * d, -(.04 + 1.02 * rand(i, 7)) * easeOut(k) + Math.sin(a) * .05, (.11 + .10 * rand(i, 5)) * (.5 + .5 * k) * (1 + .15 * up)]; });
+    for (const [grow, color, dx, dy] of [[.022, "#6a2bc9", 0, 0], [0, "#0d0518", 0, 0], [-.055, "#241040", -.02, -.03]]) { c.fillStyle = color; c.beginPath(); for (const [x, y, size] of puffs) { c.moveTo(x + dx + size + grow, y + dy); c.arc(x + dx, y + dy, Math.max(.01, size + grow), 0, TAU); } c.fill(); } c.restore();
+  },
   // Scrap metal flies in from both sides and is crushed into a ball between two poles.
   magnet(c, { radius: r, time, ink, near, up, gone, s }) {
     c.save(); c.globalAlpha *= gone; const line = ink.deep || ink.dark, cy = -.40;

@@ -58,7 +58,7 @@ const KITS = {
     0: { summary: "Two savage claw rakes on the run." },
     2: melee([.52], { name: "Midnight Pounce", icon: "paw", motion: "claws", duration: 1.1, summary: "Leaps the gap and drops on the target with both sets of talons." }),
   },
-  flarepaw: { moves: { 1: "Furnace Palm" } },
+  flarepaw: { moves: { 1: "Furnace Breath" } },
   voltkit: {
     0: { name: "Thunder Claws", summary: "Rears up and drags two charged claws across the target." },
     3: stand([.40, .58], { name: "Arc Discharge", category: "Special", icon: "bolt", motion: "nova", duration: 1.15, cost: 25, profile: { reach: .33 }, summary: "Arches his back and lets everything go at once. Lightning fills the space around him, twice." }),
@@ -110,7 +110,8 @@ const KITS = {
 export const CHARGED_SPEC = {
   miko: { contacts: [.40], duration: .95, profile: { ...STAND, reach: .31 } },
   umbrelette: { contacts: [.40], duration: .95, profile: { ...STAND, reach: .32 } },
-  flarepaw: { contacts: [.42], duration: 1.0, profile: { ...STAND, reach: .30 } },
+  // Hold it, and the fire comes out of his mouth: bigger with every stage (battle-art.js, blaze).
+  flarepaw: { kind: "projectile", shots: [.40], motion: "breath", duration: 1.15, category: "Special", profile: { range: "Long", travel: 0 } },
   uvee: { contacts: [.40, .56], duration: 1.1, profile: { ...STAND, reach: .33, armor: 0 } },
   bloomfawn: { contacts: [.42], duration: 1.0, profile: { ...STAND } },
   lavyke: { contacts: [.42], duration: 1.05, profile: { ...STAND, reach: .34 } },

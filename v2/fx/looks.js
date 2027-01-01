@@ -30,7 +30,7 @@ tower: spinlet-ashwing-gale
 reel: serpentide-opal-gale veltin-1 peblune-1
 
 needle: vivix-light-1 shadynt-1 stellison-battery-drain ashkin-magma-breath nubin-moonlit-howl
-fan: mu-3 serpentide-prism-torrent mistowl-1 kryss-3
+fan: serpentide-prism-torrent mistowl-1 kryss-3
 swell: solynx-3 lavyke-1 corali-leviathan-breath zephyroo-2 frostkit-sleet-breath cosmit-deep-space
 hoops: monarum-trumpet-of-dawn flareodon-3 uvee-new-moon sylphox-2 voltiger-3 lunyx-3
 braid: kitserah-3 flame-vortex pufflet-vacuum-breath lunaraft-event-horizon-glide
@@ -41,7 +41,8 @@ sparks: celphin-dawn-breach glacia-1 luminox-judgment-ray coalboar-3 rubblet-gra
 march: spinlet-3 duskle-last-light mistowl-3
 wide: monarum-3 lavyke-caldera library-flora-8 solynx-camera-flash lunyx-eclipse-leap quartzen-3 voltiger-skyfall-roar lambeau-3 nubin-3
 swirl: uvee-event-horizon inferx-black-inferno library-water-8 vivix-dark-black-ring mossprig-ancient-meadow pebblit-3
-fall: mu-heavy-moon lunepi-night-of-misfortune kitserah-seraph-flare mu-moonfall-nova noctyst-hanging-mountain zapolotl-monsoon-voltage lunaraft-3
+press: mu-heavy-moon
+fall: lunepi-night-of-misfortune kitserah-seraph-flare mu-moonfall-nova noctyst-hanging-mountain zapolotl-monsoon-voltage lunaraft-3
 echo: noctyst-1 voltabby-skyfall-point ashkin-3 veltin-great-bell
 crown: wispiki-creepy-chorus pyrumew-3 glacia-silent-kingdom halotus-high-noon-lotus corali-3 budzap-thunder-garden
 close: sproutodon-thorn-cage boltling-eye-of-thunder aquari-trench-pressure cosmit-3
@@ -90,7 +91,7 @@ skip: evil-eye
 scissor: splashit-1
 wings: nebul-thin-air
 wide: splashit-black-tide
-echo: nebul-burnt-offering
+lightsout: nebul-burnt-offering
 lob: joltling-1
 cloud: voltabby-1
 rise: joltling-ozone
@@ -100,6 +101,10 @@ river: inferx-hells-mouth
 sea: ultimate-sea-of-lava
 wings: inferx-blood-moon
 fountain: ignirith-meltdown
-split: soaking-mist
+mist: soaking-mist
+zaps: mu-3
+tether: mu-gravity-pull
+edges: dark-blade-barrage
+clones: nebul-four-of-me
 `);
 export const lookOf = technique => technique ? LOOKS[technique.variantOf ? technique.id : technique.id] || LOOKS[technique.variantOf] || "plain" : "plain";

@@ -16,6 +16,8 @@ export const SPECIES_TECHNIQUES={
  umbrelette:[
   {id:'umbrelet-claw-combo',name:'Savage Claw Combination',element:'Dark',category:'Physical',level:3,power:22,cost:22,cooldown:4,accuracy:.96,clip:'strike',kind:'melee',icon:'paw',motion:'claws',animationClip:'move-claw-combo',duration:1.05,contacts:[.30,.48,.68],available:true,summary:'Rake, backhand and a rising claw. Total power is shared across three contacts.'},
   {...sword,id:'dark-blade',name:'Dark Blade',element:'Dark',contacts:[.32,.62],summary:'Runs in behind the dark blade: one flat cut, then a leaping cleave. Total power is split between both.'},
+  // The edge of the same sword, let go three times (fx/edges.js).
+  {id:'dark-blade-barrage',name:'Dark Blade Barrage',element:'Dark',category:'Special',level:58,power:38,cost:34,cooldown:8,accuracy:1,clip:'cast',kind:'projectile',icon:'swords',motion:'slash',animationClip:'move-sword',duration:1.75,since:332,shots:[.28,.46,.68],projectileSpeed:1.25,profile:{range:'Long',travel:0},available:true,summary:'Swings the dark blade three times without moving a step. Every swing throws a black slash: one flat, one rising, and a big one to finish.'},
   // Umbra Tails: six thick shadow tails that unfold from his back, three to a
   // side. He fights with them three ways: strike, seize and shelter. The body
   // conducts (pose sheet t); the tails are drawn by fx/umbrelet.js so they can

@@ -131,3 +131,10 @@ Drawn with GPT Image 2.6 Sunburst in the official style ([ART_STYLE.md](ART_STYL
 - No breath, claw streaks or water in the drawings: the game draws those.
 - Tidelash `b2` is a rising slash now, not a kick. Its water blades start at the hands listed in `PAWS` in `v2/fx/water-blades.js`.
 - Thundrax has a "c" sheet with his own tail in both hands as an axe. Lunaire has one for Black Hurricane and Obsidian Dive. These poses are only used by moves of that body.
+
+## 3.32
+
+- A `pose-c` folder always needs all eight files: with fewer, the loader stretches the ones that are there over eight slots and shows the wrong drawing. Mu and Mueclis repeat 1–4 as 5–8.
+- Anything breathed out comes from a drawing with the mouth open and the arms out of the way: `b5`, or `c5` (Pyrotorch) and `c7` (Inferlore). Its mouth goes under `MOUTH` in `anchors/mouths.json`.
+- Sea of Lava has its own eight drawings (`c1` crouch, `c2` push-off, `c3` wings down, `c4` breath in, `c5`/`c6` wing beats, `c7` glide, `c8` landing), staged by `skyPose` in `v2/choreo.js`.
+- Staging for one body only goes in `BY_HAND` in `v2/choreo.js`. Inferlore folds his arms only between attacks (`unfolded`).

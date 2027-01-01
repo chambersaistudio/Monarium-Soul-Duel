@@ -9,7 +9,7 @@ import { ROCK_MOVE, awakeSkin, awakePower, awakeningOf, rockGuard, whyNotAwaken 
 import { BURST_HUE, HUES } from "./status-moves.js";
 import { CURSE, addCurse, cursesOn, drawCurses, drawPin, isDoll, wokenStage } from "./curse.js";
 import { abilitiesOf, activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost, sharp, blooming, costOf } from "./abilities.js";
-import { dazzle, drawDazed, drawGlare, strayOf } from "./blind.js";
+import { glare, dazzle, drawDazed, drawGlare, strayOf } from "./blind.js";
 import { drawShell, shellStrength } from "./fx/shell.js";
 import { drawLavaRiver, drawLavaSea, soarOf } from "./fx/lava.js";
 import { RIM, drawBlaze, drawLock, drawOvercharge, drawSignature } from "./fx/signature.js";
@@ -20,6 +20,8 @@ import { equippedTechniques, opponentLoadout } from "./loadouts.js";
 import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { statAt, partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { solid } from "./cinema/shots.js";
+import { drawClones } from "./fx/clones.js";
+import { drawTether, drawZap } from "./fx/lunar.js";
 import { FLOW, opening, follows, chainOf, chainShare } from "./flow.js";
 import { sideRoom, runSlow, flySlow, placeOnScreen } from "./arena-space.js";
 import { copiesOf, drawGhost } from "./illusions.js";
@@ -37,7 +39,7 @@ import { basicFor } from "./combos.js";
 import { burstFor } from "./bursts.js";
 import { drawWheels, wheelsOf } from "./wheels.js";
 import { drawGrand, drawSoulStage } from "./fx/bursts.js";
-import { muzzleAt, tipOf } from "./muzzle.js";
+import { muzzleAt, tipOf, mouthOf } from "./muzzle.js";
 import { FLIGHT, SKY, TERRAIN, beatDown, comeDown, drawFlight, drawTerrain, fallenOn, flying, leapable, takeOff, terrainBoost, terrainName, tickFlight, tickSky } from "./support.js";
 import { duelItem } from "./items.js";
 import { actionPose, bodyId, restPose, choreographed, trackFor } from "./choreo.js";
@@ -50,7 +52,7 @@ import { SKILL, keepsGuard, skillFor, think } from "./brain.js";
 import { drawBlades, usesBlades } from "./fx/water-blades.js";
 import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx/index.js";
 import { MOVE_TYPES, moveType, slotType } from "./move-type.js";
-import { COMBAT, launchRate, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, shotSpeed, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
+import { COMBAT, launchRate, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, poiseOf, attackKind, attackElement, elementMatchup, meleeTouches, areaTouches, projectileTouches, shotSpeed, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
 
 const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
 // Long enough to see the fall and the winner celebrate.
@@ -94,7 +96,7 @@ export class Duel {
     const extra=id=>({ability:options.abilities?.[id],anchor:options.anchors?.[id],allStages:kind==="practice",anyAbility:kind==="practice"});
     this.p = fighter(player, monari[player].stats.hp, .23, partnerRecord(player, records[player],practiceDefault),extra(player));
     this.e = fighter(enemy, kind === "wild" ? Math.round(monari[enemy].stats.hp*.85) : monari[enemy].stats.hp, .77,
-      (this.practice?partnerRecord(enemy,this.practice.enemy):options.enemy) ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)),{ability:options.enemy?.ability,anchor:options.enemy?.anchor??options.enemyTeam?.[0]?.anchor,allStages:kind==="practice"});
+      (this.practice?partnerRecord(enemy,this.practice.enemy):options.enemy) ?? (kind==="practice"?partnerRecord("opponent",{level:10,bondLevel:3}):encounterRecord(kind, this.p.level)),{ability:options.enemy?.ability,anchor:this.practice?.enemy.stage??options.enemy?.anchor??options.enemyTeam?.[0]?.anchor,allStages:kind==="practice"});
     this.bench = team.filter(id => id !== player).map(id => fighter(id, monari[id].stats.hp, .23, partnerRecord(id, records[id],practiceDefault),extra(id)));
     for(const actor of [this.p,...this.bench])actor.techniques=equippedTechniques(actor.id,options.loadouts?.[actor.id],actor.level,options.known?.[actor.id]);
     this.e.techniques=equippedTechniques(this.e.id,options.enemy?.loadout??opponentLoadout(this.e.id,this.e.level,this.e.anchor),this.e.level,options.enemy?.known);
@@ -160,7 +162,7 @@ export class Duel {
   }
   attackFacts(actor, action) {
     const technique = action.technique, m = monari[actor.id];
-    const special = action.basic?.category === "Special" || technique?.category === "Special" || (!technique && (action.move === "cast" || (action.move === "signature" && m.burstCategory !== "Physical")));
+    const special = action.basic?.category === "Special" || technique?.category === "Special" || (!technique && action.move === "heavy" && m.charged?.category === "Special") || (!technique && (action.move === "cast" || (action.move === "signature" && m.burstCategory !== "Physical")));
     return { element: action.element ?? attackElement(m, action), category: special ? "Special" : "Physical", contact: action.kind === "melee",
       heavy: !technique && ["heavy", "signature"].includes(action.move), delivery: technique ? moveType(m, technique) : slotType(m, action.move === "cast" ? "signature" : action.move) };
   }
@@ -209,7 +211,7 @@ export class Duel {
     if (zone.type === "hole") {
       const act = { move: "cast", technique, t: 0, duration: 1, kind: "area", element: "cosmic", motion: "field", contacts: [.5], contact: .5, contactIndex: 1, dir: zone.dir, aimX: zoneAt(zone), landed: false, clean: true, opened: true, profile: moveProfile(owner.id, "cast", technique), chain: 0 };
       act.technique = { ...technique, power: technique.hurts, zone: null }; this.damage(owner, foe, "cast", act, 1 / (technique.zone.count || 3));
-      if (foe.hp > 0 && foe.act?.move !== "guard" && !armorActive(foe.act)) { this.interrupt(foe, .34); foe.returning = { from: clamp(zoneAt(zone), .06, .94), t: -.12 }; }
+      if (foe.hp > 0 && foe.act?.move !== "guard" && !armorActive(foe.act)) { this.haul(foe, clamp(zoneAt(zone), .06, .94), .14, .12, .20); }
       return true;
     }
     this.inflict(owner, foe, zone.type === "flash" ? {} : technique.effect, technique);
@@ -428,6 +430,7 @@ export class Duel {
     // the opponent runs into it.
     if (planted(actor.act)) { actor.act.contacts = [...contacts]; actor.act.liveUntil = Math.min(.9, contacts[0] + (technique?.window ?? COMBAT.counterWindow) / duration); actor.act.throwAt = technique?.throwAt; }
     else if (technique?.throwAt) actor.act.throwAt = technique.throwAt;
+    actor.drag = null;
     // Out in front of the opponent and not running: it does this from there and drops back.
     actor.returning = actor.act.kind !== "melee" && Math.abs(origin.x - actor.homeX) > .01 ? { from: origin.x, t: -.12 } : null;
     if (Object.hasOwn(INDEX, move)) {
@@ -444,11 +447,17 @@ export class Duel {
     if(target.act&&!target.act.technique&&["strike","heavy"].includes(target.act.move)&&target.basicCount>=basicLimit(target.id))target.basicLock=Math.max(target.basicLock,basicRecoveryFor(target.id,speedRecovery(target.stats.speed)));
     const pos = combatPose(target);
     if (flying(target) && !target.aloft.sky && target.aloft.left > .3) { comeDown(target); this.pop.push({ x: pos.x, text: "KNOCKED DOWN", life: .9, color: "#ffe6a5" }); }
-    target.act = null; target.returning = { from: pos.x, t: 0 };
+    target.act = null; if (!target.drag) target.returning = { from: pos.x, t: 0 };
     target.lock = Math.max(target.lock, duration);
     target.staggerImmune = 1.25;
     if (target === this.p || this.versus) { const side = this.sideOf(target), hands = this.hands[side]; this.cancelCharge(side); hands.guardHeld = false; hands.queued = null; }
     else { this.tell = ""; this.tellLeft = 0; if (this.ai < 10) this.ai = .5; }
+  }
+  // Somebody is moved across the floor, all the way and in one go: `time` to get there, `hold` at
+  // the other end before it can jump home, `daze` of that without being able to act.
+  haul(target, to, time, hold, daze) {
+    const from = combatPose(target).x; target.drag = null; this.interrupt(target, time + daze);
+    target.returning = null; target.drag = { from, to: clamp(to, .04, .96), t: 0, time, hold };
   }
   // The guard is worn through: a moment without any defence.
   breakGuard(target) {
@@ -467,6 +476,8 @@ export class Duel {
     if (!action.landed) { actor.contribution++; actor.burst = clamp(actor.burst + 8, 0, 100); shiftSync(actor, 2); } action.landed = true;
     if (target.act?.move === "guard") { if (!action.guardRewarded) { action.guardRewarded = true; target.contribution++; shiftSync(target, 3); target.burst = clamp(target.burst + 5, 0, 100); say("KEPT OUT", "#bff3cd"); this.react(target, "guard", actor, action); } return true; }
     action.clean = true; const told = this.practice?.noConditions ? [] : applyMoveEffect(actor, target, action); this.watch("effect", actor, target, action, told, true);
+    const dark = t.lightsOut && !this.practice?.noConditions && !(target.conditions.blind?.left > 0) && !(target.conditionImmunity.blind > 0);
+    if (dark) { target.conditions.blind = { left: t.lightsOut, full: t.lightsOut, level: 2, dark: true }; told.push("LIGHTS OUT"); this.interrupt(target, .22); }
     for (const text of told) say(text, "#e5b9ff"); if (!told.length && !t.curse) say("NOTHING HAPPENED", "#d8e2ed");
     if (t.curse && !action.cursed) { action.cursed = true; if (this.curse(actor, target, t.curse)) say("CURSED", "#d6a8ff"); }
     this.floor(target); target.flash = .12; this.tone(520, 260, .22, "sine", .06); return true;
@@ -498,7 +509,9 @@ export class Duel {
     const counter = planted(action) && !action.throwing && runningIn(target.act);
     // A doll has nothing to flinch with.
     const rag = isDoll(target) && action.kind === "melee";
-    const firm = rag || holdsFirm(target, action, counter);
+    // A punch that weighs nothing and a hand that weighs as much as a moon: whoever is being
+    // crushed can't stop the one who does the crushing.
+    const firm = rag || holdsFirm(target, action, counter) || Boolean(actor.heavy && target.act);
     const interruptible = !firm && (canInterrupt(target, action) || counter);
     const armored = firm || armorActive(target.act);
     const mine = this.mine(actor);
@@ -596,7 +609,8 @@ export class Duel {
     if(!blocked&&shown>0){const told=this.practice?.noConditions?[]:applyMoveEffect(actor,target,action,firm);this.watch("effect",actor,target,action,told,firm);for(const text of told)this.pop.push({x:combatPose(target).x,text,life:.9,color:"#e5b9ff"});
       const flash=this.practice?.noConditions?"":dazzle(target,action,()=>this.random(),this.skyType==="sun");if(flash)this.pop.push({x:combatPose(target).x,text:flash,life:1.1,color:"#fff3a8"});
       this.floor(target);
-      if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;const from=clamp(combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.04,.96);this.interrupt(target,.22);target.returning={from,t:0};}
+      if(action.technique?.push&&!action.pushApplied&&(!armored||interruptible)){action.pushApplied=true;this.haul(target,combatPose(target).x+action.dir*Math.min(.08,action.technique.push),.12,0,.10);}
+      if(action.technique?.reel&&!action.pushApplied&&target.hp>0&&poiseOf(target.act)<3){action.pushApplied=true;action.pulledAt=action.t;const stop=combatPose(actor).x+action.dir*(.10+bodyOf(target)),far=Math.abs(combatPose(target).x-stop);this.haul(target,stop,Math.max(.16,far/1.5),.75,.42);target.drag.reel=true;}
     } target.hurt = blocked ? 0 : .25; target.flash = .12;
     const pos = combatPose(target);
     const text = guardBreak ? "GUARD BREAK" : !blocked && armored ? (interruptible ? "ARMOR BREAK" : rag ? "" : armorActive(target.act) ? "ARMORED" : "HELD FIRM") : perfect && blocked ? "PERFECT GUARD" : blocked ? "GUARD" : counter ? "COUNTER!" : action.punish ? "PUNISH!" : critical ? "CRITICAL" : "";
@@ -681,6 +695,8 @@ export class Duel {
       if ((a === this.p || a === this.e) && tickSky(a, dt) && this.clock > 1) this.pop.push({ x: combatPose(a).x, text: "IN THE AIR", life: .9, color: "#cfeaff", low: true });
       a.vanish = Math.max(0, (a.vanish || 0) - dt); a.hurt = Math.max(0, a.hurt - dt); a.flash = Math.max(0, a.flash - dt);
       a.pinned = Math.max(0, (a.pinned || 0) - dt); a.webbed = Math.max(0, (a.webbed || 0) - dt);
+      if (a.drag && (a.drag.t += dt) >= a.drag.time + a.drag.hold) { a.returning = { from: a.drag.to, t: 0, back: a.drag.reel === true }; a.drag = null; }
+      a.heavy = (a === this.p || a === this.e) && pressed(this.zones, a);
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
       tickGuard(a, dt);
@@ -825,7 +841,7 @@ export class Duel {
         pending.push([shot.actor, target, shot.action.move, shot.action, shot.weight??1]); shot.life = 0; shot.resolved = true;
       } else if (shot.x < -.06 || shot.x > 1.06 || shot.orb === "beam" && shot.y < -.02 || shot.life <= 0 || shot.distance >= shot.maxDistance) { shot.life = 0; this.miss(shot.actor, clamp(shot.x, .1, .9), shot.action); }
     }
-    this.beams = [...(this.beams || []).filter(b => (b.left -= dt) > 0), ...this.projectiles.filter(s => s.life <= 0 && ["beam", "ray"].includes(s.orb)).map(shot => ({ shot, left: .22 }))];
+    this.beams = [...(this.beams || []).filter(b => (b.left -= dt) > 0), ...this.projectiles.filter(s => s.life <= 0 && (["beam", "ray"].includes(s.orb) || s.zapTo)).map(shot => ({ shot, left: .22 }))];
     this.projectiles = this.projectiles.filter(s => s.life > 0);
     // Contacts already earned in this tick can trade, even when the first is lethal.
     for (const args of pending) this.damage(...args);
@@ -850,7 +866,7 @@ export class Duel {
       const names=[],fresh=[];
       if(this.p.hp<=0){const incoming=this.bench.splice(this.bench.findIndex(a=>a.hp>0),1)[0];this.bench.push(this.p);this.p=incoming;names.push((this.view==='p'?'Your ':'')+monari[incoming.id].name);fresh.push(this.p);}
       if(this.e.hp<=0){this.defeatedEnemies.push(this.e);this.e=this.enemyBench.shift();names.push((this.view==='e'?'Your ':'')+monari[this.e.id].name);fresh.push(this.e);}
-      for(const a of [this.p,this.e]){a.act=null;a.returning=null;a.x=a.homeX;a.lock=.65;}for(const f of fresh)this.openGift(f);
+      for(const a of [this.p,this.e]){a.act=null;a.returning=null;a.drag=null;a.x=a.homeX;a.lock=.65;}for(const f of fresh)this.openGift(f);
       for(const side of this.versus?["p","e"]:["p"]){this.cancelCharge(side);this.hands[side].guardHeld=false;}this.projectiles=[];this.tell='';this.tellLeft=0;this.ai=.85;this.brain={};this.stop=.35;this.rosterRevision++;
       this.watch("word","next",null,this.p.id,this.e.id);
       this.label=names.join(' / ')+' takes the field';this.labelLeft=1.4;return;
@@ -909,7 +925,7 @@ export class Duel {
       if (enemy.hp <= 0 && since > .3) return restPose(who, { clock: this.clock, won: since - .3, side });
     }
     if (actor.act) return actionPose(who, actor.act, actor.basicCount);
-    return restPose(who, { clock: this.clock, side, air: flying(actor), hurt: actor.conditions?.stun?.prison ? .2 : actor.conditions?.sleep?.left > 0 ? Math.max(.12, actor.hurt) : actor.hurt, reeling: actor.returning ? actor.returning.t : -1,
+    return restPose(who, { clock: this.clock, side, air: flying(actor), hurt: actor.conditions?.stun?.prison ? .2 : actor.conditions?.sleep?.left > 0 ? Math.max(.12, actor.hurt) : actor.hurt, reeling: actor.returning && !actor.returning.back ? actor.returning.t : -1, hopping: actor.returning?.back ? actor.returning.t / .3 : -1,
       charging: this.chargeOf(actor) });
   }
   // What the eye sees of a shot: a straight line out of the mouth, the palm or the tail that
@@ -1010,6 +1026,7 @@ export class Duel {
     const span = Math.min(w, arenaHeight * 1.65, 580 / .44);
     const left = (w - span) / 2, size = span * .44;
     drawTerrain(ctx, w, h, this.ground, this.clock, horizon);
+    { const dark = Math.max(...[this.p, this.e].map(a => a.conditions?.blind?.dark ? glare(a).k : 0)); if (dark > 0) { ctx.fillStyle = `rgba(8,3,20,${.66 * dark})`; ctx.fillRect(0, 0, w, h); } }
     this.room = sideRoom(w, h, span); this.screen = { horizon, size, span, h };
     const place = placeOnScreen(this.p, this.e, this.room), screenX = x => left + place(x) * span;
     // A grown body stands a little further in, so its wings and tail stay on a phone screen.
@@ -1151,6 +1168,11 @@ export class Duel {
     // Detailed motifs decorate actual reach, aimed regions and live projectiles.
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
       if (actor.act && !actor.act.technique?.sea && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
+      if (actor.act?.technique?.clones && actor.hp > 0) {
+        const own = visualSize(actor), skin = skinOf(actor);
+        drawClones(ctx, { act: actor.act, home: screenX(combatPose(actor).x) + inward(actor), x: screenX(actor.act.aimX) + inward(enemy), ground: horizon, size: own, foe: visualSize(enemy), dir: actor.act.dir, time: this.clock, cel: n => creature(skin, "pose-c", n - 1),
+          stamp: (image, x, y, tall, side, rot) => { ctx.save(); ctx.translate(x, y - tall * .3); ctx.rotate(rot * side); ctx.translate(0, tall * .3); drawCel(ctx, image, MONARI_FRAME, 0, 0, tall, side); ctx.restore(); } });
+      }
       for (const e of actor.echoes || []) drawLiveActionFX(ctx, fxArgs({ ...actor, act: e.act }, enemy));
     }
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) {
@@ -1162,7 +1184,7 @@ export class Duel {
       else if (!act.shownGrand) { act.shownGrand = true; (this.grands ||= []).push({ ...grand, inward: inward(enemy) }); }
     }
     for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) if (actor.act?.technique?.sea && actor.hp > 0) {
-      const cel = visualSize(actor), from = muzzleAt(skinOf(actor), actor.act, 1, actor.act.contactIndex ? actor.act.contactIndex - 1 : 0) || { x: .2, up: .45 }, side = actor.act.dir, lean = .46, reach = from.x * Math.cos(lean) + (from.up - .27) * Math.sin(lean), high = .27 - from.x * Math.sin(lean) + (from.up - .27) * Math.cos(lean);
+      const cel = visualSize(actor), shown = this.bodyPose(actor, enemy, skinOf(actor)), from = shown && mouthOf(skinOf(actor), shown.clip.slice(-1) + (shown.frame + 1), true) || muzzleAt(skinOf(actor), actor.act, 1, 0) || { x: .2, up: .45 }, side = actor.act.dir, lean = shown?.rot || 0, reach = from.x * Math.cos(lean) + (from.up - .27) * Math.sin(lean), high = .27 - from.x * Math.sin(lean) + (from.up - .27) * Math.cos(lean);
       const x = screenX(combatPose(actor).x) + inward(actor) + side * reach * cel, y = horizon - rise(actor) - high * cel;
       drawLavaSea(ctx, { act: actor.act, w, h, ground: horizon, size, time: this.clock }); drawLavaRiver(ctx, { act: actor.act, x, y, landX: x + (screenX(combatPose(enemy).x) + inward(enemy) - x) * .72, ground: horizon, size, time: this.clock });
     }
@@ -1192,6 +1214,7 @@ export class Duel {
     // A beam leaves the orb that fired it and goes straight for the spot it was aimed at. Its
     // front is as far along that line as the shot is along its own (orbs.js, rayTip).
     const beam = (shot, alpha) => {
+      if (shot.zapTo) return drawZap(ctx, shot.seen.x, shot.seen.y, shot.zapTo.x, shot.zapTo.y, size, this.clock, alpha, shot.n);
       const cel = size * battleVisualScale(skinOf(shot.actor)), side = Math.sign(shot.vx), ray = shot.orb === "ray", from = ray ? [.34, .44] : shot.seat ||= orbPlace("judge", shot.n, 6, 0, shot.action, this.clock, shot.n);
       if (shot.reflected && !shot.turned) { shot.turned = true; shot.origin = null; }
       const at = shot.origin ||= { x: screenX(combatPose(shot.actor).x) + inward(shot.actor) + side * cel * from[0], y: horizon - (ray ? 0 : rise(shot.actor)) - cel * from[1] };
@@ -1200,10 +1223,17 @@ export class Duel {
       else drawOrbBeam(c, at.x, at.y, end.x, end.y, span * shot.radius, this.clock, shot.n, alpha);
     };
     for (const b of this.beams || []) beam(b.shot, b.left / .22);
+    // Caught: the rope stays tight until they are standing in front of each other.
+    for (const [actor, enemy] of [[this.p, this.e], [this.e, this.p]]) if (enemy.drag?.reel && enemy.drag.t < enemy.drag.time + .10 && actor.hp > 0) {
+      const act = this.bodyPose(actor, enemy, skinOf(actor)), code = act && act.clip.slice(-1) + (act.frame + 1), tip = act && (mouthOf(skinOf(actor), code) || tipOf(skinOf(actor), code)), cel = visualSize(actor), side = actor === this.p ? 1 : -1;
+      drawTether(ctx, screenX(combatPose(actor).x) + inward(actor) + side * (tip?.x ?? .25) * cel, horizon - (tip?.up ?? .45) * cel, screenX(combatPose(enemy).x) + inward(enemy), horizon - rise(enemy) - visualSize(enemy) * .36, size, this.clock, true);
+    }
     for (const shot of this.projectiles) {
       if (shot.orb === "beam" || shot.orb === "ray") { beam(shot, 1); continue; }
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
       const flight = this.flightOf(shot, x, y, r, { screenX, inward, rise, horizon, size, enemy: shot.actor === this.p ? this.e : this.p });
+      if (shot.action?.technique?.motion === "zap" && shot.seen && !shot.reflected) { shot.zapTo = { x: flight.x, y: flight.y }; drawZap(ctx, shot.seen.x, shot.seen.y, flight.x, flight.y, size, this.clock, 1, shot.n); continue; }
+      if (shot.action?.technique?.reel && shot.seen && !shot.reflected) drawTether(ctx, shot.seen.x, shot.seen.y, flight.x, flight.y, size, this.clock);
       const from = shot.cannon && !shot.reflected ? barrel(shot.cannon, shot.n) : null;
       if (from) {
         // Out of its own barrel, then down onto the line it can hit along.

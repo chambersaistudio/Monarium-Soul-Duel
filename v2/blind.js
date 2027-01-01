@@ -41,9 +41,17 @@ export function glare(actor) {
 }
 export function drawGlare(ctx, w, h, actor, x, y) {
   const { level, k } = glare(actor); if (!k) return;
+  if (actor.conditions.blind.dark) return drawDark(ctx, w, h, x, y, k, actor.conditions.blind.left);
   const light = ctx.createRadialGradient(x, y, 0, x, y, Math.hypot(w, h) * .8), a = (level === 2 ? .90 : .42) * k;
   light.addColorStop(0, `rgba(255,253,240,${Math.min(1, a * 1.08)})`); light.addColorStop(.45, `rgba(255,248,222,${a * .92})`); light.addColorStop(1, `rgba(255,244,205,${a * .74})`);
   ctx.save(); ctx.fillStyle = light; ctx.fillRect(0, 0, w, h); ctx.restore();
+}
+// Blackout: nothing but night, and two red eyes where somebody is standing.
+function drawDark(ctx, w, h, x, y, k, left) {
+  ctx.save(); ctx.fillStyle = `rgba(5,2,12,${.95 * k})`; ctx.fillRect(0, 0, w, h);
+  const r = Math.min(w, h) * .030, blink = left % 1.1 < .09 ? .12 : 1, dx = x > w / 2 ? -1 : 1; ctx.globalAlpha = k;
+  for (const side of [-1, 1]) { const ex = x + side * r * 1.5, glow = ctx.createRadialGradient(ex, y, 0, ex, y, r * 3); glow.addColorStop(0, "rgba(255,40,40,.55)"); glow.addColorStop(1, "rgba(255,20,40,0)"); ctx.fillStyle = glow; ctx.fillRect(ex - r * 3, y - r * 3, r * 6, r * 6); ctx.save(); ctx.translate(ex, y); ctx.rotate(side * .30); ctx.fillStyle = "#ff2a33"; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.05, r * .62 * blink, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#ffd9c9"; ctx.beginPath(); ctx.arc(dx * r * .3, -r * .1, r * .22 * blink, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  ctx.restore();
 }
 // Little lights turning over the head of whoever can't see.
 export function drawDazed(ctx, actor, time, size) {

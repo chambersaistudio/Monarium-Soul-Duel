@@ -11,6 +11,7 @@ import { COMBOS, hits } from "./combos.js";
 import { burstFor } from "./bursts.js";
 import { COMBAT, launchRate } from "./combat-rules.js";
 
+export const POUR = .24, SOAR = Object.freeze({ crouch: .30, rise: .62 });
 const TAU = Math.PI * 2;
 const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
 const phase = (t, a, b) => clamp((t - a) / (b - a || 1));
@@ -50,6 +51,7 @@ function mix(id) {
   // Scorchodon keeps his head up. He never looks at the floor before he attacks.
   if (id === "scorchodon") { const up = t => t && t.replace(/\ba1\b/g, "b1").replace(/\ba6\b/g, "b6"); for (const key of Object.keys(s.moves)) s.moves[key] = up(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = up(s[key]); }
   if (RESTAGE[id]) { const re = t => t && RESTAGE[id].reduce((text, [from, to]) => text.replace(from, to), t); for (const key of Object.keys(s.moves)) s.moves[key] = re(s.moves[key]); for (const key of ["charged", "burst", "shoot", "breath", "field", "wave", "strike", "ram"]) s[key] = re(s[key]); s.basic = s.basic.map(re); s.ready = re(s.ready); }
+  const own = BY_HAND[id]; if (own) { const { moves, ...rest } = own; Object.assign(s, rest); Object.assign(s.moves, moves); }
   // Down on the target: straight up into the air and down again, with nothing before it.
   for (const key of Object.keys(s.moves)) s.moves[key] = straightUp(s.moves[key]);
   for (const key of ["field", "charged", "strike", "ram"]) if (s[key]) s[key] = straightUp(s[key]);
@@ -67,7 +69,22 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { umbrevane: "abs", umbralord: "abs", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc" };
+const EXTRA = { umbrevane: "abs", umbralord: "abs", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abc", mu: "abc", mueclis: "abc" };
+// Staged by hand for one body, over everything its tracks would say (sheet c, 3.32).
+const POINTING = { moves: { "mu-0": "a6 | | | c1.recoil | b1", "mu-3": "c1 | | | c1.point c2.point c1.point | c1 b1", "mu-gravity-pull": "c3 | | | c3.point | c4 c4 b1" } };
+const TALONS = { moves: {
+  "umbrelette-thousand-talons": "a1 | a3 dash | a1 | a2.lunge.claw b5.sweep.claw a2.jab.claw b5.lunge.claw a2.sweep.claw | b1",
+  "umbrelet-claw-combo": "b1 | a3 dash | b1 | b5.jab.claw a2.lunge.claw a5.sweep.tail b2.rise.claw | b1",
+} };
+const BY_HAND = {
+  // Fire out of the mouth, with the arms thrown back: how the whole line uses its held attack.
+  flarepaw: { charged: "a6 | | | b5.brace | c1" },
+  pyrotorch: { charged: "a6 | | | c5.brace | b1", breath: "a6 | | | c5.brace | b1", moves: { "flame-vortex": "a6 | | | c5.brace | b1" } },
+  inferlore: { charged: "c6 | | | c7.brace | b1", breath: "c6 | | | c7.brace | b1", moves: { "flame-vortex": "c6 | | | c7.brace | b1" } },
+  // Thousand Talons is claws and nothing else: no jump, no fist on the floor, no pounce at the end.
+  umbrevane: TALONS, umbralord: TALONS,
+  mu: POINTING, mueclis: POINTING,
+};
 // A move that is one motion over and over: a spinning top, two blades going up and down. The
 // poses take turns for as long as it lasts, on the way in and while it waits.
 const whirlOf = (id, action) => { const w = action.technique?.whirl; return w && sheetsFor(id).includes(w.poses[0][0]) ? w : null; };
@@ -165,12 +182,15 @@ function another(id, role, technique, text) {
 }
 const hits_ = row => hits(row);
 const LIBRARY = { bolt: "shoot", twins: "shoot", wave: "wave", feather: "wave", breath: "breath", field: "field", claws: "strike", palm: "strike", combo: "strike", paw: "strike", kick: "strike", ram: "ram", rush: "ram" };
+// Inferlore waits with his arms folded (b1). Nobody starts a punch like that: inside an attack
+// he is in his fighting stance (a1), and folds his arms again when it is over.
+const unfolded = text => text.replace(/\bb1\b/g, (word, at) => at > text.lastIndexOf("|") ? word : "a1");
 // The track text for an action, or null when it should play its authored clip.
 export function trackFor(id, action, count = 1) {
   const drawn = drawnTrack(id, action, count), text = action?.technique ? twist(id, action.technique, drawn) : drawn;
   if (!text) return null;
   const mine = editsFor(id)[trackSlot(id, action, count)];
-  return mine && validTrack(id, mine) ? mine : text;
+  return mine && validTrack(id, mine) ? mine : id === "inferlore" ? unfolded(text) : text;
 }
 export function drawnTrack(id, action, count = 1) {
   const s = tracksOf(id);
@@ -232,6 +252,8 @@ const MOTIONS = {
   roll: (p, s) => ({ rot: s * 19, dy: .02 * Math.abs(Math.sin(s * 14)), ghosts: .8 }),
   wheel: (p, s) => ({ rot: s * 11, dy: .06 * Math.abs(Math.sin(s * 9)), ghosts: .5 }),
   sink: p => ({ dy: -.16 * easeOut(p), sy: .92 }),
+  // One finger, and nothing else moves.
+  point: (p, s, hit) => ({ dx: -.022 * Math.exp(-Math.max(0, hit) * 14), sx: 1 + .02 * spring(s, 22), sy: 1 - .015 * spring(s, 22) }),
   recoil: (p, s, hit) => ({ dx: .05 - .13 * smooth(clamp(s / .07)) * Math.exp(-Math.max(0, hit) * 5), sx: 1 + .10 * spring(s, 13), sy: 1 - .08 * spring(s, 13) }),
   brace: (p, s) => ({ dx: -.03 + .010 * Math.sin(s * 70), sx: 1 + .03 * Math.sin(s * 31), sy: 1 - .02 * Math.sin(s * 31) }),
 };
@@ -271,6 +293,20 @@ export function hitTimes(action) {
   return marks.map((at, i) => at - Math.min(.045, (at - (i ? marks[i - 1] : 0)) * .45));
 }
 
+// Sea of Lava, in the drawings of sheet c: knees bent, off the floor with one beat of the wings,
+// a breath, and then the wings keep it up there for as long as it pours (fx/lava.js, soarOf).
+function skyPose(action) {
+  const s = action.t, t = s / action.duration, last = action.contacts.at(-1) + .03, { crouch, rise } = SOAR;
+  if (s < crouch) { const k = s / crouch; return compose("c1", { dy: 0, sx: 1 + .07 * Math.sin(Math.PI * Math.min(1, k * .8)), sy: 1 - .12 * Math.sin(Math.PI * Math.min(1, k * .8)) }); }
+  const up = clamp((s - crouch) / rise);
+  if (up < .30) return compose("c2", { sy: 1 + .12 * (1 - up / .30), sx: 1 - .08 * (1 - up / .30), ghosts: .8 });
+  if (up < .62) return compose("c3", { ghosts: .5, sy: 1 + .03 * (1 - up) });
+  if (t < action.contacts[0] - .012) return compose("c4", { dy: .012 * Math.sin(s * 9), sx: 1 + .04 * up, sy: 1 + .02 * up });
+  if (t < last) { const beat = s * 2.6 % 1, down = beat > .5; return compose(down ? "c6" : "c5", { rot: POUR, dy: .03 * Math.sin(beat * TAU), dx: .012 * Math.sin(s * 37), sx: 1 + .015 * Math.sin(s * 29) }); }
+  const land = phase(t, last, .955);
+  if (t < .955) return compose(land < .28 ? "c4" : "c7", { rot: .03 * Math.sin(s * 5) });
+  const d = phase(t, .955, 1); return compose(d < .7 ? "c8" : "b1", { sx: 1 + .10 * Math.max(0, 1 - d * 2), sy: 1 - .12 * Math.max(0, 1 - d * 2) });
+}
 export function actionPose(id, action, count = 1) {
   const s = tracksOf(id);
   if (!s || !action) return null;
@@ -285,7 +321,10 @@ export function actionPose(id, action, count = 1) {
     const e = action.t; // brace: sink into the guard, then breathe behind it
     return compose(s.guards?.[techniqueIdentity(action.technique)] || s.guard, { sx: 1 + .10 * spring(e, 10, 24) + .008 * Math.sin(e * 8), sy: 1 - .10 * spring(e, 10, 24) - .008 * Math.sin(e * 8) });
   }
+  if (action.technique?.sea && sheetsFor(id).includes("c")) return skyPose(action);
   const track = parseTrack(text), marks = marksOf(action);
+  // The star has caught somebody: one hard yank, and it holds on until the move is over.
+  if (action.pulledAt >= 0 && t < .93) { const s = action.t - action.pulledAt; return compose(track.end[0].pose, { dx: -.05 * Math.exp(-s * 6), rot: -.05 * Math.exp(-s * 5), sx: 1 + .05 * spring(s, 12), sy: 1 - .05 * spring(s, 12) }); }
   const melee = action.kind === "melee", whirl = whirlOf(id, action);
   if (whirl && t < Math.max(action.landed ? 0 : action.liveUntil || 0, marks.at(-1)) + .10 && (action.phase !== "startup" || !track.run && t > .04)) {
     const s = action.phase === "approach" ? action.approachTime || 0 : .5 + action.t, fast = whirl.rate * (1 + .3 * ((action.rev || 1) - 1));
@@ -337,7 +376,7 @@ export function hitCues(id, action, count = 1) {
 }
 
 // Every state outside an action: ready, charging, hurt, knocked out, cheering.
-export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, down = -1, won = -1, side = 0, air = false } = {}) {
+export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, hopping = -1, down = -1, won = -1, side = 0, air = false } = {}) {
   const s = tracksOf(id);
   if (!s) return null;
   const lift = s.floats ? .035 + .02 * Math.sin(clock * 2.1 + side) : 0;
@@ -350,6 +389,8 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
     const e = reeling >= 0 ? reeling : .25 - hurt;
     return compose(s.hurt, { dx: -.05 * Math.exp(-e * 8), rot: -.14 * Math.exp(-e * 7), dy: lift + .05 * Math.sin(Math.PI * clamp(e / .22)), sx: 1 - .09 * spring(e, 11), sy: 1 + .07 * spring(e, 11) });
   }
+  // Let go by somebody who had pulled it in: it jumps back to its own mark.
+  if (hopping >= 0) return compose(s.dodge, { dy: lift + .07 * Math.sin(Math.PI * clamp(hopping)), rot: -.08 * Math.sin(Math.PI * clamp(hopping)) });
   if (charging >= 0) {
     const k = clamp(charging / .43);
     return compose(s.charge, { dx: -.04 * k + (k === 1 ? .006 * Math.sin(clock * 90) : 0), sx: 1 + .05 * k, sy: 1 - .07 * k, dy: lift });
@@ -376,6 +417,7 @@ export function sheetsUsed(id, techniques = []) {
   const s = tracksOf(id), used = new Set("ab");
   if (!s) return [];
   const add = text => { if (text) for (const code of text.match(/[a-z](?=\d)|r(?= run)/g) || []) used.add(code); };
+  for (const t of techniques) if ((t?.sea || t?.clones) && sheetsFor(id).includes("c")) used.add("c");
   for (const t of techniques) if (t?.whirl && sheetsFor(id).includes(t.whirl.poses[0][0])) used.add(t.whirl.poses[0][0]);
   [...s.basic, s.charged, s.burst, s.dodge, ...Object.values(editsFor(id)), ...techniques.flatMap(t => [trackFor(id, { technique: t, kind: t.kind || "melee", move: t.clip, animationClip: t.animationClip }), s.guards?.[techniqueIdentity(t)]])].forEach(add);
   return [...used].filter(code => sheetsFor(id).includes(code)).map(code => "pose-" + code);

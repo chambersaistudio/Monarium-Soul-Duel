@@ -21,7 +21,7 @@ import {ITEMS,duelItems,giveItems,healedTo,held,itemName,itemSVG,pickUp,spoils,t
 import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
 import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView,SPOTS} from "./menu-views.js";
-import {bondChip,chip,glyph,levelChip} from "./chips.js";
+import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
 import {createCampaign,createCampaignWriter,decodeCampaign,selectStarter,joinPartner,toggleParty,maximumHP,healTeam,restFainted,submitResearch,changeRegion,encounterOptions,applyBattleResult,fieldObjective,chooseAbility,reanchor,PARTY_LIMIT} from "./campaign.js";
@@ -82,7 +82,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.31";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.32";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1106,8 +1106,10 @@ function clearCards() {
     const key = [stageSkin(a.id, a.stage), width, height].join(); if (a.cardFor !== key && a.box && !a.act && !a.morph && !a.aloft && !(a.y > 0) && a.hurt <= 0) { a.cardFor = key; a.cardUp = width > height * 1.13 && height < 560 && a.box.top * k < 62; }
     if (card.classList.contains("stands") !== Boolean(a.cardUp)) card.classList.toggle("stands", Boolean(a.cardUp));
   }
+  // The standing card is narrow: only a body that really reaches it counts, not the air beside its arms.
+  const slim = (card, a) => card.classList.contains("stands") ? (a.box.right - a.box.left) * k * .30 : 0;
   for (const card of cards) {
-    const r = card.getBoundingClientRect(), under = [duel.p, duel.e].filter(a => a.box && a.hp > 0 && at.top + a.box.top * k < r.bottom - 3 && at.left + a.box.right * k > r.left + 6 && at.left + a.box.left * k < r.right - 6);
+    const r = card.getBoundingClientRect(), under = [duel.p, duel.e].filter(a => a.box && a.hp > 0 && at.top + a.box.top * k < r.bottom - 3 && at.left + a.box.right * k - slim(card, a) > r.left + 6 && at.left + a.box.left * k + slim(card, a) < r.right - 6);
     const state = !under.length ? "" : under.some(a => a.act && a.act.kind !== "defense") ? "act" : "rest";
     if ((card.dataset.behind || "") !== state) card.dataset.behind = state;
   }
@@ -1126,7 +1128,6 @@ function statusBar(f, name, side) {
     '<span id="name-' + side + '">' + (f.title || stageName(monari, f.id, f.stage)) + '</span>' +
     '<span class="fighter-elements" id="elements-' + side + '">' + elementBadges(asStage(monari, f.id, f.stage),true) + "</span>" +
     '</strong><div class="partner-levels">' + levelChip(f.level) +
-    (side === "you" ? bondChip(f.bondLevel) : "") +
     '</div><div class="hp"><i id="hp-' +
     side +
     '"></i></div><small id="health-' +
@@ -1168,7 +1169,7 @@ function renderBattleHUD() {
     '<div class="dock-center"><div class="energy"><div class="aura-meter">' + icon(elIcon(m.id)) + '<span>AURA</span><i><b id="aura"></b></i><small id="aura-number">85 / 100</small></div>' +
     '<button class="soul-meter" data-attack="signature" aria-label="Soul Burst" aria-disabled="true">' + icon("burst") + '<span id="soul-label">SOUL</span><i><b id="sync"></b></i><small id="sync-number">38 / 100</small></button></div>' +
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
-      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
+      '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong' + (t.name.length > 16 ? ' class="long"' : '') + '>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
     '<div class="relay-controls">' + (climbs(duel.p) ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
     '<button class="orb-fire" data-attack="fire" hidden><span class="orb-row"></span><strong>Tap to fire!</strong><small></small><i><b></b></i></button>' +
@@ -1286,6 +1287,8 @@ function updateBattleHUD() {
     back.hidden = d.p.stage <= 1 || top && !wake; back.disabled = busy || d.p.stageLock > 0;
     up.classList.toggle("wake", Boolean(wake));
     if (wake) { const on = d.p.awake; up.disabled = busy || Boolean(sleepy); up.classList.toggle("ready", !sleepy && !busy); up.classList.toggle("holding", Boolean(on)); up.classList.remove("down"); up.querySelector("strong").textContent = wake.name; up.querySelector("small").textContent = on ? (on.rocks ? on.rocks + " rocks" : Math.ceil(on.left) + "s") : sleepy || "Now!"; up.setAttribute("aria-label", wake.name + ". " + wake.summary); }
+    // One long word has to fit the round button: “Umbrevane”.
+    up.classList.toggle("wordy", up.querySelector("strong").textContent.split(" ").some(w => w.length > 8));
   }
   for (const [side, f] of [["you", d.p], ["foe", d.e]]) {
     const face = portrait(stageSkin(f.id, f.stage)), image = document.getElementById("face-" + side);

@@ -82,8 +82,9 @@ test('every natural move lands the way its label says',()=>{
   }else assert.ok(still.e.hp<still.e.max,id+' '+t.name+' lands');
  }
 });
+// Flarepaw holds to breathe fire (the creator, Jan 1); his counter is Phoenix Upper, which he learns later.
 test('every kit mixes a run-up, a counter and something from range',()=>{
- for(const [id,m] of Object.entries(monari) as any){const types=kitTypes(m);for(const want of [['rush'],['stand'],['long','ground','mid']])assert.ok(want.some(t=>types.includes(t)),id+' lacks '+want.join('/')+': '+types.join(' '));}
+ for(const [id,m] of Object.entries(monari) as any){const types=kitTypes(m);for(const want of [['rush'],...(id==='flarepaw'?[]:[['stand']]),['long','ground','mid']])assert.ok(want.some(t=>types.includes(t)),id+' lacks '+want.join('/')+': '+types.join(' '));}
 });
 test('a counter only counts against someone still running in, and hits harder for it',()=>{
  const hit=(setup:(d:any)=>void)=>{const d=duel('miko');setup(d);const hp=d.e.hp;d.move('tech1');run(d,2);return {lost:hp-d.e.hp,said:said(d)};},said=(d:any)=>d.said;

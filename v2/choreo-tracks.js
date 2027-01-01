@@ -294,6 +294,7 @@ export const TRACKS = {
       "umbrelette-2": "a1 | a5 leap | a5.hop | a5.slam.claw | a1 b1",
       "umbrelette-3": "b5 | | | b4.recoil a2.recoil | b1",
       "umbrelet-claw-combo": "a1 | b3 dash | a1 | a2.lunge.claw a3.sweep.claw a4.rise.claw | b1",
+      "dark-blade-barrage": "s2 | | | s4.jab.blade s5.rise.blade s6.hop>s7.slam.blade | s1 b1",
       "dark-blade": "s2 | s3 dash | s2 | s4.lunge.blade s6.hop>s7.slam.blade | s1 b1",
       "umbrelet-six-tentacles": "t1 t2 | | t2 | t4.sweep.tails t3.sweep.tails t2>t3.lunge.tails | t2 b1",
       // Caught, held high, thrown: the last two follow the throw itself.

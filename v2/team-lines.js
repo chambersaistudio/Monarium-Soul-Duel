@@ -25,18 +25,18 @@ export const TEAM_LINES = {
     basic: { name: "Moon Tap", element: "Cosmic", summary: "A light push and a turn. It looks gentle, and it isn’t." }, charged: "Crescent Kick", burst: "Lunar Singularity",
     burstSpec: { kind: "area", contacts: [.62], motion: "field", element: "Cosmic", look: "hole", duration: 2.4, profile: { range: "Area", travel: 0 } }, burstTrack: "a6 a6 b7.rise | | | b6.rise | b8 b1",
     moves: [["Lunar Needle", "Light", 17, 16, 3, "bolt", "A thin beam of moonlight from one fingertip. It’s very hard to dodge.", { shots: [.30], duration: .8, projectileSpeed: 1.9, motion: "beam", track: "a6 | | | a2.recoil | b1" }],
-      ["Gravity Well", "Cosmic", 24, 25, 6, "sky", "Opens a small black hole under the target. It pulls them closer and Slows them.", { look: "hole", push: -.08, effect: { condition: "slow", duration: 3 } }],
+      ["Gravity Well", "Cosmic", 24, 25, 6, "sky", "Opens a small black hole under the target. Everything it does gets heavier, and Slower.", { look: "hole", effect: { condition: "slow", duration: 3 } }],
       ["Orbit Kick", "Light", 24, 23, 6, "spin", "Mu spins on the spot and kicks away anyone who gets close.", { push: .08 }],
-      ["Crescent Beam", "Light", 32, 33, 8, "breath", "Mu holds the moonlight between both hands until it’s too bright to look at, and then lets go."]],
+      ["Crescent Beam", "Light", 32, 33, 8, "bolt", "Mu points one finger at you. Three thin beams of moonlight, one right after another. Zap, zap, zap.", { shots: [.30, .44, .58], duration: 1.15, projectileSpeed: 2.6, motion: "zap", track: "a2 | | | a2.recoil | b1" }]],
     lessons: [["mirror-halo", 15, "Mirror Halo", "Light", 0, 16, 12, "ward", "Rings of moonlight circle Mu. It takes 25% less damage for 8 seconds.", { boost: { guard: .75, left: 8 } }],
-      ["heavy-moon", 28, "Heavy Moon", "Cosmic", 32, 27, 7.5, "stomp", "Mu makes the ground pull ten times harder. It drags the target closer and lowers their defense.", { category: "Special", look: "hole", push: -.08, effect: { weaken: { guard: 1.15, left: 6 } } }],
-      ["gravity-pull", 38, "Come Here", "Cosmic", 26, 24, 7.5, "bolt", "Mu crooks one finger, and you fall toward it. It drags the target right up close.", { since: 327, look: "hole", push: -.30, projectileSpeed: 1.3, track: "a6 | | | a2.recoil | b1" }],
+      ["heavy-moon", 28, "Heavy Moon", "Cosmic", 32, 27, 7.5, "stomp", "Mu makes the ground under the target pull ten times harder. It gets crushed where it stands, and its defense drops.", { category: "Special", look: "hole", effect: { weaken: { guard: 1.15, left: 6 } } }],
+      ["gravity-pull", 38, "Come Here", "Cosmic", 26, 24, 7.5, "bolt", "A little star flies off Mu’s finger. If it gets a clean hit, it drags the target all the way to Mu and holds it there for a moment.", { since: 327, reel: true, shots: [.30], duration: 1.5, projectileSpeed: 1.7, profile: { range: "Long", travel: 0, impact: 3 }, track: "a6 | | | a2.recoil | a2 b1" }],
       ["moonfall-nova", 45, "Moonfall Nova", "Light", 45, 36, 11, "sky", "A whole moon’s worth of light falls on one spot. Stuns for a moment.", { duration: 1.7, effect: { condition: "stun", duration: .3 } }]],
     coverage: [["Dark", "bolt"], ["Ice", "twins"], ["Wind", "wave"], ["Dark", "field"]], finish: ["hole", "void", ["star"], ["LUNAR", "SINGULARITY"]],
     look: { style: "light", muzzle: .32, home: "light" }, feet: 2.8,
     stages: [["mueclis", "Mueclis", "Mu stopped running from close fights. It gave up some power to learn how to punch.", 4.2, { stats: { attack: 2.15, specialAttack: .86, defense: 1.35, specialDefense: 1.15, speed: .92 } }]],
     late: [["drifting-holes", 75, "Drifting Holes", "Cosmic", 0, 42, 16, "sky", "Mu lets three small black holes go, and they drift toward you, one after another. If one reaches you, it pulls you in.", { kind: "support", category: "Special", icon: "burst", hurts: 48, contacts: [.42], duration: 1.2, zone: { type: "hole", radius: .055, time: 9, count: 3 }, profile: { range: "Long", travel: 0 } }],
-      ["zero-gravity", 85, "Weight of the Moon", "Cosmic", 0, 88, 24, "sing", "For 5 seconds, everything close to Mu weighs as much as a moon. Whoever is inside moves and attacks in slow motion, and the field goes where Mu goes.", { costShare: .75, needs: 2, icon: "burst", zone: { type: "gravity", radius: .40, time: 5 } }]],
+      ["zero-gravity", 85, "Weight of the Moon", "Cosmic", 0, 88, 24, "sing", "For 5 seconds, everything close to Mu weighs as much as a moon. Whoever is inside moves and attacks in slow motion, and any hit stops them.", { costShare: .75, needs: 2, icon: "burst", zone: { type: "gravity", radius: .40, time: 5 } }]],
   }),
   // ── Amari ──
   spinlet: line("beast", {
@@ -396,7 +396,7 @@ export const TEAM_LINES = {
     lessons: [["blood-moon", 15, "Black Flame Vow", "Fire", 0, 24, 20, "sing", "Black fire climbs up its body and stays. For 10 seconds its Fire burns inside a black flame and hits 45% harder, and its Basic and Charged attacks are Fire too.", { icon: "fire", boost: { power: 1.45, element: "Fire", left: 10, hue: "ember" } }],
       ["infernal-reap", 28, "Infernal Reap", "Fire", 34, 27, 7, "flurry", "Three swings, each one hotter than the last."],
       ["black-inferno", 45, "Black Inferno", "Fire", 48, 37, 10.5, "stomp", "The ground opens, and the fire that comes out is black. Water doesn’t help. Burns the target.", { category: "Special", hue: "black", grand: "hellfire", grandScale: .86, duration: 1.8, effect: { condition: "burn", duration: 5 } }],
-      ["hells-mouth", 50, "Hell’s Mouth", "Fire", 54, 42, 13, "breath", "It opens its mouth, and hell comes out: a whole river of black fire, until everything in front of it is ash. Burns.", { category: "Special", since: 330, hue: "black", girth: 2.1, shots: [.24, .33, .42, .51, .60, .69], duration: 2.3, projectileSpeed: 1.15, effect: { condition: "burn", duration: 5 }, track: "a1 a6 | | | b5.brace | b1" }],
+      ["hells-mouth", 50, "Hell’s Mouth", "Fire", 54, 42, 13, "breath", "It opens its mouth, and hell comes out: a whole river of black fire, until everything in front of it is ash. Burns.", { category: "Special", since: 330, hue: "black", girth: .62, shots: [.24, .33, .42, .51, .60, .69], duration: 2.3, projectileSpeed: 1.15, effect: { condition: "burn", duration: 5 }, track: "a1 a6 | | | b5.brace | b1" }],
       ["last-light", 38, "Last Light", "Dark", 42, 31, 8.5, "flurry", "The light goes out. InferX isn’t there anymore. Then it’s everywhere: three cuts before you find it. Nothing can touch it on the way.", { since: 330, blink: true, bold: 1.5, contacts: [.30, .44, .62], duration: 1.5, profile: { approachSpeed: 1.9 }, track: "a1 | a3 dash | a1 | a2.lunge.claw b4.twirl.claw b7.slam.claw | b1" }]],
     coverage: [["Wind", "claws"], ["Dark", "bolt"], ["Fire", "claws"], ["Stone", "dig"]], finish: ["slash", "crimson", ["shade"], ["HELL SOVEREIGN’S", "VERDICT"]],
     look: { style: "shadow", muzzle: .32, home: "dark" }, feet: 3.1, short: "Ravager Form",
@@ -430,7 +430,7 @@ const GROWN = {
 };
 // b7 on some sheets is a mouth or an overhead grip, so the dive names what lands.
 // Moves of those older lines that deserve their own staging.
-const SWORD = { "dark-blade": "s2 | s3 dash | s2 | s4.lunge.blade s6.hop>s7.slam.blade | s1 b1" };
+const SWORD = { "dark-blade-barrage": "s2 | | | s4.jab.blade s8.rise.blade s6.hop>s7.slam.blade | s1 b1", "dark-blade": "s2 | s3 dash | s2 | s4.lunge.blade s6.hop>s7.slam.blade | s1 b1" };
 const STAGED = {
   umbrevane: SWORD, umbralord: SWORD,
   ...CREW_STAGED,

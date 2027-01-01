@@ -1,9 +1,10 @@
 // Sea of Lava (ultimates.js): Lavyke up in the sky, one river of lava out of its mouth, and
 // under it the floor fills up from wall to wall. Screen units; presentation only.
+import { SOAR } from "../choreo.js";
 import { TAU, clamp01, phase, smooth, easeOut, rand, softDisc, lick, diamond, ringStroke } from "./kit.js";
 const INK = ["#5a0f05", "#c92c08", "#ff7a12", "#ffc93a", "#fff6c4"];
 // How far up it is, 0 to 1: it climbs before the first breath and lands after the last.
-export const soarOf = act => { const t = act.t / act.duration; return smooth(phase(t, .03, .22)) * (1 - smooth(phase(t, .88, .99))); };
+export const soarOf = act => { const t = act.t / act.duration; return easeOut(clamp01((act.t - SOAR.crouch) / SOAR.rise)) * (1 - smooth(phase(t, .84, .955))); };
 export const lavaOf = act => { const t = act.t / act.duration, from = act.contacts[0] - .02, to = act.contacts.at(-1) + .02; return { pour: clamp01((t - from) / .035) * (1 - clamp01((t - to) / .04)), rise: smooth(phase(t, from + .01, from + .16)) * (1 - smooth(phase(t, .88, 1))), fall: clamp01((t - from) / .045) }; };
 // The river: from the mouth down to where it lands, wider and wider.
 export function drawLavaRiver(c, { act, x, y, landX, ground, size, time }) {

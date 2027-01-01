@@ -119,7 +119,12 @@ const DRAW = {
   punch(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .26, spread: .06, seed: n }); starburst(c, x + .05, y, phase(q, .28, 1), ink, .13); },
   // An open hand: a flat clap of air, wider than a fist.
   palm(c, q, ink, { x, y, n }) { speedLines(c, x, y, q, ink, { length: .22, spread: .09, seed: n + 2 }); const u = easeOut(phase(q, .2, 1)); c.save(); c.globalAlpha *= 1 - phase(q, .4, 1); ringStroke(c, x + .05, y, .03 + .05 * u, .07 + .10 * u, ink.white, .020 * (1 - u) + .005); ringStroke(c, x + .02, y, .02 + .04 * u, .05 + .07 * u, ink.rim, .024 * (1 - u) + .005); c.restore(); starburst(c, x + .05, y, phase(q, .28, 1), ink, .10); },
-  fist(c, q, ink, { x }) { swing(c, x - .20, -.40, .5, q, ink, { radius: .32, from: -2, to: .7, width: .13 }); starburst(c, x, -.16, phase(q, .28, 1), ink, .20); ground(c, x, phase(q, .30, 1), ink, .34); },
+  // Only a fist that comes down leaves something on the floor. An uppercut and a straight end at the hand.
+  fist(c, q, ink, { x, y, motion }) {
+    if (motion === "rise") { swing(c, x - .24, y + .20, -.35, q, ink, { radius: .34, from: 1.2, to: -.8, width: .10 }); return; }
+    if (!["slam", "plant"].includes(motion)) { speedLines(c, x, y, q, ink, { length: .26, spread: .07, seed: 3 }); starburst(c, x + .05, y, phase(q, .28, 1), ink, .14); return; }
+    swing(c, x - .20, -.40, .5, q, ink, { radius: .32, from: -2, to: .7, width: .13 }); starburst(c, x, -.16, phase(q, .28, 1), ink, .20); ground(c, x, phase(q, .30, 1), ink, .34);
+  },
   kick(c, q, ink, { x, y, n, low }) {
     if (low) { swing(c, x - .30, -.06, 0, q, ink, { radius: .44, from: -2.7, to: .5, width: .13, squash: .30 }); starburst(c, x + .02, -.10, phase(q, .25, 1), ink, .12); return; }
     swing(c, x - .22, y + .04, n % 2 ? .35 : -.10, q, ink, { radius: .30, from: -1.5, to: .9, width: .10 }); starburst(c, x + .04, y, phase(q, .3, 1), ink, .12); },

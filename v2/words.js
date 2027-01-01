@@ -190,7 +190,7 @@ export const MOVE_WORDS = {
   'Dark Blade': 'Runs in with the Dark Blade. He makes one flat cut, then jumps and slashes down. The damage is split between both.',
   'Soul Siphon': 'Throws a ball of hungry shadow. He heals for 40% of the damage it does.',
   'Eclipse Veil': 'Wraps himself in shadow. He moves 25% faster and hits 12% harder for 8 seconds.',
-  'Thousand Talons': 'Five wild claw strikes. The last one comes from the air.',
+  'Thousand Talons': 'Five wild claw strikes, left and right, each one faster than the last.',
   // Miko
   'Aura Combination': 'A jab, a cross, a double punch and a spinning kick. The damage is split between the four hits.',
   'Low Sweep': 'Drops low and sweeps the ground. Anyone running in is tripped and Slowed.',

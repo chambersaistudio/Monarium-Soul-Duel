@@ -1,6 +1,9 @@
 import { petalBlast } from "./fx/petals.js";
 import { lookOf } from "./fx/looks.js";
 import { drawBlackBreath } from "./fx/lava.js";
+import { drawMist } from "./fx/mist.js";
+import { drawDarkEdge } from "./fx/edges.js";
+import { drawPullStar } from "./fx/lunar.js";
 import { drawBlessing, drawGround, drawPattern } from "./fx/patterns.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
@@ -815,10 +818,23 @@ export function drawLiveProjectile(ctx, shot, x, y, radius, time, path = null) {
   hue = shot.action.hue || "";
   const technique = shot.action.technique, look = lookOf(technique), motion = technique?.motion || shot.action.motion;
   if (hue === "black" && motion === "breath") return drawBlackBreath(ctx, x, y, radius, Math.sign(shot.vx) || 1, path?.flown, time, shot.n || 0);
+  if (!technique && shot.action.move === "heavy" && shot.actor.id === "flarepaw") return blaze(ctx, shot, x, y, radius * [1, 1.35, 1.8][(shot.actor.stage || 1) - 1], time, path);
+  if (look === "edges") return drawDarkEdge(ctx, x, y, radius, Math.sign(shot.vx) || 1, shot.n || 0, time, path?.flown);
+  if (look === "tether") return drawPullStar(ctx, x, y, (path?.size || radius * 9), time);
+  if (technique?.id === "soaking-mist") return drawMist(ctx, x, y, radius, Math.sign(shot.vx) || 1, path?.flown, time);
   if (look === "plain" || !path || technique.web || technique.blast) return drawOneShot(ctx, shot, x, y, radius, time, path);
   const ink = (technique.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element)) || elementInk(shot.action.element), little = { ...shot, distance: 9, action: { ...shot.action, technique: { ...technique, id: "part", variantOf: null, motion: "twins" } } };
   drawPattern(ctx, look, { x, y, radius, path, side: Math.sign(shot.vx) || 1, time, ink, size: path.size || radius * 9, breath: motion === "breath", big: bigShot(shot.actor.id, shot.action), small: (px, py, r) => drawOneShot(ctx, little, px, py, r, time, { flown: 9 }) },
     (px, py, r, at) => drawOneShot(ctx, shot, px, py, r, time, at));
+}
+// The held attack of Flarepaw's line: a wall of fire that starts as wide as the mouth and ends as
+// tall as the one who breathes it.
+function blaze(c, shot, x, y, r, time, path) {
+  const p = inkFor(shot.actor.id, "fire"), side = Math.sign(shot.vx) || 1, long = Math.max(.5, (path?.flown ?? 4) / [1, 1.35, 1.8][(shot.actor.stage || 1) - 1]), n = 11;
+  c.save(); c.translate(x, y); if (path?.angle) c.rotate(path.angle); c.scale(side * r, r);
+  for (let i = 0; i <= n; i++) { const q = i / n, px = -Math.min(long, 5.2) * (1 - q), w = .30 + 1.05 * q, sway = Math.sin(time * 21 - q * 9) * .22 * q; flame(c, px, sway, w * 1.15, Math.sin(time * 13 + i) * .12, p, Math.sin(time * 19 + i * 1.7)); }
+  for (let i = 0; i < 9; i++) { const u = (time * 2.1 + i / 9) % 1, px = -Math.min(long, 5.2) * (1 - u), up = (i % 2 ? 1 : -1) * (.35 + .9 * u); c.globalAlpha = .9 * (1 - u * .6); flame(c, px + .5, up, .22 + .22 * u, (i % 2 ? .5 : -.5), p, Math.sin(time * 23 + i)); }
+  c.restore();
 }
 function drawOneShot(ctx, shot, x, y, radius, time, path = null) {
   const p = shot.action.technique?.shared ? elementInk(shot.action.element) : inkFor(shot.actor.id, shot.action.element);
@@ -919,7 +935,7 @@ export function drawLiveActionFX(ctx, args) {
   const key = techniqueIdentity(a.technique);
   ctx.save();
   // The grand ending of a Soul Burst is drawn by fx/bursts.js.
-  if (a.kind === 'area' && (a.plan || a.technique?.grand)) { ctx.restore(); return; }
+  if (a.kind === 'area' && (a.plan || a.technique?.grand || a.technique?.clones)) { ctx.restore(); return; }
   if (a.kind === 'area') {
     // Keep the warning and growth inside the actual aimed ground region.
     ctx.translate(aimX, groundY); ctx.scale(size * a.dir, size);
@@ -1014,7 +1030,6 @@ export function drawLiveActionFX(ctx, args) {
       const reach=((a.profile?.reach??.145)+(a.profile?.reach>.46?across:0))*span/size,active=a.phase==='attack';
       if(actor.id==='lavyke'&&a.technique?.motion==='rush'&&!a.technique.shell&&a.phase!=='startup'&&t<hit+.2)for(let i=0;i<4;i++)flame(ctx,-.14-i*.08,-.16+Math.sin(time*18+i)*.025,.10-i*.012,-.1,p,time+i);
       if(key==='vine-lash'&&active)leafJab(ctx,p,t,reach,hit);
-      if(actor.id==='flarepaw'&&active&&!a.basic&&!a.plan)palmCombination(ctx,p,t,Math.min(.62,reach),a.move,a.technique,(actor.stage||1)>2);
       ctx.save();const drawn=drawStrikes(ctx,{actor,action:a,reach,time,p,tools:{flame,leaf,bubble,shard}});ctx.restore();
       if(drawn){ctx.restore();return;}
     }

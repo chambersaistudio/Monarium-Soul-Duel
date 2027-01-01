@@ -52,6 +52,7 @@ export function elementMatchup(element, defender) {
 export function attackKind(actor, action) {
   if(action.technique?.kind)return action.technique.kind;
   const id = techniqueIdentity(action.technique);
+  if (!action.technique && action.move === "heavy" && CHARGED_SPEC[actor.id]?.kind) return CHARGED_SPEC[actor.id].kind;
   if (!action.technique && action.move === "signature" && BURST_SPEC[actor.id]?.kind) return BURST_SPEC[actor.id].kind;
   if (actor.id === "uvee" && action.move === "signature") return "projectile";
   if (surveyMonari[actor.id]&&["budzap","bloomfawn","glintcub","lavyke","nimbli","zapolotl"].includes(actor.id)&&action.move==="signature")return "projectile";
@@ -67,7 +68,8 @@ export function evading(actor) {
 export function combatPose(actor) {
   const a = actor.act;
   let x = actor.x, y = 0;
-  if (actor.returning) x = actor.returning.from + (actor.homeX - actor.returning.from) * ease(actor.returning.t / .3);
+  if (actor.drag) x = actor.drag.from + (actor.drag.to - actor.drag.from) * ease(actor.drag.t / actor.drag.time);
+  else if (actor.returning) x = actor.returning.from + (actor.homeX - actor.returning.from) * ease(actor.returning.t / .3);
   if (a) {
     const t = clamp(a.t / a.duration, 0, 1);
     if (a.kind === "melee") {
@@ -198,6 +200,8 @@ export function poiseOf(action) {
 // Committed: there is still a hit or a shot to come, and this blow can't stop it.
 export function holdsFirm(target, incoming, counter = false) {
   const a = target.act, poise = poiseOf(a);
+  // Under Weight of the Moon nobody has the strength to push through a hit.
+  if (target.heavy && poise < 3) return false;
   if (poise === 3 && a.finale && a.finaleIndex < a.finale.length) return true;
   if (poise < 2 || (a.kind === "projectile" ? a.shotIndex >= a.shots.length : a.contactIndex >= a.contacts.length)) return false;
   return poise > (counter ? 2 : incoming?.profile?.impact ?? 1);
@@ -205,6 +209,7 @@ export function holdsFirm(target, incoming, counter = false) {
 export function canInterrupt(target, incoming) {
   const a = target.act;
   if (holdsFirm(target, incoming)) return false;
+  if (a && target.heavy && a.kind !== "defense" && poiseOf(a) < 3) return true;
   if (!a || a.kind === "defense" || a.released || a.contactIndex > 0 || target.staggerImmune > 0) return false;
   return !armorActive(a) || (incoming.profile?.impact ?? 1) >= a.profile.armor;
 }

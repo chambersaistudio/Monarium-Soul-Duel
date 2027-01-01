@@ -207,7 +207,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'gravlet':{feet:2.2,sourceHeight:389,basis:"Stone dragon"},
  'gravenor':{feet:4,sourceHeight:377,basis:"Stone dragon, grown"},
  'umbrevane':{feet:4.5,sourceHeight:369,basis:"4.5 ft on the creator’s sheet"},
- 'umbralord':{feet:6.5,sourceHeight:361,basis:"6.5 ft on the creator’s sheet"},
+ 'umbralord':{feet:5.95,sourceHeight:361,basis:"6.5 ft on the creator’s sheet"},
  'ferrimantis':{feet:4.8,sourceHeight:368,basis:"Blade student, grown"},
  'velmere':{feet:5.6,sourceHeight:329,basis:"Golden protector, grown"},
  'ignirith':{feet:4.4,sourceHeight:367,basis:"Volcano warrior"},

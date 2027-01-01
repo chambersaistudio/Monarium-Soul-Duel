@@ -14,7 +14,7 @@
 
 **Stages:** Flarepaw → Pyrotorch (Lv. 20) → Inferlore (Lv. 40)
 
-**Always has:** Basic: Flare Palm (Run-up) · Charged: Furnace Palm (Counter) · Soul Burst: Flame Paw Barrage (Run-up)
+**Always has:** Basic: Flare Palm (Run-up) · Charged: Furnace Breath (Long range) · Soul Burst: Flame Paw Barrage (Run-up)
 
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
@@ -153,10 +153,10 @@
 | 40 | Midnight Pounce | Dark | Physical | Run-up | 26 | 26 | 5s | Damage only. |
 | 45 | Orbital Push | Cosmic | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 50 | Midnight Pulse | Dark | Special | Long range | 30 | 30 | 6s | Damage only. |
-| 55 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
-| 60 | Soul Siphon | Dark | Special | Long range | 26 | 20 | 6.5s | Heals for 40% of the damage |
-| 65 | Eclipse Veil | Dark | Status | Support | — | 16 | 13s | Damage +12%, Speed +25% for 8s |
-| 70 | Thousand Talons | Dark | Physical | Run-up | 42 | 31 | 9.5s | Damage only. |
+| 55 | Soul Siphon | Dark | Special | Long range | 26 | 20 | 6.5s | Heals for 40% of the damage |
+| 60 | Eclipse Veil | Dark | Status | Support | — | 16 | 13s | Damage +12%, Speed +25% for 8s |
+| 65 | Thousand Talons | Dark | Physical | Run-up | 42 | 31 | 9.5s | Damage only. |
+| 70 | Dark Blade Barrage | Dark | Special | Long range | 38 | 32 | 8s | Damage only. |
 | 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -164,6 +164,7 @@
 | 999 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 999 | Dusk Palm | Dark | Physical | Run-up | 24 | 23 | 4.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |
 | 999 | Pulse Drive | Neutral | Physical | Run-up | 16 | 16 | 3.5s | Damage only. |
@@ -1253,7 +1254,7 @@
 | Lv. | Move | Element | Kind | Delivery | Power | Aura | Cooldown | Effect |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Lunar Needle ★ | Light | Special | Long range | 17 | 16 | 3s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
-| 3 | Gravity Well ★ | Cosmic | Special | Ground strike | 24 | 25 | 6s | Pulls closer on a clean hit · 100% chance to Slow for 3s |
+| 3 | Gravity Well ★ | Cosmic | Special | Ground strike | 24 | 25 | 6s | 100% chance to Slow for 3s |
 | 7 | Orbit Kick ★ | Light | Special | Counter | 24 | 23 | 6s | Pushes back on a clean hit · 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 10 | Crescent Beam ★ | Light | Special | Long range | 32 | 33 | 8s | 15% chance to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 15 | Mirror Halo | Light | Status | Support | — | 16 | 12s | Damage taken −25% for 8s |
@@ -1265,8 +1266,8 @@
 | 45 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
 | 50 | Prism Bolt | Cosmic | Special | Long range | 28 | 28 | 5s | Damage only. |
 | 55 | Veil Field | Dark | Special | Ground strike | 26 | 28 | 7s | Disrupts 10 Sync |
-| 60 | Heavy Moon | Cosmic | Special | Ground strike | 32 | 27 | 7.5s | Target takes 15% more damage for 6s · Pulls closer on a clean hit |
-| 65 | Come Here | Cosmic | Special | Long range | 26 | 24 | 7.5s | Pulls closer on a clean hit |
+| 60 | Heavy Moon | Cosmic | Special | Ground strike | 32 | 27 | 7.5s | Target takes 15% more damage for 6s |
+| 65 | Come Here | Cosmic | Special | Long range | 26 | 24 | 7.5s | Damage only. |
 | 70 | Moonfall Nova | Light | Special | Ground strike | 45 | 36 | 11s | 100% chance to Stun for 0.3s, 15% to Dazzle for 5s. In sunlight 25%, 1s longer |
 | 75 | Drifting Holes | Cosmic | Special | Support | — | 42 | 16s | Damage only. |
 | 85 | Weight of the Moon | Cosmic | Status | Support | — | 88 | 24s | Takes 75% of its whole Aura · A guard keeps it out |
@@ -3680,11 +3681,11 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 92 | 49 | 40 | 47 | 36 | 51 | 105 |
+| 92 | 58 | 47 | 55 | 43 | 62 | 105 |
 
 **Abilities:** Static Scales (from the start), Storm Rider (unlocks at Lv. 12), Dragon’s Pride (unlocks at bond level 6)
 
-**Stages:** Joltling → Drakolt (Lv. 20, Thunder / Dark) → Thundrax (Lv. 40)
+**Stages:** Joltling → Drakolt (Lv. 20) → Thundrax (Lv. 40)
 
 **Always has:** Basic: Spark Scratch (Run-up) · Charged: Bolt Horn (Run-up) · Soul Burst: Black Storm Verdict (Long range)
 
@@ -3701,7 +3702,7 @@
 | 35 | Static Ground | Thunder | Status | Support | — | 18 | 14s | Thunder attacks +25% for 15s, for everyone |
 | 40 | Thunder Cleaver | Thunder | Physical | Run-up | 43 | 30 | 7.5s | Damage only. |
 | 45 | Fang Snap | Dark | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync |
-| 50 | Dragon’s Verdict | Dark | Physical | Run-up | 46 | 35 | 10s | 100% chance to Cut for 6s |
+| 50 | Dragon’s Verdict | Thunder | Physical | Run-up | 46 | 35 | 10s | 100% chance to Cut for 6s |
 | 55 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
 | 60 | Storm Wheel | Thunder | Physical | Counter | 40 | 28 | 9s | Damage only. |
 | 65 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
@@ -3728,7 +3729,7 @@
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|
-| 88 | 62 | 38 | 47 | 42 | 64 | 105 |
+| 88 | 73 | 46 | 55 | 50 | 76 | 105 |
 
 **Abilities:** Predator Current (from the start), Tailwind (unlocks at Lv. 12), Skyborne (unlocks at bond level 6)
 
@@ -3827,9 +3828,9 @@
 | 45 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
 | 50 | Chimney Sweep | Dark | Physical | Run-up | 33 | 26 | 7s | Damage only. |
 | 55 | Shadow Ground | Dark | Status | Support | — | 18 | 14s | Dark attacks +25% for 15s, for everyone |
-| 60 | Four of Me | Dark | Physical | Run-up | 40 | 31 | 8.5s | Damage only. |
+| 60 | Four of Me | Dark | Physical | Ground strike | 40 | 31 | 8.5s | Damage only. |
 | 65 | Crosswind | Wind | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |
-| 70 | Blackout | Dark | Special | Ground strike | 45 | 35 | 10s | Target takes NaN% more damage for 6s |
+| 70 | Blackout | Dark | Status | Ground strike | — | 32 | 16s | A guard keeps it out |
 | 90 | Longest Night | Dark | Special | Ground strike | 60 | 54 | 22s | Drains 12 Aura |
 | 999 | Aura Blast | Neutral | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Aura Wave | Neutral | Special | Long range | 24 | 26 | 5s | Pushes back on a clean hit |

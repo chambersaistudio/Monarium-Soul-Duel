@@ -115,7 +115,7 @@ export const BURSTS = {
   lunyx: "a2:claw b2:bite / slash:a5,a5 / -",
   lunarok: "a2:claw b2:bite b6^claw a4!claw / slash:a5,b4,a5 / slash>b3_blade",
   lunepi: "a2:claw b2:horn / breath:b5 / -",
-  lunepir: "a2:claw b2:kick a5:tail / bolt:b5 / beam>b6.rise",
+  lunepir: "a2:claw b2:kick a5:tail / breath:b5 / beam>b6.rise",
   lunovir: "a2:claw b2:bite a5:tail / breath:b5 / beam>b6.rise",
   aurelle: "- / bolt:a2,b5 / beam>b6.rise",
   aurelis: "a2:wing b2:body / bolt:b5 / beam>b6.rise",
