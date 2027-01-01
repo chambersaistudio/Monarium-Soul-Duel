@@ -469,3 +469,7 @@
  .battle-deck .relay-controls{align-self:end;max-height:118px}
  .battle-deck .relay-controls .battle-circle{box-sizing:border-box;height:54px;min-height:0;max-height:54px}
 }
+/* One of Nebul's shadows is close enough to hit (swat.js). */
+.battle-circle.basic.swat{border-color:#ffe08a;box-shadow:0 0 0 3px #ffe08a88,0 0 22px #ffe08a}
+.battle-circle.basic.swat strong{color:#ffe08a}
+.battle-circle.basic.swat .hold-hint{visibility:hidden}

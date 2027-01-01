@@ -82,7 +82,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.32";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.33";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1247,7 +1247,9 @@ function updateBattleHUD() {
   const held = d.loading || !!d.over || helpless(d.p) || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
   for (const move of ["strike", "guard", "step"]) {
     const el = screen.querySelector('[data-attack="' + move + '"]');
-    const unavailable = held || (move === "strike" && d.p.basicLock > 0) || (move === "guard" && !canGuard(d.p)) ||
+    const near = move === "strike" && d.shadowNear?.();
+    if (move === "strike" && el.classList.contains("swat") !== Boolean(near)) { el.classList.toggle("swat", near); el.querySelector("strong").textContent = near ? "Swat!" : "Basic"; }
+    const unavailable = held || (move === "strike" && d.p.basicLock > 0 && !near) || (move === "guard" && !canGuard(d.p)) ||
       (move === "step" && (d.stepLock > 0 || d.aura < COMBAT.stepCost));
     // aria-disabled retains pointer capture when a held guard starts.
     el.setAttribute("aria-disabled", String(unavailable));

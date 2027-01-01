@@ -188,7 +188,7 @@ export const CREW_LINES = {
   }),
   // ══ Riven ═══════════════════════════════════════════════════════════════
   nebul: line("fists", {
-    name: "Nebul", elements: ["Dark"], role: "Smoke imp", taxonomy: "Wisp", color: "#8a3ff0", fx: "shadow", archetype: "Balanced", tempo: 3.4, body: { gait: "glide", last: "a5.sweep.tail" },
+    name: "Nebul", elements: ["Dark"], role: "Smoke imp", taxonomy: "Wisp", color: "#8a3ff0", fx: "shadow", archetype: "Balanced", tempo: 3.4, body: { gait: "glide", last: "a5.sweep.tail", floats: true },
     base: [94, 58, 46, 60, 52, 58], caps: ["Hands", "Horn", "Tails", "Aura", "Caster", "Fluid"], rarity: "Rare", reserve: 120,
     notes: "Where there’s smoke, there’s Nebul. It doesn’t say much. It just stares until you say something.",
     ability: ["Up in Smoke", {}, "After a dodge there’s nothing left to hit: it takes 22% less damage for 3 seconds.", on_(boost("dodge", { guard: .78, left: 3 }))],
@@ -200,8 +200,9 @@ export const CREW_LINES = {
       ["Smoke Tail", "Dark", 23, 20, 5.8, "tail", "The tail goes through you. It still hurts. Drains 6 Aura.", { effect: { auraDrain: 6 } }],
       ["Soot Bomb", "Dark", 26, 24, 6.6, "bolt", "A ball of old soot. It blows up into more soot.", { category: "Special", look: "bomb", track: "a6 | | | a2.recoil | b1" }]],
     lessons: [["thin-air", 15, "Smoke Clones", "Dark", 0, 20, 15, "sing", "Two more Nebuls step out of the smoke. The next two attacks hit one of them instead. They stay for 8 seconds.", { boost: { decoys: 2, speed: 1.12, left: 8 } }],
-      ["behind-you", 20, "Behind You", "Dark", 30, 25, 6.5, "combo", "Sinks into its own shadow. The shadow runs, and Nebul comes up out of it with both fists. Nothing can touch it on the way.", { since: 330, blink: true, bold: 1.35, contacts: [.36, .56], profile: { approachSpeed: 1.8 }, track: "a1 | a3 glide | a1 | b7.slam.punch a2.lunge.punch | b1" }],
-      ["four-of-me", 38, "Four of Me", "Dark", 40, 31, 8.5, "sky", "Four shadows do the work. One goes for the gut, one drops on your head, one comes up out of the floor, and the last one is behind you.", { category: "Physical", icon: "step", since: 330, clones: true, contacts: [.26, .44, .62, .82], duration: 2.0, track: "a6 b6 | | | b6.brace a5.sweep b6.brace a2.jab | b8 b1" }],
+      ["behind-you", 20, "Behind You", "Dark", 30, 25, 6.5, "combo", "Nebul falls backwards off the screen. The next thing you feel is a fist, and it comes from the other side. Nothing can touch it while it’s gone.", { since: 330, blink: true, behind: true, bold: 1.45, contacts: [.42], duration: 1.05, track: "t3 | t4 glide | t4 | t4.lunge.punch | b1" }],
+      ["transparent", 24, "Transparent", "Dark", 0, 28, 24, "sing", "Smoke has no body. For 8 seconds Physical attacks go right through Nebul, but everything else hurts 20% more. It ends when Nebul throws a Physical attack.", { since: 333, icon: "step", boost: { ghost: true, guard: 1.2, left: 8 }, track: "a6 | | | b8.brace | b1" }],
+      ["four-of-me", 38, "Four of Me", "Dark", 40, 31, 8.5, "sky", "Nebul points, and four shadows go. One for the gut, one on your head, one out of the floor, one from behind. Tap Basic right before one hits, and it’s gone.", { category: "Physical", icon: "step", since: 330, clones: true, contacts: [.24, .43, .62, .81], duration: 2.3, track: "t1 | | | t1.point t2.point t1.point t2.point | t1 b1" }],
       ["chimney-sweep", 28, "Chimney Sweep", "Dark", 33, 26, 7, "flurry", "Up one side, down the other, tail last.", { bold: 1.55 }],
       ["burnt-offering", 45, "Blackout", "Dark", 0, 32, 16, "sky", "The lights go out, but only for you. For almost 3 seconds all you can see is two red eyes. A guard keeps it out.", { category: "Status", power: 0, hex: true, lightsOut: 2.8, effect: null, duration: 1.3, track: "a6 b6 | | | b6.brace | b8 b1" }]],
     coverage: [["Fire", "palm"], ["Fire", "breath"], ["Dark", "terrain"], ["Wind", "wave"]], finish: ["storm", "ghost", ["shade", "flame"], ["NOTHING", "BUT SMOKE"]],

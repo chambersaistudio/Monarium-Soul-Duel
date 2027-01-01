@@ -833,7 +833,6 @@ function blaze(c, shot, x, y, r, time, path) {
   const p = inkFor(shot.actor.id, "fire"), side = Math.sign(shot.vx) || 1, long = Math.max(.5, (path?.flown ?? 4) / [1, 1.35, 1.8][(shot.actor.stage || 1) - 1]), n = 11;
   c.save(); c.translate(x, y); if (path?.angle) c.rotate(path.angle); c.scale(side * r, r);
   for (let i = 0; i <= n; i++) { const q = i / n, px = -Math.min(long, 5.2) * (1 - q), w = .30 + 1.05 * q, sway = Math.sin(time * 21 - q * 9) * .22 * q; flame(c, px, sway, w * 1.15, Math.sin(time * 13 + i) * .12, p, Math.sin(time * 19 + i * 1.7)); }
-  for (let i = 0; i < 9; i++) { const u = (time * 2.1 + i / 9) % 1, px = -Math.min(long, 5.2) * (1 - u), up = (i % 2 ? 1 : -1) * (.35 + .9 * u); c.globalAlpha = .9 * (1 - u * .6); flame(c, px + .5, up, .22 + .22 * u, (i % 2 ? .5 : -.5), p, Math.sin(time * 23 + i)); }
   c.restore();
 }
 function drawOneShot(ctx, shot, x, y, radius, time, path = null) {

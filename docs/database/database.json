@@ -20655,8 +20655,8 @@
     },
     {
      "level": 30,
-     "id": "library-dark-0",
-     "name": "Gloom Dart",
+     "id": "nebul-behind-you",
+     "name": "Behind You",
      "start": false
     },
     {
@@ -20667,8 +20667,8 @@
     },
     {
      "level": 40,
-     "id": "nebul-behind-you",
-     "name": "Behind You",
+     "id": "nebul-transparent",
+     "name": "Transparent",
      "start": false
     },
     {
@@ -20747,6 +20747,12 @@
      "level": 999,
      "id": "library-neutral-9",
      "name": "Focus Ward",
+     "start": false
+    },
+    {
+     "level": 999,
+     "id": "library-dark-0",
+     "name": "Gloom Dart",
      "start": false
     },
     {
@@ -27896,7 +27902,7 @@
     {
      "id": "nebul",
      "name": "Nebul",
-     "level": 30
+     "level": 999
     },
     {
      "id": "nimbli",
@@ -54112,9 +54118,31 @@
    "power": 30,
    "aura": 25,
    "cooldown": 6.5,
-   "hits": 2,
+   "hits": 1,
    "effect": "Damage only.",
-   "description": "Sinks into its own shadow. The shadow runs, and Nebul comes up out of it with both fists. Nothing can touch it on the way.",
+   "description": "Nebul falls backwards off the screen. The next thing you feel is a fist, and it comes from the other side. Nothing can touch it while it’s gone.",
+   "source": "Mastery",
+   "playable": true,
+   "learnedBy": [
+    {
+     "id": "nebul",
+     "name": "Nebul",
+     "level": 30
+    }
+   ]
+  },
+  {
+   "id": "nebul-transparent",
+   "name": "Transparent",
+   "element": "Dark",
+   "category": "Status",
+   "delivery": "Support",
+   "power": 0,
+   "aura": 28,
+   "cooldown": 24,
+   "hits": 1,
+   "effect": "Damage taken −20% for 8s",
+   "description": "Smoke has no body. For 8 seconds Physical attacks go right through Nebul, but everything else hurts 20% more. It ends when Nebul throws a Physical attack.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [
@@ -54158,7 +54186,7 @@
    "cooldown": 8.5,
    "hits": 4,
    "effect": "Damage only.",
-   "description": "Four shadows do the work. One goes for the gut, one drops on your head, one comes up out of the floor, and the last one is behind you.",
+   "description": "Nebul points, and four shadows go. One for the gut, one on your head, one out of the floor, one from behind. Tap Basic right before one hits, and it’s gone.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [

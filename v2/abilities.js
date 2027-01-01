@@ -165,6 +165,8 @@ export function steadyBonus(actor, field, weather) {
   for (const boost of actor.boosts || []) if (boost[field]) value *= boost[field];
   return value;
 }
+// Transparent: Physical attacks go through it.
+export const ghostly = actor => Boolean(actor.boosts?.some(b => b.ghost));
 // Extra chance of a critical hit while something lasts.
 export const sharp = actor => (actor.boosts || []).reduce((n, b) => n + (b.critical || 0), 0);
 export function addBoost(actor, boost, name) {
@@ -220,6 +222,7 @@ function bonusText(b, scope) {
   const out = [];
   if (b.power) out.push((scope ? scope + " attacks" : "damage") + " +" + percent(b.power - 1));
   if (b.guard) out.push((scope && !b.power ? scope + " " : "") + "damage taken " + (b.guard < 1 ? "−" : "+") + percent(b.guard - 1));
+  if (b.ghost) out.push("Physical attacks go right through");
   if (b.decoys) out.push("an illusion takes the next " + (b.decoys > 1 ? b.decoys + " attacks" : "attack"));
   if (b.speed) out.push("speed +" + percent(b.speed - 1));
   if (b.critical) out.push("critical chance +" + Math.round(b.critical * 100) + " points"); if (b.lock) out.push("nothing misses");

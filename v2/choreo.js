@@ -69,7 +69,7 @@ export function straightUp(text) {
 }
 // Bodies that got poses of their own later on: the palms and kicks of Flarepaw's line, the
 // fire skates (sheet r is a run cycle), and the sea serpent's tail.
-const EXTRA = { umbrevane: "abs", umbralord: "abs", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abc", mu: "abc", mueclis: "abc" };
+const EXTRA = { umbrevane: "abs", umbralord: "abs", ignirith: "abc", flarepaw: "abc", pyrotorch: "abc", inferlore: "abc", voltrikane: "abr", serpentide: "abc", ferrimantis: "abc", noctfel: "abc", peblune: "abc", thundrax: "abc", lunaire: "abc", lavyke: "abc", volkrax: "abc", volkarax: "abc", nebul: "abct", mu: "abc", mueclis: "abc" };
 // Staged by hand for one body, over everything its tracks would say (sheet c, 3.32).
 const POINTING = { moves: { "mu-0": "a6 | | | c1.recoil | b1", "mu-3": "c1 | | | c1.point c2.point c1.point | c1 b1", "mu-gravity-pull": "c3 | | | c3.point | c4 c4 b1" } };
 const TALONS = { moves: {
@@ -350,7 +350,9 @@ export function actionPose(id, action, count = 1) {
   const last = marks.length - 1;
   // A planted strike holds its pose for as long as it can still connect.
   const live = action.liveUntil && !action.landed ? action.liveUntil : 0;
-  const settle = Math.min(.93, Math.max(live, marks[last] + Math.max(.10, (1 - marks[last]) * (melee ? .34 : .55))));
+  // Whoever breathes keeps breathing until it is nearly there.
+  const blowing = action.kind === "projectile" && (action.technique?.motion || action.motion) === "breath" ? .93 : 0;
+  const settle = Math.min(.93, Math.max(live, blowing, marks[last] + Math.max(.10, (1 - marks[last]) * (melee ? .34 : .55))));
   if (t < settle) {
     let n = 0;
     while (n < last && t >= snaps[n + 1]) n++;

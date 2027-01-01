@@ -118,6 +118,7 @@ export class NetDuel {
   get counting() { return !this.loading && this.count > 0; }
   canRevive(a) { return this.shown.canRevive(a); }
   free(a, input) { return this.shown.free(a, input); }
+  shadowNear() { return this.shown.shadowNear(this.side); }
   draw(...where) { this.shown.draw(...where); }
   /* What a player can press */
   tap(what) {

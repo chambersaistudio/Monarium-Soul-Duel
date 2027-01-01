@@ -2,7 +2,7 @@
 
 > Written by `npm run codex:database` from the live game data. Do not edit by hand.
 
-1156 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
+1157 entries. Basics, charged attacks and Soul Bursts belong to one Monari each.
 
 ## Cosmic
 
@@ -120,7 +120,7 @@
 | Alley Fight | Physical | Run-up | 32 | 25 | 7s | Damage only. | Claw, bite, tail. It learned this behind the bakery. | Shadowkit 40 |
 | Ash Knuckle | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A small fist with a big shadow. | Nebul 1 |
 | Bat Bomb | Physical | Run-up | 26 | 24 | 6.5s | Damage only. | Folds its wings and falls on you, giggling. | Duskle 10 |
-| Behind You | Physical | Run-up | 30 | 25 | 6.5s | Damage only. | Sinks into its own shadow. The shadow runs, and Nebul comes up out of it with both fists. Nothing can touch it on the way. | Nebul 40 |
+| Behind You | Physical | Run-up | 30 | 25 | 6.5s | Damage only. | Nebul falls backwards off the screen. The next thing you feel is a fist, and it comes from the other side. Nothing can touch it while it’s gone. | Nebul 30 |
 | Bitter Rain | Special | Ground strike | 32 | 27 | 7.5s | 100% chance to Poison for 4s · Drains 6 Aura | Venom from above. Poisons, and drains 6 Aura. | Kryss 50 |
 | Black Cat | Status | Support | — | 14 | 12s | Damage +20% for 8s | Crosses your path on purpose. It hits 20% harder for 8 seconds. | Shadowkit 15 |
 | Black Comet | Physical | Run-up | 45 | 35 | 10s | 100% chance to Burn for 4s | Goes up as a rabbit and comes down as a comet. | Voltrix 70 |
@@ -163,9 +163,9 @@
 | Fang Snap | Physical | Run-up | 24 | 22 | 4.5s | Disrupts 8 Sync | Rushes in and clamps down with its jaws. | Ashkin 65, Joltling 45, Kryss 55, Rubblet 55, Serpentide 45, Splashit 45 |
 | Fang Swoop | Physical | Run-up | 19 | 17 | 3.2s | Drains 6 Aura | Swoops in, takes a bite of your Aura and leaves. | Duskle 1 |
 | Feed the Dark | Status | Support | — | 15 | 13s | Damage +20% for 7s | Roars and pulls in the shadows. It hits 20% harder for 7 seconds. | Dark Vivix 15 |
-| Four of Me | Physical | Ground strike | 40 | 31 | 8.5s | Damage only. | Four shadows do the work. One goes for the gut, one drops on your head, one comes up out of the floor, and the last one is behind you. | Nebul 60 |
+| Four of Me | Physical | Ground strike | 40 | 31 | 8.5s | Damage only. | Nebul points, and four shadows go. One for the gut, one on your head, one out of the floor, one from behind. Tap Basic right before one hits, and it’s gone. | Nebul 60 |
 | Gloom Claw | Physical | Run-up | 21 | 19 | 3.8s | Damage only. | Digs in, and then digs in again. | Noctolin 1 |
-| Gloom Dart | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of shadow. It costs almost nothing, so you can fire several in a row. | Cosmit 55, Dark Vivix 30, Duskhare 30, Duskle 30, InferX 35, Kryss 30, Luminox 35, Lunepi 30, Mu 25, Nebul 30, Nimbli 55, Noctolin 30, Noctyst 45, Pyrumew 25, Ragrin 30, Shadowkit 30, Shadynt 30, Splashit 40, Umbrelet 999, Voltrix 40, Wispiki 30 |
+| Gloom Dart | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away | One quick little shot of shadow. It costs almost nothing, so you can fire several in a row. | Cosmit 55, Dark Vivix 30, Duskhare 30, Duskle 30, InferX 35, Kryss 30, Luminox 35, Lunepi 30, Mu 25, Nebul 999, Nimbli 55, Noctolin 30, Noctyst 45, Pyrumew 25, Ragrin 30, Shadowkit 30, Shadynt 30, Splashit 40, Umbrelet 999, Voltrix 40, Wispiki 30 |
 | Gloom Pulse | Special | Long range | 22 | 22 | 4s | Damage only. | Pushes a ball of shadow out from his chest. | Dark Vivix 20, Duskhare 20, Duskle 20, InferX 20, Kryss 20, Lunepi 20, Nebul 20, Noctolin 20, Ragrin 20, Shadowkit 20, Shadynt 20, Splashit 30, Voltrix 30, Wispiki 20 |
 | Gloom Pulse | Special | Long range | 22 | 21 | 4s | Damage only. | Pushes a ball of shadow out from his chest. | Umbrelet 3 |
 | Heavy Haze | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | Nebul |
@@ -240,6 +240,7 @@
 | Thousand Pockets | Special | Run-up | 42 | 33 | 10s | Drains 14 Aura | Attacks from four places at once and steals every time. The target loses 14 Aura. | Shadynt 70 |
 | Thousand Talons | Physical | Run-up | 42 | 31 | 9.5s | Damage only. | Five wild claw strikes, left and right, each one faster than the last. | Umbrelet 65 |
 | Throat of Night | Physical | Run-up | 19 | — | — | Damage only. | Hold and release the basic button. A slower, heavier version of the basic attack. | InferX |
+| Transparent | Status | Support | — | 28 | 24s | Damage taken −20% for 8s | Smoke has no body. For 8 seconds Physical attacks go right through Nebul, but everything else hurts 20% more. It ends when Nebul throws a Physical attack. | Nebul 40 |
 | Twin Shadows | Special | Long range | 22 | 21 | 4.5s | Damage only. | Fires two quick shots of shadow. Each one does half the damage. | Dark Vivix 40, Duskle 40, Kryss 40, Lunepi 999, Nebul 999, Ragrin 40, Shadynt 40, Umbrelet 999, Wispiki 50 |
 | Umbra Barrage | Physical | Mid-range | 26 | 24 | 5.5s | Damage only. | Sends all six Umbra Tails across the arena: left, right, then all at once. The damage is split between the three strikes. | Umbrelet 1 |
 | Umbra Cocoon | Status | Guard | — | 23 | 8s | Reduces Special damage while guarding. | Wraps himself in all six Umbra Tails and blocks for 1.2 seconds. Works best against Special attacks. | Umbrelet 10 |

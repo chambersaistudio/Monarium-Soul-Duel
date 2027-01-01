@@ -3822,9 +3822,9 @@
 | 15 | Smoke Clones | Dark | Status | Support | — | 20 | 15s | Leaves 2 illusions for 8s. Each takes one whole attack |
 | 20 | Gloom Pulse | Dark | Special | Long range | 22 | 22 | 4s | Damage only. |
 | 25 | Dream Shade | Dark | Status | Long range | — | 24 | 15s | A guard keeps it out · 100% chance to Sleep for 2.2s |
-| 30 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
+| 30 | Behind You | Dark | Physical | Run-up | 30 | 25 | 6.5s | Damage only. |
 | 35 | Ember Palm | Fire | Physical | Run-up | 24 | 24 | 4.5s | Damage only. |
-| 40 | Behind You | Dark | Physical | Run-up | 30 | 25 | 6.5s | Damage only. |
+| 40 | Transparent | Dark | Status | Support | — | 28 | 24s | Damage taken −20% for 8s |
 | 45 | Fire Breath | Fire | Special | Long range | 28 | 28 | 6s | 100% chance to Burn for 4s |
 | 50 | Chimney Sweep | Dark | Physical | Run-up | 33 | 26 | 7s | Damage only. |
 | 55 | Shadow Ground | Dark | Status | Support | — | 18 | 14s | Dark attacks +25% for 15s, for everyone |
@@ -3838,6 +3838,7 @@
 | 999 | Dread Wave | Dark | Special | Long range | 24 | 24 | 5s | Pushes back on a clean hit |
 | 999 | Dusk Palm | Dark | Physical | Run-up | 24 | 23 | 4.5s | Damage only. |
 | 999 | Focus Ward | Neutral | Status | Guard | — | 20 | 7s | Blocks for as long as it holds. |
+| 999 | Gloom Dart | Dark | Special | Long range | 11 | 8 | 0.55s | Quick shot: tap it again right away |
 | 999 | Night Rush | Dark | Physical | Run-up | 27 | 28 | 5.5s | Damage only. |
 | 999 | Night Ward | Dark | Status | Guard | — | 19 | 7s | Blocks for as long as it holds. |
 | 999 | Pressure Field | Neutral | Special | Ground strike | 26 | 30 | 7s | Disrupts 5 Sync |

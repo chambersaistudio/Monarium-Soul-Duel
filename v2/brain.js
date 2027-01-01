@@ -11,7 +11,8 @@ import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
 import { BLIND, blindness } from "./blind.js";
-import { costOf } from "./abilities.js";
+import { costOf, ghostly } from "./abilities.js";
+import { nextShadow, swatNow } from "./swat.js";
 import { isDoll } from "./curse.js";
 import { beamsLeft } from "./hover.js";
 import { flying, leapable, outOfReach } from "./support.js";
@@ -88,6 +89,10 @@ function worth(d, { t, type }, rule) {
   if (t.kind === "defense") return 9;
   // Leaves something behind and does no damage: only worth it on somebody who can still catch it.
   if (t.hex) return foe.act?.move === "guard" || outOfReach(foe) && t.kind === "area" ? -20 : (t.curse ? 17 : canCatch(foe, conditionOf(t)) ? 21 : -20) + d.random() * 6 - t.cost * .1;
+  // Its fists would go right through.
+  if (ghostly(foe) && t.category === "Physical") return -40;
+  // And somebody transparent doesn't throw that away for one punch.
+  if (ghostly(me) && t.category === "Physical") return -15;
   const special = t.category === "Special", hits = me.stats[special ? "specialAttack" : "attack"] / Math.max(20, foe.stats[special ? "specialDefense" : "defense"]);
   // Nothing on the ground can touch somebody in the air; only a jump can.
   if (outOfReach(foe) && (t.kind === "area" || t.kind === "melee" && !flying(me) && (!leapable(foe) || !(moveProfile(me.id, t.clip, t).travel > 0)))) return -50;
@@ -109,6 +114,8 @@ function choose(d, rule) {
   const spare = rule.smart > .5 && me.hp > me.max * .3 && !(d.p.open > 0) ? 8 : 0, ready = usable.filter(({ t }) => me.aura - t.cost >= spare);
   const heavyStands = slotType(monari[me.id], "heavy") === "stand", stale = me.habit?.key === "strike" && me.habit.n >= basicLimit(me.id);
   const best = ready.map(m => ({ key: "tech" + m.i, score: worth(d, m, rule) })).sort((a, b) => b.score - a.score)[0];
+  // Nothing but fists left, and they go through: it waits behind its guard instead.
+  if (ghostly(d.p)) return best && best.score > 0 ? best.key : canGuard(me) ? "guard" : "step";
   // One turn in three is a plain attack, which costs nothing and lets Aura come back.
   if (best && (d.beat % 3 !== 1 || stale || me.basicLock > 0)) return best.key;
   return (d.beat % 2 && !stale) || heavyStands ? "strike" : "heavy";
@@ -152,6 +159,12 @@ export function keepsGuard(d) {
 
 export function think(d, dt) {
   const me = d.e, foe = d.p, rule = squint(SKILL[d.skill] || SKILL[2], blindness(me)), b = d.brain;
+  // Nebul's shadows: it sees some of them coming and swats them, one decision for each.
+  const shadow = d.ai < 10 && nextShadow(foe.act);
+  if (shadow) {
+    if (b.flock !== foe.act || b.shadow !== shadow.n) Object.assign(b, { flock: foe.act, shadow: shadow.n, swats: d.random() < Math.min(.8, rule.notice * 1.15) });
+    if (b.swats) { if (shadow.wait <= .17 && swatNow(foe.act)) d.startAction(me, "strike"); return; }
+  }
   // A test or a lesson parks the opponent by giving it a very long wait.
   if (d.ai < 10 && d.ready(me) && defend(d, rule)) return;
   if (d.tellLeft > 0) {

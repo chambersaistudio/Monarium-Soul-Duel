@@ -8,7 +8,7 @@ import { drawZones, drawBelt, drawAsleep } from "./fx/zones.js";
 import { ROCK_MOVE, awakeSkin, awakePower, awakeningOf, rockGuard, whyNotAwaken } from "./awaken.js";
 import { BURST_HUE, HUES } from "./status-moves.js";
 import { CURSE, addCurse, cursesOn, drawCurses, drawPin, isDoll, wokenStage } from "./curse.js";
-import { abilitiesOf, activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost, sharp, blooming, costOf } from "./abilities.js";
+import { abilitiesOf, activeAbility, wakeAbility, attackBonus, damageTaken, steadyBonus, spendBoosts, tickBoosts, trigger, addBoost, sharp, blooming, costOf, ghostly } from "./abilities.js";
 import { glare, dazzle, drawDazed, drawGlare, strayOf } from "./blind.js";
 import { drawShell, shellStrength } from "./fx/shell.js";
 import { drawLavaRiver, drawLavaSea, soarOf } from "./fx/lava.js";
@@ -21,6 +21,10 @@ import { ASTRAL_BLOOM } from "./uvee-data.js";
 import { statAt, partnerRecord, encounterRecord, levelHealth, startingSync, combatOdds, damageScale, shiftSync, cooldownScale, speedRecovery } from "./progression.js";
 import { solid } from "./cinema/shots.js";
 import { drawClones } from "./fx/clones.js";
+import { drawHellRiver, hellFlow } from "./fx/hellfire.js";
+import { ambushView } from "./fx/ambush.js";
+import { stalk } from "./ambush.js";
+import { SWAT, nextShadow, swatNow } from "./swat.js";
 import { drawTether, drawZap } from "./fx/lunar.js";
 import { FLOW, opening, follows, chainOf, chainShare } from "./flow.js";
 import { sideRoom, runSlow, flySlow, placeOnScreen } from "./arena-space.js";
@@ -301,6 +305,8 @@ export class Duel {
   beginCharge(side = "p") {
     const actor = this[side], hands = this.hands[side];
     if (actor.act?.hover) { this.move("fire", side); return false; }
+    // A swat has to be quick: it goes when the finger comes down.
+    if (this.shadows(side)) { if (side === "p") this.watch("remember"); this.swat(this[side]); return false; }
     if (!this.ready(actor) && !this.waits(actor, "strike") || actor.basicLock > 0 || hands.charging) return false;
     hands.charging = true; hands.charge = 0; return true;
   }
@@ -328,8 +334,30 @@ export class Duel {
     }
     return accepted;
   }
+  // Nebul's shadows are on their way: a tap goes at them, and not across the arena (swat.js).
+  swat(actor) {
+    const foe = actor === this.p ? this.e : this.p, act = foe.act, way = this.free(actor, "strike") && foe.hp > 0 ? swatNow(act) : ""; if (!way) return false;
+    const { n } = nextShadow(act); (act.tried ??= {})[n] = true;
+    this.attack(actor, "strike"); this.label = ""; this.labelLeft = 0;
+    const own = actor.act, hit = way === "hit", time = hit ? SWAT.time : SWAT.whiff;
+    Object.assign(own, { swat: way, kind: "melee", phase: "attack", duration: time, contacts: [.30], contact: .30, contactIndex: 1, hit: true, landed: true, clean: true, liveUntil: 0, leap: false });
+    own.profile = { ...own.profile, travel: 0 }; own.positionX = own.originX; this.started = true;
+    if (!hit) { this.pop.push({ x: combatPose(actor).x, text: "TOO EARLY", life: .6, color: "#d8e2ed" }); return true; }
+    (act.popped ??= {})[n] = act.t;
+    const was = foe.hp; foe.hp = Math.max(1, foe.hp - Math.max(1, Math.round(foe.max * SWAT.cost))); this.watch("hp", foe, foe.hp - was, "recoil");
+    foe.flash = .12; this.pop.push({ x: combatPose(foe).x, text: "−" + (was - foe.hp), life: .85, color: this.mine(foe) ? "#ffa29d" : "#ffe6a5" });
+    this.pop.push({ x: combatPose(actor).x, text: "SWATTED!", life: .7, color: "#bcf1ff" });
+    actor.burst = clamp(actor.burst + 4, 0, 100); actor.contribution++; shiftSync(actor, 2);
+    this.shake = 3; this.stop = Math.max(this.stop, .03); this.tone(420, 140, .10, "triangle", .07);
+    return true;
+  }
+  // Shadows still on their way to this side. Until the last one is through, Basic only goes at them.
+  shadows(side = "p") { return Boolean(nextShadow(this[side === "p" ? "e" : "p"].act)); }
+  // Is one close enough to go for right now? The Basic button says so (main.js).
+  shadowNear(side = "p") { const next = nextShadow(this[side === "p" ? "e" : "p"].act); return Boolean(next && next.wait <= SWAT.see); }
   startAction(actor, input) {
     maintainPractice(actor,actor.practice);
+    if (input === "strike" && nextShadow((actor === this.p ? this.e : this.p).act)) return this.swat(actor);
     if (!this.free(actor, input)) return false;
     const slot = /^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1;
     const technique = slot >= 0 ? actor.techniques[slot] : null;
@@ -369,6 +397,7 @@ export class Duel {
     if (move === "signature") { actor.burst = 0; if (!this.events.burst?.(actor) && !this.quiet) this.hear ? this.hear([actor.id]) : signatureSound(actor.id); }
     this.attack(actor, move, technique); actor.act.paid = cost; actor.act.chain = chain;
     if (rev) { actor.act.rev = rev; actor.act.speedUp = 1 + technique.revs.power * (rev - 1); actor.act.profile.approachSpeed = (actor.act.profile.approachSpeed ?? 1) * (1 + technique.revs.speed * (rev - 1)); if (rev > 1) this.pop.push({ x: combatPose(actor).x, text: "FASTER ×" + rev, life: .9, color: "#9feaff", low: true }); }
+    if (technique?.clones && !this.mine(actor) && !TOLD.has("swat")) { TOLD.add("swat"); this.events.hint?.("Shadows! When the ring turns gold, tap Basic to swat it away. It hurts Nebul too."); }
     if (["melee", "projectile", "area"].includes(actor.act.kind)) this.looseRock(actor);
     if (chain && chain > (was.chain || 0) && actor.act.kind !== "defense" && actor.act.kind !== "support" && move !== "step") this.pop.push({ x: combatPose(actor).x, text: "CHAIN ×" + (chain + 1), life: .8, color: "#ffe08a", low: true });
     if (basic) actor.act.habit = staleness(actor); this.watch("start", actor, actor.act, had);
@@ -430,11 +459,13 @@ export class Duel {
     // the opponent runs into it.
     if (planted(actor.act)) { actor.act.contacts = [...contacts]; actor.act.liveUntil = Math.min(.9, contacts[0] + (technique?.window ?? COMBAT.counterWindow) / duration); actor.act.throwAt = technique?.throwAt; }
     else if (technique?.throwAt) actor.act.throwAt = technique.throwAt;
+    // To hit somebody with its own hands it has to be solid again.
+    if (ghostly(actor) && ["melee", "projectile", "area"].includes(actor.act.kind) && (move === "signature" || this.attackFacts(actor, actor.act).category === "Physical")) { actor.boosts = actor.boosts.filter(b => !b.ghost); this.pop.push({ x: origin.x, text: "SOLID AGAIN", life: .7, color: "#d9c4ff", low: true }); }
     actor.drag = null;
     // Out in front of the opponent and not running: it does this from there and drops back.
     actor.returning = actor.act.kind !== "melee" && Math.abs(origin.x - actor.homeX) > .01 ? { from: origin.x, t: -.12 } : null;
     if (Object.hasOwn(INDEX, move)) {
-      this.label = (technique?.name ?? monari[actor.id].moves[INDEX[move]]) + (plan ? "" : " · " + (technique?.above ? { label: "From the sky" } : MOVE_TYPES[technique ? moveType(monari[actor.id], technique) : slotType(monari[actor.id], move)]).label);
+      this.label = (technique?.name ?? monari[actor.id].moves[INDEX[move]]) + (plan ? "" : " · " + (technique?.above ? { label: "From the sky" } : technique?.behind ? { label: "From behind" } : technique?.clones ? { label: "Four shadows" } : MOVE_TYPES[technique ? moveType(monari[actor.id], technique) : slotType(monari[actor.id], move)]).label);
       this.labelLeft = duration;
     }
   }
@@ -503,6 +534,11 @@ export class Duel {
       action.fooled = true; this.watch("word", "illusion", target, action.technique?.id || move); fake.decoys--; if (!fake.decoys) target.boosts = target.boosts.filter(b => b !== fake);
       target.vanish = .45; this.pop.push({ x: combatPose(target).x, text: "ILLUSION!", life: .9, color: "#ff8fc0" });
       target.burst = clamp(target.burst + 6, 0, 100); target.contribution++;
+      return false;
+    }
+    // Transparent: whatever needs a body to hit goes right through. A Soul Burst feels for the Soul.
+    if (move !== "signature" && ghostly(target) && this.attackFacts(actor, action).category === "Physical") {
+      if (!action.through) { action.through = true; this.pop.push({ x: combatPose(target).x, text: "WENT THROUGH", life: .8, color: "#d9c4ff" }); this.tone(520, 260, .18, "sine", .04); }
       return false;
     }
     if (action.technique?.hex) return this.hex(actor, target, action);
@@ -719,7 +755,11 @@ export class Duel {
       const speed = a.stats.speed;
       if (act.kind === "melee" && act.phase === "startup" && act.t / act.duration >= .18) act.phase = "approach";
       const pace = act.move === "signature" ? "signature" : act.technique ? "technique" : act.move === "heavy" ? "heavy" : "";
-      if (act.kind === "melee" && act.phase === "approach") {
+      if (act.kind === "melee" && act.phase === "approach" && act.technique?.behind) {
+        // It isn't running at anybody: it leaves, and comes back in on the other side.
+        const foe = a === this.p ? this.e : this.p;
+        if (stalk(act, before.get(foe).x, dt * (pressed(this.zones, a) ? GRAVITY.pace : 1))) { act.phase = "attack"; act.t = Math.max(act.t, act.contact * act.duration - COMBAT.arrival.technique); }
+      } else if (act.kind === "melee" && act.phase === "approach") {
         const opponent = a === this.p ? this.e : this.p;
         const target = before.get(opponent), desiredGap = act.profile.reach + bodyOf(opponent) - .008;
         const gap = (target.x - act.positionX) * act.dir - (act.stray || 0);
@@ -752,7 +792,7 @@ export class Duel {
       }
     }
     const pPos = combatPose(this.p), ePos = combatPose(this.e);
-    if (pPos.x > ePos.x - .15) {
+    if (pPos.x > ePos.x - .15 && ![this.p, this.e].some(a => a.act?.technique?.behind)) {
       const middle = (pPos.x + ePos.x) / 2;
       for (const [actor, x] of [[this.p, middle - .075], [this.e, middle + .075]]) {
         if (actor.act?.kind === "melee" && actor.act.phase === "approach") {
@@ -798,6 +838,8 @@ export class Duel {
        }
       } else if (act.kind === "melee" || act.kind === "area") {
         while (act.contactIndex < act.contacts.length && t >= act.contacts[act.contactIndex]) {
+          // A shadow that was swatted out of the air doesn't arrive.
+          if (act.popped?.[act.contactIndex] !== undefined) { act.contactIndex++; act.hit = true; if (act.contactIndex === act.contacts.length && !act.landed) this.leaveOpen(a, act); continue; }
           const thrown = act.holding && act.throwAt && act.contactIndex > 0;
           const touches = thrown || (act.kind === "melee" ? meleeTouches(a, b, act) : areaTouches(b, act));
           // A planted strike that finds nobody yet stays live for a moment.
@@ -965,7 +1007,7 @@ export class Duel {
     const shell = shellStrength(actor.act), wrap = front => { ctx.save(); ctx.scale(dir * size, size); drawShell(ctx, actor.act.technique.shell, Math.min(.62, head?.up ?? .5), this.clock, shell, front, skinOf(actor), pose.clip?.slice(-1) + (pose.frame + 1)); ctx.restore(); };
     const stamp = (back, alpha) => {
       ctx.save();
-      ctx.globalAlpha *= alpha;
+      ctx.globalAlpha *= alpha * (pose.fade ?? 1);
       ctx.translate(x + dir * (pose.dx - back) * size, y - height);
       if (tilt || pose.rot) { ctx.translate(0, -body); ctx.rotate(tilt + dir * pose.rot); ctx.translate(0, body); }
       ctx.scale(pose.sx, pose.sy);
@@ -988,7 +1030,7 @@ export class Duel {
       ctx.restore();
     }
     // A shadow on the floor with two eyes in it, until it comes back up behind you.
-    if (actor.act?.technique?.blink && actor.act.phase === "approach") {
+    if (actor.act?.technique?.blink && !actor.act.technique.behind && actor.act.phase === "approach") {
       ctx.translate(x + dir * pose.dx * size, ground); ctx.scale(dir * size, size); const wob = Math.sin(this.clock * 21) * .02;
       for (const [grow, tint, alpha] of [[1.16, "#8b3dff", .8], [1, "#12061f", 1]]) { ctx.globalAlpha = alpha; ctx.fillStyle = tint; ctx.beginPath(); ctx.moveTo(-.62 * grow, .01); ctx.quadraticCurveTo(-.30, -.05 * grow + wob, -.12, -.13 * grow); ctx.quadraticCurveTo(.06, -.25 * grow - wob, .24 * grow, -.10 * grow); ctx.quadraticCurveTo(.34 * grow, -.02, .30 * grow, .03); ctx.quadraticCurveTo(-.1, .07 * grow, -.62 * grow, .01); ctx.fill(); }
       ctx.globalAlpha = 1; ctx.fillStyle = "#f4d6ff"; for (const ex of [.03, .14]) { ctx.beginPath(); ctx.ellipse(ex, -.10, .030, .014, .35, 0, Math.PI * 2); ctx.fill(); }
@@ -1004,6 +1046,8 @@ export class Duel {
         ctx.save(); ctx.translate(x + dir * pose.dx * size + ox, y - height + Math.min(oy, size * .012)); if (spin) { ctx.translate(0, -body); ctx.rotate(spin); ctx.translate(0, body); } ctx.scale(pose.sx, pose.sy * (1 + high * .5 * lick)); drawCel(ctx, shape, MONARI_FRAME, 0, 0, size, dir); ctx.restore();
       }
     }
+    // Transparent: pale smoke with the shape of its owner, and one soft line around it.
+    if (ghostly(actor)) { const mist = solid(image, "#c79bff"); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.save(); ctx.globalAlpha *= .30 * (pose.fade ?? 1) / .40; ctx.translate(x + dir * pose.dx * size + dx * size * .012, y - height + dy * size * .012); if (tilt || pose.rot) { ctx.translate(0, -body); ctx.rotate(tilt + dir * pose.rot); ctx.translate(0, body); } ctx.scale(pose.sx, pose.sy); drawCel(ctx, mist, MONARI_FRAME, 0, 0, size, dir); ctx.restore(); } }
     if (pose.ghosts > .05) { stamp(.20, .16 * pose.ghosts); stamp(.10, .28 * pose.ghosts); }
     stamp(0, 1);
     if (actor.flash > 0) { ctx.globalCompositeOperation = "lighter"; stamp(0, Math.min(.55, actor.flash * 5)); }
@@ -1088,8 +1132,8 @@ export class Duel {
     const striking = a => Boolean(a.act && a.act.kind !== "defense" && a.act.move !== "step");
     const sides = [[this.p, this.e, 1], [this.e, this.p, -1]];
     if (striking(this.p) && !striking(this.e)) sides.reverse();
-    for (const [actor, enemy, dir] of sides) {
-      const pos = combatPose(actor);
+    for (const [actor, enemy, ahead] of sides) {
+      const pos = combatPose(actor), away = ambushView(actor.act), dir = away?.side ?? ahead; if (away && away.alpha <= .01) { actor.box = null; continue; }
       let x = screenX(pos.x) + inward(actor), y = horizon - rise(actor), tilt = 0;
       if (actor.aloft) drawFlight(ctx, x, horizon, visualSize(actor), rise(actor), this.clock);
       // Presentation-only: a held target is lifted by the opponent's grab.
@@ -1115,6 +1159,8 @@ export class Duel {
       const actorSize=size*battleVisualScale(skin);
       actor.gap = Math.abs(screenX(combatPose(enemy).x) + inward(enemy) - x) / actorSize;
       const act = this.bodyPose(actor, enemy, skin);
+      if (act && away) { if (away.pose) { act.clip = "pose-" + away.pose[0]; act.frame = Number(away.pose[1]) - 1; act.rot = away.pose === "t3" ? -.10 : 0; } act.dx = away.slide * ahead * dir; act.ghosts = away.ghosts || 0; act.fade = away.alpha; }
+      if (act && ghostly(actor)) act.fade = (act.fade ?? 1) * (.40 + .08 * Math.sin(this.clock * 5));
       if (act && grip?.squeeze) { act.sx *= grip.squeeze; act.sy *= 2 - grip.squeeze; }
       const posed = act && !this.artFrames?.[clip] ? creature(skin, act.clip, act.frame) : null;
       if (posed) {
@@ -1170,7 +1216,7 @@ export class Duel {
       if (actor.act && !actor.act.technique?.sea && !(this.over && this.endDelay < KNOCKOUT_HOLD - .22)) drawLiveActionFX(ctx, fxArgs(actor, enemy));
       if (actor.act?.technique?.clones && actor.hp > 0) {
         const own = visualSize(actor), skin = skinOf(actor);
-        drawClones(ctx, { act: actor.act, home: screenX(combatPose(actor).x) + inward(actor), x: screenX(actor.act.aimX) + inward(enemy), ground: horizon, size: own, foe: visualSize(enemy), dir: actor.act.dir, time: this.clock, cel: n => creature(skin, "pose-c", n - 1),
+        drawClones(ctx, { act: actor.act, home: screenX(combatPose(actor).x) + inward(actor), x: screenX(actor.act.aimX) + inward(enemy), ground: horizon, size: own, foe: visualSize(enemy), dir: actor.act.dir, time: this.clock, cue: this.mine(enemy) && this.free(enemy, "strike") ? (next => next && next.wait <= SWAT.see && !actor.act.tried?.[next.n] ? { ...SWAT, wait: next.wait } : null)(nextShadow(actor.act)) : null, cel: n => creature(skin, "pose-c", n - 1),
           stamp: (image, x, y, tall, side, rot) => { ctx.save(); ctx.translate(x, y - tall * .3); ctx.rotate(rot * side); ctx.translate(0, tall * .3); drawCel(ctx, image, MONARI_FRAME, 0, 0, tall, side); ctx.restore(); } });
       }
       for (const e of actor.echoes || []) drawLiveActionFX(ctx, fxArgs({ ...actor, act: e.act }, enemy));
@@ -1228,7 +1274,20 @@ export class Duel {
       const act = this.bodyPose(actor, enemy, skinOf(actor)), code = act && act.clip.slice(-1) + (act.frame + 1), tip = act && (mouthOf(skinOf(actor), code) || tipOf(skinOf(actor), code)), cel = visualSize(actor), side = actor === this.p ? 1 : -1;
       drawTether(ctx, screenX(combatPose(actor).x) + inward(actor) + side * (tip?.x ?? .25) * cel, horizon - (tip?.up ?? .45) * cel, screenX(combatPose(enemy).x) + inward(enemy), horizon - rise(enemy) - visualSize(enemy) * .36, size, this.clock, true);
     }
+    // Black fire is one river, however many times it hits (fx/hellfire.js).
+    const rivers = this.rivers ||= new Map(), black = act => act?.hue === "black" && act.kind === "projectile" && (act.technique?.motion || act.motion) === "breath";
+    for (const actor of [this.p, this.e]) if (black(actor.act) && !rivers.has(actor.act) && actor.act.shotIndex > 0) rivers.set(actor.act, { actor });
+    for (const shot of this.projectiles) if (black(shot.action) && !shot.reflected && !rivers.has(shot.action)) rivers.set(shot.action, { actor: shot.actor });
+    for (const [act, river] of rivers) {
+      const mine = this.projectiles.filter(s => s.action === act && !s.reflected), foe = river.actor === this.p ? this.e : this.p, tools = { screenX, inward, rise, horizon, size, enemy: foe };
+      const seen = mine.map(s => this.flightOf(s, screenX(s.x), horizon - s.y * span, span * s.radius, tools)), from = mine.find(s => s.seen)?.seen; if (from) river.from = from;
+      river.state = hellFlow(river.state, { shots: seen.map(f => f.k ?? 1), more: river.actor.act === act && act.shotIndex < act.shots.length, landed: act.landed || act.contactLost, dt: Math.min(.05, Math.max(0, this.clock - (river.at ?? this.clock))) }); river.at = this.clock;
+      if (river.state.over || !river.from) { if (river.state.over || river.actor.act !== act && !mine.length) rivers.delete(act); continue; }
+      const own = visualSize(river.actor);
+      drawHellRiver(ctx, { ...river.from, tx: screenX(combatPose(foe).x) + inward(foe), ty: horizon - rise(foe) - visualSize(foe) * .36, ...river.state, size: Math.max(size * .62, own * .60), time: this.clock, girth: act.technique?.girth ? act.technique.girth * 1.5 : .8 });
+    }
     for (const shot of this.projectiles) {
+      if (black(shot.action) && !shot.reflected) continue;
       if (shot.orb === "beam" || shot.orb === "ray") { beam(shot, 1); continue; }
       const x = screenX(shot.x), y = horizon - shot.y * span, r = span * shot.radius;
       const flight = this.flightOf(shot, x, y, r, { screenX, inward, rise, horizon, size, enemy: shot.actor === this.p ? this.e : this.p });

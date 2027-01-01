@@ -1,3 +1,4 @@
+import { backAt } from "./ambush.js";
 import {techniqueIdentity} from './technique-identity.js';
 import {surveyMonari} from './survey-species.js';
 import { CHARGED_SPEC, BURST_SPEC } from "./archetypes.js";
@@ -63,7 +64,7 @@ export function attackKind(actor, action) {
 }
 export function evading(actor) {
   // A Monari that runs as a shadow (`blink`) isn't there until it comes back up.
-  return actor.act?.move === "step" && actor.act.t >= COMBAT.stepStart && actor.act.t <= COMBAT.stepEnd || Boolean(actor.act?.technique?.blink && actor.act.phase === "approach");
+  return actor.act?.move === "step" && actor.act.t >= COMBAT.stepStart && actor.act.t <= COMBAT.stepEnd || Boolean(actor.act?.technique?.blink && (actor.act.phase === "approach" || actor.act.technique.behind && Math.abs(actor.act.t / actor.act.duration - backAt(actor.act)) < .06));
 }
 export function combatPose(actor) {
   const a = actor.act;
@@ -73,7 +74,8 @@ export function combatPose(actor) {
   if (a) {
     const t = clamp(a.t / a.duration, 0, 1);
     if (a.kind === "melee") {
-      if (Number.isFinite(a.positionX)) {
+      if (a.technique?.behind) x = a.phase === "attack" && t >= backAt(a) ? actor.homeX : a.positionX;
+      else if (Number.isFinite(a.positionX)) {
         const end = a.contacts?.at(-1) ?? a.contact;
         // After the rush of a Soul Burst it springs back to its own side for what comes next.
         const back = a.finale?.length ? ease((t - end - .04) / Math.max(.06, a.finale[0].at - end - .07)) : ease((t - end - .08) / Math.max(.08, 1 - end - .08));
