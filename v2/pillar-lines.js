@@ -265,7 +265,7 @@ export const PILLAR_LINES = {
     coverage: [["Stone", "ram"], ["Flora", "claws"], ["Steel", "claws"], ["Stone", "field"]], finish: ["storm", "crimson", ["flame", "shade"], ["FOREST", "FIRE"]],
     look: { style: "lava", muzzle: .27, home: "fire" }, feet: 2.9,
     stages: [["smolderoar", "Smolderoar", "A teenager. It runs everywhere, and it answers every question with a roar.", 4.3, { stats: { speed: 1.28 } }],
-      ["ursinferno", "Ursinferno", "When it stands up, the forest goes quiet. It has never had to roar twice.", 9.2, { stats: { attack: 1.14, defense: 1.1, speed: .82 } }]],
+      ["ursinferno", "Ursinferno", "When it stands up, the forest goes quiet. It has never had to roar twice.", 7.5, { stats: { attack: 1.14, defense: 1.1, speed: .82 } }]],
   }),
   ossiflare: line("winged", {
     name: "Ossiflare", elements: ["Dark", "Fire"], role: "Grave fire", taxonomy: "Fiend", color: "#ff4b2b", fx: "crimson", archetype: "Special", tempo: 3.8, body: { hand: "claw", second: "lunge.horn", last: "a5.sweep.tail", dive: "claw" },
@@ -308,7 +308,7 @@ export const PILLAR_LINES = {
       ["last-flash", 48, "Last Flash", "Thunder", 47, 34, 10, "rush", "Two lines in the air, a red one and a yellow one. They meet where the opponent is standing. It hits as whichever hurts more.", { twin: "Fire", contacts: [.44], duration: 1.25, profile: { approachSpeed: 2.3 }, track: "a6 a1 | a3 dash | a3 | b2.lunge.claw | b8" }]],
     coverage: [["Dark", "claws"], ["Wind", "ram"], ["Light", "bolt"], ["Steel", "claws"]], finish: ["rush", "thunder", ["bolt", "flame"], ["RED", "LIGHTNING"]],
     look: { style: "thunder", muzzle: .30, home: "thunder" }, feet: 3.3,
-    stages: [["voltraze", "Voltraze", "It grew up, and it got calmer. That’s the part that should worry you.", 5.7, { stats: { attack: 1.06, speed: 1.14 } }]],
+    stages: [["voltraze", "Voltraze", "It grew up, and it got calmer. That’s the part that should worry you.", 5, { stats: { attack: 1.06, speed: 1.14 } }]],
   }),
   // ── Rayne, Dark
   ragrin: line("fists", {

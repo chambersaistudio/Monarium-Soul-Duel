@@ -3,6 +3,8 @@ import './balance-dom.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {ids,monari} from '../v2/data.js';import {codexEntryView} from '../v2/rpg-views.js';import {createCampaign,selectStarter,joinPartner} from '../v2/campaign.js';
 import {rated,sheetAtLevel,totalOf,STATS} from '../v2/stat-sheet.js';import {highestStage} from '../v2/stages.js';import {tierOf} from '../v2/rarity.js';
+import {setAdmin} from '../v2/viewer.js';
+setAdmin(true); // every stage is open to an admin
 test('all stats in the Codex are the ones at level 100, and it says so',()=>{
  const save:any=createCampaign();selectStarter(save,'umbrelette');for(const id of ids)joinPartner(save,id,12);const none:any=createCampaign();
  for(const id of ids){let before=0;for(let stage=1;stage<=highestStage(id);stage++){

@@ -16,8 +16,8 @@ export function codexForms(save,state={}) {
 }
 const inDex=(entry,{element='',rarity=''})=>(!element||entry.elements.includes(element))&&(!rarity||rarityOf(entry.id)===rarity);
 // How many there are of an element, a rarity, or both: every stage, and whole families.
-export function dexCount({element='',rarity=''}={}) {
-  const found=DEX.filter(entry=>inDex(entry,{element,rarity}));
+export function dexCount({element='',rarity=''}={},book=DEX) {
+  const found=book.filter(entry=>inDex(entry,{element,rarity}));
   return {count:found.length,lines:new Set(found.map(entry=>entry.id)).size};
 }
 export function orderedPartners(save) {

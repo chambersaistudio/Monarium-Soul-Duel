@@ -10,6 +10,8 @@ import {teamView,partnerView,codexEntryView,codexView} from '../v2/rpg-views.js'
 import {ids} from '../v2/data.js';
 import {canonicalText,normalizeDisplayTree,protectDisplayVocabulary} from '../v2/vocabulary.js';
 import {assertPlayerVocabulary} from './player-vocabulary.mjs';
+import {setAdmin} from '../v2/viewer.js';
+setAdmin(true); // an admin sees the whole Codex; tools/player-view.test.ts looks at it as a player
 Object.assign(globalThis,{Image:class{},Audio:class{play(){return Promise.resolve()}pause(){}},document:{addEventListener(){}}});
 let Duel:any;before(async()=>{({Duel}=await import('../v2/duel.js'));});
 const fresh=(id='droplet')=>{const s=createCampaign();selectStarter(s,id);return s;};

@@ -41,3 +41,11 @@ Bag is an explicit empty inventory in this checkpoint. It does not grant potions
 - Launch view: Settings, "Hide what you haven't found". Off for the demo. At launch `launchView()` should default to on; unmet people and Monari are then black silhouettes named "???".
 - Lessons: four starting moves at 1, 3, 7 and 10, then one move every five levels from 15 (`v2/learnsets.js`). The energy swords come at 20. A move that already sits in a slot wakes up there and asks nothing.
 - Official group name: **Crystal Beast** (Stone plus one more element), chosen by the creator.
+
+## What a player sees, and what an admin sees (3.37)
+
+- `launchView()` in `v2/viewer.js` is true for everybody without an admin account, guests included. Any new screen that lists Monari asks `isHidden(save, id, stage, open)` first.
+- Unmet Monari are left out, never shown as a shape. `save.seen` has the lines that were met, `save.seenStages` the highest stage that was fought.
+- Practice uses `practicePool()`: six from the start, then everybody met in any save slot on the device. Moves and levels have no limit.
+- An admin is an account with `{ "role": "admin" }` in its public metadata in Clerk (Dashboard → Users). It only changes what is shown. Settings then has "See it like a player".
+- `tools/player-view.test.ts` checks all of this.

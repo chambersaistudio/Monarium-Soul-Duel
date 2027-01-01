@@ -14,6 +14,8 @@ import {BONDERS} from '../v2/bonders.js';
 import {PILLARS} from '../v2/story/cast.js';
 import {usesBlades} from '../v2/fx/water-blades.js';
 import {STAGE_TRACKS} from '../v2/team-lines.js';
+import {setAdmin} from '../v2/viewer.js';
+setAdmin(true); // an admin sees the whole Codex; tools/player-view.test.ts looks at it as a player
 const events:any={hint(){},finish(){}};
 const make=(p='miko',e='lambeau',more:any={})=>{const d:any=new Duel(p,e,'practice',events,[],{random:()=>.5,...more});d.ai=Infinity;d.started=true;return d;};
 const run=(d:any,s:number)=>{for(let i=0;i<Math.round(s*120);i++)d.update(1/120);};

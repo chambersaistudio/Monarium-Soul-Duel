@@ -7,6 +7,8 @@ import { fullTotal } from '../v2/stat-sheet.js';
 import { DEX_ELEMENTS, codexForms, dexCount } from '../v2/rpg.js';
 import { codexView } from '../v2/rpg-views.js';
 import { validateRarities } from '../server/src/monariDesign.js';
+import {setAdmin} from '../v2/viewer.js';
+setAdmin(true); // an admin sees the whole Codex; tools/player-view.test.ts looks at it as a player
 test('everybody has a rarity, and is worth exactly what it says when fully grown', () => {
   for (const id of ids) { assert.ok(RARITIES.includes(rarityOf(id)), id); assert.equal(fullTotal(id, monari[id].stats), tierOf(id).total, id); }
   for (let i = 1; i < TIERS.length; i++) assert.ok(TIERS[i].total > TIERS[i - 1].total);

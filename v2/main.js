@@ -20,7 +20,8 @@ import {equipTechnique,knows,moveLibrary} from "./loadouts.js";
 import {ITEMS,duelItems,giveItems,healedTo,held,itemName,itemSVG,pickUp,spoils,takeItem,whyNotUse} from "./items.js";
 import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
-import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,launchView,setLaunchView,SPOTS} from "./menu-views.js";
+import {menuView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
+import {launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
@@ -82,7 +83,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.36";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.37";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -326,7 +327,9 @@ function soundButton() {
     soundEnabled() ? "sound" : "mute",
   );
 }
+let titleFor = null;
 function title() {
+  titleFor = launchView();
   useMode("title");
   field = null;
   duel = null;
@@ -346,8 +349,7 @@ function title() {
     (accountsOn ? button("online", "Play online", "ghost", "burst") : "") +
     button("practice", "Practice duel", "ghost", "swords") +
     button("codex", "Codex", "ghost", "book") +
-    button("erix-test", "Challenge Erix", "ghost", "crest") +
-    button("scenes", "Watch scenes", "ghost", "play") +
+    (launchView() ? "" : button("erix-test", "Challenge Erix", "ghost", "crest") + button("scenes", "Watch scenes", "ghost", "play")) +
     "</div></div></main>" +
     '<footer class="cover-foot"><span><b>◆</b> CHAMBERS AI STUDIO ORIGINAL</span><span>' + BUILD + '</span></footer>';
 }
@@ -381,7 +383,7 @@ function reloadSlot() { slot = lastSlot(disk); save = load(); commitSave = write
 const accountHooks = { disk, playing: n => n === slot && mode !== "title",
   // Signed in: straight on to the player name, when there is none yet.
   onDoor: inside => { if (!inside) wantOnline = false; if (inside && mode === "title" && !panel) wantOnline ? onlinePanel() : accountPanel(); }, onPlaced: n => { if (mode === "title") { if (n === slot || !save) reloadSlot(); if (!panel) title(); } },
-  onChange: now => { if (mode === "title") { const box = document.getElementById("account-chip"); if (box) box.innerHTML = accountChip(now) + soundButton(); if (panel === "account" && !overlay.querySelector("#player-name:focus")) accountPanel(); if (now.questions.length && !panel) keepPanel(); else if (now.cloud !== "saving") onlineAtStart(); } else if (now.cloud === "ask" && !accountHooks.told) { accountHooks.told = true; hint("This game was also played on another device. The title screen lets you choose."); } } };
+  onChange: now => { if (mode === "title") { const box = document.getElementById("account-chip"); if (box) box.innerHTML = accountChip(now) + soundButton(); if (panel === "account" && !overlay.querySelector("#player-name:focus")) accountPanel(); if (now.questions.length && !panel) keepPanel(); else if (now.cloud !== "saving") onlineAtStart(); if (!panel && titleFor !== launchView()) title(); } else if (now.cloud === "ask" && !accountHooks.told) { accountHooks.told = true; hint("This game was also played on another device. The title screen lets you choose."); } } };
 // Load, start and delete games. `fresh` lists the same slots with starting over in mind.
 function slotScreen(starting = false) {
   const slots = listSlots(disk), full = slots.every(s => s.save);
@@ -452,7 +454,10 @@ function story(id, speaker, text, done, cta = "Continue", extra = "", level = 1)
 const PRACTICE_KEY='monarium:first-rift:practice-settings';
 let practiceConfig;try{practiceConfig=practiceSettings(JSON.parse(localStorage.getItem(PRACTICE_KEY)||'{}'));}catch{practiceConfig=practiceSettings();}
 let practiceMatch=null;
-const otherThan=id=>{const pool=ids.filter(other=>other!==id);return pool[Math.floor(Math.random()*pool.length)];};
+// Who can be picked for practice: everybody for an admin, and for a player whoever they have met (viewer.js).
+const practiceIds=()=>practicePool(listSlots(disk).map(s=>s.save).concat(save||[]));
+const otherThan=id=>{const pool=practiceIds().filter(other=>other!==id);return pool[Math.floor(Math.random()*pool.length)];};
+const practiceRival=id=>{const rival=rivalPick(id);return practiceIds().includes(rival)?rival:otherThan(id);};
 const practiceChoice=id=>({loadouts:{[id]:practiceLoadout(id,localStorage)},known:{[id]:practiceKnown(id)},abilities:{[id]:practiceAbility(id,localStorage).id}});
 // Swap moves before a practice duel, or in the middle of one without a restart.
 function practiceMoves(id,slot=0,filter="All",back=closePanel,backLabel="Back to the duel",scroll=0){
@@ -471,7 +476,7 @@ function practiceMoves(id,slot=0,filter="All",back=closePanel,backLabel="Back to
  },{back,backLabel});
  overlay.querySelector(".sheet").scrollTop=scroll;
 }
-function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
+function practiceSetup(player,enemy=practiceRival(player),during=false,open=false){
  const mine=practiceTechniques(player,localStorage);
  warmDuel(player,mine);warmDuel(enemy,monari[enemy].techniques);
  const view=matchupView(player,enemy);
@@ -488,7 +493,7 @@ function practiceSetup(player,enemy=rivalPick(player),during=false,open=false){
  },{back:during?()=>{closePanel();pause();}:()=>pick('practice'),backLabel:during?'Back to pause':'Back to fighters'});
  if(open)overlay.querySelector('.practice-options').open=true;
  mountLevelStats(overlay,()=>{practiceConfig=readPracticeView(overlay);try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practiceConfig));}catch{}});
- mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids,value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
+ mountMonariPicker(overlay.querySelector('#practice-opponent'),{ids:practiceIds(),value:enemy,label:'opponent Monari',onChange:next=>{practiceConfig=readPracticeView(overlay);practiceSetup(player,next,during);}});
 }
 function pick(kind) {
   pickerKind = kind;
@@ -500,7 +505,7 @@ function pick(kind) {
       (kind === "bond" ? "Choose your partner" : "Choose your fighter") +
       "</h2></div>" +
       '</div><div class="pick-list">' +
-      (kind === "bond" ? starterIds : ids)
+      (kind === "bond" ? starterIds : practiceIds())
         .map((id) => {
           const m = monari[id];
           return (
@@ -520,7 +525,7 @@ function pick(kind) {
           );
         })
         .join("") +
-      "</div>",
+      "</div>" + (kind === "practice" && launchView() ? '<p class="pick-more">Meet more Monari in the story and you can play as them here.</p>' : ""),
     (act) => {
       if (act === "close") return closePanel();
       if (!act.startsWith("select-")) return;
@@ -529,7 +534,7 @@ function pick(kind) {
       chime();
       if (pickerKind === "practice" || pickerKind === "erix-test") {
         closePanel();
-        practiceSetup(id, pickerKind === "erix-test" ? "uvee" : rivalPick(id));
+        practiceSetup(id, pickerKind === "erix-test" ? "uvee" : practiceRival(id));
         return;
       }
       closePanel();confirmStarter(id);
@@ -616,7 +621,7 @@ function offerWild(){
   if(panel||!save.renzoDone||save.map==="town")return;
   const record=rollEncounter(save.map,Math.random,Boolean(field&&inDeep(save.map,field.pos.x,field.pos.y)));if(!record)return;
   record.level=wildLevel(save.map,record.level,save.partners[save.active].level);
-  if(!save.seen.includes(record.id))save.seen.push(record.id);persist();
+  meetMonari(save,record.id);persist();
   const leave=()=>{if(field){field.encounterPending=false;field.encounterDistance=0;field.encounterGrace=4;}closePanel();};
   const tier=tierOf(record.id),rank=["Common","Rare","Super Rare","Ultra Rare","Legendary"].indexOf(rarityOf(record.id));
   if(rank>=2)(rank>2?[523,659,784,1047,1319,1568]:[659,784,988]).forEach((p,i)=>setTimeout(()=>note(p,.5,.05,"sine"),i*(rank>2?120:90)));
@@ -890,7 +895,7 @@ function codex(){
     if(act.startsWith("element-")){const pick=act.slice(8);codexState.element=pick===codexState.element?"":pick;codex();}
     if(act.startsWith("rarity-")){const pick=act.slice(7);codexState.rarity=pick===codexState.rarity?"":pick;codex();}
   },mode==="field"?{back:startMenu,backLabel:"Back to the menu"}:{});
-  overlay.querySelector("#codex-search").addEventListener("input",event=>{
+  overlay.querySelector("#codex-search")?.addEventListener("input",event=>{
     codexState.search=event.target.value;
     overlay.querySelector("#codex-results").innerHTML=codexCards(save,codexState);
   });
@@ -1052,7 +1057,7 @@ function startBattle(id, enemy, kind, record=null) {
     if(!ready.length){recover();return;}
     if(!ready.includes(id))id=save.active=ready[0];
     record=encounterOptions(save,kind,record);enemy=record?.id||enemy;if(record)record.gender||=rollGender(enemy);
-    if(!save.seen.includes(enemy))save.seen.push(enemy);persist();
+    meetMonari(save,enemy);persist();
   }
   const setup=training?.config||practiceConfig;if(kind==="practice"&&!training)practiceMatch={player:id,enemy,settings:structuredClone(practiceConfig)};
   useMode("battle");

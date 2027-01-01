@@ -478,3 +478,10 @@
 /* Two elements on one move sit side by side, each a little smaller. */
 .el-pair{display:inline-flex;gap:3px;flex:none}.mv-band .el-pair{gap:2px}
 .mv-band .el-pair .el-mark{width:16px;height:16px;box-shadow:0 0 0 1px var(--el)}.mv-band .el-pair .el-mark img{width:11px!important;height:11px!important}
+/* What a player hasn't met yet: a question mark, never a shape. */
+.face.is-more{font:400 19px/1 var(--display);font-style:normal;color:#c9b6ff;border:2px dashed #ffffff33}.more-note{align-self:center;color:#c9c1ee;font-weight:700}
+#overlay .dex-stage.is-unknown{display:grid;justify-items:center;align-content:center;gap:4px;padding:6px 12px;border-style:dashed;color:#c9b6ff}.dex-stage.is-unknown i{font:400 30px/1 var(--display)}
+.dex-more{grid-column:1/-1;text-align:center}
+.pick-more{margin:12px 0 0;text-align:center;color:#c9c1ee;font-weight:700}
+/* A new player's title screen has two buttons here: each name on one line. */
+.sub-actions .ghost span{white-space:nowrap}

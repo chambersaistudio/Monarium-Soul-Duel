@@ -2,6 +2,7 @@
 // passwords and Google belong to Clerk and never pass through the game. Without a key
 // (VITE_CLERK_PUBLISHABLE_KEY) all of this is switched off and nothing is loaded.
 import { ART_API } from './art-settings.js';
+import { adminAccount, setAdmin } from './viewer.js';
 import { createSync } from './cloud-sync.js';
 import { closeDoor, doorOpen, doorWanted, openDoor, showDoor } from './account-door.js';
 const KEY = (import.meta.env?.VITE_CLERK_PUBLISHABLE_KEY || '').trim();
@@ -26,6 +27,7 @@ async function api(method, path, body, keepalive = false) {
 }
 async function arrive() {
   const id = clerk.user?.id || ''; if (id && doorOpen()) closeDoor(true);
+  setAdmin(adminAccount(clerk.user));
   if (id === account.id && account.state !== 'loading') return;
   account.id = id; account.name = ''; account.questions = [];
   if (!id) { account.state = 'out'; account.sync = null; account.cloud = ''; tell(); return; }
