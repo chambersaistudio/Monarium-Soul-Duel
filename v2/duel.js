@@ -946,7 +946,7 @@ export class Duel {
     if (actor.formTime > 0) { ctx.shadowColor = "#d29aff"; ctx.shadowBlur = Math.max(7, size * .03); }
     if (stepsAbove(actor)) { ctx.shadowColor = monari[actor.id].color; ctx.shadowBlur = Math.max(6, size * (.022 + .008 * Math.sin(this.clock * 5))); }
     if (armorActive(actor.act)) { ctx.shadowColor = "#ffe5a0"; ctx.shadowBlur = Math.max(5, size * .025); }
-    const shell = shellStrength(actor.act), wrap = front => { ctx.save(); ctx.scale(dir * size, size); drawShell(ctx, actor.act.technique.shell, Math.min(.62, head?.up ?? .5), this.clock, shell, front); ctx.restore(); };
+    const shell = shellStrength(actor.act), wrap = front => { ctx.save(); ctx.scale(dir * size, size); drawShell(ctx, actor.act.technique.shell, Math.min(.62, head?.up ?? .5), this.clock, shell, front, skinOf(actor), pose.clip?.slice(-1) + (pose.frame + 1)); ctx.restore(); };
     const stamp = (back, alpha) => {
       ctx.save();
       ctx.globalAlpha *= alpha;
@@ -1032,10 +1032,12 @@ export class Duel {
         if (!id) continue;
         const img = personStill(id);
         if (!img) continue;
+        // A health card that stands at the edge (main.js, clearCards) gets its place beside them.
+        const seat = px < .5 ? this.p : this.e, cx = w * px + (seat.cardUp ? (px < .5 ? 1 : -1) * Math.min(34, w * .042) : 0);
         ctx.fillStyle = "rgba(38,32,61,.22)";
         ctx.beginPath();
         ctx.ellipse(
-          w * px,
+          cx,
           behind,
           coachH * 0.13,
           coachH * 0.024,
@@ -1044,7 +1046,7 @@ export class Duel {
           Math.PI * 2,
         );
         ctx.fill();
-        drawCel(ctx, img, BONDER_FRAME, w * px, behind, coachH);
+        drawCel(ctx, img, BONDER_FRAME, cx, behind, coachH);
       }
     }
     // How far up somebody is drawn. A small screen has less sky, so the climb is shorter there.

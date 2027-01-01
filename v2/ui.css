@@ -412,18 +412,22 @@
 
 /* A giant in landscape: its card is an L at the edge of the screen, out of the way of its head (main.js, clearCards). */
 @media(orientation:landscape) and (max-height:560px){
- .battle-head .fighter-status.stands{isolation:isolate;align-self:start;margin-left:calc(-1*min(12px,env(safe-area-inset-left)));--long:min(132px,34vh);position:relative;justify-self:start;width:max-content;min-width:0;max-width:none;overflow:visible;padding:2px 8px 2px 3px!important;gap:5px}
+ .battle-head .fighter-status.stands{isolation:isolate;align-self:start;margin-left:calc(-1*min(12px,env(safe-area-inset-left)));--long:min(104px,27vh);position:relative;justify-self:start;width:max-content;min-width:0;max-width:none;overflow:visible;padding:2px 8px 2px 3px!important;gap:5px}
  .battle-head .fighter-status.stands.foe{justify-self:end;margin-left:0;margin-right:calc(-1*min(12px,env(safe-area-inset-right)));padding:2px 3px 2px 8px!important}
  .battle-head .stands .fighter-readout{display:flex;align-items:center;flex:none;width:auto}
  .battle-head .stands .fighter-readout>strong{display:none}
  .battle-head .stands .partner-levels{margin:0}
- .battle-head .stands::after{content:"";position:absolute;z-index:-1;left:-2px;top:calc(100% - 9px);width:24px;height:calc(var(--long) + 19px);border:2px solid var(--rim);border-top:0;border-radius:0 0 13px 13px;background:#130f2bd9}
+ .battle-head .stands::after{content:"";position:absolute;z-index:-1;left:-2px;top:calc(100% - 9px);width:24px;height:calc(var(--long) + 16px);border:2px solid var(--rim);border-block:0;background:#130f2bd9}
  .battle-head .stands.foe::after{left:auto;right:-2px;width:54px}
- .battle-head .stands .fighter-readout :is(.hp,small,.live-sync){position:absolute;left:3px;top:calc(100% + var(--long) + 2px);width:var(--long);height:14px;max-width:none;margin:0!important;box-sizing:border-box;transform-origin:0 0;transform:rotate(-90deg);line-height:14px!important}
- .battle-head .stands.foe .fighter-readout :is(.hp,small,.live-sync){left:calc(100% - 17px)}
- .battle-head .stands .fighter-readout small:not(.x){text-align:right;padding-right:6px;font-size:10px}
- .battle-head .stands .fighter-readout .live-sync:not(.x){text-align:left;padding-left:6px;font-size:10px}
+ .battle-head .stands .hp{position:absolute;left:3px;top:calc(100% + var(--long) + 2px);width:var(--long);height:14px;margin:0;transform-origin:0 0;transform:rotate(-90deg)}
+ .battle-head .stands.foe .hp{left:calc(100% - 17px)}
+ /* The foot of the L: health, and Sync under it, read from left to right. */
+ .battle-head .stands .fighter-readout :is(small,.live-sync):not(.x){position:absolute;left:-2px;top:calc(100% + var(--long) + 6px);box-sizing:border-box;min-width:62px;height:16px;margin:0;padding:2px 7px 0;border:2px solid var(--rim);border-bottom:0;border-radius:0 9px 0 0;background:#130f2bed;font-size:11px;line-height:13px;text-align:left;text-shadow:none;overflow:visible}
+ .battle-head .stands .fighter-readout .live-sync:not(.x){top:calc(100% + var(--long) + 21px);height:17px;padding:0 7px 2px;border:2px solid var(--rim);border-top:0;border-radius:0 0 9px 9px;font-size:10px}
+ .battle-head .stands.foe .fighter-readout :is(small,.live-sync):not(.x){left:auto;right:-2px;text-align:right}
+ .battle-head .stands.foe .fighter-readout small:not(.x){border-radius:9px 0 0 0}
  .battle-head .stands .foe-meters{position:absolute;left:calc(100% - 47px);top:calc(100% + var(--long) + 2px);width:var(--long);height:27px;display:grid;grid-template-columns:1fr!important;gap:3px!important;transform-origin:0 0;transform:rotate(-90deg)}
+ .battle-head .stands .foe-meter em{display:none}
  .battle-head .stands .live-marks{left:30px!important;top:calc(100% + 4px)}.battle-head .stands.foe .live-marks{left:auto!important;right:60px!important}
  .battle-head.online .stands.foe .owner{top:3px;right:calc(100% + 6px);max-width:150px}
 }
@@ -435,3 +439,22 @@
 .arch-sheet{display:grid;justify-items:center;gap:10px;text-align:center}.arch-sheet>i{width:58px;height:86px;border-radius:50%;border:3px solid #b9ccff88;background:radial-gradient(circle at 50% 55%,#5f78d833,#1a1440 72%)}.arch-sheet.is-open>i{border-color:#ffe7a0;background:radial-gradient(circle at 50% 55%,#fff,#ffe08a 18%,#7d52d6 55%,#2d1a72 82%);box-shadow:0 0 34px #ffdf8a88}
 .arch-sheet blockquote{margin:0;padding:12px 16px;border-radius:14px;background:#0c092099;box-shadow:inset 0 0 0 1px #ffffff22;font-size:16px;line-height:1.45;text-align:left;text-wrap:pretty}.arch-sheet p{margin:0;text-wrap:pretty}.arch-sheet small{color:#ffe2a4;font-weight:800}
 @media(prefers-reduced-motion:reduce){.result-art::after{animation:none!important}}
+/* A phone held sideways: the dock has one size, whatever the screen was a moment ago. Safari keeps
+   the height a button had upright, and everybody stands on the top edge of the dock. */
+@media(orientation:landscape) and (max-height:520px){
+ .battle-deck{grid-template-columns:140px minmax(0,470px) 62px;padding-top:0}
+ .battle-deck .dock-center{align-self:end;height:84px;display:flex;flex-direction:column;justify-content:flex-end}
+ .battle-deck .energy{flex:none;height:24px;margin:0 0 4px;grid-auto-rows:24px;grid-template-rows:24px}
+ .battle-deck :is(.aura-meter,.soul-meter){box-sizing:border-box;height:24px;min-height:0;max-height:24px}
+ .battle-deck .techs{flex:none;width:100%;height:56px;margin:0;grid-template-rows:56px;grid-auto-rows:56px;gap:7px}
+ .battle-deck .technique{box-sizing:border-box;height:56px;min-height:0;max-height:56px;padding:2px 3px;gap:0;overflow:hidden}
+ .battle-deck .technique strong{font-size:13px;line-height:1.02}
+ .battle-deck .utility-controls{align-self:end;height:106px;grid-template-columns:82px 48px;grid-template-rows:49px 49px;gap:8px 8px;padding-bottom:0}
+ .battle-deck .utility-controls .battle-circle{box-sizing:border-box;width:46px;max-width:46px;height:46px;min-height:0;padding:2px}
+ .battle-deck .utility-controls .battle-circle.basic{width:80px;max-width:80px;height:80px}
+ .battle-deck .utility-controls .battle-circle:not(.basic){justify-content:flex-start;padding-top:5px}.battle-deck .utility-controls .battle-circle:not(.basic)>small{bottom:-7px}
+ .battle-deck .utility-controls .hold-hint{font-size:8px;letter-spacing:-.01em}
+ .battle-deck .utility-controls .battle-circle>svg{width:15px;height:15px}.battle-deck .utility-controls .battle-circle.basic>svg{width:23px;height:23px}
+ .battle-deck .relay-controls{align-self:end;max-height:118px}
+ .battle-deck .relay-controls .battle-circle{box-sizing:border-box;height:54px;min-height:0;max-height:54px}
+}

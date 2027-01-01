@@ -1588,6 +1588,7 @@ window.addEventListener("pagehide", persist);
 window.addEventListener("contextmenu", (e) => {
   if (e.target.closest("#app")) e.preventDefault();
 });
+let sideways = null;
 function resize() {
   if (width !== app.clientWidth || height !== app.clientHeight) cancelInput();
   width = app.clientWidth;
@@ -1604,6 +1605,8 @@ function resize() {
   ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
+  // Turned over in the middle of a duel: the buttons are made again, so none of them keeps its old size.
+  const way = width > height; if (way !== sideways) { sideways = way; if (mode === "battle" && duel && !movie && screen.querySelector(".battle-deck")) { renderBattleHUD(); lastHud = ""; } }
 }
 new ResizeObserver(resize).observe(app);
 // Turning an iPhone can leave the page pushed up by the height of the notch, and

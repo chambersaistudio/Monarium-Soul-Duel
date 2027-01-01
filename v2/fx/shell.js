@@ -20,11 +20,19 @@ function pressure(c, tall, time, k, front) {
   }
   c.restore();
 }
-// Phoenix Rush: the fire has a beak, two wings and a tail, and somebody is inside it.
+// Phoenix Rush: the fire has two wings, a tail and a beak. The head in it is the real one (the
+// creator's rule): only the beak sits in front of its nose. [forward, up, size of the beak], in
+// the flying pose b7.
+const NOSE = { lavyke: [.355, .235, .17], volkrax: [.352, .158, .13], volkarax: [.415, .152, .14] };
+function beak(c, [x, up, s], k) {
+  c.save(); c.globalAlpha *= Math.min(1, k * 1.6); c.translate(x, -up); c.lineJoin = "round";
+  for (const [q, color] of [[1.18, BIRD[0]], [1, BIRD[1]], [.76, BIRD[2]], [.46, BIRD[3]]]) { c.beginPath(); c.moveTo(-s * .22 * q, -s * .50 * q); c.quadraticCurveTo(s * .82 * q, -s * .52 * q, s * 1.20 * q, s * .52 * q); c.quadraticCurveTo(s * .72 * q, s * .10 * q, s * .04, s * .22 * q); c.quadraticCurveTo(s * .16, -s * .12, -s * .22 * q, -s * .50 * q); c.closePath(); c.fillStyle = color; c.fill(); }
+  c.restore();
+}
 const BIRD = ["#8f1604", "#ff5a12", "#ffb52e", "#fff3b4"];
 function feathered(c, side, r, beat, k) {
   // One wing: five long feathers of fire out of the shoulder, sweeping back.
-  for (let i = 5; i >= 0; i--) { const a = side * ((side < 0 ? 1.62 : 1.12) - i * .19) + side * beat * (1 - i * .07), long = r * ((side < 0 ? 3.3 : 2.3) - i * .30), bx = r * (side < 0 ? .25 : -.05) - i * r * .12; c.save(); c.translate(bx, side * r * .28); c.rotate(Math.PI - a); BIRD.forEach((color, n) => { const l = long * (1 - n * .15) * k, w = r * (.27 - n * .06); c.beginPath(); c.moveTo(0, -w * .5); c.bezierCurveTo(l * .35, -w * 1.25, l * .75, -w * .8, l, side * w * .9); c.bezierCurveTo(l * .7, w * .5, l * .3, w * 1.05, 0, w * .5); c.closePath(); c.fillStyle = color; c.fill(); }); c.restore(); }
+  for (let i = 5; i >= 0; i--) { const a = side * ((side < 0 ? 1.45 : 1.12) - i * .19) + side * beat * (1 - i * .07), long = r * ((side < 0 ? 2.9 : 2.2) - i * .30), bx = r * (side < 0 ? .25 : -.05) - i * r * .12; c.save(); c.translate(bx, side * r * .28); c.rotate(Math.PI - a); BIRD.forEach((color, n) => { const l = long * (1 - n * .15) * k, w = r * (.27 - n * .06); c.beginPath(); c.moveTo(0, -w * .5); c.bezierCurveTo(l * .35, -w * 1.25, l * .75, -w * .8, l, side * w * .9); c.bezierCurveTo(l * .7, w * .5, l * .3, w * 1.05, 0, w * .5); c.closePath(); c.fillStyle = color; c.fill(); }); c.restore(); }
 }
 function phoenix(c, tall, time, k, front) {
   const r = tall * .60 * (.5 + .5 * k), flap = Math.sin(time * 15), y = -Math.max(tall * .55, r * .95); c.save(); c.globalAlpha *= Math.min(1, k * 1.6); c.translate(0, y); c.lineJoin = c.lineCap = "round";
@@ -34,19 +42,14 @@ function phoenix(c, tall, time, k, front) {
     for (const q of [-1, 1, 0]) BIRD.forEach((color, n) => { const l = r * (4.1 - Math.abs(q) * .7) * (1 - n * .12), w = r * (.36 - n * .08), sway = Math.sin(time * 9 + q * 2) * r * .18; c.beginPath(); c.moveTo(-r * .4, q * r * .30 - w); c.bezierCurveTo(-l * .4, q * r * .5 - w + sway, -l * .7, q * r * 1.0 - w * .7 - sway, -l, q * r * 1.25 + sway); c.bezierCurveTo(-l * .7, q * r * .9 + w * .8 - sway, -l * .4, q * r * .4 + w + sway, -r * .4, q * r * .30 + w); c.closePath(); c.fillStyle = color; c.fill(); });
     feathered(c, -1, r, .30 * flap, k); BIRD.slice(0, 3).forEach((color, n) => { drop(c, r * (1.16 - n * .10), r * (2.1 - n * .25), flap * r * .05); c.fillStyle = color; c.fill(); });
   } else {
-    c.save(); c.globalAlpha *= .34; drop(c, r, r * 1.9, 0); c.fillStyle = BIRD[1]; c.fill(); c.restore();
+    c.save(); c.globalAlpha *= .20; drop(c, r, r * 1.9, 0); c.fillStyle = BIRD[1]; c.fill(); c.restore();
     feathered(c, 1, r * .86, -.30 * flap, k);
-    // The head out in front: crest, eye, beak.
-    c.save(); c.translate(r * 1.18, -r * .30); for (let i = 0; i < 4; i++) { const a = Math.PI + .25 + i * .32, l = r * (.95 - i * .13); BIRD.slice(0, 3).forEach((color, n) => { const q = l * (1 - n * .2), w = r * (.13 - n * .03); c.save(); c.rotate(a + Math.sin(time * 12 + i) * .06); c.beginPath(); c.moveTo(r * .2, -w); c.quadraticCurveTo(q * .7, -w * 1.3, q, 0); c.quadraticCurveTo(q * .6, w, r * .2, w); c.closePath(); c.fillStyle = color; c.fill(); c.restore(); }); }
-    for (const [q, color] of [[.56, BIRD[0]], [.49, BIRD[1]], [.36, BIRD[2]]]) { c.beginPath(); c.ellipse(0, 0, r * q * 1.1, r * q, .1, 0, TAU); c.fillStyle = color; c.fill(); }
-    for (const [q, color] of [[1.16, BIRD[0]], [1, BIRD[3]]]) { c.beginPath(); c.moveTo(r * .34, -r * .26 * q); c.quadraticCurveTo(r * 1.0 * q, -r * .20, r * 1.12 * q, r * .26 * q); c.quadraticCurveTo(r * .78, r * .10, r * .36, r * .26 * q); c.closePath(); c.fillStyle = color; c.fill(); }
-    c.fillStyle = "#3a0702"; c.beginPath(); c.moveTo(-r * .02, -r * .20); c.lineTo(r * .30, -r * .06); c.lineTo(r * .04, r * .02); c.closePath(); c.fill(); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(r * .11, -r * .075, r * .05, 0, TAU); c.fill(); c.restore();
     for (let i = 0; i < 16; i++) { const q = (rand(i, 5) + time * 1.5) % 1, x = -r * (.6 + 4 * q), py = (rand(i, 6) - .5) * r * (2 + 2 * q); c.globalAlpha = Math.min(1, k * 1.5) * (1 - q); c.fillStyle = i % 2 ? BIRD[3] : BIRD[2]; c.beginPath(); c.arc(x, py, r * (.05 + .06 * rand(i, 7)), 0, TAU); c.fill(); }
   }
   c.restore();
 }
-export function drawShell(c, kind, tall, time, k, front) {
-  if (kind === "phoenix") { phoenix(c, tall, time, k, front); return; }
+export function drawShell(c, kind, tall, time, k, front, skin = "", pose = "") {
+  if (kind === "phoenix") { phoenix(c, tall, time, k, front); if (front && pose === "b7" && NOSE[skin]) beak(c, NOSE[skin], k); return; }
   if (kind === "wind") { pressure(c, tall, time, k, front); return; }
   const [edge, mid, light, white] = INK[kind] || INK.water, r = tall * .62 * (.55 + .45 * k), long = r * (1.2 + 1.7 * k), wave = Math.sin(time * 22) * r * .10;
   c.save(); c.globalAlpha *= Math.min(1, k * 1.5); c.translate(0, -Math.max(tall * .50, r * .92)); c.lineJoin = c.lineCap = "round";
