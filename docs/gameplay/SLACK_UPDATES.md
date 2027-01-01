@@ -207,3 +207,7 @@ Posted in #monarium-game right after the release. Ignirith joins Cade (203 Codex
 ## Dec 31, 2026 · Version 3.29: redraws, Destroyer Thunder, the axe and the giant
 
 Thirteen Monari redrawn in the official Clean Cel Anime style, Arclaw's Destroyer Thunder and purple Soul Burst, Thundrax's tail axe, Lunaire at third-evolution size with Black Hurricane, Obsidian Dive and a reworked Predator Current. 364 of 368 checks pass; the four known crisp art checks remain.
+
+## Dec 31, 2026 · Versions 3.30 and 3.31: black flames, Sea of Lava, wild rarity and the hidden places
+
+Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798773514254019. The rarer a Monari, the harder it is to meet; Ultra Rares live only in five hidden places behind riddles (`MAPS.md`). New moves for Lavyke, InferX, Ignirith, Nebul and Lunaire, dark blade sheets for Umbrevane and Umbralord, four redraws, standing health cards for giants. 3.31.1 gives Hollow Root and Skyrise Garden an Ultra Rare under the rarities chosen in the Studio.

@@ -14,9 +14,9 @@ export const REGIONS = Object.freeze({
  fen:place('fen','Aether Fen',{encounters:[['nimbli',20],['duskhare',24],['zapolotl',25],['lambeau',23],['droplet',8],['gemora',9],['prismaris',7],['wispiki',5],['shadynt',11],['vivix-dark',5],['lunepi',6],['pyrumew',4],['noctyst',4],['ragrin',5],['glacia',2],['mu',1],['shadowkit',24],['cosmit',22],['peblune',18],['frostkit',16],['duskle',14],['noctolin',11],['kryss',11],['lunaraft',10],['mistowl',11],['chronibun',8],['nebul',12],['arclaw',8]],levels:[14,19]}),
  verge:place('verge','Quiet Between'),
  // The hidden places (secrets.js): `home` is the region around them, and its rare ones live here too.
- hollow:place('hollow','Hollow Root',{home:'forest',encounters:[['nimbli',6],['vivix',4]],levels:[22,27]}),
+ hollow:place('hollow','Hollow Root',{home:'forest',encounters:[['nimbli',6],['vivix',4],['wispiki',5]],levels:[22,27]}),
  grotto:place('grotto','Pearl Grotto',{home:'coast',levels:[25,30]}),
- skyrise:place('skyrise','Skyrise Garden',{home:'meadow',levels:[29,34]}),
+ skyrise:place('skyrise','Skyrise Garden',{home:'meadow',encounters:[['prismaris',5]],levels:[29,34]}),
  crown:place('crown','Ember Crown',{home:'ridge',encounters:[['inferx',2]],levels:[34,39]}),
  moonwell:place('moonwell','The Moonwell',{home:'fen',levels:[38,43]}),
 });
@@ -38,7 +38,9 @@ const ODDS={forest:[72,25,3,0],coast:[68,28,4,0],meadow:[64,31,5,0],ridge:[60,34
 // Everybody who can be met on a map right now, with the chance of each: [id, chance, rarity].
 export function wildOf(map,deep=false){
  const r=region(map),home=r.home;if(!home&&!r.encounters)return[];
- const odds=home?deep?ODDS.deep:ODDS.hidden:ODDS[regionId(map)],live=[...(home?REGIONS[home].encounters:[]),...(r.encounters||[])].map(([id,w])=>{const t=RARITIES.indexOf(rarityOf(id));return[id,t>2?Math.sqrt(w):w,t];}).filter(([,,t])=>odds[t]>0);
+ const odds=[...(home?deep?ODDS.deep:ODDS.hidden:ODDS[regionId(map)])],live=[...(home?REGIONS[home].encounters:[]),...(r.encounters||[])].map(([id,w])=>{const t=RARITIES.indexOf(rarityOf(id));return[id,t>2?Math.sqrt(w):w,t];}).filter(([,,t])=>odds[t]>0);
+ // One or two Ultra Rares on a map don’t get the whole share between them: each stays hard to find.
+ odds[3]*=Math.min(1,live.filter(([,,t])=>t===3).length/3);
  const has=odds.map((_,t)=>live.reduce((n,[,w,at])=>n+(at===t?w:0),0)),whole=odds.reduce((n,o,t)=>n+(has[t]?o:0),0);
  return live.map(([id,w,t])=>[id,odds[t]/whole*w/has[t],RARITIES[t]]);
 }

@@ -11,7 +11,7 @@ import { changeRegion, createCampaign, migrateCampaign, selectStarter } from "..
 // @ts-ignore
 import { monari } from "../v2/data.js";
 // @ts-ignore
-import { rarityOf } from "../v2/rarity.js";
+import { acceptRarities, rarityOf } from "../v2/rarity.js";
 Object.assign(globalThis, { Image: class {}, Audio: class { play() { return Promise.resolve(); } pause() {} }, document: { addEventListener() {} } });
 let Field: any;
 before(async () => { ({ Field } = await import("../v2/field.js") as any); });
@@ -43,4 +43,9 @@ test("every riddle can be solved on foot, opens its place for good, and the way 
 test("a wrong answer starts the riddle over, and nothing happens before the first duel with Renzo", () => {
   const s = fresh("meadow"), f: any = new Field(s, { save() {}, interact() {}, encounter() {}, riddle() {} }), at = (SECRETS as any).meadow.spots; walk(f, ...(at[0] as [number, number])); assert.deepEqual(f.riddle.got, [0]); walk(f, ...(at[3] as [number, number])); assert.deepEqual(f.riddle.got, []);
   const early = fresh("forest"); early.renzoDone = false; assert.equal(new Field(early, { save() {}, interact() {}, encounter() {} }).riddle.live, false);
+});
+test("with the rarities the creator chose in the Studio (Dec 31) every hidden place still has an Ultra Rare", () => {
+  acceptRarities([{"id": "arclaw", "rarity": "Super Rare"}, {"id": "aurelle", "rarity": "Rare"}, {"id": "budzap", "rarity": "Common"}, {"id": "celphin", "rarity": "Rare"}, {"id": "chipcub", "rarity": "Common"}, {"id": "duskhare", "rarity": "Rare"}, {"id": "fernling", "rarity": "Rare"}, {"id": "flareodon", "rarity": "Rare"}, {"id": "foamlet", "rarity": "Common"}, {"id": "gravarok", "rarity": "Super Rare"}, {"id": "halotus", "rarity": "Rare"}, {"id": "kitserah", "rarity": "Rare"}, {"id": "lambeau", "rarity": "Common"}, {"id": "lunyx", "rarity": "Rare"}, {"id": "monarum", "rarity": "Rare"}, {"id": "nimbli", "rarity": "Super Rare"}, {"id": "noctyst", "rarity": "Super Rare"}, {"id": "pufflet", "rarity": "Common"}, {"id": "quartzen", "rarity": "Super Rare"}, {"id": "shadynt", "rarity": "Rare"}, {"id": "solynx", "rarity": "Rare"}, {"id": "spinlet", "rarity": "Rare"}, {"id": "stellison", "rarity": "Rare"}, {"id": "tidelet", "rarity": "Rare"}, {"id": "vivix", "rarity": "Rare"}, {"id": "vivix-dark", "rarity": "Super Rare"}, {"id": "vivix-flora", "rarity": "Rare"}, {"id": "vivix-light", "rarity": "Super Rare"}, {"id": "voltrix", "rarity": "Super Rare"}, {"id": "zephyroo", "rarity": "Rare"}]);
+  try { for (const map of Object.keys(REGIONS) as any) { const wild = wildOf(map, true) as any[], ultra = wild.filter(w => w[2] === "Ultra Rare"); if (!wild.length) continue; if (!(REGIONS as any)[map].home) assert.equal(ultra.length, 0, map); else { assert.ok(ultra.length, map); for (const [id, p] of ultra) assert.ok(p < .05, `${map} ${id} ${p}`); } }
+    assert.ok(!(wildOf("fen") as any[]).some(w => w[0] === "mu")); } finally { acceptRarities([]); }
 });
