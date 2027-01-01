@@ -3,8 +3,16 @@ import { note } from "./story/view.js";
 import { drawFind } from "./maps/scene.js";
 import { mapOf } from "./maps/build.js";
 import { isOpen, secretOf } from "./secrets.js";
+import { BEATS } from "./story/chapters.js";
+import { DOING, beatOf, storyOf } from "./story/engine.js";
 
 const TUNE = [392, 523.25, 659.25, 783.99];
+// A riddle sleeps while the story needs the same place. On the coast both of them sing with four
+// crystals, so the arch waits until the lighthouse is lit again (`after`, secrets.js).
+export function asleep(save, map) {
+  const def = secretOf(map); if (!def || !save.story || isOpen(save, map)) return false; const beat = beatOf(save), story = storyOf(save); if (!beat) return Boolean(def.after) && !story.done;
+  return beat.map === map && story.step === DOING || Boolean(def.after) && story.at <= BEATS.findIndex(b => b.id === def.after);
+}
 const near = (a, x, y, r) => Math.hypot(a.x - x, a.y - y) < r;
 // One of these belongs to the field while somebody walks there.
 export class Riddle {
@@ -13,7 +21,7 @@ export class Riddle {
     const kept = this.save.riddle; this.got = this.def && kept?.map === this.map && this.def.way !== "fire" && Array.isArray(kept.got) ? kept.got.slice() : []; this.left = 0;
   }
   // Before the first duel with Renzo nobody leaves town, so that is when they start to matter.
-  get live() { return Boolean(this.def) && Boolean(this.save.renzoDone) && Boolean(this.save.campaignRevision) && !isOpen(this.save, this.map); }
+  get live() { return Boolean(this.def) && Boolean(this.save.renzoDone) && Boolean(this.save.campaignRevision) && !isOpen(this.save, this.map) && !asleep(this.save, this.map); }
   keep() { if (this.got.length) this.save.riddle = { map: this.map, got: this.got.slice() }; else delete this.save.riddle; }
   say(text) { this.field.events.riddle?.(text); }
   lose() { this.got = []; this.left = 0; this.keep(); note(150, .4, .06, "sawtooth"); this.say(this.def.wrong); }
@@ -36,6 +44,7 @@ export class Riddle {
   props() {
     if (!this.def || !this.save.campaignRevision || !this.save.renzoDone) return []; const { def, field } = this, t = field.time, open = isOpen(this.save, this.map), out = [], door = mapOf(this.map).marks.secret;
     out.push({ x: door.x, y: door.y - 13, paint: (c, a, b) => drawWay(c, a, b, t, open, open ? 1 : def.order || def.spots ? this.got.length / (def.order || def.spots).length : 0) });
+    if (asleep(this.save, this.map)) return out;
     if (def.way === "wisp") { if (!open) out.push({ ...(this.wisp || { x: def.spots[this.got.length][0], y: def.spots[this.got.length][1] }), paint: (c, a, b) => drawWisp(c, a, b, t) }); return out; }
     def.spots.forEach(([x, y], i) => { const lit = open || this.got.includes(i), now = this.flash === i && t < this.flashEnd; out.push({ x, y, paint: (c, a, b) => def.look === "note" ? drawFind(c, "note", a, b, t, i, open || now || this.sing === i) : drawBowl(c, a, b, t, i, def.look, def.way === "find" ? lit : lit || now, def.way === "fire" && this.got.length && lit ? this.left / def.time : 1) }); });
     return out;

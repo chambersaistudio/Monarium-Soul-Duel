@@ -302,9 +302,11 @@ export class Field {
       else if (distance(this.pos, this.runner) < 58) { story.got.push(leg); note(720, .18, .03, "sine"); if (story.got.length >= path.length) { this.caught = { key: this.folk.key, who: { id: beat.chase.who, spot: "story", x: this.runner.x, y: this.runner.y } }; this.folk.list.push(this.caught.who); this.runner = null; this.events.task?.(); return; } }
       this.near = ""; this.landmarks.story = { ...this.runner };
     } else this.runner = null;
-    // It sings the tune over and over until the crystals answer.
+    // It sings the tune over and over until the crystals answer. Whoever stops halfway for a while
+    // or comes back later, hears it again and starts from the first one.
     this.sing = "";
-    if (task && beat.echo && !this.answering) { const k = (this.time * 1.7) % (beat.echo.order.length + 2.4), n = Math.floor(k); if (n < beat.echo.order.length) { this.sing = TONES[beat.echo.order[n]]; if (this.sung !== n && distance(this.pos, this.spot || this.pos) < 420) note(SONG[beat.echo.order[n]], .34, .045, "sine"); this.sung = n; } else this.sung = -1; }
+    if (task && beat.echo && this.answering && story.got.length < beat.echo.order.length && this.time - (this.flashEnd || 0) > 14) this.answering = false;
+    if (task && beat.echo && !this.answering) { if (story.got.length) { story.got = []; this.singFrom = this.time; } const k = ((this.time - (this.singFrom || 0)) * 1.7) % (beat.echo.order.length + 2.4), n = Math.floor(k); if (n < beat.echo.order.length) { this.sing = TONES[beat.echo.order[n]]; if (this.sung !== n && distance(this.pos, this.spot || this.pos) < 420) note(SONG[beat.echo.order[n]], .34, .045, "sine"); this.sung = n; } else this.sung = -1; }
     const auto = this.open && beat && beat.map === this.map && !task && story.step === 0 && beat.auto;
     if (auto && distance(this.pos, this.spot) < auto && this.time > .5 && !this.waitingStory) { this.waitingStory = true; this.cancelRoute(); this.events.interact("story"); }
   }
@@ -321,7 +323,7 @@ export class Field {
   stagecraft() {
     if (!this.save.campaignRevision || !this.save.story) return []; const beat = beatOf(this.save); if (!beat || beat.map !== this.map) return [];
     const story = this.save.story, task = story.step === DOING ? taskOf(beat) : null, t = this.time, out = (beat.props || []).map(([type, x, y]) => ({ x, y, paint: (c, a, b) => drawProp(c, type, a, b, t, this.map) }));
-    if (task?.spots) task.spots.forEach(([x, y], i) => { if (beat.seek && story.got.includes(i)) return; out.push({ x, y, paint: (c, a, b) => beat.seek?.look === "pylon" ? drawProp(c, "pylon", a, b, t, this.map) : drawFind(c, beat.echo ? "note" : beat.seek.look, a, b, t, i, beat.echo && (this.flash === i && this.time < this.flashEnd || this.sing === TONES[i])) }); });
+    if (task?.spots) task.spots.forEach(([x, y], i) => { if (beat.seek && story.got.includes(i)) return; out.push({ x, y, paint: (c, a, b) => beat.seek?.look === "pylon" ? drawProp(c, "pylon", a, b, t, this.map) : drawFind(c, beat.echo ? "note" : beat.seek.look, a, b, t, i, beat.echo && (this.flash === i && this.time < this.flashEnd || this.sing === TONES[i] || this.answering && story.got.includes(i))) }); });
     if (this.runner) out.push({ x: this.runner.x, y: this.runner.y, paint: (c, a, b) => { c.globalAlpha = .55 + .3 * Math.sin(t * 6); drawCel(c, personStill(beat.chase.who), BONDER_FRAME, a, b, 49, 1); c.globalAlpha = 1; } });
     return out;
   }

@@ -31,7 +31,7 @@ import { DEX, dexEntry, orderedPartners } from "./rpg.js";
 import { ASCENSION, anchorStage, asStage, formName, isForm, needsStage, stageLabel, stageName, stageOf, stageSkin, stepsAbove, whyNotAscend } from "./stages.js";
 import { WEATHER } from "./weather.js";
 import {REGIONS,inDeep,region,rollEncounter,wildLevel} from "./regions.js";
-import {SECRETS,homeOf,isOpen} from "./secrets.js";
+import {SECRETS,homeOf,isOpen} from "./secrets.js";import {asleep} from "./riddle.js";
 import {rarityOf,tierOf} from "./rarity.js";
 import {DOING,GATES,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
 import {SONG,StoryTalk,chapterCard,note} from "./story/view.js";
@@ -718,6 +718,7 @@ function interact(location){
 function oldArch(){
   const secret=SECRETS[save.map];if(!secret)return;
   if(!save.renzoDone){hint("It’s just an old arch. For now");return;}
+  if(asleep(save,save.map)){hint(storyOf(save).step===DOING&&beatOf(save)?.map===save.map?"The arch is quiet. Finish what you’re doing first":"The arch is quiet. Maybe later");return;}
   const to=REGIONS[secret.to],open=isOpen(save,save.map),done=field?.riddle?.got.length||0,all=(secret.order||secret.spots).length;
   modal("arch",'<div class="arch-sheet'+(open?" is-open":"")+'"><i aria-hidden="true"></i><h2>'+(open?to.name:"An old arch")+'</h2>'+(open?'<div class="chips">'+levelChip(to.levels[0]+"+")+'</div><p>Rare and strong Monari live here. The rarest ones hide in the grass that shines, far inside.</p>':'<p>Something is written on the stone.</p><blockquote>'+secret.riddle+'</blockquote>'+(done&&secret.way!=="wisp"?'<small>'+done+' of '+all+' so far</small>':''))+'</div><div class="result-actions">'+(open?button("enter","Step through","gold","wings")+button("leave","Not now"):button("leave","Let me look around","gold"))+'</div>',act=>{closePanel();if(act==="enter")travel(secret.to);});
 }
