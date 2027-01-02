@@ -1,5 +1,5 @@
-// "The Gate" · the first meeting with Lucian: one filmed shot from his boots up to his eyes, then the
-// talk. The camera, wind, mist, lips and blinking are code. drawGate is a pure function of time inside
+// "The Gate" · the first meeting with Lucian: one filmed shot from his boots up to his eyes (cut by the
+// creator, Jan 2), which holds and lives on in the wind and the rain, then the talk from that same picture. The camera, wind, mist, lips and blinking are code. drawGate is a pure function of time inside
 // a beat. The same words stand in v2/story/chapters.js for a device that skips movies.
 import { TAU, clamp01, mix, phase, easeOut, smooth, pulse, rand } from "../fx/kit.js";
 import { sway } from "./warp.js";
@@ -10,12 +10,14 @@ import { MOUTHS } from "./voices.js";
 import { blurred, summitArt, you } from "./summit.js";
 const dir = "/v2/assets/cinema/gate/";
 export const gateArt = () => ({ ...Object.fromEntries(["first", "last", "behind", "half", "open", "blink"].map(k => [k, dir + k + ".webp"])), ...Object.fromEntries(Object.entries(summitArt()).filter(([k]) => k.startsWith("you_"))) });
-// `ready` once v2/assets/cinema/film/lucian.mp4 is there; until then the two drawings tell it.
-export const FILM = { ready: false, seconds: 10, still: 6.4 };
+// The film is v2/assets/cinema/film/lucian.mp4, its sound goes on for five seconds longer. `last` is its
+// last picture, so nothing jumps where it ends. Where no film will play, two drawings tell it.
+export const FILM = { ready: true, seconds: 7.33, still: 6.4 };
 const L = "Lucian", Y = "You";
 // `picks` names the choice each answer stands for in the save.
 export const BEATS = {
-  film: { film: true, next: "tired" },
+  film: { film: true, next: "hold" },
+  hold: { seconds: 2.9, next: "tired" },
   tired: { voice: "lucian-tired", say: .5, line: { name: L, text: "You must be exhausted. I’m sorry. I told my people to be careful with you." }, next: "named" },
   named: { voice: "lucian-named", say: .2, line: { name: L, text: "I heard you gave it a name." }, next: "light" },
   light: { seconds: 2.6, say: .5, line: { name: "{light}", text: "I’m {light}." }, next: "used" },
@@ -33,7 +35,7 @@ export const BEATS = {
   serious: { voice: "lucian-serious", say: .7, line: { name: L, text: "…I’m serious. I really didn’t know who to ask." }, next: null },
 };
 export const FIRST = "film", YOURS = new Set(["what", "blame", "help"]);
-const SHOT = { film: "film", light: "light", behind: "behind", torn: "behind", what: "you", blame: "you", help: "you" };
+const SHOT = { film: "film", hold: "hold", light: "light", behind: "behind", torn: "behind", what: "you", blame: "you", help: "you" };
 export const beatLength = (id, voiceSeconds = {}, filmed = false) => { const b = BEATS[id]; return b.film ? filmed ? FILM.seconds : FILM.still : b.seconds ?? b.say + (voiceSeconds[b.voice] ?? b.line.text.length * .055) + .35; };
 
 // A wide picture fills a phone held sideways. Upright it stands in the upper part, wide enough for a
@@ -46,12 +48,18 @@ function sparks(c, w, h, t) { c.save(); c.globalCompositeOperation = "lighter"; 
 // The gate behind him breathes light.
 const hum = t => .5 + .5 * Math.sin(t * 1.9);
 function still(c, w, h, img, zoom, fx, fy) { const f = frameOf(w, h, zoom, fx, fy); c.drawImage(img, f.x, f.y, f.w, f.h); return f; }
-function face(c, w, h, u, t, art, { mouth = 0, blink = false, high = 0 }, near = 1) {
-  // Held sideways, the picture moves up for the talk, so the words never cover his mouth.
-  const q = easeOut(phase(u, 0, 7)), f = frameOf(w, h, near + .03 * q, .5, w > h ? mix(.47, .86, high) : .42), at = (img, x, y) => c.drawImage(img, f.x + x * f.k, f.y + y * f.k, img.width * f.k, img.height * f.k);
-  c.drawImage(sway(art.last, t, { rigid: [.50, .50, .13, .30], amount: .0042, speed: 2.6, size: 1536 }), f.x, f.y, f.w, f.h);
-  if (mouth) at(mouth === 2 ? art.open : art.half, 656, 426); if (blink) at(art.blink, 560, 262);
-  glow(c, f.x + f.w * .5, f.y + f.h * .1, f.h * .7, "150,90,255", .05 + .07 * hum(t)); sparks(c, w, h, t);
+// Where his mouth is in the picture, and where the drawings of his mouth and closed eyes go on it.
+const MOUTH = .702, PATCH = { mouth: [660, 560], eyes: [520, 310] };
+const HELD = .035; // how far the camera has come in by the time he speaks
+function face(c, w, h, u, t, art, { mouth = 0, blink = false, high = 0, calm = 1 }, near = 1) {
+  // Held sideways, the picture moves up for the talk, a little further than it reaches, so that the
+  // words never cover his mouth. What is under it is dark.
+  const wide = w > h, q = easeOut(phase(u, 0, 7)), f = frameOf(w, h, near + .03 * q, .5, wide ? .5 : .42); if (wide && high) f.y = mix(f.y, h * .575 - f.h * MOUTH, high);
+  const at = (img, [x, y]) => c.drawImage(img, f.x + x * f.k, f.y + y * f.k, img.width * f.k, img.height * f.k);
+  c.drawImage(calm > 0 ? sway(art.last, t, { rigid: [.50, .46, .17, .34], amount: .0046 * calm, speed: 2.6, size: 1536 }) : art.last, f.x, f.y, f.w, f.h);
+  if (mouth) at(mouth === 2 ? art.open : art.half, PATCH.mouth); if (blink) at(art.blink, PATCH.eyes);
+  glow(c, f.x + f.w * .5, f.y + f.h * .1, f.h * .7, "150,90,255", (.05 + .07 * hum(t)) * calm); c.save(); c.globalAlpha = calm; sparks(c, w, h, t); c.restore();
+  if (wide && high) { const end = f.y + f.h, g = c.createLinearGradient(0, h * .60, 0, Math.min(h, end)); g.addColorStop(0, "rgba(8,7,24,0)"); g.addColorStop(1, "rgba(8,7,24,1)"); c.save(); c.globalAlpha = high; c.fillStyle = g; c.fillRect(0, h * .60, w, h * .40 + 1); c.restore(); }
 }
 let pad = null;
 // The player, turned to the gate: their own close-up in violet light.
@@ -64,7 +72,11 @@ function night(c, w, h, u, t, art, state, orb) {
   if (orb) { const r = size * mix(.05, .062, Math.sin(t * 2.2) * .5 + .5), k = easeOut(phase(u, 0, .7)), ox = mix(x + size * .22, x + size * .80, k), oy = y + size * (.34 + Math.sin(t * 2) * .012); glow(c, ox, oy, r * 6, "255,222,140", .75); glow(c, ox, oy, r * 2.6, "255,246,214", .9); c.fillStyle = "#fffaf0"; c.beginPath(); c.arc(ox, oy, r, 0, TAU); c.fill(); c.lineWidth = r * .22; c.strokeStyle = "#ffdf97"; c.stroke(); }
   petals(c, w, h, t, 6); dusk(c, w, h);
 }
+// Rain in the air between him and the camera.
+function rain(c, w, h, t, a = 1) { c.save(); c.strokeStyle = "#c9c4ff"; c.lineCap = "round"; const room = w > h ? h : h * UP; for (let i = 0; i < 46; i++) { const near = rand(i, 3), k = (rand(i, 1) + t * mix(1.5, 2.9, near)) % 1, long = room * mix(.03, .10, near), x = (rand(i, 2) * 1.1 - .05) * w - k * long * .5, y = (k * 1.2 - .1) * room; c.globalAlpha = a * mix(.10, .30, near) * (1 - phase(y, room * .8, room)); c.lineWidth = Math.min(w, h) * mix(.0012, .0028, near); c.beginPath(); c.moveTo(x, y); c.lineTo(x - long * .07, y + long); c.stroke(); } c.restore(); }
 const shots = {
+  // The film's last picture: it doesn't stop, the wind takes it over.
+  hold(c, w, h, u, t, art) { c.fillStyle = "#080718"; c.fillRect(0, 0, w, h); face(c, w, h, 0, u, art, { calm: smooth(phase(u, 0, 1.4)) }, 1 + HELD * smooth(phase(u, 0, 2.9))); rain(c, w, h, t, phase(u, 0, .5)); petals(c, w, h, t, Math.round(7 * phase(u, .3, 1.2))); dusk(c, w, h); },
   film(c, w, h, u, t, art, state) {
     c.fillStyle = "#080718"; c.fillRect(0, 0, w, h);
     if (state.film) { const f = frameOf(w, h); c.drawImage(state.film, f.x, f.y, f.w, f.h); dusk(c, w, h); return; }
@@ -74,7 +86,7 @@ const shots = {
     if (on > 0) { c.save(); c.globalAlpha = on; c.translate(0, (1 - easeOut(on)) * -h * .18); face(c, w, h, 0, t, art, { mouth: 0, blink: u < 4.5 }, mix(1.25, 1, near)); c.restore(); }
     dusk(c, w, h); flat(c, w, h, "#080718", 1 - phase(u, 0, .7));
   },
-  face(c, w, h, u, t, art, state) { c.fillStyle = "#080718"; c.fillRect(0, 0, w, h); face(c, w, h, u, t, art, state); dusk(c, w, h); },
+  face(c, w, h, u, t, art, state) { c.fillStyle = "#080718"; c.fillRect(0, 0, w, h); face(c, w, h, u, t, art, state, 1 + HELD); rain(c, w, h, t); dusk(c, w, h); },
   behind(c, w, h, u, t, art) {
     // Upright, the camera goes from him to what he is looking at.
     const q = smooth(phase(u, .5, 3.2)), b = hum(t); c.fillStyle = "#080718"; c.fillRect(0, 0, w, h); const f = still(c, w, h, art.behind, mix(1.04, 1.12, q) + .006 * b, w > h ? .5 : mix(.24, .60, q), .42);

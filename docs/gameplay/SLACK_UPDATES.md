@@ -283,3 +283,5 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
   Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798879547718669
 
 - Jan 2, 3.54, live. An admin gets a gold "Win" button in every duel (not online), next to pause and also in the pause menu, so the story can be looked at without fighting: `mayWinNow` in `v2/main.js`, `winNow` in `v2/duel.js`. It pays and counts like a win that was fought, and the pages about new moves and stages are left out after it. Players never see it.
+
+- Jan 2, 3.55, live. Lucian's first scene opens with the creator's own film (Kling 4.5, cut by him): `v2/assets/cinema/film/lucian.mp4`. Where the film ends its last picture lives on for three seconds in wind and rain (`hold` in `v2/cinema/gate.js`), and he speaks from that same picture, with mouths and a blink fitted onto it. The sound of the film goes on for five seconds longer.
