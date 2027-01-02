@@ -225,7 +225,7 @@ const LOOKS = { stare: [1.9, "keen"], minute: [0, "keen"], heard: [0, "keen"], a
 const CUT_IN = new Set(["release", "stare", "position", "ready"]);
 
 // beat, u = seconds into it, t = seconds into the whole scene.
-export function drawSummit(c, w, h, beat, u, t, { art, voice = true, seconds = {}, waiting = false, picked = -1 }) {
+export function drawSummit(c, w, h, beat, u, t, { art, voice = true, seconds = {}, read = false, waiting = false, picked = -1 }) {
   const b = BEATS[beat], spoken = b.quick ?? (b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : 1), said = u - (b.say ?? 0), mouth = voice && MOUTHS[b.voice] || said > spoken ? (MOUTHS[b.voice] ? mouthAt(MOUTHS[b.voice], said) : 0) : said > 0 ? [0, 1, 0, 1, 1, 0][Math.floor(said * 8) % 6] : 0;
   // His expression turns on the words.
   const [from, turned] = LOOKS[beat] || [Infinity], smirk = turned === "smirk" ? from + (b.say ?? 0) : Infinity, state = { second: beat === "used", mouth, look: u > smirk || turned === "keen" && u >= from ? turned : "calm", blink: blinking(t) || (u > smirk - .08 && u < smirk + .28) };
@@ -233,7 +233,7 @@ export function drawSummit(c, w, h, beat, u, t, { art, voice = true, seconds = {
   // Shots meet on a soft bright frame.
   if (["stare", "position", "ready"].includes(beat)) flat(c, w, h, "#fff6ea", .8 * (1 - phase(u, 0, .14)));
   if (b.line && u >= (b.say ?? 0) - .15 && !(beat === "position" && u > 2.25) && !(beat === "ready" && u > 3.35) && !(beat === "release" && u > 3.0)) {
-    const showing = !["close", "you", "ready"].includes(shotOf(beat)), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (CUT_IN.has(beat) ? .12 : -.14)),
+    const showing = !["close", "you", "ready"].includes(shotOf(beat)), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { read, ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (CUT_IN.has(beat) ? .12 : -.14)),
       face: showing ? (p, x, y, s) => drawFace(p, art.face, x + s * .50, y + s * .52, s * 2.35, t, { ...state, wind: 0 }) : null });
   }
 }

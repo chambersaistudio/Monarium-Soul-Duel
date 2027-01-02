@@ -23,6 +23,7 @@ import {ITEMS,duelItems,giveItems,healedTo,held,itemName,itemSVG,pickUp,spoils,t
 import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
 import {menuView,ranksView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
+import {goesOn,newVersion,reloadFor} from "./fresh.js";
 import {isAdmin,launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
@@ -87,7 +88,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.55";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.56";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -341,7 +342,14 @@ function soundButton() {
   );
 }
 let titleFor = null;
+// A new version is out: it is loaded on the title screen or while somebody just walks around, never in a
+// duel, a talk or a movie. The game is saved first and goes on where it was.
+async function freshen() {
+  const version = await newVersion(); if (!version || panel || talk || movie || online || !["title", "field"].includes(mode) || mode === "field" && (!field?.open || field.show)) return;
+  if (mode === "field") persist(); if (reloadFor(version, mode === "field")) hint("A new version is ready. One moment");
+}
 function title() {
+  setTimeout(freshen, 400);
   titleFor = launchView();
   useMode("title");
   field = null;
@@ -1689,7 +1697,8 @@ const settleSoon = () => { settle(); for (const wait of [60, 200, 450, 900, 1600
 for (const name of ["orientationchange", "resize", "pageshow", "focusout"]) window.addEventListener(name, settleSoon);
 window.addEventListener("scroll", settle, { passive: true });
 window.visualViewport?.addEventListener("resize", settleSoon);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) settleSoon(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { settleSoon(); setTimeout(freshen, 600); } });
+setInterval(() => { if (!document.hidden) freshen(); }, 90000);
 // A slower phone gets a slightly softer map before it gets a jerky one. A phone saving
 // its battery runs at a steady 30 frames a second: that is a limit, not a struggle.
 let fieldFrames = 0, softness = 1, mapSoftness = 1, pace = 16, paceAt = 0;
@@ -1749,5 +1758,7 @@ function tick(t) {
 }
 resize();
 title();
+// Loaded again for a new version in the middle of a walk: straight back to where they were.
+if (goesOn() && save?.starter) beginField();
 if (accountsOn) startAccount(accountHooks);
 requestAnimationFrame(tick);

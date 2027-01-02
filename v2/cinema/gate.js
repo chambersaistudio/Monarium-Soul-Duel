@@ -10,9 +10,9 @@ import { MOUTHS } from "./voices.js";
 import { blurred, summitArt, you } from "./summit.js";
 const dir = "/v2/assets/cinema/gate/";
 export const gateArt = () => ({ ...Object.fromEntries(["first", "last", "behind", "half", "open", "blink"].map(k => [k, dir + k + ".webp"])), ...Object.fromEntries(Object.entries(summitArt()).filter(([k]) => k.startsWith("you_"))) });
-// The film is v2/assets/cinema/film/lucian.mp4, its sound goes on for five seconds longer. `last` is its
+// The film is v2/assets/cinema/film/lucian.book (flipbook.js), its sound goes on for five seconds longer. `last` is its
 // last picture, so nothing jumps where it ends. Where no film will play, two drawings tell it.
-export const FILM = { ready: true, seconds: 7.33, still: 6.4 };
+export const FILM = { seconds: 7.375, still: 6.4 };
 const L = "Lucian", Y = "You";
 // `picks` names the choice each answer stands for in the save.
 export const BEATS = {
@@ -56,7 +56,7 @@ function face(c, w, h, u, t, art, { mouth = 0, blink = false, high = 0, calm = 1
   // words never cover his mouth. What is under it is dark.
   const wide = w > h, q = easeOut(phase(u, 0, 7)), f = frameOf(w, h, near + .03 * q, .5, wide ? .5 : .42); if (wide && high) f.y = mix(f.y, h * .575 - f.h * MOUTH, high);
   const at = (img, [x, y]) => c.drawImage(img, f.x + x * f.k, f.y + y * f.k, img.width * f.k, img.height * f.k);
-  c.drawImage(calm > 0 ? sway(art.last, t, { rigid: [.50, .46, .17, .34], amount: .0046 * calm, speed: 2.6, size: 1536 }) : art.last, f.x, f.y, f.w, f.h);
+  c.drawImage(calm > 0 ? sway(art.last, t, { rigid: [.50, .50, .21, .36], amount: .0046 * calm, speed: 2.6, size: 1536 }) : art.last, f.x, f.y, f.w, f.h);
   if (mouth) at(mouth === 2 ? art.open : art.half, PATCH.mouth); if (blink) at(art.blink, PATCH.eyes);
   glow(c, f.x + f.w * .5, f.y + f.h * .1, f.h * .7, "150,90,255", (.05 + .07 * hum(t)) * calm); c.save(); c.globalAlpha = calm; sparks(c, w, h, t); c.restore();
   if (wide && high) { const end = f.y + f.h, g = c.createLinearGradient(0, h * .60, 0, Math.min(h, end)); g.addColorStop(0, "rgba(8,7,24,0)"); g.addColorStop(1, "rgba(8,7,24,1)"); c.save(); c.globalAlpha = high; c.fillStyle = g; c.fillRect(0, h * .60, w, h * .40 + 1); c.restore(); }
@@ -79,7 +79,7 @@ const shots = {
   hold(c, w, h, u, t, art) { c.fillStyle = "#080718"; c.fillRect(0, 0, w, h); face(c, w, h, 0, u, art, { calm: smooth(phase(u, 0, 1.4)) }, 1 + HELD * smooth(phase(u, 0, 2.9))); rain(c, w, h, t, phase(u, 0, .5)); petals(c, w, h, t, Math.round(7 * phase(u, .3, 1.2))); dusk(c, w, h); },
   film(c, w, h, u, t, art, state) {
     c.fillStyle = "#080718"; c.fillRect(0, 0, w, h);
-    if (state.film) { const f = frameOf(w, h); c.drawImage(state.film, f.x, f.y, f.w, f.h); dusk(c, w, h); return; }
+    if (state.film) { const f = frameOf(w, h); c.drawImage(state.film.show(u), f.x, f.y, f.w, f.h); dusk(c, w, h); return; }
     // No film: the same way up, from his boots to his eyes, in two drawings.
     const up = smooth(phase(u, 1.1, 3.6)), on = phase(u, 2.9, 3.6), near = easeOut(phase(u, 3, 6.4));
     still(c, w, h, art.first, mix(1.30, 1.55, up), .5, mix(.62, .0, up)); petals(c, w, h, t);
@@ -96,9 +96,9 @@ const shots = {
   light(c, w, h, u, t, art, state) { night(c, w, h, u, t, art, { ...state, mouth: 0 }, true); },
 };
 // beat, u = seconds into it, t = seconds into the scene. `light`: the name the player gave it.
-export function drawGate(c, w, h, beat, u, t, { art, voice = true, seconds = {}, waiting = false, picked = -1, light = "", film = null }) {
-  const b = BEATS[beat], spoken = b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : .8, said = u - (b.say ?? 0), mouth = !b.line || beat === "light" ? 0 : voice && seconds[b.voice] || said > spoken ? mouthAt(MOUTHS[b.voice], said) : said > 0 ? [0, 1, 0, 1, 1, 0][Math.floor(said * 8) % 6] : 0;
+export function drawGate(c, w, h, beat, u, t, { art, voice = true, seconds = {}, read = false, waiting = false, picked = -1, light = "", film = null }) {
+  const b = BEATS[beat], spoken = b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : .8, said = u - (b.say ?? 0), mouth = !b.line || beat === "light" ? 0 : voice && seconds[b.voice] || said > spoken ? mouthAt(MOUTHS[b.voice], said) : said > 0 ? [0, 1, 1, 0, 1, 2, 1, 0][Math.floor(said * 7) % 8] : 0;
   c.save(); shots[SHOT[beat] || "face"](c, w, h, u, t, art, { mouth, blink: blinking(t, 2), film, high: beat === "tired" ? smooth(phase(u, 0, .8)) : 1 }); c.restore();
   if (["used", "what", "fault", "torn", "kept", "behind", "light"].includes(beat)) flat(c, w, h, "#0a0820", .7 * (1 - phase(u, 0, .22)));
-  if (b.line && u >= b.say - .15) { const fill = s => s.replace("{light}", light); drawTalk(c, w, h, Math.max(0, said), { name: fill(b.line.name), text: fill(b.line.text), seconds: Math.max(.3, spoken * .92), voice, waiting, answers: waiting && b.answers ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : beat === "light" ? "#ffe7a8" : "#9fe4ff", appear: clamp01((u - b.say + .15) / .27) }); }
+  if (b.line && u >= b.say - .15) { const fill = s => s.replace("{light}", light); drawTalk(c, w, h, Math.max(0, said), { read, name: fill(b.line.name), text: fill(b.line.text), seconds: Math.max(.3, spoken * .92), voice, waiting, answers: waiting && b.answers ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : beat === "light" ? "#ffe7a8" : "#9fe4ff", appear: clamp01((u - b.say + .15) / .27) }); }
 }

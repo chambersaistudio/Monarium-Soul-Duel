@@ -4,6 +4,7 @@ import { clamp01 } from "../fx/kit.js";
 import { avatar as portraitOf } from "../data.js";
 import { creature, person, warmCreature, warmWalker, loadClip, playClip, duckMusic, voicesEnabled, setVoices, soundEnabled, setSound } from "../media.js";
 import { CUES, hasMovie, movieArt, movieLength, movieOpens, movieSound, drawBurstMovie, forgetStill } from "./bursts.js";
+import { loadBook } from "./flipbook.js";
 import { FILM_LEAVE, STALL, drawFilm, filmLength, filmOpens, filmSound, hasFilm, loadFilm } from "./film.js";
 import { BEATS, FIRST, YOURS, beatLength, drawSummit, gather, summitArt } from "./summit.js";
 import * as GATE from "./gate.js";
@@ -105,6 +106,8 @@ export class SummitScene {
     Object.assign(this, { host, art, done, auto, script, t: 0, stops: [], picked: -1, choice: -1 }); this.kind = script.kind; measureEdges(); this.controls = new Controls(host, "Story scene", () => this.tap()); duckMusic(0); this.air = () => {}; if (script.air) loadClip(SOUND + script.air + ".mp3").then(b => { if (!this.over) this.air = playClip(b, { volume: .5, loop: true }); }).catch(() => {}); this.enter(script.first);
   }
   enter(id) { this.stopVoice?.(); this.beat = id; this.u = 0; this.spoken = false; this.picked = -1; this.cues = this.script.cues[id]?.slice() || []; this.controls.say(""); }
+  // Nobody has a voice in this scene yet (docs/gameplay/VOICES.md): then there is none to switch off.
+  get read() { return !Object.values(this.script.beats).some(b => SECONDS[b.voice]); }
   get asking() { const b = this.script.beats[this.beat]; return Boolean(b.answers) && (b.quick !== undefined || this.waiting); }
   get waiting() { const b = this.script.beats[this.beat]; return Boolean(b.line) && !b.auto && this.u >= this.script.length(this.beat, this.art); }
   sound(name, volume = .7) { loadClip(SOUND + name + ".mp3").then(b => { if (!this.over) this.stops.push(playClip(b, { volume })); }); }
@@ -122,8 +125,8 @@ export class SummitScene {
   toggleVoice() { const on = !voicesEnabled() || !soundEnabled(); setVoices(on); if (on && !soundEnabled()) setSound(true); if (!on) this.stopVoice?.(); }
   finish() { if (this.over) return; this.over = true; this.stopVoice?.(.15); this.air(.4); this.stops.forEach(stop => stop(.3)); duckMusic(1); this.controls.remove(); this.done?.(this.choice); }
   draw(c, w, h) {
-    const b = this.script.beats[this.beat], voice = voicesEnabled() && soundEnabled(), answers = this.asking ? b.answers : [], place = talkLayout(w, h, answers.length), talking = b.line && this.u >= (b.say ?? 0) - .15;
-    this.script.draw(c, w, h, this.beat, this.u, this.t, { art: this.art, voice, seconds: SECONDS, waiting: this.waiting, picked: this.picked, ...this.extra }); drawSkip(c, w, h, this.t, clamp01((this.t - .8) / .5));
+    const b = this.script.beats[this.beat], voice = voicesEnabled() && soundEnabled(), answers = this.asking ? b.answers : [], place = talkLayout(w, h, answers.length), talking = b.line && !this.read && this.u >= (b.say ?? 0) - .15;
+    this.script.draw(c, w, h, this.beat, this.u, this.t, { art: this.art, voice, seconds: SECONDS, read: this.read, waiting: this.waiting, picked: this.picked, ...this.extra }); drawSkip(c, w, h, this.t, clamp01((this.t - .8) / .5));
     this.controls.button("skip", "Skip the scene", place.skip, () => this.finish()); const m = place.mic, r = Math.max(m.r, 22);
     this.controls.button("voice", voice ? "Turn voices off" : "Turn voices on", talking ? { x: m.x - r, y: m.y - r, w: r * 2, h: r * 2 } : null, () => this.toggleVoice());
     for (let i = 0; i < 3; i++) this.controls.button("answer" + i, answers[i] || "Answer", answers[i] ? place.answers[i] : null, () => this.answer(i));
@@ -131,15 +134,9 @@ export class SummitScene {
 }
 // The first meeting with Lucian. Its opening is a film; where that can't play, two drawings tell it.
 const LUCIAN = { kind: "gate", air: "gate", beats: GATE.BEATS, first: GATE.FIRST, yours: GATE.YOURS, length: (id, art) => GATE.beatLength(id, SECONDS, Boolean(art.film)), draw: GATE.drawGate, cues: {} };
-export const prepareGate = avatar => Promise.all([load(avatar === "player" ? GATE.gateArt() : { ...Object.fromEntries(Object.entries(GATE.gateArt()).filter(([k]) => !k.startsWith("you_"))), you_base: portraitOf(avatar) }), GATE.FILM.ready ? loadFilm("lucian").catch(() => null) : null, loadFont(), ...Object.values(GATE.BEATS).map(b => SECONDS[b.voice] ? loadClip(VOICE + b.voice + ".mp3").catch(() => null) : null)]).then(([art, film]) => ({ ...gather(art), mute: avatar !== "player", film }));
+export const prepareGate = avatar => Promise.all([load(avatar === "player" ? GATE.gateArt() : { ...Object.fromEntries(Object.entries(GATE.gateArt()).filter(([k]) => !k.startsWith("you_"))), you_base: portraitOf(avatar) }), loadBook("/v2/assets/cinema/film/lucian.book").catch(() => null), loadFont(), ...Object.values(GATE.BEATS).map(b => SECONDS[b.voice] ? loadClip(VOICE + b.voice + ".mp3").catch(() => null) : null)]).then(([art, film]) => ({ ...gather(art), mute: avatar !== "player", film }));
 export class GateScene extends SummitScene {
-  constructor(host, art, { done, auto = false, light = "" } = {}) { super(host, art, { done, auto }, LUCIAN); this.extra = { light, film: art.film }; if (art.film) { this.seen = -1; this.stuck = 0; art.film.currentTime = 0; art.film.play().catch(() => this.dropFilm()); this.sound(filmSound("lucian"), .9); } }
-  dropFilm() { if (this.over || !this.art.film) return; this.art.film.pause(); this.art = { ...this.art, film: null }; this.extra = { ...this.extra, film: null }; if (this.u > 1) this.u = GATE.FILM.still; }
-  update(dt) {
-    // The film leads and the clock follows it, so the talk starts on its last picture.
-    const film = this.art.film; if (this.beat === "film" && film) { const now = film.currentTime; if (now > this.seen + .001) { this.seen = now; this.stuck = 0; this.u = now - dt; } else { this.stuck += dt; this.u = Math.max(0, now) - dt; } if (film.ended || now >= GATE.FILM.seconds - .05) this.u = GATE.FILM.seconds; else if (this.stuck > STALL) this.dropFilm(); }
-    super.update(dt);
-  }
-  tap() { if (this.beat === "film" ) return; super.tap(); }
-  finish() { this.art.film?.pause(); super.finish(); }
+  constructor(host, art, { done, auto = false, light = "" } = {}) { super(host, art, { done, auto }, LUCIAN); this.extra = { light, film: art.film }; if (art.film) this.sound(filmSound("lucian"), .9); }
+  tap() { if (this.beat === "film" || this.beat === "hold") return; super.tap(); }
+  finish() { super.finish(); this.art.film?.close(); }
 }

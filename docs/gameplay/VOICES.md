@@ -44,7 +44,7 @@ read. A new recording goes to `v2/assets/cinema/voice/<name>.mp3`, and its lengt
 - Erix, a command, calm: `terrace-position` Uvee. Take position.
 - You, fired up: `terrace-ready` All right, partner. Let’s show them what we’ve got!
 
-## To record again: the gate (the old recordings still play until then)
+## To record again: the gate (the old recordings are out, creator, Jan 2; it is read until then)
 
 - Lucian, kind, exhausted: `lucian-tired` You must be exhausted. I’m sorry. I told my people to be careful with you.
 - Lucian, gentle: `lucian-named` I heard you gave it a name.

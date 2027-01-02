@@ -19,7 +19,7 @@ export function talkLayout(w, h, answers = 0) {
   const ah = Math.max(fs * 2.5, 46), box = { x, y, w: bw, h: bh, fs, wide };
   return { box, mic: { x: x + bw - m * 1.5, y: y - m * .15, r: m }, skip: { x: w - pad - fs * 5.2, y: pad + Math.max(edge.top, wide ? 0 : fs * .9), w: fs * 5.2, h: Math.max(fs * 2, 40) }, answers: Array.from({ length: answers }, (_, i) => ({ x, y: y - (answers - i) * (ah + fs * .45) - fs * 1.1, w: wide ? Math.min(bw * .47, fs * 18) : bw, h: ah })) };
 }
-export function drawTalk(c, w, h, t, { name, text, seconds = 2, voice = true, accent = "#b9a4ff", face = null, waiting = false, answers = [], picked = -1, appear = 1 }) {
+export function drawTalk(c, w, h, t, { read = false, name, text, seconds = 2, voice = true, accent = "#b9a4ff", face = null, waiting = false, answers = [], picked = -1, appear = 1 }) {
   const place = talkLayout(w, h, answers.length), { box } = place, { fs } = box, r = fs * .75, k = easeOut(clamp01(appear));
   c.save(); c.globalAlpha = k; c.translate(0, (1 - k) * fs * 2);
   const g = c.createLinearGradient(0, box.y - fs * 7, 0, h); g.addColorStop(0, "rgba(6,8,22,0)"); g.addColorStop(1, "rgba(6,8,22,.86)"); c.fillStyle = g; c.fillRect(0, box.y - fs * 7, w, h);
@@ -30,7 +30,7 @@ export function drawTalk(c, w, h, t, { name, text, seconds = 2, voice = true, ac
   c.fillStyle = TAB; c.lineWidth = fs * .10; c.beginPath(); c.roundRect(tx, box.y - fs * .95, tab, fs * 1.75, r * .7); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillText(name, tx + fs * .8, box.y - fs * .06);
   c.font = `700 ${fs}px 'Nunito Variable', 'Trebuchet MS', system-ui, sans-serif`; c.fillStyle = "#f3f5ff"; const shown = Math.floor(text.length * clamp01(t / Math.max(.01, seconds))); let used = 0;
   const lines = wrap(c, text, box.x + box.w - fs * 1.1 - left), top = box.y + box.h * .54 - (lines.length - 1) * fs * .70; lines.forEach((line, i) => { c.fillText(line.slice(0, Math.max(0, shown - used)), left, top + i * fs * 1.40); used += line.length + 1; });
-  mic(c, place.mic.x, place.mic.y, place.mic.r, voice, accent);
+  if (!read) mic(c, place.mic.x, place.mic.y, place.mic.r, voice, accent);
   if (waiting && !answers.length) { const b = Math.sin(t * 7) * fs * .12, ax = box.x + box.w - fs * 1.3, ay = box.y + box.h - fs * 1.05 + b; c.fillStyle = accent; c.beginPath(); c.moveTo(ax - fs * .42, ay); c.lineTo(ax + fs * .42, ay); c.lineTo(ax, ay + fs * .52); c.fill(); }
   c.font = `700 ${fs * (box.wide ? .84 : .94)}px 'Nunito Variable', 'Trebuchet MS', system-ui, sans-serif`;
   answers.forEach((answer, i) => { const a = place.answers[i], on = picked === i; c.fillStyle = on ? accent : "rgba(20,28,61,.95)"; c.strokeStyle = accent; c.lineWidth = fs * .09; c.beginPath(); c.roundRect(a.x, a.y, a.w, a.h, r); c.fill(); c.stroke(); c.fillStyle = on ? "#0a0e20" : "#ffffff"; c.fillText(answer, a.x + fs * 2, a.y + a.h / 2, a.w - fs * 2.7); c.fillStyle = on ? "#0a0e20" : accent; c.beginPath(); c.moveTo(a.x + fs * .85, a.y + a.h / 2 - fs * .34); c.lineTo(a.x + fs * 1.4, a.y + a.h / 2); c.lineTo(a.x + fs * .85, a.y + a.h / 2 + fs * .34); c.fill(); });
