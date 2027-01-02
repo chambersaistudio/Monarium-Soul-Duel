@@ -56561,7 +56561,7 @@
    "cooldown": 6.5,
    "hits": 1,
    "effect": "Pushes back on a clean hit",
-   "description": "The user jumps into a shadow portal, comes out of another one behind the opponent, and hits it hard from the back. Nothing can hit the user while it’s gone.",
+   "description": "The user jumps into a shadow portal, comes out of another one behind the opponent, and hits it hard from the back. Nothing can hit the user while it’s gone. It misses if the opponent has run forward.",
    "source": "Mastery",
    "playable": true,
    "learnedBy": [

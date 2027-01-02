@@ -120,7 +120,7 @@
 | Alley Fight | Physical | Run-up | 32 | 25 | 7s | Damage only. | Claw, bite, tail. It learned this behind the bakery. | Shadowkit 40 |
 | Ash Knuckle | Physical | Run-up | 20 | 18 | 3.4s | Damage only. | A small fist with a big shadow. | Nebul 1 |
 | Bat Bomb | Physical | Run-up | 26 | 24 | 6.5s | Damage only. | Folds its wings and falls on the opponent, giggling. | Duskle 10 |
-| Behind You | Physical | Run-up | 34 | 27 | 6.5s | Pushes back on a clean hit | The user jumps into a shadow portal, comes out of another one behind the opponent, and hits it hard from the back. Nothing can hit the user while it’s gone. | Nebul 30 |
+| Behind You | Physical | Run-up | 34 | 27 | 6.5s | Pushes back on a clean hit | The user jumps into a shadow portal, comes out of another one behind the opponent, and hits it hard from the back. Nothing can hit the user while it’s gone. It misses if the opponent has run forward. | Nebul 30 |
 | Bitter Rain | Special | Ground strike | 32 | 27 | 7.5s | 100% chance to Poison for 4s · Drains 6 Aura | Venom from above. Poisons, and drains 6 Aura. | Kryss 50 |
 | Black Cat | Status | Support | — | 14 | 12s | Damage +20% for 8s | Crosses the opponent’s path on purpose. The user hits 20% harder for 8 seconds. | Shadowkit 15 |
 | Black Comet | Physical | Run-up | 45 | 35 | 10s | 100% chance to Burn for 4s | Goes up as a rabbit and comes down as a comet. | Voltrix 70 |

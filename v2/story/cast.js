@@ -14,5 +14,5 @@ export const CAST = Object.freeze({
 // In their story duel everybody starts in the first stage, and evolves in the middle of the fight, so
 // the player sees it happen (creator, Jan 1). Later duels start anchored (bonders.js, `post`).
 export const PILLARS = Object.freeze({
-  taren: { seal: 'terrain', team: ['verdantis', 'noctyst', 'vivix-flora', 'mosslet'] }, marina: { seal: 'water', team: ['celphin', 'tidelet', 'serpentide', 'aquari'] }, vaela: { seal: 'wind', team: ['sylphox', 'zephyroo', 'halotus', 'puffri'] }, cade: { seal: 'fire', team: ['kitserah', 'ignirith', 'lavyke', 'pyrumew'] }, zyren: { seal: 'thunder', team: ['boltling', 'stellison', 'voltabby', 'voltiger'] },
+  taren: { seal: 'terrain', team: ['verdantis', 'noctyst', 'vivix-flora', 'mosslet'] }, marina: { seal: 'water', team: ['celphin', 'tidelet', 'serpentide', 'aquari'] }, vaela: { seal: 'wind', team: ['sylphox', 'zephyroo', 'halotus', 'puffri'] }, cade: { seal: 'fire', team: ['kitserah', 'ignirith', 'lavyke', 'pyrumew'] }, zyren: { seal: 'thunder', team: ['stellison', 'boltling', 'pangnor', 'voltiger'] },
 });

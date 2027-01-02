@@ -24,7 +24,7 @@ import { solid } from "./cinema/shots.js";
 import { drawClones } from "./fx/clones.js";
 import { drawHellRiver, hellFlow } from "./fx/hellfire.js";
 import { ambushView, drawGate, drawSlam, gatesOf } from "./fx/ambush.js";
-import { stalk } from "./ambush.js";
+import { ranOff, stalk } from "./ambush.js";
 import { SWAT, nextShadow, swatNow } from "./swat.js";
 import { drawTether, drawZap } from "./fx/lunar.js";
 import { FLOW, opening, follows, chainOf, chainShare } from "./flow.js";
@@ -772,7 +772,7 @@ export class Duel {
       if (act.kind === "melee" && act.phase === "approach" && act.technique?.behind) {
         // It isn't running at anybody: it leaves, and comes back in on the other side.
         const foe = a === this.p ? this.e : this.p;
-        if (stalk(act, before.get(foe).x, dt * (pressed(this.zones, a) ? GRAVITY.pace : 1))) { act.phase = "attack"; act.t = Math.max(act.t, act.contact * act.duration - COMBAT.arrival.technique); }
+        if (stalk(act, foe.homeX, dt * (pressed(this.zones, a) ? GRAVITY.pace : 1))) { act.phase = "attack"; act.t = Math.max(act.t, act.contact * act.duration - COMBAT.arrival.technique); }
       } else if (act.kind === "melee" && act.phase === "approach") {
         const opponent = a === this.p ? this.e : this.p;
         const target = before.get(opponent), desiredGap = act.profile.reach + bodyOf(opponent) - .008;
@@ -855,7 +855,8 @@ export class Duel {
           // A shadow that was swatted out of the air doesn't arrive.
           if (act.popped?.[act.contactIndex] !== undefined) { act.contactIndex++; act.hit = true; if (act.contactIndex === act.contacts.length && !act.landed) this.leaveOpen(a, act); continue; }
           const thrown = act.holding && act.throwAt && act.contactIndex > 0;
-          const touches = thrown || (act.kind === "melee" ? meleeTouches(a, b, act) : areaTouches(b, act));
+          const gone = act.technique?.behind && ranOff(b, combatPose(b).x, act.from ?? act.dir); if (gone) act.aimX = b.homeX;
+          const touches = !gone && (thrown || (act.kind === "melee" ? meleeTouches(a, b, act) : areaTouches(b, act)));
           // A planted strike that finds nobody yet stays live for a moment.
           if (!touches && act.liveUntil && !act.landed && t < act.liveUntil && t < 1) break;
           if (touches && act.liveUntil && !act.landed && t > act.contacts[act.contactIndex] + .02) {
@@ -1164,7 +1165,7 @@ export class Duel {
     const sides = [[this.p, this.e, 1], [this.e, this.p, -1]], gates = new Map();
     for (const [actor, enemy] of sides) {
       const shape = actor.hp > 0 ? gatesOf(actor.act) : null; if (!shape) continue; const own = actor.act.from ?? actor.act.dir, tall = visualSize(actor), stay = at => clamp(at, w * .055, w * .945);
-      const at = { home: stay(screenX(actor.homeX) + inward(actor) - own * tall * .82), back: stay(screenX(combatPose(enemy).x) + inward(enemy) + own * (visualSize(enemy) * .20 + tall * .74)), high: Math.max(0, visualSize(enemy) * .56 - tall * .60) }; gates.set(actor, at);
+      const at = { home: stay(screenX(actor.homeX) + inward(actor) - own * tall * .82), back: stay(screenX(enemy.homeX) + inward(enemy) + own * (visualSize(enemy) * .20 + tall * .74)), high: Math.max(0, visualSize(enemy) * .56 - tall * .60) }; gates.set(actor, at);
       drawGate(ctx, at.home, horizon, tall, shape.home, this.clock, 1); drawGate(ctx, at.back, horizon - at.high, tall, shape.back, this.clock, 4);
     }
     if (striking(this.p) && !striking(this.e)) sides.reverse();

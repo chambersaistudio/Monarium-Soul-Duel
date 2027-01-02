@@ -29,6 +29,11 @@ test('Behind You leaves, can’t be touched, and hits from the other side',()=>{
  const s=make('nebul','droplet','nebul-behind-you');s.move('tech0');ticks(s,.25);s.startAction(s.e,'heavy');ticks(s,.25);assert.equal(s.p.hp,1e4);
  const g=make('nebul','droplet','nebul-behind-you');g.startAction(g.e,'guard');g.move('tech0');ticks(g,.5);assert.ok(1e4-g.e.hp<300);
 });
+test('Behind You stays on the opponent’s side: whoever ran forward isn’t there any more',()=>{
+ const d=make('nebul','droplet','nebul-behind-you'),home=d.e.homeX;assert.ok(d.move('tech0'));let most=0,least=9,word='';
+ ticks(d,2,()=>{const a=d.p.act;if(a?.phase==='approach'&&a.approachTime<.2&&!d.e.act)d.startAction(d.e,'strike');if(a?.phase==='attack'&&a.contactIndex===0){most=Math.max(most,a.positionX);least=Math.min(least,combatPose(d.e).x);}word+=d.pop.filter((p:any)=>p.text==='MISS').length?'m':'';});
+ assert.ok(least<home-.1,'the opponent had run forward: '+least);assert.ok(Math.abs(most-home-.17)<.02,'it still comes out behind the place of the opponent: '+most);assert.equal(d.e.hp,1e4,'and hits nothing');assert.ok(word);
+});
 test('Transparent: Physical goes through, Special hurts more, and it stays while he fights',()=>{
  const t=moveLibrary('nebul').find((t:any)=>t.id==='nebul-transparent') as any;assert.equal(t.boost.left,8);
  const run=(ghost:boolean,foe:string,category:string)=>{const d=make('nebul',foe,'nebul-transparent');const own=moveLibrary(foe).find((m:any)=>m.category===category&&m.power>0&&m.kind==='projectile'&&!m.needs&&m.level<=60) as any;assert.ok(own,category);d.e.techniques=[own,...d.e.techniques.slice(1)];d.e.aura=200;if(ghost){assert.ok(d.move('tech0'));ticks(d,1.6);assert.ok(d.p.boosts.some((b:any)=>b.ghost));}d.startAction(d.e,'tech0');ticks(d,1.8);return 1e4-d.p.hp;};

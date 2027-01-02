@@ -5,9 +5,10 @@
 //   3  rivals, bosses and Pillars    reads habits, punishes openings, saves Aura
 // It only ever reacts to things on screen (a run-up, a shot in the air, a mark on the
 // ground), after a human delay. It never reads a button.
-import { hurtMate, switchIn } from './teamwork.js';
+import { charged, hurtMate, setterOf, switchIn } from './teamwork.js';
 import { opening } from "./flow.js";
 import { COMBAT, shotSpeed, combatPose, elementMatchup, landsAs, moveProfile, planted, untilMark, basicLimit } from "./combat-rules.js";
+import { ranOff } from "./ambush.js";
 import { asStage, whyNotAscend } from "./stages.js";
 import { moveType, slotType } from "./move-type.js";
 import { monari } from "./data.js";
@@ -88,6 +89,7 @@ function defend(d, rule) {
 function worth(d, { t, type }, rule) {
   const me = d.e, foe = d.p;
   if (t.gift && d.teamwork && hurtMate(d.enemyBench)) return 70;
+  if (t.terrain && setterOf(d) === me) return d.teamwork && !charged(d, me) ? 70 : 4;
   if (t.kind === "support") return t.heal >= .1 ? 34 * (1.6 - me.hp / me.max) : 24;
   if (t.kind === "defense") return 9;
   // Leaves something behind and does no damage: only worth it on somebody who can still catch it.
@@ -97,6 +99,8 @@ function worth(d, { t, type }, rule) {
   const special = t.category === "Special", hits = me.stats[special ? "specialAttack" : "attack"] / Math.max(20, foe.stats[special ? "specialDefense" : "defense"]);
   // Nothing on the ground can touch somebody in the air; only a jump can.
   if (outOfReach(foe) && (t.kind === "area" || t.kind === "melee" && !flying(me) && (!leapable(foe) || !(moveProfile(me.id, t.clip, t).travel > 0)))) return -50;
+  // Nobody clever jumps behind somebody who is already on the way over.
+  if (t.behind && (foe.act?.kind === "melee" && foe.act.profile?.travel > 0 || ranOff(foe, combatPose(foe).x, Math.sign(foe.homeX - me.homeX)))) return -30;
   let score = t.power * (t.kind === "melee" && !flying(me) && leapable(foe) ? .75 : 1) * Math.sqrt(hits) * hurts(t, asStage(monari, foe.id, foe.stage)) - t.cost * .18;
   if (t.effect?.condition && canCatch(foe, conditionOf(t))) score += 4;
   // Nobody clever runs into a field or a song. And whoever is asleep gets the biggest one.

@@ -63,8 +63,8 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 
 - All five bring four Monari to their story duel (`PILLARS`, the last one is the ace), in the first stage and close to the player's level, so they can only evolve as far as that level allows.
 - After the story they are strongest first: Marina 48, Cade 46, Zyren 44, Vaela 43, Taren 42, all four fully evolved (`post` in `v2/bonders.js`). Dwayne (45) has four as well: Splashit, Rhinkit, Arclaw and Wispiki.
-- Voltabby is a proposal for Zyren's fourth.
+- Every team is the one in the creator's Drive folder of that person. Look there before filling a gap. Zyren: Voltiger, Pangnor, Boltling, Stellison.
 
 ## Opponents who play as a team (3.39)
 
-- `v2/teamwork.js` lists who brings chosen moves and switches partners in a duel. Only Taren so far: Flora Vivix is his healer. Everybody else still sends the next Monari when one faints.
+- `v2/teamwork.js` lists who brings chosen moves and switches partners in a duel. Only Taren so far: Flora Vivix is his healer. Zyren's Stellison opens the duel, charges the floor with thunder (25% more for Thunder attacks) and hands over (3.45). Everybody else still sends the next Monari when one faints.
