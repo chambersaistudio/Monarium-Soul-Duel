@@ -28,7 +28,7 @@ import { ranOff, stalk } from "./ambush.js";
 import { SWAT, nextShadow, swatNow } from "./swat.js";
 import { drawTether, drawZap } from "./fx/lunar.js";
 import { FLOW, opening, follows, chainOf, chainShare } from "./flow.js";
-import { sideRoom, runSlow, flySlow, placeOnScreen } from "./arena-space.js";
+import { sideRoom, runSlow, flySlow, steadyPlace } from "./arena-space.js";
 import { copiesOf, drawGhost } from "./illusions.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
 import { monari } from "./data.js";
@@ -778,7 +778,7 @@ export class Duel {
         const target = before.get(opponent), desiredGap = act.profile.reach + bodyOf(opponent) - .008;
         const gap = (target.x - act.positionX) * act.dir - (act.stray || 0);
         const remaining = Math.max(0, act.profile.travel - act.travelled);
-        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, (act.profile.swift ? act.profile.swift * wadingScale(a) : Math.max(approachSpeed(speed) * (act.profile.approachSpeed??1), act.profile.pace ?? 0) * movementScale(a, this.skyType)) * (pressed(this.zones, a) ? GRAVITY.speed : 1) * dt / runSlow(this.far, gap));
+        const travel = Math.min(Math.max(0, gap - desiredGap), remaining, (act.profile.swift ? act.profile.swift * wadingScale(a) : Math.max(approachSpeed(speed) * (act.profile.approachSpeed??1), act.profile.pace ?? 0) * movementScale(a, this.skyType)) * (pressed(this.zones, a) ? GRAVITY.speed : 1) * dt / runSlow(this.far, Math.max(0, (act.positionX - a.homeX) * act.dir) + Math.max(0, (opponent.homeX - target.x) * act.dir)));
         act.positionX += act.dir * travel; act.travelled += travel; act.approachTime += dt;
         if (gap <= desiredGap + .003 || remaining <= .001 || act.approachTime >= 1.1 + this.far * 4) {
           act.phase = "attack";
@@ -1097,7 +1097,7 @@ export class Duel {
     drawTerrain(ctx, w, h, this.ground, this.clock, horizon);
     { const dark = Math.max(...[this.p, this.e].map(a => a.conditions?.blind?.dark ? glare(a).k : 0)); if (dark > 0) { ctx.fillStyle = `rgba(8,3,20,${.66 * dark})`; ctx.fillRect(0, 0, w, h); } }
     this.room = sideRoom(glass.w, glass.h, span); this.screen = { horizon: glass.ground, size: size * zoom, span: span * zoom, h: glass.h, zoom };
-    const place = placeOnScreen(this.p, this.e, this.room), screenX = x => left + place(x) * span;
+    const place = steadyPlace(ctx.canvas || ctx, this.p, this.e, this.room, this.clock), screenX = x => left + place(x) * span;
     // A grown body stands a little further in, so its wings and tail stay on a phone screen.
     const inward = actor => (actor.stage || 1) > 1 && !this.room ? (actor === this.p ? 1 : -1) * size * .075 * (actor.stage - 1) : 0;
     for (const a of [this.p, this.e]) { const act = a.act; if (act?.move !== "signature" || a.hp <= 0) continue; const sec = act.t, left = act.duration - act.t; drawSoulStage(ctx, { w, h, x: screenX(combatPose(a).x) + inward(a), ground: horizon, size: size * battleVisualScale(skinOf(a)), ink: inkFor(a.id, act.element, act.hue), k: Math.min(1, sec / .22, left / .35), time: this.clock }); }

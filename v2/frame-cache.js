@@ -151,10 +151,18 @@ export function person(id, dir = "down", frame = 0, gait = "walk") {
   return personStill(id);
 }
 
-// Someone other than the player walking by: twelve frames, drawn facing left.
-export function stroller(id, frame) {
-  const { images } = animation("bonders/" + id, "side", id + "-bonder", 12, 1);
+// Someone other than the player walking by: twelve frames, drawn facing left. Whoever has a whole
+// set (WHOLE in walk-on.js) also walks towards us and away from us, and runs.
+export function stroller(id, frame, dir = "left", run = false) {
+  const side = { up: "back", down: "front" }[dir] || "side", { images } = animation("bonders/" + id, run ? "run-" + side : side, id + "-bonder", 12, 1);
   return images[((frame % 12) + 12) % 12] || images[0] || null;
+}
+// One of their poses (tools/hd-art/bonders/whole.py): reach-left, hold-down, command, spent …
+const poses = new Map();
+export function personPose(id, pose) {
+  const key = id + "/" + pose;
+  if (!poses.has(key)) { poses.set(key, null); const image = new Image(); image.onload = () => poses.set(key, outlineCel(image, PEOPLE_LINE * image.naturalHeight / 480)); image.src = "/v2/assets/hd/bonders/" + id + "/poses/" + pose + ".webp"; }
+  return poses.get(key);
 }
 export function personStill(id) {
   if(!stills.has(id)){stills.set(id,null);const image=new Image();image.onload=()=>stills.set(id,outlineCel(image,PEOPLE_LINE*image.naturalHeight/480));image.src="/v2/assets/hd/bonders/"+id+"/down/00.webp";}

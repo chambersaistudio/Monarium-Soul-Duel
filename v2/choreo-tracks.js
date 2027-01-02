@@ -57,11 +57,12 @@ export const TRACKS = {
     shoot: "a6 | | | b5.recoil a2.recoil | b1", breath: "a6 a6 | | | b5.brace | b1", field: "a6 b6 | | | b3.plant | b1",
     strike: "c1 | a3 dash | c1 | c2.jab.palm c3.jab.palm | c1", ram: "a1 | a4 leap | a4.hop | b7.fly.palm | c1",
   },
-  // Snow monkey acrobat: swipes, tumbles, cartwheels and hammer smashes.
+  // Snow monkey acrobat: swipes, somersaults and hammer smashes. c7 springs up, a6 is the ball he
+  // tucks into, c8 opens with both fists over his head, c5 brings them down (creator, Jan 2).
   droplet: {
     sheets: "abc", ready: "b1", guard: "b7", hurt: "a8", win: "b8", dodge: "c6", charge: "a1", tempo: 4,
     basic: ["a1 | a4 dash | b1 | a2.lunge.claw | b1", "c1 | a4 dash | c1 | c2.lunge.punch | b1", "a1 | a4 dash | a1 | b6.fly.kick | b1"],
-    charged: "a1 a1 | a6 wheel | a7.hop | a7.slam.fist | a1 b1",
+    charged: "c7.lift | a6 somersault | c8.hang | c5.slam.fist | a1 b1",
     moves: {
       "aqua-splash": "c1 c1 | | | c2.jab.punch | b1",
       "breaker-ram": "a1 a1 | a4 dash | a4 | a4.lunge.body | b1",
@@ -69,7 +70,7 @@ export const TRACKS = {
       "frost-pounce": "c3 c3 | | c3 | c4.lunge.punch | b1",
       "droplet-opening-combo": "a1 | a4 dash | c1 | c2.jab.punch a2.jab.claw b6.fly.kick | b1",
     },
-    burst: "b4.twirl a1 | a6 wheel | a6.wheel a7.hop | a7.slam.fist | a1 b1",
+    burst: "b4.twirl a1 | a6 wheel | a6.wheel c8.hop | c5.slam.fist | a1 b1",
     shoot: "b2 | | | b3.recoil b5.recoil | b1", breath: "b2 b2 | | | b3.brace | b1", field: "b4.twirl | | | b5.recoil | b1",
     strike: "a1 | a4 dash | b1 | a2.jab.claw c2.jab.punch | b1", ram: "a1 | a4 dash | a4 | a4.lunge.body | b1",
   },

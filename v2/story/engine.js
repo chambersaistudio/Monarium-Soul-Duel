@@ -36,6 +36,7 @@ export function spotOf(save, pos = null) {
   if (!task) return { x: beat.at[0], y: beat.at[1], reach: lostTo(save, beat) ? 0 : beat.auto || 0 };
   if (beat.chase) { const [x, y] = beat.chase.path[Math.min(story.got.length, beat.chase.path.length - 1)]; return { x, y }; }
   const left = task.spots.map(([x, y], i) => ({ x, y, pick: i })).filter(s => beat.echo || !story.got.includes(s.pick)); if (!left.length) return null;
+  if (beat.seek?.lead) return left[0]; // the light shows the way, one after the other
   return pos ? left.sort((a, b) => Math.hypot(a.x - pos.x, a.y - pos.y) - Math.hypot(b.x - pos.x, b.y - pos.y))[0] : left[0];
 }
 export function next(save) { const story = storyOf(save); story.at++; story.step = SAY; story.got = []; if (story.at >= BEATS.length) story.done = true; return beatOf(save); }
@@ -58,6 +59,10 @@ export function storyFight(save, beat = beatOf(save)) {
 // After the credits the Pillars can be found again, and fought again.
 export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254], ['dwayne', 660, 330], ['moon', 640, 420]], moonwell: [['lucian', 492, 276]] });
 // Once the story is over the gate stays open: from the shrine in town to the Quiet Between and back.
+// Is the old gate open when nobody is telling anything? It sings, lets the light out and closes again.
+// Later it is forced open, slams shut, and the five seals open it for good. Scenes move it (`gate` in shows.js).
+const placed = id => BEATS.findIndex(b => b.id === id);
+export const gateOpen = save => { const s = save.story; if (!s) return 0; if (s.done || s.at > placed('five')) return 1; return s.at >= placed('siege') && s.at <= placed('lucian') ? 1 : 0; };
 export const GATES = Object.freeze({ town: [900, 345, 'verge'], verge: [200, 640, 'town'] });
 export function castOf(save) {
   const story = storyOf(save), beat = beatOf(save), out = [];

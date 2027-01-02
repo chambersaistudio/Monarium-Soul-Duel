@@ -284,6 +284,8 @@ const GAITS = {
   hop: s => ({ dy: .11 * Math.abs(Math.sin(s * 9)), sy: 1 + .06 * Math.sin(s * 18), ghosts: .3 }),
   leap: s => ({ dy: .20 * Math.sin(Math.PI * clamp(s / .55 + .08, 0, .9)), rot: -.06 + .20 * clamp(s / .55), ghosts: 1 }),
   soar: s => ({ dy: .20 + .12 * easeOut(clamp(s / .30)), rot: .02 + .05 * clamp(s / .4), ghosts: 1 }),
+  // Over and over through the air, tucked into a ball. It leaves the ground stretched out (`stride`).
+  somersault: s => ({ dy: .30 * easeOut(clamp(s / .22)) + .03 * Math.sin(s * 5), rot: TAU * 1.9 * Math.max(0, s - SPRING), ghosts: .55 }),
   glide: s => ({ dy: .09 + .02 * Math.sin(s * 9), rot: .04, ghosts: 1 }),
   swim: s => ({ dy: .06 + .035 * Math.sin(s * 13), rot: .13 * Math.sin(s * 13 + 1), sx: 1 + .04 * Math.sin(s * 26), ghosts: .8 }),
   // Two drawings of one S-curve, one after the other: the wave runs through the body.
@@ -296,7 +298,8 @@ const GAITS = {
   burrow: s => ({ dy: -.17 + .02 * Math.sin(s * 30), sx: 1.04, sy: .94, ghosts: 0 }),
 };
 // One closing-in frame: a drawn run cycle, or a single pose carried by a gait.
-const stride = (run, s) => run.gait === "slither" ? compose(run.pose[0] + (Number(run.pose[1]) + Math.floor(s * 7) % 2), GAITS.slither(s)) : run.pose === "r" ? { ...REST, clip: "pose-r", frame: Math.floor(s * 17) % 8, ghosts: .35 } : compose(run.pose, GAITS[run.gait](s));
+const SPRING = .13;
+const stride = (run, s, lead) => run.gait === "somersault" && s < SPRING && lead ? compose(lead, { dy: GAITS.somersault(s).dy, sy: 1 + .06 * (1 - s / SPRING), ghosts: 1 }) : run.gait === "slither" ? compose(run.pose[0] + (Number(run.pose[1]) + Math.floor(s * 7) % 2), GAITS.slither(s)) : run.pose === "r" ? { ...REST, clip: "pose-r", frame: Math.floor(s * 17) % 8, ghosts: .35 } : compose(run.pose, GAITS[run.gait](s));
 const compose = (pose, motion) => ({ ...poseCel(pose), ...REST, ...motion });
 const pick = (list, k) => list[Math.min(list.length - 1, Math.floor(clamp(k) * list.length))];
 function spread(list, t, from, to, duration, fallback) {
@@ -360,7 +363,9 @@ function poseOf(id, action, count) {
     return compose(whirl.poses[Math.floor(s * fast) % whirl.poses.length], { dy: whirl.hover || 0, dx: .02 * Math.sin(s * 23), rot: (whirl.tilt || 0) + .03 * Math.sin(s * 31), sx: 1 + .03 * Math.sin(s * 40), sy: 1 - .03 * Math.sin(s * 40), ghosts: whirl.ghosts ?? .5 });
   }
   if (melee && action.phase === "startup") return spread(track.wind, t, 0, STARTUP, d, "coil");
-  if (melee && action.phase === "approach" && track.run) return stride(action.air && track.run.pose !== "r" && track.run.gait !== "slither" ? { pose: track.run.pose, gait: "glide" } : track.run, (action.approachTime || 0) + .02);
+  // Out of the somersault in time: nearly there, he opens up above his target and winds up for the blow.
+  if (melee && action.phase === "approach" && track.run?.gait === "somersault" && track.pre[0] && action.foe && Math.abs(action.foe.x - action.positionX) < .31 && (action.approachTime || 0) > SPRING) return compose(track.pre[0].pose, { dy: .30, rot: .10, ghosts: .6 });
+  if (melee && action.phase === "approach" && track.run) return stride(action.air && track.run.pose !== "r" && track.run.gait !== "slither" ? { pose: track.run.pose, gait: "glide" } : track.run, (action.approachTime || 0) + .02, track.wind[0].pose);
   const snaps = hitTimes(action);
   if (t < snaps[0] && !melee && !action.hover) {
     // No closing the eyes and thinking first: it is in its attack from the first moment, and

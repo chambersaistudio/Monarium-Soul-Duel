@@ -6,6 +6,8 @@
 import { nearestOpen, route, walkable } from '../maps/build.js';
 import { playableBonders } from '../cel-format.mjs';
 // Everyone with a side walk of their own. The rest bob along in their standing picture.
+// Whoever has every direction, a run and poses (tools/hd-art/bonders/whole.py).
+export const WHOLE = Object.freeze(['lucian']);
 export const STROLLERS = Object.freeze(['amir', 'cade', 'dwayne', 'erix', 'lucian', 'marcel', 'marina', 'renzo', 'sera', 'taren', 'vaela', 'warren_ellis', 'zyren']);
 const RUNS = new Set(['cade']), GHOSTS = new Set(['moon']);
 export const WALK = 60, RUN = 124, LONGEST = 2.8;
@@ -67,7 +69,8 @@ export class WalkOns {
   // Speaking again, from a place the camera has turned away from.
   look(id) { const p = this.stage.people().find(o => o.id === id); if (!p || this.hidden.has(id)) return; const now = this.where(p); if (!now.path && !this.seen(now, 4, this.rest())) this.stage.frame?.(now); }
   left(w) { return w.path ? along([w, ...w.path]) / w.speed : 0; }
-  turn(w) { const next = w.path?.[0]; if (next && Math.abs(next.x - w.x) > .5) w.dir = next.x < w.x ? 'left' : 'right'; }
+  // `way` is where the feet go: up and down too, for those who were drawn that way (WHOLE).
+  turn(w) { const next = w.path?.[0]; if (!next) return; const dx = next.x - w.x, dy = next.y - w.y; if (Math.abs(dx) > .5) w.dir = dx < 0 ? 'left' : 'right'; w.way = Math.abs(dy) > Math.abs(dx) * 1.3 ? dy < 0 ? 'up' : 'down' : w.dir; }
   // The scene moved on: whoever is no longer needed walks out of the picture.
   leave(old, now) {
     for (const p of old) {

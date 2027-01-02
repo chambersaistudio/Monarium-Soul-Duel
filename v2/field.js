@@ -2,8 +2,8 @@ import {region,regionId,inHabitat} from "./regions.js";
 import {fieldObjective,maximumHP} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
-import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
-import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, lightSpot, otherHalf, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
+import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, portal, warmMap } from "./maps/scene.js";
+import { DOING, GATES, beatOf, castOf, gateOpen, lostTo, PILLAR_POSTS, hasLight, lightSpot, otherHalf, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { CAST } from "./story/cast.js";
 import { SONG, note } from "./story/view.js";
@@ -12,11 +12,11 @@ import { poseOnly } from "./frame-cache.js";
 import { BATTLE_SIZE_GUIDE, fieldHeight } from "./battle-scale.js";
 import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, stroller, creature, warmCreature } from "./media.js";
-import { STROLLERS, WalkOns } from "./story/walk-on.js";
+import { STROLLERS, WHOLE, WalkOns } from "./story/walk-on.js";
 import { COMPANY, Company } from "./story/company.js";
-import { BED, SHOWS, lying, napping, needsOf, showsIn } from "./story/shows.js";
+import { BED, SHOWS, asleep, lying, napping, needsOf, showsIn } from "./story/shows.js";
 import { drawWalker, hasWalk, strideOf, walkHeight, warmWalk } from "./walkers.js";
-import { warmRest } from "./story/stagehand.js";
+import { man, warmRest } from "./story/stagehand.js";
 import { findsOn } from "./items.js";
 import { Riddle, glimmers } from "./riddle.js";
 
@@ -311,7 +311,7 @@ export class Field {
   // The scenes of the story (shows.js) are played here, between the trees and the people.
   play(id, done) {
     const def = SHOWS[id]; if (!def) { done?.(); return; } const show = { id, def, t: -1, done }; if (!def.atop) this.kept = this.kept.filter(s => s.def.keep === "beat"); this.show = show; if (!this.lens.k) Object.assign(this.lens, { x: this.pos.x, y: this.pos.y - 16, z: 1 });
-    const begin = () => { if (this.show !== show || show.t >= 0) return; if (this.makeRoom()) { show.wait = begin; return; } show.wait = null; show.S = this.sceneOf(def); show.t = 0; }; Promise.race([warmNeeds(needsOf(id)), new Promise(r => setTimeout(r, 1800))]).then(begin);
+    const begin = () => { if (this.show !== show || show.t >= 0) return; if (this.makeRoom()) { show.wait = begin; return; } show.wait = null; show.S = this.sceneOf(def); show.t = 0; this.played = this.telling; }; Promise.race([warmNeeds(needsOf(id)), new Promise(r => setTimeout(r, 1800))]).then(begin);
   }
   // Standing on top of what we are about to look at: one step aside first.
   makeRoom() {
@@ -324,7 +324,7 @@ export class Field {
   }
   endShow(quiet = false) { const s = this.show; if (!s) return; this.show = null; if (s.def.keep && s.S) { s.t = Math.max(s.t, s.def.for); this.kept.push(s); } this.pass(s.id); if (!quiet) s.done?.(); }
   // Seen or skipped: whoever leaves in this scene has left.
-  pass(id) { const def = SHOWS[id]; if (def?.brings && this.save.story && this.brought?.at !== this.save.story.at) { const beat = beatOf(this.save); this.brought = { at: this.save.story.at, list: (beat?.late || []).map(([who, x, y]) => ({ id: CAST[who].sprite, spot: "story", x, y })) }; this.folk?.list.push(...this.brought.list); } if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
+  pass(id) { const def = SHOWS[id]; if (def?.gate) this.gateLeft = { at: this.telling, open: def.gate(def.for) }; if (def?.brings && this.save.story && this.brought?.at !== this.save.story.at) { const beat = beatOf(this.save); this.brought = { at: this.save.story.at, list: (beat?.late || []).map(([who, x, y]) => ({ id: CAST[who].sprite, spot: "story", x, y })) }; this.folk?.list.push(...this.brought.list); } if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
   // The talk is over: what it left standing goes, and so does the camera.
   strike() { this.show = null; this.talking = false; this.aim = null; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
   watch(dt) {
@@ -335,13 +335,28 @@ export class Field {
     else if (!s && this.aim) { const L = this.lens, pull = 1 - Math.exp(-dt * 6.5); if (!L.k) Object.assign(L, { x: this.pos.x + this.ahead.x, y: this.pos.y - 16 + this.ahead.y, z: 1, k: 1 }); L.k = Math.min(1, L.k + dt * 2.4); for (const key of ["x", "y", "z"]) L[key] += (this.aim[key] - L[key]) * pull; }
     else if (!s && this.lens.k) this.lens.k = Math.max(0, this.lens.k - dt * 1.9);
   }
+  // The portal in town, as the scene that is running has it, or as the last one in this talk left it.
+  get telling() { const s = this.save.story; return s ? s.at + ":" + s.step : ""; }
+  gateNow() { const s = this.show; return s?.t >= 0 && s.def.gate ? s.def.gate(s.t) : this.gateLeft?.at === this.telling ? this.gateLeft.open : gateOpen(this.save); }
   get scenes() { return [...this.kept, ...(this.show?.t >= 0 ? [this.show] : [])]; }
   // Who the scenes are drawing themselves right now.
   // Taren goes back to sleep once nobody is standing next to him, and stays asleep.
-  napper() { const p = this.stayers?.find(p => p.nap); if (!p) return null; this.nods ||= distance(this.pos, p) > 170; return this.nods ? p : null; }
+  // How somebody stands at this point of the story, when it isn't simply facing us (`poses` in chapters.js).
+  poseOf(id) { const beat = this.save.story && beatOf(this.save); return beat?.poses?.[id] && beat.map === this.map ? beat.poses[id][storyOf(this.save).step] : null; }
+  napper() {
+    // In the story Taren is asleep until the talk has begun with exactly that. Whoever lost to him finds him awake.
+    const beat = this.save.story && beatOf(this.save); if (beat?.nap && beat.map === this.map && storyOf(this.save).step === 0 && !lostTo(this.save, beat) && this.played !== this.telling) return { id: beat.nap, x: beat.at[0], y: beat.at[1] };
+    const p = this.stayers?.find(p => p.nap); if (!p) return null; this.nods ||= distance(this.pos, p) > 170; return this.nods ? p : null; }
   veiled() { const out = new Set(); if (this.napper()) out.add("taren").add("pal:taren"); for (const s of this.scenes) { for (const id of s.def.hide || []) out.add(id); if (s.def.orbAt) out.add("light"); } return out; }
   // Where the light is to the eye, whoever draws it.
   lightNow() { const s = [...this.scenes].reverse().find(s => s.def.orbAt); if (!s) return this.glowNow(); const [x, y] = s.def.orbAt(s.t, s.S); return { x, y }; }
+  // "Follow me": the light flies ahead to the next spot, looks back when nobody comes along, and waits there.
+  leading(dt) {
+    const beat = this.open && this.save.story && !this.talking && beatOf(this.save), on = beat?.seek?.lead && beat.map === this.map && storyOf(this.save).step === DOING && this.spot; if (!on) { this.guide = null; return null; }
+    const g = this.guide ||= { x: this.glow.x, y: this.glow.y + 24 }, dx = this.spot.x - g.x, dy = this.spot.y - g.y, left = Math.hypot(dx, dy), v = this.restView();
+    const ahead = distance(this.pos, this.spot) > left, lost = ahead && (Math.abs(g.x - this.pos.x) > v.w * .30 || Math.abs(g.y - this.pos.y) > v.h * .24), step = lost ? 0 : Math.min(left, dt * (this.gait === "run" && this.moving ? 190 : 118)); if (left > .5) { g.x += dx / left * step; g.y += dy / left * step; }
+    const beside = clamp(1 - left / 40, 0, 1); return [g.x + 25 * beside, g.y - (24 + 10 * beside) - (lost ? Math.abs(Math.sin(this.time * 6)) * 7 : 0)];
+  }
   glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
   warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && (otherHalf(this.save) || this.save.story.done && this.map === 'moonwell') ? ['luminox'] : []), warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
@@ -379,7 +394,7 @@ export class Field {
     if (this.save.rescued !== this.freed) { this.freed = this.save.rescued; for (const o of mapOf(this.map).objects) if (o.type === "cage") o.open = Boolean(this.freed); }
     const beat = this.tale(), story = this.save.story, task = beat && story.step === DOING && beat.map === this.map ? taskOf(beat) : null;
     const wantX = this.pos.x + (this.dir === "left" ? 13 : -13), wantY = this.pos.y - 43 + Math.sin(this.time * 2) * 3, pull = Math.min(1, dt * 4.2);
-    const stays = lightSpot(this.save), to = stays ? [stays[0] + Math.cos(this.time * .8) * 4, stays[1] + Math.sin(this.time * 1.7) * 3] : [wantX, wantY], far = Math.hypot(to[0] - this.glow.x, to[1] - this.glow.y) > 260;
+    const stays = lightSpot(this.save) || this.leading(dt), to = stays ? [stays[0] + Math.cos(this.time * .8) * 4, stays[1] + Math.sin(this.time * 1.7) * 3] : [wantX, wantY], far = Math.hypot(to[0] - this.glow.x, to[1] - this.glow.y) > 260;
     this.glow.x += (to[0] - this.glow.x) * (far ? 1 : pull); this.glow.y += (to[1] - this.glow.y) * (far ? 1 : pull);
     if (task && beat.chase) {
       const path = beat.chase.path, leg = Math.min(story.got.length, path.length - 1), [gx, gy] = path[leg]; this.runner ||= { x: gx, y: gy };
@@ -409,7 +424,7 @@ export class Field {
   stagecraft() {
     if (!this.save.campaignRevision || !this.save.story) return []; const beat = beatOf(this.save); if (!beat || beat.map !== this.map) return [];
     const story = this.save.story, task = story.step === DOING ? taskOf(beat) : null, t = this.time, out = (beat.props || []).map(([type, x, y]) => ({ x, y, paint: (c, a, b) => drawProp(c, type, a, b, t, this.map) }));
-    if (task?.spots) task.spots.forEach(([x, y], i) => { if (beat.seek && story.got.includes(i)) return; out.push({ x, y, paint: (c, a, b) => beat.seek?.look === "pylon" ? drawProp(c, "pylon", a, b, t, this.map) : drawFind(c, beat.echo ? "note" : beat.seek.look, a, b, t, i, beat.echo && (this.flash === i && this.time < this.flashEnd || this.sing === TONES[i] || this.answering && story.got.includes(i))) }); });
+    if (task?.spots) task.spots.forEach(([x, y], i) => { if (beat.seek && story.got.includes(i)) return; out.push({ x, y, paint: (c, a, b) => beat.seek?.look === "pylon" ? drawProp(c, "pylon", a, b, t, this.map) : beat.seek?.look === "sleeper" ? asleep(c, beat.seek.who[i], a, b, t, i) : drawFind(c, beat.echo ? "note" : beat.seek.look, a, b, t, i, beat.echo && (this.flash === i && this.time < this.flashEnd || this.sing === TONES[i] || this.answering && story.got.includes(i))) }); });
     if (this.runner) out.push({ x: this.runner.x, y: this.runner.y, paint: (c, a, b) => { c.globalAlpha = .55 + .3 * Math.sin(t * 6); drawCel(c, personStill(beat.chase.who), BONDER_FRAME, a, b, 49, 1); c.globalAlpha = 1; } });
     return out;
   }
@@ -422,7 +437,7 @@ export class Field {
     return { x: along(q ? fx + (L.x - fx) * q : fx, vw, map.width) + jx, y: along(q ? fy + (L.y - fy) * q : fy, vh, map.height) + jy, w: vw, h: vh, scale: near };
   }
   // Painting the small map takes a moment, so it happens while the region loads.
-  readMap() { miniMap(this.map); }
+  readMap() { portal.open = this.gateNow(); miniMap(this.map); }
   // The round map in the corner: the land round the player, and where to go next.
   drawMini(canvas) {
     const size = canvas.width, c = canvas.getContext("2d"), { img, k } = miniMap(this.map), span = 340, z = size / span, map = mapOf(this.map);
@@ -445,7 +460,7 @@ export class Field {
     if (w.fade !== undefined) ctx.globalAlpha = clamp(w.fade / .6, 0, 1); else if (!w.path) ctx.globalAlpha = clamp(w.since / .4, 0, 1);
     shadow(ctx, sx, sy, height * 0.16);
     const walk = w.path && own ? bonderWalkSequence("amari", w.dir, w.run ? "run" : "walk") : null;
-    const img = !w.path ? null : own ? person("amari", w.dir, walk[Math.floor(steps * walk.length) % walk.length], w.run ? "run" : "walk") : STROLLERS.includes(c.id) ? stroller(c.id, Math.floor(steps)) : null;
+    const img = !w.path ? null : own ? person("amari", w.dir, walk[Math.floor(steps * walk.length) % walk.length], w.run ? "run" : "walk") : WHOLE.includes(c.id) ? stroller(c.id, Math.floor(steps), w.way || w.dir, w.run) : STROLLERS.includes(c.id) ? stroller(c.id, Math.floor(steps)) : null;
     if (img) drawCel(ctx, img, own ? BONDER_FRAME : STROLL_FRAME, sx, sy, height, own ? (left ? -1 : 1) : left ? 1 : -1);
     else drawCel(ctx, personStill(c.id), BONDER_FRAME, sx, sy - (w.path ? Math.abs(Math.sin(w.stride * .2)) * 2.2 : 0), height, 1);
     ctx.restore();
@@ -498,6 +513,7 @@ export class Field {
     // The map calls back for each of them in its turn, so a tree can stand in front.
     const drawOne = (c, sx, sy) => {
       if (c.paint) { c.paint(ctx, sx, sy); return; }
+      const posed = !c.player && !c.mon && !c.pal && !c.going?.path && this.poseOf(c.id); if (posed) { man(ctx, c.id, sx, sy, { pose: posed[0], dir: posed[1] }); return; }
       if (c.pal) { const pal = c.pal; ctx.save(); if (pal.fade !== undefined) ctx.globalAlpha *= clamp(pal.fade / .6, 0, 1); shadow(ctx, sx, sy, walkHeight(pal.skin) * .30); drawWalker(ctx, pal.skin, sx, sy, { pose: this.company.pose(pal), dir: pal.dir, stride: pal.stride, time: this.time }); ctx.restore(); return; }
       if (c.mon) {
         const direction = c.follower ? this.buddyDir : "right";
@@ -545,7 +561,7 @@ export class Field {
     };
     const heal = this.healAt(), need = heal ? this.hurt : 0;
     if (heal) chars.push({ x: heal.x, y: heal.y - 9, paint: (c, sx, sy) => drawHealRing(c, sx, sy + 9, this.time, need) });
-    drawMap(ctx, this.map, { x, y, w: vw, h: vh }, this.time, chars.map(c => ({ x: c.x, y: c.y, draw: (_, px, py) => drawOne(c, px, py) })), [{ ...this.pos, moving: this.moving }, ...(this.walking ? [{ ...this.buddy, moving: this.moving }] : [])]);
+    portal.open = this.gateNow(); drawMap(ctx, this.map, { x, y, w: vw, h: vh }, this.time, chars.map(c => ({ x: c.x, y: c.y, draw: (_, px, py) => drawOne(c, px, py) })), [{ ...this.pos, moving: this.moving }, ...(this.walking ? [{ ...this.buddy, moving: this.moving }] : [])]);
     const beat = this.save.campaignRevision && this.save.story ? beatOf(this.save) : null, here = beat?.map === this.map, story = this.save.story;
     if (beat || story) {
       ctx.save(); ctx.translate(-x, -y);
@@ -561,12 +577,14 @@ export class Field {
     if (heal) { const near = heal.sign.x === heal.x ? clamp(1 - distance(this.pos, heal) / 46, 0, 1) : 0; drawHealSign(ctx, heal.sign.x - x, heal.sign.y - y - near * 26, this.time, need); }
     if (this.save.campaignRevision && this.landmarks.scout) { const s = this.landmarks.scout; diamond(ctx, s.x - x, s.y - y - 15 + Math.sin(this.time * 2.4), 1, "#bdde7c"); }
     const dest = this.landmarks[this.target()]||this.region.spawn;
+    // Over somebody's head, whoever it is and however they stand, sit or sleep. Never over a face.
+    const who = this.region.exits?.[this.target()] || this.target() === "shrine" ? null : this.folkNow().filter(p => distance(p, dest) < 34).sort((a, b) => distance(a, dest) - distance(b, dest))[0], low = who && this.napper()?.id === who.id;
     diamond(
       ctx,
-      dest.x - x,
-      dest.y -
+      (who || dest).x - x + (low ? 3 : 0),
+      (who || dest).y -
         y -
-        (this.region.exits?.[this.target()] ? 24 : this.target() === "shrine" ? 39 : 55) +
+        (this.region.exits?.[this.target()] ? 24 : this.target() === "shrine" ? 39 : who ? (low ? 36 : who.id === "warren_ellis" ? 53 : 51) + 13 : 55) +
         Math.sin(this.time * 3) * 2,
       1.1,
       "#ffe5a3",

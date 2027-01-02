@@ -7,6 +7,7 @@ export {
   warmWalker,
   creature,
   person,
+  personPose,
   personStill,
   stroller,
 } from "./frame-cache.js";

@@ -1,10 +1,11 @@
 // What the scenes on the map are made of: people and Monari that can be moved by hand, lights,
 // dust, sound and the sea. shows.js says what happens with them. All in map units, feet at (x, y).
 import { drawCel, BONDER_FRAME, MONARI_FRAME, STROLL_FRAME } from '../cel-format.mjs';
-import { creature, person, personStill, stroller } from '../media.js';
+import { creature, person, personPose, personStill, stroller } from '../media.js';
 import { drawWalker, hasWalk, strideOf, walkHeight } from '../walkers.js';
 import { fieldHeight } from '../battle-scale.js';
-import { STROLLERS } from './walk-on.js';
+import { STROLLERS, WHOLE } from './walk-on.js';
+import { soulFlame } from '../fx/soul-flame.js';
 import { TAU, clamp01, mix, phase, rand, smooth, softDisc, ringStroke } from '../fx/kit.js';
 export { TAU, clamp01, mix, phase, rand, smooth, softDisc, ringStroke };
 export const go = (t, a, b) => smooth(phase(t, a, b));
@@ -26,21 +27,18 @@ export function resting(c, id, n, x, y, { t = 0, squash = 1 } = {}) {
   const k = REST_HIGH[id] / 330, breath = 1 + Math.sin(t * 1.5) * .014; c.save(); c.translate(x, y); c.scale(k, k * breath * squash); c.imageSmoothingQuality = 'high'; c.drawImage(img, n * 360, 0, 360, 360, -180, -352, 360, 360); c.restore();
 }
 // Someone on foot. `walk` in map units walked, 0 to stand.
-export function man(c, id, x, y, { dir = 'down', walk = 0, run = false, scale = 1, alpha = 1, rot = 0, lift = 0, dark = true } = {}) {
+export function man(c, id, x, y, { dir = 'down', walk = 0, run = false, pose = '', scale = 1, alpha = 1, rot = 0, lift = 0, dark = true } = {}) {
   if (alpha <= 0) return; const high = (id === 'warren_ellis' ? 52 : 50) * scale; c.save(); c.globalAlpha *= alpha; if (dark) shade(c, x, y, 8 * scale); c.translate(x, y - lift); if (rot) c.rotate(rot);
   const side = dir === 'left' || dir === 'right';
   if (id === 'player' || id === 'amari') { const gait = run ? 'run' : 'walk', img = person(id, dir, walk ? Math.floor(walk / (run ? 7 : 4.6)) % 12 : 0, gait) || person(id, dir, 0) || personStill(id); drawCel(c, img, BONDER_FRAME, 0, 0, high, id === 'amari' && dir === 'left' ? -1 : 1); }
+  else if (walk && WHOLE.includes(id)) drawCel(c, stroller(id, Math.floor(walk / (run ? 7 : 4)), dir, run), STROLL_FRAME, 0, 0, high, dir === 'right' ? -1 : 1);
+  else if (WHOLE.includes(id) && (pose || dir !== 'down')) { const name = !pose ? 'stand' : pose, turned = /^(stand|reach|hold)$/.test(name); drawCel(c, personPose(id, turned ? name + '-' + (side ? 'left' : dir) : name) || personStill(id), STROLL_FRAME, 0, 0, high, dir === 'right' ? -1 : 1); }
   else if (walk && side && STROLLERS.includes(id)) drawCel(c, stroller(id, Math.floor(walk / 4)), STROLL_FRAME, 0, 0, high, dir === 'left' ? 1 : -1);
   else drawCel(c, personStill(id), BONDER_FRAME, 0, walk ? -Math.abs(Math.sin(walk * .2)) * 2.4 : 0, high, 1);
   c.restore();
 }
-// A Soul Sprite: a drop of light with two ears and a tail of sparks.
-export function soul(c, x, y, t, { tone = '#9fe8ff', k = 1, size = 5 } = {}) {
-  c.save(); softDisc(c, x, y, size * 4.4, tone, .5 * k); for (let i = 0; i < 4; i++) { const q = (t * 1.1 + i / 4) % 1; c.globalAlpha = (1 - q) * .7 * k; c.fillStyle = tone; c.beginPath(); c.arc(x + Math.sin(i * 2.3 + t * 3) * size * q, y + size * (.6 + 2 * q), size * .26 * (1 - q), 0, TAU); c.fill(); }
-  c.globalAlpha = .35 + .65 * k; c.fillStyle = k > .4 ? '#f4fdff' : '#a9b6cc'; c.strokeStyle = '#2d4a78'; c.lineWidth = .8; c.beginPath(); c.moveTo(x - size * .75, y - size * .4); c.quadraticCurveTo(x - size * .9, y - size * 1.7, x - size * .2, y - size * .95); c.quadraticCurveTo(x, y - size * 1.05, x + size * .2, y - size * .95); c.quadraticCurveTo(x + size * .9, y - size * 1.7, x + size * .75, y - size * .4);
-  c.bezierCurveTo(x + size * 1.25, y + size * .9, x - size * 1.25, y + size * .9, x - size * .75, y - size * .4); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#26365c';
-  if (k > .4) for (const s of [-1, 1]) { c.beginPath(); c.arc(x + s * size * .32, y - size * .15, size * .13, 0, TAU); c.fill(); } else { c.lineWidth = .7; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x + s * size * .18, y - size * .1); c.lineTo(x + s * size * .5, y - size * .1); c.stroke(); } } c.restore();
-}
+// A Soul Sprite, drawn as the little lit soul it is (fx/soul-flame.js). `tone` only for lights of other places.
+export const soul = (c, x, y, t, { tone = '', k = 1, size = 6.4 } = {}) => soulFlame(c, x, y, t, { tone, k, size, seed: x % 7 });
 export function star(c, x, y, r, color, a = 1) { if (r <= 0 || a <= 0) return; c.save(); c.globalAlpha *= a; c.fillStyle = color; c.beginPath(); for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, d = i % 2 ? r * .32 : r; c.lineTo(x + Math.cos(q) * d, y + Math.sin(q) * d); } c.closePath(); c.fill(); c.restore(); }
 export function sleepy(c, x, y, t) { c.save(); c.lineJoin = c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const k = (t * .34 + i / 3) % 1, s = 2 + k * 3.4, px = x + 3 + k * 9 + Math.sin(k * 6 + i) * 2, py = y - k * 22; c.globalAlpha = Math.sin(Math.PI * k); for (const [w, color] of [[2.6, '#26305c'], [1.1, '#ffffff']]) { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.moveTo(px - s, py - s); c.lineTo(px + s, py - s); c.lineTo(px - s, py + s); c.lineTo(px + s, py + s); c.stroke(); } } c.restore(); }
 export function tune(c, x, y, t, n = 5, tones = ['#ff9f9f', '#ffe08a', '#9ff0bd', '#9fc8ff']) { c.save(); for (let i = 0; i < n; i++) { const k = (t * .42 + i / n) % 1, px = x + Math.sin(i * 2.1 + k * 4) * (8 + k * 26), py = y - k * 46; c.globalAlpha = Math.sin(Math.PI * k); c.fillStyle = tones[i % tones.length]; c.strokeStyle = '#2b2350'; c.lineWidth = .8; c.beginPath(); c.ellipse(px, py, 3, 2.2, -.4, 0, TAU); c.rect(px + 2, py - 10, 1.3, 10); c.fill(); c.stroke(); } c.restore(); }

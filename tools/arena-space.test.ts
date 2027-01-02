@@ -14,3 +14,10 @@ test('a run-up crosses the extra ground, takes longer, and still ends in contact
  assert.ok(run(.15)>run(0)+.15);
 });
 test('a blast flies across the wider arena and hits',()=>{const time=room=>{const d=fight('flarepaw');d.room=room;const hp=d.e.hp;const i=d.p.techniques.findIndex(t=>moveType(monari.flarepaw,t)==='long');assert.ok(d.move('tech'+i));let n=0;while(d.e.hp===hp&&n<900){d.update(1/120);n++;}assert.ok(n<900);return n;};assert.ok(time(.15)>time(0));});
+test('somebody who dodges or sets off never throws the other one back over the ground between them',()=>{
+ for(const what of ['step','strike'])for(const room of [0,.16,.28]){const d=fight(),key={};d.room=room;d.attack(d.p,'strike');let last=-9,tapped=false;
+  for(let i=0;i<360&&d.p.act?.phase!=='attack'&&d.p.act;i++){d.update(1/120);const x=A.steadyPlace(key,d.p,d.e,room,d.clock)(combatPose(d.p).x);
+   if(d.p.act?.phase==='approach'){assert.ok(x>last-.004,what+' '+room+': '+last.toFixed(3)+' → '+x.toFixed(3));last=x;}
+   if(!tapped&&d.p.act?.phase==='approach'&&d.p.act.travelled>(what==='step'?.06:.15)){tapped=true;assert.ok(d.move(what,'e'),what);}}
+  assert.ok(tapped);}
+});

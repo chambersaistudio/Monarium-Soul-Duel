@@ -66,3 +66,12 @@ test('nobody leaves the picture between two scenes in the same place',()=>{
   const out=(b:any,[,x,y]:any)=>Math.abs(x-b.at[0])>64||y-b.at[1]>120||y-b.at[1]<-150;let prev:any=null;
   for(const b of BEATS as any[]){if(prev&&prev.map===b.map&&!prev.travel)for(const c of b.cast||[]){const was=(prev.cast||[]).find((p:any)=>p[0]===c[0]);if(was&&!out(prev,was))assert.ok(!out(b,c),`${prev.id} > ${b.id}: ${c[0]} walks out of the picture`);}prev=b;}
 });
+test('the old gate is shut until it sings, shuts behind the light, and opens when the story opens it',()=>{
+ const saved=()=>{const s=createCampaign() as any;selectStarter(s,'droplet');return s;},at=(id: string,step=0)=>{const save=saved();const i=(BEATS as any[]).findIndex((b: any)=>b.id===id);engine.storyOf(save).at=i;engine.storyOf(save).step=step;return engine.gateOpen(save);};
+ for(const id of ['gate','scan','hush','taren','erix','five'])assert.equal(at(id),0,id);for(const id of ['siege','lucian','last','night','home'])assert.equal(at(id),1,id);
+ const all=SHOWS as any,g=all.lightFalls.gate,w=all.gateWakes.gate,p=all.pillarsOpen.gate,s=all.gateShuts.gate;assert.ok(w(0)===0&&w(4.2)===1&&g(0)===1&&g(3.4)===0&&s(0)===1&&s(3.8)===0&&p(0)===0&&p(6.6)===1);
+});
+test('the light leads from one sprite to the next, in its own order',()=>{
+ const save=createCampaign() as any;selectStarter(save,'droplet');const i=(BEATS as any[]).findIndex((b: any)=>b.id==='hush'),beat=(BEATS as any[])[i],story=engine.storyOf(save);story.at=i;story.step=1;save.map=beat.map;
+ beat.seek.spots.forEach(([x,y]: number[],n: number)=>{const far={x:beat.seek.spots.at(-1)[0],y:beat.seek.spots.at(-1)[1]};const to=engine.spotOf(save,far) as any;assert.deepEqual([to.x,to.y,to.pick],[x,y,n]);story.got.push(n);});assert.equal(engine.spotOf(save,{x:0,y:0}),null);
+});

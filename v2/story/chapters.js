@@ -58,7 +58,8 @@ export const CHAPTERS = Object.freeze([
       ['amari', 'I think you hurt its feelings.'],
       ['ellis', 'This is Amari. He visits the station a lot. He never knocks.'],
       ['amari', 'I heard the gate all the way from my house. It’s only ever made that sound one other time.'],
-      ['ask', [['What happened that time?', [['amari', 'My dad went to check it out. I was seven.'], ['amari', 'He never came back. I’ve been trying to find out what happened to him ever since.']], 'askedAmari'], ['Are you okay?', [['amari', 'Yeah. Thanks for asking. Most people don’t.'], ['amari', 'My dad went to check out that sound when I was seven, and he never came home. I’ve been looking for him ever since.']], 'kindAmari']]],
+      ['amari', 'That was the day my dad disappeared.'],
+      ['ask', [['What happened that day?', [['amari', 'He heard the gate and went to check it out. I was seven.'], ['amari', 'He never came back. I’ve been trying to find out what happened to him ever since.']], 'askedAmari'], ['Are you okay?', [['amari', 'Yeah. Thanks for asking. Most people don’t.'], ['amari', 'I was seven. He went to see what that sound was, and he never came home. I’ve been looking for him ever since.']], 'kindAmari']]],
       ['amari', 'Here’s the weird part. Last night, my partner Umbrelet found tracks in Soulwood Glade. Somebody’s been carrying cages through there.'],
       ['amari', 'People with cages show up, and the gate wakes up the very next day? That can’t be a coincidence.'],
       ['ellis', 'I agree. Go to Soulwood Glade and find out who they are. And keep {light} close to you until we know what it is.'] ] },
@@ -70,7 +71,7 @@ export const CHAPTERS = Object.freeze([
       ['light', '…'],
       ['show', 'lightPoints'],
       ['you', 'You want me to follow you? Okay, I’m coming.'] ], 
-      seek: { look: 'dim', goal: 'Follow {light} to the faded Soul Sprites', spots: [[470, 470], [700, 380], [430, 330]], each: [
+      seek: { look: 'dim', lead: true, goal: 'Follow {light} to the faded Soul Sprites', spots: [[470, 470], [700, 380], [430, 330]], each: [
         [['show', 'spriteA'], ['you', 'That’s a Soul Sprite! They live in this forest. Its glow was almost gone, and you brought it back!']],
         [['show', 'spriteB'], ['you', 'Somebody caught this one, took its energy, and let it go.'], ['light', 'Nn…']],
         [['show', 'spriteC'], ['you', 'It’s hiding from something in the east. Whoever did this must be over there.']] ] }, 
@@ -89,7 +90,7 @@ export const CHAPTERS = Object.freeze([
         ['you', 'Who’s your boss?'],
         ['show', 'orderRuns'],
         ['you', 'They dropped a badge. It says… “Obelisk Order.”'] ] },
-    { id: 'taren', map: 'forest', at: [330, 268], goal: 'See who’s asleep under the great tree', cast: [['taren', 330, 256]], say: [
+    { id: 'taren', map: 'forest', at: [330, 268], goal: 'See who’s asleep under the great tree', nap: 'taren', cast: [['taren', 330, 256]], say: [
       ['show', 'tarenSleeps'],
       ['you', 'Is he… asleep? And his Mosslet is, too?'],
       ['ask', [['Wake him up', [['show', 'tarenWakes'], ['taren', 'Huh? I’m awake. I was just resting my eyes.']], 'wokeTaren'], ['Let him sleep', [['show', 'tarenRests'], ['show', 'tarenWakes'], ['taren', 'Most people just shake me awake. Thanks for letting me rest.']], 'letSleep']]],
@@ -193,7 +194,7 @@ export const CHAPTERS = Object.freeze([
       ['you', 'You look like somebody I know. He has marks under his eyes, just like yours. But his are purple.'],
       ['amir', 'You mean Amari. Yeah, I know him.'],
       ['amir', 'There are three more out there. Can you help me carry them?'] ], 
-      seek: { look: 'dim', goal: 'Help Amir find the last three sleepers', spots: [[420, 580], [250, 570], [420, 740]], each: [
+      seek: { look: 'sleeper', who: ['solynx', 'flareodon', 'vivix'], goal: 'Help Amir find the last three sleepers', spots: [[420, 580], [250, 570], [420, 740]], each: [
         [['show', 'carryA'], ['you', 'Shh. Keep sleeping. You hardly weigh anything.']],
         [['show', 'carryB'], ['amir', 'That one’s heavy. I’ve got the other side.']],
         [['show', 'carryC'], ['you', 'It’s holding a daisy. We’ll bring that, too.'], ['light', 'Good night.']] ] }, 
@@ -361,7 +362,7 @@ export const CHAPTERS = Object.freeze([
         ['ellis', 'Listen carefully. Lucian is up at the gate, and he’s forcing it to stay open.'],
         ['ellis', 'If it stays open much longer, we’ll never be able to close it. Our world and the world on the other side will crash together.'],
         ['light', 'I have to talk to him.'] ] },
-    { id: 'lucian', map: 'town', at: [900, 306], goal: 'Go up to the gate', mood: 'night', red: true, shake: true, cast: [['lucian', 884, 278]], say: [
+    { id: 'lucian', map: 'town', at: [900, 306], goal: 'Go up to the gate', mood: 'night', red: true, shake: true, cast: [['lucian', 884, 278]], poses: { lucian: [['stand', 'up']] }, say: [
       // Told by v2/cinema/gate.js, word for word; these lines are for a device that skips movies.
       ['scene', 'lucian', [
         ['lucian', 'You must be exhausted. I’m sorry. I told my people to be careful with you.'],
@@ -415,7 +416,7 @@ export const CHAPTERS = Object.freeze([
       done: [
         ['show', 'someoneAhead'],
         ['you', 'Somebody’s up there.'] ] },
-    { id: 'last', map: 'verge', at: [900, 330], goal: 'Go to Lucian', lightAt: [941, 246], half: true, friend: [850, 372], cast: [['lucian', 916, 306]], say: [
+    { id: 'last', map: 'verge', at: [900, 330], goal: 'Go to Lucian', lightAt: [941, 246], half: true, friend: [850, 372], cast: [['lucian', 916, 306]], poses: { lucian: [['reach', 'right'], null, ['spent', 'down']] }, say: [
       ['lucian', 'It isn’t working. The two halves won’t join.'],
       ['lucian', 'They’re right next to each other, and nothing happens. I’ve checked everything nine times.'],
       ['if', 'withErix', [['erix', 'Luc.'], ['lucian', 'Erix? You got so tall.'], ['erix', 'You would have noticed if you ever came home.']]],
@@ -430,7 +431,7 @@ export const CHAPTERS = Object.freeze([
       won: [
         ['show', 'lucianLetsGo'],
         ['lucian', 'It’s… it’s breathing. It’s breathing by itself.'] ] },
-    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', lightAt: 'me', half: true, auto: 400, friend: [850, 372], shake: true, cast: [['lucian', 916, 306]], say: [
+    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', lightAt: 'me', half: true, auto: 400, friend: [850, 372], shake: true, cast: [['lucian', 916, 306]], poses: { lucian: [['spent', 'down']] }, say: [
       ['show', 'luminoxRises'],
       ['lucian', 'Luminox! It’s me! It’s Lucian!'],
       ['lucian', '…It doesn’t know me.'],

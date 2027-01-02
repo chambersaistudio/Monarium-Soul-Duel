@@ -53,10 +53,12 @@ export function bagView(save) {
   return head('Items') + (mine.length ? '<div class="bag-list">' + mine.map(id => '<button type="button" class="bag-row" style="--tile:' + ITEMS[id].color + '" data-do="item-' + id + '"><i>' + itemSVG(id) + '</i><span><b>' + ITEMS[id].name + '</b><small>' + ITEMS[id].text + '</small><span class="uses">' + use(ITEMS[id]) + '</span></span><strong>×' + held(save, id) + '</strong></button>').join('') + '</div><p class="hush">Look for things that shine on the ground. They grow back after a few duels. Bonders you beat share their items too.</p>'
     : '<div class="empty-note"><i>' + glyph('bag') + '</i><h3>Your bag is empty</h3><p>Look for things that shine on the ground, or win something from another Bonder. Dr. Ellis can always heal your team for free.</p></div>');
 }
+// Your party the way it walks: whoever leads, then the others in their places, then everyone at home.
+export const inOrder = save => [...new Set([save.active, ...save.team, ...save.collection])].filter(id => id && save.collection.includes(id));
 // Who should have it? Everyone it would do nothing for says why.
 export function useItemView(save, id) {
   const item = ITEMS[id];
-  return head(item.name) + '<div class="item-hero" style="--tile:' + item.color + '"><i>' + itemSVG(id) + '</i><div><b>×' + held(save, id) + '</b><p>' + item.text + '</p></div></div>' + (item.field ? '<h3 class="part">Who gets it?</h3><div class="bag-list">' + save.collection.filter(m => save.team.includes(m)).concat(save.collection.filter(m => !save.team.includes(m))).map(m => {
+  return head(item.name) + '<div class="item-hero" style="--tile:' + item.color + '"><i>' + itemSVG(id) + '</i><div><b>×' + held(save, id) + '</b><p>' + item.text + '</p></div></div>' + (item.field ? '<h3 class="part">Who gets it?</h3><div class="bag-list">' + inOrder(save).map(m => {
     const hp = Math.max(0, Math.round(save.health[m])), max = maximumHP(save, m), why = held(save, id) ? whyNotUse(id, hp, max) : 'You have none left';
     return '<button type="button" class="bag-row heal-row" data-do="give-' + m + '"' + (why ? ' disabled' : '') + '><i><img src="' + portrait(m) + '" alt=""></i><span><b>' + monari[m].name + '</b>' + gauge('hp', hp, max, { label: 'Health' }) + '<small>' + (why || 'Up to ' + healedTo(id, hp, max) + ' health') + '</small></span></button>';
   }).join('') + '</div>' : '<p class="hush">Use this one during a duel. Tap the bag next to the pause button.</p>');

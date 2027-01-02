@@ -77,3 +77,9 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 ## Opponents who play as a team (3.39)
 
 - `v2/teamwork.js` lists who brings chosen moves and switches partners in a duel. Only Taren so far: Flora Vivix is his healer. Zyren's Stellison opens the duel, charges the floor with thunder (25% more for Thunder attacks) and hands over (3.45). Everybody else still sends the next Monari when one faints.
+
+## People, lights and the gate (3.50)
+
+- `gateOpen` in `engine.js` says whether the portal in town is open between scenes; a scene moves it with `gate: t => 0..1`. Nothing is ever drawn inside a portal.
+- `poses: { lucian: [say, doing, won] }` in a beat is how somebody from `WHOLE` (`walk-on.js`) stands. `nap` is somebody asleep until the talk begins.
+- `seek.lead` makes the light fly ahead to one spot after the other. `look: 'sleeper'` with `who` draws sleeping Monari at the spots.

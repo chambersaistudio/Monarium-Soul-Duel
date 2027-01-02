@@ -8,11 +8,12 @@
 //           at once; if one of the other side's turns out to belong a few ticks back, `shown`
 //           is thrown away and worked out again from `sure` before the next frame is drawn.
 import { Duel } from "./duel.js";
-import { COMBAT } from "./combat-rules.js";
+import { COMBAT, combatPose } from "./combat-rules.js";
 import { monari } from "./data.js";
 
 export const NET = Object.freeze({
-  delay: 4,        // ticks between a tap and its place in the duel (33 ms): most of the way over is already covered
+  delay: 4, slow: 9, // ticks between a tap and its place in the duel: 33 ms on a quick connection, up to 75 on a slow one (`delay` below)
+  glide: .075, leap: .45, // a correction is glided over, not jumped: how quickly (s), and how far at most (a teleport stays one)
   ahead: 54,       // how far `shown` may run ahead of what is sure before everything waits (.45 s)
   pulse: 10,       // a sign of life at least every so many ticks
   check: 240,      // both sides compare notes every two seconds
@@ -104,7 +105,7 @@ export class NetDuel {
     this.shown = buildDuel(match, this.side, { hint: text => { if (!this.again) events.hint?.(text); } });
     this.sound = sound; this.heard = []; this.shown.hear = (this.hear = what => this.play(what));
     this.at = 0; this.sureAt = 0; this.mine = []; this.theirs = []; this.sent = 0; this.theirThrough = 0; this.spare = 0; this.stale = false; this.again = false;
-    this.lag = 0; this.theirLag = 0; this.theirAt = 0; this.theirSeen = 0; this.time = 0; this.count = 3; this.waiting = 0; this.ended = false; this.marks = new Map(); this.apart = false;
+    this.lag = 0; this.theirLag = 0; this.theirAt = 0; this.theirSeen = 0; this.time = 0; this.count = 3; this.waiting = 0; this.ended = false; this.marks = new Map(); this.apart = false; this.promised = 0; this.slip = { p: { x: 0, y: 0 }, e: { x: 0, y: 0 } };
     this.kind = "online"; this.loading = true; this.rate = 1;
   }
   /* What the screen reads */
@@ -119,11 +120,16 @@ export class NetDuel {
   canRevive(a) { return this.shown.canRevive(a); }
   free(a, input) { return this.shown.free(a, input); }
   shadowNear() { return this.shown.shadowNear(this.side); }
-  draw(...where) { this.shown.draw(...where); }
+  // What is left of a correction is only in the picture. The duel never sees it.
+  draw(...where) { const d = this.shown; for (const s of ["p", "e"]) d[s].slip = this.slip[s]; try { d.draw(...where); } finally { for (const s of ["p", "e"]) delete d[s].slip; } }
+  // The further apart the two are, the later a tap takes its place, so that it is on the other screen
+  // in time more often. What was promised ("nothing more before tick k") always holds.
+  get delay() { return Math.min(NET.slow, Math.max(NET.delay, Math.round((this.lag + this.theirLag) / 1000 / COMBAT.tick * .9))); }
+  get next() { return Math.max(this.at + this.delay, this.promised, this.mine.at(-1)?.k ?? 0); }
   /* What a player can press */
   tap(what) {
     if (this.loading || this.count > 0 || this.sure.over || this.ended) return false;
-    const k = Math.max(this.at + NET.delay, this.mine.at(-1)?.k ?? 0); this.mine.push({ k, w: what }); this.send({ t: "i", k, w: what }); return true;
+    const k = this.promised = this.next; this.mine.push({ k, w: what }); this.send({ t: "i", k, w: what }); return true;
   }
   move(what) { const d = this.shown, me = this.p, ok = Boolean(me.act?.hover) || d.free(me, what) || d.waits(me, what); this.tap(what); return ok; }
   beginCharge() { if (this.p.act?.hover) { this.tap("fire"); return false; } this.holding = true; return this.tap("charge"); }
@@ -154,7 +160,7 @@ export class NetDuel {
   /* Time */
   update(dt) {
     if (this.loading || this.ended || !(dt > 0)) return;
-    this.time += dt;
+    this.time += dt; const fade = Math.exp(-dt / NET.glide); for (const s of ["p", "e"]) { this.slip[s].x *= fade; this.slip[s].y *= fade; }
     if (this.count > 0) { this.count -= dt; if (this.count > 0) { this.pulse(); return; } this.count = 0; }
     // Whoever is ahead of the other goes a touch slower until both are level again.
     const lead = this.theirSeen ? this.at - this.theirNow : 0; this.rate = lead > 3 ? Math.max(.85, 1 - (lead - 3) * .006) : 1;
@@ -189,7 +195,9 @@ export class NetDuel {
   redo() {
     const old = this.shown, next = copyDuel(this.sure); next.quiet = false; next.events = old.events; next.hear = this.hear;
     this.again = true; for (let k = this.sureAt; k < this.at; k++) this.step(next, k); this.again = false;
-    // Only for the eye: a jolt that was already felt is not felt twice.
+    // Only for the eye: nobody is moved by a correction from one picture to the next. They glide there.
+    for (const s of ["p", "e"]) { const was = old[s], is = next[s]; if (was.id !== is.id) { this.slip[s] = { x: 0, y: 0 }; continue; } const a = combatPose(was), b = combatPose(is), x = this.slip[s].x + a.x - b.x, y = this.slip[s].y + a.y - b.y; this.slip[s] = Math.abs(x) > NET.leap ? { x: 0, y: 0 } : { x, y }; }
+    // A jolt that was already felt is not felt twice.
     next.shake = Math.min(next.shake, Math.max(old.shake, 2.5)); this.shown = next;
   }
   // A sound that already played is not played a second time when a moment is worked out again.
@@ -200,7 +208,7 @@ export class NetDuel {
   }
   pulse() {
     const now = Math.floor(this.time / COMBAT.tick); if (now - this.sent < NET.pulse) return; this.sent = now;
-    this.heard.forEach(h => { h.used = false; }); this.send({ t: "h", k: this.count > 0 ? 0 : Math.max(this.at + NET.delay, this.mine.at(-1)?.k ?? 0), at: this.count > 0 ? -this.count / COMBAT.tick : this.at, lag: Math.round(this.lag) });
+    this.heard.forEach(h => { h.used = false; }); this.send({ t: "h", k: this.count > 0 ? 0 : this.promised = this.next, at: this.count > 0 ? -this.count / COMBAT.tick : this.at, lag: Math.round(this.lag) });
   }
   // Won, lost or both fell, seen from here.
   get result() { const over = this.sure.over; return !over || over === "draw" ? over : (over === "win") === !this.seat ? "win" : "lose"; }
@@ -210,7 +218,7 @@ export class NetDuel {
     this.send({ t: "h", k: this.at + 1200, at: this.at, lag: Math.round(this.lag) }); this.onEnd(result, duelMark(this.sure)); }
   // Back after the connection, or the whole page, was gone: the server kept every press.
   catchUp({ mine, theirs, mineThrough = 0, theirThrough = 0 }) {
-    this.mine = mine.filter(m => PRESSES.includes(m.w)); this.theirs = theirs.filter(m => PRESSES.includes(m.w)); this.theirThrough = theirThrough; this.count = 0; this.loading = false;
+    this.promised = mineThrough; this.mine = mine.filter(m => PRESSES.includes(m.w)); this.theirs = theirs.filter(m => PRESSES.includes(m.w)); this.theirThrough = theirThrough; this.count = 0; this.loading = false;
     this.at = Math.max(0, mineThrough - NET.delay); while (this.sureAt < Math.min(this.at, theirThrough)) this.step(this.sure, this.sureAt++);
     this.redo(); this.theirAt = theirThrough - NET.delay; this.theirSeen = this.time;
   }

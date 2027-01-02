@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NET, NetDuel, buildDuel, copyDuel, duelMark, evenOut, press, readTeam } from '../v2/net-duel.js';
 import { monari } from '../v2/data.js';
+import { combatPose } from '../v2/combat-rules.js';
 import { arch, length, times } from '../v2/exact.js';
 import { rng } from './net-play.mjs';
 import { player, play, teams } from './net-play.mjs';
@@ -62,4 +63,17 @@ test('holding the guard and switching partners work on both sides', () => {
     assert.equal(d[side].act?.move, 'guard', side); press(d, side, 'guard-'); for (let i = 0; i < 160; i++) d.stepSimulation(1 / 120); assert.equal(d[side].act, null);
     const was = d[side].id; press(d, side, 'relay'); assert.notEqual(d[side].id, was); assert.equal(d[side].homeX, side === 'p' ? .23 : .77);
   }
+});
+test('a correction is glided over on the screen and changes nothing in the duel', () => {
+  const match = { teams: teams(5), seed: 5, even: true }, d = new NetDuel({ match, seat: 0, send() {} }); d.loading = false; d.count = 0; d.take({ t: 'h', k: 1, at: 0, lag: 60 });
+  for (let i = 0; i < 20; i++) d.update(1 / 60); const before = combatPose(d.e).x;
+  d.take({ t: 'i', k: 2, w: 'strike' }); d.update(1 / 60); const now = combatPose(d.e).x, mark = duelMark(d.shown);
+  assert.ok(Math.abs(now - before) > .01, 'the run was well on its way'); assert.ok(Math.abs(now + d.slip.e.x - before) < Math.abs(now - before) * .5, 'the picture starts where it was');
+  let seen = null; d.shown.draw = function () { seen = combatPose(this.e).x; }; d.draw(); assert.ok(Math.abs(seen - now - d.slip.e.x) < 1e-9); assert.equal(d.e.slip, undefined); assert.equal(duelMark(d.shown), mark);
+  for (let i = 0; i < 40; i++) d.update(1 / 60); assert.ok(Math.abs(d.slip.e.x) < .002);
+});
+test('a slow connection gives a tap a later place, and no promise is ever broken', () => {
+  const sent = [], d = new NetDuel({ match: { teams: teams(2), seed: 2, even: true }, seat: 0, send: m => sent.push(m) }); d.loading = false; d.count = 0; d.lag = 2; assert.equal(d.delay, NET.delay); d.lag = 90; assert.equal(d.delay, NET.slow);
+  let through = 0; for (let i = 0; i < 300; i++) { d.lag = i % 50 < 25 ? 90 : 2; d.take({ t: 'h', k: d.at + 30, at: d.at, lag: 5 }); if (i % 7 === 0) d.tap('step'); d.update(1 / 60); }
+  for (const m of sent) if (m.t === 'i' || m.t === 'h') { assert.ok(m.k >= through, m.t + ' ' + m.k + ' after ' + through); through = m.k; }
 });

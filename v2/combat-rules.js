@@ -97,7 +97,8 @@ export function combatPose(actor) {
   const up = foe => foe?.act?.hover ? hoverHeight(foe.act) : foe?.aloft ? flightHeight({ aloft: foe.aloft }) : 0;
   if (actor.aloft) y = Math.max(y, flightHeight(actor, a?.foe ? up(a.foe) : 0));
   else if (a?.leap) y = Math.max(y, leapHeight(a, up(a.foe)));
-  return { x: clamp(x, .04, .96), y };
+  // `slip`: an online duel that is being put right, while it is drawn (net-duel.js). Never there when it is worked out.
+  const slip = actor.slip; return slip ? { x: clamp(x + slip.x, .04, .96), y: Math.max(0, y + slip.y) } : { x: clamp(x, .04, .96), y };
 }
 // A grown stage is a bigger target.
 export const bodyOf = actor => COMBAT.bodyX * (actor?.body ?? 1);

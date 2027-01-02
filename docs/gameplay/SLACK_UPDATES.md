@@ -266,3 +266,11 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
 
 - Jan 1 version 3.49 (creator's messages of 22:11, 22:49 and 23:16): The first meeting with Lucian is a movie scene with voices (`v2/cinema/gate.js`): from his boots up to his eyes, then a talk with close-ups and two answers. The opening plays from two drawings for now; a filmed shot is prepared in Director OS and waits for the creator's yes. Lucian's voice is a free stand-in until he picks one. Voltlynx and Scorchodon fight with sixteen new drawings each, made from their Codex pictures through Sunburst ($0.82), and Voltlynx stands in his Codex drawing. Items comes second in the menu, Codex third. After the story Lucian and Luminox are at the Moonwell for rematches.
   Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798868778177169
+
+- Jan 2 version 3.50 (creator's messages of 00:00 to 00:41):
+  - Battles: on a wide screen a runner was thrown back whenever the other one dodged or set off as well, in every duel. Fixed (`v2/arena-space.js`). Online, corrections are glided over and a tap's place follows the connection (`v2/net-duel.js`). Quick back-and-forths on a wide phone at 70 ms went from 19 to 9 a minute in the simulation. Not yet played between two real phones.
+  - Droplet's charged attack is a real somersault with four new drawings; his Soul Burst uses them too.
+  - Lucian is drawn from the creator's official picture, approved on Jan 2: standing, walking and running in all directions, one arm out, both arms out, six action poses, portrait and the close-ups of his scene. `tools/hd-art/bonders/whole.py` cuts such a set for anybody.
+  - Story: the old gate is closed until it sings, closes behind the light and opens when the story opens it; no crystal inside the portal. The light really leads to the Soul Sprites, one after the other. Soul Sprites are vivid blue flames (`v2/fx/soul-flame.js`). The marker stays above heads. Taren and Mosslet sleep before the talk. Amari says why the sound matters before he can be asked how he is.
+  - Items: the leading Monari is first in "Who gets it?".
+

@@ -50,7 +50,7 @@ function face(c, w, h, u, t, art, { mouth = 0, blink = false, high = 0 }, near =
   // Held sideways, the picture moves up for the talk, so the words never cover his mouth.
   const q = easeOut(phase(u, 0, 7)), f = frameOf(w, h, near + .03 * q, .5, w > h ? mix(.47, .86, high) : .42), at = (img, x, y) => c.drawImage(img, f.x + x * f.k, f.y + y * f.k, img.width * f.k, img.height * f.k);
   c.drawImage(sway(art.last, t, { rigid: [.50, .50, .13, .30], amount: .0042, speed: 2.6, size: 1536 }), f.x, f.y, f.w, f.h);
-  if (mouth) at(mouth === 2 ? art.open : art.half, 680, 425); if (blink) at(art.blink, 545, 250);
+  if (mouth) at(mouth === 2 ? art.open : art.half, 656, 426); if (blink) at(art.blink, 560, 262);
   glow(c, f.x + f.w * .5, f.y + f.h * .1, f.h * .7, "150,90,255", .05 + .07 * hum(t)); sparks(c, w, h, t);
 }
 let pad = null;
