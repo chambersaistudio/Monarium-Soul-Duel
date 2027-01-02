@@ -18,14 +18,20 @@ export function mon(c, skin, x, y, { pose = 'stand', dir = 'right', t = 0, strid
   if (!hasWalk(skin) || !drawWalker(c, skin, 0, 0, { pose, dir, stride, time: t, scale })) { const [sheet, n] = { walk: ['pose-a', Math.floor(stride * 4) % 2 ? 6 : 5], sit: ['pose-b', 0], third: ['pose-a', 7], fourth: ['pose-b', 7] }[pose] || ['pose-b', 0]; drawCel(c, creature(skin, sheet, n) || creature(skin), MONARI_FRAME, 0, 0, fieldHeight(skin) * scale, dir === 'left' ? -1 : 1); }
   c.restore(); return high;
 }
-// Somebody sitting on the ground: four drawings side by side in hd/rests/<id>.webp, 360 px each, the
-// ground at 352. `REST_HIGH` is how tall they are like that on the map; a standing person is 50.
-const REST_HIGH = { taren: 33 }, rests = new Map();
+// Drawings of somebody at rest or full of feeling, side by side in hd/rests/<id>.webp. Every sheet has
+// cells of w x h with the ground at `floor`; `full` is how many pixels of it are `high` on the map (a
+// standing person is 50). Luminox: FEEL. Lucian and Luminox drawn together: PAIR.
+const SHEETS = { taren: { w: 360, h: 360, floor: 352, full: 330, high: 33 }, luminox: { w: 360, h: 360, floor: 352, full: 330 }, 'lucian-luminox': { w: 360, h: 640, floor: 632, full: 612, high: 50 } }, rests = new Map();
+export const FEEL = Object.freeze({ happy: 0, gentle: 1, lean: 2, scared: 3, angry: 4, leap: 5, sit: 6, sleep: 7 });
+export const PAIR = Object.freeze({ foreheads: 0, hug: 1, ledge: 2, side: 3, ledgeAt: 182 / 612 });
 export function warmRest(id) { let r = rests.get(id); if (!r) { r = { img: null }; rests.set(id, r); r.ready = new Promise(done => { const img = new Image(); img.onload = () => { r.img = img; done(true); }; img.onerror = () => done(false); img.src = '/v2/assets/hd/rests/' + id + '.webp'; }); } return r.ready; }
-export function resting(c, id, n, x, y, { t = 0, squash = 1 } = {}) {
-  warmRest(id); const img = rests.get(id).img; shade(c, x, y, 16); if (!img) return man(c, id, x, y, { dark: false });
-  const k = REST_HIGH[id] / 330, breath = 1 + Math.sin(t * 1.5) * .014; c.save(); c.translate(x, y); c.scale(k, k * breath * squash); c.imageSmoothingQuality = 'high'; c.drawImage(img, n * 360, 0, 360, 360, -180, -352, 360, 360); c.restore();
+// One of those drawings with its feet at (x, y). They face right; `left` turns them. False until it is loaded.
+export function drawn(c, id, n, x, y, { high, t = 0, left = false, alpha = 1, rot = 0, lift = 0, squash = 1, breath = 1, clip = null, dark = true } = {}) {
+  warmRest(id); const img = rests.get(id).img, s = SHEETS[id], tall = high || s.high, k = tall / s.full; if (!img) return false; if (alpha <= 0) return true;
+  c.save(); c.globalAlpha *= alpha; if (dark) shade(c, x, y, tall * .3 * (1 - Math.min(.6, lift / 70))); c.translate(x, y - lift); if (left) c.scale(-1, 1); if (rot) { c.translate(0, -tall * .4); c.rotate(rot); c.translate(0, tall * .4); }
+  if (clip) { c.beginPath(); clip(c, tall); c.clip(); } c.scale(k, k * (1 + Math.sin(t * 1.5) * .014 * breath) * squash); c.imageSmoothingQuality = 'high'; c.drawImage(img, n * s.w, 0, s.w, s.h, -s.w / 2, -s.floor, s.w, s.h); c.restore(); return true;
 }
+export function resting(c, id, n, x, y, { t = 0, squash = 1 } = {}) { shade(c, x, y, 16); if (!drawn(c, id, n, x, y, { t, squash, dark: false })) man(c, id, x, y, { dark: false }); }
 // The people of the coast, two in a boat: 0 fisherman, 1 waving, 2 cheering child, 3 grandmother, 4 pointing, 5 relieved.
 // Drawn from hair to knees, looking right; the side of the boat hides the rest.
 export function aboard(c, pair, t) {

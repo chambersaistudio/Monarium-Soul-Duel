@@ -2,7 +2,7 @@ import {getFramePlan} from "./frame-settings.js";
 import {timelineFrame} from "./frame-policy.js";
 import { outlineCel, outlineWidthFor } from "./cel-outline.js";
 import { unzipSync } from "fflate";
-import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari } from "./cel-format.mjs";
+import { celNumber, playableBonders, bonderFrameCount, bonderClips, bonderClip, walkingMonari, RUNS_EVERY_WAY } from "./cel-format.mjs";
 import {speciesClips} from './technique-motion.js';
 import {choreographed,sheetsUsed} from './choreo.js';
 import {STAGE_BASE} from './stages.js';
@@ -153,9 +153,9 @@ export function person(id, dir = "down", frame = 0, gait = "walk") {
 }
 
 // Someone other than the player walking by: twelve frames, drawn facing left. Whoever has a whole
-// set (WHOLE in walk-on.js) also walks towards us and away from us, and runs.
+// set (WHOLE in walk-on.js) also walks towards us and away from us, and runs (RUNS_EVERY_WAY or to the side).
 export function stroller(id, frame, dir = "left", run = false) {
-  const side = { up: "back", down: "front" }[dir] || "side", { images } = animation("bonders/" + id, run ? "run-" + side : side, id + "-bonder", 12, 1);
+  const side = { up: "back", down: "front" }[dir] || "side", { images } = animation("bonders/" + id, run && (side === "side" || RUNS_EVERY_WAY.includes(id)) ? "run-" + side : side, id + "-bonder", 12, 1);
   return images[((frame % 12) + 12) % 12] || images[0] || null;
 }
 // One of their poses (tools/hd-art/bonders/whole.py): reach-left, hold-down, command, spent …

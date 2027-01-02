@@ -5,6 +5,7 @@ import { STROLLERS, WHOLE, WalkOns } from "../v2/story/walk-on.js";
 import { BEATS } from "../v2/story/chapters.js";
 import { CAST } from "../v2/story/cast.js";
 import { nearestOpen } from "../v2/maps/build.js";
+import { RUNS_EVERY_WAY } from "../v2/cel-format.mjs";
 import { COVERAGE, coverageFor } from "../v2/coverage.js";
 import { ids, monari } from "../v2/data.js";
 import { moveLibrary } from "../v2/loadouts.js";
@@ -68,6 +69,6 @@ test("nobody who is still in the story walks off one side and turns up on the ot
   const last = list.findIndex(b => b.id === "last"), { people, walk } = stageFor(list[last]); walk.leave(people, stageFor(list[last + 1]).people); assert.equal(walk.gone.length, 0, "Lucian stays one person"); assert.ok(people.filter((p: any) => p.id === "lucian").every((p: any) => walk.where(p) === p), "and does not move from his spot");
 });
 test("whoever has the whole set has every direction, the run and the poses", () => {
-  for (const id of WHOLE) { for (const clip of ["side", "front", "back", "run-side", "run-front", "run-back"]) for (let i = 1; i <= 12; i++) assert.ok(existsSync(`v2/assets/hd/bonders/${id}/${clip}/${String(i).padStart(2, "0")}.webp`), id + clip + i);
+  for (const id of WHOLE) { for (const clip of ["side", "front", "back", "run-side", ...(RUNS_EVERY_WAY.includes(id) ? ["run-front", "run-back"] : [])]) for (let i = 1; i <= 12; i++) assert.ok(existsSync(`v2/assets/hd/bonders/${id}/${clip}/${String(i).padStart(2, "0")}.webp`), id + clip + i);
     for (const pose of [...["stand", "reach", "hold"].flatMap(p => ["down", "left", "up"].map(d => p + "-" + d)), "command", "halt", "folded", "hit", "spent", "kneel"]) assert.ok(existsSync(`v2/assets/hd/bonders/${id}/poses/${pose}.webp`), id + pose); }
 });

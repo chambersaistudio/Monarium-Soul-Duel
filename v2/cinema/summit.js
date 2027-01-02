@@ -18,32 +18,47 @@ export const summitArt = () => ({ sky: dir + "sky.webp", cliff: dir + "cliff.web
 // The player walks in on the end of a fight, asks about it, and hears why (creator, Jan 2): some are
 // corrupt by nature, some are used and abused. Erix admits that one of them could turn back, and that
 // he won't take the chance. That is what the two of them fight about.
+// Written in one piece, from the first word to the last (creator, Jan 2: "You just got to do it all
+// fresh so it sounds like congruent"). Change one line, and read the whole talk out loud again. The
+// recordings are made in one piece too: docs/gameplay/VOICES.md.
+const his = (voice, say, text, next, more) => ({ voice: "terrace-" + voice, say, line: { name: "Erix", text }, next, ...more }), mine = (voice, say, text, next, more) => ({ voice: "terrace-" + voice, say, line: { name: "You", text }, auto: true, next, ...more });
 export const BEATS = {
   climb: { seconds: 3.1, next: "strike" },
   strike: { seconds: 3.0, next: "fallen" },
   fallen: { seconds: 3.5, next: "release" },
-  release: { seconds: 3.8, voice: "erix-1", say: 1.15, line: { name: "Erix", text: "Go home." }, auto: true, next: "turn" },
+  release: his("go-home", 1.15, "Go home.", "turn", { seconds: 3.8, auto: true }),
   turn: { seconds: 1.75, next: "stare" },
-  stare: { voice: "erix-2", say: .25, line: { name: "Erix", text: "You climbed all this way… just to stare?" }, answers: ["Why did you do that?", "Sorry. I didn’t mean to sneak up on you."], next: ["why", "sorry"] },
-  why: { voice: "player-why", say: .20, line: { name: "You", text: "Why’d you do that? It was already down!" }, auto: true, next: "corrupt" },
-  sorry: { voice: "player-sorry", say: .20, line: { name: "You", text: "Sorry! I didn’t mean to sneak up on you." }, auto: true, next: "heard" },
-  heard: { voice: "erix-heard", say: .25, line: { name: "Erix", text: "You didn’t. Uvee heard you ten minutes ago. You want to know about the light. Everyone does." }, next: "corrupt" },
-  corrupt: { voice: "erix-corrupt", say: .30, line: { name: "Erix", text: "It was corrupt. So I sent it back." }, next: "rotten" },
-  rotten: { voice: "erix-rotten", say: .35, line: { name: "Erix", text: "Some are born rotten. Others get used and abused until nothing good is left." }, next: "door" },
-  door: { voice: "erix-4", say: .35, line: { name: "Erix", text: "My brother says that light is a door. I say it’s the way home." }, next: "ask" },
+  stare: his("stare", .25, "How long have you been standing there?", ["why", "sorry"], { answers: ["Why did you do that?", "Sorry. I didn’t mean to sneak up on you."] }),
+  why: mine("why", .20, "Why did you do that? It was already down!", "minute"),
+  minute: his("minute", .25, "It was down. It wasn’t done. Give it a minute, and it’s up again, and somebody gets hurt.", "corrupt"),
+  sorry: mine("sorry", .20, "Sorry! I didn’t mean to sneak up on you.", "heard"),
+  heard: his("heard", .25, "You didn’t. Uvee heard you ten minutes ago. You want to know what I did to it. So ask.", "what"),
+  what: mine("what", .20, "Okay. What did you do to it?", "corrupt"),
+  corrupt: his("corrupt", .30, "I sent it back to where it came from. It was corrupt.", "means"),
+  means: mine("means", .15, "Corrupt? What does that mean?", "rotten"),
+  rotten: his("rotten", .35, "Some of them are born that way.", "used"),
+  used: his("used", .25, "Others were good, until somebody used them and hurt them.", "left"),
+  left: his("left", .35, "Do that to them long enough, and there’s nothing good left.", "ask"),
   ask: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["It could have healed.", "It was just under a bad influence!"], next: ["heal", "influence"] },
-  heal: { voice: "player-heal", say: .15, line: { name: "You", text: "But it could have healed. You didn’t even give it a chance." }, auto: true, next: "maybe" },
-  influence: { voice: "player-influence", say: .15, line: { name: "You", text: "It was just under a bad influence! It could have been good again!" }, auto: true, next: "maybe" },
-  maybe: { voice: "erix-maybe", say: .55, line: { name: "Erix", text: "…Maybe. Under a better influence. But that’s a chance I won’t take." }, next: "last" },
-  last: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["That’s cruel.", "Is somebody waiting for it at home?", "Say nothing."], next: ["argue", "waiting", "silent"] },
-  waiting: { voice: "player-home", say: .20, line: { name: "You", text: "Is somebody waiting for it at home?" }, auto: true, next: "home" },
-  home: { voice: "erix-home", say: .45, line: { name: "Erix", text: "Everybody has somebody waiting for them. That’s why I do this. Hmph. Enough talk." }, next: "position" },
-  argue: { voice: "erix-5", say: .20, line: { name: "Erix", text: "You think I’m cruel. Hmph. You’re not even worth the argument." }, next: "position" },
-  silent: { voice: "erix-6", say: .20, line: { name: "Erix", text: "Nothing to say? Hmph. That’s the smartest thing I’ve heard all day." }, next: "position" },
-  position: { seconds: 2.75, voice: "erix-7", say: .10, line: { name: "Erix", text: "Uvee. Take position." }, auto: true, next: "ready" },
-  ready: { seconds: 3.75, voice: "player-ready", say: .35, line: { name: "You", text: "All right, partner. Let’s show them what we’ve got!" }, auto: true, next: null },
+  heal: mine("heal", .15, "Then it could have healed! You didn’t even give it a chance.", "maybe"),
+  influence: mine("influence", .15, "So it was just under a bad influence! It could have been good again!", "maybe"),
+  maybe: his("maybe", .55, "…Maybe. With somebody better to look after it, maybe one in ten comes back.", "nine"),
+  nine: his("nine", .35, "I’ve seen what the other nine do. I’m not taking that chance.", "door"),
+  door: his("door", .35, "My brother would. He thinks that light is a door. I think it’s the way home.", "who"),
+  who: mine("who", .15, "Your brother? Is he here?", "never"),
+  never: his("never", .45, "No. And you don’t want to meet him.", "last"),
+  last: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["You don’t get to decide that.", "Is somebody waiting for them?", "Let me help the next one."], next: ["argue", "waiting", "help"] },
+  argue: mine("argue", .15, "You don’t get to decide that for all of them!", "somebody"),
+  somebody: his("somebody", .25, "Somebody has to. I don’t see anybody else up here.", "show"),
+  waiting: mine("waiting", .20, "Is somebody waiting for them at home?", "home"),
+  home: his("home", .45, "Everybody has somebody waiting for them. That’s the only reason I do this.", "show"),
+  help: mine("help", .15, "Then let me help the next one. If I can’t do it, you can send it home.", "first"),
+  first: his("first", .25, "You? You’d be the first one it hurts.", "show"),
+  show: his("show", .40, "You really believe you can save them, don’t you? Fine. Beat me first, and then we’ll talk.", "position"),
+  position: his("position", .10, "Uvee. Take position.", "ready", { seconds: 2.75, auto: true }),
+  ready: mine("ready", .35, "All right, partner. Let’s show them what we’ve got!", null, { seconds: 3.75 }),
 };
-export const YOURS = new Set(["why", "sorry", "heal", "influence", "waiting", "ready"]);
+export const YOURS = new Set(Object.keys(BEATS).filter(id => BEATS[id].line?.name === "You"));
 export const FIRST = "climb";
 export const beatLength = (id, voiceSeconds = {}) => { const b = BEATS[id]; return b.seconds ?? (b.voice ? b.say + (voiceSeconds[b.voice] ?? b.line.text.length * .055) + .35 : .5); };
 
@@ -137,8 +152,8 @@ const shots = {
     motes(c, w, h, t, 20, "220,200,255"); wind(c, w, h, t, .3); bars(c, w, h);
   },
   // What he has seen: one that was born like this, and one that was made like this.
-  rotten(c, w, h, u, t, art) {
-    const wide = w > h, TURN = 2.2, second = u >= TURN, k = second ? phase(u, TURN, 6.2) : phase(u, 0, TURN), size = h * (wide ? .66 : .285) * mix(1, 1.09, easeOut(k)), x = w * .5, y = h * (wide ? .64 : .60); flat(c, w, h, "#0d0616"); glow(c, x, y - size * .45, size * .95, second ? "92,52,140" : "150,24,44", .75); radial(c, w, h, x, y - size * .45, twos(t), { alpha: second ? .05 : .12, inner: .42, count: 50, color: second ? "#b79be8" : "#ff6b6b" });
+  rotten(c, w, h, u, t, art, state) {
+    const wide = w > h, TURN = 0, second = state.second, k = second ? phase(u, 0, 5) : phase(u, 0, 3), size = h * (wide ? .66 : .285) * mix(1, 1.09, easeOut(k)), x = w * .5, y = h * (wide ? .64 : .60); flat(c, w, h, "#0d0616"); glow(c, x, y - size * .45, size * .95, second ? "92,52,140" : "150,24,44", .75); radial(c, w, h, x, y - size * .45, twos(t), { alpha: second ? .05 : .12, inner: .42, count: 50, color: second ? "#b79be8" : "#ff6b6b" });
     for (let i = 0; i < 16; i++) { const q = (rand(i, 1) + t * mix(.10, .22, rand(i, 2))) % 1; glow(c, x + (rand(i, 3) - .5) * size * 1.5, y - q * size * 1.1, size * mix(.12, .30, rand(i, 4)), "46,14,70", .5 * pulse(q)); }
     const [jx, jy] = second ? [0, 0] : shake(t, h * .008); beast(c, art, second ? 3 : 1, x + jx, y + jy, size, t);
     if (second) { c.save(); c.strokeStyle = "#1a0f26"; c.lineCap = "round"; for (const [a, b, r] of [[-.55, -.78, .10], [.62, -.70, -.12], [-.62, -.22, .05], [.66, -.18, -.06]]) { const pull = Math.sin(t * 3 + a * 9) * size * .012, X0 = x + a * size * 1.6, Y0 = y + b * size * 1.25, X1 = x + r * size, Y1 = y - size * .36; for (const [lw, col] of [[.040, "#120a1c"], [.022, "#6d5a8c"]]) { c.lineWidth = size * lw; c.strokeStyle = col; c.setLineDash([size * .055, size * .035]); c.beginPath(); c.moveTo(X0, Y0); c.quadraticCurveTo((X0 + X1) / 2 + pull, (Y0 + Y1) / 2 + pull * 2, X1, Y1); c.stroke(); } } c.restore(); }
@@ -202,18 +217,23 @@ Object.assign(shots, {
   },
 });
 function radialStars(c, x, y, r, t) { c.save(); c.translate(x, y); c.rotate(t * .5); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, s = r * .07 * (1 + .4 * Math.sin(t * 8 + i)), px = Math.cos(a) * r, py = Math.sin(a) * r * .8; c.fillStyle = i % 2 ? "#fff" : "#cdb0ff"; c.beginPath(); for (let j = 0; j < 8; j++) { const b = j / 8 * TAU, q = j % 2 ? s * .2 : s; c[j ? "lineTo" : "moveTo"](px + Math.cos(b) * q, py + Math.sin(b) * q); } c.fill(); } c.restore(); }
-const SHOT = { climb: "climb", strike: "strike", fallen: "fallen", release: "release", turn: "turn", stare: "close", corrupt: "uvee", rotten: "rotten", door: "profile", ask: "close", maybe: "close", last: "close", argue: "close", silent: "close", heard: "close", home: "close", position: "position", why: "you", sorry: "you", heal: "you", influence: "you", waiting: "you", ready: "ready" };
+// Everybody who speaks is seen close up, except where there is something to look at.
+const SHOT = { climb: "climb", strike: "strike", fallen: "fallen", release: "release", turn: "turn", corrupt: "uvee", rotten: "rotten", used: "rotten", door: "profile", position: "position", ready: "ready" }, shotOf = id => SHOT[id] || (YOURS.has(id) ? "you" : "close");
+// How he looks while he says it: [from this second, look].
+const LOOKS = { stare: [1.9, "keen"], minute: [0, "keen"], heard: [0, "keen"], ask: [0, "keen"], last: [0, "keen"], nine: [0, "keen"], maybe: [2.9, "keen"], first: [.6, "smirk"], show: [2.6, "smirk"] };
+// A talk that runs on keeps its panel; only these start with a cut of their own.
+const CUT_IN = new Set(["release", "stare", "position", "ready"]);
 
 // beat, u = seconds into it, t = seconds into the whole scene.
 export function drawSummit(c, w, h, beat, u, t, { art, voice = true, seconds = {}, waiting = false, picked = -1 }) {
   const b = BEATS[beat], spoken = b.quick ?? (b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : 1), said = u - (b.say ?? 0), mouth = voice && MOUTHS[b.voice] || said > spoken ? (MOUTHS[b.voice] ? mouthAt(MOUTHS[b.voice], said) : 0) : said > 0 ? [0, 1, 0, 1, 1, 0][Math.floor(said * 8) % 6] : 0;
   // His expression turns on the words.
-  const hmph = beat === "argue" ? 1.83 : beat === "silent" ? 1.42 : beat === "home" ? 4.12 : Infinity, look = ["ask", "last", "heard"].includes(beat) || beat === "maybe" && u > 2.9 ? "keen" : u > hmph + (b.say ?? 0) ? "smirk" : beat === "stare" && u > 2.6 ? "keen" : "calm", state = { mouth, look, blink: blinking(t) || (Number.isFinite(hmph) && u > hmph - .08 && u < hmph + .28) };
-  c.save(); shots[SHOT[beat]](c, w, h, u, t, art, state); c.restore();
+  const [from, turned] = LOOKS[beat] || [Infinity], smirk = turned === "smirk" ? from + (b.say ?? 0) : Infinity, state = { second: beat === "used", mouth, look: u > smirk || turned === "keen" && u >= from ? turned : "calm", blink: blinking(t) || (u > smirk - .08 && u < smirk + .28) };
+  c.save(); shots[shotOf(beat)](c, w, h, u, t, art, state); c.restore();
   // Shots meet on a soft bright frame.
   if (["stare", "position", "ready"].includes(beat)) flat(c, w, h, "#fff6ea", .8 * (1 - phase(u, 0, .14)));
   if (b.line && u >= (b.say ?? 0) - .15 && !(beat === "position" && u > 2.25) && !(beat === "ready" && u > 3.35) && !(beat === "release" && u > 3.0)) {
-    const showing = !["close", "you", "ready"].includes(SHOT[beat]), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (["corrupt", "rotten", "door", "ask", "maybe", "last", "argue", "silent", "heard", "home", ...YOURS].includes(beat) ? -.14 : .12)),
+    const showing = !["close", "you", "ready"].includes(shotOf(beat)), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (CUT_IN.has(beat) ? .12 : -.14)),
       face: showing ? (p, x, y, s) => drawFace(p, art.face, x + s * .50, y + s * .52, s * 2.35, t, { ...state, wind: 0 }) : null });
   }
 }

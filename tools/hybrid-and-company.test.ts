@@ -22,7 +22,7 @@ test('Damon has his own team, and Marcel brings his own partner', async () => {
 test('everyone who walks with a Monari has its drawings, and Amari is never without Umbrelet', async () => {
   const { COMPANY, WALK_SHEETS, needsOf, SHOWS, monari } = await load(); assert.equal(COMPANY.amari, 'umbrelette'); assert.equal(COMPANY.marina, 'aquari'); assert.equal(COMPANY.lucian, undefined);
   for (const skin of Object.values(COMPANY) as string[]) { assert.ok(monari[skin], skin + ' is a first stage'); assert.ok(WALK_SHEETS[skin] && existsSync(`v2/assets/hd/walks/${skin}.webp`), skin); }
-  for (const id of Object.keys(SHOWS)) { assert.ok(SHOWS[id].for > 0 && SHOWS[id].look, id); for (const n of needsOf(id)) assert.ok(n.startsWith('who:') || n.startsWith('rest:') || monari[n], id + ' needs ' + n); }
+  for (const id of Object.keys(SHOWS)) { assert.ok(SHOWS[id].for > 0 && SHOWS[id].look, id); for (const n of needsOf(id)) assert.ok(n.startsWith('who:') || (n.startsWith('rest:') ? existsSync(`v2/assets/hd/rests/${n.slice(5)}.webp`) : n.startsWith('pose:') ? drawnPose(n) : monari[n]), id + ' needs ' + n); }
 });
 // The creator, Jan 1: "Amari and Umbrelet is being covered by the light pole, so you can't see them."
 test('nobody on a map stands behind a lamp, a tree or a stall, and neither does their partner',async()=>{
@@ -33,3 +33,8 @@ test('nobody on a map stands behind a lamp, a tree or a stall, and neither does 
  for(const c of CHAPTERS)for(const b of c.beats)if(b.cast)check(b.id,b.map,b.cast.map(([who,x,y]:any)=>({id:who,x,y})));
 });
 test('Renzo duels with Flareodon, whoever you started with',async()=>{const {createCampaign,selectStarter,encounterOptions}=await import('../v2/campaign.js') as any;for(const id of ['flarepaw','droplet','sproutodon']){const s=createCampaign();selectStarter(s,id);assert.equal(encounterOptions(s,'renzo').id,'flareodon');}});
+const drawnPose = (need: string) => { const [id, pose] = need.slice(5).split('/'); return existsSync(`v2/assets/hd/bonders/${id}/poses/${pose}.webp`); };
+test('a line that says how somebody feels asks for a drawing that is there', async () => {
+  const { moodsIn } = await import('../v2/story/shows.js') as any, { WHOLE } = await import('../v2/story/walk-on.js') as any, { BEATS } = await load(), moods = new Set<string>(BEATS.flatMap((b: any) => moodsIn([b.say, b.won, b.done])));
+  assert.ok(moods.size > 15, String(moods.size)); for (const need of moods) { assert.ok(WHOLE.includes(need.slice(5).split('/')[0]), need); assert.ok(drawnPose(need), need); }
+});

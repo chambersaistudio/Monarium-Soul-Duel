@@ -12,10 +12,10 @@ import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
 import { BATTLE_SIZE_GUIDE, fieldHeight } from "./battle-scale.js";
 import { anchorStage, stageSkin } from "./stages.js";
-import { person, personStill, stroller, creature, warmCreature } from "./media.js";
+import { person, personPose, personStill, stroller, creature, warmCreature } from "./media.js";
 import { STROLLERS, WHOLE, WalkOns } from "./story/walk-on.js";
 import { COMPANY, Company } from "./story/company.js";
-import { BED, SHOWS, asleep, lying, napping, needsOf, showsIn } from "./story/shows.js";
+import { BED, SHOWS, asleep, lying, moodsIn, napping, needsOf, showsIn } from "./story/shows.js";
 import { drawWalker, hasWalk, strideOf, walkHeight, warmWalk } from "./walkers.js";
 import { man, warmRest } from "./story/stagehand.js";
 import { findsOn } from "./items.js";
@@ -82,7 +82,7 @@ function shine(ctx, x, y, t) {
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 15); g.addColorStop(0, "rgba(255,238,160,.75)"); g.addColorStop(1, "rgba(255,214,90,0)"); ctx.fillStyle = g; ctx.fillRect(-15, -15, 30, 30);
   ctx.rotate(Math.sin(t * .9) * .25); ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? r * .34 : r; ctx.lineTo(Math.cos(a) * d, Math.sin(a) * d); } ctx.closePath(); ctx.fillStyle = "#fff3b0"; ctx.strokeStyle = "#8a5a12"; ctx.lineWidth = .9; ctx.stroke(); ctx.fill(); ctx.restore();
 }
-const warmNeeds = list => Promise.all([...new Set(list)].map(id => id.startsWith("rest:") ? warmRest(id.slice(5)) : id.startsWith("who:") ? (personStill(id.slice(4)), null) : hasWalk(id) ? warmWalk(id) : Promise.resolve(warmCreature(id)).catch(() => null)));
+const warmNeeds = list => Promise.all([...new Set(list)].map(id => id.startsWith("rest:") ? warmRest(id.slice(5)) : id.startsWith("pose:") ? (personPose(...id.slice(5).split("/")), null) : id.startsWith("who:") ? (personStill(id.slice(4)), null) : hasWalk(id) ? warmWalk(id) : Promise.resolve(warmCreature(id)).catch(() => null)));
 export class Field {
   constructor(save, events) {
     this.save = save;
@@ -120,7 +120,7 @@ export class Field {
     this.exitWait = 1.2;
     this.size = { w: 390, h: 844 };
     this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), rest: () => this.restView(), frame: p => this.frame(p), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people(), meet: (p, from) => this.meet(p, from) });
-    this.company = new Company(this.map); this.kept = []; this.lens = { x: 0, y: 0, z: 1, k: 0 }; this.jolt = [0, 0];
+    this.company = new Company(this.map); this.kept = []; this.feelings = new Map(); this.lens = { x: 0, y: 0, z: 1, k: 0 }; this.jolt = [0, 0];
     this.riddle = new Riddle(this);
     this.tale();
     this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
@@ -351,7 +351,7 @@ export class Field {
   // Seen or skipped: whoever leaves in this scene has left.
   pass(id) { const def = SHOWS[id]; if (def?.gate) this.gateLeft = { at: this.telling, open: def.gate(def.for) }; if (def?.brings && this.save.story && this.brought?.at !== this.save.story.at) { const beat = beatOf(this.save); this.brought = { at: this.save.story.at, list: (beat?.late || []).map(([who, x, y]) => ({ id: CAST[who].sprite, spot: "story", x, y })) }; this.folk?.list.push(...this.brought.list); } if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
   // The talk is over: what it left standing goes, and so does the camera.
-  strike() { this.arrive(); this.show = null; this.talking = false; this.aim = null; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
+  strike() { this.arrive(); this.feelings.clear(); this.show = null; this.talking = false; this.aim = null; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
   watch(dt) {
     for (const s of this.kept) s.t += dt; const key = this.save.story?.at; if (this.keptAt !== key) { this.keptAt = key; this.kept = this.kept.filter(s => s.def.keep !== "beat"); }
     const s = this.show; this.jolt = [0, 0];
@@ -368,7 +368,10 @@ export class Field {
   // Who the scenes are drawing themselves right now.
   // Taren goes back to sleep once nobody is standing next to him, and stays asleep.
   // How somebody stands at this point of the story, when it isn't simply facing us (`poses` in chapters.js).
-  poseOf(id) { const beat = this.save.story && beatOf(this.save); return beat?.poses?.[id] && beat.map === this.map ? beat.poses[id][storyOf(this.save).step] : null; }
+  // How somebody feels about what they are saying: ['ellis', words, 'think'], or 'plead right'. They stay
+  // like that while others talk, until they speak again or the talk is over.
+  feel(id, mood) { if (mood) this.feelings.set(id, mood.split(' ').concat('down').slice(0, 2)); else this.feelings.delete(id); }
+  poseOf(id) { if (this.feelings.has(id)) return this.feelings.get(id); const beat = this.save.story && beatOf(this.save); return beat?.poses?.[id] && beat.map === this.map ? beat.poses[id][storyOf(this.save).step] : null; }
   napper() {
     // In the story Taren is asleep until the talk has begun with exactly that. Whoever lost to him finds him awake.
     const beat = this.save.story && beatOf(this.save); if (beat?.nap && beat.map === this.map && storyOf(this.save).step === 0 && !lostTo(this.save, beat) && this.played !== this.telling) return { id: beat.nap, x: beat.at[0], y: beat.at[1] };
@@ -384,7 +387,7 @@ export class Field {
     const beside = clamp(1 - left / 40, 0, 1); return [g.x + 25 * beside, g.y - (24 + 10 * beside) - (lost ? Math.abs(Math.sin(this.time * 6)) * 7 : 0)];
   }
   glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
-  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && (otherHalf(this.save) || this.save.story.done && this.map === 'moonwell') ? ['luminox'] : []), warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
+  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && (otherHalf(this.save) || this.save.story.done && this.map === 'moonwell') ? ['luminox', 'rest:luminox'] : []), warmNeeds(beat?.map === this.map ? moodsIn([beat.say, beat.won, beat.done]) : []), warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
   finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
   glowHealed() { this.healed = this.time; [523, 659, 784, 1047].forEach((p, i) => setTimeout(() => note(p, .4, .035, "sine"), i * 90)); }
@@ -500,7 +503,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...(this.napper() ? napping(this.time).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })) : []), ...(otherHalf(this.save) && !scenes.some(s => s.def.half) ? [{ x: BED[0], y: BED[1], paint: c => lying(c, this.time, otherHalf(this.save) === 'awake') }] : []), ...(this.save.story?.done && PILLAR_POSTS[this.map]?.some(([who]) => who === 'lucian') ? [{ x: 450, y: 282, paint: c => lying(c, this.time, true, 450, 282) }] : []), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
+    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...(this.napper() ? napping(this.time).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })) : []), ...(otherHalf(this.save) && !scenes.some(s => s.def.half) ? [{ x: BED[0], y: BED[1], paint: c => lying(c, this.time, otherHalf(this.save)) }] : []), ...(this.save.story?.done && PILLAR_POSTS[this.map]?.some(([who]) => who === 'lucian') ? [{ x: 450, y: 282, paint: c => lying(c, this.time, 'home', 450, 282) }] : []), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {

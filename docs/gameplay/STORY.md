@@ -81,6 +81,9 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 ## People, lights and the gate (3.50)
 
 - `gateOpen` in `engine.js` says whether the portal in town is open between scenes; a scene moves it with `gate: t => 0..1`. Nothing is ever drawn inside a portal.
+- A line can say how somebody feels: `['ellis', words, 'think']`, or `'plead right'` for somebody who turns. Whoever is in `WHOLE` takes that pose on the map until they speak again. Moods: smile, shock, angry, sad, think, talk (Lucian: smile, shock, plead, cry, sit, lean), and every pose of `tools/hd-art/bonders/whole.py`.
+- Luminox never has anything circling around it. Its feelings are `FEEL` and its pictures with Lucian are `PAIR`, both in `stagehand.js`.
+- Who speaks with which voice, and what is still to be recorded: `VOICES.md`.
 - `poses: { lucian: [say, doing, won] }` in a beat is how somebody from `WHOLE` (`walk-on.js`) stands. `nap` is somebody asleep until the talk begins.
 - `seek.lead` makes the light fly ahead to one spot after the other. `look: 'sleeper'` with `who` draws sleeping Monari at the spots.
 

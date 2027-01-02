@@ -79,3 +79,5 @@ export function drawCel(ctx, image, frame, x, y, displayHeight, facing = 1) {
   );
   ctx.restore();
 }
+// Who was also drawn running towards us and away from us. Everyone else walks there, only quicker.
+export const RUNS_EVERY_WAY = Object.freeze(["lucian"]);

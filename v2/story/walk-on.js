@@ -6,8 +6,9 @@
 import { nearestOpen, route, walkable } from '../maps/build.js';
 import { playableBonders } from '../cel-format.mjs';
 // Everyone with a side walk of their own. The rest bob along in their standing picture.
-// Whoever has every direction, a run and poses (tools/hd-art/bonders/whole.py).
-export const WHOLE = Object.freeze(['lucian']);
+// Whoever has every direction, a run and poses (tools/hd-art/bonders/whole.py), and the moods a line can
+// ask for.
+export const WHOLE = Object.freeze(['erix', 'lucian', 'renzo', 'warren_ellis']);
 export const STROLLERS = Object.freeze(['amir', 'cade', 'dwayne', 'erix', 'lucian', 'marcel', 'marina', 'renzo', 'sera', 'taren', 'vaela', 'warren_ellis', 'zyren']);
 const RUNS = new Set(['cade']), GHOSTS = new Set(['moon']);
 export const WALK = 60, RUN = 124, LONGEST = 2.8;
