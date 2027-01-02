@@ -32,7 +32,8 @@ export class StoryTalk {
     if (who === 'fx') { this.effect(words); const hold = { rift: 1500, memory: 900, back: 700, join: 2600 }[words] || 600; this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, hold); return; }
     const comer = CAST[who === 'enter' ? words : who];
     if (comer?.sprite && this.walkOns && !this.here.has(comer.sprite)) { this.here.add(comer.sprite); const wait = this.walkOns.enter(comer.sprite); if (wait > 0) { if (who !== 'enter') this.queue.unshift(line); this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, wait * 1000); return; } }
-    if (who === 'enter') return this.advance();
+    if (comer?.sprite) this.walkOns?.look(comer.sprite);
+    if (who === 'enter') return this.advance(); if (who === 'you' || who === 'light') this.field?.frameMe();
     if (who === 'ask') return this.ask(words); if (who === 'name') return this.name(); if (who === 'seal') return this.seal(words); if (who === 'end') return this.end(); if (who === 'gift') return this.gift(line[1], line[2]);
     const cast = CAST[who], plate = cast ? plateOf(cast.sprite) : '', text = spoken(this.save, words); this.full = text; this.who = who; if (this.field && cast && !cast.you) this.field.speaker = cast.light ? 'light' : cast.sprite || null;
     const face = !cast ? '' : cast.light ? '<div class="story-face orb"><i></i></div>' : cast.shade ? '<div class="story-face shade"><i></i></div>' : `<img class="story-face${this.last === who ? '' : ' in'}" src="${avatar(cast.you ? this.save.avatar : cast.sprite)}" alt="">`;

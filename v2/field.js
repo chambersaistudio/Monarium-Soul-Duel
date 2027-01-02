@@ -5,6 +5,7 @@ import { mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
 import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
+import { CAST } from "./story/cast.js";
 import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
 import { poseOnly } from "./frame-cache.js";
@@ -22,6 +23,8 @@ import { Riddle, glimmers } from "./riddle.js";
 import { drawCel, MONARI_FRAME, BONDER_FRAME, STROLL_FRAME, bonderWalkSequence, bonderWalkDistance } from "./cel-format.mjs";
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+// Whoever stands closer than this to the player is part of the scene: the camera turns to them.
+const SCENE = 320;
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // The maps have been laid out anew twice. A save made on an older one resumes at
 // the same landmark.
@@ -113,7 +116,7 @@ export class Field {
     this.stepped = 0;
     this.exitWait = 1.2;
     this.size = { w: 390, h: 844 };
-    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people() });
+    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), rest: () => this.restView(), frame: p => this.frame(p), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people() });
     this.company = new Company(this.map); this.kept = []; this.lens = { x: 0, y: 0, z: 1, k: 0 }; this.jolt = [0, 0];
     this.riddle = new Riddle(this);
     this.tale();
@@ -288,6 +291,18 @@ export class Field {
     if (!at) return; const dx = at.x - this.pos.x, dy = at.y - this.pos.y; if (Math.hypot(dx, dy) < 7) return;
     const dir = Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * .55 ? dx < 0 ? "left" : "right" : dy < 0 ? "up" : "down"; if (dir !== this.dir) { this.dir = dir; this.turned = 0; }
   }
+  // The picture once the camera stops moving: on whoever it was turned to, or on the player.
+  restView() { return this.view(this.size.w, this.size.h, this.aim ? { ...this.aim, k: 1 } : { k: 0, z: 1 }); }
+  // Turns the camera to somebody who is part of the scene, with the player in the picture too if that
+  // fits. False when they are too far away to belong to it.
+  frame(p) {
+    const gap = distance(p, this.pos); if (gap > SCENE) return false; const room = this.view(this.size.w, this.size.h, { k: 0, z: 1 }), tall = room.h > room.w ? .74 : .70;
+    const dx = Math.abs(p.x - this.pos.x) + 56, dy = Math.abs(p.y - this.pos.y) + 62, z = Math.min(1, room.w / dx, room.h * tall / dy), both = z >= .74, zoom = both ? z : .92;
+    // Halfway between the two, or on the speaker. Everything stays above the words.
+    const x = both ? (p.x + this.pos.x) / 2 : p.x, y = (both ? (p.y + this.pos.y) / 2 : p.y) - 20 + room.h / zoom * (1 - tall) / 2; this.aim = { x, y, z: zoom }; return true;
+  }
+  // Back to the player, when they or their light have something to say and aren't in the picture.
+  frameMe() { const v = this.restView(); if (this.aim && !(this.pos.x > v.x + 12 && this.pos.x < v.x + v.w - 12 && this.pos.y - 44 > v.y && this.pos.y < v.y + v.h * (v.h > v.w ? .74 : .70))) this.aim = null; }
   // Everyone on the map as they are at this moment: standing, arriving or leaving.
   folkNow() { return [...this.people().filter(p => !this.walkOns.hidden.has(p.id)).map(p => { const now = this.walkOns.where(p); return now === p ? p : { ...p, x: now.x, y: now.y, going: now }; }), ...this.walkOns.gone.map(g => ({ id: g.id, x: g.x, y: g.y, going: g }))]; }
   together(dt) { if (!this.save.campaignRevision) return; this.company.update(dt, this.folkNow(), this.pos, this.walking ? this.buddy : null, this.alone); }
@@ -302,19 +317,20 @@ export class Field {
     for (const side of this.pos.x < s[0] ? [-1, 1] : [1, -1]) if (this.walkable(s[0] + side * 27, s[1] + 3)) { this.aside = { x: s[0] + side * 27, y: s[1] + 3 }; this.stepped2 = s; return true; } return false;
   }
   sceneOf() {
-    const field = this, folk = new Map(this.folkNow().map(p => [p.id, [p.x, p.y]])), me = [this.pos.x, this.pos.y], spot = this.touched || (this.spot ? [this.spot.x, this.spot.y] : me);
-    return { me, avatar: this.avatar, spot, light: [this.glow.x, this.glow.y], partner: this.save.active && hasWalk(partnerSkin(this.save, this.save.active)) ? partnerSkin(this.save, this.save.active) : null, map: this.map, v: { x: 0, y: 0, w: 1, h: 1 }, at: id => { const p = field.folkNow().find(o => o.id === id); return p ? [p.x, p.y] : folk.get(id) || me; }, prop: (c, type, x, y, more) => drawProp(c, type, x, y, field.time, field.map, more), get time() { return field.time; } };
+    const field = this, crowd = this.folkNow(), folk = new Map(this.folkNow().map(p => [p.id, [p.x, p.y]])), me = [this.pos.x, this.pos.y], spot = this.touched || (this.spot ? [this.spot.x, this.spot.y] : me);
+    return { me, avatar: this.avatar, spot, light: [this.glow.x, this.glow.y], partner: this.save.active && hasWalk(partnerSkin(this.save, this.save.active)) ? partnerSkin(this.save, this.save.active) : null, map: this.map, v: { x: 0, y: 0, w: 1, h: 1 }, at: id => { const p = field.folkNow().find(o => o.id === id); return p ? [p.x, p.y] : folk.get(id) || me; }, all: id => crowd.filter(p => p.id === id).map(p => [p.x, p.y]), prop: (c, type, x, y, more) => drawProp(c, type, x, y, field.time, field.map, more), get time() { return field.time; } };
   }
   endShow(quiet = false) { const s = this.show; if (!s) return; this.show = null; if (s.def.keep && s.S) { s.t = Math.max(s.t, s.def.for); this.kept.push(s); } this.pass(s.id); if (!quiet) s.done?.(); }
   // Seen or skipped: whoever leaves in this scene has left.
-  pass(id) { const def = SHOWS[id]; if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
+  pass(id) { const def = SHOWS[id]; if (def?.brings && this.save.story && this.brought?.at !== this.save.story.at) { const beat = beatOf(this.save); this.brought = { at: this.save.story.at, list: (beat?.late || []).map(([who, x, y]) => ({ id: CAST[who].sprite, spot: "story", x, y })) }; this.folk?.list.push(...this.brought.list); } if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
   // The talk is over: what it left standing goes, and so does the camera.
-  strike() { this.show = null; this.talking = false; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
+  strike() { this.show = null; this.talking = false; this.aim = null; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
   watch(dt) {
     for (const s of this.kept) s.t += dt; const key = this.save.story?.at; if (this.keptAt !== key) { this.keptAt = key; this.kept = this.kept.filter(s => s.def.keep !== "beat"); }
     const s = this.show; this.jolt = [0, 0];
     if (this.aside) { const to = this.aside, gap = distance(this.pos, to), step = Math.min(gap, dt * 74); if (gap > .3) { this.dir = to.x < this.pos.x ? "left" : "right"; this.stride += step / bonderWalkDistance(this.avatar, this.dir, "walk"); this.pos = { x: this.pos.x + (to.x - this.pos.x) / gap * step, y: this.pos.y + (to.y - this.pos.y) / gap * step }; this.gait = "walk"; this.moving = true; } else { this.aside = null; this.moving = false; this.dir = this.touched && this.touched[0] < this.pos.x ? "left" : "right"; s?.wait?.(); } }
     if (s && s.t >= 0) { const before = s.t; s.t += dt; for (const [at, ring] of s.def.cue || []) if (at >= before && at < s.t) ring(); const shake = s.def.shake?.(s.t) || 0; if (shake) this.jolt = [(Math.random() - .5) * shake, (Math.random() - .5) * shake]; const look = s.def.look?.(s.t, s.S); if (look) { const pull = 1 - Math.exp(-dt * 5.5); this.lens.x += (look[0] - this.lens.x) * pull; this.lens.y += (look[1] - this.lens.y) * pull; this.lens.z += (look[2] - this.lens.z) * pull; this.lens.k = Math.min(1, this.lens.k + dt * 2.4); } if (s.t >= s.def.for) this.endShow(); }
+    else if (!s && this.aim) { const L = this.lens, pull = 1 - Math.exp(-dt * 6.5); if (!L.k) Object.assign(L, { x: this.pos.x + this.ahead.x, y: this.pos.y - 16 + this.ahead.y, z: 1, k: 1 }); L.k = Math.min(1, L.k + dt * 2.4); for (const key of ["x", "y", "z"]) L[key] += (this.aim[key] - L[key]) * pull; }
     else if (!s && this.lens.k) this.lens.k = Math.max(0, this.lens.k - dt * 1.9);
   }
   get scenes() { return [...this.kept, ...(this.show?.t >= 0 ? [this.show] : [])]; }
@@ -341,6 +357,7 @@ export class Field {
     const key = [this.save.rescued, this.save.story?.at, this.save.story?.step].join();
     if (!this.folk || this.folk.key !== key) { const before = this.folk?.list; this.folk = { key, list: this.save.campaignRevision ? this.region.npcs.filter(([id]) => id !== "obelisk_grunt" || this.map !== "forest" || !this.save.rescued)
       .map(([id, spot]) => ({ id, spot, ...this.landmarks[spot] })).filter(p => !this.absent(p)).concat(this.save.story ? castOf(this.save) : []) : [{ id: "warren_ellis", spot: "camp", ...LANDMARKS.camp }, { id: "renzo", spot: "arena", ...LANDMARKS.arena }, ...(this.save.stage >= 3 ? [{ id: "erix", spot: "erix", ...LANDMARKS.erix }] : [])] };
+      if (this.brought?.at === this.save.story?.at) this.folk.list.push(...(this.brought?.list || []));
       if (this.caught && this.caught.key === key) this.folk.list.push(this.caught.who);
       const twice = new Set(); for (const p of this.folk.list) { if (twice.has(p.id)) p.key = p.id + ":" + p.x; twice.add(p.id); }
       if (before) this.walkOns.leave(before, this.folk.list); }
@@ -393,11 +410,11 @@ export class Field {
     if (this.runner) out.push({ x: this.runner.x, y: this.runner.y, paint: (c, a, b) => { c.globalAlpha = .55 + .3 * Math.sin(t * 6); drawCel(c, personStill(beat.chase.who), BONDER_FRAME, a, b, 49, 1); c.globalAlpha = 1; } });
     return out;
   }
-  view(w, h) {
+  view(w, h, L = this.lens) {
     // Close enough to see faces: a person stands about a quarter of the screen tall on a
     // phone held sideways. Large screens see a little further.
     const map = mapOf(this.map), wide = clamp((Math.min(w, h) - 480) / 500, 0, 1), scale = clamp(w < h ? Math.max(w / (146 + wide * 80), h / map.height) : h / (154 + wide * 46), 1.2, 5.6);
-    const L = this.lens, q = L ? L.k * L.k * (3 - 2 * L.k) : 0, near = scale * (1 + (L ? L.z - 1 : 0) * q), vw = w / near, vh = h / near, along = (at, size, all) => size >= all ? (all - size) / 2 : clamp(at - size * .5, 0, all - size);
+    const q = L ? L.k * L.k * (3 - 2 * L.k) : 0, near = scale * (1 + (L ? L.z - 1 : 0) * q), vw = w / near, vh = h / near, along = (at, size, all) => size >= all ? (all - size) / 2 : clamp(at - size * .5, 0, all - size);
     const fx = this.pos.x + this.ahead.x, fy = this.pos.y - 16 + this.ahead.y, [jx, jy] = this.jolt || [0, 0];
     return { x: along(q ? fx + (L.x - fx) * q : fx, vw, map.width) + jx, y: along(q ? fy + (L.y - fy) * q : fy, vh, map.height) + jy, w: vw, h: vh, scale: near };
   }

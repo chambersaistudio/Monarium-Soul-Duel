@@ -69,7 +69,7 @@ export function castOf(save) {
 export function stayersOf(save) {
   const story = storyOf(save), out = [], now = Math.min(story.at, BEATS.length - 1); if (story.done) return out;
   for (let i = 0; i < story.at; i++) { const beat = BEATS[i]; if (beat.map !== save.map) continue;
-    for (const [who, x, y] of beat.cast || []) { const then = AFTER[beat.id]?.[who]; if (!then?.stay) continue; let moved = false; for (let j = i + 1; j <= now && !moved; j++) moved = (BEATS[j].cast || []).some(([id]) => id === who); if (!moved) out.push({ id: CAST[who].sprite, spot: 'stay:' + who, x, y, ...(then.nap ? { nap: true } : {}) }); } }
+    for (const [who, x, y] of [...(beat.cast || []), ...(beat.late || [])]) { const then = AFTER[beat.id]?.[who]; if (!then?.stay) continue; let moved = false; for (let j = i + 1; j <= now && !moved; j++) moved = (BEATS[j].cast || []).some(([id]) => id === who); if (!moved) out.push({ id: CAST[who].sprite, spot: 'stay:' + who, x, y, ...(then.nap ? { nap: true } : {}) }); } }
   return out;
 }
 // The light stays with the player from the night it falls until it leaves with Lucian.

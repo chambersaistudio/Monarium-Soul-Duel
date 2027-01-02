@@ -2,6 +2,7 @@
 //
 // A beat is one thing to do. `map` and `at` say where; `goal` is what the player is
 // told. `say` plays first. Then the beat asks for one of:
+// `late` is somebody who only turns up in the lines after the fight; the show with `brings` lets them in.
 //   fight   { who, team: [[species, level, stage]], kind }   won: lines afterwards
 //   seek    { spots, look, each }                             touch every one
 //   chase   { path }                                          it runs, you follow
@@ -347,13 +348,16 @@ export const CHAPTERS = Object.freeze([
       ['amari', 'Go find Dr. Ellis. We’ll stay on the bridge and make sure nobody follows you.'] ], 
       fight: { who: 'order', team: [['chipcub', 29], ['nimbli', 30, 2], ['duskhare', 30, 2]] }, 
       won: [
-        ['renzo', 'That’s one down! Dr. Ellis is trapped in the field station. Go!'] ] },
-    { id: 'station', map: 'town', at: [300, 446], goal: 'Reach Dr. Ellis at the field station', mood: 'night', red: true, props: [['pylon', 230, 500], ['pylon', 372, 500], ['pylon', 760, 480]], cast: [['order', 288, 440], ['order', 330, 446]], say: [
+        ['show', 'gruntsRun'],
+        ['renzo', 'That’s two down! Dr. Ellis is trapped in the field station. Go!'] ] },
+    { id: 'station', map: 'town', at: [300, 446], goal: 'Reach Dr. Ellis at the field station', mood: 'night', red: true, props: [['pylon', 230, 500], ['pylon', 372, 500], ['pylon', 760, 480]], cast: [['order', 288, 440], ['order', 330, 446]], late: [['ellis', 300, 418]], say: [
       ['order', 'You can’t go in there! The boss said nobody gets hurt and nobody goes inside, and I’ve had a really long night!'],
       ['light', 'Move, please.'] ], 
       fight: { who: 'order', team: [['ashkin', 31, 2], ['zapolotl', 31, 2], ['gemora', 32]] }, 
       won: [
-        ['ellis', 'I’m in here! I’m all right! I hit one of them with a microscope.'],
+        ['show', 'gruntsRun'],
+        ['show', 'ellisOut'],
+        ['ellis', 'I’m all right! I hit one of them with a microscope.'],
         ['ellis', 'Listen carefully. Lucian is up at the gate, and he’s forcing it to stay open.'],
         ['ellis', 'If it stays open much longer, we’ll never be able to close it. Our world and the world on the other side will crash together.'],
         ['light', 'I have to talk to him.'] ] },

@@ -258,3 +258,5 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
 
 - Jan 1 version 3.46 (creator's message of 21:00): On a real iPhone the recharge time of a move could drop to a second line and push the name out of its card. The numbers of a move now always stay on one line, on every screen with move cards, measured on six phone sizes with wider letters. The window for a newly learned move fits on one landscape screen.
   Posted (3.45 and 3.46): https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798859897222469
+
+- Jan 1 version 3.47 (creator's messages of 22:04 and 22:09): People who already stand in a scene no longer walk in again when they speak; the camera turns to them instead. Walking in is only for an entrance, and always from the side somebody is really on. The Order's people run off and fade after both fights in Starter Town, and then the door of the field station opens and Dr. Ellis comes out. `tools/story-after.test.ts` checks every scene for both.

@@ -1,4 +1,7 @@
 // People arrive before they speak and leave when they are done, on their own feet.
+// Whoever already stands there doesn't arrive (creator, Jan 1): they stay where they are, and the
+// camera turns to them when they speak. Only somebody the scene keeps out of sight (['enter', who]),
+// or somebody far away, walks in, and always from the side they really are on.
 // Drawing stays in field.js; this decides where they walk and where they are now.
 import { nearestOpen, route, walkable } from '../maps/build.js';
 import { playableBonders } from '../cel-format.mjs';
@@ -6,18 +9,23 @@ import { playableBonders } from '../cel-format.mjs';
 export const STROLLERS = Object.freeze(['amir', 'cade', 'dwayne', 'erix', 'lucian', 'marcel', 'marina', 'renzo', 'sera', 'taren', 'vaela', 'warren_ellis', 'zyren']);
 const RUNS = new Set(['cade']), GHOSTS = new Set(['moon']);
 export const WALK = 60, RUN = 124, LONGEST = 2.8;
+// How long the camera takes to turn to somebody before they speak.
+export const TURN = .45;
 const NEARBY = 420;
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const along = path => path.slice(1).reduce((sum, p, i) => sum + far(path[i], p), 0);
 export const canStroll = id => STROLLERS.includes(id) || playableBonders.includes(id);
 
 export class WalkOns {
-  // stage: { map, view(), player(), buddy(), people() } as the field sees them.
+  // stage: { map, view(), rest?(), frame?(p), player(), buddy(), people() } as the field sees them.
+  // rest: the picture once the camera has settled. frame: turns the camera to somebody, true if it can.
   constructor(stage) { this.stage = stage; this.at = new Map(); this.hidden = new Set(); this.off = new Set(); this.gone = []; }
   // Inside the part of the picture that the words do not cover, all of them showing.
-  seen(p, inset = 10) { const v = this.stage.view(); return p.x > v.x + inset && p.x < v.x + v.w - inset && p.y - 44 > v.y && p.y < v.y + v.h * (v.h > v.w ? .74 : .70); }
+  seen(p, inset = 10, v = this.stage.view()) { return p.x > v.x + inset && p.x < v.x + v.w - inset && p.y - 53 > v.y && p.y < v.y + v.h * (v.h > v.w ? .74 : .70); }
   // Not a pixel of them in the picture.
-  away(p) { const v = this.stage.view(); return p.x < v.x - 14 || p.x > v.x + v.w + 14 || p.y < v.y - 4 || p.y - 54 > v.y + v.h; }
+  away(p) { return [this.stage.view(), this.rest()].every(v => this.outside(p, v)); }
+  rest() { return this.stage.rest?.() || this.stage.view(); }
+  outside(p, v) { return p.x < v.x - 14 || p.x > v.x + v.w + 14 || p.y < v.y - 4 || p.y - 54 > v.y + v.h; }
   // A scene already showed them leaving: they don't come back to walk off a second time.
   vanish(ids) { for (const id of ids) { this.off.add(id); this.hidden.add(id); } }
   hold(ids) { for (const id of ids) this.hidden.add(id); }
@@ -26,7 +34,7 @@ export class WalkOns {
   standing(id) { return this.stage.people().filter(o => o.id !== id && !this.hidden.has(o.id)).map(o => { const w = this.where(o); return w.path?.at(-1) || w; }); }
   spotFor(p) {
     const me = this.stage.player(), others = this.standing(p.id), side = p.x < me.x ? -1 : 1, buddy = this.stage.buddy();
-    const free = q => walkable(this.stage.map, q.x, q.y) && this.seen(q, 14) && far(q, me) > 22 && others.every(o => far(q, o) > 19) && (!buddy || far(q, buddy) > 15);
+    const free = q => walkable(this.stage.map, q.x, q.y) && this.seen(q, 14, this.rest()) && far(q, me) > 22 && others.every(o => far(q, o) > 19) && (!buddy || far(q, buddy) > 15);
     if (free(p)) return { x: p.x, y: p.y };
     for (const [dx, dy] of [[36, -4], [46, 8], [34, -20], [54, -10], [52, 20], [30, 22], [18, -30], [58, 4]]) for (const s of [side, -side]) { const q = { x: me.x + dx * s, y: me.y + dy }; if (free(q)) return q; }
     return null;
@@ -45,16 +53,19 @@ export class WalkOns {
   enter(id) {
     const p = this.stage.people().find(o => o.id === id); if (!p || this.off.has(id)) { if (!p) this.hidden.delete(id); return 0; }
     const now = this.where(p), shy = this.hidden.has(id); if (!shy && this.at.get(p.key || id)?.path) {
-      const w = this.at.get(p.key || id), end = w.path.at(-1); if (this.seen(end, 4)) return this.left(w);
+      const w = this.at.get(p.key || id), end = w.path.at(-1); if (this.seen(end, 4, this.rest())) return this.left(w);
       // On the way to somewhere outside the picture when it is their turn to speak: stop beside us instead.
       if (this.seen(w, 0)) { const spot = this.spotFor({ ...p, x: w.x, y: w.y }); if (spot) { w.path = far(spot, w) < 1 ? null : [...route(this.stage.map, w, spot, [this.stage.player()]).slice(1), spot]; if (!w.path) w.dir = 'down'; else this.turn(w); return this.left(w); } }
     }
-    if (!shy && this.seen(now, 4)) return 0;
-    const to = this.spotFor(now) || { x: now.x, y: now.y }, path = this.wayIn(now, to, id); this.hidden.delete(id);
+    if (!shy && this.seen(now, 4, this.rest())) return 0;
+    if (!shy && this.stage.frame?.(now)) return TURN;
+    const to = this.spotFor(now) || { x: now.x, y: now.y }, path = this.wayIn(now, to, id, shy ? null : now); this.hidden.delete(id);
     if (!path) { this.at.set(p.key || id, { x: to.x, y: to.y, dir: 'down', stride: 0, since: 0 }); return .4; }
     const length = along(path), speed = Math.max(RUNS.has(id) ? RUN : WALK, length / LONGEST), w = { ...path[0], path: path.slice(1), speed, run: speed > 95, dir: 'down', stride: 0 };
     this.at.set(p.key || id, w); this.turn(w); return this.left(w) + .15;
   }
+  // Speaking again, from a place the camera has turned away from.
+  look(id) { const p = this.stage.people().find(o => o.id === id); if (!p || this.hidden.has(id)) return; const now = this.where(p); if (!now.path && !this.seen(now, 4, this.rest())) this.stage.frame?.(now); }
   left(w) { return w.path ? along([w, ...w.path]) / w.speed : 0; }
   turn(w) { const next = w.path?.[0]; if (next && Math.abs(next.x - w.x) > .5) w.dir = next.x < w.x ? 'left' : 'right'; }
   // The scene moved on: whoever is no longer needed walks out of the picture.

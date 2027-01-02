@@ -59,6 +59,12 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 - Taren falls asleep again under the great tree once the player has walked off.
 - In every scene a Monari has its Codex size next to people. Move the camera closer instead of drawing it bigger.
 
+## Who walks in (3.47)
+
+- Whoever already stands there never walks in. The camera turns to them when they speak (`frame` in `v2/field.js`), and shows the player too if that fits. Only an `['enter', who]` line or somebody more than 320 units away walks in, from the side they are really on.
+- `late` in a beat is somebody who turns up after the fight. A show with `brings: true` lets them in (Dr. Ellis comes out of the station in `ellisOut`).
+- Nobody talks without standing on the map. Beaten people of the Order run and fade (`gruntsRun`).
+
 ## The Pillars' teams (3.44)
 
 - All five bring four Monari to their story duel (`PILLARS`, the last one is the ace), in the first stage and close to the player's level, so they can only evolve as far as that level allows.
