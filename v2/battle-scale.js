@@ -217,7 +217,7 @@ export const BATTLE_SIZE_GUIDE=Object.freeze({
  'umbralord':{feet:5.95,sourceHeight:361,basis:"6.5 ft on the creator’s sheet"},
  'ferrimantis':{feet:4.8,sourceHeight:368,basis:"Blade student, grown"},
  'velmere':{feet:5.6,sourceHeight:329,basis:"Golden protector, grown"},
- 'ignirith':{feet:4.4,sourceHeight:367,basis:"Volcano warrior"},
+ 'ignirith':{feet:3.8,sourceHeight:367,basis:"Volcano warrior: 4 feet 8 when he stands up straight, and he fights in a deep crouch (creator, Jan 2)"},
  // end 3.27
  'ragrin':{feet:2.2,sourceHeight:435,basis:"Cursed doll"},
  'harlegrin':{feet:4.4,sourceHeight:408,basis:"Doll awake: a crouched jester"},

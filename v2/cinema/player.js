@@ -36,7 +36,7 @@ export const prepareWholeBurst = (id, bonder, skin = id) => prepareBurst(id, bon
 const burstReady = (id, bonder, skin = id) => { const entry = ready.get(id + ":" + (CALLERS.has(bonder) ? bonder : null) + ":" + skin); return entry?.art ? entry : null; };
 // Another Bonder than the player's own has a portrait here and no recorded lines.
 const myArt = who => { const art = summitArt(); return who === "player" ? art : { ...Object.fromEntries(Object.entries(art).filter(([k]) => !k.startsWith("you_"))), you_base: portraitOf(who) }; };
-export const prepareSummit = (avatar, partner = null) => Promise.all([Promise.all([load(myArt(avatar)), warmWalker(avatar), partner ? warmCreature(partner).catch(() => {}) : null]).then(([art]) => gather({ ...art, mute: avatar !== "player", partner: partner && creature(partner), ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => ["walk" + i, person(avatar, "up", i)])) })), loadFont(), ...Object.values(BEATS).filter(b => b.voice).map(b => loadClip(VOICE + b.voice + ".mp3")), ...["summit", "soul", "coat", "uvee-fly"].map(n => loadClip(SOUND + n + ".mp3"))]).then(([art]) => art);
+export const prepareSummit = (avatar, partner = null) => Promise.all([Promise.all([load(myArt(avatar)), warmWalker(avatar), partner ? warmCreature(partner).catch(() => {}) : null]).then(([art]) => gather({ ...art, mute: avatar !== "player", partner: partner && creature(partner), ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => ["walk" + i, person(avatar, "up", i)])) })), loadFont(), ...Object.values(BEATS).filter(b => SECONDS[b.voice]).map(b => loadClip(VOICE + b.voice + ".mp3")), ...["summit", "soul", "coat", "uvee-fly", "roar", "struck", "unmade"].map(n => loadClip(SOUND + n + ".mp3"))]).then(([art]) => art);
 
 // The enemy's drawing, trimmed to its edges, for the shapes in the finisher.
 export function cutout(img) {
@@ -98,7 +98,7 @@ export class BurstMovie {
 }
 
 // A told scene: its beats, and a picture drawn from the beat and the time inside it.
-const SUMMIT = { kind: "summit", air: "summit", beats: BEATS, first: FIRST, yours: YOURS, length: id => beatLength(id, SECONDS), draw: drawSummit, cues: { release: [["soul", 3.05]], turn: [["coat", .38]], position: [["uvee-fly", .45]] } };
+const SUMMIT = { kind: "summit", air: "summit", beats: BEATS, first: FIRST, yours: YOURS, length: id => beatLength(id, SECONDS), draw: drawSummit, cues: { climb: [["roar", .35], ["uvee-fly", 1.25]], strike: [["roar", .05], ["struck", .72]], fallen: [["unmade", 1.15]], release: [["soul", 1.45]], turn: [["coat", .38]], position: [["uvee-fly", .45]] } };
 export class SummitScene {
   // `auto` moves on by itself, for filming.
   constructor(host, art, { done, auto = false } = {}, script = SUMMIT) {

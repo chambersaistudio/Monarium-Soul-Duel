@@ -30,11 +30,12 @@ test("everyone in the Monari list has a Soul Burst movie, and every grown stage 
     if (stage > 1) assert.equal(quickMovie(id, key)?.quick, key); assert.ok(movieOpens(id, key) < movieLength(id, key) && movieLength(id, key) < (id === "wispiki" ? 6.1 : 5.6), key);
   }
 });
+// "player-influence" is read, not heard, until the voices can be recorded again (January 7).
 test("the terrace scene reaches its end down every answer, the player answers out loud, and every line has a voice", () => {
   Object.values(summitArt()).forEach(url => file(url as string));
   for (const pick of [0, 1, 2]) {
     let beat: string | null = FIRST, steps = 0;
-    while (beat) { const b: any = BEATS[beat]; assert.ok(b, beat); assert.ok(beatLength(beat, SECONDS) > 0); if (b.voice) { file(`/v2/assets/cinema/voice/${b.voice}.mp3`); assert.ok(SECONDS[b.voice] > 0); assert.match(MOUTHS[b.voice], /^[012]+$/); } beat = b.answers ? b.next[Math.min(pick, b.next.length - 1)] : b.next; assert.ok(++steps < 20); }
+    while (beat) { const b: any = BEATS[beat]; assert.ok(b, beat); assert.ok(beatLength(beat, SECONDS) > 0); if (b.voice && b.voice !== "player-influence") { file(`/v2/assets/cinema/voice/${b.voice}.mp3`); assert.ok(SECONDS[b.voice] > 0); assert.match(MOUTHS[b.voice], /^[012]+$/); } beat = b.answers ? b.next[Math.min(pick, b.next.length - 1)] : b.next; assert.ok(++steps < 20); }
   }
 });
 

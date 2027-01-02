@@ -11,22 +11,31 @@ import { drawCel, MONARI_FRAME } from "../cel-format.mjs";
 import { MOUTHS } from "./voices.js";
 const dir = "/v2/assets/cinema/summit/", two = n => String(n).padStart(2, "0"), eight = [1, 2, 3, 4, 5, 6, 7, 8];
 // The player's own walk frames (walk0 to walk12) are added by whoever plays the scene.
-export const summitArt = () => ({ sky: dir + "sky.webp", cliff: dir + "cliff.webp", ...Object.fromEntries(eight.map(i => ["erix" + i, dir + "erix/" + two(i) + ".webp"])), ...Object.fromEntries(eight.map(i => ["uvee" + i, dir + "uvee/" + two(i) + ".webp"])), ...Object.fromEntries(Object.entries(FACE_ART).map(([k, v]) => ["face_" + k, v])), ...Object.fromEntries(["base", "half", "open", "blink"].map(k => ["you_" + k, dir + "player/" + k + ".webp"])) });
+export const summitArt = () => ({ sky: dir + "sky.webp", cliff: dir + "cliff.webp", ...Object.fromEntries(eight.map(i => ["erix" + i, dir + "erix/" + two(i) + ".webp"])), ...Object.fromEntries(eight.map(i => ["uvee" + i, dir + "uvee/" + two(i) + ".webp"])), ...Object.fromEntries([1, 2, 3, 4].map(i => ["beast" + i, dir + "beast/" + two(i) + ".webp"])), ...Object.fromEntries(Object.entries(FACE_ART).map(([k, v]) => ["face_" + k, v])), ...Object.fromEntries(["base", "half", "open", "blink"].map(k => ["you_" + k, dir + "player/" + k + ".webp"])) });
 // Beats with a line wait for a tap once the line is over. A beat with answers offers
 // them when its line is done; the answer is then spoken by the player, close up, and
 // Erix replies to that.
+// The player walks in on the end of a fight, asks about it, and hears why (creator, Jan 2): some are
+// corrupt by nature, some are used and abused. Erix admits that one of them could turn back, and that
+// he won't take the chance. That is what the two of them fight about.
 export const BEATS = {
-  release: { seconds: 5.4, voice: "erix-1", say: 2.75, line: { name: "Erix", text: "Go home." }, auto: true, next: "climb" },
-  climb: { seconds: 2.7, next: "turn" },
+  climb: { seconds: 3.1, next: "strike" },
+  strike: { seconds: 3.0, next: "fallen" },
+  fallen: { seconds: 3.5, next: "release" },
+  release: { seconds: 3.8, voice: "erix-1", say: 1.15, line: { name: "Erix", text: "Go home." }, auto: true, next: "turn" },
   turn: { seconds: 1.75, next: "stare" },
-  stare: { voice: "erix-2", say: .25, line: { name: "Erix", text: "You climbed all this way… just to stare?" }, answers: ["What was that light you let go?", "Sorry. I didn’t mean to sneak up on you."], next: ["light", "sorry"] },
-  light: { voice: "player-light", say: .20, line: { name: "You", text: "Hey… what was that light you just let go?" }, auto: true, next: "broken" },
+  stare: { voice: "erix-2", say: .25, line: { name: "Erix", text: "You climbed all this way… just to stare?" }, answers: ["Why did you do that?", "Sorry. I didn’t mean to sneak up on you."], next: ["why", "sorry"] },
+  why: { voice: "player-why", say: .20, line: { name: "You", text: "Why’d you do that? It was already down!" }, auto: true, next: "corrupt" },
   sorry: { voice: "player-sorry", say: .20, line: { name: "You", text: "Sorry! I didn’t mean to sneak up on you." }, auto: true, next: "heard" },
-  heard: { voice: "erix-heard", say: .25, line: { name: "Erix", text: "You didn’t. Uvee heard you ten minutes ago. You want to know about the light. Everyone does." }, next: "broken" },
-  broken: { voice: "erix-3", say: .30, line: { name: "Erix", text: "It was broken. So I released it." }, next: "door" },
+  heard: { voice: "erix-heard", say: .25, line: { name: "Erix", text: "You didn’t. Uvee heard you ten minutes ago. You want to know about the light. Everyone does." }, next: "corrupt" },
+  corrupt: { voice: "erix-corrupt", say: .30, line: { name: "Erix", text: "It was corrupt. So I sent it back." }, next: "rotten" },
+  rotten: { voice: "erix-rotten", say: .35, line: { name: "Erix", text: "Some are born rotten. Others get used and abused until nothing good is left." }, next: "door" },
   door: { voice: "erix-4", say: .35, line: { name: "Erix", text: "My brother says that light is a door. I say it’s the way home." }, next: "ask" },
-  ask: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["It could have healed.", "Is somebody waiting for it at home?", "Say nothing."], next: ["heal", "waiting", "silent"] },
-  heal: { voice: "player-heal", say: .15, line: { name: "You", text: "But it could have healed. You didn’t even give it a chance." }, auto: true, next: "argue" },
+  ask: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["It could have healed.", "It was just under a bad influence!"], next: ["heal", "influence"] },
+  heal: { voice: "player-heal", say: .15, line: { name: "You", text: "But it could have healed. You didn’t even give it a chance." }, auto: true, next: "maybe" },
+  influence: { voice: "player-influence", say: .15, line: { name: "You", text: "It was just under a bad influence! It could have been good again!" }, auto: true, next: "maybe" },
+  maybe: { voice: "erix-maybe", say: .55, line: { name: "Erix", text: "…Maybe. Under a better influence. But that’s a chance I won’t take." }, next: "last" },
+  last: { quick: .2, line: { name: "Erix", text: "…" }, answers: ["That’s cruel.", "Is somebody waiting for it at home?", "Say nothing."], next: ["argue", "waiting", "silent"] },
   waiting: { voice: "player-home", say: .20, line: { name: "You", text: "Is somebody waiting for it at home?" }, auto: true, next: "home" },
   home: { voice: "erix-home", say: .45, line: { name: "Erix", text: "Everybody has somebody waiting for them. That’s why I do this. Hmph. Enough talk." }, next: "position" },
   argue: { voice: "erix-5", say: .20, line: { name: "Erix", text: "You think I’m cruel. Hmph. You’re not even worth the argument." }, next: "position" },
@@ -34,8 +43,8 @@ export const BEATS = {
   position: { seconds: 2.75, voice: "erix-7", say: .10, line: { name: "Erix", text: "Uvee. Take position." }, auto: true, next: "ready" },
   ready: { seconds: 3.75, voice: "player-ready", say: .35, line: { name: "You", text: "All right, partner. Let’s show them what we’ve got!" }, auto: true, next: null },
 };
-export const YOURS = new Set(["light", "sorry", "heal", "waiting", "ready"]);
-export const FIRST = "release";
+export const YOURS = new Set(["why", "sorry", "heal", "influence", "waiting", "ready"]);
+export const FIRST = "climb";
 export const beatLength = (id, voiceSeconds = {}) => { const b = BEATS[id]; return b.seconds ?? (b.voice ? b.say + (voiceSeconds[b.voice] ?? b.line.text.length * .055) + .35 : .5); };
 
 /* ── The painted world ── */
@@ -61,6 +70,8 @@ const ERIX_LIVE = { rigid: [.42, .47, .13, .52], amount: .016, speed: 6 }, UVEE_
 function erix(c, art, n, x, y, tall, t, live = 1) { const s = tall / 710, img = art["erix" + n]; c.drawImage(live ? sway(img, t, { ...ERIX_LIVE, amount: ERIX_LIVE.amount * live }) : img, x - 270 * s, y - 750 * s, 640 * s, 760 * s); }
 // Uvee's head is at (x, y).
 function uvee(c, art, n, x, y, tall, t, { flip = false, rot = 0 } = {}) { const s = tall / 640, img = sway(art["uvee" + n], t, n === 8 ? { rigid: [.24, .28, .22, .2], amount: .014, speed: 7 } : UVEE_LIVE); c.save(); c.translate(x, y); c.rotate(rot); if (flip) c.scale(-1, 1); const [ax, ay] = n === 8 ? [190, 260] : [300, 130]; c.drawImage(img, -ax * s, -ay * s, 760 * s, 760 * s); c.restore(); }
+// The corrupted one: 1 charging, 2 thrown back, 3 beaten, 4 itself again. 900 x 760 frames, feet at 740, looking left.
+function beast(c, art, n, x, y, tall, t, { rot = 0, fill = "" } = {}) { const s = tall / 620, img = fill ? solid(art["beast" + n], fill) : art["beast" + n]; c.save(); c.translate(x, y); c.rotate(rot); if (!fill && n < 4) for (let i = 0; i < 9; i++) { const q = (rand(i, 1) + t * mix(.25, .5, rand(i, 2))) % 1; glow(c, (rand(i, 3) - .35) * tall * .8 + q * tall * .12, -tall * (.55 + q * .55), tall * mix(.07, .15, rand(i, 4)), n === 3 ? "70,40,110" : "60,10,80", .5 * pulse(q)); } c.drawImage(img, -450 * s, -740 * s, 900 * s, 760 * s); c.restore(); }
 function shadow(c, x, y, r, a = .35) { c.save(); c.globalAlpha = a; c.fillStyle = "#1b1030"; c.beginPath(); c.ellipse(x, y, r, r * .22, 0, 0, TAU); c.fill(); c.restore(); }
 // A freed SoulSprite: a small light with ears and a tail of itself behind it.
 function soul(c, path, k, U, t, fade = 1) {
@@ -76,23 +87,62 @@ function wideShot(c, w, h, t, art, cam) {
   return { view, at, tall, ex, ey, U };
 }
 const shots = {
-  release(c, w, h, u, t, art) {
-    const look = smooth(phase(u, .3, 2.5)), s = wideShot(c, w, h, t, art, { look: mix(.24, w > h ? .56 : .60, look), settle: look, drop: (1 - look) * .95, x: 0, push: mix(1, 1.05, phase(u, 2.2, 5.4)) }), { ex, ey, tall, U, view } = s;
+  release(c, w, h, now, t, art) {
+    const u = now + 1.6, look = 1, s = wideShot(c, w, h, t, art, { look: mix(.24, w > h ? .56 : .60, look), settle: look, drop: (1 - look) * .95, x: 0, push: mix(1, 1.05, phase(u, 2.2, 5.4)) }), { ex, ey, tall, U, view } = s;
     motes(c, w, h, t); shadow(c, ex, ey, tall * .24); erix(c, art, 1, ex, ey, tall, t); uvee(c, art, 1, ex + tall * .62, ey - tall * .86 + Math.sin(t * 2) * tall * .03, tall * .66, t);
     const [rx, ry] = view.point([RIFT[0], RIFT[1] + .16]), sx = ex - tall * .22, sy = ey - tall * .62, rise = easeIn(phase(u, 3.05, 4.65)), path = k => { const q = k; return [mix(sx, rx, smooth(q)) - Math.sin(q * 5.2) * U * .10 * (1 - q), mix(sy, ry, q)]; };
     if (u > 1.9) { const held = easeOut(phase(u, 1.9, 2.4)); soul(c, k => rise > 0 ? path(k * rise) : [sx, sy + Math.sin(t * 4) * tall * .02], rise > 0 ? 1 : held, U, t, held * (1 - phase(u, 4.6, 4.8))); }
     const flash = phase(u, 4.62, 5.3); if (flash > 0 && flash < 1) { glow(c, rx, ry, h * mix(.08, .40, easeOut(flash)), "200,225,255", 1 - flash); c.save(); c.globalAlpha = 1 - flash; c.strokeStyle = "#e6f4ff"; c.lineWidth = U * .006 * (1 - flash); c.beginPath(); c.ellipse(rx, ry, U * .6 * easeOut(flash), U * .22 * easeOut(flash), 0, 0, TAU); c.stroke(); c.restore(); }
-    wind(c, w, h, t); flat(c, w, h, "#05060f", 1 - phase(u, 0, .7)); bars(c, w, h);
+    wind(c, w, h, t); bars(c, w, h);
   },
+  // Up the last steps, and into the end of somebody else's fight.
   climb(c, w, h, u, t, art) {
-    const wide = w > h, q = smooth(phase(u, 0, 2.7)), { ex, ey, tall } = wideShot(c, w, h, t, art, { look: wide ? .58 : .62, settle: 1, drop: wide ? .06 : .02, x: wide ? mix(.05, .02, q) : mix(-.04, -.07, q), push: mix(1.34, 1.52, q) });
-    motes(c, w, h, t); shadow(c, ex, ey, tall * .24); erix(c, art, 1, ex, ey, tall, t);
-    const notice = Math.max(0, Math.floor((u - 1.35) * 12)), n = [1, 2, 3, 4, 5][Math.min(4, notice)]; uvee(c, art, n, ex + tall * .58, ey - tall * .84 + Math.sin(t * 2) * tall * .03, tall * .66, t);
+    const wide = w > h, q = smooth(phase(u, 0, 3.1)), { at, ex, ey, tall } = wideShot(c, w, h, t, art, { look: wide ? .58 : .62, settle: 1, drop: wide ? .06 : .02, x: wide ? mix(.03, -.02, q) : mix(-.10, -.16, q), push: mix(1.30, 1.50, q) });
+    const size = tall * 1.05, [bx, by] = at([.735, .52]), angry = Math.sin(t * 13) * tall * .008; motes(c, w, h, t);
+    shadow(c, bx, by, size * .5); beast(c, art, 1, bx + angry, by - Math.abs(Math.sin(u * 7)) * tall * .02, size, t); shadow(c, ex, ey, tall * .24); erix(c, art, 1, ex, ey, tall, t);
+    // Uvee circles it, too fast to follow.
+    const turn = u * 3.6, X = bx + Math.cos(turn) * size * .8, Y = by - size * .72 + Math.sin(turn) * size * .30, left = Math.sin(turn) > 0; for (let i = 4; i >= 0; i--) { const a = turn - i * .16; c.save(); c.globalAlpha = i ? .13 : 1; uvee(c, art, 8, i ? bx + Math.cos(a) * size * .8 : X, i ? by - size * .72 + Math.sin(a) * size * .30 : Y, tall * .62, t, { flip: !left }); c.restore(); }
+    c.save(); c.strokeStyle = "#e9dcff"; c.lineCap = "round"; for (let i = 0; i < 3; i++) { const a = turn - .5 - i * .9; c.globalAlpha = .55 - i * .15; c.lineWidth = tall * .016; c.beginPath(); c.ellipse(bx, by - size * .66, size * .8, size * .30, 0, a - .7, a); c.stroke(); } c.restore();
     // The player comes up the steps, nearest the camera, and stops.
     const step = easeOut(phase(u, 0, 1.75)), walking = u < 1.6, frame = walking ? 1 + Math.floor(u * 11) % 12 : 0, img = art["walk" + frame], ph = h * (wide ? .74 : .44), x = w * mix(wide ? .05 : -.02, wide ? .19 : .20, step), y = h * mix(1.26, wide ? 1.10 : 1.02, step) + (walking ? Math.abs(Math.sin(u * 11 * Math.PI / 6)) * -h * .006 : 0);
     c.save(); c.globalAlpha = .55; c.drawImage(solid(img, "#ffcf9a"), x - ph / 3 + ph * .009, y - ph - ph * .004, ph * 2 / 3, ph); c.restore(); c.drawImage(img, x - ph / 3, y - ph, ph * 2 / 3, ph);
-    if (notice > 0) { const k = phase(u, 1.38, 1.75); c.save(); c.strokeStyle = "#fff"; c.lineWidth = h * .003 * (1 - k); c.lineCap = "round"; for (const a of [-2.3, -1.85, -1.4]) { const r0 = tall * mix(.18, .30, k), r1 = tall * mix(.20, .42, easeOut(k)), X = ex + tall * .58, Y = ey - tall * .86; c.beginPath(); c.moveTo(X + Math.cos(a) * r0, Y + Math.sin(a) * r0); c.lineTo(X + Math.cos(a) * r1, Y + Math.sin(a) * r1); c.stroke(); } c.restore(); }
-    wind(c, w, h, t); bars(c, w, h);
+    wind(c, w, h, t); flat(c, w, h, "#05060f", 1 - phase(u, 0, .6)); bars(c, w, h);
+  },
+  // It charges at Erix. He doesn't move, because he doesn't have to.
+  strike(c, w, h, u, t, art) {
+    const wide = w > h, U = Math.min(w, h), HIT = 1.16, DOWN = 2.12, tall = h * (wide ? .79 : .54), ground = h * (wide ? .89 : .80), ex = w * (wide ? .15 : .14), size = tall * (wide ? .68 : .52), hold = u > HIT && u < HIT + .12, v = hold ? HIT : u > HIT ? u - .12 : u;
+    const hit = phase(v, HIT, HIT + .55), fall = phase(v, HIT + .55, DOWN - .12), down = v >= DOWN - .12, [jx, jy] = u > HIT && u < HIT + .45 ? shake(t, U * .035 * (1 - phase(u, HIT, HIT + .45))) : down && u < DOWN + .4 ? shake(t, U * .025 * (1 - phase(u, DOWN, DOWN + .4))) : [0, 0];
+    c.save(); c.translate(jx, jy); sky(c, w, h, art, t, { fx: .60, fy: .60, zoom: 1.5, blur: true }); cliff(c, art, .56, .515, ex, ground, tall * (wide ? 3.5 : 3.9)); glow(c, w * .7, h * .36, h * .4, "255,190,140", .28);
+    const near = w * (wide ? .46 : .55), far = w * (wide ? .74 : .74), bx = v < HIT ? mix(w * 1.28, near, smooth(phase(v, .10, HIT))) : mix(near, far, easeOut(hit)), by = ground + h * .015 - (v < HIT ? Math.abs(Math.sin(v * 15)) * size * .07 : pulse(hit * .5 + fall * .5) * size * .26), n = v < HIT ? 1 : down ? 3 : 2;
+    if (v < HIT) streaks(c, w, h, t, 0, 8, { alpha: .35, count: 30, speed: 4 }); shadow(c, bx, ground + h * .015, size * .55, .4); beast(c, art, n, bx, by, size, t, { rot: n === 2 ? .10 * easeOut(hit) : 0 });
+    if (v < HIT) for (let i = 0; i < 7; i++) { const k = (v * 2.4 + i / 7) % 1; c.save(); c.globalAlpha = .5 * (1 - k); c.fillStyle = "#b9a08c"; c.beginPath(); c.arc(bx + size * (.35 + k * .7), ground - k * size * .16, size * .05 * (1 + k * 1.5), 0, TAU); c.fill(); c.restore(); }
+    shadow(c, ex, ground, tall * .2, .4); erix(c, art, 1, ex, ground, tall, t, v > HIT - .1 ? 1.9 : 1.1);
+    // Uvee comes over his shoulder and goes straight through it.
+    const fly = phase(v, HIT - .34, HIT + .30), path = k => [mix(-w * .15, w * 1.2, k), h * mix(wide ? .18 : .30, wide ? .60 : .62, smooth(Math.min(1, k * 1.7)))]; if (fly > 0 && fly < 1) for (let i = 5; i >= 0; i--) { const k = fly - i * .045; if (k < 0) continue; const [X, Y] = path(k); c.save(); c.globalAlpha = i ? .14 : 1; uvee(c, art, 8, X, Y, tall * .58, t, { flip: true, rot: .16 }); c.restore(); }
+    if (v >= HIT - .02) { const k = phase(u, HIT, HIT + .5), a = 1 - k; if (a > 0) { const X = near + size * .02, Y = ground - size * .5; glow(c, X, Y, size * mix(.5, 1.2, easeOut(k)), "225,205,255", a); c.save(); c.globalAlpha = a; c.globalCompositeOperation = "lighter"; c.strokeStyle = "#fff"; c.lineCap = "round"; for (let i = 0; i < 12; i++) { const g = i / 12 * TAU + .2, r0 = size * mix(.1, .55, easeOut(k)), r1 = r0 + size * mix(.5, .12, k) * mix(.5, 1, rand(i, 4)); c.lineWidth = size * .022 * a; c.beginPath(); c.moveTo(X + Math.cos(g) * r0, Y + Math.sin(g) * r0); c.lineTo(X + Math.cos(g) * r1, Y + Math.sin(g) * r1); c.stroke(); } c.restore(); }
+      for (let i = 0; i < 16; i++) { const g = phase(v, HIT, HIT + mix(.5, 1.1, rand(i, 2))); if (g <= 0 || g >= 1) continue; const X = near + (rand(i, 1) * 1.5 - .2) * size * easeOut(g), Y = ground - size * .5 - pulse(g * .62) * size * mix(.3, .9, rand(i, 3)) + g * size * .4, r = size * mix(.012, .036, rand(i, 5)); c.save(); c.translate(X, Y); c.rotate(g * 9 + i); c.fillStyle = i % 3 ? "#8d877f" : "#8a4fd0"; c.beginPath(); c.moveTo(-r, -r * .6); c.lineTo(r, -r); c.lineTo(r * .7, r); c.lineTo(-r * .8, r * .7); c.fill(); c.restore(); } }
+    if (down) for (let i = 0; i < 12; i++) { const k = phase(u, DOWN, DOWN + .8); if (k >= 1) break; const s = i % 2 ? 1 : -1; c.save(); c.globalAlpha = .55 * (1 - k); c.fillStyle = "#c9b09a"; c.beginPath(); c.arc(bx + s * size * (.25 + easeOut(k) * mix(.2, .8, rand(i, 7))), ground - k * size * .14 * rand(i, 8), size * .07 * (1 + k), 0, TAU); c.fill(); c.restore(); }
+    wind(c, w, h, t, .5); c.restore(); if (hold) flat(c, w, h, "#fff", .55); bars(c, w, h);
+  },
+  // Beaten. The red goes out of its eyes, and then there is only light.
+  fallen(c, w, h, u, t, art) {
+    const wide = w > h, q = easeOut(phase(u, 0, 3.5)), size = h * (wide ? .60 : .265) * mix(1, 1.06, q), ground = h * (wide ? .86 : .70), bx = w * (wide ? .60 : .66), calm = smooth(phase(u, .55, 1.1)), light = smooth(phase(u, 1.25, 2.25)), gone = phase(u, 2.15, 3.05);
+    sky(c, w, h, art, t, { fx: .60, fy: .56, zoom: mix(1.5, 1.56, q), blur: true }); cliff(c, art, .66, .512, bx, ground, size * (wide ? 6.2 : 7.6)); shadow(c, bx, ground, size * .52 * (1 - gone), .4); glow(c, bx, ground - size * .42, size * mix(.5, 1.15, light), "214,190,255", .15 + .7 * light * (1 - gone));
+    const y = ground + Math.sin(t * 5) * size * .006 * (1 - calm); if (gone < 1) { c.save(); c.globalAlpha = 1 - gone; if (calm < 1 && light < 1) beast(c, art, 3, bx, y, size, t); if (calm > 0 && light < 1) { c.save(); c.globalAlpha *= calm; beast(c, art, 4, bx, y, size, t); c.restore(); } if (light > 0) { c.save(); c.globalAlpha *= light; beast(c, art, 4, bx, y, size, t, { fill: "#f6efff" }); c.restore(); } c.restore(); }
+    // Flake by flake it rises and gathers into one small light.
+    const home = [bx - size * .18, ground - size * .74]; c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 70; i++) { const from = 1.35 + rand(i, 1) * 1.1, k = phase(u, from, from + .95); if (k <= 0 || k >= 1) continue; const x0 = bx + (rand(i, 2) - .5) * size * .95, y0 = ground - rand(i, 3) * size * .68, e = smooth(k), X = mix(x0, home[0], easeIn(k)) + Math.sin(k * 6 + i) * size * .05 * (1 - k), Y = mix(y0, home[1], e) - pulse(k) * size * .10; c.globalAlpha = pulse(Math.min(1, k * 1.15)); c.fillStyle = i % 3 ? "#dccbff" : "#ffffff"; c.beginPath(); c.arc(X, Y, size * mix(.006, .017, rand(i, 4)), 0, TAU); c.fill(); } c.restore();
+    const born = phase(u, 2.0, 2.9); if (born > 0) soul(c, () => [home[0], home[1] + Math.sin(t * 4) * size * .012], 1, Math.min(w, h) * 1.6 * easeOut(born), t, easeOut(born));
+    // Erix's back at the edge of the picture, and Uvee, who can't look.
+    const tall = h * (wide ? 1.30 : .80); erix(c, art, 1, w * (wide ? .13 : .03), h * (wide ? 1.34 : 1.06), tall, t, 1.1); uvee(c, art, u > 1.2 ? 6 : 5, w * (wide ? .30 : .46), h * (wide ? .30 : .20) + Math.sin(t * 2) * h * .008, tall * (wide ? .34 : .28), t);
+    motes(c, w, h, t, 20, "220,200,255"); wind(c, w, h, t, .3); bars(c, w, h);
+  },
+  // What he has seen: one that was born like this, and one that was made like this.
+  rotten(c, w, h, u, t, art) {
+    const wide = w > h, TURN = 2.2, second = u >= TURN, k = second ? phase(u, TURN, 6.2) : phase(u, 0, TURN), size = h * (wide ? .66 : .285) * mix(1, 1.09, easeOut(k)), x = w * .5, y = h * (wide ? .64 : .60); flat(c, w, h, "#0d0616"); glow(c, x, y - size * .45, size * .95, second ? "92,52,140" : "150,24,44", .75); radial(c, w, h, x, y - size * .45, twos(t), { alpha: second ? .05 : .12, inner: .42, count: 50, color: second ? "#b79be8" : "#ff6b6b" });
+    for (let i = 0; i < 16; i++) { const q = (rand(i, 1) + t * mix(.10, .22, rand(i, 2))) % 1; glow(c, x + (rand(i, 3) - .5) * size * 1.5, y - q * size * 1.1, size * mix(.12, .30, rand(i, 4)), "46,14,70", .5 * pulse(q)); }
+    const [jx, jy] = second ? [0, 0] : shake(t, h * .008); beast(c, art, second ? 3 : 1, x + jx, y + jy, size, t);
+    if (second) { c.save(); c.strokeStyle = "#1a0f26"; c.lineCap = "round"; for (const [a, b, r] of [[-.55, -.78, .10], [.62, -.70, -.12], [-.62, -.22, .05], [.66, -.18, -.06]]) { const pull = Math.sin(t * 3 + a * 9) * size * .012, X0 = x + a * size * 1.6, Y0 = y + b * size * 1.25, X1 = x + r * size, Y1 = y - size * .36; for (const [lw, col] of [[.040, "#120a1c"], [.022, "#6d5a8c"]]) { c.lineWidth = size * lw; c.strokeStyle = col; c.setLineDash([size * .055, size * .035]); c.beginPath(); c.moveTo(X0, Y0); c.quadraticCurveTo((X0 + X1) / 2 + pull, (Y0 + Y1) / 2 + pull * 2, X1, Y1); c.stroke(); } } c.restore(); }
+    flat(c, w, h, "#fff", .7 * (1 - phase(u, TURN, TURN + .16)) * (second ? 1 : 0)); const g = c.createRadialGradient(w / 2, h * .45, Math.min(w, h) * .3, w / 2, h * .5, Math.max(w, h) * .68); g.addColorStop(0, "rgba(5,2,12,0)"); g.addColorStop(1, "rgba(5,2,12,.92)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
   },
   turn(c, w, h, u, t, art) {
     const wide = w > h, q = phase(u, 0, 1.75), go = u - .42, f = go < 0 ? 0 : Math.min(7, Math.floor(go * 11)), push = mix(1, 1.10, easeOut(q)) * (1 + .10 * easeIn(phase(u, 1.45, 1.75)));
@@ -152,18 +202,18 @@ Object.assign(shots, {
   },
 });
 function radialStars(c, x, y, r, t) { c.save(); c.translate(x, y); c.rotate(t * .5); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, s = r * .07 * (1 + .4 * Math.sin(t * 8 + i)), px = Math.cos(a) * r, py = Math.sin(a) * r * .8; c.fillStyle = i % 2 ? "#fff" : "#cdb0ff"; c.beginPath(); for (let j = 0; j < 8; j++) { const b = j / 8 * TAU, q = j % 2 ? s * .2 : s; c[j ? "lineTo" : "moveTo"](px + Math.cos(b) * q, py + Math.sin(b) * q); } c.fill(); } c.restore(); }
-const SHOT = { release: "release", climb: "climb", turn: "turn", stare: "close", broken: "uvee", door: "profile", ask: "close", argue: "close", silent: "close", heard: "close", home: "close", position: "position", light: "you", sorry: "you", heal: "you", waiting: "you", ready: "ready" };
+const SHOT = { climb: "climb", strike: "strike", fallen: "fallen", release: "release", turn: "turn", stare: "close", corrupt: "uvee", rotten: "rotten", door: "profile", ask: "close", maybe: "close", last: "close", argue: "close", silent: "close", heard: "close", home: "close", position: "position", why: "you", sorry: "you", heal: "you", influence: "you", waiting: "you", ready: "ready" };
 
 // beat, u = seconds into it, t = seconds into the whole scene.
 export function drawSummit(c, w, h, beat, u, t, { art, voice = true, seconds = {}, waiting = false, picked = -1 }) {
-  const b = BEATS[beat], spoken = b.quick ?? (b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : 1), said = u - (b.say ?? 0), mouth = voice || said > spoken ? mouthAt(MOUTHS[b.voice], said) : said > 0 ? [0, 1, 0, 1, 1, 0][Math.floor(said * 8) % 6] : 0;
+  const b = BEATS[beat], spoken = b.quick ?? (b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : 1), said = u - (b.say ?? 0), mouth = voice && MOUTHS[b.voice] || said > spoken ? (MOUTHS[b.voice] ? mouthAt(MOUTHS[b.voice], said) : 0) : said > 0 ? [0, 1, 0, 1, 1, 0][Math.floor(said * 8) % 6] : 0;
   // His expression turns on the words.
-  const hmph = beat === "argue" ? 1.83 : beat === "silent" ? 1.42 : beat === "home" ? 4.12 : Infinity, look = ["ask", "heard"].includes(beat) ? "keen" : u > hmph + (b.say ?? 0) ? "smirk" : beat === "stare" && u > 2.6 ? "keen" : "calm", state = { mouth, look, blink: blinking(t) || (Number.isFinite(hmph) && u > hmph - .08 && u < hmph + .28) };
+  const hmph = beat === "argue" ? 1.83 : beat === "silent" ? 1.42 : beat === "home" ? 4.12 : Infinity, look = ["ask", "last", "heard"].includes(beat) || beat === "maybe" && u > 2.9 ? "keen" : u > hmph + (b.say ?? 0) ? "smirk" : beat === "stare" && u > 2.6 ? "keen" : "calm", state = { mouth, look, blink: blinking(t) || (Number.isFinite(hmph) && u > hmph - .08 && u < hmph + .28) };
   c.save(); shots[SHOT[beat]](c, w, h, u, t, art, state); c.restore();
   // Shots meet on a soft bright frame.
   if (["stare", "position", "ready"].includes(beat)) flat(c, w, h, "#fff6ea", .8 * (1 - phase(u, 0, .14)));
-  if (b.line && u >= (b.say ?? 0) - .15 && !(beat === "position" && u > 2.25) && !(beat === "ready" && u > 3.35) && !(beat === "release" && u > 4.6)) {
-    const showing = !["close", "you", "ready"].includes(SHOT[beat]), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (["broken", "door", "ask", "argue", "silent", "heard", "home", ...YOURS].includes(beat) ? -.14 : .12)),
+  if (b.line && u >= (b.say ?? 0) - .15 && !(beat === "position" && u > 2.25) && !(beat === "ready" && u > 3.35) && !(beat === "release" && u > 3.0)) {
+    const showing = !["close", "you", "ready"].includes(SHOT[beat]), open = b.answers && (b.quick !== undefined || waiting); drawTalk(c, w, h, Math.max(0, said), { ...b.line, seconds: Math.max(.3, spoken * .92), voice, waiting, answers: open ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : "#b9a4ff", appear: phase(u, (b.say ?? 0) - .15, (b.say ?? 0) + (["corrupt", "rotten", "door", "ask", "maybe", "last", "argue", "silent", "heard", "home", ...YOURS].includes(beat) ? -.14 : .12)),
       face: showing ? (p, x, y, s) => drawFace(p, art.face, x + s * .50, y + s * .52, s * 2.35, t, { ...state, wind: 0 }) : null });
   }
 }

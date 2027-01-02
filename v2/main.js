@@ -87,7 +87,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.51";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.52";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1257,7 +1257,7 @@ function updateBattleHUD() {
       d.labelLeft > 0 ? d.label : "",
       d.started,
       d.charging && d.charge >= 0.43,
-      d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","),
+      d.p.cooldowns.map(x => Math.ceil(x * 10)).join(","), d.p.quickShots || 0,
       Math.round(guardOf(d.p)), d.p.stage, d.e.stage, Math.ceil(d.p.stageLock), Math.ceil(d.p.exhausted), d.sky ? d.sky.type + Math.ceil(d.sky.left) : "", d.ground ? d.ground.type + Math.ceil(d.ground.left) : "", d.gifts?.p, d.gifts?.e, boostLabels(d.p).join(), boostLabels(d.e).join(),
       !!d.p.act, d.p.act?.move, d.queued?.input, d.p.act?.hover ? d.p.act.shotIndex + ":" + Math.ceil(d.p.act.hover.left * 5) : "", d.itemUsed, d.p.lock > 0, d.stepLock > 0, d.swapLock > 0, d.loading, d.over, d.kind === "online" ? onlineWord(d) : "",
     ];
@@ -1323,7 +1323,7 @@ function updateBattleHUD() {
   d.p.techniques.forEach((t, i) => {
     const el = screen.querySelector('[data-attack="tech' + i + '"]');
     const left = d.p.cooldowns[i];
-    el.classList.toggle("is-next", d.queued?.input === "tech" + i);
+    el.classList.toggle("is-next", d.queued?.input === "tech" + i); if (t.quick) { const n = left > 1 ? 0 : COMBAT.quick.shots - (d.p.quickShots || 0); el.dataset.shots = n + "/" + COMBAT.quick.shots; }
     el.disabled = held || left > 0 || d.aura < costOf(d.p, t) || d.p.level < t.level || needsStage(d.p, t) || Boolean(t.revive && !d.canRevive(d.p));
     el.querySelector("small").textContent = d.p.level < t.level ? "Lv. " + t.level : needsStage(d.p, t) ? "Stage " + t.needs : left > 0 ? left.toFixed(1) + "s" : costOf(d.p, t) ? t.cost + " Aura" : "Free";
   });

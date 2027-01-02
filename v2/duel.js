@@ -399,10 +399,12 @@ export class Duel {
     const had = actor.aura; actor.aura -= cost;
     // A top that isn't done yet comes straight back, faster (technique.revs). Then it has to rest.
     const rev = technique?.revs ? (actor.revs || 0) + 1 : 0; if (rev) { actor.revs = rev >= technique.revs.max ? 0 : rev; actor.revLeft = technique.revs.keep; }
-    if (technique) actor.cooldowns[slot] = (rev >= (technique.revs?.max || 99) ? technique.revs.rest : technique.cooldown) * speedRecovery(actor.stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
+    const taps = technique?.quick ? (actor.quickShots || 0) + 1 : 0; if (taps) { actor.quickShots = taps; actor.quickLeft = COMBAT.quick.keep; }
+    if (technique) actor.cooldowns[slot] = (rev >= (technique.revs?.max || 99) ? technique.revs.rest : taps >= COMBAT.quick.shots ? COMBAT.quick.rest : technique.cooldown) * speedRecovery(actor.stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
     if (move === "step") { actor.stepCount++; actor.stepIdle = 0; actor.stepLock = actor.stepCount >= COMBAT.stepLimit ? COMBAT.stepRest * speedRecovery(actor.stats.speed) : COMBAT.stepLand; }
     // A Soul Burst can open with its movie; the fight waits until it is over.
     if (move === "signature") { actor.burst = 0; if (!this.events.burst?.(actor) && !this.quiet) this.hear ? this.hear([actor.id]) : signatureSound(actor.id); }
+    if (taps >= COMBAT.quick.shots) { actor.quickShots = 0; actor.techniques.forEach((t, i) => { if (t?.quick) actor.cooldowns[i] = Math.max(actor.cooldowns[i], actor.cooldowns[slot]); }); }
     this.attack(actor, move, technique); actor.act.paid = cost; actor.act.chain = chain;
     if (rev) { actor.act.rev = rev; actor.act.speedUp = 1 + technique.revs.power * (rev - 1); actor.act.profile.approachSpeed = (actor.act.profile.approachSpeed ?? 1) * (1 + technique.revs.speed * (rev - 1)); if (rev > 1) this.pop.push({ x: combatPose(actor).x, text: "FASTER ×" + rev, life: .9, color: "#9feaff", low: true }); }
     if (technique?.clones && !this.mine(actor) && !TOLD.has("swat")) { TOLD.add("swat"); this.events.hint?.("Shadows! When the ring turns gold, tap Basic to swat it away. It hurts Nebul too."); }
@@ -730,6 +732,7 @@ export class Duel {
       a.formTime = Math.max(0, a.formTime - dt); if (a === this.p || a === this.e) this.tickAwake(a, dt);
       if (a.drained > 0) a.drained -= dt; if (a.spent) { a.spent.left -= dt; if (a.spent.left <= 0) a.spent = null; }
       if (a.revLeft > 0 && !a.act && (a.revLeft -= dt) <= 0) a.revs = 0;
+      if (a.quickLeft > 0 && !a.act && (a.quickLeft -= dt) <= 0) a.quickShots = 0;
       a.cooldowns = a.cooldowns.map(t => Math.max(0, t - dt));
       const wasExhausted = a.basicLock > 0;
       a.basicLock = Math.max(0, a.basicLock - dt);

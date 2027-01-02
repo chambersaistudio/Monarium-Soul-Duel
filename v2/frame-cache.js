@@ -27,7 +27,8 @@ const maxClips = 30;
 const standing = new Map();
 const stand = (id, image) => { standing.delete(id); standing.set(id, image); if (standing.size > 16) standing.delete(standing.keys().next().value); };
 // The black line round people on the map, in pixels of their 480 px drawing.
-const PEOPLE_LINE = 2;
+// People are drawn with their own thin line; the extra black stroke round them is gone (creator, Jan 2).
+const PEOPLE_LINE = 0;
 function archive(name) {
   if (!archives.has(name)) {
     const read = fetch("/v2/art/" + name + ".zip")

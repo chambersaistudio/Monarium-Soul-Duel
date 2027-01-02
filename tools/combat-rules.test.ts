@@ -317,3 +317,8 @@ test('opposing approaches never cross through one another and are frame-rate ind
   });
   assert.deepEqual(results[0], results[1]); assert.deepEqual(results[1], results[2]);
 });
+test('the cheap little shots come in threes: then every one of them rests, and a pause starts the count again', async () => {
+  const { UNIVERSAL_MOVES } = await import('../v2/move-library.js') as any, { COMBAT: C } = await import('../v2/combat-rules.js') as any, quick = UNIVERSAL_MOVES.filter((t: any) => t.quick); assert.equal(quick.length, 12); assert.ok(quick.every((t: any) => t.cost === 12));
+  const fire = (pause: number) => { const d: any = duel(); d.started = true; d.p.techniques = [quick[0], quick[1], d.p.techniques[2], d.p.techniques[3]]; d.p.cooldowns = [0, 0, 0, 0]; const rests = []; for (let n = 0; n < 3; n++) { d.p.aura = 90; d.e.act = null; d.p.lock = 0; d.p.act = null; d.p.cooldowns = [0, 0, 0, 0]; assert.ok(d.startAction(d.p, 'tech0')); rests.push([...d.p.cooldowns]); advance(d, pause); } return rests; };
+  const row = fire(.7); assert.ok(row[0][0] < 1 && row[1][0] < 1 && row[2][0] > 3 && row[2][1] > 3, JSON.stringify(row)); const calm = fire(C.quick.keep + 1.2); assert.ok(calm.every(r => r[0] < 1), JSON.stringify(calm));
+});

@@ -14,10 +14,12 @@ V={'erix-1':'e1','erix-2':'e2','erix-3':'e3','erix-4':'e4','erix-5':'e5','erix-6
 V.update({'player-light':'p-light','player-sorry':'p-sorry','player-heal':'p-heal','player-home':'p-home','player-ready':'p-ready','erix-heard':'e-light','erix-home':'e-home'})
 # Lucian at the gate (January 2). His voice is a free stand-in until the creator picks one.
 V.update({'player-what':'p-what','player-blame':'p-blame','player-help':'p-help',**{'lucian-'+k:'l-'+k for k in ('tired','named','used','fault','torn','kept','know','couldnt','who','serious')}})
+# Erix says what corrupt means (January 2).
+V.update({'player-why':'p-why','erix-corrupt':'e-corrupt','erix-rotten':'e-rotten','erix-maybe':'e-maybe'})
 M={};S={}
 # --voices adds only the lines that voices.js does not know yet and stops there.
 import sys,re
-if '--voices' in sys.argv:
+if '--voices' in sys.argv or '--erix' in sys.argv:
     said=open(ROOT+'/v2/cinema/voices.js').read();S,M=(json.loads(re.search(n+r' = (\{.*?\});',said).group(1)) for n in ('SECONDS','MOUTHS'));V={k:n for k,n in V.items() if k not in S}
 for k,n in V.items():
     x=load(os.path.join(os.environ['CINE_RAW'],n+'.mp3'));loud=np.sqrt(np.convolve(x**2,np.ones(882)/882,'same'));on=np.where(loud>loud.max()*.03)[0];x=x[max(0,on[0]-1500):on[-1]+3500];r=np.sqrt(np.mean(np.sort(x**2)[-len(x)//2:]));x=np.tanh(x*(.30 if k[0]=='c' else .20)/r)*.95;x[:200]*=np.linspace(0,1,200);x[-1200:]*=np.linspace(1,0,1200)
@@ -73,6 +75,14 @@ def umb(p):
     for i,a in enumerate((0,.14,.28)): p(shing(2300+i*380),a,.55);p(whoosh(.24,900,9000,.4),a-.06,.6)
     p(boom(1.4,110,28),.92,1.0);n=int(SR);p(noise(n,2500,13000)*env(n,.002,.16),.92,.45)
     for i in range(26): m=int(.25*SR);p(np.sin(2*np.pi*rng.uniform(2800,7800)*np.arange(m)/SR)*env(m,.001,.05),.94+rng.uniform(0,.5)**1.4,.08)
+# The fight at the start of Erix's scene (January 2): a roar, a hit, and a body turning into light. --erix makes only these.
+def roar(d=1.5):
+    n=int(d*SR);t=np.linspace(0,1,n);f=78+34*np.sin(np.pi*np.minimum(t*1.5,1))+5*np.sin(t*190);ph=2*np.pi*np.cumsum(f)/SR;v=sum(np.sin(ph*k+k)/k**.75 for k in range(1,15));return np.tanh(v*.9)*(.55+.45*noise(n,40,120))*np.minimum(t/.07,1)*np.minimum((1-t)/.45,1)*.8+.55*noise(n,300,2400)*np.minimum(t/.06,1)*np.minimum((1-t)/.5,1)
+def erixs():
+    for name,end,fn in (('roar',1.7,lambda p:p(roar(),.02,.9)),('struck',2.5,lambda p:(p(whoosh(.5,500,7000,.7),0,.7),p(shing(2500,.9),.42,.8),p(boom(1.0,150,38),.45,1.1),p(noise(14000,700,6000)*env(14000,.002,.09),.46,.5),p(roar(.7),.55,.45),p(boom(1.0,95,28),1.42,1.0),p(noise(22000,120,1500)*env(22000,.004,.2),1.42,.5))),('unmade',3.0,lambda p:(p(swell(2.4,900,9000,.6,.35),.1,.28),[p(bell(f,1.5,.5),.25+i*.16,.15) for i,f in enumerate((392,494,587,740,880,988,1175,1480))]))):
+        mix,put=make(end);fn(put);mix=np.tanh(mix);mix/=np.abs(mix).max()/.85;mix[-6000:]*=np.linspace(1,0,6000);write(mix,R+f'sound/{name}.mp3',72)
+if '--erix' in sys.argv: erixs();sys.exit()
+erixs()
 burst('flarepaw',1.95,flare);burst('droplet',1.95,drop);burst('sproutodon',2.0,sprout);burst('miko',1.95,mik);burst('uvee',2.05,uve,(2.55,2.85));burst('umbrelette',1.47,umb,(2.21,2.71))
 # summit: wind that rises and falls, and a slow pad under it. Loops.
 D=24;n=D*SR;t=np.arange(n)/SR;g=noise(n,120,900)*(.55+.45*np.sin(2*np.pi*t/8+1)*np.sin(2*np.pi*t/12))+.35*noise(n,900,3200)*(.5+.5*np.sin(2*np.pi*t/6))**2

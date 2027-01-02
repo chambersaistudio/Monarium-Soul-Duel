@@ -28,3 +28,7 @@ Voices are placeholders until the creator picks them. Amari's voice is the creat
 `v2/cinema/quick.js` draws a special for every line that has no hand-made one: the eyes, the call, the hero shot and a finish chosen per line (rush, drop, rise, beam, storm, bloom, slash or wave). Grown stages use their own pictures in `v2/assets/cinema/quick/<stage>`, made by `tools/hd-art/cinema/quick.py`. These are placeholders until a filmed special is approved.
 
 3.50: his pictures follow the creator's official drawing (approved Jan 2). In Director OS the element `@monarium-lucian` has the approved sheet as its main picture; two older drawings are still attached and must not be used. The mouth patches sit at 656,426 and the eyelids at 560,262 of the 1536 x 864 close-up, with soft edges.
+
+## Erix's first scene (3.52)
+
+Beats: `climb` (the player walks in), `strike`, `fallen`, `release`, `turn`, `stare`, then the talk: `why`/`sorry`, `corrupt`, `rotten`, `door`, `ask`, `heal`/`influence`, `maybe`, `last`, and one of three endings before `position` and `ready`. The corrupted one is drawn by `beast()`: 1 charging, 2 thrown back, 3 beaten, 4 itself again. `python3 tools/hd-art/cinema/sound.py --erix` makes `roar`, `struck` and `unmade`.

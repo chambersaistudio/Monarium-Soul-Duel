@@ -136,7 +136,7 @@ export const CHAPTERS = Object.freeze([
       fight: { kind: 'erix' }, 
       won: [
         ['erix', 'You won. It doesn’t change anything.'],
-        ['erix', 'Monari fall through the gates every night. People give them names and call it friendship. Uvee and I beat them and send them home.'],
+        ['erix', 'More of them fall through the gates every night. Corrupt or not, they don’t belong here. Uvee and I beat them and send them home.'],
         ['you', 'Even the ones that want to stay?'],
         ['erix', 'Those most of all.'],
         ['light', '…'],

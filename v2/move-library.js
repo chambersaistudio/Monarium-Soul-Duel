@@ -34,7 +34,7 @@ const choreography=[
 const stuff={Fire:'fire',Water:'water',Flora:'leaves',Wind:'wind',Thunder:'lightning',Stone:'stone',Steel:'steel',Light:'light',Dark:'shadow',Cosmic:'starlight',Ice:'frost',Neutral:'pure Aura'};
 // The same ten shapes, told to a player.
 const told=[
- e=>'One quick little shot of '+e+'. It costs almost nothing, so you can fire several in a row.',
+ e=>'One quick little shot of '+e+'. Cheap and fast: you can fire three in a row, then it needs a short rest.',
  e=>'Fires two quick shots of '+e+'. Each one does half the damage.',
  e=>'Sends out a wide wave of '+e+' that knocks the opponent back.',
  e=>'Two claw swipes powered by '+e+'.',
@@ -48,8 +48,8 @@ const told=[
 export const UNIVERSAL_MOVES=MOVE_ELEMENTS.flatMap(element=>names[element].map((name,i)=>{
  const physical=[3,4,5].includes(i),guard=i===9,area=i===8;
  const kind=guard?'defense':area?'area':physical?'melee':'projectile',clip=guard?'guard':i===5?'heavy':physical?'strike':'cast';
- const technique={id:'library-'+element.toLowerCase()+'-'+i,name,element,category:guard?'Status':physical?'Physical':'Special',level:[6,9,11,8,10,7,12,13,16,18][i],power:[11,22,24,22,24,27,24,28,26,0][i],cost:[8,22,26,22,24,28,24,28,30,20][i],cooldown:[.55,4.5,5,4,4.5,5.5,4.5,6,7,7][i],accuracy:1,clip,kind,icon:guard?'shield':element==='Fire'?'fire':element==='Water'?'water':element==='Flora'?'leaf':physical?'paw':'burst',motion:['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'][i],compatibility:{...(element==='Neutral'?{}:{elements:[element]}),...(rules[i].length?{requires:rules[i]}:{})},choreography:choreography[i],summary:told[i](stuff[element]),available:true,shared:true};
- // One small shot that costs next to nothing: tap it again and again to keep somebody busy.
+ const technique={id:'library-'+element.toLowerCase()+'-'+i,name,element,category:guard?'Status':physical?'Physical':'Special',level:[6,9,11,8,10,7,12,13,16,18][i],power:[11,22,24,22,24,27,24,28,26,0][i],cost:[12,22,26,22,24,28,24,28,30,20][i],cooldown:[.55,4.5,5,4,4.5,5.5,4.5,6,7,7][i],accuracy:1,clip,kind,icon:guard?'shield':element==='Fire'?'fire':element==='Water'?'water':element==='Flora'?'leaf':physical?'paw':'burst',motion:['bolt','twins','wave','claws','palm','ram','feather','breath','field','ward'][i],compatibility:{...(element==='Neutral'?{}:{elements:[element]}),...(rules[i].length?{requires:rules[i]}:{})},choreography:choreography[i],summary:told[i](stuff[element]),available:true,shared:true};
+ // One small cheap shot. Three in a row, and then it rests (`quick` in combat-rules.js).
  if(i===0)Object.assign(technique,{quick:true,duration:.62,shots:[.22],projectileSpeed:1.05});
  // Slipstream Rush is carried by the wind, so it doesn't matter how fast the Monari itself is.
  if(i===5&&element==='Wind')Object.assign(technique,{power:23,cost:22,cooldown:6.5,shell:'wind',profile:{armor:1,swift:2.15},summary:'The wind does the running. It crosses the arena almost twice as fast as anyone else, no matter how slow the Monari is.'});

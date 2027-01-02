@@ -33,6 +33,10 @@ export const COMBAT = Object.freeze({
   // missed or was guarded: 25% more, for as long as they are open.
   // Running an attack chain into a raised guard costs Sync: this much for every link, up to three.
   chainedIntoGuard: 4,
+  // The cheap little shots come in threes: after the third they need a real rest (creator, Jan 2).
+  // `keep`: this long without one and the count starts again. Shared by every quick shot a Monari has.
+  // tools/quick-sim.ts is how these were found: tapping nothing else should never beat playing well.
+  quick: Object.freeze({ shots: 3, keep: 2, rest: 5 }),
   stale: Object.freeze([1, .75, .55, .45]), punish: 1.25, openAfter: .45, openLock: .28,
   perfectGuard: .16,
 });

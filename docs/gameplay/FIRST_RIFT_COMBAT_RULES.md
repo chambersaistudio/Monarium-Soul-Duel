@@ -240,3 +240,4 @@ Don't put `filter` or `opacity` on boxes inside scrolling lists: iPhones can lea
 ## The step (3.43)
 
 A step takes .34 seconds from the ground to the ground and slips every hit between .05 and .29. The next one can start the moment the feet are down, also when the button was tapped in the air, so a combo can be dodged hit by hit. After three in a row (`COMBAT.stepLimit`) it needs 1.3 seconds of breath; .8 seconds without a step brings all three back. The button counts them, like Basic does. Opponents follow the same rule.
+- **Quick shots (3.52).** The one small shot of every element costs 12 Aura and comes in threes: after the third, every quick shot of that Monari rests for 5 seconds. Two seconds without one starts the count again (`COMBAT.quick`). The button shows how many are left. Check changes with `tools/quick-sim.ts`.
