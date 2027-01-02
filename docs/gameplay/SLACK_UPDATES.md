@@ -265,3 +265,4 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
   Posted (3.47 and 3.48): https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798865321316659
 
 - Jan 1 version 3.49 (creator's messages of 22:11, 22:49 and 23:16): The first meeting with Lucian is a movie scene with voices (`v2/cinema/gate.js`): from his boots up to his eyes, then a talk with close-ups and two answers. The opening plays from two drawings for now; a filmed shot is prepared in Director OS and waits for the creator's yes. Lucian's voice is a free stand-in until he picks one. Voltlynx and Scorchodon fight with sixteen new drawings each, made from their Codex pictures through Sunburst ($0.82), and Voltlynx stands in his Codex drawing. Items comes second in the menu, Codex third. After the story Lucian and Luminox are at the Moonwell for rematches.
+  Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798868778177169
