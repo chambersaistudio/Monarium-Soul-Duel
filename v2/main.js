@@ -37,6 +37,8 @@ import {REGIONS,inDeep,region,rollEncounter,wildLevel} from "./regions.js";
 import {SECRETS,homeOf,isOpen} from "./secrets.js";import {asleep} from "./riddle.js";
 import {rarityOf,tierOf} from "./rarity.js";
 import {DOING,GATES,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
+import {AFTER} from "./story/after.js";
+import {CAST} from "./story/cast.js";
 import {SONG,StoryTalk,chapterCard,note} from "./story/view.js";
 import "@fontsource/lilita-one/latin-400.css";
 import "@fontsource-variable/nunito/wght.css";
@@ -85,7 +87,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.43";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.44";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -710,6 +712,7 @@ const currentGoal=()=>{const goal=goalOf(save);return goal?[chapterOf(save).titl
 const teamStrip=team=>'<div class="team-strip">'+team.map(t=>'<span><img src="'+portrait(t.id)+'" alt="'+monari[t.id].name+'">'+levelChip(t.level)+'</span>').join("")+'</div>';
 function interact(location){
   if(location==="story"){runStory();return;}
+  if(location?.startsWith("stay:")){const who=location.slice(5),words=Object.values(AFTER).map(a=>a[who]?.stay).find(Boolean);if(words)story(CAST[who].sprite,CAST[who].name,words);return;}
   if(!location){hint("There’s nobody close enough to talk to");return;}
   if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
   if(!save.active){hint("Go see Dr. Ellis and choose a partner first");return;}

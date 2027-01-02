@@ -8,8 +8,11 @@ export const CAST = Object.freeze({
   light: { name: '{light}', light: true, tone: '#fff2c4' }, voice: { name: '???', shade: true, tone: '#9aa4d0' }, you: { name: 'You', you: true, tone: '#ffe1a0' },
 });
 // The five Pillars and who fights beside them. Swap a partner here when its own art arrives.
+// All four of them come to the story duel, and the last one is the ace (creator, Jan 1). They are only as
+// high as the player's level allows, so nobody has all stages yet. After the story they don't hold back:
+// bonders.js, `post`. Strongest first: Marina, Cade, Zyren, Vaela, Taren.
 // In their story duel everybody starts in the first stage, and evolves in the middle of the fight, so
 // the player sees it happen (creator, Jan 1). Later duels start anchored (bonders.js, `post`).
 export const PILLARS = Object.freeze({
-  taren: { seal: 'terrain', team: ['verdantis', 'noctyst', 'vivix-flora', 'mosslet'] }, marina: { seal: 'water', team: ['celphin', 'tidelet', 'aquari'] }, vaela: { seal: 'wind', team: ['sylphox', 'zephyroo', 'halotus', 'puffri'] }, cade: { seal: 'fire', team: ['kitserah', 'pyrumew', 'lavyke'] }, zyren: { seal: 'thunder', team: ['boltling', 'stellison', 'voltiger'] },
+  taren: { seal: 'terrain', team: ['verdantis', 'noctyst', 'vivix-flora', 'mosslet'] }, marina: { seal: 'water', team: ['celphin', 'tidelet', 'serpentide', 'aquari'] }, vaela: { seal: 'wind', team: ['sylphox', 'zephyroo', 'halotus', 'puffri'] }, cade: { seal: 'fire', team: ['kitserah', 'ignirith', 'lavyke', 'pyrumew'] }, zyren: { seal: 'thunder', team: ['boltling', 'stellison', 'voltabby', 'voltiger'] },
 });

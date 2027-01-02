@@ -13,11 +13,13 @@ export const canStroll = id => STROLLERS.includes(id) || playableBonders.include
 
 export class WalkOns {
   // stage: { map, view(), player(), buddy(), people() } as the field sees them.
-  constructor(stage) { this.stage = stage; this.at = new Map(); this.hidden = new Set(); this.gone = []; }
+  constructor(stage) { this.stage = stage; this.at = new Map(); this.hidden = new Set(); this.off = new Set(); this.gone = []; }
   // Inside the part of the picture that the words do not cover, all of them showing.
   seen(p, inset = 10) { const v = this.stage.view(); return p.x > v.x + inset && p.x < v.x + v.w - inset && p.y - 44 > v.y && p.y < v.y + v.h * (v.h > v.w ? .74 : .70); }
   // Not a pixel of them in the picture.
   away(p) { const v = this.stage.view(); return p.x < v.x - 14 || p.x > v.x + v.w + 14 || p.y < v.y - 4 || p.y - 54 > v.y + v.h; }
+  // A scene already showed them leaving: they don't come back to walk off a second time.
+  vanish(ids) { for (const id of ids) { this.off.add(id); this.hidden.add(id); } }
   hold(ids) { for (const id of ids) this.hidden.add(id); }
   where(p) { return this.at.get(p.key || p.id) || p; }
   // Everyone else in sight, where they stand now or are about to stand.
@@ -41,7 +43,7 @@ export class WalkOns {
   }
   // Someone is about to speak or be seen. Returns how long to wait for them, in seconds.
   enter(id) {
-    const p = this.stage.people().find(o => o.id === id); if (!p) { this.hidden.delete(id); return 0; }
+    const p = this.stage.people().find(o => o.id === id); if (!p || this.off.has(id)) { if (!p) this.hidden.delete(id); return 0; }
     const now = this.where(p), shy = this.hidden.has(id); if (!shy && this.at.get(p.key || id)?.path) {
       const w = this.at.get(p.key || id), end = w.path.at(-1); if (this.seen(end, 4)) return this.left(w);
       // On the way to somewhere outside the picture when it is their turn to speak: stop beside us instead.
@@ -68,9 +70,9 @@ export class WalkOns {
       if (same && (near || this.seen(same, 0))) { this.at.set(key, { ...alone, path: [...path.slice(1), { x: same.x, y: same.y }], speed: WALK, run: false }); this.turn(this.at.get(key)); continue; }
       // Someone with far to go leaves by the side their next place is on.
       const out = canStroll(p.id) && !GHOSTS.has(p.id) && this.wayIn({ x: -9999, y: -9999 }, alone, p.id, same || null); 
-      if (out) { const path = out.reverse(), w = { ...alone, path: path.slice(1), speed: RUNS.has(p.id) ? RUN : WALK + 8, run: RUNS.has(p.id) }; this.turn(w); this.gone.push(w); } else this.gone.push({ ...alone, fade: .6 });
+      if (out) { const path = out.reverse(), w = { ...alone, path: path.slice(1), speed: p.run || RUNS.has(p.id) ? RUN : WALK + 8, run: p.run || RUNS.has(p.id) }; this.turn(w); this.gone.push(w); } else this.gone.push({ ...alone, fade: .6 });
     }
-    this.hidden.clear();
+    this.hidden.clear(); this.off.clear();
   }
   step(w, dt) {
     let go = w.speed * dt; while (go > 0 && w.path?.length) { const next = w.path[0], gap = far(w, next), move = Math.min(gap, go); if (gap > .01) { w.x += (next.x - w.x) / gap * move; w.y += (next.y - w.y) / gap * move; w.stride += move; } go -= move; if (move >= gap - .001) { w.path.shift(); this.turn(w); } if (!move) break; }
@@ -78,5 +80,5 @@ export class WalkOns {
   }
   update(dt) { for (const w of this.at.values()) { if (w.path) this.step(w, dt); if (w.since !== undefined) w.since += dt; } for (const w of this.gone) if (w.path) this.step(w, dt); else w.fade = (w.fade ?? 0) - dt; if (this.gone.length) this.gone = this.gone.filter(w => w.path ? !this.away(w) : w.fade > 0); }
   // Skip: everyone is simply where they were going.
-  settle() { this.hidden.clear(); for (const w of this.at.values()) if (w.path) { const end = w.path.at(-1); Object.assign(w, { x: end.x, y: end.y, path: null, dir: 'down', stride: 0 }); } }
+  settle() { this.hidden = new Set(this.off); for (const w of this.at.values()) if (w.path) { const end = w.path.at(-1); Object.assign(w, { x: end.x, y: end.y, path: null, dir: 'down', stride: 0 }); } }
 }

@@ -4,6 +4,7 @@ import { openStage } from "../stages.js";
 import { giveItems } from '../items.js';
 import { BEATS, CHAPTERS } from './chapters.js';
 import { CAST, PILLARS } from './cast.js';
+import { AFTER } from './after.js';
 import { REGIONS } from '../regions.js';
 import { bonderEncounter } from '../bonders.js';
 export const SAY = 0, DOING = 1, WON = 2;
@@ -60,8 +61,15 @@ export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast
 export const GATES = Object.freeze({ town: [900, 345, 'verge'], verge: [200, 640, 'town'] });
 export function castOf(save) {
   const story = storyOf(save), beat = beatOf(save), out = [];
-  if (beat && beat.map === save.map) { const busy = story.step === DOING && taskOf(beat); if (!(busy && beat.fight)) for (const [who, x, y] of beat.cast || []) if (CAST[who].sprite) out.push({ id: CAST[who].sprite, spot: 'story', x, y }); if (beat.friend) out.push({ id: story.flags.withErix ? 'erix' : 'amari', spot: 'friend', x: beat.friend[0], y: beat.friend[1] }); }
+  if (beat && beat.map === save.map) { const busy = story.step === DOING && taskOf(beat); if (!(busy && beat.fight)) for (const [who, x, y] of beat.cast || []) if (CAST[who].sprite) out.push({ id: CAST[who].sprite, spot: 'story', x, y, ...(AFTER[beat.id]?.[who] === 'run' ? { run: true } : {}) }); if (beat.friend) out.push({ id: story.flags.withErix ? 'erix' : 'amari', spot: 'friend', x: beat.friend[0], y: beat.friend[1] }); }
   if (story.done) for (const [who, x, y] of PILLAR_POSTS[save.map] || []) out.push({ id: who, spot: who, x, y });
+  return out.concat(stayersOf(save).filter(p => !out.some(o => o.id === p.id)));
+}
+// Whoever stays behind after their scene (after.js), until the story has them somewhere else.
+export function stayersOf(save) {
+  const story = storyOf(save), out = [], now = Math.min(story.at, BEATS.length - 1); if (story.done) return out;
+  for (let i = 0; i < story.at; i++) { const beat = BEATS[i]; if (beat.map !== save.map) continue;
+    for (const [who, x, y] of beat.cast || []) { const then = AFTER[beat.id]?.[who]; if (!then?.stay) continue; let moved = false; for (let j = i + 1; j <= now && !moved; j++) moved = (BEATS[j].cast || []).some(([id]) => id === who); if (!moved) out.push({ id: CAST[who].sprite, spot: 'stay:' + who, x, y, ...(then.nap ? { nap: true } : {}) }); } }
   return out;
 }
 // The light stays with the player from the night it falls until it leaves with Lucian.

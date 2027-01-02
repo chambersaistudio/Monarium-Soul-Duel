@@ -3,7 +3,7 @@ import {fieldObjective,maximumHP} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
-import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, storyOf, taskOf, wayTo } from "./story/engine.js";
+import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { SONG, note } from "./story/view.js";
 import { objectives } from "./data.js";
@@ -13,7 +13,7 @@ import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, stroller, creature, warmCreature } from "./media.js";
 import { STROLLERS, WalkOns } from "./story/walk-on.js";
 import { COMPANY, Company } from "./story/company.js";
-import { SHOWS, needsOf, showsIn } from "./story/shows.js";
+import { SHOWS, napping, needsOf, showsIn } from "./story/shows.js";
 import { drawWalker, hasWalk, strideOf, walkHeight, warmWalk } from "./walkers.js";
 import { warmRest } from "./story/stagehand.js";
 import { findsOn } from "./items.js";
@@ -126,7 +126,8 @@ export class Field {
     const beat = beatOf(this.save), story = storyOf(this.save);
     this.spot = beat ? spotOf(this.save, this.pos) : null;
     if (this.spot && story.step === DOING && beat.chase && this.runner) this.spot = { x: this.runner.x, y: this.runner.y };
-    this.landmarks = { ...this.region.landmarks, ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}), ...(story.done && GATES[this.map] ? { gate: { x: GATES[this.map][0], y: GATES[this.map][1] } } : {}) };
+    if (this.stayKey !== story.at) { this.stayKey = story.at; this.stayers = stayersOf(this.save); this.nods = false; }
+    this.landmarks = { ...this.region.landmarks, ...Object.fromEntries(this.stayers.map(p => [p.spot, { x: p.x, y: p.y }])), ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}), ...(story.done && GATES[this.map] ? { gate: { x: GATES[this.map][0], y: GATES[this.map][1] } } : {}) };
     return beat;
   }
   target() {
@@ -304,7 +305,9 @@ export class Field {
     const field = this, folk = new Map(this.folkNow().map(p => [p.id, [p.x, p.y]])), me = [this.pos.x, this.pos.y], spot = this.touched || (this.spot ? [this.spot.x, this.spot.y] : me);
     return { me, avatar: this.avatar, spot, light: [this.glow.x, this.glow.y], partner: this.save.active && hasWalk(partnerSkin(this.save, this.save.active)) ? partnerSkin(this.save, this.save.active) : null, map: this.map, v: { x: 0, y: 0, w: 1, h: 1 }, at: id => { const p = field.folkNow().find(o => o.id === id); return p ? [p.x, p.y] : folk.get(id) || me; }, prop: (c, type, x, y, more) => drawProp(c, type, x, y, field.time, field.map, more), get time() { return field.time; } };
   }
-  endShow(quiet = false) { const s = this.show; if (!s) return; this.show = null; if (s.def.keep && s.S) { s.t = Math.max(s.t, s.def.for); this.kept.push(s); } if (s.def.off) for (const id of s.def.hide || []) this.walkOns.hidden.add(id); if (!quiet) s.done?.(); }
+  endShow(quiet = false) { const s = this.show; if (!s) return; this.show = null; if (s.def.keep && s.S) { s.t = Math.max(s.t, s.def.for); this.kept.push(s); } this.pass(s.id); if (!quiet) s.done?.(); }
+  // Seen or skipped: whoever leaves in this scene has left.
+  pass(id) { const def = SHOWS[id]; if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
   // The talk is over: what it left standing goes, and so does the camera.
   strike() { this.show = null; this.talking = false; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
   watch(dt) {
@@ -316,11 +319,13 @@ export class Field {
   }
   get scenes() { return [...this.kept, ...(this.show?.t >= 0 ? [this.show] : [])]; }
   // Who the scenes are drawing themselves right now.
-  veiled() { const out = new Set(); for (const s of this.scenes) { for (const id of s.def.hide || []) out.add(id); if (s.def.orbAt) out.add("light"); } return out; }
+  // Taren goes back to sleep once nobody is standing next to him, and stays asleep.
+  napper() { const p = this.stayers?.find(p => p.nap); if (!p) return null; this.nods ||= distance(this.pos, p) > 170; return this.nods ? p : null; }
+  veiled() { const out = new Set(); if (this.napper()) out.add("taren").add("pal:taren"); for (const s of this.scenes) { for (const id of s.def.hide || []) out.add(id); if (s.def.orbAt) out.add("light"); } return out; }
   // Where the light is to the eye, whoever draws it.
   lightNow() { const s = [...this.scenes].reverse().find(s => s.def.orbAt); if (!s) return this.glowNow(); const [x, y] = s.def.orbAt(s.t, s.S); return { x, y }; }
   glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
-  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
+  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
   finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
   glowHealed() { this.healed = this.time; [523, 659, 784, 1047].forEach((p, i) => setTimeout(() => note(p, .4, .035, "sine"), i * 90)); }
@@ -432,7 +437,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
+    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...(this.napper() ? napping(this.time).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })) : []), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {

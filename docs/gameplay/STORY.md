@@ -52,6 +52,19 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 - The first time the player fights somebody in the story, every Monari of theirs starts in its first stage and evolves during the fight, as far as its level allows. Rematches may be anchored in a later stage.
 - Vaela's partner is Puffri, who walks with her.
 
+## How a scene ends (3.44)
+
+- Nobody walks off by default. `v2/story/after.js` says what every person does when their scene is over: go home, be there for the next beat, walk, run, already gone, or stay where they are with a line of their own. A new beat needs a line there; `tools/story-after.test.ts` fails without it.
+- A show with `off: true` has shown somebody leaving. They stay gone when the talk closes, whether the scene was watched or skipped (`vanish` in `v2/story/walk-on.js`).
+- Taren falls asleep again under the great tree once the player has walked off.
+- In every scene a Monari has its Codex size next to people. Move the camera closer instead of drawing it bigger.
+
+## The Pillars' teams (3.44)
+
+- All five bring four Monari to their story duel (`PILLARS`, the last one is the ace), in the first stage and close to the player's level, so they can only evolve as far as that level allows.
+- After the story they are strongest first: Marina 48, Cade 46, Zyren 44, Vaela 43, Taren 42, all four fully evolved (`post` in `v2/bonders.js`). Dwayne (45) has four as well: Splashit, Rhinkit, Arclaw and Wispiki.
+- Voltabby is a proposal for Zyren's fourth.
+
 ## Opponents who play as a team (3.39)
 
 - `v2/teamwork.js` lists who brings chosen moves and switches partners in a duel. Only Taren so far: Flora Vivix is his healer. Everybody else still sends the next Monari when one faints.
