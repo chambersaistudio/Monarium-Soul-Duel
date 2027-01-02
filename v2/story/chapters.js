@@ -29,7 +29,7 @@ export const CHAPTERS = Object.freeze([
       won: [
         ['renzo', 'Nice! You read that last attack perfectly.', 'talk'],
         ['renzo', 'You’re ready for the field. Go let Dr. Ellis know you passed.', 'smile'],
-        ['renzo', '…Wait. Do you hear that sound?', 'shock'] ] },
+        ['renzo', '…Wait. Do you hear that sound?'] ] },
     { id: 'gate', map: 'town', at: [900, 300], goal: 'Find out what’s humming at the old gate', mood: 'dusk', shake: true, cast: [], auto: 46, say: [
       ['show', 'gateWakes'],
       ['you', 'That old gate has been dead for as long as I’ve lived here. Now it’s glowing… and singing?'],
@@ -339,7 +339,7 @@ export const CHAPTERS = Object.freeze([
   ] },
   { n: 7, title: 'The Longest Night', beats: [
     { id: 'siege', map: 'town', at: [560, 520], goal: 'Get back to Starter Town', mood: 'night', red: true, auto: 90, props: [['pylon', 230, 500], ['pylon', 372, 500], ['pylon', 300, 700], ['pylon', 760, 480]], cast: [['renzo', 474, 546], ['amari', 700, 536], ['erix', 742, 556], ['order', 420, 540], ['order', 396, 590]], say: [
-      ['renzo', 'You’re back! The Order came in from the river. Everybody’s hiding inside, and their Monari are too weak to stand.', 'shock'],
+      ['renzo', 'You’re back! The Order came in from the river. Everybody’s hiding inside, and their Monari are too weak to stand.'],
       ['amari', 'Umbrelet’s still on his feet, but he’s getting tired. Those towers are draining everybody.'],
       ['erix', 'All of that energy is going to the gate. There are eleven guards. Uvee and I can take nine.', 'talk'],
       ['amari', 'He’s trying to say he needs help.'],

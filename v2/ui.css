@@ -610,7 +610,7 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
 @media(orientation:landscape){
  #overlay.fit-wide.dialog .sheet{width:min(100%,760px)!important}
  #overlay.fit-wide .bag-list{grid-template-columns:repeat(3,minmax(0,1fr))}#overlay.fit-wide .bag-list>.bag-row{padding-right:10px}#overlay.fit-wide .slot-list{grid-template-columns:1fr 1fr}
- #overlay.fit-wide .split-main :is(.mvs,.switches){display:grid;grid-template-columns:1fr 1fr;gap:8px}#overlay.fit-wide .split :is(.ability-list,.stage-list){grid-template-columns:1fr 1fr!important}
+ #overlay.fit-wide .split-main :is(.mvs,.switches){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr));gap:8px}#overlay.fit-wide .split :is(.ability-list,.stage-list){grid-template-columns:1fr 1fr!important}
  #overlay.fit-wide .split .stat-bars{grid-template-columns:1fr 1fr;gap:7px 18px}#overlay.fit-wide .split .stage-card>img{width:76px;height:76px}#overlay.fit-wide .ladder{grid-template-columns:1fr 1fr;gap:8px 12px}#overlay.fit-wide .rung::after{content:none!important}#overlay.fit-wide .rung>div{display:block}#overlay.fit-wide .rung-needs{margin-top:5px}
  #overlay.fit-wide .menu-stack{grid-template-columns:1fr 1fr}#overlay.fit-wide .result-actions{display:flex;flex-wrap:wrap;justify-content:center}#overlay.fit-wide .result-actions>*{flex:1 1 180px;max-width:330px}
  #overlay.fit-wide.result .sheet:has(>.result-say):has(>.rewards){display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);column-gap:20px;align-items:center}

@@ -299,3 +299,5 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
 - Jan 2, 3.60, live, admin accounts only. Charging Aura (creator's idea): hold Ascend, a tap still ascends. 12% of the bar a second after a short wind-up, up to 80%. No guard, dodge or attack meanwhile, a hit stops it and hurts 25% more, 3 seconds of rest, ground only, no Soul Sync. Rivals in those duels can do it too and come running when you do. Rules in `v2/gather.js`, flames in `v2/fx/gather.js`, `duel.gathers` in `v2/main.js` decides who has it. Never online.
 
 - Jan 2, 3.61, live. In Erix's and Lucian's scenes the words and the answers keep to a column at the left on a phone held sideways, and the faces are at the right (creator: "it's covering his face"). Where there is only something to choose, the empty box is gone. `talkLayout` in `v2/cinema/talk.js`, `tools/talk-box.test.ts`.
+
+- Jan 2, 3.62, live. A new move in landscape: the four moves stand in one clean column again, whatever the new move's text is like. Renzo keeps his normal look when the town is attacked (creator).
