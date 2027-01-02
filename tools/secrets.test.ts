@@ -60,3 +60,19 @@ test("at the lighthouse there are four crystals, and the light sings until someb
   s.story.got = [spots.order[0]]; f.answering = true; f.flashEnd = f.time; for (let i = 0; i < 60 * 12; i++) f.update(1 / 60, 0, 0); assert.equal(f.sing, ""); assert.equal(s.story.got.length, 1);
   let again = false; for (let i = 0; i < 60 * 4; i++) { f.update(1 / 60, 0, 0); again ||= Boolean(f.sing); } assert.ok(again); assert.deepEqual(s.story.got, []);
 });
+test("once the lighthouse is lit its crystals stand gray and silent, and the shells of the arch never sing by themselves", () => {
+  const s = fresh("coast"); s.story.at = BEATS.findIndex((b: any) => b.id === "erix"); s.story.step = 0; const f: any = new Field(s, { save() {}, interact() {}, encounter() {}, riddle() {} }); f.open = true;
+  const spots = (BEATS as any).find((b: any) => b.id === "lamp").echo.spots, still = f.spent().map((o: any) => [o.x, o.y]); assert.deepEqual(still, spots); let heard = 0; for (let i = 0; i < 60 * 8; i++) { f.update(1 / 60, 0, 0); if (f.sing || f.riddle.sing >= 0) heard++; } assert.equal(heard, 0);
+  const def = (SECRETS as any).coast; assert.notEqual(def.look, "note"); assert.deepEqual([...def.order].map((i: number) => def.sizes[i]), [...def.sizes].sort((a: number, b: number) => a - b), "from the smallest to the largest");
+});
+test("after an errand nobody talks across the map: both walk, meet in the open and then talk", async () => {
+  const { storyOf } = await import("../v2/story/engine.js"), { hiddenAt } = await import("../v2/maps/build.js");
+  for (const [id, who] of [["amir", "amir"], ["lamp", "sera"]]) { const beat: any = (BEATS as any).find((b: any) => b.id === id);
+    for (const [x, y] of (beat.seek || beat.echo).spots) for (const size of [{ w: 852, h: 393 }, { w: 393, h: 852 }]) {
+      const s: any = createCampaign(); selectStarter(s, "droplet"); s.renzoDone = true; const st: any = storyOf(s); st.at = BEATS.indexOf(beat); st.step = 1; st.light = "Pip"; s.map = beat.map; s.x = x; s.y = y + 12;
+      const f: any = new Field(s, { save() {}, interact() {}, encounter() {}, riddle() {} }); f.size = size; f.open = true; f.talking = true; f.update(1 / 60, 0, 0); const wait = f.walkOns.enter(who); let last = { ...f.pos }, jump = 0;
+      for (let t = 0; t < wait; t += 1 / 60) { f.linger(1 / 60); jump = Math.max(jump, Math.hypot(f.pos.x - last.x, f.pos.y - last.y)); last = { ...f.pos }; } const them = f.folkNow().find((p: any) => p.id === who), gap = Math.hypot(them.x - f.pos.x, them.y - f.pos.y);
+      assert.ok(wait < 3.1 && gap < 76, `${id} ${x},${y}: ${gap.toFixed(0)} apart after ${wait.toFixed(1)} s`); assert.ok(!them.going?.path && !f.errand, id + " has arrived"); assert.ok(jump < 9, `${id} jumps ${jump.toFixed(1)}`); assert.ok(hiddenAt(mapOf(beat.map), f.pos.x, f.pos.y, 9, 50) < .5);
+      const v = f.restView(); for (const p of [f.pos, them]) assert.ok(p.x > v.x && p.x < v.x + v.w && p.y - 50 > v.y && p.y < v.y + v.h * .8, `${id} ${x},${y} in the picture`);
+    } }
+});

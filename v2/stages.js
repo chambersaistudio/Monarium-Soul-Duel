@@ -68,11 +68,12 @@ export const formName = (id, stage) => stage > 1 ? stageOf(id, stage)?.short || 
 export const stageLabel = (id, stage) => formName(id, stage) || "Stage " + stage;
 export const statsAt = (id, stage, base) => { const lean = stageOf(id, stage)?.stats || (isForm(id, stage) ? stageOf(id, stage - 1)?.stats : null); return lean ? Object.fromEntries(Object.entries(base).map(([k, v]) => [k, lean[k] ? Math.round(v * lean[k]) : v])) : { ...base }; };
 export const ASCENSION = Object.freeze({
-  cost: 12, minSync: 50,         // to step up one stage
+  minSync: 50,                   // to step up one stage; it costs no Aura
   surge: 1.18,                   // fresh power, per stage above the anchor
   // Sync is the clock: it drains every second, per stage above the anchor, and
-  // every clean hit, guard and dodge wins some back. Aura returns at a trickle.
-  syncDrain: 1.9, auraTrickle: .45,
+  // every clean hit, guard and dodge wins some back. Aura keeps coming back as fast as in
+  // the stage the partner started in, so whoever climbs can use the moves up there (creator, Jan 2).
+  syncDrain: 1.9,
   breakSync: 28,                 // Soul Sync too thin to hold the form
   cooldown: 6, exhaustion: 3, exhaustedPower: .88,
   compression: 1.12,             // a grown Monari resting small recovers Aura faster
@@ -84,7 +85,6 @@ export function whyNotAscend(actor) {
   if (actor.exhausted > 0) return "Exhausted";
   if (actor.stageLock > 0) return "Ready in " + Math.ceil(actor.stageLock) + "s";
   const free = actor.stage < actor.anchor || isForm(actor.id, actor.stage + 1);
-  if (!free && actor.aura < ASCENSION.cost) return "Needs " + ASCENSION.cost + " Aura";
   if (!free && actor.rhythm < ASCENSION.minSync) return "Needs " + ASCENSION.minSync + " Sync";
   return "";
 }
@@ -92,6 +92,6 @@ export const stagePower = actor => stageRule(actor).power * times(ASCENSION.surg
 // Aura recovery per second is multiplied by this.
 export function stageRegen(actor) {
   if (actor.exhausted > 0) return 0;
-  if (stepsAbove(actor)) return stageRule(actor).regen * ASCENSION.auraTrickle;
-  return stageRule(actor).regen * (actor.stage === 1 && actor.topStage > 1 ? ASCENSION.compression : 1);
+  const stage = stepsAbove(actor) ? actor.anchor || 1 : actor.stage;
+  return ruleFor(actor.id, stage).regen * (stage === 1 && actor.topStage > 1 ? ASCENSION.compression : 1);
 }

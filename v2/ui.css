@@ -587,3 +587,6 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
  .split-learn .mv-full .chips{gap:4px}.split-learn .mv-full .chip{height:21px;font-size:12px;padding-right:7px}.split-learn .mv-full .mv-how{padding:6px 8px}
 }
 @media(max-width:380px) and (orientation:portrait){.mv{gap:7px;padding-right:5px}.mv-band{width:42px}.mv .chips,.pick-row .chips{gap:3px}.mv .chip,.pick-row .chip{height:21px;font-size:11.5px;padding-right:5px;gap:3px}.mv .chip i{width:16px;height:16px}.pick-row>.mv{gap:6px;padding-right:2px}.pick-row>.mv .mv-band{width:34px}.pick-row{gap:5px}.pick-use{width:50px;font-size:13px}}
+/* Held sideways the speaker fills the left end of the box and looks over its edge. */
+@media (orientation:landscape){#overlay.dialog .sheet{position:relative;overflow:visible;padding-left:196px;min-height:132px}#overlay.dialog .dialog-person{position:absolute;left:8px;bottom:0;width:180px;height:calc(100% + 34px);background:none;display:flex;align-items:flex-end;pointer-events:none;overflow:hidden;border-radius:0 0 0 18px}#overlay.dialog .dialog-person img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 0;filter:drop-shadow(0 4px 8px #0009)}}
+@media (orientation:landscape) and (max-height:560px){#overlay.dialog .dialog-body{max-height:calc(62vh - 26px);overflow:auto}}

@@ -188,7 +188,6 @@ export class Duel {
   ascend(actor = this.p) {
     if (actor.stage >= actor.topStage && awakeningOf(actor)) return this.awaken(actor);
     if (!this.ready(actor) || whyNotAscend(actor)) return false;
-    if (actor.stage >= actor.anchor && !isForm(actor.id, actor.stage + 1)) actor.aura -= ASCENSION.cost;
     this.changeStage(actor, actor.stage + 1); return true;
   }
   // Awakenings (awaken.js): once a duel, when the moment has come.

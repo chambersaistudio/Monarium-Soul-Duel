@@ -87,7 +87,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.50";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.51";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -720,7 +720,7 @@ const currentGoal=()=>{const goal=goalOf(save);return goal?[chapterOf(save).titl
 const teamStrip=team=>'<div class="team-strip">'+team.map(t=>'<span><img src="'+portrait(t.id)+'" alt="'+monari[t.id].name+'">'+levelChip(t.level)+'</span>').join("")+'</div>';
 function interact(location){
   if(location==="story"){runStory();return;}
-  if(location?.startsWith("stay:")){const who=location.slice(5),words=Object.values(AFTER).map(a=>a[who]?.stay).find(Boolean);if(words)story(CAST[who].sprite,CAST[who].name,words);return;}
+  if(location?.startsWith("stay:")){const who=location.slice(5),at=Object.values(AFTER).map(a=>a[who]).find(a=>a?.stay),words=at&&(at.awake&&field?.napper()?.id!==who?at.awake:at.stay);if(words)story(CAST[who].sprite,CAST[who].name,words);return;}
   if(!location){hint("There’s nobody close enough to talk to");return;}
   if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
   if(!save.active){hint("Go see Dr. Ellis and choose a partner first");return;}
@@ -1223,7 +1223,7 @@ function renderBattleHUD() {
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong' + (t.name.length > 16 ? ' class="long"' : '') + '>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
-    '<div class="relay-controls">' + (climbs(duel.p) ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>' + ASCENSION.cost + ' Aura</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
+    '<div class="relay-controls">' + (climbs(duel.p) ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>Ready</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
     '<button class="orb-fire" data-attack="fire" hidden><span class="orb-row"></span><strong>Tap to fire!</strong><small></small><i><b></b></i></button>' +
     '<button class="battle-circle relay"' + (duel.bench.length ? '' : (climbs(duel.p) ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch to ' + (duel.bench.length ? monari[duel.bench[0].id].name : 'another partner') + '" ' + (duel.bench.length ? '' : 'disabled') + '>' + (duel.bench.length ? '<img class="next-face" src="' + portrait(stageSkin(duel.bench[0].id, duel.bench[0].stage)) + '" alt="">' : icon("crest")) + '<strong>Relay</strong></button></div></div>';
 
@@ -1337,7 +1337,7 @@ function updateBattleHUD() {
     const top = d.p.stage >= d.p.topStage, wait = Math.ceil(Math.max(d.p.stageLock, d.p.exhausted));
     up.disabled = busy || (top ? d.p.stageLock > 0 : Boolean(why)); up.classList.toggle("ready", !top && !why && !busy); up.classList.toggle("holding", above > 0); up.classList.toggle("down", top);
     up.querySelector("strong").textContent = top ? (isForm(d.p.id, d.p.stage) ? formName(d.p.id, d.p.stage - 1) || "Shift back" : "Step back") : isForm(d.p.id, next) ? formName(d.p.id, next) : stageName(monari, d.p.id, next);
-    up.querySelector("small").textContent = d.p.exhausted > 0 ? "Tired " + wait + "s" : wait > 0 && d.p.stageLock > 0 ? wait + "s" : top ? (above ? "Holding" : isForm(d.p.id, d.p.stage) ? "Form Shift" : stageLabel(d.p.id, d.p.stage)) : isForm(d.p.id, next) ? "Form Shift" : d.p.rhythm < ASCENSION.minSync ? "Low Sync" : ASCENSION.cost + " Aura";
+    up.querySelector("small").textContent = d.p.exhausted > 0 ? "Tired " + wait + "s" : wait > 0 && d.p.stageLock > 0 ? wait + "s" : top ? (above ? "Holding" : isForm(d.p.id, d.p.stage) ? "Form Shift" : stageLabel(d.p.id, d.p.stage)) : isForm(d.p.id, next) ? "Form Shift" : d.p.rhythm < ASCENSION.minSync ? "Low Sync" : "Ready";
     up.setAttribute("aria-label", top ? "Step back to a lower stage" : (isForm(d.p.id, next) ? "Shift to " + formName(d.p.id, next) : "Ascend to " + stageName(monari, d.p.id, next)));
     back.hidden = d.p.stage <= 1 || top && !wake; back.disabled = busy || d.p.stageLock > 0;
     up.classList.toggle("wake", Boolean(wake));

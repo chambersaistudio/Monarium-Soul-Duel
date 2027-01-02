@@ -15,7 +15,8 @@ test('a hybrid hit is never worth less than the same attack in one element', asy
 });
 test('Damon has his own team, and Marcel brings his own partner', async () => {
   const { BONDERS, BEATS, monari } = await load(); assert.deepEqual(BONDERS.damon.team, ['voltrix', 'smokub', 'ossiflare', 'vivix-dark']);
-  for (const b of BEATS.filter((b: any) => b.fight?.who === 'marcel')) assert.ok(b.fight.team.some((t: any) => t[0] === 'razlit'), b.id);
+  // He fights with his partner first and then whistles for two others (creator, Jan 2).
+  const teams = BEATS.filter((b: any) => b.fight?.who === 'marcel').map((b: any) => b.fight.team.map((t: any) => t[0])); assert.equal(teams.length, 2); assert.ok(teams[0].includes('razlit')); assert.ok(teams[1].includes('duskhare') && !teams[1].some((id: string) => teams[0].includes(id)));
   assert.deepEqual([monari.smokub.rarity, monari.ossiflare.rarity, monari.razlit.rarity].map(Boolean).length, 3);
 });
 test('everyone who walks with a Monari has its drawings, and Amari is never without Umbrelet', async () => {

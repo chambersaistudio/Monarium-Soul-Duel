@@ -2,7 +2,7 @@
 // accident. Behind every wild region there is one more, and the way in is an old arch that
 // only opens for somebody who solves its riddle. Once it is open it stays open.
 //   ways   find   wake every light, in any order
-//          song   the crystals, in the order the arch sings
+//          shells the big shells, from the smallest to the largest
 //          sun    the sunstones, in the order the words tell
 //          fire   all the fires before the first one goes out
 //          wisp   walk with the little light until it is home
@@ -10,8 +10,8 @@
 export const SECRETS = Object.freeze({
   forest: { to: "hollow", way: "find", look: "lamp", spots: [[150, 640], [900, 260], [800, 800]],
     riddle: "Three lights fell asleep in this forest. Find them and wake them up, and the arch will remember the way.", each: ["One light is awake. Two are still asleep.", "Two lights are awake. One more!"] },
-  coast: { to: "grotto", way: "song", look: "note", after: "lamp", spots: [[566, 326], [700, 330], [576, 402], [706, 398]], order: [2, 0, 3, 1, 2],
-    riddle: "The arch hums the same five notes over and over. Four crystals a little further down know the song too. Watch which one lights up, then touch them in the same order.", wrong: "That wasn’t the song. Listen again." },
+  coast: { to: "grotto", way: "shells", look: "shell", after: "lamp", spots: [[566, 326], [700, 330], [576, 402], [706, 398]], order: [2, 0, 3, 1], sizes: [.86, 1.34, .64, 1.1],
+    riddle: "There are four closed shells on the sand, and no two are the same size. “A pearl starts out small. Wake them the way it grows.”", wrong: "The shells snap shut again. A pearl doesn’t grow like that.", each: ["The smallest shell opens. There’s a pearl inside!", "A bigger pearl!", "Three shells are open. One more!"] },
   meadow: { to: "skyrise", way: "sun", look: "sun", spots: [[920, 560], [520, 810], [150, 540], [760, 170]], order: [0, 1, 2, 3],
     riddle: "There are four old sunstones in this meadow. “Begin where the sun gets up. Go on to where it stands at noon. Then to where it goes to bed. And end where it never goes at all.”", wrong: "The stones go dark again. That’s not the way the sun walks.", each: ["The stone in the east glows.", "The stone in the south glows too.", "Three stones. Where does the sun never go?"] },
   ridge: { to: "crown", way: "fire", look: "fire", spots: [[190, 700], [980, 780], [652, 236], [320, 260]], time: 48,

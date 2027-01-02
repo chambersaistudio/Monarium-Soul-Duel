@@ -1,8 +1,9 @@
 import {region,regionId,inHabitat} from "./regions.js";
 import {fieldObjective,maximumHP} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
-import { mapOf, nearestOpen, route } from "./maps/build.js";
+import { hiddenAt, mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, portal, warmMap } from "./maps/scene.js";
+import { BEATS } from "./story/chapters.js";
 import { DOING, GATES, beatOf, castOf, gateOpen, lostTo, PILLAR_POSTS, hasLight, lightSpot, otherHalf, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { CAST } from "./story/cast.js";
@@ -25,6 +26,8 @@ import { drawCel, MONARI_FRAME, BONDER_FRAME, STROLL_FRAME, bonderWalkSequence, 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 // Whoever stands closer than this to the player is part of the scene: the camera turns to them.
 const SCENE = 320;
+// Further apart than this and two people walk to each other before they talk, after an errand.
+const MEET = 74;
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // The maps have been laid out anew twice. A save made on an older one resumes at
 // the same landmark.
@@ -116,7 +119,7 @@ export class Field {
     this.stepped = 0;
     this.exitWait = 1.2;
     this.size = { w: 390, h: 844 };
-    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), rest: () => this.restView(), frame: p => this.frame(p), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people() });
+    this.walkOns = new WalkOns({ map: this.map, view: () => this.view(this.size.w, this.size.h), rest: () => this.restView(), frame: p => this.frame(p), player: () => this.pos, buddy: () => this.walking ? this.buddy : null, people: () => this.people(), meet: (p, from) => this.meet(p, from) });
     this.company = new Company(this.map); this.kept = []; this.lens = { x: 0, y: 0, z: 1, k: 0 }; this.jolt = [0, 0];
     this.riddle = new Riddle(this);
     this.tale();
@@ -220,32 +223,7 @@ export class Field {
             ? "down"
             : "up";
       this.stride += traveled / bonderWalkDistance(this.avatar, this.dir, this.gait);
-      this.walked += traveled;
-      this.stepped += traveled;
-      if (this.stepped > (running ? 21 : 14)) { this.stepped = 0; footfall(mapOf(this.map), this.pos.x, this.pos.y + 1, running, this.time); }
-      this.pathBehind.push({ ...this.pos, s: this.walked });
-      const follow = this.walked - this.room();
-      while (this.pathBehind.length > 2 && this.pathBehind[1].s <= follow)
-        this.pathBehind.shift();
-      const [a, b] = this.pathBehind;
-      const mix = clamp((follow - a.s) / (b.s - a.s), 0, 1);
-      const next = { x: a.x + (b.x - a.x) * mix, y: a.y + (b.y - a.y) * mix };
-      const bx = next.x - this.buddy.x,
-        by = next.y - this.buddy.y,
-        travel = Math.hypot(bx, by);
-      if (travel > 0.01) {
-        this.buddyDir =
-          Math.abs(bx) > Math.abs(by)
-            ? bx > 0
-              ? "right"
-              : "left"
-            : by > 0
-              ? "down"
-              : "up";
-        this.buddyStride += travel / 3.8;
-        this.lastBuddyStep = this.time;
-      }
-      this.buddy = next;
+      this.trail(traveled, running);
       this.save.x = Math.round(this.pos.x);
       this.save.y = Math.round(this.pos.y);
       this.footTime += dt;
@@ -279,12 +257,12 @@ export class Field {
   // While people talk the world goes on: water runs, and whoever is on their way walks.
   linger(dt) { this.time += dt; this.settle(); this.face(dt); this.walkOns.update(dt); this.together(dt); this.watch(dt); }
   // Whoever was running stands still as soon as a talk, a scene or a menu opens.
-  settle() { if (this.aside) return; this.moving = false; this.gait = "walk"; this.lastStep = -1; this.lastBuddyStep = Math.min(this.lastBuddyStep, this.time - .1); }
+  settle() { if (this.aside || this.errand) return; this.moving = false; this.gait = "walk"; this.lastStep = -1; this.lastBuddyStep = Math.min(this.lastBuddyStep, this.time - .1); }
   // Behind a menu: the wind and the people go on, the player waits.
   idle(dt) { this.time += dt; this.settle(); this.walkOns.update(dt); this.together(dt); }
   // In a talk you look at whoever speaks, and in a scene at what is happening: the light, or where the picture looks.
   face(dt) {
-    if (this.aside) return; this.turned = (this.turned || 0) + dt; if (this.turned < .3) return; const s = this.show; let at = null;
+    if (this.aside || this.errand) return; this.turned = (this.turned || 0) + dt; if (this.turned < .3) return; const s = this.show; let at = null;
     if (s && s.t >= 0) { const p = (s.def.light || s.def.orbAt)?.(s.t, s.S); at = p ? { x: p[0], y: p[1] + 20 } : s.def.look ? { x: this.lens.x, y: this.lens.y } : null; }
     else if (this.speaker === "light") { const p = this.lightNow(); at = p && { x: p.x, y: p.y + 20 }; }
     else if (this.speaker) at = this.folkNow().find(p => p.id === this.speaker);
@@ -313,6 +291,53 @@ export class Field {
     const def = SHOWS[id]; if (!def) { done?.(); return; } const show = { id, def, t: -1, done }; if (!def.atop) this.kept = this.kept.filter(s => s.def.keep === "beat"); this.show = show; if (!this.lens.k) Object.assign(this.lens, { x: this.pos.x, y: this.pos.y - 16, z: 1 });
     const begin = () => { if (this.show !== show || show.t >= 0) return; if (this.makeRoom()) { show.wait = begin; return; } show.wait = null; show.S = this.sceneOf(def); show.t = 0; this.played = this.telling; }; Promise.race([warmNeeds(needsOf(id)), new Promise(r => setTimeout(r, 1800))]).then(begin);
   }
+  // The ground just covered, and the partner walking it a little later.
+  trail(traveled, running = this.gait === "run") {
+    this.walked += traveled;
+    this.stepped += traveled;
+    if (this.stepped > (running ? 21 : 14)) { this.stepped = 0; footfall(mapOf(this.map), this.pos.x, this.pos.y + 1, running, this.time); }
+    this.pathBehind.push({ ...this.pos, s: this.walked });
+    const follow = this.walked - this.room();
+    while (this.pathBehind.length > 2 && this.pathBehind[1].s <= follow)
+      this.pathBehind.shift();
+    const [a, b] = this.pathBehind;
+    const mix = clamp((follow - a.s) / (b.s - a.s), 0, 1);
+    const next = { x: a.x + (b.x - a.x) * mix, y: a.y + (b.y - a.y) * mix };
+    const bx = next.x - this.buddy.x,
+      by = next.y - this.buddy.y,
+      travel = Math.hypot(bx, by);
+    if (travel > 0.01) {
+      this.buddyDir =
+        Math.abs(bx) > Math.abs(by)
+          ? bx > 0
+            ? "right"
+            : "left"
+          : by > 0
+            ? "down"
+            : "up";
+      this.buddyStride += travel / 3.8;
+      this.lastBuddyStep = this.time;
+    }
+    this.buddy = next;
+  }
+  // After an errand nobody talks across the map (creator, Jan 2): the player and whoever has something
+  // to say walk towards each other, and the talk begins where they meet. Both stay out from under trees.
+  meet(p, from) {
+    if (!this.save.story || storyOf(this.save).step !== DOING || distance(this.pos, from) < MEET) return null;
+    const way = [{ ...this.pos }, ...route(this.map, this.pos, from, []).slice(1)], gap = distance(way.at(-1), from); if (gap > 30) return null; if (gap > 1) way.push({ x: from.x, y: from.y });
+    const dots = []; for (let i = 1; i < way.length; i++) { const a = way[i - 1], b = way[i], n = Math.max(1, Math.round(distance(a, b) / 4)); for (let k = 0; k < n; k++) dots.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n, leg: i }); } dots.push({ ...way.at(-1), leg: way.length - 1 });
+    const map = mapOf(this.map), open = q => this.walkable(q.x, q.y) && hiddenAt(map, q.x, q.y, 9, 50) < .1, all = dots.length - 1; let best = null;
+    for (let i = 0; i <= all; i++) for (const side of [-1, 1]) for (const dy of [0, 8, -8]) { const me = dots[i], them = { x: me.x + 36 * side, y: me.y + dy }; if (!open(me) || !open(them)) continue; const cost = Math.abs(i / all - .55) + (Math.sign(from.x - this.pos.x || 1) === side ? 0 : .12) + Math.abs(dy) * .004; if (!best || cost < best.cost) best = { cost, i, me, them }; }
+    if (!best) return null; const mine = [...way.slice(1, best.me.leg), { x: best.me.x, y: best.me.y }], back = [...way.slice(best.me.leg, -1).reverse(), best.them].filter((q, n, list) => n === list.length - 1 || distance(q, best.me) > 40);
+    const length = (a, path) => path.reduce((sum, q, n) => sum + distance(n ? path[n - 1] : a, q), 0), a = length(this.pos, mine), b = length(from, back), time = Math.min(2.8, Math.max(a / 104, b / 66, .3));
+    this.aim = null; this.errand = { path: mine, speed: Math.max(60, a / time), to: best.me, face: best.them.x < best.me.x ? "left" : "right" }; return { path: back, speed: Math.max(40, b / time), time };
+  }
+  // One step of that walk, with the partner following like on any other walk.
+  march(dt) {
+    const w = this.errand; let go = w.speed * dt; while (go > 0 && w.path.length) { const next = w.path[0], gap = distance(this.pos, next), step = Math.min(gap, go); if (gap > .01) { const dx = next.x - this.pos.x, dy = next.y - this.pos.y; this.dir = Math.abs(dx) > Math.abs(dy) * .8 ? dx < 0 ? "left" : "right" : dy < 0 ? "up" : "down"; this.gait = w.speed > 84 ? "run" : "walk"; this.stride += step / bonderWalkDistance(this.avatar, this.dir, this.gait); this.pos = { x: this.pos.x + dx / gap * step, y: this.pos.y + dy / gap * step }; this.trail(step); } go -= step; if (step >= gap - .001) w.path.shift(); }
+    this.moving = true; this.lastStep = this.time; if (!w.path.length) this.arrive();
+  }
+  arrive() { const w = this.errand; if (!w) return; this.errand = null; this.pos = { x: w.to.x, y: w.to.y }; this.dir = w.face; this.moving = false; this.gait = "walk"; this.turned = 0; this.save.x = Math.round(this.pos.x); this.save.y = Math.round(this.pos.y); }
   // Standing on top of what we are about to look at: one step aside first.
   makeRoom() {
     const s = this.touched; if (!s || this.stepped2 === s || Math.abs(this.pos.x - s[0]) > 20 || Math.abs(this.pos.y - s[1]) > 24) return false;
@@ -326,10 +351,11 @@ export class Field {
   // Seen or skipped: whoever leaves in this scene has left.
   pass(id) { const def = SHOWS[id]; if (def?.gate) this.gateLeft = { at: this.telling, open: def.gate(def.for) }; if (def?.brings && this.save.story && this.brought?.at !== this.save.story.at) { const beat = beatOf(this.save); this.brought = { at: this.save.story.at, list: (beat?.late || []).map(([who, x, y]) => ({ id: CAST[who].sprite, spot: "story", x, y })) }; this.folk?.list.push(...this.brought.list); } if (def?.off) this.walkOns.vanish(def.hide.filter(h => h !== "light" && h !== "me" && !h.startsWith("pal:"))); }
   // The talk is over: what it left standing goes, and so does the camera.
-  strike() { this.show = null; this.talking = false; this.aim = null; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
+  strike() { this.arrive(); this.show = null; this.talking = false; this.aim = null; this.kept = this.kept.filter(s => s.def.keep === "beat"); }
   watch(dt) {
     for (const s of this.kept) s.t += dt; const key = this.save.story?.at; if (this.keptAt !== key) { this.keptAt = key; this.kept = this.kept.filter(s => s.def.keep !== "beat"); }
     const s = this.show; this.jolt = [0, 0];
+    if (this.errand) this.march(dt);
     if (this.aside) { const to = this.aside, gap = distance(this.pos, to), step = Math.min(gap, dt * 74); if (gap > .3) { this.dir = to.x < this.pos.x ? "left" : "right"; this.stride += step / bonderWalkDistance(this.avatar, this.dir, "walk"); this.pos = { x: this.pos.x + (to.x - this.pos.x) / gap * step, y: this.pos.y + (to.y - this.pos.y) / gap * step }; this.gait = "walk"; this.moving = true; } else { this.aside = null; this.moving = false; this.dir = this.touched && this.touched[0] < this.pos.x ? "left" : "right"; s?.wait?.(); } }
     if (s && s.t >= 0) { const before = s.t; s.t += dt; for (const [at, ring] of s.def.cue || []) if (at >= before && at < s.t) ring(); const shake = s.def.shake?.(s.t) || 0; if (shake) this.jolt = [(Math.random() - .5) * shake, (Math.random() - .5) * shake]; const look = s.def.look?.(s.t, s.S); if (look) { const pull = 1 - Math.exp(-dt * 5.5); this.lens.x += (look[0] - this.lens.x) * pull; this.lens.y += (look[1] - this.lens.y) * pull; this.lens.z += (look[2] - this.lens.z) * pull; this.lens.k = Math.min(1, this.lens.k + dt * 2.4); } if (s.t >= s.def.for) this.endShow(); }
     else if (!s && this.aim) { const L = this.lens, pull = 1 - Math.exp(-dt * 6.5); if (!L.k) Object.assign(L, { x: this.pos.x + this.ahead.x, y: this.pos.y - 16 + this.ahead.y, z: 1, k: 1 }); L.k = Math.min(1, L.k + dt * 2.4); for (const key of ["x", "y", "z"]) L[key] += (this.aim[key] - L[key]) * pull; }
@@ -422,12 +448,14 @@ export class Field {
   }
   // Things the story puts on the map: crystals to touch, lights to wake, machines.
   stagecraft() {
-    if (!this.save.campaignRevision || !this.save.story) return []; const beat = beatOf(this.save); if (!beat || beat.map !== this.map) return [];
+    if (!this.save.campaignRevision || !this.save.story) return []; const beat = beatOf(this.save), spent = this.spent(); if (!beat || beat.map !== this.map) return spent;
     const story = this.save.story, task = story.step === DOING ? taskOf(beat) : null, t = this.time, out = (beat.props || []).map(([type, x, y]) => ({ x, y, paint: (c, a, b) => drawProp(c, type, a, b, t, this.map) }));
     if (task?.spots) task.spots.forEach(([x, y], i) => { if (beat.seek && story.got.includes(i)) return; out.push({ x, y, paint: (c, a, b) => beat.seek?.look === "pylon" ? drawProp(c, "pylon", a, b, t, this.map) : beat.seek?.look === "sleeper" ? asleep(c, beat.seek.who[i], a, b, t, i) : drawFind(c, beat.echo ? "note" : beat.seek.look, a, b, t, i, beat.echo && (this.flash === i && this.time < this.flashEnd || this.sing === TONES[i] || this.answering && story.got.includes(i))) }); });
     if (this.runner) out.push({ x: this.runner.x, y: this.runner.y, paint: (c, a, b) => { c.globalAlpha = .55 + .3 * Math.sin(t * 6); drawCel(c, personStill(beat.chase.who), BONDER_FRAME, a, b, 49, 1); c.globalAlpha = 1; } });
-    return out;
+    return out.concat(spent);
   }
+  // Crystals whose song has been answered stay where they stand: gray, no light, no sound (creator, Jan 2).
+  spent() { const { at, step, done } = this.save.story; return BEATS.flatMap((b, n) => b.echo?.stays && b.map === this.map && (done || at > n || at === n && step > DOING) ? b.echo.spots.map(([x, y], i) => ({ x, y, paint: (c, a, d) => drawFind(c, 'spent', a, d, 0, i) })) : []); }
   view(w, h, L = this.lens) {
     // Close enough to see faces: a person stands about a quarter of the screen tall on a
     // phone held sideways. Large screens see a little further.

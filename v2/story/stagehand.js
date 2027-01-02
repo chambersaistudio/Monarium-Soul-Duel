@@ -26,6 +26,12 @@ export function resting(c, id, n, x, y, { t = 0, squash = 1 } = {}) {
   warmRest(id); const img = rests.get(id).img; shade(c, x, y, 16); if (!img) return man(c, id, x, y, { dark: false });
   const k = REST_HIGH[id] / 330, breath = 1 + Math.sin(t * 1.5) * .014; c.save(); c.translate(x, y); c.scale(k, k * breath * squash); c.imageSmoothingQuality = 'high'; c.drawImage(img, n * 360, 0, 360, 360, -180, -352, 360, 360); c.restore();
 }
+// The people of the coast, two in a boat: 0 fisherman, 1 waving, 2 cheering child, 3 grandmother, 4 pointing, 5 relieved.
+// Drawn from hair to knees, looking right; the side of the boat hides the rest.
+export function aboard(c, pair, t) {
+  warmRest('coastfolk'); const img = rests.get('coastfolk').img; if (!img) return; c.save(); c.beginPath(); c.moveTo(-60, -90); c.lineTo(60, -90); c.lineTo(36, -13.6); c.quadraticCurveTo(0, -5, -33, -12); c.closePath(); c.clip(); c.imageSmoothingQuality = 'high';
+  pair.forEach((n, i) => { const k = .098, lively = n === 1 || n === 2 ? .05 : .018; c.save(); c.translate(i ? 13 : -13, 2 + Math.sin(t * 2.3 + i * 2) * .5); c.rotate(Math.sin(t * (n === 2 ? 9 : n === 1 ? 7 : 2.3) + i) * lively); c.scale(k, k); c.drawImage(img, n * 360, 0, 360, 360, -180, -352, 360, 360); c.restore(); }); c.restore();
+}
 // Someone on foot. `walk` in map units walked, 0 to stand.
 export function man(c, id, x, y, { dir = 'down', walk = 0, run = false, pose = '', scale = 1, alpha = 1, rot = 0, lift = 0, dark = true } = {}) {
   if (alpha <= 0) return; const high = (id === 'warren_ellis' ? 52 : 50) * scale; c.save(); c.globalAlpha *= alpha; if (dark) shade(c, x, y, 8 * scale); c.translate(x, y - lift); if (rot) c.rotate(rot);

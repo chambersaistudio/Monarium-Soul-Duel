@@ -1,14 +1,15 @@
 // The riddles in front of the hidden places (secrets.js), while somebody walks the field.
 import { note } from "./story/view.js";
-import { drawFind } from "./maps/scene.js";
 import { mapOf } from "./maps/build.js";
 import { isOpen, secretOf } from "./secrets.js";
 import { BEATS } from "./story/chapters.js";
 import { DOING, beatOf, storyOf } from "./story/engine.js";
 
-const TUNE = [392, 523.25, 659.25, 783.99];
-// A riddle sleeps while the story needs the same place. On the coast both of them sing with four
-// crystals, so the arch waits until the lighthouse is lit again (`after`, secrets.js).
+// Ways with an order that the words give away: one wrong step and it starts over.
+const TOLD = ["sun", "shells"];
+// A riddle sleeps while the story needs the same place: on the coast the arch waits until the
+// lighthouse is lit again (`after`, secrets.js). Its shells keep quiet until somebody touches them, so
+// nobody takes them for the crystals of the lighthouse, which are done (creator, Jan 2).
 export function asleep(save, map) {
   const def = secretOf(map); if (!def || !save.story || isOpen(save, map)) return false; const beat = beatOf(save), story = storyOf(save); if (!beat) return Boolean(def.after) && !story.done;
   return beat.map === map && story.step === DOING || Boolean(def.after) && story.at <= BEATS.findIndex(b => b.id === def.after);
@@ -17,7 +18,7 @@ const near = (a, x, y, r) => Math.hypot(a.x - x, a.y - y) < r;
 // One of these belongs to the field while somebody walks there.
 export class Riddle {
   constructor(field) {
-    this.field = field; this.map = field.map; this.def = secretOf(field.map); this.save = field.save; this.inside = -1; this.sung = -1;
+    this.field = field; this.map = field.map; this.def = secretOf(field.map); this.save = field.save; this.inside = -1;
     const kept = this.save.riddle; this.got = this.def && kept?.map === this.map && this.def.way !== "fire" && Array.isArray(kept.got) ? kept.got.slice() : []; this.left = 0;
   }
   // Before the first duel with Renzo nobody leaves town, so that is when they start to matter.
@@ -26,18 +27,17 @@ export class Riddle {
   say(text) { this.field.events.riddle?.(text); }
   lose() { this.got = []; this.left = 0; this.keep(); note(150, .4, .06, "sawtooth"); this.say(this.def.wrong); }
   right(i) {
-    const { def } = this; this.got.push(i); this.flash = i; this.flashEnd = this.field.time + .7; note(def.way === "song" ? TUNE[i] : 523 + this.got.length * 90, .5, .06, "sine");
+    const { def } = this; this.got.push(i); this.flash = i; this.flashEnd = this.field.time + .7; note(523 + this.got.length * 90, .5, .06, "sine");
     const all = def.order ? def.order.length : def.spots.length;
     if (this.got.length >= all) { this.got = []; delete this.save.riddle; (this.save.opened ||= []).push(this.map); this.woke = this.field.time; [523, 659, 784, 1047, 1319].forEach((p, n) => setTimeout(() => note(p, .6, .05, "sine"), 220 + n * 130)); this.field.events.opened?.(this.map); return; }
-    this.keep(); if (def.way !== "wisp" && def.way !== "song") this.say(def.each[Math.min(this.got.length - 1, def.each.length - 1)]); else if (def.way === "wisp" && this.got.length === 1) this.say(def.each[0]);
+    this.keep(); if (def.way !== "wisp") this.say(def.each[Math.min(this.got.length - 1, def.each.length - 1)]); else if (def.way === "wisp" && this.got.length === 1) this.say(def.each[0]);
   }
   update(dt) {
     if (!this.live) return; const { def, field } = this, me = field.pos;
     if (def.way === "fire" && this.got.length) { this.left -= dt; if (this.left <= 0) { this.lose(); return; } }
-    if (def.way === "song" && !this.got.length) { const k = (field.time * 1.5) % (def.order.length + 2.6), n = Math.floor(k); this.sing = n < def.order.length ? def.order[n] : -1; if (this.sing >= 0 && this.sung !== n && near(me, ...def.spots[1], 190)) note(TUNE[this.sing], .34, .04, "sine"); this.sung = n; } else this.sing = -1;
     if (def.way === "wisp") { const [x, y] = def.spots[this.got.length]; this.wisp ||= { x, y }; const gap = Math.hypot(x - this.wisp.x, y - this.wisp.y); if (gap > 1) { const step = Math.min(gap, dt * 150); this.wisp.x += (x - this.wisp.x) / gap * step; this.wisp.y += (y - this.wisp.y) / gap * step; } else if (near(me, x, y, 42)) this.right(this.got.length); return; }
     const at = def.spots.findIndex(([x, y]) => near(me, x, y, 17)); if (at === this.inside) return; this.inside = at; if (at < 0) return;
-    if (def.order) { if (def.way === "sun" && this.got.includes(at)) return; if (def.order[this.got.length] === at) this.right(at); else if (at === def.order[this.got.length - 1]) return; else { this.flash = at; this.flashEnd = field.time + .4; if (this.got.length || def.way === "sun") this.lose(); else if (def.way === "song") this.lose(); } }
+    if (def.order) { if (TOLD.includes(def.way) && this.got.includes(at)) return; if (def.order[this.got.length] === at) this.right(at); else if (at === def.order[this.got.length - 1]) return; else { this.flash = at; this.flashEnd = field.time + .4; this.lose(); } }
     else if (!this.got.includes(at)) { if (!this.got.length) this.left = def.time || 0; this.right(at); }
   }
   // The things that stand in the field for it, each with its own place so a tree can be in front.
@@ -46,7 +46,7 @@ export class Riddle {
     out.push({ x: door.x, y: door.y - 13, paint: (c, a, b) => drawWay(c, a, b, t, open, open ? 1 : def.order || def.spots ? this.got.length / (def.order || def.spots).length : 0) });
     if (asleep(this.save, this.map)) return out;
     if (def.way === "wisp") { if (!open) out.push({ ...(this.wisp || { x: def.spots[this.got.length][0], y: def.spots[this.got.length][1] }), paint: (c, a, b) => drawWisp(c, a, b, t) }); return out; }
-    def.spots.forEach(([x, y], i) => { const lit = open || this.got.includes(i), now = this.flash === i && t < this.flashEnd; out.push({ x, y, paint: (c, a, b) => def.look === "note" ? drawFind(c, "note", a, b, t, i, open || now || this.sing === i) : drawBowl(c, a, b, t, i, def.look, def.way === "find" ? lit : lit || now, def.way === "fire" && this.got.length && lit ? this.left / def.time : 1) }); });
+    def.spots.forEach(([x, y], i) => { const lit = open || this.got.includes(i), now = this.flash === i && t < this.flashEnd; out.push({ x, y, paint: (c, a, b) => def.look === "shell" ? drawShell(c, a, b, t, i, def.sizes[i], lit || now) : drawBowl(c, a, b, t, i, def.look, def.way === "find" ? lit : lit || now, def.way === "fire" && this.got.length && lit ? this.left / def.time : 1) }); });
     return out;
   }
 }
@@ -60,6 +60,14 @@ function drawWay(c, x, y, t, open, k) {
   c.restore();
 }
 function drawWisp(c, x, y, t) { const b = y - 22 + Math.sin(t * 2.6) * 4, a = x + Math.sin(t * 1.7) * 4; c.save(); shine(c, a, b, 34, "200,225,255", .7); for (let i = 1; i < 5; i++) dot(c, a - Math.sin(t * 2 + i) * i * 2.4, b + i * 3.4, 3.4 - i * .6, 3.4 - i * .6, `rgba(190,215,255,${.5 - i * .09})`); dot(c, a, b, 5.2, 5.2, "#dcebff"); dot(c, a - .6, b - .8, 3, 3, "#ffffff"); dot(c, x, y, 7, 2.4, "rgba(20,24,70,.25)"); c.restore(); }
+// A big shell in the sand. Closed it is only a shell; awake it stands open with its pearl.
+function drawShell(c, x, y, t, i, size, lit) {
+  c.save(); c.translate(x, y); c.scale(size, size); c.lineJoin = c.lineCap = "round"; c.strokeStyle = "#5b2f4e"; c.lineWidth = 1.3 / size; dot(c, 0, 1, 17, 5.4, "rgba(60,40,60,.28)");
+  const half = (lift, fill, rib) => { c.beginPath(); c.moveTo(-14, -3); c.bezierCurveTo(-18, -3 - lift * .7, -8, -3 - lift, 0, -3 - lift); c.bezierCurveTo(8, -3 - lift, 18, -3 - lift * .7, 14, -3); c.quadraticCurveTo(0, 4, -14, -3); c.closePath(); c.fillStyle = fill; c.fill(); c.stroke(); c.save(); c.clip(); c.strokeStyle = rib; c.lineWidth = 1; for (const a of [-.9, -.5, -.17, .17, .5, .9]) { c.beginPath(); c.moveTo(a * 5, 0); c.quadraticCurveTo(a * 13, -3 - lift * .5, a * 15, -4 - lift * Math.cos(a)); c.stroke(); } c.restore(); };
+  if (lit) { half(25, "#ffc3d6", "#e58bab"); c.beginPath(); c.ellipse(0, -5, 12, 5.4, 0, 0, TAU); c.fillStyle = "#a34f78"; c.fill(); const b = -10 + Math.sin(t * 2 + i) * .8; shine(c, 0, b, 30, "255,240,250", .75); dot(c, 0, b, 6, 6, "#fbeef8"); dot(c, -1.8, b - 2, 2.2, 2, "#ffffff"); c.beginPath(); c.moveTo(-15, -4); c.quadraticCurveTo(0, 12, 15, -4); c.quadraticCurveTo(0, 2, -15, -4); c.fillStyle = "#ffa9c4"; c.fill(); c.stroke(); }
+  else { half(15, "#f6a8bf", "#d77c9c"); dot(c, -5, -12, 2.6, 1.5, "rgba(255,255,255,.55)"); }
+  c.restore();
+}
 // A stone bowl on a foot. Asleep it is only stone; awake it holds a light, the sun or a fire.
 function drawBowl(c, x, y, t, i, look, lit, left) {
   c.save(); c.lineJoin = c.lineCap = "round"; dot(c, x, y, 13, 4.6, "rgba(20,18,50,.32)"); c.strokeStyle = "#1f1a33"; c.lineWidth = 1.3;

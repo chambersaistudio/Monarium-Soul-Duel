@@ -34,7 +34,7 @@ test('stages open by level, need art, and every drawn stage has all the poses it
  for(const [base,forms] of Object.entries(STAGES) as any)for(const f of forms.filter((x:any)=>x.art)){const own=Object.hasOwn(STAGE_TRACKS,f.id);if(!own)assert.ok(sheetsFor(f.id).startsWith(sheetsFor(base)));for(const pose of own?['a1','a2','a3','a4','a5','a6','a7','a8','b1','b2','b3','b4','b5','b6','b7','b8']:posesUsed(base))assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/pose-'+pose[0]+'/0'+pose[1]+'.webp'),f.id+' '+pose);assert.ok(existsSync('tools/hd-art/battle-poses/keys/'+f.id+'/portrait.webp'));}
 });
 test('Ascension costs Aura, hits harder, drains Sync and ends in exhaustion if it is held too long',()=>{
- const d=duel('miko');assert.equal(whyNotAscend(d.p),'');const aura=d.p.aura;assert.ok(d.ascend());assert.equal(d.p.stage,2);assert.equal(skinOf(d.p),'mirox');assert.equal(d.p.aura,aura-ASCENSION.cost);
+ const d=duel('miko');assert.equal(whyNotAscend(d.p),'');const aura=d.p.aura;assert.ok(d.ascend());assert.equal(d.p.stage,2);assert.equal(skinOf(d.p),'mirox');assert.equal(d.p.aura,aura,'stepping up is free');
  const hit=(x:any)=>{const hp=x.e.hp;x.attack(x.p,'heavy');x.damage(x.p,x.e,'heavy',x.p.act);return hp-x.e.hp;};const other=duel('miko');other.p.rhythm=d.p.rhythm;assert.ok(hit(d)>hit(other)*1.2);d.p.act=null;
  run(d,60);assert.equal(d.p.stage,1);assert.match(d.label,/exhausted/);assert.ok(!d.ascend()||d.p.exhausted===0);
  const e=duel('miko');e.ascend();run(e,2);assert.ok(e.revert());assert.equal(e.p.stage,1);assert.equal(e.p.exhausted,0);assert.match(whyNotAscend(e.p),/Ready in/);
@@ -65,4 +65,8 @@ test('docs/database matches the game',()=>{for(const [name,text] of Object.entri
 test('a move that already waits in a slot wakes up there, without asking for a slot',()=>{
  const s:any=createCampaign();selectStarter(s,'droplet');s.partners.droplet.level=9;s.partners.droplet.xp=9999;const d:any=new Duel('droplet','miko','wild',events as any,s.team,{partners:s.partners,loadouts:s.loadouts});d.p.contribution=5;d.e.level=12;
  const r=applyBattleResult(s,d,'win').find((x:any)=>x.id==='droplet');assert.ok(s.partners.droplet.level>=10);assert.ok(r.ready.some((m:any)=>m.name==='Frost Punch'&&m.slot===4),JSON.stringify(r.ready));assert.ok(!(r.lessons||[]).includes('frost-pounce'));
+});
+test('whoever climbs during the duel keeps full Aura recovery, whoever starts high recovers slower',async()=>{
+ const {stageRegen}=await import('../v2/stages.js');const at=(anchor:number,stage:number)=>stageRegen({id:'miko',anchor,stage,topStage:3,exhausted:0} as any);
+ assert.equal(at(1,2),at(1,1));assert.equal(at(1,3),at(1,1));assert.ok(at(2,2)<at(1,2)&&at(3,3)<at(2,2));assert.equal(at(2,3),at(2,2));assert.equal(whyNotAscend({...duel('miko').p,aura:0} as any),'');
 });

@@ -71,7 +71,7 @@ export const CHAPTERS = Object.freeze([
       ['light', '…'],
       ['show', 'lightPoints'],
       ['you', 'You want me to follow you? Okay, I’m coming.'] ], 
-      seek: { look: 'dim', lead: true, goal: 'Follow {light} to the faded Soul Sprites', spots: [[470, 470], [700, 380], [430, 330]], each: [
+      seek: { look: 'dim', lead: true, goal: 'Follow {light} to the faded Soul Sprites', spots: [[470, 470], [750, 380], [430, 330]], each: [
         [['show', 'spriteA'], ['you', 'That’s a Soul Sprite! They live in this forest. Its glow was almost gone, and you brought it back!']],
         [['show', 'spriteB'], ['you', 'Somebody caught this one, took its energy, and let it go.'], ['light', 'Nn…']],
         [['show', 'spriteC'], ['you', 'It’s hiding from something in the east. Whoever did this must be over there.']] ] }, 
@@ -126,7 +126,7 @@ export const CHAPTERS = Object.freeze([
       ['sera', 'The crystals along the shore can power the lighthouse, but you have to touch them in the right order. I don’t know the order.'],
       ['light', 'Mm. Mm-mm. Mm!'],
       ['sera', 'Is it singing? Wait… I think it knows the order!'] ], 
-      echo: { goal: 'Touch the crystals in the order {light} sings', spots: [[640, 300], [700, 470], [900, 470], [560, 210]], order: [1, 3, 0, 2] }, 
+      echo: { goal: 'Touch the crystals in the order {light} sings', spots: [[640, 300], [700, 470], [900, 470], [560, 210]], order: [1, 3, 0, 2], stays: true }, 
       done: [
         ['show', 'lighthouse'],
         ['sera', 'It worked! They’re going to make it! But how did {light} know the right order?'],
@@ -194,7 +194,7 @@ export const CHAPTERS = Object.freeze([
       ['you', 'You look like somebody I know. He has marks under his eyes, just like yours. But his are purple.'],
       ['amir', 'You mean Amari. Yeah, I know him.'],
       ['amir', 'There are three more out there. Can you help me carry them?'] ], 
-      seek: { look: 'sleeper', who: ['solynx', 'flareodon', 'vivix'], goal: 'Help Amir find the last three sleepers', spots: [[420, 580], [250, 570], [420, 740]], each: [
+      seek: { look: 'sleeper', who: ['solynx', 'flareodon', 'vivix'], goal: 'Help Amir find the last three sleepers', spots: [[420, 580], [250, 570], [450, 692]], each: [
         [['show', 'carryA'], ['you', 'Shh. Keep sleeping. You hardly weigh anything.']],
         [['show', 'carryB'], ['amir', 'That one’s heavy. I’ve got the other side.']],
         [['show', 'carryC'], ['you', 'It’s holding a daisy. We’ll bring that, too.'], ['light', 'Good night.']] ] }, 
@@ -238,7 +238,7 @@ export const CHAPTERS = Object.freeze([
       ['show', 'marcelWhistles'],
       ['you', 'They were hiding behind us the whole time?!'],
       ['marcel', 'What, you thought I’d fight fair? This isn’t a tournament.'] ], 
-      fight: { who: 'marcel', team: [['duskhare', 21, 2], ['razlit', 22, 2]] }, 
+      fight: { who: 'marcel', team: [['duskhare', 21, 2], ['spinlet', 22, 2]] }, 
       won: [
         ['marcel', 'Man, you just keep getting up. Most people quit and say I cheated.'],
         ['marcel', 'I did cheat. And the people who hired me will do a lot worse.'],

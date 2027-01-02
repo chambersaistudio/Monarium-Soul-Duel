@@ -61500,11 +61500,9 @@
    }
   },
   "ascension": {
-   "cost": 12,
    "minSync": 50,
    "surge": 1.18,
    "syncDrain": 1.9,
-   "auraTrickle": 0.45,
    "breakSync": 28,
    "cooldown": 6,
    "exhaustion": 3,

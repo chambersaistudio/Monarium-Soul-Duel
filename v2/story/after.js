@@ -13,7 +13,7 @@ export const AFTER = Object.freeze({
   spar: { renzo: 'home' },
   scan: { ellis: 'home', amari: 'home' },
   cages: { order: 'gone' },
-  taren: { taren: { stay: 'Zzz… five more minutes, Mosslet…', nap: true } },
+  taren: { taren: { stay: 'Zzz… five more minutes, Mosslet…', awake: 'You fight well. Go see Marina on Prism Coast. I’m going to sit down for a second.', nap: true } },
   amari: { amari: 'home' },
   lamp: { sera: 'home' },
   erix: { erix: 'home' },

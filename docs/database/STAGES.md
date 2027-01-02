@@ -88,7 +88,7 @@
 | 2 | 112% | 94% | 74% | 96% | 112% |
 | 3 | 125% | 88% | 52% | 92% | 124% |
 
-Ascending costs 12 Aura and needs 50 Sync. Each stage above the Soul Anchor adds 18% damage, drains 1.9 Sync a second and cuts Aura recovery to 45% of that stage's. Below 28 Sync the form breaks: back to the anchor and exhausted for 3 seconds.
+Ascending costs no Aura and needs 50 Sync. Each stage above the Soul Anchor adds 18% damage, drains 1.9 Sync a second. Aura keeps recovering as fast as in the Soul Anchor stage. Below 28 Sync the form breaks: back to the anchor and exhausted for 3 seconds.
 
 ## Conditions
 

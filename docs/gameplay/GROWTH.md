@@ -25,7 +25,7 @@ Terms follow the Monarium Bible.
 | Term | In the game |
 |---|---|
 | Evolution | A level opens the next stage for good (20 and 40). |
-| Ascension | Step up to an open stage during a duel, whenever it is ready. Costs Aura, then drains Sync. Clean hits, guards and dodges win Sync back. |
+| Ascension | Step up to an open stage during a duel, whenever it is ready. Costs no Aura; drains Sync while it lasts. Clean hits, guards and dodges win Sync back. |
 | Reversion | Step back by choice after a few seconds. If Sync runs out it happens by itself, with exhaustion. |
 | Soul Anchor | The stage a partner rests in, starts in and returns to. Chosen on the Stages tab, changeable at any time. No drain, but a high anchor recovers Aura slowly and is a bigger target. |
 
@@ -35,7 +35,7 @@ Playable now: Mirox, Volkrax, Volkarax, Galefang, Tempestik, Noxvane. The other 
 
 Astral Bloom stays what it was: a passing state of Uvee, not a stage.
 
-**Why change mid-duel at all?** A stage reached by Ascending hits harder than the same stage used as an anchor (+18% for every step above the anchor), and a small anchor keeps the fast Aura. The price is Sync: run out and the partner is tired for three seconds. A high anchor is steady and never runs out, but Aura comes back slower all duel and the body is a bigger, slower target. `evolveCompare()` shows both sides on the evolution card and the Stages tab.
+**Why change mid-duel at all?** A stage reached by Ascending hits harder than the same stage used as an anchor (+18% for every step above the anchor), and Aura keeps coming back as fast as in the stage the partner started in: whoever climbs from stage 1 has full Aura recovery in stages 2 and 3 too (creator, Jan 2; before that each step cost 12 Aura and recovery fell to a quarter, so nobody had Aura left for the moves up there). The price is Sync: run out and the partner is tired for three seconds. A high anchor is steady and never runs out, but Aura comes back slower all duel and the body is a bigger, slower target. `evolveCompare()` shows both sides on the evolution card and the Stages tab.
 
 ## Weather
 

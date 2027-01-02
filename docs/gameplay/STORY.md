@@ -83,3 +83,7 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 - `gateOpen` in `engine.js` says whether the portal in town is open between scenes; a scene moves it with `gate: t => 0..1`. Nothing is ever drawn inside a portal.
 - `poses: { lucian: [say, doing, won] }` in a beat is how somebody from `WHOLE` (`walk-on.js`) stands. `nap` is somebody asleep until the talk begins.
 - `seek.lead` makes the light fly ahead to one spot after the other. `look: 'sleeper'` with `who` draws sleeping Monari at the spots.
+
+## After an errand (3.51)
+
+When a beat with a `seek` or an `echo` ends in a talk, whoever speaks first may be far from the player. `Field.meet()` finds a place on the way between the two, in the open, and both walk there before the first line. Skip puts them there at once. Put the spots of an errand where no treetop covers them: `hiddenAt()` in `v2/maps/build.js` tells. An `echo` with `stays: true` leaves its crystals standing, gray and silent.

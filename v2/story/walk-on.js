@@ -59,6 +59,9 @@ export class WalkOns {
       // On the way to somewhere outside the picture when it is their turn to speak: stop beside us instead.
       if (this.seen(w, 0)) { const spot = this.spotFor({ ...p, x: w.x, y: w.y }); if (spot) { w.path = far(spot, w) < 1 ? null : [...route(this.stage.map, w, spot, [this.stage.player()]).slice(1), spot]; if (!w.path) w.dir = 'down'; else this.turn(w); return this.left(w); } }
     }
+    // Somebody who is still standing where we left them for an errand: both walk, and then they talk.
+    const met = !shy && !now.path ? this.stage.meet?.(p, now) : null;
+    if (met) { const w = { x: now.x, y: now.y, path: met.path, speed: met.speed, run: false, dir: 'down', stride: 0, face: met.face }; if (w.path.length) { this.at.set(p.key || id, w); this.turn(w); } return met.time + .15; }
     if (!shy && this.seen(now, 4, this.rest())) return 0;
     if (!shy && this.stage.frame?.(now)) return TURN;
     const to = this.spotFor(now) || { x: now.x, y: now.y }, path = this.wayIn(now, to, id, shy ? null : now); this.hidden.delete(id);
@@ -90,7 +93,7 @@ export class WalkOns {
   }
   step(w, dt) {
     let go = w.speed * dt; while (go > 0 && w.path?.length) { const next = w.path[0], gap = far(w, next), move = Math.min(gap, go); if (gap > .01) { w.x += (next.x - w.x) / gap * move; w.y += (next.y - w.y) / gap * move; w.stride += move; } go -= move; if (move >= gap - .001) { w.path.shift(); this.turn(w); } if (!move) break; }
-    if (w.path && !w.path.length) { w.path = null; w.dir = 'down'; w.stride = 0; }
+    if (w.path && !w.path.length) { w.path = null; w.dir = 'down'; w.stride = 0; w.way = undefined; }
   }
   update(dt) { for (const w of this.at.values()) { if (w.path) this.step(w, dt); if (w.since !== undefined) w.since += dt; } for (const w of this.gone) if (w.path) this.step(w, dt); else w.fade = (w.fade ?? 0) - dt; if (this.gone.length) this.gone = this.gone.filter(w => w.path ? !this.away(w) : w.fade > 0); }
   // Skip: everyone is simply where they were going.

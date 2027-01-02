@@ -23,7 +23,7 @@ Every wild region has one (`v2/secrets.js`): an old arch, a riddle, and a map be
 | Region | Place | Riddle |
 |---|---|---|
 | Soulwood Glade | Hollow Root | wake three sleeping lights |
-| Prism Coast | Pearl Grotto | play the arch's song on four crystals |
+| Prism Coast | Pearl Grotto | wake four shells from the smallest to the largest |
 | Sunpetal Meadow | Skyrise Garden | four sunstones in the order of the sun |
 | Cinder Ridge | Ember Crown | four fires within 48 seconds |
 | Aether Fen | The Moonwell | walk a lost light home |
