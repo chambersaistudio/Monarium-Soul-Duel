@@ -12,6 +12,8 @@ def write(x,p,kb):
 V={'erix-1':'e1','erix-2':'e2','erix-3':'e3','erix-4':'e4','erix-5':'e5','erix-6':'e6b','erix-7':'e6','call-erix-uvee':'c-erix-uvee',**{f'call-player-{m}':f'c-player-{m}' for m in ('flarepaw','droplet','sproutodon','miko','umbrelette')},'call-amari-umbrelette':'../amari'}
 # What the player answers, and what Erix says back (December 30).
 V.update({'player-light':'p-light','player-sorry':'p-sorry','player-heal':'p-heal','player-home':'p-home','player-ready':'p-ready','erix-heard':'e-light','erix-home':'e-home'})
+# Lucian at the gate (January 2). His voice is a free stand-in until the creator picks one.
+V.update({'player-what':'p-what','player-blame':'p-blame','player-help':'p-help',**{'lucian-'+k:'l-'+k for k in ('tired','named','used','fault','torn','kept','know','couldnt','who','serious')}})
 M={};S={}
 # --voices adds only the lines that voices.js does not know yet and stops there.
 import sys,re
@@ -20,7 +22,7 @@ if '--voices' in sys.argv:
 for k,n in V.items():
     x=load(os.path.join(os.environ['CINE_RAW'],n+'.mp3'));loud=np.sqrt(np.convolve(x**2,np.ones(882)/882,'same'));on=np.where(loud>loud.max()*.03)[0];x=x[max(0,on[0]-1500):on[-1]+3500];r=np.sqrt(np.mean(np.sort(x**2)[-len(x)//2:]));x=np.tanh(x*(.30 if k[0]=='c' else .20)/r)*.95;x[:200]*=np.linspace(0,1,200);x[-1200:]*=np.linspace(1,0,1200)
     write(x,R+f'voice/{k}.mp3',80);S[k]=round(len(x)/SR,2)
-    if k.startswith(('erix','player')):
+    if k.startswith(('erix','player','lucian')):
         h=SR//24;e=np.array([np.sqrt(np.mean(x[i:i+h]**2)) for i in range(0,len(x)-h,h)]);e/=np.percentile(e,96);t=[2 if v>.78 else 1 if v>.24 else 0 for v in e]
         for i in range(0,len(t)-1,2): t[i+1]=t[i]=max(t[i],t[i+1]) if t[i]*t[i+1]==0 else t[i]   # on twos
         # never hold one shape for longer than a sixth of a second while speaking

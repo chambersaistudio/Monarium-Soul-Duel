@@ -69,7 +69,7 @@ export const BED = [957, 277];
 const giant = (c, S, x, y, { scale = 1, alpha = 1, half = 0, t = 0, rot = 0, breath = 1, lie = 0, left = false } = {}) => { c.save(); c.translate(x, y); c.scale(left ? -1 : 1, 1 + Math.sin(t * 1.3) * .014 * breath); c.translate(-x, -y); mon(c, 'luminox', x, y, { scale: scale * OWN, alpha, rot: rot + lie * .9, lift: -lie * 3, t, clip: half ? (q, h) => q.rect(half < 0 ? -h * 2 : 0, -h * 2, h * 2, h * 2.4) : null, dark: !half || half < 0 }); c.restore(); };
 
 // The half that stayed with Lucian, asleep next to him for as long as the story leaves it there.
-export const lying = (c, t, up) => giant(c, null, ...BED, { scale: 1, t: up ? t : t * .5, lie: up ? 0 : 1, alpha: .96, breath: .9 });
+export const lying = (c, t, up, x = BED[0], y = BED[1]) => giant(c, null, x, y, { scale: 1, t: up ? t : t * .5, lie: up ? 0 : 1, alpha: .96, breath: .9 });
 export const SHOWS = Object.freeze({
   // ── Chapter 1
   gateWakes: { for: 4.2, look: () => [900, 200, 1], cue: [...sing(.55, .04), [2.4, () => note(1046, .9, .04, 'sine')]], shake: t => .6 * go(t, 1, 3), front: (c, t) => { for (let i = 0; i < 5; i++) { const k = (t * .5 + i / 5) % 1; ringStroke(c, GATE[0], GATE[1], 34 + 90 * k, 54 + 90 * k, ['#c4a5ff', '#9fe8ff', '#ffe9a8'][i % 3], 2.6 * (1 - k)); } tune(c, GATE[0] - 34, GATE[1] + 10, t); tune(c, GATE[0] + 36, GATE[1] + 4, t + 1.3); softDisc(c, GATE[0], GATE[1], 70, '#ffffff', .25 + .2 * Math.sin(t * 5)); } },

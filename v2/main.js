@@ -72,7 +72,7 @@ import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 import { BattleLog, keep, logsEnabled, sendLogs, setLogs } from "./battle-log.js";
 import { creature, signatureSound, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
-import { BurstMovie, SummitScene, prepareBurst, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
+import { BurstMovie, GateScene, SummitScene, prepareBurst, prepareGate, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { hasMovie, MOVIES } from "./cinema/bursts.js";
 import { playerRank, rankBadge, standingRow } from "./standing.js";
 
@@ -87,7 +87,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.48";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.49";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -239,14 +239,22 @@ async function meetErix(record) {
   if (!art) { story("erix", "Erix", "That Monari of yours should have gone home a long time ago. Uvee. Take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
   metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
 }
+// Lucian at the gate. The talk waits for it, and gets to know which answer was picked.
+StoryTalk.cinema = async id => {
+  if (id !== "lucian" || calm.matches || movie) return null;
+  app.dataset.loading = "The gate…"; let art = null; try { art = await prepareGate(save.avatar); } catch {}
+  delete app.dataset.loading; if (!art || !talk || movie) return null;
+  const { BEATS } = await import("./cinema/gate.js");
+  return new Promise(seen => openMovie(end => new GateScene(app, art, { light: storyOf(save).light, done: choice => { end(); seen({ flag: BEATS.kept.picks[choice] || "" }); } })));
+};
 function scenes() {
   const shows = DEX.filter(e => hasMovie(e.id));
-  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div></div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="codex-grid">' + shows.map(e => '<button type="button" class="codex-card" data-do="scene-' + e.key + '"><img src="' + portrait(e.key) + '" alt="" loading="lazy"><strong>' + e.name + '</strong><small>' + monari[e.id].moves[3] + '</small></button>').join("") + "</div>", async act => {
+  modal("scenes", '<div class="sheet-head"><div><div class="kicker">Scene test</div><h2>Watch a scene</h2></div></div><div class="menu-stack">' + button("scene-summit", "Erix & Uvee · The Observation Terrace", "gold", "play") + button("scene-gate", "Lucian · The Gate", "gold", "play") + '</div><h3>Soul Bursts</h3><div class="codex-grid">' + shows.map(e => '<button type="button" class="codex-card" data-do="scene-' + e.key + '"><img src="' + portrait(e.key) + '" alt="" loading="lazy"><strong>' + e.name + '</strong><small>' + monari[e.id].moves[3] + '</small></button>').join("") + "</div>", async act => {
     const key = act.slice(6), entry = dexEntry(key), id = entry?.id || key, skin = entry?.key || key, back = end => () => { end(); if (mode === "title") scenes(); }; closePanel(); app.dataset.loading = "Loading the scene…";
     const bonder = id === "umbrelette" ? "amari" : id === "uvee" ? "erix" : "player", rival = id === "uvee" ? "flarepaw" : "uvee"; let art = null;
-    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player", save?.active ? partnerSkin(save, save.active) : "droplet"); else await Promise.all([prepareWholeBurst(id, bonder, skin), warmCreature(rival)]); } catch {}
+    try { if (id === "summit") art = await prepareSummit(save?.avatar || "player", save?.active ? partnerSkin(save, save.active) : "droplet"); else if (id === "gate") art = await prepareGate(save?.avatar || "player"); else await Promise.all([prepareWholeBurst(id, bonder, skin), warmCreature(rival)]); } catch {}
     delete app.dataset.loading; if (mode !== "title" || movie) return;
-    const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : BurstMovie.start(app, { id, skin, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
+    const shown = openMovie(end => id === "summit" ? art && new SummitScene(app, art, { done: back(end) }) : id === "gate" ? art && new GateScene(app, art, { light: (save && storyOf(save).light) || "Wick", done: back(end) }) : BurstMovie.start(app, { id, skin, bonder, foe: creature(rival), battle: () => { ctx.fillStyle = "#0a1a22"; ctx.fillRect(0, 0, width, height); }, done: back(end) }));
     if (!shown) { hint("That scene could not load. Check your connection and try again."); scenes(); }
   }, {});
 }

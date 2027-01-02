@@ -24,8 +24,8 @@ export function menuView(save) {
   const rank = playerRank(save);
   return head('Menu') + '<button type="button" class="rank-card" data-do="ranks" aria-label="Your status: ' + rank.name + '. See every status" style="--rank:' + rank.tone + '"><img src="' + avatar(save.avatar) + '" alt=""><span><small>Your status</small>' + rankBadge(rank) + '<span class="rank-next">' + (rank.next ? 'Next: <b>' + rank.next + '</b>. You need ' + rank.need + '.' : 'The only step above you is Pillar. All five seats are taken.') + '</span></span><svg class="rank-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="tiles">' +
     tile('team', '#3fb65a', 'paw', 'Monari', save.collection.length + ' partner' + (save.collection.length === 1 ? '' : 's')) +
-    tile('codex', '#8b5cf6', 'book', 'Codex', save.seen.length + ' found') +
     tile('bag', '#f08a24', 'bag', 'Items', bagSize(save) + ' in your bag') +
+    tile('codex', '#8b5cf6', 'book', 'Codex', save.seen.length + ' found') +
     tile('map', '#1fa7d8', 'map', 'Map', escapeHTML(REGIONS[save.map].name)) +
     tile('records', '#e5484d', 'swords', 'Battle records', met + ' met') +
     tile('journal', '#d9a11b', 'quest', 'Journal', beatOf(save) ? 'Chapter ' + beatOf(save).chapter : 'Complete') +

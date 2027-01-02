@@ -41,7 +41,7 @@ export const beatLength = (id, voiceSeconds = {}) => { const b = BEATS[id]; retu
 /* ── The painted world ── */
 const soft = new WeakMap();
 // A tiny copy scaled back up reads as a lens blur, without canvas filters.
-function blurred(img) { if (!soft.has(img)) { let a = img; for (const n of [320, 90]) { const l = document.createElement("canvas"); l.width = n; l.height = Math.round(n * img.height / img.width); const p = l.getContext("2d"); p.imageSmoothingQuality = "high"; p.drawImage(a, 0, 0, l.width, l.height); a = l; } const up = document.createElement("canvas"); up.width = 360; up.height = Math.round(360 * img.height / img.width); const p = up.getContext("2d"); p.imageSmoothingQuality = "high"; p.drawImage(a, 0, 0, up.width, up.height); soft.set(img, up); } return soft.get(img); }
+export function blurred(img) { if (!soft.has(img)) { let a = img; for (const n of [320, 90]) { const l = document.createElement("canvas"); l.width = n; l.height = Math.round(n * img.height / img.width); const p = l.getContext("2d"); p.imageSmoothingQuality = "high"; p.drawImage(a, 0, 0, l.width, l.height); a = l; } const up = document.createElement("canvas"); up.width = 360; up.height = Math.round(360 * img.height / img.width); const p = up.getContext("2d"); p.imageSmoothingQuality = "high"; p.drawImage(a, 0, 0, up.width, up.height); soft.set(img, up); } return soft.get(img); }
 const RIFT = [.632, .36];
 function sky(c, w, h, art, t, { fx = .5, fy = .5, zoom = 1, blur = false, live = true } = {}) {
   const img = art.sky, s = Math.max(w / img.width, h / img.height) * zoom, W = img.width * s, H = img.height * s, x = Math.min(0, Math.max(w - W, w / 2 - fx * W)), y = Math.min(0, Math.max(h - H, h / 2 - fy * H));
@@ -131,7 +131,7 @@ const shots = {
 };
 // The player, close up: the same evening from the other side.
 const YOU_MOUTH = [520, 450, 128, 120], YOU_EYES = [384, 336, 272, 126];
-function you(c, x, y, size, t, art, { mouth = 0, blink = false }) {
+export function you(c, x, y, size, t, art, { mouth = 0, blink = false }) {
   const { you: a } = art, k = size / a.base.width; if (!a.half) { c.drawImage(a.base, x, y, size, size); return; }
   c.drawImage(sway(a.base, t, { rigid: [.50, .44, .19, .24], amount: .009, speed: 3.4, size: 1024 }), x, y, size, size); const patch = (img, [px, py, pw, ph]) => c.drawImage(img, x + px * k, y + py * k, pw * k, ph * k);
   if (mouth) patch(mouth === 2 ? a.open : a.half, YOU_MOUTH); if (blink) patch(a.blink, YOU_EYES);

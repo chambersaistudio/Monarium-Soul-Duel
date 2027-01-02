@@ -11,6 +11,7 @@ export { note, SONG } from './sounds.js'; import { note, SONG } from './sounds.j
 const PITCH = { ellis: 190, renzo: 230, amari: 210, erix: 250, sera: 330, iris: 350, niko: 220, lea: 320, order: 150, marina: 390, cade: 170, zyren: 215, taren: 120, vaela: 300, marcel: 185, dwayne: 105, moon: 420, lucian: 200, light: 880, voice: 140, you: 260 };
 
 export class StoryTalk {
+  static cinema = null;
   // lines: from chapters.js. done runs when the last one has been read.
   // walkOns: who is on the map, so nobody speaks before they are in the picture.
   constructor(root, save, lines, done, walkOns = null, field = null) {
@@ -29,6 +30,9 @@ export class StoryTalk {
   advance() {
     clearInterval(this.typing); this.typing = 0; const line = this.queue.shift(); if (!line) return this.close(); const [who, words] = line;
     if (who === 'show') { if (!this.field) return this.advance(); this.stage.replaceChildren(); this.el.classList.add('watch'); this.showing = performance.now(); this.field.play(words, () => { this.showing = 0; this.el.classList.remove('watch'); this.advance(); }); return; }
+    // A movie tells these lines itself. Where movies are off, or it will not load, they are read here.
+    if (who === 'scene') { const plain = linesOf(this.save, line[2]), play = StoryTalk.cinema; if (!play) { this.queue.unshift(...plain); return this.advance(); } this.stage.replaceChildren(); this.el.classList.add('watch'); this.waiting = -1;
+      play(words).then(seen => { this.waiting = 0; this.el.classList.remove('watch'); if (!seen) this.queue.unshift(...plain); else if (seen.flag) storyOf(this.save).flags[seen.flag] = true; else this.queue.unshift(...plain.filter(l => l[0] === 'ask')); this.advance(); }); return; }
     if (who === 'fx') { this.effect(words); const hold = { rift: 1500, memory: 900, back: 700, join: 2600 }[words] || 600; this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, hold); return; }
     this.field?.gather?.();
     const comer = CAST[who === 'enter' ? words : who];

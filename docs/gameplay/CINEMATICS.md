@@ -19,6 +19,10 @@ Bonders with a call drawing: player, Amari, Erix. Others cut straight from the e
 An iPhone mutes the audio context with the ring switch, can leave it "interrupted" after a call or a locked screen, and ignores the volume of an audio tag. `media.js` asks for the media channel, wakes or remakes the context, and pauses the music instead of turning it down.
 Voices are placeholders until the creator picks them. Amari's voice is the creator's pick, "Amari Chill B" (Dec 27): a designed adult voice, chill and low-key, raised to about 203 Hz (`pitch 203, formant 1.05` in Praat's Change gender). New lines need the same raise.
 
+## Lucian at the gate (3.49)
+
+`v2/cinema/gate.js`, played by `GateScene` in `player.js`. A story line `['scene', 'lucian', [...]]` in `chapters.js` starts it; the lines inside are read in the field instead where movies are off, and a test keeps both word for word the same. Skipping the scene still asks the question. Drawings: `v2/assets/cinema/gate` (boots, close-up, mouth and eye patches, the gate behind him). Lucian's voice is a free stand-in (Kokoro `am_michael`) until the creator picks one. Director OS: the Element is `@monarium-lucian`; `@lucian` is somebody else from another project.
+
 ## Specials for everyone
 
 `v2/cinema/quick.js` draws a special for every line that has no hand-made one: the eyes, the call, the hero shot and a finish chosen per line (rush, drop, rise, beam, storm, bloom, slash or wave). Grown stages use their own pictures in `v2/assets/cinema/quick/<stage>`, made by `tools/hd-art/cinema/quick.py`. These are placeholders until a filmed special is approved.

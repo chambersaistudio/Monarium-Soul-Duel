@@ -1771,7 +1771,7 @@ button:active,
 .matchup-moves li{grid-template-columns:36px minmax(0,1fr) auto}
 
 /* Movies play on the scene canvas. Clear buttons lie over the painted ones. */
-#app[data-movie] #screen,#app[data-movie] #notice{visibility:hidden}
+#app[data-movie] #screen,#app[data-movie] #notice,#app[data-movie] .story-talk{visibility:hidden}
 .movie-controls{position:absolute;inset:0;z-index:60;cursor:pointer;touch-action:none}
 .movie-controls button{position:absolute;padding:0;border:0;background:transparent;border-radius:14px;cursor:pointer}
 .movie-controls button[hidden]{display:none}
