@@ -90,7 +90,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.60";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.61";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),

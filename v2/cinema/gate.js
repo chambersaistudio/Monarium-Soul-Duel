@@ -49,17 +49,17 @@ function sparks(c, w, h, t) { c.save(); c.globalCompositeOperation = "lighter"; 
 const hum = t => .5 + .5 * Math.sin(t * 1.9);
 function still(c, w, h, img, zoom, fx, fy) { const f = frameOf(w, h, zoom, fx, fy); c.drawImage(img, f.x, f.y, f.w, f.h); return f; }
 // Where his mouth is in the picture, and where the drawings of his mouth and closed eyes go on it.
+export const COLUMN = .37; // how much of a wide screen the words may have
 const MOUTH = .702, PATCH = { mouth: [660, 560], eyes: [520, 310] };
 const HELD = .035; // how far the camera has come in by the time he speaks
 function face(c, w, h, u, t, art, { mouth = 0, blink = false, high = 0, calm = 1 }, near = 1) {
-  // Held sideways, the picture moves up for the talk, a little further than it reaches, so that the
-  // words never cover his mouth. What is under it is dark.
-  const wide = w > h, q = easeOut(phase(u, 0, 7)), f = frameOf(w, h, near + .03 * q, .5, wide ? .5 : .42); if (wide && high) f.y = mix(f.y, h * .575 - f.h * MOUTH, high);
+  // Held sideways, the camera comes closer and drifts to his left for the talk: he ends up at the right,
+  // and the words have the other side to themselves.
+  const wide = w > h, q = easeOut(phase(u, 0, 7)), f = frameOf(w, h, (near + .03 * q) * (wide ? 1 + .22 * high : 1), .5, wide ? .5 : .42); if (wide && high) { f.x = mix(f.x, 0, high); f.y = mix(f.y, Math.max(h - f.h, Math.min(0, h * .66 - f.h * MOUTH)), high); }
   const at = (img, [x, y]) => c.drawImage(img, f.x + x * f.k, f.y + y * f.k, img.width * f.k, img.height * f.k);
   c.drawImage(calm > 0 ? sway(art.last, t, { rigid: [.50, .50, .21, .36], amount: .0046 * calm, speed: 2.6, size: 1536 }) : art.last, f.x, f.y, f.w, f.h);
   if (mouth) at(mouth === 2 ? art.open : art.half, PATCH.mouth); if (blink) at(art.blink, PATCH.eyes);
   glow(c, f.x + f.w * .5, f.y + f.h * .1, f.h * .7, "150,90,255", (.05 + .07 * hum(t)) * calm); c.save(); c.globalAlpha = calm; sparks(c, w, h, t); c.restore();
-  if (wide && high) { const end = f.y + f.h, g = c.createLinearGradient(0, h * .60, 0, Math.min(h, end)); g.addColorStop(0, "rgba(8,7,24,0)"); g.addColorStop(1, "rgba(8,7,24,1)"); c.save(); c.globalAlpha = high; c.fillStyle = g; c.fillRect(0, h * .60, w, h * .40 + 1); c.restore(); }
 }
 let pad = null;
 // The player, turned to the gate: their own close-up in violet light.
@@ -68,7 +68,7 @@ function night(c, w, h, u, t, art, state, orb) {
   c.fillStyle = "#0b0920"; c.fillRect(0, 0, w, h); c.drawImage(blurred(art.first), f.x, f.y, f.w, f.h); flat(c, w, h, "#120c34", .35);
   pad ||= document.createElement("canvas"); if (pad.width !== size) pad.width = pad.height = size; const p = pad.getContext("2d"); p.globalCompositeOperation = "source-over"; p.clearRect(0, 0, size, size); you(p, 0, 0, size, t, art, state); p.globalCompositeOperation = "source-atop"; p.fillStyle = "rgba(58,36,150,.34)"; p.fillRect(0, 0, size, size);
   const g = p.createLinearGradient(size, 0, size * .45, 0); g.addColorStop(0, "rgba(196,140,255,.42)"); g.addColorStop(1, "rgba(196,140,255,0)"); p.fillStyle = g; p.fillRect(0, 0, size, size);
-  const x = w * (wide ? .43 : .48) - size * .52, y = (wide ? h * .93 : h * .86) - size + Math.sin(t * 1.5) * h * .002; c.drawImage(pad, x, y);
+  const x = w * (wide ? .70 : .48) - size * .52, y = (wide ? h * .93 : h * .86) - size + Math.sin(t * 1.5) * h * .002; c.drawImage(pad, x, y);
   if (orb) { const r = size * mix(.05, .062, Math.sin(t * 2.2) * .5 + .5), k = easeOut(phase(u, 0, .7)), ox = mix(x + size * .22, x + size * .80, k), oy = y + size * (.34 + Math.sin(t * 2) * .012); glow(c, ox, oy, r * 6, "255,222,140", .75); glow(c, ox, oy, r * 2.6, "255,246,214", .9); c.fillStyle = "#fffaf0"; c.beginPath(); c.arc(ox, oy, r, 0, TAU); c.fill(); c.lineWidth = r * .22; c.strokeStyle = "#ffdf97"; c.stroke(); }
   petals(c, w, h, t, 6); dusk(c, w, h);
 }
@@ -98,7 +98,7 @@ const shots = {
 // beat, u = seconds into it, t = seconds into the scene. `light`: the name the player gave it.
 export function drawGate(c, w, h, beat, u, t, { art, voice = true, seconds = {}, read = false, waiting = false, picked = -1, light = "", film = null }) {
   const b = BEATS[beat], spoken = b.voice ? seconds[b.voice] ?? b.line.text.length * .055 : .8, said = u - (b.say ?? 0), mouth = !b.line || beat === "light" ? 0 : voice && seconds[b.voice] || said > spoken ? mouthAt(MOUTHS[b.voice], said) : said > 0 ? [0, 1, 1, 0, 1, 2, 1, 0][Math.floor(said * 7) % 8] : 0;
-  c.save(); shots[SHOT[beat] || "face"](c, w, h, u, t, art, { mouth, blink: blinking(t, 2), film, high: beat === "tired" ? smooth(phase(u, 0, .8)) : 1 }); c.restore();
+  c.save(); shots[SHOT[beat] || "face"](c, w, h, u, t, art, { mouth, blink: blinking(t, 2), film, high: beat === "tired" ? smooth(phase(u, 0, 1.3)) : 1 }); c.restore();
   if (["used", "what", "fault", "torn", "kept", "behind", "light"].includes(beat)) flat(c, w, h, "#0a0820", .7 * (1 - phase(u, 0, .22)));
-  if (b.line && u >= b.say - .15) { const fill = s => s.replace("{light}", light); drawTalk(c, w, h, Math.max(0, said), { read, name: fill(b.line.name), text: fill(b.line.text), seconds: Math.max(.3, spoken * .92), voice, waiting, answers: waiting && b.answers ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : beat === "light" ? "#ffe7a8" : "#9fe4ff", appear: clamp01((u - b.say + .15) / .27) }); }
+  if (b.line && u >= b.say - .15) { const fill = s => s.replace("{light}", light); drawTalk(c, w, h, Math.max(0, said), { read, column: COLUMN, name: fill(b.line.name), text: fill(b.line.text), seconds: Math.max(.3, spoken * .92), voice, waiting, answers: waiting && b.answers ? b.answers : [], picked, accent: YOURS.has(beat) ? "#ffd27a" : beat === "light" ? "#ffe7a8" : "#9fe4ff", appear: clamp01((u - b.say + .15) / .27) }); }
 }

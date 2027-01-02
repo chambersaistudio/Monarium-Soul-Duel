@@ -172,14 +172,14 @@ const shots = {
   },
   close(c, w, h, u, t, art, state) {
     const wide = w > h, q = easeOut(phase(u, 0, 5)); sky(c, w, h, art, t, { fx: mix(.52, .56, q), fy: .52, zoom: 1.55, blur: true }); motes(c, w, h, t, 16);
-    const span = (wide ? h * 1.14 : h * .90) * 2720 / 1530 * mix(1, 1.06, q), bob = Math.sin(t * 1.3) * h * .002; drawFace(c, art.face, w * (wide ? .58 : .49) - (wide ? 0 : .025 * span) - w * .01 * q, h * (wide ? .45 : .415) + bob, span, t, state); wind(c, w, h, t, .35);
+    const span = (wide ? h * 1.14 : h * .90) * 2720 / 1530 * mix(1, 1.06, q), bob = Math.sin(t * 1.3) * h * .002; drawFace(c, art.face, w * (wide ? .73 : .49) - (wide ? 0 : .025 * span) - w * .01 * q, h * (wide ? .45 : .415) + bob, span, t, state); wind(c, w, h, t, .35);
     if (!wide) { const g = c.createLinearGradient(0, h * .74, 0, h * .885); g.addColorStop(0, "rgba(8,10,26,0)"); g.addColorStop(1, "rgba(8,10,26,1)"); c.fillStyle = g; c.fillRect(0, h * .74, w, h * .26); }
   },
   uvee(c, w, h, u, t, art, state) {
     const wide = w > h, q = easeOut(phase(u, 0, 4.5)), view = sky(c, w, h, art, t, { fx: wide ? .5 : .50, fy: .44, zoom: mix(1.10, 1.18, q) }), U = Math.min(w, h), sad = u > 2.55 && u < 4.6;
     // The light goes on rising behind her.
     const [rx, ry] = view.point([RIFT[0], RIFT[1] + .1]); soul(c, k => [mix(w * .18, rx, smooth(k)), mix(h * .72, ry, k)], phase(u, .1, 2.9), U, t, 1 - phase(u, 2.7, 3));
-    const tall = h * (wide ? .86 : .56), x = w * (wide ? .56 : .38), y = h * (wide ? .30 : .24) + Math.sin(t * 1.7) * h * .010; glow(c, x + tall * .05, y + tall * .25, tall * .62, "214,180,255", .42); uvee(c, art, sad || blinking(t, 2) ? 6 : 5, x, y, tall, t); motes(c, w, h, t, 22, "220,200,255"); wind(c, w, h, t, .25);
+    const tall = h * (wide ? .86 : .56), x = w * (wide ? .68 : .38), y = h * (wide ? .30 : .24) + Math.sin(t * 1.7) * h * .010; glow(c, x + tall * .05, y + tall * .25, tall * .62, "214,180,255", .42); uvee(c, art, sad || blinking(t, 2) ? 6 : 5, x, y, tall, t); motes(c, w, h, t, 22, "220,200,255"); wind(c, w, h, t, .25);
   },
   profile(c, w, h, u, t, art) {
     const wide = w > h, q = easeOut(phase(u, 0, 6)); if (u > 2.50 && u < 3.62) { // the rift itself
@@ -204,7 +204,7 @@ export function you(c, x, y, size, t, art, { mouth = 0, blink = false }) {
 Object.assign(shots, {
   you(c, w, h, u, t, art, state) {
     const wide = w > h, q = easeOut(phase(u, 0, 4)), size = (wide ? h * .98 : Math.max(h * .62, w * 1.25)) * mix(1, 1.05, q); sky(c, w, h, art, t, { fx: .24, fy: .46, zoom: mix(1.6, 1.66, q), blur: true }); glow(c, w * .86, h * .30, h * .5, "255,196,140", .30); motes(c, w, h, t, 18);
-    you(c, w * (wide ? .43 : .48) - size * .52 + w * .012 * q, (wide ? h * 1.01 : h * .80) - size + Math.sin(t * 1.5) * h * .002, size, t, art, state); wind(c, w, h, t, .35);
+    you(c, w * (wide ? .70 : .48) - size * .52 + w * .012 * q, (wide ? h * 1.01 : h * .80) - size + Math.sin(t * 1.5) * h * .002, size, t, art, state); wind(c, w, h, t, .35);
     if (!wide) { const g = c.createLinearGradient(0, h * .66, 0, h * .80); g.addColorStop(0, "rgba(8,10,26,0)"); g.addColorStop(1, "rgba(8,10,26,1)"); c.fillStyle = g; c.fillRect(0, h * .66, w, h * .34); }
   },
   // The last word is the player's, with their partner landing beside them.
