@@ -64,6 +64,7 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 - Whoever already stands there never walks in. The camera turns to them when they speak (`frame` in `v2/field.js`), and shows the player too if that fits. Only an `['enter', who]` line or somebody more than 320 units away walks in, from the side they are really on.
 - `late` in a beat is somebody who turns up after the fight. A show with `brings: true` lets them in (Dr. Ellis comes out of the station in `ellisOut`).
 - Nobody talks without standing on the map. Beaten people of the Order run and fade (`gruntsRun`).
+- That goes for the little light too (3.48): `lightAt` in a beat says where it floats (`'me'`: with the player), and `half: true` draws its other half at `BED`. The camera keeps both in the picture (`gather` in `v2/field.js`).
 
 ## The Pillars' teams (3.44)
 

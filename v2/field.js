@@ -3,7 +3,7 @@ import {fieldObjective,maximumHP} from "./campaign.js";
 import { LANDMARKS, canWalk } from "./world-art.js";
 import { mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, warmMap } from "./maps/scene.js";
-import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
+import { DOING, GATES, beatOf, castOf, PILLAR_POSTS, hasLight, lightSpot, otherHalf, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { CAST } from "./story/cast.js";
 import { SONG, note } from "./story/view.js";
@@ -14,7 +14,7 @@ import { anchorStage, stageSkin } from "./stages.js";
 import { person, personStill, stroller, creature, warmCreature } from "./media.js";
 import { STROLLERS, WalkOns } from "./story/walk-on.js";
 import { COMPANY, Company } from "./story/company.js";
-import { SHOWS, napping, needsOf, showsIn } from "./story/shows.js";
+import { BED, SHOWS, lying, napping, needsOf, showsIn } from "./story/shows.js";
 import { drawWalker, hasWalk, strideOf, walkHeight, warmWalk } from "./walkers.js";
 import { warmRest } from "./story/stagehand.js";
 import { findsOn } from "./items.js";
@@ -295,12 +295,14 @@ export class Field {
   restView() { return this.view(this.size.w, this.size.h, this.aim ? { ...this.aim, k: 1 } : { k: 0, z: 1 }); }
   // Turns the camera to somebody who is part of the scene, with the player in the picture too if that
   // fits. False when they are too far away to belong to it.
-  frame(p) {
+  frame(p, least = .74) {
     const gap = distance(p, this.pos); if (gap > SCENE) return false; const room = this.view(this.size.w, this.size.h, { k: 0, z: 1 }), tall = room.h > room.w ? .74 : .70;
-    const dx = Math.abs(p.x - this.pos.x) + 56, dy = Math.abs(p.y - this.pos.y) + 62, z = Math.min(1, room.w / dx, room.h * tall / dy), both = z >= .74, zoom = both ? z : .92;
+    const dx = Math.abs(p.x - this.pos.x) + 56, dy = Math.abs(p.y - this.pos.y) + 62, z = Math.min(1, room.w / dx, room.h * tall / dy), both = z >= least, zoom = both ? z : .92;
     // Halfway between the two, or on the speaker. Everything stays above the words.
     const x = both ? (p.x + this.pos.x) / 2 : p.x, y = (both ? (p.y + this.pos.y) / 2 : p.y) - 20 + room.h / zoom * (1 - tall) / 2; this.aim = { x, y, z: zoom }; return true;
   }
+  // The two halves are part of every line that is said next to them, so they stay in the picture.
+  gather() { if (!this.aim && this.save.story && otherHalf(this.save)) this.frame({ x: BED[0] - 9, y: BED[1] - 18 }, .58); }
   // Back to the player, when they or their light have something to say and aren't in the picture.
   frameMe() { const v = this.restView(); if (this.aim && !(this.pos.x > v.x + 12 && this.pos.x < v.x + v.w - 12 && this.pos.y - 44 > v.y && this.pos.y < v.y + v.h * (v.h > v.w ? .74 : .70))) this.aim = null; }
   // Everyone on the map as they are at this moment: standing, arriving or leaving.
@@ -341,7 +343,7 @@ export class Field {
   // Where the light is to the eye, whoever draws it.
   lightNow() { const s = [...this.scenes].reverse().find(s => s.def.orbAt); if (!s) return this.glowNow(); const [x, y] = s.def.orbAt(s.t, s.S); return { x, y }; }
   glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
-  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
+  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && otherHalf(this.save) ? ['luminox'] : []), warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
   finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
   glowHealed() { this.healed = this.time; [523, 659, 784, 1047].forEach((p, i) => setTimeout(() => note(p, .4, .035, "sine"), i * 90)); }
@@ -377,7 +379,8 @@ export class Field {
     if (this.save.rescued !== this.freed) { this.freed = this.save.rescued; for (const o of mapOf(this.map).objects) if (o.type === "cage") o.open = Boolean(this.freed); }
     const beat = this.tale(), story = this.save.story, task = beat && story.step === DOING && beat.map === this.map ? taskOf(beat) : null;
     const wantX = this.pos.x + (this.dir === "left" ? 13 : -13), wantY = this.pos.y - 43 + Math.sin(this.time * 2) * 3, pull = Math.min(1, dt * 4.2);
-    this.glow.x += (wantX - this.glow.x) * pull; this.glow.y += (wantY - this.glow.y) * pull;
+    const stays = lightSpot(this.save), to = stays ? [stays[0] + Math.cos(this.time * .8) * 4, stays[1] + Math.sin(this.time * 1.7) * 3] : [wantX, wantY], far = Math.hypot(to[0] - this.glow.x, to[1] - this.glow.y) > 260;
+    this.glow.x += (to[0] - this.glow.x) * (far ? 1 : pull); this.glow.y += (to[1] - this.glow.y) * (far ? 1 : pull);
     if (task && beat.chase) {
       const path = beat.chase.path, leg = Math.min(story.got.length, path.length - 1), [gx, gy] = path[leg]; this.runner ||= { x: gx, y: gy };
       const away = Math.hypot(gx - this.runner.x, gy - this.runner.y);
@@ -454,7 +457,7 @@ export class Field {
     this.camera = { x, y, scale };
     ctx.save();
     ctx.scale(scale, scale);
-    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...(this.napper() ? napping(this.time).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })) : []), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
+    const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...(this.napper() ? napping(this.time).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })) : []), ...(otherHalf(this.save) && !scenes.some(s => s.def.half) ? [{ x: BED[0], y: BED[1], paint: c => lying(c, this.time, otherHalf(this.save) === 'awake') }] : []), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
     if (!this.save.starter && this.map==="town") {
       chars.push(
         {

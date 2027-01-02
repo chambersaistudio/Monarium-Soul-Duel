@@ -74,4 +74,9 @@ export function stayersOf(save) {
 }
 // The light stays with the player from the night it falls until it leaves with Lucian.
 const FROM = BEATS.findIndex(b => b.id === 'scan'), UNTIL = BEATS.findIndex(b => b.id === 'five');
-export const hasLight = save => { const s = storyOf(save); return Boolean(s.light) && s.at >= FROM - 1 && s.at < UNTIL; };
+export const hasLight = save => { const s = storyOf(save); return Boolean(s.light) && (s.at >= FROM - 1 && s.at < UNTIL || !s.done && Boolean(BEATS[s.at]?.lightAt) && BEATS[s.at].map === save.map); };
+// In the last chapter it waits next to the one it belongs to. A beat's `lightAt` says where; 'me' is
+// with the player again.
+export function lightSpot(save) { const story = storyOf(save), beat = BEATS[story.at]; return !story.done && Array.isArray(beat?.lightAt) && beat.map === save.map ? beat.lightAt : null; }
+// Its other half next to Lucian: asleep, or standing once it has been woken up.
+export const otherHalf = save => { const story = storyOf(save), beat = BEATS[story.at]; return story.done || !beat?.half || beat.map !== save.map || story.step === WON ? null : beat.id === 'night' && story.step === DOING ? 'awake' : 'asleep'; };

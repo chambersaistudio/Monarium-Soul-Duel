@@ -6,7 +6,7 @@ import {AFTER} from '../v2/story/after.js';
 import {CAST,PILLARS} from '../v2/story/cast.js';
 import {SHOWS} from '../v2/story/shows.js';
 import {WalkOns} from '../v2/story/walk-on.js';
-import {castOf,stayersOf,storyFight,storyOf} from '../v2/story/engine.js';
+import {castOf,hasLight,lightSpot,otherHalf,stayersOf,storyFight,storyOf} from '../v2/story/engine.js';
 import {createCampaign,selectStarter} from '../v2/campaign.js';
 import {REGIONS} from '../v2/regions.js';
 import {BONDERS,bonderEncounter} from '../v2/bonders.js';
@@ -68,3 +68,12 @@ test('nobody talks without being there to see',()=>{
   for(const who of talkers([...(b.say||[]),...(b.won||[]),...(b.done||[]),...(b.seek?.each||[]).flat()]))assert.ok(here.has(who),b.id+': '+who+' talks from nowhere');
   if(b.late)assert.ok(Object.keys(shows).some(id=>shows[id].brings&&all(b).includes('"'+id+'"')),b.id+' never lets them in');}
 });
+test('the little light is in the picture whenever it speaks, and its other half lies next to Lucian',()=>{
+ const said=(lines:any[]):boolean=>lines.some(l=>l[0]==='light'||l[0]==='if'&&said(l[2])||l[0]==='ask'&&l[1].some((a:any)=>said(a[1])));
+ const on=(n:number,step=0)=>{const s:any=createCampaign(),st:any=storyOf(s);st.at=n;st.step=step;st.light='Nova';s.map=beats[n].map;return s;};
+ for(const [n,b] of beats.entries())if(said([...(b.say||[]),...(b.won||[]),...(b.done||[])])&&b.id!=='gate')assert.ok(hasLight(on(n)),b.id+': the light speaks but is not there');
+ const last=beats.findIndex(b=>b.id==='last');
+ assert.ok(Array.isArray(lightSpot(on(last))));assert.equal(otherHalf(on(last)),'asleep');
+ assert.equal(lightSpot(on(last+1)),null,'with the player again');assert.equal(otherHalf(on(last+1)),'asleep');assert.equal(otherHalf(on(last+1,1)),'awake');
+ assert.equal(otherHalf(on(last+1,2)),null,'the scenes after the duel draw it');
+ assert.equal(hasLight(on(last+2)),false,'it has gone home');});

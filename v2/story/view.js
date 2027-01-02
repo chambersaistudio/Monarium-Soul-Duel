@@ -30,6 +30,7 @@ export class StoryTalk {
     clearInterval(this.typing); this.typing = 0; const line = this.queue.shift(); if (!line) return this.close(); const [who, words] = line;
     if (who === 'show') { if (!this.field) return this.advance(); this.stage.replaceChildren(); this.el.classList.add('watch'); this.showing = performance.now(); this.field.play(words, () => { this.showing = 0; this.el.classList.remove('watch'); this.advance(); }); return; }
     if (who === 'fx') { this.effect(words); const hold = { rift: 1500, memory: 900, back: 700, join: 2600 }[words] || 600; this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, hold); return; }
+    this.field?.gather?.();
     const comer = CAST[who === 'enter' ? words : who];
     if (comer?.sprite && this.walkOns && !this.here.has(comer.sprite)) { this.here.add(comer.sprite); const wait = this.walkOns.enter(comer.sprite); if (wait > 0) { if (who !== 'enter') this.queue.unshift(line); this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, wait * 1000); return; } }
     if (comer?.sprite) this.walkOns?.look(comer.sprite);

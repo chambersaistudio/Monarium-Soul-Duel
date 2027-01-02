@@ -411,7 +411,7 @@ export const CHAPTERS = Object.freeze([
       done: [
         ['show', 'someoneAhead'],
         ['you', 'Somebody’s up there.'] ] },
-    { id: 'last', map: 'verge', at: [900, 330], goal: 'Go to Lucian', friend: [850, 372], cast: [['lucian', 916, 306]], say: [
+    { id: 'last', map: 'verge', at: [900, 330], goal: 'Go to Lucian', lightAt: [941, 246], half: true, friend: [850, 372], cast: [['lucian', 916, 306]], say: [
       ['lucian', 'It isn’t working. The two halves won’t join.'],
       ['lucian', 'They’re right next to each other, and nothing happens. I’ve checked everything nine times.'],
       ['if', 'withErix', [['erix', 'Luc.'], ['lucian', 'Erix? You got so tall.'], ['erix', 'You would have noticed if you ever came home.']]],
@@ -426,7 +426,7 @@ export const CHAPTERS = Object.freeze([
       won: [
         ['show', 'lucianLetsGo'],
         ['lucian', 'It’s… it’s breathing. It’s breathing by itself.'] ] },
-    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', auto: 400, friend: [850, 372], shake: true, cast: [['lucian', 916, 306]], say: [
+    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', lightAt: 'me', half: true, auto: 400, friend: [850, 372], shake: true, cast: [['lucian', 916, 306]], say: [
       ['show', 'luminoxRises'],
       ['lucian', 'Luminox! It’s me! It’s Lucian!'],
       ['lucian', '…It doesn’t know me.'],
