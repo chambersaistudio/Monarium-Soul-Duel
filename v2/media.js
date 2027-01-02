@@ -106,8 +106,20 @@ export function playClip(buffer, { volume = 1, loop = false, from = 0 } = {}) {
   const source = audioCtx.createBufferSource(), gain = audioCtx.createGain(); source.buffer = buffer; source.loop = loop; gain.gain.value = volume; source.connect(gain); gain.connect(audioCtx.destination); source.start(0, from);
   return (fade = .08) => { try { const now = audioCtx.currentTime; gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(.0001, now + fade); source.stop(now + fade + .02); } catch {} };
 }
+// The music goes or comes back little by little, for the way into a scene and out of it (creator, Jan 2).
+// An iPhone can't turn an audio tag down. There it stops when the sound of the scene takes over, and
+// starts its tune again from the beginning, out of a quiet moment, instead of bursting in halfway.
+let fading = 0;
+export function fadeMusic(level = 1, seconds = 1) {
+  clearInterval(fading); fading = 0; if (!track) { duckMusic(level); return; }
+  const own = track, had = own.volume, to = .23 * level; own.volume = had > .3 ? .2 : .5; const fixed = own.volume === had || Math.abs(own.volume - (had > .3 ? .2 : .5)) > .01; own.volume = had;
+  if (fixed) { if (level > 0 && ducked) try { own.currentTime = 0; } catch {} duckMusic(level); return; }
+  if (level > 0 && ducked) { own.volume = 0; ducked = false; if (enabled && !document.hidden) own.play().catch(() => {}); } const from = own.volume, start = performance.now();
+  fading = setInterval(() => { const k = Math.min(1, (performance.now() - start) / 1000 / Math.max(.05, seconds)); if (track !== own) { clearInterval(fading); fading = 0; return; } own.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k === 1) { clearInterval(fading); fading = 0; duckMusic(level); } }, 40);
+}
 // An iPhone ignores the volume of an audio tag, so there the music steps aside instead.
 export function duckMusic(level = 1) {
+  clearInterval(fading); fading = 0;
   const fixed = track && level < 1 && (track.volume = .5, track.volume !== .5);
   if (track) track.volume = .23 * level;
   const was = ducked; ducked = level === 0 || Boolean(fixed);

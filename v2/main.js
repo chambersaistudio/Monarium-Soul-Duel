@@ -74,7 +74,7 @@ import { GUARD, canGuard, guardOf } from "./guard.js";
 import { Duel } from "./duel.js";
 import { Thumbstick } from "./joystick.js";
 import { BattleLog, keep, logsEnabled, sendLogs, setLogs } from "./battle-log.js";
-import { creature, signatureSound, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
+import { creature, fadeMusic, signatureSound, moviesEnabled, setMovies, voicesEnabled, setVoices } from "./media.js";
 import { BurstMovie, GateScene, SummitScene, prepareBurst, prepareGate, prepareSummit, prepareWholeBurst } from "./cinema/player.js";
 import { hasMovie, MOVIES } from "./cinema/bursts.js";
 import { playerRank, rankBadge, standingRow } from "./standing.js";
@@ -90,7 +90,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.62";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.63";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -214,10 +214,15 @@ function cancelInput() {
 // The movies flash and cut quickly, so a device set to reduced motion skips them.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 function openMovie(make) {
-  const next = make(() => { movie = null; delete app.dataset.movie; last = performance.now(); });
+  const next = make(() => { const told = ["summit", "gate"].includes(movie?.kind); movie = null; delete app.dataset.movie; last = performance.now(); if (told) unveil(); });
   if (!next) return false;
-  cancelInput(); movie = next; app.dataset.movie = next.kind; return true;
+  cancelInput(); movie = next; app.dataset.movie = next.kind; veil.className = ""; return true;
 }
+// Into a told scene and out of it again the picture goes through a dark moment, and the music with it
+// (creator, Jan 2: "It's like an abrupt, immediate cut").
+const veil = document.createElement("div"); veil.id = "veil"; app.append(veil);
+const darken = () => new Promise(done => { fadeMusic(0, .45); veil.className = "down"; setTimeout(done, 460); });
+function unveil() { veil.className = "dark"; void veil.offsetWidth; veil.className = "up"; setTimeout(() => { if (veil.className === "up") veil.className = ""; }, 1300); }
 function drawBattle() {
   // Measured from the game itself, not from the glass: after a turn iOS can leave the page scrolled.
   const top = app.getBoundingClientRect().top, topOf = (selector, other) => { const box = screen.querySelector(selector)?.getBoundingClientRect(); return box?.height ? box.top - top : other; };
@@ -237,17 +242,17 @@ function burstMovie(actor) {
 // The first meeting on the terrace is a scene; after that he keeps it short.
 async function meetErix(record) {
   const fight = () => startBattle(save.active, record?.id || "uvee", "erix", record);
-  app.dataset.loading = "The Observation Terrace…";
+  await darken(); app.dataset.loading = "The Observation Terrace…";
   let art = null; try { art = await prepareSummit(save.avatar, partnerSkin(save, save.active)); } catch {}
-  delete app.dataset.loading; if (mode !== "field" || movie) return;
-  if (!art) { story("erix", "Erix", "That Monari of yours should have gone home a long time ago. Uvee. Take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
+  delete app.dataset.loading; if (mode !== "field" || movie) { unveil(); return; }
+  if (!art) { unveil(); fadeMusic(1); story("erix", "Erix", "That Monari of yours should have gone home a long time ago. Uvee. Take position.", fight, "Challenge Erix · Lv. " + record.level); return; }
   metErix = true; openMovie(end => new SummitScene(app, art, { done: () => { end(); fight(); } }));
 }
 // Lucian at the gate. The talk waits for it, and gets to know which answer was picked.
 StoryTalk.cinema = async id => {
   if (id !== "lucian" || calm.matches || movie) return null;
-  app.dataset.loading = "The gate…"; let art = null; try { art = await prepareGate(save.avatar); } catch {}
-  delete app.dataset.loading; if (!art || !talk || movie) return null;
+  await darken(); app.dataset.loading = "The gate…"; let art = null; try { art = await prepareGate(save.avatar); } catch {}
+  delete app.dataset.loading; if (!art || !talk || movie) { unveil(); fadeMusic(1); return null; }
   const { BEATS } = await import("./cinema/gate.js");
   return new Promise(seen => openMovie(end => new GateScene(app, art, { light: storyOf(save).light, done: choice => { end(); seen({ flag: BEATS.kept.picks[choice] || "" }); } })));
 };

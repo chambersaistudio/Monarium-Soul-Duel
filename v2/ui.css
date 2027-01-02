@@ -628,3 +628,7 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
 .battle-circle.ascend.off{opacity:.52;filter:saturate(.55)}
 .battle-circle.ascend.gathering{border-color:#dff0ff;background:radial-gradient(circle at 50% 25%,#7db8ff,#1d2c66 78%);box-shadow:0 0 0 3px #a9d2ff,0 0 24px #6fb2ff;transform:scale(1.05)}
 .battle-deck:has(.ascend.gathering) .energy #aura{background:linear-gradient(#eaf5ff,#6db4ff);box-shadow:0 0 10px #8fc6ff}
+
+/* The dark moment between the world and a told scene. Over the picture and the words, under nothing. */
+#veil{position:absolute;inset:0;z-index:70;background:#050510;opacity:0;pointer-events:none}
+#veil.down{opacity:1;transition:opacity .42s ease-in}#veil.dark{opacity:1}#veil.up{opacity:0;transition:opacity 1.15s ease-out}

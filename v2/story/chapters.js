@@ -362,7 +362,7 @@ export const CHAPTERS = Object.freeze([
         ['ellis', 'Listen carefully. Lucian is up at the gate, and he’s forcing it to stay open.', 'angry'],
         ['ellis', 'If it stays open much longer, we’ll never be able to close it. Our world and the world on the other side will crash together.', 'shock'],
         ['light', 'I have to talk to him.'] ] },
-    { id: 'lucian', map: 'town', at: [900, 306], goal: 'Go up to the gate', mood: 'night', red: true, shake: true, cast: [['lucian', 884, 278]], poses: { lucian: [['stand', 'up']] }, say: [
+    { id: 'lucian', map: 'town', at: [900, 306], stand: [908, 314, 'up'], goal: 'Go up to the gate', mood: 'night', red: true, shake: true, cast: [['lucian', 884, 278]], poses: { lucian: [['stand', 'up']] }, say: [
       // Told by v2/cinema/gate.js, word for word; these lines are for a device that skips movies.
       ['scene', 'lucian', [
         ['lucian', 'You must be exhausted. I’m sorry. I told my people to be careful with you.'],
@@ -375,9 +375,9 @@ export const CHAPTERS = Object.freeze([
         ['lucian', 'My partner Luminox saved my life, and it was torn in half.'],
         ['lucian', 'I’ve kept the other half alive with the energy I stole. I remember every Monari I took it from.'],
         ['ask', [['You hurt so many of them.', [['lucian', 'I know.'], ['lucian', 'I wish I could say I’d do it differently. But I couldn’t let Luminox die.']], 'blamedLucian'], ['You should have asked for help.', [['lucian', 'Who was I supposed to ask?'], ['lucian', '…I’m serious. I really didn’t know who to ask.']], 'askedLucian']]]
-      ]],
+      ], ['lucian', 'stand down']],
       ['light', 'Is it cold in there? For the other me?'],
-      ['lucian', 'Yes. I think it’s very cold.'],
+      ['lucian', 'Yes. I think it’s very cold.', 'spent'],
       ['show', 'lightChooses'],
       ['you', '{light}, wait!'],
       ['show', 'gateShuts'] ] },

@@ -32,7 +32,7 @@ export class StoryTalk {
     if (who === 'show') { if (!this.field) return this.advance(); this.stage.replaceChildren(); this.el.classList.add('watch'); this.showing = performance.now(); this.field.play(words, () => { this.showing = 0; this.el.classList.remove('watch'); this.advance(); }); return; }
     // A movie tells these lines itself. Where movies are off, or it will not load, they are read here.
     if (who === 'scene') { const plain = linesOf(this.save, line[2]), play = StoryTalk.cinema; if (!play) { this.queue.unshift(...plain); return this.advance(); } this.stage.replaceChildren(); this.el.classList.add('watch'); this.waiting = -1;
-      play(words).then(seen => { this.waiting = 0; this.el.classList.remove('watch'); if (!seen) this.queue.unshift(...plain); else if (seen.flag) storyOf(this.save).flags[seen.flag] = true; else this.queue.unshift(...plain.filter(l => l[0] === 'ask')); this.advance(); }); return; }
+      play(words).then(seen => { this.waiting = 0; if (line[3]) this.field?.feel(...line[3]); this.el.classList.remove('watch'); if (!seen) this.queue.unshift(...plain); else if (seen.flag) storyOf(this.save).flags[seen.flag] = true; else this.queue.unshift(...plain.filter(l => l[0] === 'ask')); this.advance(); }); return; }
     if (who === 'fx') { this.effect(words); const hold = { rift: 1500, memory: 900, back: 700, join: 2600 }[words] || 600; this.stage.replaceChildren(); this.waiting = setTimeout(() => { this.waiting = 0; this.advance(); }, hold); return; }
     this.field?.gather?.();
     const comer = CAST[who === 'enter' ? words : who];

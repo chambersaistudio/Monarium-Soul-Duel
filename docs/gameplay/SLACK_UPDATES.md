@@ -301,3 +301,5 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
 - Jan 2, 3.61, live. In Erix's and Lucian's scenes the words and the answers keep to a column at the left on a phone held sideways, and the faces are at the right (creator: "it's covering his face"). Where there is only something to choose, the empty box is gone. `talkLayout` in `v2/cinema/talk.js`, `tools/talk-box.test.ts`.
 
 - Jan 2, 3.62, live. A new move in landscape: the four moves stand in one clean column again, whatever the new move's text is like. Renzo keeps his normal look when the town is attacked (creator).
+
+- Jan 2, 3.63, live. Into Erix's and Lucian's scenes and out of them again the picture goes through a dark moment, and the music fades out and back in (creator: "abrupt, immediate cut"). iPhones can't turn a music tag down, so there the tune starts again from its quiet beginning. `fadeMusic` in `v2/media.js`, `darken`/`unveil` in `v2/main.js`. Lucian turns round to the player after his film.

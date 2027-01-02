@@ -2,7 +2,7 @@
 // and turns taps into "next", "skip", "voices off" and answers.
 import { clamp01 } from "../fx/kit.js";
 import { avatar as portraitOf } from "../data.js";
-import { creature, person, warmCreature, warmWalker, loadClip, playClip, duckMusic, voicesEnabled, setVoices, soundEnabled, setSound } from "../media.js";
+import { creature, person, warmCreature, warmWalker, loadClip, playClip, duckMusic, fadeMusic, voicesEnabled, setVoices, soundEnabled, setSound } from "../media.js";
 import { CUES, hasMovie, movieArt, movieLength, movieOpens, movieSound, drawBurstMovie, forgetStill } from "./bursts.js";
 import { loadBook } from "./flipbook.js";
 import { FILM_LEAVE, STALL, drawFilm, filmLength, filmOpens, filmSound, hasFilm, loadFilm } from "./film.js";
@@ -112,7 +112,7 @@ export class SummitScene {
   get waiting() { const b = this.script.beats[this.beat]; return Boolean(b.line) && !b.auto && this.u >= this.script.length(this.beat, this.art); }
   sound(name, volume = .7) { loadClip(SOUND + name + ".mp3").then(b => { if (!this.over) this.stops.push(playClip(b, { volume })); }); }
   update(dt) {
-    this.t += dt; this.u += dt; const b = this.script.beats[this.beat];
+    this.t += dt; if (this.leaving >= 0) { this.leaving += dt; if (this.leaving >= this.away) this.close(); return; } this.u += dt; const b = this.script.beats[this.beat];
     while (this.cues.length && this.u >= this.cues[0][1]) this.sound(this.cues.shift()[0]);
     if (b.line && !this.spoken && this.u >= (b.say ?? 0)) { this.spoken = true; this.controls.say(b.line.name + ": " + b.line.text); if (b.voice && SECONDS[b.voice] && voicesEnabled() && !(this.art.mute && this.script.yours.has(this.beat))) { const asked = this.beat; loadClip(VOICE + b.voice + ".mp3").then(clip => { if (!this.over && this.beat === asked && voicesEnabled()) this.stopVoice = playClip(clip, { volume: 1 }); }); } }
     if (this.picked >= 0 && this.t >= this.pickedAt + .32) { this.enter(b.next[this.picked]); return; }
@@ -123,11 +123,15 @@ export class SummitScene {
   // One tap shows the whole line; the next one moves on.
   tap() { const b = this.script.beats[this.beat]; if (this.t < .4 || !b.line) return; if (this.script.yours.has(this.beat) && this.u > .5) return this.next(); if (b.auto || b.answers && (this.waiting || b.quick !== undefined)) return; if (this.waiting) this.next(); else if (this.u > (b.say ?? 0) + .15) { this.stopVoice?.(); this.u = this.script.length(this.beat, this.art); } }
   toggleVoice() { const on = !voicesEnabled() || !soundEnabled(); setVoices(on); if (on && !soundEnabled()) setSound(true); if (!on) this.stopVoice?.(); }
-  finish() { if (this.over) return; this.over = true; this.stopVoice?.(.15); this.air(.4); this.stops.forEach(stop => stop(.3)); duckMusic(1); this.controls.remove(); this.done?.(this.choice); }
+  // Out of a scene the picture goes dark while its sound dies away. The world then comes back out of that
+  // dark (`unveil`, main.js) with its own music. Skipping does the same, only quicker.
+  finish(quick = this.t < this.away + 1) { if (this.over) return; this.over = true; this.away = quick ? .35 : .95; this.leaving = 0; this.stopVoice?.(.15); this.air(this.away + .5); this.stops.forEach(stop => stop(this.away + .2)); this.controls.remove(); }
+  close() { if (this.closed) return; this.closed = true; fadeMusic(1, 1.6); this.done?.(this.choice); }
   draw(c, w, h) {
     const b = this.script.beats[this.beat], voice = voicesEnabled() && soundEnabled(), answers = this.asking ? b.answers : [], place = talkLayout(w, h, answers.length, b.line?.text || "", false, this.script.column), talking = b.line && !this.read && this.u >= (b.say ?? 0) - .15;
     this.script.draw(c, w, h, this.beat, this.u, this.t, { art: this.art, voice, seconds: SECONDS, read: this.read, waiting: this.waiting, picked: this.picked, ...this.extra }); drawSkip(c, w, h, this.t, clamp01((this.t - .8) / .5));
-    this.controls.button("skip", "Skip the scene", place.skip, () => this.finish()); const m = place.mic, r = Math.max(m.r, 22);
+    const dark = Math.max(1 - clamp01(this.t / .45), this.leaving >= 0 ? clamp01(this.leaving / (this.away * .9)) : 0); if (dark > 0) { c.fillStyle = `rgba(5,5,16,${dark})`; c.fillRect(0, 0, w, h); } if (this.over) return;
+    this.controls.button("skip", "Skip the scene", place.skip, () => this.finish(true)); const m = place.mic, r = Math.max(m.r, 22);
     this.controls.button("voice", voice ? "Turn voices off" : "Turn voices on", talking ? { x: m.x - r, y: m.y - r, w: r * 2, h: r * 2 } : null, () => this.toggleVoice());
     for (let i = 0; i < 3; i++) this.controls.button("answer" + i, answers[i] || "Answer", answers[i] ? place.answers[i] : null, () => this.answer(i));
   }
@@ -138,5 +142,5 @@ export const prepareGate = avatar => Promise.all([load(avatar === "player" ? GAT
 export class GateScene extends SummitScene {
   constructor(host, art, { done, auto = false, light = "" } = {}) { super(host, art, { done, auto }, LUCIAN); this.extra = { light, film: art.film }; if (art.film) this.sound(filmSound("lucian"), .9); }
   tap() { if (this.beat === "film" || this.beat === "hold") return; super.tap(); }
-  finish() { super.finish(); this.art.film?.close(); }
+  close() { super.close(); this.art.film?.close(); }
 }
