@@ -577,3 +577,13 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
  #overlay .swap-step{font-size:14.5px;margin-bottom:7px;gap:7px}.swap-step>b{width:22px;height:22px;font-size:13px}.pick-kinds button{min-height:32px;font-size:13px}.library-side{padding-top:6px}.pick-rows{gap:6px}.pick-use{width:56px;font-size:13px}
 }
 @media(orientation:portrait){.mvs.four .mv{gap:7px;padding-right:3px}.mvs.four .mv-band{width:36px}.mvs.four .chips{flex-wrap:nowrap}.mvs.four .chip{height:20px;font-size:12px;padding-right:6px}.pick-row>.mv .mv-more{display:none}.pick-row>.mv{gap:8px;padding-right:4px}.pick-row>.mv .mv-band{width:42px}.pick-row .chips{gap:4px;flex-wrap:nowrap}.pick-row .chip{height:22px;font-size:12.5px;padding-right:7px}.pick-row .chip:has(b:empty){padding:0 3px}.pick-row .chip-gives{display:none}.pick-use{width:58px}}
+/* The numbers of a move stay on one line (creator, Jan 1). Letters come out a little wider on a real
+   iPhone than here, so a row that only just fits here wraps there and pushes the name out of the card.
+   Leave room for it. Only what a move can leave behind may take a second line. */
+.mv .chips:not(:has(.chip-gives)){flex-wrap:nowrap}.mv .chip{flex:none}.mv-body{align-content:safe center}.mv .chips:has(.chip-gives){row-gap:3px}
+@media(orientation:landscape) and (max-height:520px){
+ .split-learn .mv{gap:7px;padding-right:5px}.split-learn .mv-band{width:38px}.split-learn .mv .chips{gap:3px;flex-wrap:nowrap}.split-learn .mv .chip{padding-right:5px;gap:3px}.split-learn .mv-more{width:21px;height:21px;font-size:12px}
+ .learn-hero{grid-template-columns:50px minmax(0,1fr);margin-bottom:7px}.learn-hero img{width:50px;height:50px}#overlay .learn-hero h2{font-size:17px;margin:3px 0 0}
+ .split-learn .mv-full .chips{gap:4px}.split-learn .mv-full .chip{height:21px;font-size:12px;padding-right:7px}.split-learn .mv-full .mv-how{padding:6px 8px}
+}
+@media(max-width:380px) and (orientation:portrait){.mv{gap:7px;padding-right:5px}.mv-band{width:42px}.mv .chips,.pick-row .chips{gap:3px}.mv .chip,.pick-row .chip{height:21px;font-size:11.5px;padding-right:5px;gap:3px}.mv .chip i{width:16px;height:16px}.pick-row>.mv{gap:6px;padding-right:2px}.pick-row>.mv .mv-band{width:34px}.pick-row{gap:5px}.pick-use{width:50px;font-size:13px}}

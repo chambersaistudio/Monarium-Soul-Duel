@@ -69,3 +69,5 @@ On a phone held sideways nothing is full width. Each window has its own width in
 ## Changing moves (3.43)
 
 `movePickerView` in `v2/rpg-views.js`, opened by "Change moves" or by tapping a move in battle. Step 1 shows the four slots, one picked. Step 2 lists every other known move with a "Use" button; tapping the card itself opens the move, with "Use in slot N" and the back button. The filter (All, Physical, Special, Support) only appears for long lists. The partner page lists only the moves still to learn. `tools/change-moves.test.ts` checks it.
+
+Letters come out slightly wider on a real iPhone than in Chromium. A row that only just fits wraps there, so leave room: check with `letter-spacing:.35px` on the chips. The numbers on a move card never wrap (3.46).
