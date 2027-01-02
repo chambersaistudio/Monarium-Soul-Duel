@@ -293,3 +293,5 @@ Posted: https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p179877351425401
 
 - Jan 2, 3.58, live. The last scenes in the Quiet Between are placed anew (creator): Luminox is in the middle of the circle, Lucian stands right behind it and the player in front, so every look Lucian has goes to Luminox. A beat can now give the player a place of their own (`stand` in `chapters.js`, `takeStand` in `field.js`), and the camera keeps all three in the picture through the talks and scenes.
   Posted (3.56 to 3.58 together): https://chambersaistudio.slack.com/archives/C0CMEQRLUJX/p1798885706391939
+
+- Jan 2, 3.59, live. The open ways to Ember Crown and to the Moonwell covered Cade and Zyren (creator). Both ways now stand in a stone arch of their own beside the terrace: `secret` and `arch` in `v2/maps/plans.js`, the last light of the fen in `v2/secrets.js`. `tools/secrets.test.ts` checks that nobody stands at an open way on any map.

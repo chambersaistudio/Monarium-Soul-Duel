@@ -76,3 +76,13 @@ test("after an errand nobody talks across the map: both walk, meet in the open a
       const v = f.restView(); for (const p of [f.pos, them]) assert.ok(p.x > v.x && p.x < v.x + v.w && p.y - 50 > v.y && p.y < v.y + v.h * .8, `${id} ${x},${y} in the picture`);
     } }
 });
+
+// Cade stood behind the open way to Ember Crown and nobody could see him (creator, Jan 2).
+test("nobody stands behind or in front of an open way", async () => {
+  const { PILLAR_POSTS } = (await import("../v2/story/engine.js")) as any, { BEATS } = (await import("../v2/story/chapters.js")) as any, { PLANS } = (await import("../v2/maps/plans.js")) as any;
+  for (const map of Object.keys(SECRETS)) {
+    const { marks, npcs } = PLANS[map], [dx, dy] = marks.secret;
+    const folk = [...(PILLAR_POSTS[map] || []), ...(npcs || []).map(([who, mark]: any) => [who, ...marks[mark]]), ...BEATS.filter((b: any) => b.map === map).flatMap((b: any) => [...(b.cast || []), ...(b.late || []), ...(b.friend ? [["friend", ...b.friend]] : [])])];
+    for (const [who, x, y] of folk) assert.ok(Math.abs(x - dx) >= 50 || y < dy - 75 || y > dy + 70, `${map}: ${who} is at the way`);
+  }
+});

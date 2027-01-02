@@ -16,7 +16,7 @@ export const SECRETS = Object.freeze({
     riddle: "There are four old sunstones in this meadow. “Begin where the sun gets up. Go on to where it stands at noon. Then to where it goes to bed. And end where it never goes at all.”", wrong: "The stones go dark again. That’s not the way the sun walks.", each: ["The stone in the east glows.", "The stone in the south glows too.", "Three stones. Where does the sun never go?"] },
   ridge: { to: "crown", way: "fire", look: "fire", spots: [[190, 700], [980, 780], [652, 236], [320, 260]], time: 48,
     riddle: "Four fire bowls stand on this mountain. When the first one burns, you have 48 seconds to light the other three. Running helps.", each: ["The fire is burning. Run!", "Two fires. Keep going!", "Three! One more!"], wrong: "The first fire went out, and it took the others with it. Try again." },
-  fen: { to: "moonwell", way: "wisp", look: "wisp", spots: [[604, 640], [500, 655], [330, 610], [240, 640], [500, 640], [585, 430], [630, 250], [820, 332], [868, 236]],
+  fen: { to: "moonwell", way: "wisp", look: "wisp", spots: [[604, 640], [500, 655], [330, 610], [240, 640], [500, 640], [585, 430], [630, 250], [820, 332], [940, 344]],
     riddle: "A little piece of moonlight got lost in the fen. It’s afraid of the dark, but it will fly ahead if somebody walks with it. Bring it home to this arch.", each: ["The little light flies ahead of you. Follow it!"] },
 });
 export const secretOf = map => SECRETS[map] || null;
