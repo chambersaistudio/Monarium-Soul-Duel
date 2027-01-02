@@ -622,3 +622,9 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
 .more-below{position:absolute;z-index:8;translate:-100% -100%;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 15px 4px 10px;border:2px solid #fff1c4;border-radius:20px;background:linear-gradient(#ffe39a,#f2b63c);color:#2b1a05;font:400 15px/1 var(--display);box-shadow:0 4px 14px #000a;cursor:pointer;transition:opacity .2s;animation:more-below 1.5s ease-in-out infinite}
 .more-below svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.more-below.is-off{opacity:0;pointer-events:none}
 @keyframes more-below{50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.more-below{animation:none}}
+
+/* Charging Aura: the Ascend button is dimmed instead of switched off, because holding it does something. */
+.battle-circle.ascend{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.battle-circle.ascend.off{opacity:.52;filter:saturate(.55)}
+.battle-circle.ascend.gathering{border-color:#dff0ff;background:radial-gradient(circle at 50% 25%,#7db8ff,#1d2c66 78%);box-shadow:0 0 0 3px #a9d2ff,0 0 24px #6fb2ff;transform:scale(1.05)}
+.battle-deck:has(.ascend.gathering) .energy #aura{background:linear-gradient(#eaf5ff,#6db4ff);box-shadow:0 0 10px #8fc6ff}

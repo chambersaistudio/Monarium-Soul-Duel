@@ -56,6 +56,8 @@ import { drawTwinAura, drawRiders, drawTwinHit, drawTwinShot } from "./fx/twin.j
 import { actionPose, bodyId, restPose, choreographed, scrapesOf, trackFor, whirling } from "./choreo.js";
 import { drawScrape } from "./fx/scrape.js";
 import { auraRegen, auraPace, startingAura } from "./aura.js";
+import { GATHER, gathering, startGather, stopGather, tickGather, whyNotGather } from "./gather.js";
+import { drawGather } from "./fx/gather.js";
 import { GUARD, canGuard, drawGuardBar, freshGuard, guardOf, guardWear, lowered, tickGuard } from "./guard.js";
 import { length, roll } from "./exact.js";
 import { drawPrison } from "./fx/quake.js";
@@ -141,9 +143,9 @@ export class Duel {
   set sync(value) { this.p.burst = value; }
   get stepLock() { return this.p.stepLock; }
   set stepLock(value) { this.p.stepLock = value; }
-  ready(actor) { return !this.loading && !this.over && actor.hp > 0 && !actor.act && actor.lock <= 0 && !helpless(actor); }
+  ready(actor) { return !this.loading && !this.over && actor.hp > 0 && !actor.act && !actor.gather && actor.lock <= 0 && !helpless(actor); }
   // Ready, or able to go straight on from what it is doing (flow.js).
-  free(actor, input) { if (caged(actor) && input !== "guard") return false; return this.ready(actor) || !this.loading && !this.over && actor.hp > 0 && actor.lock <= 0 && !helpless(actor) && Boolean(follows(actor.act, input, actor.techniques[/^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1])); }
+  free(actor, input) { if (actor.gather || caged(actor) && input !== "guard") return false; return this.ready(actor) || !this.loading && !this.over && actor.hp > 0 && actor.lock <= 0 && !helpless(actor) && Boolean(follows(actor.act, input, actor.techniques[/^tech[0-3]$/.test(input) ? Number(input.slice(4)) : -1])); }
   // A tap that comes a moment too early is kept, not lost.
   waits(actor, input) { const act = actor.act; return !(caged(actor) && input !== "guard") && !this.loading && !this.over && actor.hp > 0 && !helpless(actor) && Boolean(act ? !act.hover && act.move !== "signature" : actor.lock > 0 && actor.lock <= FLOW.hold) && this.affords(actor, input); }
   affords(actor, input) {
@@ -304,11 +306,17 @@ export class Duel {
     this.cancelCharge(side); hands.guardHeld = false;
     const index = bench.findIndex(f => f.hp > 0);
     const [incoming] = bench.splice(index, 1);
-    out.aloft = null; if (out.awake) out.awake.left = 0, this.tickAwake(out, 0), out.morph = null; bench.push(out); this[side] = incoming; this.openGift(incoming);
+    out.aloft = null; out.gather = null; if (out.awake) out.awake.left = 0, this.tickAwake(out, 0), out.morph = null; bench.push(out); this[side] = incoming; this.openGift(incoming);
     this.watch("word", "relay", incoming, incoming.id);
     hands.swapLock = 4; incoming.lock = .4; this.started = true; if (this.versus) this.rosterRevision++;
     this.label = "Soul Relay · " + monari[incoming.id].name; this.labelLeft = .9;
     this.tone(370, 670, .25, "sine"); return true;
+  }
+  // Holding Ascend draws Aura in, letting go stops it (gather.js). Says why when it can't.
+  gather(on, side = "p") {
+    const actor = this[side], hands = this.hands[side]; if (!on) return stopGather(actor);
+    if (!this.gathers || this.versus || !this.ready(actor) || caged(actor) || hands.charging) return false; const why = whyNotGather(actor); if (why) { if (this.mine(actor)) this.events.hint?.(why); return false; }
+    this.cancelCharge(side); hands.guardHeld = false; hands.queued = null; this.started = true; this.keepHabit(actor, ""); startGather(actor); this.label = monari[actor.id].name + " charges its Aura"; this.labelLeft = 1; return true;
   }
   beginCharge(side = "p") {
     const actor = this[side], hands = this.hands[side];
@@ -590,7 +598,7 @@ export class Duel {
     const stale = COMBAT.stale[action.habit || 0], punish = action.punish ? COMBAT.punish : 1;
     // Carry fractional combo damage, rather than rounding every tap upward.
     const total = value * extras * damageScale(actor, target, attackStat, defenseStat) * COMBAT.pace * modifier * (critical ? 1.4 : 1) * (action.leap ? SKY.leap : 1) * (counter ? COMBAT.counterDamage : 1) * stale * punish * chainShare(action) * (special && action.astral ? ASTRAL_BLOOM.specialDamage : 1);
-    action.damageRemainder = (action.damageRemainder ?? 0) + total * weight;
+    const caught = gathering(target); action.damageRemainder = (action.damageRemainder ?? 0) + total * weight * (caught ? GATHER.hurt : 1);
     value = Math.floor(action.damageRemainder);
     action.damageRemainder -= value;
     const seen = { element: facts.element, category: facts.category, sky: this.skyType, ground: this.ground?.type || "", bonus: action.bonus, taken, critical, counter, weight, raw: total * weight, carried: value, sync: actor.rhythm, blocked: false, perfect, guardBonus: 1, habit: action.habit || 0, punish: action.punish };
@@ -631,6 +639,7 @@ export class Duel {
     const shown=value;
     if(target.practice?.infiniteHP)value=0;
     if (value >= target.hp && target.hp > 0 && this.react(target, "faint", actor, action).survive) value = target.hp - 1;
+    if (caught) { stopGather(target, { hit: true }); this.pop.push({ x: combatPose(target).x, text: "CAUGHT!", life: 1, color: "#ffe6a5", low: true }); }
     const hpBefore = target.hp; target.hp = Math.max(0, target.hp - value);
     if (!blocked && beatDown(target, shown)) { this.watch("word", "landed", target); this.pop.push({ x: combatPose(target).x, text: "LANDED!", life: 1.1, color: "#ffe6a5" }); target.open = Math.max(target.open, .9); }
     this.watch("hp", target, target.hp - hpBefore, "hit"); this.watch("hit", actor, target, action, { ...seen, shown });
@@ -759,6 +768,8 @@ export class Duel {
       if (a.returning && !a.pinned) { a.returning.t += dt; if (a.returning.t >= .3) a.returning = null; }
       tickBoosts(a, dt); a.stageLock = Math.max(0, a.stageLock - dt); a.exhausted = Math.max(0, a.exhausted - dt);
       tickGuard(a, dt);
+      if (a.gather && a.hp > 0 && Math.floor(a.gather.t * 5) !== Math.floor((a.gather.t - dt) * 5)) this.tone(150 + 260 * a.aura / a.auraMax, 210 + 380 * a.aura / a.auraMax, .24, "triangle", .035);
+      if (tickGather(a, dt)) { this.tone(520, 1040, .22, "sine", .07); this.pop.push({ x: combatPose(a).x, text: "AURA CHARGED", life: .9, color: "#bfe0ff", low: true }); }
       a.aura = Math.min(a.auraMax, a.aura + dt * auraRegen(monari[a.id].stats.aura) * auraPace(a, dt) * (a.drained > 0 ? 0 : 1) * stageRegen(a) * steadyBonus(a, "regen", this.skyType) * (this.chilled(a) ? WEATHER.snow.chill.regen : 1));
       const mending = a.hp > 0 && (a === this.p || a === this.e) ? steadyBonus(a, "mend", this.skyType) : 0;
       if (mending) { a.mend += a.max * mending * healShare(a) * dt; const n = Math.floor(a.mend); a.mend -= n; const was = a.hp; a.hp = Math.min(a.max, a.hp + n); this.watch("hp", a, a.hp - was, "mend"); }
@@ -992,7 +1003,7 @@ export class Duel {
     }
     if (actor.act) return actionPose(who, actor.act, actor.basicCount);
     return restPose(who, { clock: this.clock, side, air: flying(actor), hurt: actor.conditions?.stun?.prison ? .2 : actor.conditions?.sleep?.left > 0 ? Math.max(.12, actor.hurt) : actor.hurt, reeling: actor.returning && !actor.returning.back ? actor.returning.t : -1, hopping: actor.returning?.back ? actor.returning.t / .3 : -1,
-      charging: this.chargeOf(actor) });
+      charging: this.chargeOf(actor), gathering: actor.gather?.t ?? -1 });
   }
   // What the eye sees of a shot: a straight line out of the mouth, the palm or the tail that
   // threw it, to the body it is aimed at. A big Monari aims down at a small one. What it can
@@ -1211,6 +1222,7 @@ export class Duel {
       if (act && ghostly(actor)) act.fade = (act.fade ?? 1) * (.40 + .08 * Math.sin(this.clock * 5));
       if (act && grip?.squeeze) { act.sx *= grip.squeeze; act.sy *= 2 - grip.squeeze; }
       const posed = act && !this.artFrames?.[clip] ? creature(skin, act.clip, act.frame) : null;
+      if (actor.gather && !away) drawGather(ctx, x, horizon, actorSize, monari[actor.id].color, actor.gather.t, this.clock, false);
       if (posed) {
         const at = { actor, x, y: grounded(actor) && !grip && !away ? horizon : y, dir, tilt, size: actorSize, ground: horizon };
         if (actor.morph) {
@@ -1218,6 +1230,7 @@ export class Duel {
           drawMorph(ctx, { morph: actor.morph, color: monari[actor.id].color, x, ground: horizon, size: shown, height: h, paint: (c, grow) => this.drawPose(c, old || posed, act, { ...at, size: shown * grow }) });
         } else this.drawPose(ctx, posed, act, at);
         if (gateX !== undefined) ctx.restore();
+        if (actor.gather && !away) drawGather(ctx, x, horizon, actorSize, monari[actor.id].color, actor.gather.t, this.clock, true);
         if (this.chargeOf(actor) >= 0) this.drawCharge(ctx, x, y, size, this.chargeOf(actor));
         continue;
       }

@@ -421,7 +421,7 @@ function winPose(show, won) {
   return compose(pose, { sx: 1 + (i ? .11 : .02) * Math.exp(-age * 9), sy: 1 - (i ? .04 : 0) * Math.exp(-age * 9) + .010 * Math.sin(won * 4) });
 }
 // Every state outside an action: ready, charging, hurt, knocked out, cheering.
-export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1, hopping = -1, down = -1, won = -1, side = 0, air = false } = {}) {
+export function restPose(id, { clock = 0, charging = -1, gathering = -1, hurt = 0, reeling = -1, hopping = -1, down = -1, won = -1, side = 0, air = false } = {}) {
   const s = tracksOf(id);
   if (!s) return null;
   const lift = s.floats ? .035 + .02 * Math.sin(clock * 2.1 + side) : 0;
@@ -437,6 +437,8 @@ export function restPose(id, { clock = 0, charging = -1, hurt = 0, reeling = -1,
   }
   // Let go by somebody who had pulled it in: it jumps back to its own mark.
   if (hopping >= 0) return compose(s.dodge, { dy: lift + .07 * Math.sin(Math.PI * clamp(hopping)), rot: -.08 * Math.sin(Math.PI * clamp(hopping)) });
+  // Drawing its Aura in (gather.js): it plants its feet, sinks a little and shakes with it.
+  if (gathering >= 0) { const k = easeOut(clamp(gathering / .35)), pulse = Math.sin(clock * 9); return compose(s.ready, { dx: .006 * k * Math.sin(clock * 74), sx: 1 + (.045 + .014 * pulse) * k, sy: 1 - (.055 + .016 * pulse) * k, dy: lift }); }
   if (charging >= 0) {
     const k = clamp(charging / .43);
     return compose(s.charge, { dx: -.04 * k + (k === 1 ? .006 * Math.sin(clock * 90) : 0), sx: 1 + .05 * k, sy: 1 - .07 * k, dy: lift });

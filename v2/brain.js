@@ -22,6 +22,7 @@ import { canGuard, guardOf } from "./guard.js";
 import { canCatch, caged } from "./conditions.js";
 import { conditionOf } from "./gives.js";
 import { awakeningOf, whyNotAwaken } from "./awaken.js";
+import { whyNotGather } from "./gather.js";
 
 export const SKILL = Object.freeze({
   0: { tell: .95, pause: [.90, 1.5], notice: .06, react: .45, punish: .05, smart: .05, answer: .10 },
@@ -170,6 +171,10 @@ export function think(d, dt) {
     if (b.flock !== foe.act || b.shadow !== shadow.n) Object.assign(b, { flock: foe.act, shadow: shadow.n, swats: d.random() < Math.min(.8, rule.notice * 1.15) });
     if (b.swats) { if (shadow.wait <= .17 && swatNow(foe.act)) d.startAction(me, "strike"); return; }
   }
+  // Drawing Aura in: it lets go when something comes at it and it notices, or when it has enough for two moves.
+  if (me.gather) { const danger = foe.act && !["step", "guard"].includes(foe.act.move); if (danger && b.saw !== foe.act) { b.saw = foe.act; if (d.random() < rule.notice) d.gather(false, "e"); } else if (me.aura >= me.auraMax * .62) d.gather(false, "e"); return; }
+  // Somebody else is doing it: that is the moment to go.
+  if (foe.gather && foe.gather.t > rule.react && d.ai < 10 && b.rush !== foe.gather) { b.rush = foe.gather; if (d.random() < rule.punish + .15) d.ai = Math.min(d.ai, .05); }
   // A test or a lesson parks the opponent by giving it a very long wait.
   if (d.ai < 10 && d.ready(me) && defend(d, rule)) return;
   if (d.tellLeft > 0) {
@@ -200,5 +205,6 @@ export function think(d, dt) {
     if (counters.length && d.random() < .5) d.startAction(me, counters[d.beat % counters.length]); else d.startAction(me, "guard");
     d.ai = .35; return;
   }
+  if (d.gathers && d.skill > 0 && !foe.act && me.aura < me.auraMax * .40 && me.burst < 100 && !whyNotGather(me) && d.random() < .30 + .14 * d.skill) { if (d.gather(true, "e")) { d.ai = .3; return; } }
   d.tell = choose(d, rule); d.tellLeft = rule.tell * (.85 + .3 * d.random());
 }

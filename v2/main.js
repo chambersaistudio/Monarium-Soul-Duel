@@ -25,6 +25,7 @@ import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView
 import {menuView,ranksView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
 import {goesOn,newVersion,reloadFor} from "./fresh.js";
 import {fitSheet,keepFitting} from "./fit.js";
+import {GATHER,whyNotGather} from "./gather.js";
 import {isAdmin,launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
@@ -89,7 +90,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.59";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.60";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -204,6 +205,7 @@ function cancelInput() {
   stick.reset();
   paintStick();
   press = null;
+  dropAscend();
   duel?.cancelCharge();
   duel?.holdGuard(false);
   document.querySelectorAll(".held").forEach((e) => e.classList.remove("held"));
@@ -1131,6 +1133,8 @@ function startBattle(id, enemy, kind, record=null) {
   );
   openLog(duel,record);
   duel.encounterRecord=record;
+  // Charging Aura is being tried out by the people who make the game first (creator, Jan 2).
+  duel.gathers=mayGather()&&kind!=="online"&&!training;
   if(training){const lesson=duel;lesson.coach=new Coach(lesson,app,()=>setTimeout(()=>{if(duel===lesson)endTraining(true);},700));}
   if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||({ridge:"ridge",fen:"fen",verge:"verge"})[homeOf(save.map)]||"";}
   if(record?.title)duel.e.title=record.title;if(record?.story)duel.storyBeat=record.story;
@@ -1238,9 +1242,9 @@ function renderBattleHUD() {
     '<div class="techs">' + duel.p.techniques.map((t, i) =>
       '<button class="attack-key technique" data-attack="tech' + i + '" aria-label="' + t.name + ', '+moveClassification(t).element+', '+moveClassification(t).category+', ' + MOVE_TYPES[moveType(m, t)].label + ', ' + t.cost + ' Aura"><span class="slot-number">' + (i + 1) + '</span>' + moveBadge(t) + '<strong' + (t.name.length > 16 ? ' class="long"' : '') + '>' + t.name + '</strong><span class="key-type">' + typeIcon(moveType(m, t)) + '<small data-cost="' + i + '">' + t.cost + ' Aura</small></span></button>'
     ).join("") + '</div></div>' +
-    '<div class="relay-controls">' + (climbs(duel.p) ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>Ready</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
+    '<div class="relay-controls">' + (climbs(duel.p) || duel.gathers ? '<div class="stage-controls"><button class="battle-circle ascend" data-do="ascend" aria-label="Ascend to the next stage">' + icon("up") + icon("down") + '<strong>Ascend</strong><small>Ready</small></button><button class="stage-back" data-do="revert" aria-label="Step back a stage" hidden>' + icon("down") + '</button></div>' : '') +
     '<button class="orb-fire" data-attack="fire" hidden><span class="orb-row"></span><strong>Tap to fire!</strong><small></small><i><b></b></i></button>' +
-    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (climbs(duel.p) ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch to ' + (duel.bench.length ? monari[duel.bench[0].id].name : 'another partner') + '" ' + (duel.bench.length ? '' : 'disabled') + '>' + (duel.bench.length ? '<img class="next-face" src="' + portrait(stageSkin(duel.bench[0].id, duel.bench[0].stage)) + '" alt="">' : icon("crest")) + '<strong>Relay</strong></button></div></div>';
+    '<button class="battle-circle relay"' + (duel.bench.length ? '' : (climbs(duel.p) || duel.gathers ? ' style="display:none"' : ' style="visibility:hidden"')) + ' data-do="relay" aria-label="Relay: switch to ' + (duel.bench.length ? monari[duel.bench[0].id].name : 'another partner') + '" ' + (duel.bench.length ? '' : 'disabled') + '>' + (duel.bench.length ? '<img class="next-face" src="' + portrait(stageSkin(duel.bench[0].id, duel.bench[0].stage)) + '" alt="">' : icon("crest")) + '<strong>Relay</strong></button></div></div>';
 
 }
 // The tell says what is coming and what beats it, so timing can be learned.
@@ -1254,6 +1258,12 @@ function readyMovies() {
   for (const [f, bonder] of [[duel.p, duel.bonder], [duel.e, duel.enemyBonder]]) prepareBurst(f.id, bonder, stageSkin(f.id, f.stage));
 }
 // Bonuses a move or an ability has put on a fighter, short enough for the bar.
+// Hold Ascend to charge Aura (gather.js). Players don't have it yet.
+const mayGather = () => isAdmin() && !launchView();
+var gatherHold = null;
+function holdAscend(id) { dropAscend(); gatherHold = { id, went: false, timer: setTimeout(() => { if (gatherHold?.id === id && duel && mode === "battle" && !panel) { gatherHold.went = true; duel.gather(true); lastHud = ""; } }, GATHER.hold * 1000) }; }
+// True when that press was a hold, so the tap that follows it does nothing.
+function dropAscend() { const was = gatherHold; if (!was) return false; clearTimeout(was.timer); gatherHold = null; if (was.went) { duel?.gather(false); lastHud = ""; } return was.went; }
 const wakesUp = f => f.stage >= f.topStage && (!f.awakened || f.awake) ? awakeningOf(f) : null, climbs = f => f.topStage > 1 || Boolean(awakeningOf(f));
 // The seconds in the air are already said by conditionLabels.
 const boostLabels = f => (f.boosts || []).filter(b => b.name !== "Flying").map(b => b.curse ? curseLabel(b) : b.name + (b.hits ? "" : " " + Math.ceil(b.left) + "s"));
@@ -1309,7 +1319,7 @@ function updateBattleHUD() {
   screen
     .querySelector('[data-attack="signature"]')
     .classList.toggle("charged", d.sync >= 100);
-  const busy = d.loading || !!d.over || !!d.p.act || d.p.lock > 0 || helpless(d.p);
+  const busy = d.loading || !!d.over || !!d.p.act || !!d.p.gather || d.p.lock > 0 || helpless(d.p);
   // Attacks flow into each other (flow.js), so a move under way only closes the buttons
   // when nothing can come out of it.
   const locked = caged(d.p), held = d.loading || !!d.over || helpless(d.p) || Boolean(d.p.act && (d.p.act.hover || d.p.act.move === "signature"));
@@ -1357,6 +1367,11 @@ function updateBattleHUD() {
     back.hidden = d.p.stage <= 1 || top && !wake; back.disabled = busy || d.p.stageLock > 0;
     up.classList.toggle("wake", Boolean(wake));
     if (wake) { const on = d.p.awake; up.disabled = busy || Boolean(sleepy); up.classList.toggle("ready", !sleepy && !busy); up.classList.toggle("holding", Boolean(on)); up.classList.remove("down"); up.querySelector("strong").textContent = wake.name; up.querySelector("small").textContent = on ? (on.rocks ? on.rocks + " rocks" : Math.ceil(on.left) + "s") : sleepy || "Now!"; up.setAttribute("aria-label", wake.name + ". " + wake.summary); }
+    // The same button charges Aura when it is held, so it is never switched off, only dimmed.
+    if (d.gathers) {
+      const g = d.p.gather, off = up.disabled, can = !whyNotGather(d.p), name = up.querySelector("strong"), sub = up.querySelector("small"); up.disabled = false; up.classList.toggle("off", off && !g && (busy || !can)); up.classList.toggle("gathering", Boolean(g)); if (g) up.classList.remove("ready");
+      if (g) { name.textContent = "Charging"; sub.textContent = Math.round(d.aura / d.p.auraMax * 100) + "%"; } else if (!climbs(d.p)) { name.textContent = "Charge"; up.classList.remove("down"); sub.textContent = can ? "Hold" : d.p.gatherRest > 0 ? Math.ceil(d.p.gatherRest) + "s" : "Aura"; up.setAttribute("aria-label", "Hold to charge Aura"); } else if (can && d.aura < d.p.auraMax * .4) sub.textContent = "Hold: Aura";
+    }
     // One long word has to fit the round button: “Umbrevane”.
     up.classList.toggle("wordy", up.querySelector("strong").textContent.split(" ").some(w => w.length > 8));
   }
@@ -1479,6 +1494,8 @@ function doAction(act) {
     else beginAssignment();
     return;
   }
+  if (act === "ascend" && duel?.gathers && (performance.now() - heldAscend < 400 || duel.p.gather)) return;
+  if (act === "ascend" && duel?.gathers && !climbs(duel.p)) { hint("Hold the button to charge your Aura"); return; }
   if (act === "ascend" && duel && wakesUp(duel.p)) { if (duel.awaken()) lastHud = ""; else hint(duel.p.act ? "Finish the current action first" : whyNotAwaken(duel.p)); return; }
   if ((act === "ascend" || act === "revert") && duel) {
     // At the top there is only one way to go, so the same button steps back.
@@ -1516,6 +1533,7 @@ document.addEventListener("click", (e) => {
 });
 screen.addEventListener("pointerdown", (e) => {
   if (movie || panel || e.button !== 0) return;
+  const climb = duel?.gathers && mode === "battle" && e.target.closest('[data-do="ascend"]'); if (climb) { unlockAudio(); climb.setPointerCapture(e.pointerId); holdAscend(e.pointerId); return; }
   const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   // Anywhere on the arena fires the next orb while he floats.
   if (!el) { if (mode === "battle" && duel?.p.act?.hover && !e.target.closest("[data-do]")) duel.move("fire"); return; }
@@ -1547,7 +1565,9 @@ screen.addEventListener("pointermove", (e) => {
   e.preventDefault();
   paintStick();
 });
+let heldAscend = 0;
 function lift(e, cancel = false) {
+  if (gatherHold?.id === e.pointerId && dropAscend()) heldAscend = performance.now();
   const el = e.target.closest("[data-joystick],[data-attack],[data-run]");
   runPointers.delete(e.pointerId);
   el?.classList.remove("held");
@@ -1631,6 +1651,7 @@ window.addEventListener("keydown", (e) => {
       " ": "strike",
     }[k];
     if (k === "o") { e.preventDefault(); duel.ascend(); return; }
+    if (k === "c" && duel.gathers) { e.preventDefault(); if (!e.repeat) duel.gather(true); return; }
     if (k === "p") { e.preventDefault(); duel.revert(); return; }
     if (!move) return;
     e.preventDefault();
@@ -1647,6 +1668,7 @@ window.addEventListener("keyup", (e) => {
   if (k === "shift") keys.delete("Shift");
   if (k === "b") keys.delete("b");
   if (k === "l") duel?.holdGuard(false);
+  if (k === "c") duel?.gather(false);
   keys.delete(keyboard[e.key] || keyboard[k]);
   if (mode === "battle" && !panel && (k === "j" || k === " ")) duel.release();
 });
