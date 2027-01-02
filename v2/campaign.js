@@ -95,7 +95,7 @@ export function applyBattleResult(save,duel,outcome){
  return rewards;
 }
 export function fieldObjective(save){
- if(!save.starter)return ['Starter Town','Choose your first partner at the field station','camp'];
+ if(!save.starter)return ['Starter Town','Say hi to the three Monari and choose your partner','camp'];
  if(!save.renzoDone)return ['Field-readiness spar','Meet Renzo at the training court','arena'];
  if(save.map==='forest')return !save.rescued?['Soulwood Glade','Check out the Obelisk Order’s camp','grunt']:!save.amariWins?['Amari’s challenge','Find Amari on the old stone terrace','amari']:['Soulwood survey','Look for wild Monari in the tall grass','scout'];
  if(save.map==='coast')return !save.erixWins?['Erix’s challenge','Meet Erix on the observation terrace','erix']:['Prism Coast survey','Look for wild Monari in the tall grass','scout'];

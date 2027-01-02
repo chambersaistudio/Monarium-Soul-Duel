@@ -16,7 +16,7 @@ const kits = {
   flarepaw: {
     color: "#ff9760",
     code: "Ember",
-    className: "Palm striker",
+    className: "Paw striker",
     moves: [
       "Flare Palm",
       "Charged Ember Palm",

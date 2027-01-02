@@ -26,6 +26,7 @@ import {menuView,ranksView,settingsView,journalView,mapView,recordsView,recordCa
 import {goesOn,newVersion,reloadFor} from "./fresh.js";
 import {fitSheet,keepFitting} from "./fit.js";
 import {GATHER,whyNotGather} from "./gather.js";
+import {ARRIVAL,NEWCOMERS,WELCOME,meetCard,playMeeting,warmMeeting} from "./meet-card.js";
 import {isAdmin,launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
@@ -90,7 +91,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.63";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.64";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -165,7 +166,7 @@ let save = load(),
   mode = "title",
   panel = "",
   onModal = null,
-  pickerKind = "bond",
+  pickerKind = "practice",
   press = null,
   width = 1,
   height = 1,
@@ -303,6 +304,7 @@ function modal(name, html, callback, nav = null) {
     '<section class="sheet" role="dialog" aria-modal="true" aria-label="' +
     ({
       pick: "Choose a Monari",
+      meeting: "Meet a Monari",
       "practice-settings": "Practice settings",
       "practice-moves": "Change practice moves",
       guide: "Battle field guide",
@@ -449,14 +451,17 @@ function saveScreen() {
   }, { back: startMenu, backLabel: "Back to the menu" });
 }
 function beginAssignment() {
-  save=fresh();persist();beginField();
-  story("warren_ellis","Dr. Warren Ellis","Welcome! I’m Dr. Ellis. I study Monari, and today you’re joining my team as a Field Bonder. Every Bonder needs a partner, so come and meet these three. Pick the one you feel a connection with.",()=>pick("bond"),"Meet the partners");
+  save=fresh();Object.assign(save,ARRIVAL);persist();warmMeeting();greeting=()=>tell(WELCOME);beginField();field.dir="up";
 }
-function confirmStarter(id){
-  const introductions={flarepaw:"Flarepaw walks right up to you with sparks jumping off its paws, and holds one out for you to shake.",droplet:"Droplet runs circles around you, balancing a bubble on its hand. Then it holds the bubble out to you.",sproutodon:"Sproutodon walks over, sits down next to you, and leans against your leg."};
-  story("warren_ellis",monari[id].name,introductions[id]+" It looks like it wants to be your partner!",()=>{
-    if(!selectStarter(save,id))return;persist();renderFieldHUD();warmCreature(id);resumeStory();
-  },"Become partners");
+// One of the three, whole and alive, and arrows to the other two (meet-card.js).
+function meetNewcomer(id,joined=false){
+  if(save.starter)return;const order=NEWCOMERS.map(([who])=>who);warmCreature(id);
+  modal("meeting",meetCard(id,{monari,portrait,badges:elementBadges,icon,joined}),act=>{
+    if(act==="close"){closePanel();return;}const [what,who]=act.split("-");if(!order.includes(who))return;
+    if(what==="meet"){chime();meetNewcomer(who);}else if(what==="ask"){chime();meetNewcomer(who,true);}
+    else if(what==="join"){if(!selectStarter(save,who))return;[523,659,784,1047].forEach((p,i)=>setTimeout(()=>note(p,.4,.05),i*110));closePanel();persist();renderFieldHUD();warmCreature(who);setTimeout(resumeStory,900);}
+  },{turn:step=>{if(!joined)meetNewcomer(order[(order.indexOf(id)+step+order.length)%order.length]);},arrows:false});
+  playMeeting(overlay,id,monari[id].color,joined);
 }
 // Nothing happens afterwards when there is no `done`, so there is nothing to put off either.
 function story(id, speaker, text, done, cta = "Continue", extra = "", level = 1, must = false) {
@@ -531,12 +536,12 @@ function pick(kind) {
   modal(
     "pick",
     '<div class="sheet-head"><div><div class="kicker">' +
-      (kind === "bond" ? "First Soul Bond" : "Training field") +
+      "Training field" +
       "</div><h2>" +
-      (kind === "bond" ? "Choose your partner" : "Choose your fighter") +
+      "Choose your fighter" +
       "</h2></div>" +
       '</div><div class="pick-list">' +
-      (kind === "bond" ? starterIds : practiceIds())
+      practiceIds()
         .map((id) => {
           const m = monari[id];
           return (
@@ -563,12 +568,8 @@ function pick(kind) {
       const id = act.slice(7);
       warmCreature(id);
       chime();
-      if (pickerKind === "practice" || pickerKind === "erix-test") {
-        closePanel();
-        practiceSetup(id, pickerKind === "erix-test" ? "uvee" : practiceRival(id));
-        return;
-      }
-      closePanel();confirmStarter(id);
+      closePanel();
+      practiceSetup(id, pickerKind === "erix-test" ? "uvee" : practiceRival(id));
     },
     {},
   );
@@ -741,7 +742,8 @@ function interact(location){
   if(location==="story"){runStory();return;}
   if(location?.startsWith("stay:")){const who=location.slice(5),at=Object.values(AFTER).map(a=>a[who]).find(a=>a?.stay),words=at&&(at.awake&&field?.napper()?.id!==who?at.awake:at.stay);if(words)story(CAST[who].sprite,CAST[who].name,words);return;}
   if(!location){hint("There’s nobody close enough to talk to");return;}
-  if(location==="camp"){if(!save.starter)pick("bond");else fieldStation();return;}
+  if(location.startsWith("meet:")){if(save.starter)return;meetNewcomer(location.slice(5));return;}
+  if(location==="camp"){if(!save.starter)tell([["ellis","Go on, say hi to them! Walk up to Flarepaw, Droplet or Sproutodon."]]);else fieldStation();return;}
   if(!save.active){hint("Go see Dr. Ellis and choose a partner first");return;}
   if(Object.hasOwn(REGIONS,location)){travel(location);return;}
   if(location==="gate"){throughGate();return;}
@@ -1771,7 +1773,7 @@ function tick(t) {
         );
       const near = field.near;
       const where = screen.querySelector(".hud-place strong");
-      const area = near==="secret"?(isOpen(save,save.map)?"→ "+REGIONS[SECRETS[save.map].to].name:"An old arch"):Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
+      const area = near?.startsWith("meet:")?monari[near.slice(5)].name:near==="secret"?(isOpen(save,save.map)?"→ "+REGIONS[SECRETS[save.map].to].name:"An old arch"):Object.hasOwn(REGIONS,near)?"→ "+region(near).name:Object.hasOwn(BONDERS,near)?BONDERS[near].name:region(save.map).name;
       if (where && where.textContent !== area) where.textContent = area;
       const btn = screen.querySelector(".action-circle span");
       if (btn)

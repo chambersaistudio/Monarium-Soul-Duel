@@ -4,7 +4,7 @@
 
 ## Flarepaw
 
-`flarepaw` · Fire · Palm striker · Balanced · Feral
+`flarepaw` · Fire · Paw striker · Balanced · Feral
 
 | HP | Attack | Defense | Sp. Attack | Sp. Defense | Speed | Aura |
 |---|---|---|---|---|---|---|

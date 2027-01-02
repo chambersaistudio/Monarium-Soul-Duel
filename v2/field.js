@@ -4,6 +4,7 @@ import { LANDMARKS, canWalk } from "./world-art.js";
 import { hiddenAt, mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, portal, warmMap } from "./maps/scene.js";
 import { BEATS } from "./story/chapters.js";
+import { NEWCOMERS } from "./meet-card.js";
 import { DOING, GATES, beatOf, castOf, gateOpen, lostTo, PILLAR_POSTS, hasLight, lightSpot, otherHalf, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { CAST } from "./story/cast.js";
@@ -126,17 +127,25 @@ export class Field {
     this.glow = { x: this.pos.x - 12, y: this.pos.y - 40 };
     this.runner = null;
   }
+  // The three who wait in front of the field station until one of them is chosen (meet-card.js). The other
+  // two stay for a moment and then go in.
+  newcomers() {
+    if (this.map !== "town" || !this.save.campaignRevision) return []; const camp = this.region.landmarks.camp, list = NEWCOMERS.map(([id, x, y]) => ({ id, spot: "meet:" + id, x: camp.x + x, y: camp.y + y, fade: 1 }));
+    if (!this.save.starter) { this.waited = true; return list; } if (!this.waited) return []; this.chosenAt ??= this.time; const fade = Math.max(0, Math.min(1, 1.6 - (this.time - this.chosenAt))); return fade ? list.filter(n => n.id !== this.save.starter).map(n => ({ ...n, fade })) : [];
+  }
   // What the story wants on this map right now.
   tale() {
+    if (!this.save.starter) this.landmarks = { ...this.region.landmarks, ...Object.fromEntries(this.newcomers().map(n => [n.spot, { x: n.x, y: n.y }])) };
     if (!this.save.campaignRevision || !this.save.story) return null;
     const beat = beatOf(this.save), story = storyOf(this.save);
     this.spot = beat ? spotOf(this.save, this.pos) : null;
     if (this.spot && story.step === DOING && beat.chase && this.runner) this.spot = { x: this.runner.x, y: this.runner.y };
     if (this.stayKey !== story.at) { this.stayKey = story.at; this.stayers = stayersOf(this.save); this.nods = false; }
-    this.landmarks = { ...this.region.landmarks, ...Object.fromEntries(this.stayers.map(p => [p.spot, { x: p.x, y: p.y }])), ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}), ...(story.done && GATES[this.map] ? { gate: { x: GATES[this.map][0], y: GATES[this.map][1] } } : {}) };
+    this.landmarks = { ...this.region.landmarks, ...(this.save.starter ? {} : Object.fromEntries(this.newcomers().map(n => [n.spot, { x: n.x, y: n.y }]))), ...Object.fromEntries(this.stayers.map(p => [p.spot, { x: p.x, y: p.y }])), ...(this.spot ? { story: this.spot } : {}), ...(story.done ? Object.fromEntries((PILLAR_POSTS[this.map] || []).map(([id, x, y]) => [id, { x, y }])) : {}), ...(story.done && GATES[this.map] ? { gate: { x: GATES[this.map][0], y: GATES[this.map][1] } } : {}) };
     return beat;
   }
   target() {
+    if (this.save.campaignRevision && !this.save.starter) return "meet:droplet";
     if (this.save.campaignRevision && this.save.story) { const beat = beatOf(this.save); if (beat) return beat.map === this.map ? "story" : wayTo(this.map, beat.map) || "town"; }
     return this.save.campaignRevision?fieldObjective(this.save)[2]:objectives[this.save.stage][2];
   }
@@ -450,7 +459,7 @@ export class Field {
   }
   // Nobody is walked through.
   stepAround() {
-    for (const p of this.people()) {
+    for (const p of [...this.people(), ...(this.save.starter ? [] : this.newcomers())]) {
       const gap = distance(this.pos, p);
       if (gap >= 13 || gap < .01) continue;
       const x = p.x + (this.pos.x - p.x) / gap * 13, y = p.y + (this.pos.y - p.y) / gap * 13;
@@ -512,28 +521,7 @@ export class Field {
     ctx.save();
     ctx.scale(scale, scale);
     const veiled = this.veiled(), scenes = this.scenes, chars = [...(veiled.has("me") ? [] : [{ id: this.avatar, ...this.pos, player: true }]), ...this.folkNow().filter(p => !veiled.has(p.id)), ...[...this.company.pals].filter(([, pal]) => !veiled.has("pal:" + pal.of)).map(([, pal]) => ({ id: pal.skin, x: pal.x, y: pal.y, pal })), ...scenes.flatMap(s => { s.S.v = view; return (s.def.cast?.(s.t, s.S) || []).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })); }), ...(this.napper() ? napping(this.time).map(([cx, cy, paint]) => ({ x: cx, y: cy, paint })) : []), ...(otherHalf(this.save) && !scenes.some(s => s.def.half) ? [{ x: BED[0], y: BED[1], paint: c => lying(c, this.time, otherHalf(this.save)) }] : []), ...(this.save.story?.done && PILLAR_POSTS[this.map]?.some(([who]) => who === 'lucian') ? [{ x: 450, y: 282, paint: c => lying(c, this.time, 'home', 450, 282) }] : []), ...this.stagecraft(), ...this.riddle.props(), ...glimmers(this.map, this.time), ...(this.save.starter ? this.finds().map(f => ({ ...f, paint: (c, a, b) => shine(c, a, b, this.time + f.i) })) : [])];
-    if (!this.save.starter && this.map==="town") {
-      chars.push(
-        {
-          id: "flarepaw",
-          x: LANDMARKS.camp.x - 19,
-          y: LANDMARKS.camp.y + 15,
-          mon: true,
-        },
-        {
-          id: "droplet",
-          x: LANDMARKS.camp.x + 5,
-          y: LANDMARKS.camp.y + 19,
-          mon: true,
-        },
-        {
-          id: "sproutodon",
-          x: LANDMARKS.camp.x + 27,
-          y: LANDMARKS.camp.y + 11,
-          mon: true,
-        },
-      );
-    }
+    for (const n of this.newcomers()) chars.push({ id: n.id, x: n.x, y: n.y, mon: true, ...(n.fade < 1 ? { fade: n.fade } : {}) });
     if (this.walking)
       chars.push({
         id: this.save.active,
@@ -554,6 +542,7 @@ export class Field {
       if (c.paint) { c.paint(ctx, sx, sy); return; }
       const posed = !c.player && !c.mon && !c.pal && !c.going?.path && this.poseOf(c.id); if (posed) { man(ctx, c.id, sx, sy, { pose: posed[0], dir: posed[1] }); return; }
       if (c.pal) { const pal = c.pal; ctx.save(); if (pal.fade !== undefined) ctx.globalAlpha *= clamp(pal.fade / .6, 0, 1); shadow(ctx, sx, sy, walkHeight(pal.skin) * .30); drawWalker(ctx, pal.skin, sx, sy, { pose: this.company.pose(pal), dir: pal.dir, stride: pal.stride, time: this.time }); ctx.restore(); return; }
+      if (c.mon && c.fade !== undefined) { ctx.save(); ctx.globalAlpha *= c.fade; drawOne({ ...c, fade: undefined }, sx, sy); ctx.restore(); return; }
       if (c.mon) {
         const direction = c.follower ? this.buddyDir : "right";
         const walking = c.follower && this.time - this.lastBuddyStep < 0.09;
@@ -615,6 +604,7 @@ export class Field {
     // Standing right in it, the sign steps up out of your face.
     if (heal) { const near = heal.sign.x === heal.x ? clamp(1 - distance(this.pos, heal) / 46, 0, 1) : 0; drawHealSign(ctx, heal.sign.x - x, heal.sign.y - y - near * 26, this.time, need); }
     if (this.save.campaignRevision && this.landmarks.scout) { const s = this.landmarks.scout; diamond(ctx, s.x - x, s.y - y - 15 + Math.sin(this.time * 2.4), 1, "#bdde7c"); }
+    if (!this.save.starter) { for (const [i, n] of this.newcomers().entries()) diamond(ctx, n.x - x, n.y - y - walkHeight(n.id) - 9 + Math.sin(this.time * 3 + i * .9) * 2, 1, "#ffe29a"); ctx.restore(); return; }
     const dest = this.target() === "story" && this.starring() || this.landmarks[this.target()]||this.region.spawn;
     // Over somebody's head, whoever it is and however they stand, sit or sleep. Never over a face.
     const who = this.region.exits?.[this.target()] || this.target() === "shrine" ? null : this.folkNow().filter(p => distance(p, dest) < 34).sort((a, b) => distance(a, dest) - distance(b, dest))[0], low = who && this.napper()?.id === who.id;
