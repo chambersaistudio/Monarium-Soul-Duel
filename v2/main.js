@@ -23,7 +23,7 @@ import {ITEMS,duelItems,giveItems,healedTo,held,itemName,itemSVG,pickUp,spoils,t
 import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
 import {menuView,ranksView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
-import {launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
+import {isAdmin,launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
 import { partnerRecord, syncTier, levelXPNeeded, bondXPNeeded, MAX_LEVEL } from "./progression.js";
@@ -87,7 +87,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.53";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.54";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -1190,13 +1190,16 @@ function statusBar(f, name, side) {
     '<div class="live-sync" id="rhythm-' + side + '">Sync</div><div class="live-marks" id="marks-' + side + '"></div></div></div>'
   );
 }
+// An admin can play the whole story without fighting: up to somebody, into the duel, and "Win".
+const mayWinNow = () => isAdmin() && duel && duel.kind !== "online" && (duel.kind !== "practice" || Boolean(training));
+function winNow() { if (!mayWinNow()) return; if (training) { endTraining(true); return; } if (duel.winNow()) { lastHud = ""; renderBattleHUD(); } }
 function renderBattleHUD() {
   const m = monari[duel.p.id];
   screen.dataset.rosterRevision=String(duel.rosterRevision||0);
   screen.innerHTML =
     '<div class="battle-head training' + (duel.kind === "online" ? ' online' : '') + '">' +
     statusBar(duel.p, "YOUR PARTNER", "you") +
-    '<div class="head-buttons">' + round("pause", "Pause duel", "pause") + (duel.kind === "practice" ? '<button class="moves-pill" data-do="practice-moves">' + icon("swords") + "Moves</button>" : duel.kind === "online" ? '<button class="moves-pill no-pill" disabled aria-hidden="true">–</button>' : '<button class="moves-pill bag-pill" data-do="duel-bag">' + icon("bag") + "Items</button>") + "</div>" +
+    '<div class="head-buttons">' + round("pause", "Pause duel", "pause") + (duel.kind === "practice" ? '<button class="moves-pill" data-do="practice-moves">' + icon("swords") + "Moves</button>" : duel.kind === "online" ? '<button class="moves-pill no-pill" disabled aria-hidden="true">–</button>' : '<button class="moves-pill bag-pill" data-do="duel-bag">' + icon("bag") + "Items</button>") + (mayWinNow() ? '<button class="moves-pill win-pill" data-do="win-now" aria-label="Win this duel right now. Only admins see this">' + icon("play") + "Win</button>" : "") + "</div>" +
     statusBar(
       duel.e,
       duel.kind === "online" ? duel.trainerName + (duel.foeSize > 1 ? " · " + Math.min(duel.foeSize, duel.faintedFoes + (duel.e.hp > 0 ? 1 : 0)) + "/" + duel.foeSize : "") : duel.trainerName ? duel.trainerName.toUpperCase()+" · "+(duel.defeatedEnemies.length+1)+"/"+duel.enemyTeamSize : duel.enemyBonder === "erix"
@@ -1384,6 +1387,7 @@ function finishBattle(outcome){
   modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p>'+rewardRows(rewards)+gotRow(found)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter&&kind!=="renzo"&&!wipedOut()?button("recover","Go back to Dr. Ellis"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level,e.gender);persist();chime();}
+    if(finished.skipped){beginField();return;}
     growthMoments(rewards,()=>act==="recover"?recover():beginField());
   });
 }
@@ -1397,6 +1401,7 @@ function pause() {
     '<div class="sheet-head"><div><div class="kicker">Monarium · Soul Duel</div><h2>Paused</h2></div>' +
       '</div><div class="menu-stack">' +
       button("resume", "Resume", "gold", "play") +
+      (!inField && mayWinNow() ? button("win-now", "Win this duel now (admin)", "secondary", "swords") : "") +
       (training?button("finish-practice","Leave the lesson"):duel?.kind==="practice"?button("practice-moves","Change moves or ability","secondary","swords")+button("practice-settings","Practice settings")+button("finish-practice","Finish practice"):"") +
       (inField && save.active
         ? button("team", "Your partners", "secondary", "paw")
@@ -1414,6 +1419,7 @@ function pause() {
       if(act==="practice-moves"){practiceMoves(duel.p.id);return;}
       if(act==="practice-settings"){practiceSetup(practiceMatch.player,practiceMatch.enemy,true);return;}
       if(act==="finish-practice"){closePanel();finishBattle("practice");return;}
+      if (act === "win-now") { closePanel(); winNow(); return; }
       if (act === "sound") {
         setSound(!soundEnabled());
         closePanel();
@@ -1483,6 +1489,7 @@ function doAction(act) {
   else if (act === "codex") codex();
   else if (act === "pause") pause();
   else if (act === "practice-moves" && duel?.kind === "practice" && !duel.over) practiceMoves(duel.p.id);
+  else if (act === "win-now") winNow();
   else if (act === "team") team();
   else if (act === "bag") bag();
   else if (act === "duel-bag" && duel && !duel.over && !duel.loading) duelBag();

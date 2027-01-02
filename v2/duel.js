@@ -703,6 +703,13 @@ export class Duel {
     if (hands.guardWanted && !hands.guardHeld && !hands.queued && !hands.charging && !actor.act && this.free(actor, "guard") && canGuard(actor) && this.move("guard", side)) { hands.guardHeld = true; actor.act.t = Math.max(actor.act.t, COMBAT.perfectGuard + .01); }
     hands.swapLock = Math.max(0, hands.swapLock - dt);
   }
+  // For the people who make the game (creator, Jan 2): the duel is won right here, and pays like one that
+  // was fought. Nobody else ever gets the button (main.js), and a duel online has none.
+  winNow() {
+    if (this.over || this.loading || this.versus || this.kind === "online") return false; for (const a of [this.p, ...this.bench]) if (a.hp > 0) a.contribution = Math.max(a.contribution, a === this.p ? 10 : 4);
+    while (this.enemyBench.length) { this.defeatedEnemies.push(this.e); this.e = this.enemyBench.shift(); this.rosterRevision++; }
+    if (this.p.hp <= 0) return false; this.projectiles = []; this.p.act = this.e.act = null; this.e.hp = 0; this.tell = ""; this.tellLeft = this.stop = 0; this.started = this.skipped = true; this.over = "win"; this.endDelay = .45; return true;
+  }
   stepSimulation(dt) {
     for(const a of [this.p,this.e]){maintainPractice(a,a.practice);if(a.morph){a.morph.t+=dt;if(a.morph.t>=MORPH_TIME)a.morph=null;}}
     if (this.stop > 0) { this.stop = Math.max(0, this.stop - dt); return; }

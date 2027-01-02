@@ -593,3 +593,8 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
 /* How many of the cheap little shots are left before they rest. */
 [data-shots]{position:relative}[data-shots]::after{content:attr(data-shots);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:0 7px;border-radius:8px;background:#122339;border:1px solid #6fa6b8;color:#d9f4ff;font:600 11px/1.3 var(--ui,Nunito,sans-serif)}[data-shots^="0"]::after{opacity:.55}
 @media (orientation:landscape) and (max-height:560px){[data-shots]::after{left:4px;right:auto;top:4px;bottom:auto;padding:0 5px;transform:none;background:#122339}}
+
+/* "Win", for the people who make the game */
+.win-pill{background:linear-gradient(#ffd45e,#e79a1e)!important;color:#2b1704!important;border-color:#fff1b8!important}
+@media(orientation:portrait){.battle-head .win-pill{translate:84px 0}}
+@media(orientation:landscape){.moves-pill.win-pill{left:auto;right:calc(100% + 6px)}}

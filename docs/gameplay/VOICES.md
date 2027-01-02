@@ -4,7 +4,7 @@ Who speaks with which voice (creator, Jan 2, 2027), and what is still to be reco
 
 | Who | Voice at ElevenLabs |
 | --- | --- |
-| The player | Jonathan (the one the creator marked as a favorite; the exact one is still to be confirmed) |
+| The player | Jarnathan - Confident and Versatile |
 | Lucian | James - Husky, Engaging and Bold |
 | Erix | the voice he has had from the start |
 
