@@ -42,6 +42,7 @@ import {SECRETS,homeOf,isOpen} from "./secrets.js";import {asleep} from "./riddl
 import {rarityOf,tierOf} from "./rarity.js";
 import {DOING,GATES,SAY,WON,beatOf,chapterOf,goalOf,next as nextBeat,storyFight,storyOf,taskOf} from "./story/engine.js";
 import {AFTER} from "./story/after.js";
+import {BOSSES} from "./story/bosses.js";
 import {CAST} from "./story/cast.js";
 import {SONG,StoryTalk,chapterCard,note} from "./story/view.js";
 import "@fontsource/lilita-one/latin-400.css";
@@ -91,7 +92,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.64";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.65";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -685,10 +686,10 @@ function fieldStation(){
 }
 /* ── The story: chapters.js says what happens, this makes it happen ── */
 let talk=null,card=null;
-function tell(lines,done){
+function tell(lines,done,stand=null){
   if(!lines?.length){done?.();return;}
   cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
-  if(mode==="field")field?.takeStand();
+  if(mode==="field")field?.takeStand(stand);
   talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();},mode==="field"?field?.walkOns:null,mode==="field"?field:null);
 }
 // A new step on the ladder is a moment of its own (standing.js).
@@ -752,8 +753,9 @@ function interact(location){
   if(location==="rest"){if(!save.collection.some(id=>save.health[id]<maximumHP(save,id))){hint("Everyone is already at full health");return;}healTeam(save);persist();field?.glowHealed();hint("Your whole team is healed");renderFieldHUD();return;}
   if(location==="scout"){offerWild();return;}
   if(Object.hasOwn(BONDERS,location)&&!['amari','erix'].includes(location)){
-    const b=BONDERS[location],record=bonderEncounter(save,location);
-    story(b.sprite,b.name,b.after&&storyOf(save).done?b.after:b.intro,()=>startBattle(save.active,record.id,'trainer',record),'Duel',teamStrip(record.team),record.level);return;
+    const b=BONDERS[location],record=bonderEncounter(save,location),boss=BOSSES[location],flags=boss&&storyOf(save).flags;
+    if(boss&&!flags["met_"+location]){tell(boss.meets,()=>{flags["met_"+location]=true;persist();interact(location);},boss.stand);return;}
+    story(b.sprite,b.name,boss&&!bonderWins(save,location)?boss.last:b.after&&storyOf(save).done?b.after:b.intro,()=>startBattle(save.active,record.id,'trainer',record),'Duel',teamStrip(record.team),record.level);return;
   }
   if(location==="arena"){
     const record=encounterOptions(save,"renzo");
@@ -1143,7 +1145,7 @@ function startBattle(id, enemy, kind, record=null) {
   // Charging Aura is being tried out by the people who make the game first (creator, Jan 2).
   duel.gathers=mayGather()&&kind!=="online"&&!training;
   if(training){const lesson=duel;lesson.coach=new Coach(lesson,app,()=>setTimeout(()=>{if(duel===lesson)endTraining(true);},700));}
-  if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||({ridge:"ridge",fen:"fen",verge:"verge"})[homeOf(save.map)]||"";}
+  if(kind!=="practice"){const beat=record?.story&&beatOf(save);duel.scenery=beat?.mood||(save.map==="crown"?"crown":"")||({ridge:"ridge",fen:"fen",verge:"verge"})[homeOf(save.map)]||"";}
   if(record?.title)duel.e.title=record.title;if(record?.story)duel.storyBeat=record.story;
   const encounter = duel;
   encounter.bonder = kind === "practice" && id === "uvee" ? "erix" : save?.avatar || "amari";
@@ -1388,7 +1390,7 @@ function updateBattleHUD() {
   }
   screen.querySelector('[data-do="relay"]').disabled = busy || !d.bench.length || d.swapLock > 0;
   const c = document.getElementById("callout");
-  c.className = d.tell ? "warning" : "";
+  c.className = d.tell ? "warning" : d.labelLeft > 0 && d.label.startsWith("“") ? "said" : "";
   c.textContent = d.loading
     ? "Entering the arena…"
     : d.kind === "online" && onlineWord(d) ? onlineWord(d)
@@ -1415,6 +1417,7 @@ function finishBattle(outcome){
   const ledBefore=save?.active,rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
   const found=won&&kind!=="practice"?giveItems(save,spoils(finished.storyBeat?"story":kind,save.wins)):{};
   const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else if(kind==="renzo")healTeam(save);else toCheckpoint();}else if(!won&&kind==="renzo")healTeam(save);persist();
+  const boss=won&&finished.encounterRecord?.trainerId;if(BOSSES[boss]&&bonderWins(save,boss)===1)greeting=()=>tell(BOSSES[boss].beaten,resumeStory,BOSSES[boss].stand);
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
   const resting=kind!=="practice"&&save.active!==ledBefore?" "+monari[ledBefore].name+" has fainted, so "+monari[save.active].name+" leads and walks with you now.":"";
   const copy=(kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":kind==="renzo"?"Your team is healed and ready to try again. You could change your moves first.":"Your whole team fainted. You’ll wake up "+(save.map==="town"?"with Dr. Ellis":"at the camp in "+REGIONS[save.map].name)+", and everyone will be healed.":!won?kind==="renzo"?"Renzo heals your team right away, like he promised. Ready to try again?":wipedOut()?"Your whole team fainted. Dr. Ellis is taking you back to heal everyone.":"Your team needs a rest. Heal them at a camp with a green light, or with Dr. Ellis.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.")+resting;

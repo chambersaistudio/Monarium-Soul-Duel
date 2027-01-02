@@ -9,6 +9,8 @@ import { playableBonders } from '../cel-format.mjs';
 // Whoever has every direction, a run and poses (tools/hd-art/bonders/whole.py), and the moods a line can
 // ask for.
 export const WHOLE = Object.freeze(['erix', 'lucian', 'renzo', 'warren_ellis']);
+// They only stand around, but they have poses and can be seen from every side (bonders/poses.py).
+export const POSED = Object.freeze(['vaelor']);
 export const STROLLERS = Object.freeze(['amir', 'cade', 'dwayne', 'erix', 'lucian', 'marcel', 'marina', 'renzo', 'sera', 'taren', 'vaela', 'warren_ellis', 'zyren']);
 const RUNS = new Set(['cade']), GHOSTS = new Set(['moon']);
 export const WALK = 60, RUN = 124, LONGEST = 2.8;

@@ -8,7 +8,7 @@ import { plateOf } from '../standing.js';
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // A soft blip for each voice, and the notes the light sings.
 export { note, SONG } from './sounds.js'; import { note, SONG } from './sounds.js';
-const PITCH = { ellis: 190, renzo: 230, amari: 210, erix: 250, sera: 330, iris: 350, niko: 220, lea: 320, order: 150, marina: 390, cade: 170, zyren: 215, taren: 120, vaela: 300, marcel: 185, dwayne: 105, moon: 420, lucian: 200, light: 880, voice: 140, you: 260 };
+const PITCH = { ellis: 190, renzo: 230, amari: 210, erix: 250, sera: 330, iris: 350, niko: 220, lea: 320, order: 150, marina: 390, cade: 170, zyren: 215, taren: 120, vaela: 300, marcel: 185, dwayne: 105, moon: 420, lucian: 200, vaelor: 96, light: 880, voice: 140, you: 260 };
 
 export class StoryTalk {
   static cinema = null;

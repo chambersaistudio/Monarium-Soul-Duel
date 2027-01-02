@@ -651,3 +651,5 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
  .meet-side{position:absolute;top:50%;translate:0 -50%;flex-direction:column!important;gap:3px;width:78px;padding:7px 4px 8px;background:#161036d9}.meet-side.left{left:0;border-left:0;border-radius:0 18px 18px 0}.meet-side.right{right:0;border-right:0;border-radius:18px 0 0 18px}
  .meet-side svg{width:30px;height:30px}.meet-side img{width:46px;height:46px}.meet-side span{font-size:12.5px;letter-spacing:-.01em}
 }
+/* Somebody's own words in the middle of a duel. */
+#callout.said{background:#120a22f2;border:2px solid #d8dcea;color:#fff;font-size:clamp(20px,3.4vw,30px);padding:8px 24px;box-shadow:0 0 34px #000a;animation:said .22s ease-out}@keyframes said{from{scale:1.25;opacity:0}}

@@ -21,7 +21,7 @@ const WHO = Object.freeze({
   warren_ellis: { title: "Head of the Field Station" }, lea: { title: "Rift Researcher" },
   marina: { title: "Pillar of Water", tier: 5 }, cade: { title: "Pillar of Fire", tier: 5 }, zyren: { title: "Pillar of Thunder", tier: 5 }, taren: { title: "Pillar of Terrain", tier: 5 }, vaela: { title: "Pillar of Wind", tier: 5 },
   dwayne: { title: "The Silent Inferno", is: "freelancer" }, blackhawk: { title: "King of the Skies", is: "state" }, damon: { is: "contractor" },
-  erix: { is: "none" }, nibbleguy: { is: "none" }, rayne: { is: "none" }, moon: { is: "none" }, lucian: { is: "order" }, marcel: { is: "contractor" }, obelisk_grunt: { is: "order" },
+  erix: { is: "none" }, nibbleguy: { is: "none" }, rayne: { is: "none" }, moon: { is: "none" }, lucian: { is: "order" }, vaelor: { is: "order" }, marcel: { is: "contractor" }, obelisk_grunt: { is: "order" },
 });
 const stepAt = level => LADDER.reduce((n, s, i) => level >= s.from ? i : n, 0);
 // The strength of the team somebody brings decides their step, so people climb as they train.

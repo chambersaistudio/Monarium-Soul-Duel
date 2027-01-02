@@ -90,3 +90,9 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 ## After an errand (3.51)
 
 When a beat with a `seek` or an `echo` ends in a talk, whoever speaks first may be far from the player. `Field.meet()` finds a place on the way between the two, in the open, and both walk there before the first line. Skip puts them there at once. Put the spots of an errand where no treetop covers them: `hiddenAt()` in `v2/maps/build.js` tells. An `echo` with `stays: true` leaves its crystals standing, gray and silent.
+
+## Bosses in the hidden places
+
+- `v2/story/bosses.js` has their words for the first meeting and the first time they lose, and where the player stands for it. They look away until somebody speaks to them.
+- Vaelor (Ember Crown) is open once the story is over. His name and manner come from the creator's movie notes: calm, proud, gives orders. The three Monari that fight before InferX (Kryss, Shadowkit, Noctolin) are our choice; the notes don't name them.
+- `grows` in `v2/bonders.js` makes a Monari evolve in the middle of that duel.

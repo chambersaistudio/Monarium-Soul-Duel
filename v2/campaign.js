@@ -99,6 +99,7 @@ export function fieldObjective(save){
  if(!save.renzoDone)return ['Field-readiness spar','Meet Renzo at the training court','arena'];
  if(save.map==='forest')return !save.rescued?['Soulwood Glade','Check out the Obelisk Order’s camp','grunt']:!save.amariWins?['Amari’s challenge','Find Amari on the old stone terrace','amari']:['Soulwood survey','Look for wild Monari in the tall grass','scout'];
  if(save.map==='coast')return !save.erixWins?['Erix’s challenge','Meet Erix on the observation terrace','erix']:['Prism Coast survey','Look for wild Monari in the tall grass','scout'];
+ if(save.map==='crown'&&save.story?.done&&!save.bonderWins?.vaelor)return ['Ember Crown',save.story.flags?.met_vaelor?'Beat Vaelor at the top of the mountain':'Somebody is standing at the top of the mountain','vaelor'];
  const hidden=homeOf(save.map);if(hidden!==save.map)return [region(save.map).name,'Look for rare Monari. The rarest ones live in the grass that shines',hidden];
  if(save.map==='meadow')return ['Sunpetal survey','Look for wild Monari, or duel Iris','scout'];
  if(save.map==='ridge')return ['Cinder Ridge survey','Look for wild Monari, or duel Niko','scout'];

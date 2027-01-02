@@ -57,7 +57,7 @@ export function storyFight(save, beat = beatOf(save)) {
   return { kind: f.wild ? f.boss ? 'story' : 'wild' : f.kind || 'story', record: { ...team[0], ...common, ...(pillar || f.boss ? { skill: 3 } : {}), ...(teamsUp(f.pillar) ? { teamwork: 1 } : {}), team, trainerName: f.wild ? '' : who.name, title: f.wild ? f.name : '', sprite: f.wild ? null : who.sprite } };
 }
 // After the credits the Pillars can be found again, and fought again.
-export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254], ['dwayne', 660, 330], ['moon', 640, 420]], moonwell: [['lucian', 492, 276]] });
+export const PILLAR_POSTS = Object.freeze({ forest: [['taren', 330, 256]], coast: [['marina', 1104, 578]], meadow: [['vaela', 1000, 616]], ridge: [['cade', 900, 296]], fen: [['zyren', 880, 254], ['dwayne', 660, 330], ['moon', 640, 420]], moonwell: [['lucian', 492, 276]], crown: [['vaelor', 506, 218]] });
 // Once the story is over the gate stays open: from the shrine in town to the Quiet Between and back.
 // Is the old gate open when nobody is telling anything? It sings, lets the light out and closes again.
 // Later it is forced open, slams shut, and the five seals open it for good. Scenes move it (`gate` in shows.js).

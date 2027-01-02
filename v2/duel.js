@@ -30,9 +30,10 @@ import { drawTether, drawZap } from "./fx/lunar.js";
 import { FLOW, opening, follows, chainOf, chainShare } from "./flow.js";
 import { sideRoom, runSlow, flySlow, steadyPlace } from "./arena-space.js";
 import { copiesOf, drawGhost } from "./illusions.js";
-import { drawCel, MONARI_FRAME, BONDER_FRAME } from "./cel-format.mjs";
+import { drawCel, MONARI_FRAME, BONDER_FRAME, STROLL_FRAME } from "./cel-format.mjs";
+import { POSED } from "./story/walk-on.js";
 import { monari } from "./data.js";
-import { creature, personStill, tone, signatureSound } from "./media.js";
+import { creature, personPose, personStill, tone, signatureSound } from "./media.js";
 import { drawLiveActionFX, drawLiveBackFX, drawLiveImpact, drawLiveProjectile, inkFor, IMPACT_TIME, palmContacts, palmFrame } from "./battle-art.js";
 import { drawBackdrop } from "./world-art.js";
 import { poseFrame } from "./release-sync.js";
@@ -118,6 +119,8 @@ export class Duel {
     if(this.practice){configurePractice(this.p,this.practice.player);configurePractice(this.e,this.practice.enemy);}
     if(options.health)for(const actor of [this.p,...this.bench]){const hp=options.health[actor.id];if(Number.isFinite(hp))actor.hp=clamp(Math.floor(hp),0,actor.max);}
     this.enemyBench=(options.enemyTeam||[]).slice(1).filter(r=>monari[r.id]).slice(0,3).map(r=>{const a=fighter(r.id,monari[r.id].stats.hp,.77,partnerRecord(r.id,{},r),{ability:r.ability,anchor:r.anchor});a.techniques=equippedTechniques(a.id,r.loadout??opponentLoadout(a.id,a.level,a.anchor),a.level,r.known);return a;});
+    // Somebody who evolves in the middle of the duel (`grows` in bonders.js). Until then that stage is out of reach.
+    const roster=options.enemyTeam?.length?options.enemyTeam:options.enemy?[options.enemy]:[];for(const a of [this.e,...this.enemyBench]){const g=this.versus||this.practice?null:roster.find(r=>r.id===a.id)?.grows;if(g&&openStage(a.id,a.level)>=g.stage){a.grows=g;a.topStage=Math.min(a.topStage,g.stage-1);}}
     this.enemyTeamSize=1+this.enemyBench.length;this.defeatedEnemies=[];this.rosterRevision=0;
     this.beat = 0; this.clock = 0;
     this.skill = this.practice ? 2 : options.skill ?? skillFor(kind, options.enemy, this.p.level); this.brain = {};
@@ -251,6 +254,18 @@ export class Duel {
     this.label = stageName(monari, actor.id, stage) + " is awake"; this.labelLeft = 1.8;
     if (actor === this.p || this.versus) this.rosterRevision++;
     else { this.tell = ""; this.tellLeft = 0; if (this.ai < 10) this.ai = .15; }
+  }
+  // Its Bonder says the word, everybody holds still, and then it isn't the same Monari any more. It can't
+  // be knocked out before that, and it gets part of its health back.
+  callOut(actor) {
+    actor.growing = true; actor.hp = Math.max(1, actor.hp); actor.act = null; actor.lock = 0; this.tell = ""; this.tellLeft = 0; if (this.ai < 10) this.ai = 1.2;
+    this.label = "“" + actor.grows.words + "”"; this.labelLeft = 2; this.stop = Math.max(this.stop, 1.15); this.shake = 4; this.orders = this.clock + 1.7; this.tone(70, 46, 1.2, "sawtooth", .07); this.tone(140, 92, 1.1, "triangle", .06);
+  }
+  grow(actor) {
+    const { stage, heal } = actor.grows, was = actor.hp; actor.grows = null; actor.growing = false; this.tell = ""; this.tellLeft = 0; initializeConditions(actor);
+    actor.topStage = Math.max(actor.topStage, stage); actor.anchor = stage; this.changeStage(actor, stage); actor.hp = Math.min(actor.max, Math.round(actor.hp + actor.max * heal)); this.watch("hp", actor, actor.hp - was, "mend");
+    actor.techniques = equippedTechniques(actor.id, opponentLoadout(actor.id, actor.level, stage), actor.level); actor.cooldowns = [0, 0, 0, 0]; actor.aura = actor.auraMax;
+    this.label = monari[actor.id].name + " evolved into " + stageName(monari, actor.id, stage); this.labelLeft = 2; if (this.ai < 10) this.ai = .8; this.rosterRevision++;
   }
   changeStage(actor, stage, broken = false) {
     const from = skinOf(actor), up = stage > actor.stage, shift = isForm(actor.id, Math.max(stage, actor.stage)) && Math.abs(stage - actor.stage) === 1;
@@ -640,7 +655,7 @@ export class Duel {
     if(target.practice?.infiniteHP)value=0;
     if (value >= target.hp && target.hp > 0 && this.react(target, "faint", actor, action).survive) value = target.hp - 1;
     if (caught) { stopGather(target, { hit: true }); this.pop.push({ x: combatPose(target).x, text: "CAUGHT!", life: 1, color: "#ffe6a5", low: true }); }
-    const hpBefore = target.hp; target.hp = Math.max(0, target.hp - value);
+    const hpBefore = target.hp; target.hp = Math.max(target.grows ? 1 : 0, target.hp - value);
     if (!blocked && beatDown(target, shown)) { this.watch("word", "landed", target); this.pop.push({ x: combatPose(target).x, text: "LANDED!", life: 1.1, color: "#ffe6a5" }); target.open = Math.max(target.open, .9); }
     this.watch("hp", target, target.hp - hpBefore, "hit"); this.watch("hit", actor, target, action, { ...seen, shown });
     if (value > 0 && action.technique?.drain && actor.hp > 0) {
@@ -725,6 +740,7 @@ export class Duel {
     this.clock += dt; this.shake = Math.max(0, this.shake - dt * 16); this.labelLeft -= dt;
     // It wakes between attacks, never in the middle of one.
     if (!this.over) for (const a of [this.p, this.e]) if (a.waking && a.hp > 0 && !a.act && !helpless(a)) this.wake(a);
+    if (!this.over) { if (this.e.growing) this.grow(this.e); else if (this.e.grows && this.e.hp <= this.e.max * this.e.grows.at) this.callOut(this.e); }
     this.pop.forEach(x => x.life -= dt); this.pop = this.pop.filter(x => x.life > 0);
     this.impacts.forEach(x => x.life -= dt); this.impacts = this.impacts.filter(x => x.life > 0);
     if (this.over) {
@@ -932,6 +948,7 @@ export class Duel {
       this.restBasic(a, act);
       a.x = a.homeX;
     }
+    if(this.e.grows&&this.e.hp<=0)this.e.hp=1;
     if(this.p.hp<=0||this.e.hp<=0){
       // Nobody is left hanging in the air with a Soul Burst that has no target anymore.
       for(const a of [this.p,this.e])if(a.act?.hover&&a.hp>0){a.aloft={left:FLIGHT.rise,time:9,height:a.act.hover.height};a.act=null;}
@@ -1152,7 +1169,8 @@ export class Duel {
           Math.PI * 2,
         );
         ctx.fill();
-        drawCel(ctx, img, BONDER_FRAME, cx, behind, coachH);
+        // The one who gives the order holds out an arm.
+        const order = px > .5 && POSED.includes(id) && this.orders > this.clock && personPose(id, "command"); drawCel(ctx, order || img, order ? STROLL_FRAME : BONDER_FRAME, cx, behind, coachH);
       }
     }
     // How far up somebody is drawn. A small screen has less sky, so the climb is shorter there.

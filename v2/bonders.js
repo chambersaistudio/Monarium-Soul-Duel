@@ -28,13 +28,16 @@ export const BONDERS=Object.freeze({
  match:{name:'Match',sprite:'match',level:15,team:['flarepaw','kitserah','ashkin','flareodon'],intro:'Everybody calls me Match. My big brother is Damon, but I’m going to be better than him. Flarepaw and I haven’t lost all week. You’re next!'},
  moon:{name:'Moon',sprite:'moon',level:46,team:['mu','lunepi','lambeau','glintcub'],post:true,intro:'Oh. You came all this way to see me? Mu is awake, so we can duel. Just don’t blink.'},
  lucian:{name:'Lucian',sprite:'lucian',level:50,team:['quartzen','gemora','prismaris','luminox'],post:true,intro:'You came to visit. Luminox noticed you before I did. It’s been wanting a real duel, with nothing to lose this time. Will you?'},
+ // InferX’s Bonder (the creator’s movie notes). He stands at the end of Ember Crown once the story is over. InferX
+ // comes last, and it evolves in the middle of the duel: `grows` in duel.js.
+ vaelor:{name:'Vaelor',sprite:'vaelor',level:54,team:['kryss','shadowkit','noctolin','inferx'],post:true,anchors:{inferx:1},grows:{inferx:{at:.5,stage:3,heal:.45,words:'InferX… evolve.'}},intro:'You came back. Good. InferX gets bored when nobody lasts.'},
  'fen-scout':{name:'Obelisk Order scout',sprite:'obelisk_grunt',level:14,team:['duskhare','chipcub','shadynt','nimbli'],intro:'Hey! This area belongs to the Obelisk Order. Turn around, or I’ll make you leave.'},
 });
 export function bonderWins(save,id){return Math.max(0,Math.floor(id==='amari'?save.amariWins||0:id==='erix'?save.erixWins||0:save.bonderWins?.[id]??(id==='sera'?save.trainerWins||0:0)));}
 export function bonderEncounter(save,id){
  const b=BONDERS[id],who=id;if(!b)return null;const wins=bonderWins(save,id),size=Math.min(b.team.length,1+Math.floor(wins/2));
  const cap=60,level=Math.min(cap,b.level+wins*3),bondLevel=Math.min(9,4+Math.floor(wins/2));
- const team=b.team.slice(0,b.post?b.team.length:size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel,...(b.post?{anchor:3}:{}),...brings(who,id)}));
+ const team=b.team.slice(0,b.post?b.team.length:size).map((id,n)=>({id,level:Math.min(cap,level+n),bondLevel,...(b.post?{anchor:b.anchors?.[id]||3}:{}),...(b.grows?.[id]?{grows:b.grows[id]}:{}),...brings(who,id)}));
  return {...team[0],trainerId:id,trainerName:b.name,sprite:b.sprite,team,wins,...(b.post||wins>=4?{skill:3}:{}),...(teamsUp(who)?{teamwork:2}:{})};
 }
 export function recordBonderWin(save,id){if(!Object.hasOwn(BONDERS,id))return;if(id==='amari'||id==='erix')save[id+'Wins']=(save[id+'Wins']||0)+1;else{save.bonderWins||={};save.bonderWins[id]=bonderWins(save,id)+1;if(id==='sera')save.trainerWins=save.bonderWins[id];}}

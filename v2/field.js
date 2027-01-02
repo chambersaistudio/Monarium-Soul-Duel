@@ -5,6 +5,7 @@ import { hiddenAt, mapOf, nearestOpen, route } from "./maps/build.js";
 import { TONES, drawFind, drawHealRing, drawHealSign, drawHealed, drawLight, drawMap, drawMood, drawProp, footfall, lampsOf, miniMap, portal, warmMap } from "./maps/scene.js";
 import { BEATS } from "./story/chapters.js";
 import { NEWCOMERS } from "./meet-card.js";
+import { BOSSES } from "./story/bosses.js";
 import { DOING, GATES, beatOf, castOf, gateOpen, lostTo, PILLAR_POSTS, hasLight, lightSpot, otherHalf, spotOf, stayersOf, storyOf, taskOf, wayTo } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 import { CAST } from "./story/cast.js";
@@ -344,8 +345,8 @@ export class Field {
   // Who that scene is about, when they stand somewhere else than we do: the marker is theirs.
   starring() { const beat = this.save.story && beatOf(this.save); return beat?.stand && beat.map === this.map && storyOf(this.save).step === 0 ? this.people().find(p => p.spot === "story" && p.x === beat.cast[0][1] && p.y === beat.cast[0][2]) || null : null; }
   // A scene with a place of its own for the player (`stand` in chapters.js): they walk there first.
-  takeStand() {
-    const beat = this.save.story && beatOf(this.save), at = beat?.map === this.map && beat.stand; if (!at) return; const to = { x: at[0], y: at[1] }, far = distance(this.pos, to);
+  takeStand(own = null) {
+    const beat = this.save.story && beatOf(this.save), at = own || beat?.map === this.map && beat.stand; if (!at) return; const to = { x: at[0], y: at[1] }, far = distance(this.pos, to);
     if (far < 2) { this.dir = at[2]; return; } const path = far > SCENE ? [] : [...route(this.map, this.pos, to, []).slice(1).filter(q => distance(q, to) > 6), to];
     this.errand = { path, speed: Math.max(70, far / 1.6), to, face: at[2] }; if (!path.length) this.arrive();
   }
@@ -388,7 +389,7 @@ export class Field {
   // How somebody feels about what they are saying: ['ellis', words, 'think'], or 'plead right'. They stay
   // like that while others talk, until they speak again or the talk is over.
   feel(id, mood) { if (mood) this.feelings.set(id, mood.split(' ').concat('down').slice(0, 2)); else this.feelings.delete(id); }
-  poseOf(id) { if (this.feelings.has(id)) return this.feelings.get(id); const beat = this.save.story && beatOf(this.save); return beat?.poses?.[id] && beat.map === this.map ? beat.poses[id][storyOf(this.save).step] : null; }
+  poseOf(id) { if (this.feelings.has(id)) return this.feelings.get(id); const boss = BOSSES[id]; if (boss && !this.talking) { const p = this.landmarks[id]; if (p && (!this.save.story?.flags['met_' + id] || distance(this.pos, p) > boss.back)) return ['stand', 'up']; } const beat = this.save.story && beatOf(this.save); return beat?.poses?.[id] && beat.map === this.map ? beat.poses[id][storyOf(this.save).step] : null; }
   napper() {
     // In the story Taren is asleep until the talk has begun with exactly that. Whoever lost to him finds him awake.
     const beat = this.save.story && beatOf(this.save); if (beat?.nap && beat.map === this.map && storyOf(this.save).step === 0 && !lostTo(this.save, beat) && this.played !== this.telling) return { id: beat.nap, x: beat.at[0], y: beat.at[1] };
@@ -404,7 +405,7 @@ export class Field {
     const beside = clamp(1 - left / 40, 0, 1); return [g.x + 25 * beside, g.y - (24 + 10 * beside) - (lost ? Math.abs(Math.sin(this.time * 6)) * 7 : 0)];
   }
   glowNow() { for (const s of [...this.scenes].reverse()) if (s.def.light) { const p = s.def.light(s.t, s.S); return p ? { x: p[0], y: p[1] } : null; } return this.glow; }
-  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds(this.save.story && (otherHalf(this.save) || this.save.story.done && this.map === 'moonwell') ? ['luminox', 'rest:luminox'] : []), warmNeeds(beat?.map === this.map ? moodsIn([beat.say, beat.won, beat.done]) : []), warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
+  warmFolk() { const beat = this.save.story && beatOf(this.save); return Promise.all([warmNeeds((this.stayers || []).filter(p => BOSSES[p.id]).flatMap(p => moodsIn([BOSSES[p.id].meets, BOSSES[p.id].beaten]))), warmNeeds(this.save.story && (otherHalf(this.save) || this.save.story.done && this.map === 'moonwell') ? ['luminox', 'rest:luminox'] : []), warmNeeds(beat?.map === this.map ? moodsIn([beat.say, beat.won, beat.done]) : []), warmNeeds(this.save.story && stayersOf(this.save).some(p => p.nap) ? ['mosslet', 'rest:taren'] : []), warmNeeds(beat?.map === this.map ? showsIn([beat.say, beat.won, beat.done, ...(beat.seek?.each || [])]).flatMap(needsOf) : []), ...[...new Set([...this.people().map(p => COMPANY[p.id]), this.save.active ? partnerSkin(this.save, this.save.active) : null].filter(Boolean))].map(warmWalk)]); }
   // The list only changes with a pickup or a duel, so it is made once.
   finds() { return this.found ||= this.save.campaignRevision ? findsOn(this.save, this.map) : []; }
   glowHealed() { this.healed = this.time; [523, 659, 784, 1047].forEach((p, i) => setTimeout(() => note(p, .4, .035, "sine"), i * 90)); }

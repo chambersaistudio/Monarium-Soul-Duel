@@ -4,7 +4,7 @@ import { drawCel, BONDER_FRAME, MONARI_FRAME, STROLL_FRAME } from '../cel-format
 import { creature, person, personPose, personStill, stroller } from '../media.js';
 import { drawWalker, hasWalk, strideOf, walkHeight } from '../walkers.js';
 import { fieldHeight } from '../battle-scale.js';
-import { STROLLERS, WHOLE } from './walk-on.js';
+import { POSED, STROLLERS, WHOLE } from './walk-on.js';
 import { soulFlame } from '../fx/soul-flame.js';
 import { TAU, clamp01, mix, phase, rand, smooth, softDisc, ringStroke } from '../fx/kit.js';
 export { TAU, clamp01, mix, phase, rand, smooth, softDisc, ringStroke };
@@ -44,7 +44,7 @@ export function man(c, id, x, y, { dir = 'down', walk = 0, run = false, pose = '
   const side = dir === 'left' || dir === 'right';
   if (id === 'player' || id === 'amari') { const gait = run ? 'run' : 'walk', img = person(id, dir, walk ? Math.floor(walk / (run ? 7 : 4.6)) % 12 : 0, gait) || person(id, dir, 0) || personStill(id); drawCel(c, img, BONDER_FRAME, 0, 0, high, id === 'amari' && dir === 'left' ? -1 : 1); }
   else if (walk && WHOLE.includes(id)) drawCel(c, stroller(id, Math.floor(walk / (run ? 7 : 4)), dir, run), STROLL_FRAME, 0, 0, high, dir === 'right' ? -1 : 1);
-  else if (WHOLE.includes(id) && (pose || dir !== 'down')) { const name = !pose ? 'stand' : pose, turned = /^(stand|reach|hold)$/.test(name); drawCel(c, personPose(id, turned ? name + '-' + (side ? 'left' : dir) : name) || personStill(id), STROLL_FRAME, 0, 0, high, dir === 'right' ? -1 : 1); }
+  else if ((WHOLE.includes(id) || POSED.includes(id)) && (pose || dir !== 'down')) { const name = !pose ? 'stand' : pose, turned = /^(stand|reach|hold)$/.test(name); drawCel(c, personPose(id, turned ? name + '-' + (side ? 'left' : dir) : name) || personStill(id), STROLL_FRAME, 0, 0, high, dir === 'right' ? -1 : 1); }
   else if (walk && side && STROLLERS.includes(id)) drawCel(c, stroller(id, Math.floor(walk / 4)), STROLL_FRAME, 0, 0, high, dir === 'left' ? 1 : -1);
   else drawCel(c, personStill(id), BONDER_FRAME, 0, walk ? -Math.abs(Math.sin(walk * .2)) * 2.4 : 0, high, 1);
   c.restore();
