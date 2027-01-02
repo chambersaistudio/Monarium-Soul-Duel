@@ -24,6 +24,7 @@ import {rollGender} from "./genders.js";
 import {teamView,partnerView,movePickerView,moveDetailView,teachView,compareView,codexView,codexCards,codexEntryView,codexOrder,bagView,useItemView,evolveCompare,escapeHTML} from "./rpg-views.js";
 import {menuView,ranksView,settingsView,journalView,mapView,recordsView,recordCards,personView,SPOTS} from "./menu-views.js";
 import {goesOn,newVersion,reloadFor} from "./fresh.js";
+import {fitSheet,keepFitting} from "./fit.js";
 import {isAdmin,launchView,meetMonari,practicePool,setLaunchView} from "./viewer.js";
 import {chip,glyph,levelChip} from "./chips.js";
 import {meet} from "./records.js";
@@ -88,7 +89,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.56";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.57";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -322,7 +323,9 @@ function modal(name, html, callback, nav = null) {
     (nav ? navBar(nav, TITLE.exec(html)?.[1] || "") + html.replace(TITLE, "") : html) +
     "</section>";
   overlay.querySelector("button")?.focus({ preventScroll: true });
+  fitSheet(overlay);
 }
+keepFitting(overlay);
 function useMode(next) {
   if (next !== "battle") { closeLog("left"); duel?.coach?.end(); if (duel?.coach) training = null; }
   mode = next; onward = null; strandedFor = 0;
@@ -1392,7 +1395,7 @@ function finishBattle(outcome){
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
   const resting=kind!=="practice"&&save.active!==ledBefore?" "+monari[ledBefore].name+" has fainted, so "+monari[save.active].name+" leads and walks with you now.":"";
   const copy=(kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":kind==="renzo"?"Your team is healed and ready to try again. You could change your moves first.":"Your whole team fainted. You’ll wake up "+(save.map==="town"?"with Dr. Ellis":"at the camp in "+REGIONS[save.map].name)+", and everyone will be healed.":!won?kind==="renzo"?"Renzo heals your team right away, like he promised. Ready to try again?":wipedOut()?"Your whole team fainted. Dr. Ellis is taking you back to heal everyone.":"Your team needs a rest. Heal them at a camp with a green light, or with Dr. Ellis.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.")+resting;
-  modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p>'+rewardRows(rewards)+gotRow(found)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter&&kind!=="renzo"&&!wipedOut()?button("recover","Go back to Dr. Ellis"):""))+'</div>',act=>{
+  modal("result",'<div class="result-say"><div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p></div>'+rewardRows(rewards)+gotRow(found)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter&&kind!=="renzo"&&!wipedOut()?button("recover","Go back to Dr. Ellis"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level,e.gender);persist();chime();}
     if(finished.skipped){beginField();return;}

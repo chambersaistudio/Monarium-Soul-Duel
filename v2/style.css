@@ -2016,7 +2016,7 @@ button:active,
 .dialog .sheet{width:min(520px,100%);padding:14px 16px;gap:14px}
 .dialog-body h2{font-size:19px;margin:2px 0}.dialog-body p{font-size:15.5px;line-height:1.42;margin:4px 0 10px}
 @media (orientation:portrait){.dialog .sheet{width:min(430px,100%)}.dialog-person{width:min(44vw,190px)}}
-@media (orientation:landscape) and (max-height:560px){.dialog .sheet{width:min(500px,100%);padding:11px 14px;max-height:62vh;overflow:auto}.dialog-body p{font-size:15px;margin:3px 0 8px}.dialog-body h2{font-size:17px}.dialog-person{width:76px}}
+@media (orientation:landscape) and (max-height:560px){.dialog .sheet{width:min(500px,100%);padding:11px 14px}.dialog-body p{font-size:15px;margin:3px 0 8px}.dialog-body h2{font-size:17px}.dialog-person{width:76px}}
 @media (orientation:landscape) and (max-height:520px){.battle-circle.step strong{font-size:10.5px;white-space:nowrap;letter-spacing:-.02em}}
 /* An awakening: gold and violet, so it never looks like an ordinary step up. */
 .battle-circle.ascend.wake{border-color:#ffe3a3;background:radial-gradient(circle at 50% 25%,#8a5be8,#2d1a5c 75%)}
