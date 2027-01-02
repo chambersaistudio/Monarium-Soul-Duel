@@ -8,12 +8,12 @@
 import { storyOf } from "./story/engine.js";
 import { BONDERS } from "./bonders.js";
 export const LADDER = Object.freeze([
-  { name: "Rookie", from: 1, tone: "#9fb0c8" },
-  { name: "Field Bonder", from: 8, tone: "#6fd28a" },
-  { name: "Ranger", from: 12, tone: "#5fb8ff" },
-  { name: "Vanguard", from: 25, tone: "#b78bff" },
-  { name: "Warden", from: 40, tone: "#ff9c4a" },
-  { name: "Pillar", from: Infinity, tone: "#ffd45e" },
+  { name: "Rookie", from: 1, about: "Where everybody starts.", tone: "#9fb0c8" },
+  { name: "Field Bonder", from: 8, about: "Trusted to go out and meet Monari in the wild.", tone: "#6fd28a" },
+  { name: "Ranger", from: 12, about: "Watches over the wild places and keeps the paths safe.", tone: "#5fb8ff" },
+  { name: "Vanguard", from: 25, about: "First one there when something goes wrong.", tone: "#b78bff" },
+  { name: "Guardian", from: 40, about: "Chosen to protect people, and the secret places nobody talks about.", tone: "#ff9c4a" },
+  { name: "Pillar", from: Infinity, about: "The five strongest Bonders there are. Every seat is taken.", tone: "#ffd45e" },
 ]);
 const OUTSIDE = { contractor: ["Contractor", "#c9b27a"], state: ["Government Contractor", "#8fb7e8"], freelancer: ["Freelancer", "#ff6fa8"], none: ["Unregistered", "#a9a4c4"], order: ["Obelisk Order", "#a48cff"] };
 // By their art folder, like PEOPLE in records.js. `is` says what they are, `title` is their own.

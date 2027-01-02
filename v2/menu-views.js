@@ -40,10 +40,10 @@ export function ranksView(save) {
   const rank = playerRank(save), { seals, level } = climbed(save), met = metPeople(save), top = LADDER.length - 1, left = top - rank.tier;
   const rung = (step, tier) => {
     const here = tier === rank.tier, done = tier < rank.tier, need = STEPS[tier];
-    const note = tier === top ? '<small>The five strongest Bonders there are. Every seat is taken.</small><span class="seats">' + SEATS.map(key => '<img src="' + avatar(key) + '" alt="' + (met.has(key) ? escapeHTML(personOf(key)?.name || '') : 'Somebody you haven’t met yet') + '"' + (met.has(key) ? '' : ' class="is-dark"') + '>').join('') + '</span>'
-      : here ? '<small>You are here</small>' : done ? '<small>' + (tier === 0 ? 'Where everybody starts' : 'You made it past this one') + '</small>'
+    const note = tier === top ? '<span class="seats">' + SEATS.map(key => '<img src="' + avatar(key) + '" alt="' + (met.has(key) ? escapeHTML(personOf(key)?.name || '') : 'Somebody you haven’t met yet') + '"' + (met.has(key) ? '' : ' class="is-dark"') + '>').join('') + '</span>'
+      : here ? '<b class="rung-here">You are here</b>' : done ? ''
       : '<span class="rung-needs">' + (need.seals ? meter('Seals', seals, need.seals) : '') + meter('Level', level, need.level) + '</span>';
-    return '<li class="rung' + (here ? ' is-here' : done ? ' is-done' : '') + (tier === top ? ' is-top' : '') + '" style="--rank:' + step.tone + '"' + (here ? ' aria-current="step"' : '') + '><i>' + (here ? '<img src="' + avatar(save.avatar) + '" alt="">' : done ? glyph('check') : tier === top ? glyph('crown') : glyph('lock')) + '</i><div>' + rankBadge({ ...step, tier }) + note + '</div></li>';
+    return '<li class="rung' + (here ? ' is-here' : done ? ' is-done' : '') + (tier === top ? ' is-top' : '') + '" style="--rank:' + step.tone + '"' + (here ? ' aria-current="step"' : '') + '><i>' + (here ? '<img src="' + avatar(save.avatar) + '" alt="">' : done ? glyph('check') : tier === top ? glyph('crown') : glyph('lock')) + '</i><div><span class="rung-who">' + rankBadge({ ...step, tier }) + '<small>' + step.about + '</small></span>' + note + '</div></li>';
   };
   return head('Your status') + '<p class="ladder-sum">' + (left === 1 ? 'You’re one step below Pillar.' : '<b>' + left + ' steps</b> to go until Pillar.') + '</p><ol class="ladder">' + LADDER.map(rung).reverse().join('') + '</ol><p class="hush ladder-note">Seals come from beating the Pillars. Level is your strongest partner’s level.</p>';
 }

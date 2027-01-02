@@ -77,8 +77,8 @@ function defend(d, rule) {
     if (b.plan === "done") return false;
     d.tell = ""; d.tellLeft = 0;
   }
-  // A step slips the hit between .10 and .33 s in, so it leaves a little before.
-  const lead = b.plan === "step" ? .21 : b.plan === "guard" ? (rule.smart > .8 ? .15 : .30) : 9;
+  // A step slips the hit between .05 and .29 s in, so it leaves a little before.
+  const lead = b.plan === "step" ? .17 : b.plan === "guard" ? (rule.smart > .8 ? .15 : .30) : 9;
   if (seen.eta > lead) return true;
   const plan = b.plan; b.plan = "done"; d.ai = Math.min(d.ai, plan === "guard" ? .30 : .16);
   return d.startAction(me, plan);
@@ -185,7 +185,7 @@ export function think(d, dt) {
   if (foe.act?.hover && beamsLeft(foe.act) || outOfReach(foe) && !flying(me) && d.random() < .6) { answerFlier(d, rule); return; }
   d.beat++;
   // It steps up a stage when the fight turns serious, the same way a player can.
-  if (!whyNotAscend(me) && d.beat > 2 && me.aura >= me.auraMax * .5 && (me.hp < me.max * .7 || foe.stage > me.stage) && d.random() < .5) { d.ascend(me); d.ai = .5; return; }
+  if (!whyNotAscend(me) && d.beat > 2 && me.aura >= me.auraMax * .5 && (me.hp < me.max * (d.skill === 3 ? .85 : .7) || foe.stage > me.stage) && (d.skill === 3 || d.random() < .5)) { d.ascend(me); d.ai = .5; return; }
   if (awakeningOf(me) && !whyNotAwaken(me) && d.random() < .55) { d.ascend(me); d.ai = .4; return; }
   // No point hitting a raised guard. Wait it out, then hit hard enough to crack it.
   if (foe.act?.move === "guard" && (b.waits = (b.waits || 0) + 1) <= 2 && d.random() < rule.smart) { d.ai = .22; return; }

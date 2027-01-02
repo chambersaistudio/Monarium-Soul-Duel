@@ -6,7 +6,7 @@ This revision applies to the live 2D First Rift engine in `v2/`. It supersedes t
 
 - Every action has wind-up, active contact and animation recovery. Techniques become actionable immediately after their animation ends; only the used slot cools down. Inputs during an action or lock are rejected, not queued or restarted. Charging cannot skip recovery.
 - Basic attacks cost no Aura and have no added lock between the first three attacks (Droplet, Sproutodon, Umbrelette, Pangnor) or four attacks (Flarepaw, Miko, Voltkit, Pufflet). After that chain finishes, only basics recover for 0.8 seconds, adjusted by Speed. Uvee is the exception: exhausting his three-basic ranged chain causes at least five seconds of basic-only recovery (`max(5, 5 × Speed recovery factor)`). The same rule applies to enemies, charged basics and an interrupted final basic; defense and techniques remain available. The explicit practice No cooldowns option can bypass fatigue for animation testing. Non-basic actions remain usable. Charged basics share that limit. A 0.9-second pause from basics resets a partial chain.
-- Technique animations include their recovery; there is no additional shared lock. Burst retains 0.90 seconds, guard nothing (3.23.2), and step 0.22, adjusted by Speed.
+- Technique animations include their recovery; there is no additional shared lock. Burst retains 0.90 seconds, guard nothing (3.23.2), and step nothing (3.43).
 - Combat runs at 120 fixed simulation steps per second. Rendering reads the same fighter positions. All earned contacts in a tick resolve before checking knockout; simultaneous lethal hits can trade.
 - Melee tests the forward reach at each contact. Multi-hit combinations divide one move's damage budget among contacts; missed contacts lose their share. Progression and Soul charge are awarded once per move.
 - Projectiles aim at the opponent's position on release and then travel without homing. Swept collision includes target movement. A miss never produces delayed damage at a home position. Projectile body radii are 0.045 for Seed Shot, 0.060 for Ember Shot, 0.075 for other Fire/Water casts, and 0.065 for other casts in arena units. Rendering and collision use that same radius; trails are decorative. Existing clips and element-specific visual motifs remain.
@@ -236,3 +236,7 @@ A fainted partner never leads and never walks along. `restFainted()` in `v2/camp
 Inside the health bar: Sync on the left, HP on the right, for both sides, upright and sideways. The opponent's Aura shows what is left out of its maximum; its Soul Burst has a bar and no number. Conditions and boosts have a line of their own (sideways they hang under the card). Experience is purple everywhere.
 
 Don't put `filter` or `opacity` on boxes inside scrolling lists: iPhones can leave them blank until they are touched. Dim with colours instead.
+
+## The step (3.43)
+
+A step takes .34 seconds from the ground to the ground and slips every hit between .05 and .29. The next one can start the moment the feet are down, also when the button was tapped in the air, so a combo can be dodged hit by hit. After three in a row (`COMBAT.stepLimit`) it needs 1.3 seconds of breath; .8 seconds without a step brings all three back. The button counts them, like Basic does. Opponents follow the same rule.

@@ -368,7 +368,7 @@ export class Field {
     this.sing = "";
     if (task && beat.echo && this.answering && story.got.length < beat.echo.order.length && this.time - (this.flashEnd || 0) > 14) this.answering = false;
     if (task && beat.echo && !this.answering) { if (story.got.length) { story.got = []; this.singFrom = this.time; } const k = ((this.time - (this.singFrom || 0)) * 1.7) % (beat.echo.order.length + 2.4), n = Math.floor(k); if (n < beat.echo.order.length) { this.sing = TONES[beat.echo.order[n]]; if (this.sung !== n && distance(this.pos, this.spot || this.pos) < 420) note(SONG[beat.echo.order[n]], .34, .045, "sine"); this.sung = n; } else this.sung = -1; }
-    const auto = this.open && beat && beat.map === this.map && !task && story.step === 0 && beat.auto;
+    const auto = this.open && beat && beat.map === this.map && !task && story.step === 0 && this.spot?.reach; // 0 after a lost duel (story/engine.js, lostTo)
     if (auto && distance(this.pos, this.spot) < auto && this.time > .5 && !this.waitingStory) { this.waitingStory = true; this.cancelRoute(); this.events.interact("story"); }
   }
   // Nobody is walked through.

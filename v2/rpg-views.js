@@ -16,6 +16,7 @@ export {STATS,STAT_MAX,TOTAL_MAX,grown,rated,totalOf} from './stat-sheet.js';
 import {TIERS,rarityOf,tierOf} from './rarity.js';
 import {ASCENSION,anchorStage,asStage,formName,highestStage,isForm,openStage,ruleFor,stageLabel,stagesOf,statsAt} from './stages.js';
 import {MOVE_TYPES,moveType,moveDemo,typeTag} from './move-type.js';
+import {moveClassification} from './move-badge.js';
 import {PARTY_LIMIT} from './campaign.js';
 import {escapeHTML,head} from './menu-views.js';
 import {hasMet,isHidden,shape} from './viewer.js';
@@ -63,15 +64,26 @@ const slots=(save,id,act)=>{const p=save.partners[id],known=save.known?.[id]||[]
 // A level brought a new move, or one was picked from the list: which one makes room?
 export function teachView(save,id,key,{fresh=false}={}){
  const p=save.partners[id],t=moveLibrary(id).find(move=>move.id===key),name=escapeHTML(monari[id].name);
- return (fresh?'<div class="learn-hero" style="--el:'+elementColor(t.element)+'"><img src="'+portrait(id)+'" alt=""><div>'+levelChip(p.level)+'<h2>'+name+' learned a new move!</h2></div></div>':head('New move'))+moveSheet(id,t,{level:p.level,known:save.known?.[id]||[]})+part('Pick a move to swap out')+slots(save,id,'into-')+(fresh?'<div class="actions">'+btn('keep','Keep my four moves')+'</div>':'');
+ const hero='<div class="learn-hero" style="--el:'+elementColor(t.element)+'"><img src="'+portrait(id)+'" alt=""><div>'+levelChip(p.level)+'<h2>'+name+' learned a new move!</h2></div></div>';
+ return (fresh?'':head('New move'))+'<div class="split split-learn"><div class="split-side">'+(fresh?hero:'')+moveSheet(id,t,{level:p.level,known:save.known?.[id]||[]})+'</div><div class="split-main">'+part('Pick a move to swap out')+slots(save,id,'into-')+(fresh?'<div class="actions">'+btn('keep','Keep my four moves')+'</div>':'')+'</div></div>';
 }
 export function compareView(save,id,key,slot){
  const p=save.partners[id],known=save.known?.[id]||[],t=moveLibrary(id).find(move=>move.id===key),old=equippedTechniques(id,save.loadouts[id],p.level,known)[slot];
  return head('Swap moves?')+'<div class="versus-moves">'+moveSheet(id,old,{level:p.level,known,tag:'<span class="side-tag out">Out</span>'})+'<span class="versus-arrow">'+glyph('swap')+'</span>'+moveSheet(id,t,{level:p.level,known,tag:'<span class="side-tag in">In</span>'})+'</div><p class="hush">You can swap back any time from the Moves screen.</p><div class="actions">'+btn('swap','Use '+t.name,'gold',{sign:'swap'})+btn('back','Pick a different move')+'</div>';
 }
-export function movePickerView(save,id,slot){
- const level=save.partners[id].level,loadout=save.loadouts[id],known=save.known?.[id]||[],learned=lessonsOf(id,known).filter(t=>knows(t,level,known));
- return head('Change slot '+(slot+1))+'<p class="hush">Tap a move to see it and use it. If it’s already in another slot, the two trade places.</p><div class="mvs">'+learned.map(t=>moveTile(t,'equip-'+t.id,{badge:loadout.includes(t.id)?String(loadout.indexOf(t.id)+1):'',on:loadout[slot]===t.id,set:loadout.includes(t.id)})).join('')+'</div>';
+// Changing moves, in two steps on one screen (creator, Jan 1): the four it fights with, one of them
+// picked to go, and next to them every other move it knows. "Use" swaps at once, the move itself
+// opens the full page. A new one lights up in its slot.
+const KINDS=[['all','All'],['physical','Physical'],['special','Special'],['support','Support']];
+const kindOf=t=>{const c=moveClassification(t).category.toLowerCase();return c==='physical'||c==='special'?c:'support';};
+const pickRow=(t,use)=>'<article class="pick-row" style="--el:'+elementColor(t.element)+'">'+moveTile(t,'view-'+t.id)+'<button type="button" class="pick-use" data-do="equip-'+t.id+'" aria-label="'+use+' '+escapeHTML(t.name)+'">'+glyph('swap')+'<span>'+use+'</span></button></article>';
+export function movePickerView(save,id,slot,{kind='all',fresh=-1}={}){
+ const level=save.partners[id].level,known=save.known?.[id]||[],mine=equippedTechniques(id,save.loadouts[id],level,known),learned=lessonsOf(id,known).filter(t=>knows(t,level,known)),others=learned.filter(t=>!mine.some(m=>m.id===t.id)),list=others.filter(t=>kind==='all'||kindOf(t)===kind);
+ const kinds=KINDS.filter(([k])=>k==='all'||others.some(t=>kindOf(t)===k));
+ return head('Change moves')+'<div class="moves-swap"><div class="slots-side"><p class="swap-step"><b>1</b><span>Tap the one to swap out</span></p><div class="mvs four">'+mine.map((t,i)=>moveTile(t,'slot-'+i,{badge:String(i+1),on:i===slot,say:i===slot?'Picked to swap out. Tap again to see what it does':'Swap this one out'}).replace('class="mv','class="'+(i===fresh?'is-fresh ':'')+'mv')).join('')+'</div></div>'+
+  '<div class="library-side"><p class="swap-step"><b>2</b><span>Pick a new move for <strong>slot '+(slot+1)+'</strong></span></p>'+(kinds.length>2&&others.length>5?'<div class="pick-kinds" role="group" aria-label="Show one kind">'+kinds.map(([k,label])=>'<button type="button" data-do="kind-'+k+'" aria-pressed="'+(k===kind)+'">'+label+'</button>').join('')+'</div>':'')+
+  '<div class="pick-rows">'+(list.length?list.map(t=>pickRow(t,'Use')).join(''):'<p class="hush">It doesn’t know any other moves yet. Level it up to learn more.</p>')+'</div>'+
+  (kind==='all'?'<h3 class="part">Trade places</h3><div class="pick-rows">'+mine.filter((t,i)=>i!==slot).map(t=>pickRow(t,'Trade')).join('')+'</div>':'')+'</div></div>';
 }
 
 // ── One partner ──
@@ -82,12 +94,14 @@ export function evolveCompare(stage,id=''){
 }
 // Which strength it fights with, so a team can be balanced at a glance.
 const fightsAs=m=>chip(m.archetype==='Physical'?'physical':m.archetype==='Special'?'special':'status',ARCHETYPE_LABEL[m.archetype]);
-export function partnerView(save,id,tab='stats'){
+// Upright the picture is on top. Sideways it stands on the left and only the right half scrolls by (ui.css, .split).
+export const partnerView=(...at)=>partnerPage(...at)+'</div></div>';
+function partnerPage(save,id,tab='stats'){
  const p=partnerDetails(save,id),m=monari[id],known=save.known?.[id]||[],loadout=save.loadouts[id],anchor=anchorStage(id,p.level,save.anchors?.[id]),forms=stagesOf(id);
- const top=head(m.name)+'<div class="hero" style="--el:'+colorOf(id)+'"><img src="'+body(id)+'" alt=""><div>'+(p.lead?'<span class="lead-tag">'+glyph('crown')+'Lead</span>':'')+'<div class="chips">'+elementChips(asStage(monari,id,anchorStage(id,p.level,save.anchors?.[id])))+'</div><div class="chips">'+genderChip(genderOf(id,save.partners[id]))+levelChip(p.level)+chip('bond','Bond level '+p.bond)+'</div><div class="chips">'+fightsAs(m)+'</div>'+gauge('hp',p.health,p.max,{label:'Health'})+gauge('aura',p.stats.aura,160,{text:String(p.stats.aura),label:'Aura reserve'})+gauge('exp',p.level===100?1:p.xp,p.level===100?1:p.xpNeeded,{text:p.level===100?'Max':p.xp+'/'+p.xpNeeded,label:'Experience'})+gauge('bond',p.bond===10?1:p.bondXP,p.bond===10?1:Math.max(1,p.bondNeeded),{text:p.bond===10?'Max':p.bondXP+'/'+p.bondNeeded,label:'Bond'})+'</div></div>'+tabs([['stats','Stats','special'],['moves','Moves','swords'],['ability','Ability','shield'],...(forms.length||id==='uvee'?[['stages','Stages','level']]:[])],tab);
+ const top=head(m.name)+'<div class="split"><div class="split-side"><div class="hero" style="--el:'+colorOf(id)+'"><img src="'+body(id)+'" alt=""><div>'+(p.lead?'<span class="lead-tag">'+glyph('crown')+'Lead</span>':'')+'<div class="chips">'+elementChips(asStage(monari,id,anchorStage(id,p.level,save.anchors?.[id])))+'</div><div class="chips">'+genderChip(genderOf(id,save.partners[id]))+levelChip(p.level)+chip('bond','Bond level '+p.bond)+'</div><div class="chips">'+fightsAs(m)+'</div>'+gauge('hp',p.health,p.max,{label:'Health'})+gauge('aura',p.stats.aura,160,{text:String(p.stats.aura),label:'Aura reserve'})+gauge('exp',p.level===100?1:p.xp,p.level===100?1:p.xpNeeded,{text:p.level===100?'Max':p.xp+'/'+p.xpNeeded,label:'Experience'})+gauge('bond',p.bond===10?1:p.bondXP,p.bond===10?1:Math.max(1,p.bondNeeded),{text:p.bond===10?'Max':p.bondXP+'/'+p.bondNeeded,label:'Bond'})+'</div></div></div><div class="split-main">'+tabs([['stats','Stats','special'],['moves','Moves','swords'],['ability','Ability','shield'],...(forms.length||id==='uvee'?[['stages','Stages','level']]:[])],tab);
  if(tab==='moves'){
   const library=lessonsOf(id,known),next=library.find(t=>!knows(t,p.level,known));
-  return top+part('In battle')+slots(save,id,'move-')+part('Biggest moves')+'<div class="ability-list">'+biggestMoves(id,Array.from({length:Math.max(1,openStage(id,p.level))},(_,i)=>i+1),glyph)+'</div>'+part('All moves')+(next?'<p class="next-move">'+glyph('level')+'<span>Next: <b>'+escapeHTML(next.name)+'</b> at level '+next.level+'</span></p>':'')+'<div class="mvs">'+library.filter(t=>!loadout.includes(t.id)).map(t=>{const ok=knows(t,p.level,known);return moveTile(t,'move-'+t.id,{badge:ok?'':'Lv. '+t.level,locked:!ok});}).join('')+'</div>';
+  return top+part('In battle')+slots(save,id,'move-')+'<div class="actions">'+btn('change-moves','Change moves','gold',{sign:'swap'})+'</div>'+part('Biggest moves')+'<div class="ability-list">'+biggestMoves(id,Array.from({length:Math.max(1,openStage(id,p.level))},(_,i)=>i+1),glyph)+'</div>'+(next?part('Still to learn')+'<p class="next-move">'+glyph('level')+'<span>Next: <b>'+escapeHTML(next.name)+'</b> at level '+next.level+'</span></p><div class="mvs">'+library.filter(t=>!knows(t,p.level,known)).map(t=>moveTile(t,'move-'+t.id,{badge:'Lv. '+t.level,locked:true})).join('')+'</div>':'');
  }
  if(tab==='stages'){
   if(id==='uvee')return top+'<section class="ability-card"><h3>Astral Bloom</h3><p>Uvee’s Soul Burst turns it into its cosmic form for 8 seconds. It isn’t an evolution, so it always changes back.</p></section>';
@@ -139,13 +153,14 @@ export function codexView(save,state){
 // numbers are the young form's numbers with those rules applied.
 export const stageStats=(id,stage,base=monari[id].stats)=>sheetAt(id,stage,base);
 const step=(act,label,path)=>'<button type="button" class="round dex-step" data-do="'+act+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg></button>';
-export function codexEntryView(save,id,{tab='stats',stage=1,manage=true,place=null}={}){
+export const codexEntryView=(...at)=>codexPage(...at)+'</div></div>';
+function codexPage(save,id,{tab='stats',stage=1,manage=true,place=null}={}){
  const m=monari[id],owned=Boolean(save?.collection.includes(id)),seen=save?.seen.includes(id),partner=owned?save.partners[id]:null,known=save?.known?.[id]||[];
  const forms=DEX.filter(entry=>entry.id===id),form=forms.find(entry=>entry.stage===stage&&inBook(save,entry))||forms[0],top=owned?openStage(id,partner.level):0;
  const line=forms.length>1?'<div class="dex-line">'+forms.map((f,n)=>(n?'<span aria-hidden="true">›</span>':'')+(f!==form&&!inBook(save,f)?'<span class="dex-stage is-unknown"><img src="'+shape(f.key)+'" alt="" draggable="false"><strong>???</strong>'+levelChip(f.level)+'</span>':'<button type="button" class="dex-stage'+(f===form?' is-on':'')+(owned&&f.stage>top?' is-locked':'')+'" data-do="stage-'+f.stage+'" aria-pressed="'+(f===form)+'"><img src="'+portrait(f.key)+'" alt=""><strong>'+escapeHTML(formName(id,f.stage)||f.name)+'</strong>'+(f.stage>1&&!(owned&&f.stage<=top)?levelChip(f.level):'')+'</button>')).join('')+'</div>':'';
  const hero='<div class="dex-hero" style="--el:'+elementColor(form.elements[0])+'"><small>'+number(form.number)+'</small>'+(place?step('entry-prev','Previous Monari','m15 5-7 7 7 7'):'')+'<img src="'+body(form.key)+'" alt="'+escapeHTML(form.name)+'">'+(place?step('entry-next','Next Monari','m9 5 7 7-7 7'):'')+'</div>';
  const facts='<div class="chips dex-facts">'+elementChips(asStage(monari,id,form.stage))+genderFacts(id)+'<span class="chip chip-rarity" style="--chip:'+tierOf(id).color+'"><i>'+glyph('crown')+'</i><b>'+rarityOf(id)+'</b></span>'+(owned?chip('paw','Partner'):seen?chip('hidden','Seen'):chip('lock','Not found yet'))+'</div>';
- const start=head(form.name)+sayRow(form.key,form.name)+hero+line+facts+tabs([['tab-stats','Stats','special'],['tab-abilities','Abilities','status'],['tab-moves','Moves','swords']],'tab-'+tab);
+ const start=head(form.name)+'<div class="split"><div class="split-side">'+sayRow(form.key,form.name)+hero+line+facts+'</div><div class="split-main">'+tabs([['tab-stats','Stats','special'],['tab-abilities','Abilities','status'],['tab-moves','Moves','swords']],'tab-'+tab);
  const mine=owned&&manage?'<div class="actions">'+btn('partner-'+id,'Open your '+m.name,'secondary',{sign:'paw'})+'</div>':'';
  if(tab==='abilities'){
   const active=owned?activeAbility(monari,id,partner,save.abilities?.[id]).id:'';

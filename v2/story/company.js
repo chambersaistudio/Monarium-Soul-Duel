@@ -4,13 +4,13 @@ import { hiddenAt, mapOf, walkable } from '../maps/build.js';
 import { hasWalk, strideOf, walkHeight } from '../walkers.js';
 // Lucian is the one person nobody walks with.
 export const COMPANY = Object.freeze({
-  amari: 'umbrelette', erix: 'uvee', amir: 'miko', renzo: 'flareodon', marina: 'aquari', taren: 'mosslet', vaela: 'sylphox', cade: 'lavyke', zyren: 'voltiger', dwayne: 'wispiki', moon: 'mu',
+  amari: 'umbrelette', erix: 'uvee', amir: 'miko', renzo: 'flareodon', marina: 'aquari', taren: 'mosslet', vaela: 'puffri', cade: 'lavyke', zyren: 'voltiger', dwayne: 'wispiki', moon: 'mu',
   tamara: 'vivix', liora: 'solynx', marcel: 'razlit', damon: 'voltrix', kai: 'droplet', match: 'flarepaw',
 });
 const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), hash = (text, n) => { let h = n * 7919; for (const c of text) h = (h * 31 + c.charCodeAt(0)) % 99991; return h / 99991; };
 // What it does while its person stands still: [pose, seconds]. Floating ones and big ones keep standing.
 const HABITS = [['stand', 3.2], ['blink', .22], ['stand', 2.4], ['sit', 6], ['blink', .22], ['stand', 3], ['fourth', 1.5], ['stand', 4], ['sit', 4]];
-const CALM = { mosslet: ['stand', 'blink', 'sit'], verdantis: ['stand', 'blink'], uvee: ['stand', 'blink', 'fourth'], mu: ['stand', 'sit'], aquari: ['stand', 'blink'], sylphox: ['stand', 'blink', 'sit'], lavyke: ['stand', 'blink', 'sit'] };
+const CALM = { mosslet: ['stand', 'blink', 'sit'], verdantis: ['stand', 'blink'], uvee: ['stand', 'blink', 'fourth'], mu: ['stand', 'sit'], aquari: ['stand', 'blink'], sylphox: ['stand', 'blink', 'sit'], puffri: ['stand', 'blink', 'sit'], lavyke: ['stand', 'blink', 'sit'] };
 export class Company {
   constructor(map) { this.map = map; this.pals = new Map(); }
   // Where it stands next to its person: on the side away from everyone else, and never behind a lamp or a tree.

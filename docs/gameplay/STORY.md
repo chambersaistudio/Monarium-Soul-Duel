@@ -45,6 +45,13 @@ Still to write: the stone-armoured boy and Gravarok. It has to be playable on a 
 
 - `tools/story.test.ts` fails when a scene is missing or never played.
 
+- A lost story duel (3.43): `lostTo` in `v2/story/engine.js` remembers it, the player wakes healed at the camp of that map (in town, beside Dr. Ellis), and the scene no longer starts by walking near it. It waits until the player talks to the person. So a duel never restarts by itself. `tools/story-losses.test.ts` checks it.
+
+## First meetings start in the first stage (3.43)
+
+- The first time the player fights somebody in the story, every Monari of theirs starts in its first stage and evolves during the fight, as far as its level allows. Rematches may be anchored in a later stage.
+- Vaela's partner is Puffri, who walks with her.
+
 ## Opponents who play as a team (3.39)
 
 - `v2/teamwork.js` lists who brings chosen moves and switches partners in a duel. Only Taren so far: Flora Vivix is his healer. Everybody else still sends the next Monari when one faints.

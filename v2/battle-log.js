@@ -34,7 +34,7 @@ const ruleOf = a => { const own = stageOf(a.id, a.stage)?.rule; return own ? [ow
 function goesOn(act, move) {
   if (!act || act.hover || act.move === "signature" || act.finale?.length) return "";
   const jab = m => ["strike", "heavy"].includes(m), jabs = !act.technique && jab(act.move) && jab(move);
-  if (act.move === "step") return act.t > .33 && move !== "step" ? "after" : "";
+  if (act.move === "step") return act.t >= (move === "step" ? .34 : .29) ? "after" : "";
   if (act.kind === "defense") return act.t >= .12 && move !== "guard" ? "after" : "";
   if (jabs) return "";
   if (act.kind === "melee" && act.profile.travel > 0 && ["startup", "approach"].includes(act.phase)) return "run";

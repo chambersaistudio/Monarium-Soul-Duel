@@ -228,7 +228,7 @@ export const CHAPTERS = Object.freeze([
       ['marcel', 'The name’s Marcel. Somebody’s paying me good money to keep you off this bridge.'],
       ['you', 'We don’t have to fight.'],
       ['marcel', 'You don’t. I do. That’s how I get paid.'] ], 
-      fight: { who: 'marcel', noRest: true, team: [['voltkit', 20, 2], ['razlit', 20]] }, 
+      fight: { who: 'marcel', noRest: true, team: [['voltkit', 20], ['razlit', 20]] }, 
       won: [
         ['marcel', 'Okay, okay. You two make a good team. I’ll give you that.'],
         ['marcel', 'But you just let your guard down.'] ] },
@@ -285,7 +285,7 @@ export const CHAPTERS = Object.freeze([
       ['show', 'behindYou'],
       ['dwayne', 'Wispiki. No games tonight.'],
       ['show', 'wispikiGrins'] ], 
-      fight: { who: 'dwayne', team: [['duskhare', 27, 2], ['wispiki', 28, 2]] }, 
+      fight: { who: 'dwayne', team: [['duskhare', 27], ['wispiki', 28]] }, 
       won: [
         ['dwayne', 'The report was wrong about you.'],
         ['light', 'Are you a bad guy?'],
@@ -310,7 +310,7 @@ export const CHAPTERS = Object.freeze([
       ['moon', 'The boy’s name is Lucian. He’s one of the leaders of the Order. He uses the energy they steal to keep the first half alive.'],
       ['moon', 'He thinks he can put the two halves back together if he gets {light} back. He sent me to bring you to him.'],
       ['moon', 'I don’t want to do it. So please beat me. Then I can tell him I tried.'] ], 
-      fight: { who: 'moon', team: [['lambeau', 27, 2], ['glintcub', 27, 2], ['mu', 28]] }, 
+      fight: { who: 'moon', team: [['lambeau', 27], ['glintcub', 27], ['mu', 28]] }, 
       won: [
         ['moon', 'Thank you.'],
         ['moon', 'I’m… really tired.'],

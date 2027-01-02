@@ -61,3 +61,11 @@ The status card in the menu is a button. `ranksView` in `v2/menu-views.js` draws
 ## The phone's own gestures (3.41)
 
 `v2/hands-off.js` stops pinching, double tap zoom, text selection and dragging, and brings a zoomed page back. Fields are at least 16 px on a phone, because an iPhone zooms in on anything smaller. Use `touch-action: pan-x pan-y` or `none`, never `manipulation` (it allows pinching). Give something the class `can-copy` if its text should be selectable. The home bar and Siri belong to the system and can't be turned off by a web page; the battle controls stay 7 px clear of it.
+
+## Landscape (3.43)
+
+On a phone held sideways nothing is full width. Each window has its own width in the landscape block at the end of `v2/ui.css`, buttons are as wide as their words, and cards keep one height. A page with a picture uses two halves: `.split` with `.split-side` (picture, facts) and `.split-main` (tabs, lists). Give move cards and switches a fixed width instead of an auto grid: Safari measures a grid inside a button as if every chip had its own line.
+
+## Changing moves (3.43)
+
+`movePickerView` in `v2/rpg-views.js`, opened by "Change moves" or by tapping a move in battle. Step 1 shows the four slots, one picked. Step 2 lists every other known move with a "Use" button; tapping the card itself opens the move, with "Use in slot N" and the back button. The filter (All, Physical, Special, Support) only appears for long lists. The partner page lists only the moves still to learn. `tools/change-moves.test.ts` checks it.

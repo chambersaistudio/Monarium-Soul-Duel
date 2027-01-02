@@ -9,7 +9,7 @@ import { getElementModifier } from "../src/config/elementEffectivenessConfig.ts"
 export const COMBAT = Object.freeze({
   tick: 1 / 120, bodyX: .072, bodyY: .155, bodyCenter: .19,
   meleeReach: .145, projectileRadius: .025, projectileSpeed: .85,
-  recovery: { strike: 0, heavy: 0, cast: 0, signature: .9, guard: 0, step: .22 },
+  recovery: { strike: 0, heavy: 0, cast: 0, signature: .9, guard: 0, step: 0 },
   basicReset: .9, basicRecovery: .8,
   // A planted strike stays live this long, so it can be timed against a run-up.
   // Everything hits a little softer, so a duel has room for reading and timing.
@@ -25,7 +25,10 @@ export const COMBAT = Object.freeze({
   launch: { projectile: .12, support: .20, stand: .16, run: .06, area: .40, stomp: .10 },
   // Once a run arrives, how much faster than drawn the first hit comes.
   windup: { heavy: 1.7, technique: 1.35, signature: 1.6 },
-  stepCost: 0, stepCooldown: 1.65, stepStart: .10, stepEnd: .33,
+  // A step is over the moment the feet touch the ground again, and the next one can go right then
+  // (creator, Jan 1), so a whole combo can be dodged hit by hit. It slips a hit while in the air.
+  // Three in a row, then a breath; standing still for a moment brings all three back.
+  stepCost: 0, stepStart: .05, stepEnd: .29, stepLand: .34, stepLimit: 3, stepRest: 1.3, stepReset: .8,
   // Repeating one plain attack: full, then 75%, 55% and 45%. Hitting someone who just
   // missed or was guarded: 25% more, for as long as they are open.
   // Running an attack chain into a raised guard costs Sync: this much for every link, up to three.

@@ -1,0 +1,20 @@
+import './balance-dom.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createCampaign,selectStarter,joinPartner} from '../v2/campaign.js';
+import {movePickerView,partnerView,codexEntryView,teachView} from '../v2/rpg-views.js';
+import {moveDemo} from '../v2/move-type.js';
+const grown=()=>{const s:any=createCampaign();selectStarter(s,'droplet');joinPartner(s,'lavyke',40);return s;};
+const css=(f:string)=>readFileSync(new URL('../v2/'+f,import.meta.url),'utf8');
+test('changing moves: four slots, one of them picked, and every other known move with its own Use button',()=>{
+ const s=grown(),mine=s.loadouts.lavyke,html=movePickerView(s,'lavyke',2);
+ assert.equal(html.match(/data-do="slot-\d"/g)?.length,4);assert.equal(html.match(/is-on/g)?.length,1);assert.match(html,/slot 3/);
+ const use=[...html.matchAll(/class="pick-use" data-do="equip-([^"]+)"/g)].map(m=>m[1]),view=[...html.matchAll(/data-do="view-([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(use,view,'each can be read first');
+ assert.ok(!use.includes(mine[2]),'the picked one is not offered for itself');assert.equal(new Set(use).size,use.length);assert.ok(use.length>6);
+ const some=movePickerView(s,'lavyke',2,{kind:'special'});assert.ok((some.match(/pick-use/g)||[]).length<use.length);assert.match(html,/data-do="kind-special"/);
+ assert.match(movePickerView(s,'lavyke',0,{fresh:0}),/is-fresh/);
+});
+test('the partner page opens it, and only lists what is still to learn below',()=>{const s=grown(),html=partnerView(s,'lavyke','moves');assert.match(html,/data-do="change-moves"/);assert.match(html,/Still to learn/);assert.ok(!/All moves/.test(html));});
+test('pages with a picture come in two halves, and every half is closed again',()=>{const s=grown();for(const html of [partnerView(s,'lavyke'),partnerView(s,'lavyke','stages'),codexEntryView(s,'lavyke'),codexEntryView(s,'lavyke',{tab:'moves'}),teachView(s,'lavyke',s.loadouts.lavyke[0],{fresh:true})]){assert.match(html,/split-side/);assert.match(html,/split-main/);assert.equal((html.match(/<div/g)||[]).length,(html.match(/<\/div>/g)||[]).length);}});
+test('the long range preview shows a ball, inside the picture',()=>{assert.match(moveDemo('long'),/<g class="demo-shot">/);const fly=css('style.css').match(/@keyframes demo-fly\{.*\n/)![0];for(const m of fly.matchAll(/translate\((\d+)px,(\d+)px\)/g)){assert.ok(+m[1]<92);assert.ok(+m[2]>6&&+m[2]<28);}assert.ok(!/demo-fly[^\n]*translateX/.test(css('style.css')));});

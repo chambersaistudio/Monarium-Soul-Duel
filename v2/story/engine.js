@@ -25,11 +25,14 @@ export const taskOf = beat => beat.seek || beat.echo || beat.chase || null;
 // The lines to play, with choices made earlier already decided.
 export const linesOf = (save, lines = []) => lines.flatMap(l => l[0] === 'if' ? storyOf(save).flags[l[1]] ? linesOf(save, l[2]) : [] : [l]);
 export function goalOf(save) { const beat = beatOf(save); if (!beat) return null; const story = storyOf(save), task = taskOf(beat); return spoken(save, story.step === DOING && task ? task.goal + (beat.seek ? ` · ${story.got.length}/${beat.seek.spots.length}` : '') : beat.goal); }
+// A story duel that was heard out and not won yet. It never starts by itself again: whoever
+// lost goes back when they are ready (creator, Jan 1: Marcel's second duel was a loop).
+export const lostTo = (save, beat = beatOf(save)) => { const story = storyOf(save); return Boolean(beat?.fight) && story.step === SAY && story.heard === beat.id; };
 // Where to go next: the spot itself on this map, or the way out that leads there.
 export function wayTo(from, to) { if (from === to) return null; const queue = [[from, null]], seen = new Set([from]); while (queue.length) { const [at, first] = queue.shift(); for (const name of Object.keys(REGIONS[at]?.exits || {})) { if (seen.has(name)) continue; const step = first || name; if (name === to) return step; seen.add(name); queue.push([name, step]); } } return null; }
 export function spotOf(save, pos = null) {
   const beat = beatOf(save); if (!beat || beat.map !== save.map) return null; const story = storyOf(save), task = story.step === DOING && taskOf(beat);
-  if (!task) return { x: beat.at[0], y: beat.at[1], reach: beat.auto || 0 };
+  if (!task) return { x: beat.at[0], y: beat.at[1], reach: lostTo(save, beat) ? 0 : beat.auto || 0 };
   if (beat.chase) { const [x, y] = beat.chase.path[Math.min(story.got.length, beat.chase.path.length - 1)]; return { x, y }; }
   const left = task.spots.map(([x, y], i) => ({ x, y, pick: i })).filter(s => beat.echo || !story.got.includes(s.pick)); if (!left.length) return null;
   return pos ? left.sort((a, b) => Math.hypot(a.x - pos.x, a.y - pos.y) - Math.hypot(b.x - pos.x, b.y - pos.y))[0] : left[0];
@@ -48,7 +51,7 @@ export function storyFight(save, beat = beatOf(save)) {
   };
   const who = CAST[f.pillar || f.who || (f.kind === 'grunt' ? 'order' : f.kind)], common = { story: beat.id, bondLevel: bond, noRest: Boolean(f.noRest) };
   if (f.kind === 'amari' || f.kind === 'erix') { const own = bonderEncounter(save, f.kind), team = [[own.team[0].id, beat.chapter * 5], [f.kind === 'amari' ? 'bloomfawn' : 'voltkit', beat.chapter * 5]].map(row); return { kind: f.kind, record: { ...own, ...team[0], ...common, team } }; }
-  const team = (pillar ? pillar.team.map(([id, stage]) => [id, f.level, stage]) : f.team).map(row);
+  const team = (pillar ? pillar.team.map(id => [id, f.level]) : f.team).map(row);
   return { kind: f.wild ? f.boss ? 'story' : 'wild' : f.kind || 'story', record: { ...team[0], ...common, ...(pillar || f.boss ? { skill: 3 } : {}), ...(teamsUp(f.pillar) ? { teamwork: 1 } : {}), team, trainerName: f.wild ? '' : who.name, title: f.wild ? f.name : '', sprite: f.wild ? null : who.sprite } };
 }
 // After the credits the Pillars can be found again, and fought again.

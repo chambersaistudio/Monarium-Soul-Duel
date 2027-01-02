@@ -1,3 +1,4 @@
+import {COMBAT} from './combat-rules.js';
 // Practice settings are local to the test arena. Campaign records never use them.
 export const STAT_KEYS=['hp','attack','defense','specialAttack','specialDefense','speed'];
 const number=(v,f,min,max)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):f;
@@ -13,7 +14,7 @@ export function maintainPractice(actor,settings){
  if(settings.infiniteBurst)actor.burst=100;
  if(settings.infiniteHP)actor.hp=actor.max;
  if(settings.lockSync)actor.rhythm=settings.sync;
- if(settings.noCooldowns){actor.cooldowns=[0,0,0,0];actor.stepLock=0;actor.basicLock=0;actor.basicCount=0;}
+ if(settings.noCooldowns){actor.cooldowns=[0,0,0,0];actor.stepLock=Math.min(actor.stepLock,COMBAT.stepLand);actor.stepCount=0;actor.basicLock=0;actor.basicCount=0;}
 }
 export function configurePractice(actor,settings){
  actor.stats={...actor.stats,...settings.stats};

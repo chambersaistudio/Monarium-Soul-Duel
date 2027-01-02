@@ -29,7 +29,8 @@ const plain = (act, input) => !act.technique && ["strike", "heavy"].includes(act
 export function follows(act, input, technique = null) {
   const way = opening(act); if (!way) return "";
   if (way === "run") return plain(act, input) || technique && technique === act.technique ? "" : way;
-  if (plain(act, input) || act.move === "step" && input === "step" || act.kind === "defense" && input === "guard") return "";
+  if (act.move === "step" && input === "step") return act.t >= COMBAT.stepLand ? way : "";
+  if (plain(act, input) || act.kind === "defense" && input === "guard") return "";
   // Whoever just hit nothing or a guard is open: they can press on, but not hide.
   if (act.opened && ["guard", "step"].includes(input)) return "";
   return way;

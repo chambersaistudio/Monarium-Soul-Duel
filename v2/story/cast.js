@@ -8,6 +8,8 @@ export const CAST = Object.freeze({
   light: { name: '{light}', light: true, tone: '#fff2c4' }, voice: { name: '???', shade: true, tone: '#9aa4d0' }, you: { name: 'You', you: true, tone: '#ffe1a0' },
 });
 // The five Pillars and who fights beside them. Swap a partner here when its own art arrives.
+// In their story duel everybody starts in the first stage, and evolves in the middle of the fight, so
+// the player sees it happen (creator, Jan 1). Later duels start anchored (bonders.js, `post`).
 export const PILLARS = Object.freeze({
-  taren: { seal: 'terrain', team: [['verdantis', 1], ['noctyst', 1], ['vivix-flora', 1], ['mosslet', 2]] }, marina: { seal: 'water', team: [['celphin', 1], ['tidelet', 2], ['aquari', 2]] }, vaela: { seal: 'wind', team: [['sylphox', 1], ['zephyroo', 2], ['puffri', 2]] }, cade: { seal: 'fire', team: [['kitserah', 1], ['pyrumew', 2], ['lavyke', 2]] }, zyren: { seal: 'thunder', team: [['boltling', 2], ['stellison', 2], ['voltiger', 2]] },
+  taren: { seal: 'terrain', team: ['verdantis', 'noctyst', 'vivix-flora', 'mosslet'] }, marina: { seal: 'water', team: ['celphin', 'tidelet', 'aquari'] }, vaela: { seal: 'wind', team: ['sylphox', 'zephyroo', 'halotus', 'puffri'] }, cade: { seal: 'fire', team: ['kitserah', 'pyrumew', 'lavyke'] }, zyren: { seal: 'thunder', team: ['boltling', 'stellison', 'voltiger'] },
 });

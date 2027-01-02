@@ -85,7 +85,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.42";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.43";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -627,6 +627,12 @@ function travel(map){
 // once (creator, Jan 1): never back on the map with partners who can't fight.
 const wipedOut=()=>Boolean(save?.starter)&&!save.team.some(id=>save.health[id]>0);
 let greeting=null;
+// A lost story duel ends at the last place to heal on this map: the camp, or Dr. Ellis in town.
+function toCheckpoint(){
+  const spots=REGIONS[save.map].landmarks,home=save.map==="town",at=home?spots.camp:spots.rest;
+  if(at){save.x=at.x+(home?4:0);save.y=at.y+34;}
+  healTeam(save);greeting=()=>{field?.glowHealed();tell([["",home?"You wake up at the field station. Dr. Ellis has healed your whole team.":"You wake up at the camp. Your whole team is healed."],["","Take your time. You can go back whenever you’re ready."]],resumeStory);};
+}
 function recover(){
   // Beyond the gate there is no way home before the story is over: you come to at the edge of it.
   const away=save.map==="verge"&&!storyOf(save).done;
@@ -838,7 +844,8 @@ function partnerPanel(id,tab="stats"){
   modal("partner",partnerView(save,id,tab),act=>{
     if(act==="team"){team();return;}
     if(["stats","moves","ability","stages"].includes(act)){partnerPanel(id,act);return;}
-    if(act.startsWith("move-")){moveDetail(id,act.slice(5),()=>partnerPanel(id,"moves"));return;}
+    if(act==="change-moves"){movePicker(id,0);return;}
+    if(act.startsWith("move-")){const at=save.loadouts[id].indexOf(act.slice(5));if(at>=0)movePicker(id,at);else moveDetail(id,act.slice(5),()=>partnerPanel(id,"moves"));return;}
     if(act.startsWith("ability-")){const error=chooseAbility(save,id,act.slice(8));if(error)hint(error);else{persist();chime();partnerPanel(id,"ability");}return;}
     if(act.startsWith("anchor-")){const stage=Number(act.slice(7)),error=reanchor(save,id,stage);if(error)hint(error);else{persist();chime();hint("Soul Anchor · "+stageName(monari,id,stage));partnerPanel(id,"stages");}return;}
     if(act.startsWith("codex-"))codexEntry(id,"stats",()=>partnerPanel(id,tab));
@@ -892,16 +899,17 @@ function growthMoments(rewards,done){
   };
   next();
 }
-function movePicker(id,slot){
-  const again=()=>movePicker(id,slot);
-  modal("moves",movePickerView(save,id,slot),act=>{
-    if(!act.startsWith("equip-"))return;
-    const key=act.slice(6),here=save.loadouts[id][slot]===key;
-    modal("moves",moveDetailView(id,moveLibrary(id).find(m=>m.id===key),{level:save.partners[id].level,known:save.known?.[id]||[],loadout:save.loadouts[id],actions:here?"":button("put","Put in slot "+(slot+1),"gold","check")}),choice=>{
-      if(choice!=="put")return;
-      const error=equipTechnique(save,id,slot,key);if(error)hint(error);else{persist();chime();partnerPanel(id,"moves");}
-    },{back:again,backLabel:"Back"});
-  },{back:()=>partnerPanel(id,"moves"),backLabel:"Back to moves"});
+function movePicker(id,slot,{kind="all",fresh=-1,scroll=0}={}){
+  const keep=(more={})=>movePicker(id,slot,{kind,scroll:overlay.querySelector(".sheet")?.scrollTop||0,...more});
+  const put=key=>{const error=equipTechnique(save,id,slot,key);if(error){hint(error);return;}persist();chime();movePicker(id,slot,{kind,fresh:slot});};
+  const look=(key,actions="")=>{const at=overlay.querySelector(".sheet")?.scrollTop||0;modal("moves",moveDetailView(id,moveLibrary(id).find(m=>m.id===key),{level:save.partners[id].level,known:save.known?.[id]||[],loadout:save.loadouts[id],actions}),choice=>{if(choice==="put")put(key);},{back:()=>movePicker(id,slot,{kind,scroll:at}),backLabel:"Back to the moves"});};
+  modal("moves",movePickerView(save,id,slot,{kind,fresh}),act=>{
+    if(act.startsWith("slot-")){const n=Number(act.slice(5));if(n===slot)look(save.loadouts[id][slot]);else movePicker(id,n,{kind,scroll:overlay.querySelector(".sheet")?.scrollTop||0});}
+    else if(act.startsWith("kind-"))keep({kind:act.slice(5),scroll:0});
+    else if(act.startsWith("view-"))look(act.slice(5),button("put","Use in slot "+(slot+1),"gold","check"));
+    else if(act.startsWith("equip-"))put(act.slice(6));
+  },{back:()=>partnerPanel(id,"moves"),backLabel:"Back to your partner"});
+  overlay.querySelector(".sheet").scrollTop=scroll;
 }
 function codex(){
   modal("codex",codexView(save,codexState),act=>{
@@ -1231,7 +1239,7 @@ function updateBattleHUD() {
     values = [
       d.p.hp,
       d.e.hp,
-      Math.floor(d.aura), Math.floor(d.e.aura), Math.floor(d.e.burst), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10), Math.ceil(d.p.basicLock * 10), d.p.basicCount,
+      Math.floor(d.aura), Math.floor(d.e.aura), Math.floor(d.e.burst), Math.ceil(d.p.lock * 10), Math.ceil(d.stepLock * 10), d.p.stepCount, Math.ceil(d.p.basicLock * 10), d.p.basicCount,
       Math.ceil(d.p.formTime), Math.ceil(d.e.formTime), Math.floor(d.sync), Math.floor(d.p.rhythm), Math.floor(d.e.rhythm),
       conditionLabels(d.p).join(),conditionLabels(d.e).join(),
       d.tell,
@@ -1284,12 +1292,12 @@ function updateBattleHUD() {
     const near = move === "strike" && d.shadowNear?.();
     if (move === "strike" && el.classList.contains("swat") !== Boolean(near)) { el.classList.toggle("swat", near); el.querySelector("strong").textContent = near ? "Swat!" : "Basic"; }
     const unavailable = held || (locked && move !== "guard") || (move === "strike" && d.p.basicLock > 0 && !near) || (move === "guard" && !canGuard(d.p)) ||
-      (move === "step" && (d.stepLock > 0 || d.aura < COMBAT.stepCost));
+      (move === "step" && (d.stepLock > COMBAT.stepLand || d.aura < COMBAT.stepCost));
     // aria-disabled retains pointer capture when a held guard starts.
     el.setAttribute("aria-disabled", String(unavailable));
     el.querySelector("small").textContent = move === "strike"
       ? d.p.basicLock > 0 ? d.p.basicLock.toFixed(1) + "s" : d.charging ? "Charge" : (basicLimit(d.p.id) - d.p.basicCount) + "/" + basicLimit(d.p.id)
-      : move === "step" && d.stepLock > 0 ? d.stepLock.toFixed(1) + "s" : (move === "guard" ? Math.round(guardOf(d.p)) + "%" : "Free");
+      : move === "step" ? d.stepLock > COMBAT.stepLand ? d.stepLock.toFixed(1) + "s" : COMBAT.stepLimit - (d.p.stepCount % COMBAT.stepLimit) + "/" + COMBAT.stepLimit : Math.round(guardOf(d.p)) + "%";
   }
   const wall = screen.querySelector('[data-attack="guard"]'), strength = Math.round(guardOf(d.p)); wall.style.setProperty("--left", strength + "%"); wall.dataset.low = String(strength < GUARD.hint);
   const burst = screen.querySelector('[data-attack="signature"]');
@@ -1358,10 +1366,10 @@ function finishBattle(outcome){
   if(won)chime();
   const ledBefore=save?.active,rewards=kind==="practice"?[]:applyBattleResult(save,finished,outcome);
   const found=won&&kind!=="practice"?giveItems(save,spoils(finished.storyBeat?"story":kind,save.wins)):{};
-  const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else{healTeam(save);}}else if(!won&&kind==="renzo")healTeam(save);persist();
+  const chapter=finished.storyBeat;if(chapter){const story=storyOf(save);if(won){story.step=WON;}else if(kind==="renzo")healTeam(save);else toCheckpoint();}else if(!won&&kind==="renzo")healTeam(save);persist();
   const wild=kind==="wild",unowned=wild&&!save.collection.includes(e.id);
   const resting=kind!=="practice"&&save.active!==ledBefore?" "+monari[ledBefore].name+" has fainted, so "+monari[save.active].name+" leads and walks with you now.":"";
-  const copy=(kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":"Your team is healed and ready to try again. You could change your moves first.":!won?kind==="renzo"?"Renzo heals your team right away, like he promised. Ready to try again?":wipedOut()?"Your whole team fainted. Dr. Ellis is taking you back to heal everyone.":"Your team needs a rest. Heal them at a camp with a green light, or with Dr. Ellis.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.")+resting;
+  const copy=(kind==="practice"?"Practice duels don’t change your team or your saved game, so try anything you like.":chapter?won?"Your team pulled through.":kind==="renzo"?"Your team is healed and ready to try again. You could change your moves first.":"Your whole team fainted. You’ll wake up "+(save.map==="town"?"with Dr. Ellis":"at the camp in "+REGIONS[save.map].name)+", and everyone will be healed.":!won?kind==="renzo"?"Renzo heals your team right away, like he promised. Ready to try again?":wipedOut()?"Your whole team fainted. Dr. Ellis is taking you back to heal everyone.":"Your team needs a rest. Heal them at a camp with a green light, or with Dr. Ellis.":wild?unowned?monari[e.id].name+" calms down and looks at you. Do you want to ask it to be your partner?":"You already have one of these on your team, so you let it go home.":kind==="renzo"?"Renzo says you’re ready! You can now travel to other places from the Map.":kind==="grunt"?"The cages open, and the Soul Sprites fly back into the forest.":kind==="amari"||kind==="erix"?"You won! They’ll be stronger the next time you duel.":"Good duel! You can heal your team at any camp.")+resting;
   modal("result",'<div class="result-art"><img src="'+portrait(wild?e.id:p.id)+'" alt=""></div><h2>'+(outcome==="practice"?"Practice over":!won?"You lost this one":wild?unowned?"It wants to be friends":"You won!":"You won!")+'</h2><p>'+copy+'</p>'+rewardRows(rewards)+gotRow(found)+'<div class="result-actions">'+(won&&unowned?button("bond","Ask it to join you","gold","crest"):"")+(kind==="practice"?button("next","Next opponent","gold","swords")+button("again","Fight again")+button("pick","Pick another fighter")+button("return","Title screen"):button("return",won&&unowned?"Let it go":"Continue",won&&unowned?"secondary":"gold","compass")+(!won&&!chapter&&kind!=="renzo"&&!wipedOut()?button("recover","Go back to Dr. Ellis"):""))+'</div>',act=>{
     if(kind==="practice"){if(act==="again"){closePanel();practiceConfig=structuredClone(practiceMatch.settings);startBattle(practiceMatch.player,practiceMatch.enemy,"practice");}else if(act==="next"){practiceConfig=structuredClone(practiceMatch.settings);practiceSetup(practiceMatch.player,otherThan(practiceMatch.player));}else{title();if(act==="pick")pick("practice");}return;}
     if(act==="bond"&&won&&wild){joinPartner(save,e.id,e.level,e.gender);persist();chime();}

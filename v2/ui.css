@@ -510,3 +510,70 @@ button.rank-card{width:100%;grid-template-columns:62px minmax(0,1fr) 22px;text-a
 .rung-needs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.rung-need{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font:700 13px/1.2 var(--body);color:#d9d2f5}.rung-need b{font-weight:700}.rung-need em{font-style:normal;color:#fff}.rung-need i{grid-column:1/-1;height:7px;border-radius:9px;background:#0d0829;overflow:hidden}.rung-need u{display:block;height:100%;border-radius:9px;background:var(--rank)}.rung-need.is-met em{color:#8ff0a8}
 .seats{display:flex;gap:6px;margin-top:8px}.seats img{width:38px;height:42px;object-fit:cover;object-position:50% 0;border-radius:10px;background:#120c33}.seats img.is-dark{background:none;filter:brightness(0) drop-shadow(0 0 1px #ffd45e) drop-shadow(0 0 2px #ffd45e99)}#overlay .ladder-note{text-align:center;margin:12px 0 2px}
 @media(orientation:landscape) and (max-height:560px){.rung{padding-block:7px}.rung>div{display:flex;align-items:center;gap:14px}.rung small{margin:0;flex:1}.rung-needs{flex:1;margin:0}.rung>i{width:40px;height:40px}.rung>i img{width:40px;height:45px}.rung:not(:last-child)::after{left:28px}.seats{margin:0}.seats img{width:32px;height:36px}}
+
+/* ── A phone held sideways (creator, Jan 1): nothing runs from edge to edge ──
+   A window is only as wide as what is in it, buttons are as wide as their words, and a page with a
+   picture stands it on the left with the details on the right (.split in rpg-views.js). */
+/* Cards in rows of two. Every card gets a width of its own and a height it can't pass: an iPhone
+   measures a button in a grid as if each pill in it had its own line, and makes it three times as tall. */
+.mvs,.switches{display:flex;flex-wrap:wrap;gap:8px}.mvs>*,.switches>*{flex:none;width:100%}
+.mv{display:flex;align-items:stretch}.mv-band{flex:none;width:52px}.mv-body{flex:1 1 0;align-content:center}.mv-more{flex:none;align-self:center}
+@media(min-width:720px){.mvs>*,.switches>*{width:calc(50% - 4px)}}
+.mvs.four{gap:7px}.mvs.four>*{width:calc(50% - 3.5px)}
+@media(orientation:landscape) and (max-height:520px){
+ #overlay.open .sheet{width:min(100%,520px)}
+ #overlay.open:is(.partner,.codex,.moves,.map,.records,.team,.practice-moves) .sheet{width:min(100%,620px)}
+ #overlay.open:is(.pause,.account,.online,.bag,.duel-bag,.encounter,.erase,.keep,.import,.arch,.promotion) .sheet{width:min(100%,420px)}
+ #overlay.open.result .sheet{width:min(100%,460px)}#overlay.open.settings .sheet{width:min(100%,560px)}#overlay.open.result .result-actions{flex-direction:row}#overlay.open.result .result-actions>button{flex:0 1 auto;width:auto;min-width:160px}#overlay.open.ranks .sheet{width:min(100%,600px)}#overlay.open.dialog .sheet{width:min(100%,500px)}
+ #overlay .sheet-nav{grid-template-columns:40px minmax(0,1fr) 40px;padding:6px 10px;margin-bottom:9px}#overlay .sheet-nav .round{width:40px;height:40px;border-radius:12px}#overlay .sheet-nav h2{font-size:20px}
+ #overlay .part{font-size:16px;margin:12px 0 7px!important}
+ /* Buttons: as wide as their words, side by side in the middle. */
+ #overlay.open :is(.menu-stack,.actions,.result-actions){display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:11px}
+ #overlay.open :is(.menu-stack,.actions,.result-actions)>button{flex:0 1 auto;width:auto;min-width:148px;max-width:260px}
+ #overlay.open :is(.gold,.secondary){min-height:42px;padding:7px 17px;font-size:16px;border-radius:13px}
+ #overlay.open.pause .menu-stack>button{flex:0 0 calc(50% - 5px);min-width:0;padding-inline:8px;font-size:15px}
+ #overlay .world-info>.gold,#overlay .sheet .fight-now{display:flex;width:max-content;min-width:200px;min-height:44px;margin-inline:auto}
+ #overlay .goal-card{grid-template-columns:42px minmax(0,1fr) auto;padding:9px 11px}#overlay.open .goal-card .gold{grid-column:auto;width:auto;min-width:0;max-width:none}#overlay .goal-card>i{width:42px;height:42px}
+ /* Cards */
+ .mvs>*,.switches>*{width:calc(50% - 4px)}.mv{min-height:54px;max-height:84px}.mv-band{width:42px}.mv-band .el-mark{width:23px;height:23px}.mv-body{gap:4px;padding:6px 0}.mv-body strong{font-size:15.5px}.mv .chips{gap:4px}.mv .chip{height:21px;font-size:12px;padding-right:7px}.mv .chip i{width:16px;height:16px}.mv .chip:has(b:empty){padding:0 3px}.mv-more{width:23px;height:23px}
+ .tile{max-height:84px;min-height:76px;grid-template-rows:36px auto}.tile>i{font-size:20px}.tile>span{padding:3px 5px 7px}.tile b{font-size:15px}.tile small{margin-top:2px;font-size:11.5px}.tiles{gap:8px}
+ .mate-main{max-height:96px}.dex-card,.person{max-height:150px}.switch-row{min-height:52px;grid-template-columns:44px minmax(0,1fr) 52px;gap:9px;padding-right:9px}
+ .mv-full header{min-height:44px;padding:5px 10px;margin-bottom:9px}#overlay .mv-full header h3{font-size:19px}.mv-full header .el-mark{width:30px;height:30px}.mv-full{padding-bottom:9px}.mv-full .mv-how .move-demo{width:84px;height:34px;flex:none}#overlay .mv-full p{margin:7px 0;font-size:14.5px}
+ #overlay.moves .sheet>.mv-full{max-width:510px;margin-inline:auto}.sheet>.mv-full .chips{gap:4px}.sheet>.mv-full .chip{font-size:12.5px;padding-right:7px}
+ #overlay.open .sheet>.mv-full+.actions{position:sticky;bottom:-14px;margin:9px -14px 0;padding:6px 14px 12px;background:linear-gradient(#150f3000,#150f30 40%)}
+ /* Two halves: the picture stays, the details scroll by. */
+ .split{display:grid;grid-template-columns:212px minmax(0,1fr);gap:14px;align-items:start}.split-main{min-width:0}.split-side{position:sticky;top:60px;min-width:0}
+ .split-main>.tabs:first-child{margin-top:0}.tabs button{min-height:38px;padding-inline:4px}.tabs button .gl{display:none}
+ .split .hero{display:block;padding:8px 10px 10px;text-align:center}.split .hero>img{display:block;height:94px;max-height:94px;width:100%;object-fit:contain}.split .hero>div{display:grid;grid-template-columns:1fr;gap:4px}.split .hero>div>:not(.gauge){grid-column:auto}.split .hero .chips{justify-content:center}.split .hero .chip{height:19px;font-size:11.5px;padding-right:7px}.split .hero .chip i{width:16px;height:16px;font-size:10px}.split .hero .lead-tag{left:8px;right:auto;top:8px}.split .hero .gauge{font-size:11px;gap:5px}.split .hero .gauge>span{height:8px}.split .hero .gauge b{min-width:42px}
+ #overlay.open.practice-moves .library-side .ability-list{grid-template-columns:1fr}
+ #overlay .split .stat-bars{grid-template-columns:1fr;gap:5px}.split-main .mvs>*{width:100%}.split :is(.ability-list,.stage-list){grid-template-columns:1fr!important}
+ #overlay .split .dex-hero{height:100px;margin:0}#overlay .split .dex-hero>img{max-height:96px;height:96px}#overlay .split .dex-say{margin:0 0 6px}.split .dex-say button{min-height:36px;font-size:14.5px;padding-right:12px;gap:7px}.split .dex-say i{width:29px;height:29px}.split .dex-say i svg{width:16px;height:16px}
+ .split .dex-line{gap:2px;margin:7px 0}.split .dex-stage{min-width:0;flex:1 1 0;padding:4px 2px}.split .dex-stage img{width:34px;height:34px}.split .dex-stage strong{font-size:10px;letter-spacing:-.02em;white-space:nowrap;overflow-wrap:normal}.split .dex-stage .chip{height:18px;font-size:10px;padding:0 5px 0 2px}.split .dex-stage .chip i{width:13px;height:13px;font-size:9px}
+ .split .dex-facts{justify-content:center;gap:4px;margin:0}.split .dex-facts .chip{height:20px;font-size:11px;padding-right:6px}.split .dex-facts .chip i{width:15px;height:15px;font-size:9.5px}
+ /* A new move: what it is on the left, what it could replace on the right, all on one screen. */
+ .split-learn{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.split-learn .split-side{top:0}.split-learn .mvs{gap:6px}.split-learn .mvs>*{width:100%}.split-learn .mv{min-height:48px;max-height:58px}.split-learn .mv .chip-gives{display:none}#overlay .split-learn .part{margin-top:0!important}#overlay.open .split-learn .actions{margin-top:9px}
+ .learn-hero{grid-template-columns:62px minmax(0,1fr);gap:10px;margin:0 0 9px}.learn-hero img{width:62px;height:62px}#overlay .learn-hero h2{font-size:19px;margin:5px 0 0}
+ .versus-moves{gap:8px}
+ .slots-side .mvs.four>*{width:100%}.slots-side .four .mv{min-height:54px;max-height:60px}
+ /* Lists of people and slots */
+ .pick-list{display:flex;flex-wrap:wrap;gap:8px}.pick-list>.pick-card{flex:none;width:calc(50% - 4px);min-height:64px;margin:0;padding-block:6px}.pick-list>.pick-card>div{min-width:0}.pick-list .pick-card .element-badges,.pick-list .pick-card .elements{display:flex;flex-wrap:nowrap;gap:4px}.pick-list .pick-card .element-chip{height:20px;font-size:11px;padding-right:7px;margin:0 3px 2px 0}.pick-list .pick-card .element-chip .element-icon{width:16px;height:16px;min-width:16px}
+ #overlay.open.codex .dex-hero~*{min-width:0}.search{height:38px}.filters button{min-height:38px}
+ .rung{padding:5px 12px 5px 9px}.rung>div{gap:12px}.rung-who{flex:0 1 270px}.rung small{margin-top:3px;font-size:12px;line-height:1.25}.rung-needs{gap:10px}.ladder{gap:7px}.rung:not(:last-child)::after{bottom:-9px;height:9px}
+ button.rank-card{padding-block:7px;grid-template-columns:48px minmax(0,1fr) 20px}.rank-card>img{height:52px;width:48px;object-fit:cover;object-position:50% 0}
+}
+.rung-who{display:block}.rung-here{display:block;margin-top:5px;font:800 14px/1.2 var(--body);color:var(--rank)}
+@media(orientation:landscape) and (max-height:520px){.rung-here{margin:0;flex:1;font-size:15px}.cover-actions .sub-actions{justify-content:center}.cover-actions .sub-actions .ghost{flex:0 0 calc(50% - 5px);max-width:176px;min-height:44px}}
+
+/* ── Changing moves: your four, and the ones to pick from (movePickerView) ── */
+#overlay .swap-step{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:400 16px/1.15 var(--display);color:#fff}.swap-step>b{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:linear-gradient(#ffe39a,#f2b63c);color:#2b1a05;font:400 15px/1 var(--display)}.swap-step strong{color:#ffe08a}
+.pick-kinds{display:flex;gap:6px;margin:0 0 9px}.pick-kinds button{flex:1 1 0;min-height:38px;padding:5px 4px;border:2px solid #6a58c0;border-radius:12px;background:#1a1440;color:#e4dcff;font:400 14px/1 var(--display)}.pick-kinds button[aria-pressed=true]{background:linear-gradient(#ffe39a,#f2b63c);border-color:#fff1c4;color:#2b1a05}
+.pick-rows{display:grid;gap:8px}.pick-row{display:flex;align-items:stretch;gap:7px}.pick-row>.mv{flex:1 1 0;min-width:0;width:auto}
+.pick-use{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px solid #fff1c4;border-radius:14px;background:linear-gradient(#ffe39a,#f2b63c);color:#2b1a05;font:400 14px/1 var(--display);box-shadow:0 3px 0 #a9701a}.pick-use .gl{font-size:16px}.pick-use:active{transform:translateY(2px);box-shadow:0 1px 0 #a9701a}
+.part~.pick-rows .pick-use{border-color:#8f7df0;background:linear-gradient(#5a45c4,#45339f);color:#fff;box-shadow:0 3px 0 #271b66}
+.slots-side .four .mv.is-on{border-color:#ffe08a;box-shadow:0 0 0 3px #ffe08a88}.mv.is-fresh{animation:fresh-move .9s ease-out}@keyframes fresh-move{0%{transform:scale(.9);filter:brightness(2.2)}45%{transform:scale(1.05)}100%{transform:none;filter:none}}
+.mv-how .move-demo{background:#0d0a26}
+@media(orientation:landscape) and (max-height:520px){
+ #overlay.open.moves .moves-swap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}.moves-swap .slots-side{top:58px}#overlay .moves .slots-side,#overlay.moves .slots-side{padding:8px;border-radius:14px}
+ #overlay .swap-step{font-size:14.5px;margin-bottom:7px;gap:7px}.swap-step>b{width:22px;height:22px;font-size:13px}.pick-kinds button{min-height:32px;font-size:13px}.library-side{padding-top:6px}.pick-rows{gap:6px}.pick-use{width:56px;font-size:13px}
+}
+@media(orientation:portrait){.mvs.four .mv{gap:7px;padding-right:3px}.mvs.four .mv-band{width:36px}.mvs.four .chips{flex-wrap:nowrap}.mvs.four .chip{height:20px;font-size:12px;padding-right:6px}.pick-row>.mv .mv-more{display:none}.pick-row>.mv{gap:8px;padding-right:4px}.pick-row>.mv .mv-band{width:42px}.pick-row .chips{gap:4px;flex-wrap:nowrap}.pick-row .chip{height:22px;font-size:12.5px;padding-right:7px}.pick-row .chip:has(b:empty){padding:0 3px}.pick-row .chip-gives{display:none}.pick-use{width:58px}}

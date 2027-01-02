@@ -16,5 +16,5 @@ test('a talk or a menu stops whoever was running, and in a talk they look at the
 });
 test('Taren keeps Mosslet beside him, his story team is his whole team, and Sproutodon is not on it',async()=>{
  const {COMPANY}=await import('../v2/story/company.js') as any,{PILLARS}=await import('../v2/story/cast.js') as any,{BONDERS}=await import('../v2/bonders.js') as any;assert.equal(COMPANY.taren,'mosslet');
- assert.deepEqual(PILLARS.taren.team.map(([m]:any)=>m),BONDERS.taren.team);for(const id of ['sproutodon']){assert.ok(!PILLARS.taren.team.some(([m]:any)=>m===id));assert.ok(!BONDERS.taren.team.includes(id));}assert.equal(PILLARS.taren.team.at(-1)[0],'mosslet');
+ assert.deepEqual(PILLARS.taren.team,BONDERS.taren.team);for(const id of ['sproutodon']){assert.ok(!PILLARS.taren.team.includes(id));assert.ok(!BONDERS.taren.team.includes(id));}assert.equal(PILLARS.taren.team.at(-1),'mosslet');
 });

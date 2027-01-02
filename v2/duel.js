@@ -66,7 +66,7 @@ import { drawRigFX, rigAfterimage, rigGhost, rigHeld, rigImpactLife } from "./fx
 import { MOVE_TYPES, moveType, slotType } from "./move-type.js";
 import { COMBAT, launchRate, moveProfile, approachSpeed, armorActive, canInterrupt, basicLimit, basicRecoveryFor, projectileRadiusFor, combatPose, holdsFirm, poiseOf, attackKind, attackElement, elementMatchup, landsAs, twinOf, meleeTouches, areaTouches, projectileTouches, shotSpeed, evading, planted, runningIn, bodyOf } from "./combat-rules.js";
 
-const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .57 };
+const DURATION = { strike: .725, heavy: 1.175, cast: 1.475, signature: 2.5625, guard: .92, step: .40 };
 // Long enough to see the fall and the winner celebrate.
 const KNOCKOUT_HOLD = 1.5;
 const INDEX = { strike: 0, heavy: 1, cast: 2, signature: 3 };
@@ -82,7 +82,7 @@ function fighter(id, hp, x, record, extra = {}) {
   hp = levelHealth(hp, record.level);
   const actor={ stats:{...monari[id].stats}, ...record, rhythm: startingSync(record.bondLevel), ability: monari[id].ability.modifiers,
     basicCount: 0, basicRest: 0, basicLock: 0, contribution: 0, open: 0, habit: { key: "", n: 0 }, id, hp, max: hp, x, homeX: x, auraMax: statAt("aura", monari[id].stats.aura, record.level), aura: startingAura(statAt("aura", monari[id].stats.aura, record.level)), burst: 38,
-    formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0,
+    formTime: 0, act: null, returning: null, hurt: 0, lock: 0, flash: 0, stepLock: 0, stepCount: 0, stepIdle: 0,
     staggerImmune: 0, cooldowns: [0, 0, 0, 0] };
   initializeConditions(actor);
   wakeAbility(actor, extra.anyAbility && abilitiesOf(monari, id).find(a => a.id === extra.ability) || activeAbility(monari, id, actor, extra.ability));
@@ -401,7 +401,7 @@ export class Duel {
     // A top that isn't done yet comes straight back, faster (technique.revs). Then it has to rest.
     const rev = technique?.revs ? (actor.revs || 0) + 1 : 0; if (rev) { actor.revs = rev >= technique.revs.max ? 0 : rev; actor.revLeft = technique.revs.keep; }
     if (technique) actor.cooldowns[slot] = (rev >= (technique.revs?.max || 99) ? technique.revs.rest : technique.cooldown) * speedRecovery(actor.stats.speed) * cooldownScale(actor.bondLevel) * (actor.ability.cooldown ?? 1);
-    if (move === "step") actor.stepLock = COMBAT.stepCooldown * speedRecovery(actor.stats.speed);
+    if (move === "step") { actor.stepCount++; actor.stepIdle = 0; actor.stepLock = actor.stepCount >= COMBAT.stepLimit ? COMBAT.stepRest * speedRecovery(actor.stats.speed) : COMBAT.stepLand; }
     // A Soul Burst can open with its movie; the fight waits until it is over.
     if (move === "signature") { actor.burst = 0; if (!this.events.burst?.(actor) && !this.quiet) this.hear ? this.hear([actor.id]) : signatureSound(actor.id); }
     this.attack(actor, move, technique); actor.act.paid = cost; actor.act.chain = chain;
@@ -738,7 +738,7 @@ export class Duel {
       const basicActive = a.act && !a.act.technique && ["strike", "heavy"].includes(a.act.move);
       if (!basicActive) a.basicRest += dt;
       if (a.basicLock <= 0 && a.basicRest >= COMBAT.basicReset) a.basicCount = 0;
-      a.stepLock = Math.max(0, a.stepLock - dt); a.lock = Math.max(0, a.lock - dt);
+      a.stepLock = Math.max(0, a.stepLock - dt); if (a.act?.move !== "step" && a.stepLock <= 0 && a.stepCount && (a.stepIdle += dt) >= (a.stepCount >= COMBAT.stepLimit ? 0 : COMBAT.stepReset)) a.stepCount = 0; a.lock = Math.max(0, a.lock - dt);
       a.staggerImmune = Math.max(0, a.staggerImmune - dt);
       a.open = Math.max(0, a.open - dt); tickFlight(a, dt);
       if (a.echoes?.length) { for (const e of a.echoes) e.act.t += dt; a.echoes = a.echoes.filter(e => e.act.t < e.act.duration); }

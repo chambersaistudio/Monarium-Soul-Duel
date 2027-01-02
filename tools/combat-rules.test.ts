@@ -77,17 +77,25 @@ test('melee hit regions follow visible lunges and cannot strike through a passed
   assert.equal(meleeTouches(d.p, d.e, d.p.act), false);
 });
 
-test('step works with zero Aura but retains its narrow evasion window and cooldown', () => {
+test('a step is free, slips a hit in the air, and the next one goes the moment the feet are down', () => {
   for (const side of ['p', 'e']) {
     const d = duel(), actor = d[side];
     actor.aura = 0;
     assert.equal(d.startAction(actor, 'step'), true);
     assert.equal(actor.aura, 0); assert.equal(evading(actor), false);
     actor.act.t = .2; assert.equal(evading(actor), true);
-    actor.act.t = .4; assert.equal(evading(actor), false);
-    advance(d, .5); assert.equal(d.startAction(actor, 'step'), false);
-    advance(d, 1.5); assert.equal(d.startAction(actor, 'step'), true);
+    actor.act.t = .31; assert.equal(evading(actor), false, 'landing is the moment to hit it');
   }
+  const d = duel(), a = d.p; d.ai = Infinity;
+  for (let n = 1; n <= 3; n++) { assert.equal(d.startAction(a, 'step'), true, 'step ' + n); advance(d, .2); assert.equal(d.startAction(a, 'step'), false, 'not in the air'); advance(d, .16); }
+  assert.equal(d.startAction(a, 'step'), false, 'three in a row, then a breath'); advance(d, 1.3); assert.equal(d.startAction(a, 'step'), true);
+});
+
+test('a three hit combo can be dodged hit by hit', () => {
+  const d = duel(), a = d.p; d.ai = Infinity; let hits = 0;
+  // Three blows .36 s apart, and a player who taps again as soon as the ground is there.
+  for (let t = 0, next = .15; t < 1.2; t += 1 / 120) { if (t <= 1.05 && !a.act) d.startAction(a, 'step'); else if (a.act?.move === 'step' && a.act.t >= .34) d.startAction(a, 'step'); if (t >= next) { if (!evading(a)) hits++; next += .36; } d.update(1 / 120); if (next > 1) break; }
+  assert.equal(hits, 0);
 });
 
 test('guard costs no Aura: holding it and hits on it wear down a strength of its own', () => {

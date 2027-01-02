@@ -51,7 +51,7 @@ export const typeIcon = type => '<svg class="type-icon" role="img" aria-label="'
 // both as shadows. All motion is CSS (style.css) and stops for reduced motion.
 const figure = side => '<g class="demo-' + side + '"><circle cx="0" cy="-17" r="4.200"/><path d="M-4-12h8l2 7-2 5h-8l-2-5Z"/></g>';
 export function moveDemo(type) {
-  const extra = { rush: '<path class="demo-hit" d="M-7 0 0-3 7 0 0 3Z"/>', stand: '<path class="demo-arc" d="M0-22A20 20 0 0 1 0 2"/>', mid: '<path class="demo-reach" d="M0-8H46"/>', long: '<circle class="demo-shot" cx="0" cy="-9" r="4"/>',
+  const extra = { rush: '<path class="demo-hit" d="M-7 0 0-3 7 0 0 3Z"/>', stand: '<path class="demo-arc" d="M0-22A20 20 0 0 1 0 2"/>', mid: '<path class="demo-reach" d="M0-8H46"/>', long: '<g class="demo-shot"><circle class="tail" cx="-9" cy="0" r="2.2"/><circle class="tail" cx="-5" cy="0" r="3.2"/><circle r="4.4"/></g>',
     ground: '<path class="demo-spike" d="M-9 0-5-14 0-2 4-18 9 0Z"/>', guard: '<path class="demo-shield" d="M0-23a13 13 0 0 1 0 24"/>', heal: '<path class="demo-plus" d="M0-30v8M-4-26h8"/>' }[type];
   return '<svg class="move-demo demo-' + type + '" role="img" aria-label="' + MOVE_TYPES[type].label + ' demonstration" viewBox="0 0 96 34"><path class="demo-floor" d="M4 30h88"/>' + figure("you") + figure("foe") + extra + '</svg>';
 }

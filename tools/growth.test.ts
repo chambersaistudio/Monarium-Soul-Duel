@@ -58,7 +58,7 @@ test('levelling up reports each lesson, ability and stage once',()=>{
 });
 test('the screens show levels, locks and choices without leaking code',()=>{
  const s:any=createCampaign();selectStarter(s,'droplet');joinPartner(s,'lavyke',22);for(const html of [partnerView(s,'lavyke','moves'),partnerView(s,'lavyke','stages'),partnerView(s,'lavyke'),teachView(s,'lavyke','lavyke-magma-skin',{fresh:true}),movePickerView(s,'lavyke',0),partnerView(s,'droplet','moves')])assert.ok(!/undefined|NaN|\[object/.test(html));
- assert.match(partnerView(s,'lavyke','stages'),/Volkrax[\s\S]*Anchor here[\s\S]*40/);assert.match(partnerView(s,'lavyke','moves'),/data-do="move-lavyke-0"/);assert.ok(partnerView(s,'droplet','moves').includes('data-do="stages"'));joinPartner(s,'solynx',10);assert.ok(!partnerView(s,'solynx','moves').includes('data-do="stages"'));
+ assert.match(partnerView(s,'lavyke','stages'),/Volkrax[\s\S]*Anchor here[\s\S]*40/);assert.match(partnerView(s,'lavyke','moves'),/data-do="change-moves"/);assert.ok(partnerView(s,'droplet','moves').includes('data-do="stages"'));joinPartner(s,'solynx',10);assert.ok(!partnerView(s,'solynx','moves').includes('data-do="stages"'));
  joinPartner(s,'inferx',45);const cat=partnerView(s,'inferx','stages');assert.match(cat,/Ravager Form[\s\S]*Reaper Form[\s\S]*Hell Sovereign/);assert.match(cat,/Form Shift/);assert.ok(!/undefined|NaN|transform/i.test(cat));
 });
 test('docs/database matches the game',()=>{for(const [name,text] of Object.entries(databaseFiles()) as any)assert.equal(readFileSync('docs/database/'+name,'utf8'),text,'run npm run codex:database');});
