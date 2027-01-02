@@ -416,7 +416,9 @@ export const CHAPTERS = Object.freeze([
       done: [
         ['show', 'someoneAhead'],
         ['you', 'Somebody’s up there.'] ] },
-    { id: 'last', map: 'verge', at: [900, 330], goal: 'Go to Lucian', lightAt: [941, 246], half: true, friend: [850, 372], cast: [['lucian', 916, 306]], poses: { lucian: [['reach', 'right'], null, ['spent', 'down']] }, say: [
+    // Luminox is in the middle of the circle and Lucian stands behind it, so that every look he has goes
+    // to it, and we stand in front (creator, Jan 2).
+    { id: 'last', map: 'verge', at: [866, 350], stand: [866, 350, 'right'], goal: 'Go to Lucian', lightAt: [946, 292], half: true, friend: [828, 374], cast: [['lucian', 912, 290]], poses: { lucian: [['reach', 'down'], null, ['spent', 'down']] }, say: [
       ['lucian', 'It isn’t working. The two halves won’t join.'],
       ['lucian', 'They’re right next to each other, and nothing happens. I’ve checked everything nine times.'],
       ['if', 'withErix', [['erix', 'Luc.', 'sad'], ['lucian', 'Erix? You got so tall.', 'shock'], ['erix', 'You would have noticed if you ever came home.', 'angry']]],
@@ -431,9 +433,9 @@ export const CHAPTERS = Object.freeze([
       won: [
         ['show', 'lucianLetsGo'],
         ['lucian', 'It’s… it’s breathing. It’s breathing by itself.', 'shock'] ] },
-    { id: 'night', map: 'verge', at: [900, 330], goal: 'Stand in front of Luminox', lightAt: 'me', half: true, auto: 400, friend: [850, 372], shake: true, cast: [['lucian', 916, 306]], poses: { lucian: [['spent', 'down']] }, say: [
+    { id: 'night', map: 'verge', at: [866, 350], stand: [866, 350, 'right'], goal: 'Stand in front of Luminox', lightAt: 'me', half: true, auto: 400, friend: [828, 374], shake: true, cast: [['lucian', 912, 290]], poses: { lucian: [['spent', 'down'], null, ['hold', 'down']] }, say: [
       ['show', 'luminoxRises'],
-      ['lucian', 'Luminox! It’s me! It’s Lucian!', 'plead right'],
+      ['lucian', 'Luminox! It’s me! It’s Lucian!', 'plead'],
       ['lucian', '…It doesn’t know me.', 'cry'],
       ['light', 'It’s just scared. Can you calm it down, like you did with me? Then I can get close to it.'],
       ['light', 'I’ll be quick.'] ], 

@@ -89,7 +89,7 @@ const screen = document.querySelector("#screen"),
   overlay = document.querySelector("#overlay"),
   app = document.querySelector("#app"),
   notice = document.querySelector("#notice");
-const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.57";
+const BUILD = typeof __BUILD__ === "string" ? __BUILD__ : "VERSION 3.58";
 // Two phones can only play the same duel with exactly the same game.
 const RULES = typeof __RULES__ === "string" ? __RULES__ : "dev";
 const keys = new Set(),
@@ -680,6 +680,7 @@ let talk=null,card=null;
 function tell(lines,done){
   if(!lines?.length){done?.();return;}
   cancelInput();panel="talk";onModal=null;onNav=null;overlay.replaceChildren();overlay.className="";
+  if(mode==="field")field?.takeStand();
   talk=new StoryTalk(app,save,lines,()=>{talk=null;if(panel==="talk")panel="";cancelInput();persist();done?.();},mode==="field"?field?.walkOns:null,mode==="field"?field:null);
 }
 // A new step on the ladder is a moment of its own (standing.js).

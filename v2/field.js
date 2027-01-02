@@ -247,7 +247,7 @@ export class Field {
     // Something shining is picked up by walking over it. A full bag leaves it there.
     if (this.save.starter && traveled > 0) { const f = this.finds().find(f => distance(this.pos, f) < 15); if (!f) this.passed = ""; else if (this.passed !== f.key) { this.passed = f.key; if (this.events.find?.(f.key)) { this.found = null; note(784, .12, .05, "sine"); } } }
     const places=this.save.campaignRevision?Object.keys(this.landmarks):["camp","shrine","arena",...(this.save.stage>=3?["erix"]:[])];
-    this.near=places.filter(k=>distance(this.pos,this.landmarks[k])<34&&this.anyone(k)).sort((a,b)=>(b==="story")-(a==="story")||distance(this.pos,this.landmarks[a])-distance(this.pos,this.landmarks[b]))[0]||"";
+    const from=k=>Math.min(distance(this.pos,this.landmarks[k]),k==="story"&&this.starring()?distance(this.pos,this.starring()):1e9);this.near=places.filter(k=>from(k)<34&&this.anyone(k)).sort((a,b)=>(b==="story")-(a==="story")||from(a)-from(b))[0]||"";
     if(this.save.campaignRevision&&this.save.renzoDone&&traveled>0&&this.encounterGrace===0&&inHabitat(this.map,this.pos.x,this.pos.y)&&!this.encounterPending){
       this.encounterDistance+=traveled;
       if(this.encounterDistance>=this.encounterThreshold){this.encounterDistance=0;this.encounterPending=true;this.events.encounter?.();}
@@ -280,7 +280,7 @@ export class Field {
     const x = both ? (p.x + this.pos.x) / 2 : p.x, y = (both ? (p.y + this.pos.y) / 2 : p.y) - 20 + room.h / zoom * (1 - tall) / 2; this.aim = { x, y, z: zoom }; return true;
   }
   // The two halves are part of every line that is said next to them, so they stay in the picture.
-  gather() { if (!this.aim && this.save.story && otherHalf(this.save)) this.frame({ x: BED[0] - 9, y: BED[1] - 18 }, .58); }
+  gather() { const beat = this.save.story && beatOf(this.save); if (!this.aim && beat?.half && beat.map === this.map) this.frame({ x: BED[0], y: BED[1] - 44 }, .58); }
   // Back to the player, when they or their light have something to say and aren't in the picture.
   frameMe() { const v = this.restView(); if (this.aim && !(this.pos.x > v.x + 12 && this.pos.x < v.x + v.w - 12 && this.pos.y - 44 > v.y && this.pos.y < v.y + v.h * (v.h > v.w ? .74 : .70))) this.aim = null; }
   // Everyone on the map as they are at this moment: standing, arriving or leaving.
@@ -331,6 +331,14 @@ export class Field {
     if (!best) return null; const mine = [...way.slice(1, best.me.leg), { x: best.me.x, y: best.me.y }], back = [...way.slice(best.me.leg, -1).reverse(), best.them].filter((q, n, list) => n === list.length - 1 || distance(q, best.me) > 40);
     const length = (a, path) => path.reduce((sum, q, n) => sum + distance(n ? path[n - 1] : a, q), 0), a = length(this.pos, mine), b = length(from, back), time = Math.min(2.8, Math.max(a / 104, b / 66, .3));
     this.aim = null; this.errand = { path: mine, speed: Math.max(60, a / time), to: best.me, face: best.them.x < best.me.x ? "left" : "right" }; return { path: back, speed: Math.max(40, b / time), time };
+  }
+  // Who that scene is about, when they stand somewhere else than we do: the marker is theirs.
+  starring() { const beat = this.save.story && beatOf(this.save); return beat?.stand && beat.map === this.map && storyOf(this.save).step === 0 ? this.people().find(p => p.spot === "story" && p.x === beat.cast[0][1] && p.y === beat.cast[0][2]) || null : null; }
+  // A scene with a place of its own for the player (`stand` in chapters.js): they walk there first.
+  takeStand() {
+    const beat = this.save.story && beatOf(this.save), at = beat?.map === this.map && beat.stand; if (!at) return; const to = { x: at[0], y: at[1] }, far = distance(this.pos, to);
+    if (far < 2) { this.dir = at[2]; return; } const path = far > SCENE ? [] : [...route(this.map, this.pos, to, []).slice(1).filter(q => distance(q, to) > 6), to];
+    this.errand = { path, speed: Math.max(70, far / 1.6), to, face: at[2] }; if (!path.length) this.arrive();
   }
   // One step of that walk, with the partner following like on any other walk.
   march(dt) {
@@ -607,7 +615,7 @@ export class Field {
     // Standing right in it, the sign steps up out of your face.
     if (heal) { const near = heal.sign.x === heal.x ? clamp(1 - distance(this.pos, heal) / 46, 0, 1) : 0; drawHealSign(ctx, heal.sign.x - x, heal.sign.y - y - near * 26, this.time, need); }
     if (this.save.campaignRevision && this.landmarks.scout) { const s = this.landmarks.scout; diamond(ctx, s.x - x, s.y - y - 15 + Math.sin(this.time * 2.4), 1, "#bdde7c"); }
-    const dest = this.landmarks[this.target()]||this.region.spawn;
+    const dest = this.target() === "story" && this.starring() || this.landmarks[this.target()]||this.region.spawn;
     // Over somebody's head, whoever it is and however they stand, sit or sleep. Never over a face.
     const who = this.region.exits?.[this.target()] || this.target() === "shrine" ? null : this.folkNow().filter(p => distance(p, dest) < 34).sort((a, b) => distance(a, dest) - distance(b, dest))[0], low = who && this.napper()?.id === who.id;
     diamond(
